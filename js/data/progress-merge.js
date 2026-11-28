@@ -14,10 +14,14 @@ const isObject = value => value !== null && typeof value === 'object' && !Array.
 const clone = value => value === undefined ? undefined : structuredClone(value);
 const canonical = value => JSON.stringify(value, (_key, item) => isObject(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+export const paperAttemptKey = entry => entry.attempt_id
+  || (entry.session_id && `session:${entry.session_id}`)
+  || (entry.paper_id && entry.timestamp && `legacy-paper:${JSON.stringify([entry.paper_id, entry.timestamp])}`)
+  || `legacy:${canonical(entry)}`;
 const keys = {
   question_attempts: e => e.attempt_id || `att_${e.question_id}_${e.timestamp}`,
   saved_answers: e => e.attempt_id || `att_${e.question_id}_${e.timestamp}`,
-  paper_attempts: e => e.attempt_id || (e.session_id && `session:${e.session_id}`) || `legacy:${canonical(e)}`,
+  paper_attempts: paperAttemptKey,
   sessions: e => e.session_id,
   custom_tests: e => e.paper_id,
 };

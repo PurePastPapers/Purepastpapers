@@ -78,3 +78,19 @@ test('legacy paper attempts have the same identity after JSONB reorders keys', (
   assert.equal(result.paper_attempts.length, 2);
   assert.equal(result.preferences.timer, true);
 });
+
+
+test('legacy paper mark edit conflicts with deletion of the same paper attempt', () => {
+  const base = doc();
+  base.paper_attempts.push({paper_id:'p', timestamp:'t1', marks_awarded:1, max_marks:5});
+  const local = copy(base), remote = copy(base);
+  local.paper_attempts = [];
+  remote.paper_attempts[0].marks_awarded = 2;
+  assert.throws(() => merge(base, local, remote), /another device/);
+  remote.paper_attempts.push({paper_id:'p', timestamp:'t2', marks_awarded:3, max_marks:5});
+  const result = merge(base, base, remote);
+  assert.equal(result.paper_attempts.length, 2);
+  const independent = copy(base);
+  independent.paper_attempts.push({paper_id:'p', timestamp:'t3', marks_awarded:4, max_marks:5});
+  assert.equal(merge(base, independent, remote).paper_attempts.length, 3);
+});

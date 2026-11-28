@@ -11,7 +11,7 @@ import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResp
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { LEGACY_SPEC_IDS } from '../config/spec-id-migrations.js';
-import { mergeProgressDocuments } from './progress-merge.js';
+import { mergeProgressDocuments, paperAttemptKey } from './progress-merge.js';
 import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport } from './offline-progress.js';
 
 const guestExportsKey = `${APP.storageNamespace}:guest-pdf-tests`;
@@ -48,6 +48,7 @@ let user = null;
 let progress = null;
 let learnedCache = null;
 let progressBase = null;
+let progressViewBase = null;
 let progressWrites = Promise.resolve();
 
 /** PRD 8.4 user_progress document, plus sessions, custom tests and preferences. */
@@ -95,12 +96,14 @@ function requireProgress() {
 function queueProgressWrite(update = null) {
   const owner = user.user_id, adapter = activeAdapter, doc = progress;
   const snapshot = structuredClone(doc);
+  const submissionBase = structuredClone(progressViewBase || progressBase || emptyProgress(owner));
+  progressViewBase = structuredClone(snapshot);
   const previous = progressWrites;
   const write = previous.catch(() => null).then(async prior => {
     if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
     const same = prior?.owner === owner && prior.doc === doc;
     const base = same ? prior.fresh : structuredClone(progressBase || emptyProgress(owner));
-    const desired = same ? mergeProgressDocuments(prior.snapshot, snapshot, base) : snapshot;
+    const desired = same ? mergeProgressDocuments(submissionBase, snapshot, base) : snapshot;
     let value;
     const fresh = normalise(await adapter.updateProgress(owner, remote => {
       const merged = mergeProgressDocuments(base, desired, normalise(remote, owner));
@@ -108,9 +111,15 @@ function queueProgressWrite(update = null) {
       return merged;
     }), owner);
     if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
-    progressBase = structuredClone(fresh);
-    try { Object.assign(doc, mergeProgressDocuments(snapshot, doc, fresh)); }
-    catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
+    try {
+      // Rebase both the visible document and the most recently submitted local
+      // image. A later edit may have observed a remote addition since submission.
+      const view = mergeProgressDocuments(desired, progressViewBase, fresh);
+      const visible = mergeProgressDocuments(desired, doc, fresh);
+      progressBase = structuredClone(fresh);
+      progressViewBase = view;
+      Object.assign(doc, visible);
+    } catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
     learnedCache = null;
     return { owner, doc, snapshot, fresh, value };
   });
@@ -158,6 +167,7 @@ export async function init() {
       }
       progress = normalise(saved, user.user_id);
       progressBase = structuredClone(progress);
+      progressViewBase = structuredClone(progress);
     } catch (error) {
       // Never replace a cloud snapshot with an empty guest document after a read failure.
       console.warn('Saved progress could not be restored; continuing with public browsing:', error);
@@ -311,6 +321,7 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
   }
   progress = normalise(initialProgress || guestProgress, user.user_id);
   progressBase = structuredClone(progress);
+  progressViewBase = structuredClone(progress);
   learnedCache = null;
   try {
     await activeAdapter.saveProgress(user.user_id, progress);
@@ -389,6 +400,7 @@ export async function signIn(details) {
   const previousProgress = progress || emptyProgress('guest');
   const previousLearnedCache = learnedCache;
   const previousProgressBase = progressBase;
+  const previousProgressViewBase = progressViewBase;
   activeAdapter = backendAdapter;
   try {
     user = await activeAdapter.signIn(details);
@@ -401,6 +413,7 @@ export async function signIn(details) {
     }
     progress = normalise(saved, user.user_id);
     progressBase = structuredClone(progress);
+    progressViewBase = structuredClone(progress);
     learnedCache = null;
     events.emit('auth', user);
     return user;
@@ -411,6 +424,7 @@ export async function signIn(details) {
     progress = previousProgress;
     learnedCache = previousLearnedCache;
     progressBase = previousProgressBase;
+    progressViewBase = previousProgressViewBase;
     throw error;
   }
 }
@@ -782,13 +796,18 @@ export async function removeSavedAnswer(attemptId) {
 /** Logs a paper score entered by hand (a paper sat on paper). */
 export async function addPaperAttempt(paperAttempt) {
   paperAttempt.attempt_id ||= uid('paperatt');
-  requireProgress().paper_attempts.push(paperAttempt);
+  const attempts = requireProgress().paper_attempts;
+  const key = paperAttemptKey(paperAttempt);
+  const index = attempts.findIndex(candidate => paperAttemptKey(candidate) === key);
+  if (index < 0) attempts.push(paperAttempt);
+  else attempts[index] = paperAttempt;
   await persist();
 }
 
 export async function deletePaperAttempt(paperAttempt) {
   const doc = requireProgress();
-  doc.paper_attempts = doc.paper_attempts.filter((candidate) => candidate !== paperAttempt);
+  const key = paperAttemptKey(paperAttempt);
+  doc.paper_attempts = doc.paper_attempts.filter(candidate => paperAttemptKey(candidate) !== key);
   await persist();
 }
 
@@ -883,6 +902,7 @@ async function replaceProgress(replacement) {
     if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
     progress = replacement;
     progressBase = structuredClone(replacement);
+    progressViewBase = structuredClone(replacement);
     learnedCache = null;
     events.emit('progress', progress);
   });
