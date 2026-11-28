@@ -4,6 +4,9 @@
 import { DIFFICULTIES, GRADE_SCHEMES, RAG } from '../config/app.config.js';
 import { localDayKey, percent, startOfDay, startOfWeek } from '../core/utils.js';
 
+// Board-backed grades live in engine/grades.js; re-exported so callers import one module.
+export { BOUNDARY_KINDS, GRADE_BASIS, boundaryMarks, paperGrade, rawBoundaryTable } from './grades.js';
+
 const DAY_MS = 86_400_000;
 
 export const scoreOf = (attempt) => percent(attempt.marks_awarded, attempt.max_marks);

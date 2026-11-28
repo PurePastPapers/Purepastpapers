@@ -34,7 +34,29 @@ for (const entry of (await load('packs/index.json', { packs: [] })).packs || [])
     console.log(`  ERROR  pack ${entry.file}: its index subject_id must match its sole subject, if any`);
     errors += 1;
   }
+  pack.file = entry.file;
   packs.push(pack);
+}
+
+// Grade-boundary overlays (data/packs/grade-boundaries/*.json, pack_kind "grade_boundaries") may only
+// attach boundary fields to papers that already exist; they never create or rename a paper.
+const BOUNDARY_OVERLAY_KEYS = new Set(['paper_id', 'subject_id', 'grade_boundaries', 'grade_boundary_source']);
+const knownPaperIds = new Set(packs.filter((pack) => pack.pack_kind !== 'grade_boundaries').flatMap((pack) => (pack.papers || []).map((paper) => paper.paper_id)));
+for (const subject of subjects) for (const paper of await load(`papers/${subject.subject_id}.json`, [])) knownPaperIds.add(paper.paper_id);
+for (const pack of packs.filter((candidate) => candidate.pack_kind === 'grade_boundaries')) {
+  const ids = new Set();
+  for (const paper of pack.papers || []) {
+    const base = knownPaperIds.has(paper.paper_id);
+    const extra = Object.keys(paper).filter((key) => !BOUNDARY_OVERLAY_KEYS.has(key));
+    const problem = !base ? 'names a paper that is not in the catalogue'
+      : extra.length ? `may only set boundary fields, not ${extra.join(', ')}`
+      : ids.has(paper.paper_id) ? 'lists the same paper twice' : (pack.questions || []).length ? 'must not contain questions' : '';
+    ids.add(paper.paper_id);
+    if (problem) {
+      console.log(`  ERROR  boundary overlay ${pack.file} ${paper.paper_id}: ${problem}`);
+      errors += 1;
+    }
+  }
 }
 
 const curriculum = await load('curriculum/index.json');
