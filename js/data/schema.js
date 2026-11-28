@@ -156,6 +156,15 @@ export function validatePaper(paper, { questionsById, subjectId }) {
   if (ids.length && marks !== paper.total_marks) {
     warning(`question marks add up to ${marks}, but total_marks is ${paper.total_marks} (fine while a paper is only partly extracted).`);
   }
+  // A partly indexed paper must say so, or the full-paper gate (isCompletePaper) treats it as
+  // complete and a full sitting would be graded against the printed total.
+  if (ids.length && marks < paper.total_marks) {
+    if (paper.coverage_status !== 'partial') error(`indexed marks (${marks}) are below total_marks: set coverage_status "partial" and available_marks.`);
+    else if (paper.available_marks !== marks) error(`available_marks is ${paper.available_marks}, but the indexed questions give ${marks}.`);
+  }
+  if (paper.coverage_status === 'partial' && !paper.practice_coverage_note && !(paper.excluded_questions || []).length) {
+    warning('partial paper has no practice_coverage_note or excluded_questions explaining what is missing.');
+  }
   return issues;
 }
 
