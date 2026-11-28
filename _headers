@@ -17,3 +17,7 @@
   Referrer-Policy: no-referrer
 /404.html
   X-Robots-Tag: noindex, nofollow
+
+# Preview/version worker hostnames must not become search entries.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
