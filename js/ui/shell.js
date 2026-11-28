@@ -14,7 +14,7 @@ import { links } from '../core/links.js';
 let root = null;
 
 export const brand = () =>
-  html`<a class="brand" href="${links.home()}" aria-label="PurePastPapers home"><span class="brand__mark" aria-hidden="true">${pppMark()}</span><span class="brand__name">Pure Past Papers</span></a>`;
+  html`<a class="brand" href="${links.home()}" aria-label="Pure Past Papers home"><span class="brand__mark" aria-hidden="true">${pppMark()}</span><span class="brand__name">Pure Past Papers</span></a>`;
 
 const navLink = (item, className) =>
   html`<a class="${className}" href="#${item.path}" data-nav="${item.path}" data-match="${(item.match || []).join(' ')}">${item.label}${item.feature && !isEnabled(item.feature) ? html`<span class="badge badge--soon">Soon</span>` : ''}</a>`;
@@ -66,20 +66,34 @@ function frame() {
                 </div>
               </details>
             </div>`
-        : html`<nav class="topnav__links" aria-label="On this page">
-              <a href="${links.home('features')}" data-jump="features">Features</a><a href="${links.home('subjects')}" data-jump="subjects">Subjects</a><a href="${links.home('how')}" data-jump="how">How it works</a>
-            </nav>
+        : html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}</nav>
             <div class="topnav__right">
-              <button type="button" class="iconbtn" data-theme-toggle aria-label="${themeLabel()}">${icon(activeTheme() === 'dark' ? 'sun' : 'moon')}</button>
               <a class="btn btn--sm" href="${links.login()}">Log in</a>
               <a class="btn btn--sm btn--primary" href="${links.signup()}">Sign up</a>
+              <details class="menu guest-menu" data-menu>
+                <summary class="iconbtn" aria-label="Navigation and appearance">${icon('menu')}</summary>
+                <div class="menu__panel card">
+                  <nav class="menu__links" aria-label="Guest navigation">
+                    ${main.map((item) => navLink(item, 'menu__item'))}
+                    <a class="menu__item" href="${links.subjects()}" data-nav="/subjects" data-match="/subject">Subjects</a>
+                  </nav>
+                  <div class="menu__foot">
+                    <button type="button" class="btn btn--sm" data-theme-toggle>${icon(activeTheme() === 'dark' ? 'sun' : 'moon')}<span>${themeLabel()}</span></button>
+                  </div>
+                </div>
+              </details>
             </div>`}
     </header>
+    ${!user ? html`<nav class="landing-sections" aria-label="On this page">
+      <a href="${links.home('features')}" data-jump="features">Features</a>
+      <a href="${links.home('subjects')}" data-jump="subjects">Subjects</a>
+      <a href="${links.home('how')}" data-jump="how">How it works</a>
+    </nav>` : ''}
     <main id="outlet"></main>
     <footer class="site-foot">
       <p class="site-foot__sign">good luck with your revision ✎</p>
       <p>
-        PurePastPapers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark
+        Pure Past Papers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark
         schemes remain the copyright of their exam boards.
       </p>
     </footer>
