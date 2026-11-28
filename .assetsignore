@@ -23,3 +23,7 @@ wrangler.jsonc
 !/data/imports/maths/
 /data/imports/maths/*
 !/data/imports/maths/textbook-question-links.json
+# Publish the bundle and its distribution notices; omit only reproducible build inputs.
+/js/vendor/supabase/build-lock.json
+/js/vendor/supabase/build-manifest.json
+!/js/vendor/supabase/licenses/supabase-phoenix-LICENSE.md
