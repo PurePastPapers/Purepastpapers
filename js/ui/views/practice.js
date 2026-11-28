@@ -17,6 +17,8 @@ import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
+import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
@@ -132,7 +134,7 @@ export async function mount(element, context) {
   const availability = new Map([...bundles].map(([id, bundle]) => [id, practiceModes(bundle)]));
   const enrolled = progress.enrolled_subjects.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
   const explicit = bundles.get(requested);
-  const bundle = availability.get(requested)?.modes.length
+  const bundle = explicit
     ? explicit
     : !user && requested
       ? null
@@ -158,6 +160,11 @@ export async function mount(element, context) {
       })}`,
     );
     return;
+  }
+
+  if (!availability.get(bundle.subject.subject_id)?.modes.length) {
+    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    return wireBoardWaitlist(element);
   }
 
   const { subject, spec, textbooks } = bundle;
@@ -409,7 +416,7 @@ export async function mount(element, context) {
   save();
 
   const availableQuestions = practicePool(bundle);
-  const questionBank = mode === 'timed_test' ? testPool(availableQuestions, bundle.papersById) : availableQuestions;
+  const questionBank = testPool(availableQuestions, bundle.papersById);
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
   const emptyBank = () => emptyState({
     iconName: 'file',
@@ -1083,7 +1090,7 @@ export async function mount(element, context) {
         <p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>
         <p class="small muted">
-          ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result in this browser.'}
+          ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
       </div>
