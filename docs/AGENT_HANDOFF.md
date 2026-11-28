@@ -1,6 +1,41 @@
 # Agent handoff: Supabase accounts and progress sync
 
-Last updated: 2026-11-22 (Europe/London)
+Last updated: 2026-11-28 (Europe/London)
+
+## Current release state (28 November 2026)
+
+This section supersedes historical implementation/deployment claims below. Production
+is Cloudflare Workers Builds from main (`wrangler.jsonc`), not GitHub Pages. The Pages
+history remains useful for incident context only.
+
+- Security hotfix PR #89 merged as `3239996086b21594262cbb6c16d6a47f13f57fbe`.
+  Production migration `lockdown_import_staging` is recorded remotely as
+  `20261128191520`; checked-in source is `20261128191434_lockdown_import_staging.sql`.
+  All three `_ppp_pol_*` staging tables have RLS and no PUBLIC/anon/authenticated
+  grants. Four internal trigger helpers have no browser EXECUTE grants. Rows and
+  service-role access remain intact; the waitlist RPC stays intentionally public.
+  See `docs/SECURITY-LOCKDOWN-2026-11-28.md` and its rollback-only SQL fixture.
+- CI PR #92 merged as `1c9374873b5056dd30d5c03d3abb5e3901d006f5`. The
+  `Tests and data validation` job runs exact npm test/validate commands on Node 24.
+  Initial registered run: 456 passed, 34 skipped, zero failures; validator: zero
+  errors, 75 inherited coverage warnings. Required-check enforcement is unverified:
+  the connector cannot change branch protection, and browser settings need sign-in.
+- The follow-up lane 1 candidate self-hosts Supabase JS 2.119.2 and merges ordinary
+  progress changes inside the existing CAS loop. It preserves independent attempts,
+  preferences and deliberate deletions, rejects competing edits, serializes restore
+  with normal saves, and guards queued writes against account switching. Failed
+  ordinary writes remain in memory for the next save; no durable offline outbox is
+  claimed. Physical-device/auth-delivery checks remain separate from fixture tests.
+- Import/review inputs are excluded from Cloudflare assets except the required
+  `data/imports/maths/textbook-question-links.json` mapping. Do not remove it without
+  moving the registry and runtime target together.
+- Recomputed baseline: 38 subjects; 1,562 merged catalogue records and 22,619 total
+  question records; runtime exposes 1,020 papers, including 882 question-bearing
+  papers and 22,372 real scored units (1,800 official sample units). Further Maths
+  has 152 source/sample components and 2,763 scored units. Two Art subjects have no
+  written exam; eleven written banks have no eligible practice entries.
+- `docs/AUDIT-RELEASE-2026-11-28.md` tracks the serial queue, evidence and blockers.
+  A merge SHA alone must never be reported as a verified Cloudflare deployment.
 
 ## Start here
 

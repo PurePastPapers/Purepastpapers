@@ -16,6 +16,10 @@ package-lock.json
 wrangler.jsonc
 .assetsignore
 .gitignore
-.nojekyll
-CNAME
 .DS_Store
+# Import/review inputs are not runtime assets. Maths textbook mode fetches this
+# one reviewed mapping through data/subjects.json; preserve it atomically here.
+/data/imports/*
+!/data/imports/maths/
+/data/imports/maths/*
+!/data/imports/maths/textbook-question-links.json

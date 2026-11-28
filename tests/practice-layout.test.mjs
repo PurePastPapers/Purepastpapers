@@ -46,7 +46,7 @@ test('signed-in Psychology handwriting opens on a slow connection', { skip }, as
   const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
   try {
     await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
-    await page.route('https://esm.sh/**', route => route.fulfill({
+    await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
       contentType: 'application/javascript',
       body: `
         const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: {} };
@@ -499,7 +499,7 @@ test('Practice saves ink locally during a slow account write and reopens it on a
           ? [{ record: ink, revision: ink.revision, updated_at: stamp }] : [];
         await route.fulfill({ json: { data } });
       });
-      await page.route('https://esm.sh/**', route => route.fulfill({
+      await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
         contentType: 'application/javascript',
         body: `
           const user = { id: 'ink-sync-test', email: 'ink-sync@example.com', user_metadata: {} };

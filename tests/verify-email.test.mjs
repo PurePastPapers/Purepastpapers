@@ -95,7 +95,7 @@ async function openPage(viewport, route) {
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#${route}`);
   await page.waitForSelector('[data-form]', { state: 'attached' });
   return { page, errors };
@@ -105,7 +105,7 @@ async function signUp(viewport, email = 'sam@example.com', { waitForPopup = true
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#/signup`);
   await page.waitForSelector('[data-form]');
   await page.fill('input[name=displayName]', 'Sam');
@@ -232,7 +232,7 @@ test('an account confirmed elsewhere does not leave the sign-up form stuck waiti
   const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   // This browser still remembers a sign-up from earlier.
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
