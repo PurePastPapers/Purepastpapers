@@ -169,7 +169,7 @@ async function handleRoute() {
   }
   cleanup = null;
 
-  shell.setRoute(path, route?.layout || null);
+  shell.setRoute(path, route?.layout || null, full);
   tintPage(null); // subject pages set their own tint once they know the subject
   // Each navigation renders into its own element, so a slow view can never paint over a newer one.
   const view = document.createElement('div');

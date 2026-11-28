@@ -1,6 +1,6 @@
 # Paper and Practice remediation — lane 3
 
-Priority PR: #91 (`audit/03-student-experience-titles`, `965110f1ab9dd3ed307f42f2f68dc2a7f86eef3f`). Feature branch: `audit/03-student-experience-timing`. Grade dependency: #94 (`a67fde5bc196c906559deecc9a1c3bcfd9efd1fe`). Lane 1 owns serial merge and deployment. No production verification is claimed here.
+Priority PR #91 is merged in main at 6f1452f76b7282911f8b2712cf0a14bdc33c0376 (branch head 43fe215c805c931a3891c4de022a1001b17ffbe2). Feature branch: `audit/03-student-experience-timing`. Grade dependency: #94 (`a67fde5bc196c906559deecc9a1c3bcfd9efd1fe`). Lane 1 owns serial merge and deployment. No production verification is claimed here.
 
 ## Implemented
 
@@ -18,7 +18,8 @@ Priority PR: #91 (`audit/03-student-experience-titles`, `965110f1ab9dd3ed307f42f
 - Lane 2: expose `links.contact(params)` only after a usable contact form/inbox is verified. Params: `kind=question`, `board`, `qualification`, `subject`, `paper`, `question`, `reference`, `url`. Receiving form must allow the student to describe wrong question/crop/scheme/missing context. No private session identifier, answer, ink, mark or email is sent automatically. Add the shared privacy collection notice beside submit in `js/ui/board-waitlist.js`.
 - Lane 4: no verified real raw boundary rows are populated yet in #94. This branch integrates its tested API, not invented source thresholds. Existing percentage rows are labelled legacy; generic rows remain indicative. Its source-access blocker remains theirs.
 - Recorded local full test run before the final review corrections: 507 tests; 474 pass, 32 fail at browser startup, 1 optional skip. Playwright's binary is absent; `/usr/bin/chromium` exists but its target `/usr/lib/chromium/chromium` does not. No browser installation or alternate browser automation is used. Managed preview is occupied by another session and was left running. Desktop/mobile/zoom and production workflows are pending.
-- GitHub CI at 4ef3b7515365f0f77009fd69bfed0618466419a1 passed npm test and npm run validate; its optional browser checks do not replace the remaining browser acceptance journeys.
+- GitHub CI at 03c1f9d76047201bdb01e5be78e9c2ecd5537abc passed npm test and npm run validate; its optional browser checks do not replace the remaining browser acceptance journeys.
+- Production check after #91 merged: the live GCSE History Practice deep link still showed the previous empty-bank screen. The deployed commit is not established and #91 is not yet production-verified. No learner marks or answers were changed.
 - Data validation: 38 subjects, 1,562 catalogue papers, 22,619 total question records; zero errors, 75 inherited coverage warnings. See `AUDIT-STUDENT-INVENTORY.md` for distinct official/eligible counts. Optional hidden demo records are not eligible official practice.
 
 ## Remaining acceptance checks
