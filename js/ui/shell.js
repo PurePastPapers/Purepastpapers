@@ -68,8 +68,8 @@ function frame() {
             </div>`
         : html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}</nav>
             <div class="topnav__right">
-              <a class="btn btn--sm" href="${links.login()}">Log in</a>
-              <a class="btn btn--sm btn--primary" href="${links.signup()}">Sign up</a>
+              <a class="btn btn--sm" href="${links.login()}" data-guest-login>Log in</a>
+              <a class="btn btn--sm btn--primary" href="${links.signup()}" data-guest-signup>Sign up</a>
               <details class="menu guest-menu" data-menu>
                 <summary class="iconbtn" aria-label="Navigation and appearance">${icon('menu')}</summary>
                 <div class="menu__panel card">
@@ -147,7 +147,14 @@ function setActive(path) {
 }
 
 /** Marks the active nav item, refreshes the answered count and applies the route's layout. */
-export function setRoute(path, layout = null) {
+export function setRoute(path, layout = null, full = path) {
+  // Keep public browsing context when the student chooses to make an account.
+  // Auth and in-progress session URLs are not useful destinations after signing in.
+  const returnTo = path === '/' || /^\/(?:login|signup|forgot-password|reset-password|session)(?:\/|$)/.test(path) ? null : full;
+  const login = $('[data-guest-login]', root);
+  const signup = $('[data-guest-signup]', root);
+  if (login) login.setAttribute('href', links.login(returnTo));
+  if (signup) signup.setAttribute('href', links.signup(returnTo));
   const app = $('.app', root);
   app.dataset.layout = layout || (api.isSignedIn() ? 'app' : 'public');
   app.dataset.page = path === '/' && !api.isSignedIn() ? 'landing' : 'inner';
