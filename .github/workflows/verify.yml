@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      # This buildless repository has no package dependencies to install.
+      # Playwright is a pinned development dependency; the published site stays buildless.
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run validate
