@@ -67,5 +67,5 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Serving ${ROOT}`);
-  console.log(`Open http://localhost:${PORT}`);
+  console.log(`Open http://localhost:${server.address().port}`);
 });

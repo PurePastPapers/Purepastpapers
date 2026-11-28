@@ -1,5 +1,5 @@
 // Supabase Auth + a row-level-security protected user_progress document.
-// The app is a static site with no bundler, so supabase-js is loaded from esm.sh on demand.
+// The app is a static site with no bundler; the pinned browser SDK is self-hosted.
 import { APP, LIMITS } from '../../config/app.config.js';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../../config/supabase.config.js';
 import { deleteInkOwnerData } from '../ink.js';
@@ -18,7 +18,7 @@ export async function getClient() {
     throw new Error('Cloud accounts are not configured yet.');
   }
   clientPromise ??= (async () => {
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2?bundle');
+    const { createClient } = await import('../../vendor/supabase/supabase-js-2.119.2.mjs');
     return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true },
     });
@@ -413,14 +413,16 @@ export const supabaseAdapter = {
     return this.updateProgress(userId, remote => replace ? snapshot : retainOfflineProgress(snapshot, remote));
   },
 
-  /** Compare-and-swap the account's progress, preserving other devices' offline attempt commits. */
+  /** Compare-and-swap one owner document; rerun the caller's merge on contention. */
   updateProgress(userId, update) {
     const save = writeQueue.catch(() => {}).then(async () => {
       const client = await getClient();
       for (let retry = 0; retry < 6; retry += 1) {
+        await requireInkOwner(client, userId);
         const { data: row, error: readError } = await client.from('user_progress')
           .select('progress,updated_at').eq('user_id', userId).maybeSingle();
         if (readError) throw new Error(`Could not read your saved progress: ${readError.message}`);
+        await requireInkOwner(client, userId);
         const document = update(row?.progress ?? null);
         const stamp = new Date(Math.max(Date.now(), Date.parse(row?.updated_at || 0) + (row ? 1 : 0))).toISOString();
         const changes = { progress: document, updated_at: stamp };

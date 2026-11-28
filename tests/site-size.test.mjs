@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { statSync } from 'node:fs';
+import { statSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +13,26 @@ const STATIC_FILE_BYTES = 25 * 1024 * 1024;
 function listing(output) {
   return output.split('\0').filter(Boolean);
 }
+
+test('deployment excludes review inputs and preserves declared textbook runtime files', () => {
+  const inputs = ['data/imports/maths/coverage.json', 'data/imports/politics/review.json'];
+  const subjects = JSON.parse(readFileSync(path.join(root, 'data/subjects.json'), 'utf8'));
+  const runtime = [
+    ...subjects.flatMap(subject => Object.values(subject.textbooks || {})).map(file => `data/${file}`),
+    'js/vendor/supabase/supabase-js-2.119.2.mjs',
+    'js/vendor/supabase/LICENSE.txt',
+    'js/vendor/supabase/licenses/supabase-auth-js-LICENSE.txt',
+    'js/vendor/supabase/licenses/supabase-phoenix-LICENSE.md',
+  ];
+  const ignored = new Set(listing(execFileSync('git',
+    ['-c', 'core.excludesFile=.assetsignore', 'check-ignore', '--no-index', '-z', '--stdin'],
+    { cwd: root, encoding: 'utf8', input: [...inputs, ...runtime].join('\0') + '\0' })));
+  for (const file of inputs) assert(ignored.has(file), `${file} must stay private to the build`);
+  for (const file of runtime) {
+    assert(!ignored.has(file), `${file} is required at runtime`);
+    assert(statSync(path.join(root, file)).isFile(), `${file} must exist`);
+  }
+});
 
 test('published files fit Cloudflare Workers static asset limits', (t) => {
   const git = (args, options = {}) => execFileSync('git', args, {cwd: root, encoding: 'utf8', ...options});

@@ -5,6 +5,20 @@ PurePastPapers deploys through Cloudflare Workers Builds using `wrangler.jsonc` 
 against the 20,000-file Free plan limit and the largest asset against the 25 MiB per-file limit.
 See [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
 
+## Audit measurement (28 November 2026)
+
+Against base `eabc9c82bed998f4490051d5ae603283a91ff4bf` plus the lane 1 candidate,
+the actual ignore rules reduce published files from 4,569 to 3,396 and bytes from
+1,454,082,810 to 1,432,370,326. The largest file remains
+`data/gcsegeog-assets/AQA_8035_2023_JUNE_01.json` (10,400,789 bytes), below 25 MiB.
+These measurements include the local Supabase SDK and exclude build/review inputs.
+They are checkout measurements, not a Cloudflare deployment confirmation.
+
+`data/imports/` is excluded except `maths/textbook-question-links.json`, which is
+still fetched by textbook mode through `data/subjects.json`. The regression test
+asserts that declared textbook runtime files exist and are deployable, and that
+representative review inputs stay excluded. Import inputs remain tracked in Git.
+
 ## Previous GitHub Pages deployment
 
 GitHub Pages published reliably up to **1 GB**. From the GCSE science deploy on 17 November 2026 the upload was 1.33 to 1.40 GB, and every
