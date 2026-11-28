@@ -13,6 +13,7 @@
 // Real content should normally be added as a content pack (see README) so it never
 // collides with this generator.
 
+import { computeSiteStats, formatStats } from '../site-stats.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -318,11 +319,8 @@ if ((await readFile(packsIndex, 'utf8').catch(() => null)) === null) {
 }
 await writeFile(manifestPath, `${format(nextManifest)}\n`);
 // Headline numbers for the landing page, so it does not have to load every subject's files.
-const sum = (key) => summary.reduce((n, row) => n + row[key], 0);
-await writeFile(
-  join(DATA, 'stats.json'),
-  `${format({ subjects: summary.length, spec_points: sum('spec_points'), catalogue_papers: sum('catalogue_papers') })}\n`,
-);
+// Worked out from all the data (packs included), the same way as `npm run stats`.
+await writeFile(join(DATA, 'stats.json'), formatStats(await computeSiteStats()));
 
 console.table(summary);
 const total = (key) => summary.reduce((n, row) => n + row[key], 0);

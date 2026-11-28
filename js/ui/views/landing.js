@@ -205,6 +205,17 @@ export async function mount(element, context) {
           </section>`
         : ''}
 
+      ${stats.papers_with_questions && stats.questions
+        ? html`<section class="lp-section lp-growing" aria-labelledby="growing-title">
+            <h2 id="growing-title">So far on PurePastPapers</h2>
+            <p class="hand">Real exam questions, with more added all the time.</p>
+            <div class="lp-numbers">
+              <div class="card tilt-2"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.papers_with_questions)}</b><span>papers with questions</span></div>
+              <div class="card tilt-1"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.questions)}</b><span>questions</span></div>
+            </div>
+          </section>`
+        : ''}
+
       <section class="lp-close" aria-labelledby="close-title">
         <h2 id="close-title">Ready when you are.</h2>
         <p class="hand">Browse and filter for free. Save your progress with a free account.</p>

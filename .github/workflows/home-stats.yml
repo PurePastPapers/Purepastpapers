@@ -1,0 +1,43 @@
+name: Home page stats
+
+# Keeps data/stats.json (the counts on the public home page) in step with the question banks.
+# After any push to main that changes data, it recounts and commits the file if the numbers moved.
+# Cloudflare deploys that commit like any other push. Pushes made with GITHUB_TOKEN do not start
+# workflows again, so this cannot loop.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - '!data/stats.json'
+      - 'tools/site-stats.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: home-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/site-stats.mjs
+      - name: Commit updated counts
+        run: |
+          if git diff --quiet -- data/stats.json; then echo "Counts unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json
+          git commit -m "Update home page counts"
+          git pull --rebase origin main
+          git push origin HEAD:main
