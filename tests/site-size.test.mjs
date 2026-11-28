@@ -15,7 +15,11 @@ function listing(output) {
 }
 
 test('deployment excludes review inputs and preserves declared textbook runtime files', () => {
-  const inputs = ['data/imports/maths/coverage.json', 'data/imports/politics/review.json'];
+  const inputs = [
+    'data/imports/maths/coverage.json', 'data/imports/politics/review.json',
+    'supabase/config.toml', 'js/vendor/supabase/build-lock.json',
+    '.wrangler/state.json', '.env.production',
+  ];
   const subjects = JSON.parse(readFileSync(path.join(root, 'data/subjects.json'), 'utf8'));
   const runtime = [
     ...subjects.flatMap(subject => Object.values(subject.textbooks || {})).map(file => `data/${file}`),

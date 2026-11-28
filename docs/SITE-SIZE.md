@@ -7,17 +7,24 @@ See [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platfo
 
 ## Audit measurement (28 November 2026)
 
-Against base `eabc9c82bed998f4490051d5ae603283a91ff4bf` plus the lane 1 candidate,
-the actual ignore rules reduce published files from 4,569 to 3,396 and bytes from
-1,454,082,810 to 1,432,370,326. The largest file remains
+The combined release plus explicit deployment-metadata exclusions measures
+3,420 deployable asset files and 1,432,754,437 bytes. The largest file remains
 `data/gcsegeog-assets/AQA_8035_2023_JUNE_01.json` (10,400,789 bytes), below 25 MiB.
-These measurements include the local Supabase SDK and exclude build/review inputs.
-They are checkout measurements, not a Cloudflare deployment confirmation.
+These measurements include the local Supabase SDK and its distribution notices,
+and exclude build/review inputs. Wrangler consumes `_headers` and `_redirects` as
+configuration; explicit exclusions keep the repository budget count aligned with
+that behavior. Build state and local environment inputs are also excluded.
+`npx wrangler deploy --dry-run --outdir /tmp/ppp-wrangler-dryrun` passed with
+Wrangler 4.169.0 without uploading. Its “Read 5724 files” line counts the recursive
+filesystem listing before ignore filtering, not published assets. These are
+checkout/dry-run results, not a Cloudflare production deployment confirmation.
 
 `data/imports/` is excluded except `maths/textbook-question-links.json`, which is
 still fetched by textbook mode through `data/subjects.json`. The regression test
-asserts that declared textbook runtime files exist and are deployable, and that
-representative review inputs stay excluded. Import inputs remain tracked in Git.
+asserts that declared textbook runtime files, the SDK and licence notices exist
+and are deployable, and that representative review inputs stay excluded. The
+server-side `/supabase` rule is root-anchored so it cannot hide the browser SDK
+under `js/vendor/supabase`. Import inputs remain tracked in Git.
 
 ## Previous GitHub Pages deployment
 
