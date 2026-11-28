@@ -200,9 +200,15 @@ test('Practice carries the current mode to any subject that supports it', { skip
     await selectedMode('timed_test').waitFor();
     await switchSubject(biology, 'timed_test');
     await switchSubject(history, 'timed_test');
-    await switchSubject(paperOnly);
+    // Empty banks have no live Practice pill. Explicit links still retain the
+    // requested subject and explain its availability instead of choosing another.
+    assert.equal(await page.locator(`.subject-pills a[href*="subject=${paperOnly}"]`).count(), 0);
+    await page.goto(`${BASE}#/practice?subject=${paperOnly}&mode=timed_test`);
+    await page.getByRole('heading', { name: 'Questions coming soon', exact: true }).waitFor();
     assert.equal(await page.getByRole('tablist', { name: 'Practice mode' }).count(), 0);
-    await page.getByRole('heading', { name: 'No practice questions available yet' }).waitFor();
+    assert.equal(await page.locator('[data-board-waitlist] input[name="subject"]').inputValue(), 'Psychology');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="board"]').inputValue(), 'AQA');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="level"]').inputValue(), 'GCSE');
   } finally {
     await page.close();
   }

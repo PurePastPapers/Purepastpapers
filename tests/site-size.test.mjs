@@ -17,7 +17,13 @@ function listing(output) {
 test('deployment excludes review inputs and preserves declared textbook runtime files', () => {
   const inputs = ['data/imports/maths/coverage.json', 'data/imports/politics/review.json'];
   const subjects = JSON.parse(readFileSync(path.join(root, 'data/subjects.json'), 'utf8'));
-  const runtime = subjects.flatMap(subject => Object.values(subject.textbooks || {})).map(file => `data/${file}`);
+  const runtime = [
+    ...subjects.flatMap(subject => Object.values(subject.textbooks || {})).map(file => `data/${file}`),
+    'js/vendor/supabase/supabase-js-2.119.2.mjs',
+    'js/vendor/supabase/LICENSE.txt',
+    'js/vendor/supabase/licenses/supabase-auth-js-LICENSE.txt',
+    'js/vendor/supabase/licenses/supabase-phoenix-LICENSE.md',
+  ];
   const ignored = new Set(listing(execFileSync('git',
     ['-c', 'core.excludesFile=.assetsignore', 'check-ignore', '--no-index', '-z', '--stdin'],
     { cwd: root, encoding: 'utf8', input: [...inputs, ...runtime].join('\0') + '\0' })));
