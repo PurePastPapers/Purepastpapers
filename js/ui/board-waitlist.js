@@ -34,7 +34,9 @@ let count = 0;
  *   source: which page it is on (stored with the sign-up, e.g. 'home', 'subjects').
  *   email: optional value to fill in (the signed-in student's address).
  */
-export function boardWaitlist({ source, email = '', title = 'Your exam board not here yet?', text = 'Tell us which board you need and we’ll email you as soon as it’s added. Just your email, no account needed.', compact = false }) {
+export const waitlistBoard = (board) => ({ Edexcel: 'Pearson Edexcel', Eduqas: 'WJEC Eduqas' })[board] || board;
+
+export function boardWaitlist({ board: requestedBoard = '', subject = '', level = '', source, email = '', title = 'Your exam board not here yet?', text = 'Tell us which board you need and we’ll email you as soon as it’s added. Just your email, no account needed.', compact = false }) {
   const id = `bw-${++count}`;
   return html`<section class="card ruled board-waitlist ${compact ? 'board-waitlist--compact' : ''}" aria-labelledby="${id}-title" data-board-waitlist="${source}">
     <i class="tape tape--c" aria-hidden="true"></i>
@@ -49,18 +51,18 @@ export function boardWaitlist({ source, email = '', title = 'Your exam board not
         <span class="field__label">Exam board you need</span>
         <select class="select" name="board" required>
           <option value="">Choose a board…</option>
-          ${BOARDS.map((board) => html`<option value="${board}">${board}</option>`)}
+          ${BOARDS.map((board) => html`<option value="${board}" ${board === waitlistBoard(requestedBoard) ? 'selected' : ''}>${board}</option>`)}
         </select>
       </label>
       <label class="field">
         <span class="field__label">Subject <span class="muted">(optional)</span></span>
-        <input class="input" type="text" name="subject" maxlength="120" autocomplete="off" placeholder="e.g. Chemistry" />
+        <input class="input" type="text" name="subject" maxlength="120" autocomplete="off" placeholder="e.g. Chemistry" value="${subject}" />
       </label>
       <label class="field">
         <span class="field__label">Level <span class="muted">(optional)</span></span>
         <select class="select" name="level">
           <option value="">Any</option>
-          ${LEVELS.map((level) => html`<option value="${level}">${level}</option>`)}
+          ${LEVELS.map((option) => html`<option value="${option}" ${option === level ? 'selected' : ''}>${option}</option>`)}
         </select>
       </label>
       <div class="board-waitlist__actions">
@@ -109,9 +111,8 @@ export function wireBoardWaitlist(root) {
         p_source: card?.dataset.boardWaitlist || '',
       });
       if (error) throw error;
-      form.subject.value = '';
-      form.board.value = '';
-      say(`You’re on the list. We’ll email ${email} when ${board} is added.`, 'success');
+      const subject = form.subject.value.trim();
+      say(subject ? `You’re on the list. We’ll email you when ${board} ${subject} questions are available.` : `You’re on the list. We’ll email you when ${board} is added.`, 'success');
     } catch (error) {
       console.warn('Board waitlist sign-up failed', error);
       say('That didn’t go through. Check your connection and try again.', 'error');

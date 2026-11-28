@@ -30,7 +30,7 @@ const FEATURE_CARDS = [
   { icon: 'check', title: 'Filter by spec point', text: 'Choose the exact points you’ve covered, such as 2.1–2.6, and find questions tagged to them.' },
   { icon: 'clock', doodle: 'practice', title: 'Customisable practice', text: 'Timed mini-papers for STEM, or pick essay questions by set text and marks for humanities.' },
   { icon: 'list', title: 'Difficulty levels', text: 'Easy, medium, hard or mixed, so practice matches where you are.' },
-  { icon: 'chart', doodle: 'hub', title: 'Data Hub', text: 'With a free account, track marks, mistakes and progress in your browser.' },
+  { icon: 'chart', doodle: 'hub', title: 'Data Hub', text: 'With a free account, track marks, mistakes and progress across your devices.' },
   { icon: 'target', doodle: 'subjects', title: 'Your subjects, your colours', text: 'Pick your subjects once, set up for your boards and specs, and give each one its own colour.' },
 ];
 
@@ -64,7 +64,7 @@ async function loadStats(subjects) {
 }
 
 export async function mount(element, context) {
-  context.setTitle('PurePastPapers');
+  context.setTitle('Past papers and practice');
   const subjects = await getSubjects();
   const stats = await loadStats(subjects);
   if (!element.isConnected) return;
@@ -87,7 +87,7 @@ export async function mount(element, context) {
           <p class="lp-hero__lede">
             Find questions for the topics you’ve covered. Filter by specification point, exam board, subject, year and difficulty.
           </p>
-          <p class="lp-hero__reassurance">Browse questions and use filters for free. Create a free account to track marks, mistakes and progress in this browser.</p>
+          <p class="lp-hero__reassurance">Browse questions and use filters for free. Create a free account to track marks, mistakes and progress across your devices.</p>
           <div class="lp-hero__actions">
             <a class="btn btn--primary btn--lg" href="${links.subjects({ browse: 1 })}">Browse questions →</a>
             <a class="btn btn--lg lp-demo" style="--demo-colour:${swatch.hex}" href="${links.practice({ starter: 1, subject: demo.id })}">Try a ${demo.name} demo</a>
@@ -121,7 +121,7 @@ export async function mount(element, context) {
         <h2 id="video-title">See why it works</h2>
         <figure class="card lp-video__card tilt-3">
           <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
-          <video class="lp-video__player" muted loop playsinline preload="metadata" poster="assets/promo/purepastpapers-promo-poster.jpg" aria-label="PurePastPapers promo video, playing silently on a loop">
+          <video class="lp-video__player" muted loop playsinline preload="metadata" poster="assets/promo/purepastpapers-promo-poster.jpg" aria-label="Pure Past Papers promo video, playing silently on a loop">
             <source src="assets/promo/purepastpapers-promo.mp4" type="video/mp4" />
             Your browser can’t play this video. <a href="assets/promo/purepastpapers-promo.mp4">Download it (8 MB)</a>.
           </video>

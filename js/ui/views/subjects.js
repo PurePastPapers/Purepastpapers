@@ -4,10 +4,10 @@
 import { CATEGORY_GROUPS } from '../../config/app.config.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
-import { getPackIndex, getSubjects } from '../../data/content-repository.js';
+import { getBundle, getSubjects } from '../../data/content-repository.js';
 import { icon } from '../icons.js';
 import { addSubject, editSubject } from '../enrol.js';
-import { addSubjectButton, addSubjectTile, loadStudent, manageCard, subjectSummary, wireColourPicker } from '../student.js';
+import { addSubjectButton, addSubjectTile, loadStudent, manageCard, questionAvailability, scopeBundle, subjectSummary, wireColourPicker } from '../student.js';
 import { banner, emptyState, pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
 import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
@@ -41,11 +41,10 @@ function suggestionsFor(subjects, enrolled) {
 export async function mount(element, context) {
   const browsing = context.query.browse === '1';
   context.setTitle(browsing ? 'Choose a subject' : 'My subjects');
-  const [subjects, packIndex] = await Promise.all([
-    getSubjects(),
-    browsing ? getPackIndex() : null,
-  ]);
-  const indexedSubjects = new Set(packIndex?.packs?.filter(pack => pack.enabled !== false).map(pack => pack.subject_id));
+  const subjects = await getSubjects();
+  const availability = new Map();
+  const pending = new Set();
+  let disposed = false;
   const enrolledAtStart = api.getProgress().enrolled_subjects;
   const startLevel = subjects.find((subject) => subject.subject_id === (context.query.subject || enrolledAtStart[0]))?.level;
   let level = LEVELS.find((option) => option.id === context.query.level)?.id || LEVELS.find((option) => option.level === startLevel)?.id || 'alevel';
@@ -58,11 +57,20 @@ export async function mount(element, context) {
     const words = search.trim().toLowerCase();
     const list = subjects.filter(
       (subject) =>
-        (!browsing || subject.practice_modes?.length || (subject.has_written_exam && indexedSubjects.has(subject.subject_id))) &&
         subject.level === wanted &&
         (group === 'all' || subject.category_group === group) &&
         (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
+    for (const subject of list) {
+      if (!browsing || availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
+      pending.add(subject.subject_id);
+      getBundle(subject.subject_id).then(bundle => {
+        availability.set(subject.subject_id, questionAvailability(scopeBundle(bundle)));
+      }).catch(() => availability.set(subject.subject_id, { state: 'error', modes: [] })).finally(() => {
+        pending.delete(subject.subject_id);
+        if (!disposed && element.isConnected && $('[data-catalogue]', element)) redrawCatalogue();
+      });
+    }
     if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
     return html`<div class="catalogue">
       ${list.map(
@@ -77,7 +85,9 @@ export async function mount(element, context) {
             ${subject.has_written_exam ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
             <footer class="row row--tight">
               ${browsing
-                ? html`<a class="btn btn--sm btn--primary" href="${links.practice({ subject: subject.subject_id, mode: context.query.mode, tier: context.query.subject === subject.subject_id ? context.query.tier : null })}">Find questions</a>`
+                ? availability.get(subject.subject_id)?.modes.length
+                  ? html`<a class="btn btn--sm btn--primary" href="${links.practice({ subject: subject.subject_id, mode: context.query.mode, tier: context.query.subject === subject.subject_id ? context.query.tier : null })}">Find questions</a>`
+                  : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : !availability.has(subject.subject_id) ? 'Checking questions…' : availability.get(subject.subject_id).state === 'error' ? 'Could not load questions · View subject' : availability.get(subject.subject_id).state === 'scope-empty' ? 'Check your selection' : 'Questions coming soon'}</a>`
                 : enrolledIds.has(subject.subject_id) ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added</span>`
                 : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add subject</button>`}
               ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">View topics</a>`}
@@ -104,7 +114,7 @@ export async function mount(element, context) {
         ${context.query.welcome && !enrolled.length
           ? banner(html`<strong>Welcome.</strong> Start by adding your subjects below. Next you will tick the topics you have learned so far.`)
           : ''}
-        ${!browsing && !api.isSignedIn() ? banner(html`Browse and filter for free. Your guest choices last until you refresh or close this page. <a href="${links.signup()}">Create a free account</a> to save progress in this browser.`) : ''}
+        ${!browsing && !api.isSignedIn() ? banner(html`Browse and filter for free. Your guest choices last until you refresh or close this page. <a href="${links.signup()}">Create a free account</a> to save progress across your devices.`) : ''}
         ${browsing ? '' : html`<section class="dash-block" style="margin-top:10px" aria-labelledby="now-title">
           <div class="section-title">
             <h2 id="now-title">Studying now</h2>
@@ -227,6 +237,7 @@ export async function mount(element, context) {
   await draw();
   if (context.query.add) requestAnimationFrame(goToAdd);
   return () => {
+    disposed = true;
     stopWaitlist();
     stopPicker?.();
   };
