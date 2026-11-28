@@ -158,9 +158,12 @@ open. Backup import/reset explicitly replace the document and share the write qu
 There is no durable offline outbox for ordinary progress after closing the page.
 Handwriting keeps its separate revision/conflict protocol.
 
-`Verify / Tests and data validation` runs `npm test` and `npm run validate` on every
-PR and main push using Node 24. Browser tests are optional when Playwright is absent;
-a passing engine/data check does not establish browser or physical iPad coverage.
+`Verify / Tests and data validation` installs pinned Playwright 1.62.1 and Chromium,
+then runs handwriting and real-SDK browser checks in isolation, `npm test`, and
+`npm run validate` on every PR and main push using Node 24. Contributor tests use
+`npm ci` and `npx playwright install --with-deps chromium`; serving the website
+still needs no installed dependencies. Browser tests are optional only where
+Playwright is absent locally. Physical iPad and real Auth delivery remain separate.
 See [the release record](docs/AUDIT-RELEASE-2026-11-28.md) and
 [production database verification](docs/SECURITY-LOCKDOWN-2026-11-28.md).
 
