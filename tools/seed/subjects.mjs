@@ -54,7 +54,7 @@ export const subjects = [
     subject_id: 'EDX_ALEVEL_FMATH_9FM0', level: 'A-Level', subject: 'Further Mathematics', board: 'Edexcel', spec_code: '9FM0',
     spec_notes: 'Core Pure 1 & 2, Further Pure/Stats/Mech/Decision', subject_category: 'STEM',
     sp_prefix: 'EDX_FMATH', id_stem: 'EDX_9FM0', extra_hard: true,
-    official_url: `${PEARSON}/edexcel-a-levels/mathematics-2017${EXAM_MATERIALS}`,
+    official_url: `${PEARSON}/edexcel-a-levels/further-mathematics-2017${EXAM_MATERIALS}`,
     catalogue: { first: 2019, pattern: 'summer', papers: [
       ['P1', 'Paper 1: Core Pure Mathematics 1', 75, 90],
       ['P2', 'Paper 2: Core Pure Mathematics 2', 75, 90],
