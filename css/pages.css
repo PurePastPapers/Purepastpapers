@@ -2377,3 +2377,7 @@ input[type='checkbox']:not([role='switch']):disabled {
 }
 .attempt-list__grade { min-width: 0; }
 .attempt-list__grade > .small { display: block; max-width: 14rem; }
+/* Grade evidence and review actions fit within the paper's narrow sidebar. */
+.paper-attempts .attempt-list li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.paper-attempts .attempt-list__grade { grid-column: 1 / 3; }
+.paper-attempts .attempt-list__act { grid-column: 3; flex-wrap: wrap; }

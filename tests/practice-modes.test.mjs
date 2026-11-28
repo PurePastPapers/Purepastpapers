@@ -4,6 +4,7 @@ import test from 'node:test';
 import { getBundle, getSubjects, specIndex } from '../js/data/content-repository.js';
 import { filterQuestions } from '../js/engine/filter-engine.js';
 import { resolvePracticeMode, testEntries, testPool } from '../js/engine/practice-modes.js';
+import { linkGroups } from '../js/engine/linked-parts.js';
 import { buildTest } from '../js/engine/test-builder.js';
 import { practiceModes, practicePool } from '../js/ui/student.js';
 
@@ -80,4 +81,16 @@ test('a temporary empty scope keeps Build a Test and an oversized essay receives
   assert.equal(result.total_marks, 40);
   assert.equal(result.time_limit_minutes, 50);
   assert.deepEqual(buildTest([question], { minutes: 15, difficulty: 'easy' }).question_ids, []);
+});
+
+
+test('an unavailable linked part cannot be reconstructed into a practice card', () => {
+  const a = { ...question, question_id: 'a', question_number: 1, part_label: '(a)', marks: 2 };
+  const b = { ...question, question_id: 'b', question_number: 1, part_label: '(b)', marks: 2, depends_on_question_ids: ['a'], context: {required_stimulus_unavailable: 'Not released'} };
+  const bundle = bundleOf([a,b], {}, { ...paper, question_ids: ['a','b'] });
+  linkGroups(bundle.questionsById,bundle.papersById);
+  bundle.questions = [...bundle.questionsById.values()];
+  const pool = testPool(practicePool(bundle),bundle.papersById);
+  assert.deepEqual(pool.map(q=>q.question_id),['a']);
+  assert.deepEqual(testEntries(pool,pool,bundle.questionsById),[]);
 });

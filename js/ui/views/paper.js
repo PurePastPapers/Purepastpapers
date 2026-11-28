@@ -1,7 +1,7 @@
 // One paper: how to get it, sit it (timed or untimed), log a score, see its questions
 // and your attempt history. Works for official, AI and predicted papers alike.
 
-import { GRADE_SCHEMES, PAPER_TYPES } from '../../config/app.config.js';
+import { PAPER_TYPES } from '../../config/app.config.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
@@ -11,7 +11,7 @@ import { loadReportIndex, reportSourceUrl } from '../../data/examiner-reports.js
 import { createSession } from '../../data/sessions.js';
 import { isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
-import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
+import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
 import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { testEntries, testPool } from '../../engine/practice-modes.js';
@@ -119,7 +119,7 @@ export async function mount(element, context) {
 
   const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
-  const incomplete = !isCompletePaper(paper);
+  const incomplete = !paper.resources_only && !isCompletePaper(paper);
   const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');

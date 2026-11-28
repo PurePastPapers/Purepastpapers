@@ -16,7 +16,7 @@ import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
-import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
 import { reportProblemLink } from '../question-report.js';
 import { extraTimeControl } from '../extra-time.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
@@ -1349,8 +1349,10 @@ export async function mount(element, context) {
       engineContext,
     );
     // Linked parts are one question: one card, locked unless every part is learned.
-    const matches = collapseLinked(filtered.matches, bundle.questionsById);
-    const locked = collapseLocked(filtered.locked, bundle.questionsById);
+    const eligible = tierPool();
+    const matches = testEntries(filtered.matches, eligible, bundle.questionsById);
+    const eligibleEntryIds = new Set(testEntries(eligible, eligible, bundle.questionsById).map(entry => entry.question_id));
+    const locked = collapseLocked(filtered.locked, bundle.questionsById).filter(entry => eligibleEntryIds.has(entry.question.question_id));
     const sorted = matches;
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
@@ -2112,6 +2114,7 @@ export async function mount(element, context) {
       save();
       refreshLatest();
       showSaved(card, `Saved ${value}/${question.marks}`, true);
+      if (mistakesRoute && Number(value) === question.marks) update({ keepControls: true });
     } catch (failure) {
       showError(card, failure.message);
     } finally {
@@ -2164,6 +2167,7 @@ export async function mount(element, context) {
       save();
       refreshLatest();
       showSaved(card, `Saved ${total}/${entry.marks}`, true, true);
+      if (mistakesRoute && total === entry.marks) update({ keepControls: true });
     } catch (failure) {
       showError(card, failure.message);
     } finally {
