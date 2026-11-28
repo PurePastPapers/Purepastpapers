@@ -25,6 +25,7 @@ export async function mount(element, context) {
     <div class="card ruled auth tilt-2">
       <i class="tape tape--c" aria-hidden="true"></i>
       <h2 class="auth__title">${resetting ? 'Set a new password' : 'Check your inbox'}</h2>
+      <p class="small">We use your email to send a password reset link. <a href="/privacy/">Your privacy</a>.</p>
       <form class="stack" data-form novalidate>
         ${resetting
           ? html`<label class="field"><span class="field__label">New password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="${LIMITS.minPasswordLength}" required /><span class="field__hint">At least ${LIMITS.minPasswordLength} characters.</span></label>

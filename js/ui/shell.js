@@ -91,6 +91,7 @@ function frame() {
     </nav>` : ''}
     <main id="outlet"></main>
     <footer class="site-foot">
+      <nav aria-label="Information"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></nav>
       <p class="site-foot__sign">good luck with your revision ✎</p>
       <p>
         Pure Past Papers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark

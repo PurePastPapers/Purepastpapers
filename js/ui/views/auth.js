@@ -27,6 +27,7 @@ export async function mount(element, context) {
       ${signup ? raw(`<div data-steps>${signupSteps(1)}</div>`) : html`<p class="muted small">Pick up where you left off.</p>`}
       ${!signup && context.query.linkused ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>That email link has already been used</b>If you’ve confirmed your email, just log in. If not, log in anyway and we’ll offer to send a new code.</span></p>` : ''}
       ${!signup && context.query.newcode ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>Need a new code?</b>Log in with your email and password. If your email isn’t confirmed yet, we’ll offer to send a new code.</span></p>` : ''}
+      <p class="small">We use your email and profile to manage sign-in and save your revision. Read <a href="/privacy/">Your privacy</a> and <a href="/terms/">Using Pure Past Papers</a> before continuing.</p>
       ${backend.cloudConfigured ? html`<button type="button" class="btn btn--lg btn--block gbtn" data-google>${raw(GOOGLE_G)}<span>Continue with Google</span></button>
         <p class="auth__or" aria-hidden="true"><span>or use your email</span></p>` : ''}
       ${signup ? html`<div data-waiting hidden></div>` : ''}
