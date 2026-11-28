@@ -3,7 +3,8 @@
 // timing while in progress; finishing it writes question_attempts and paper_attempts.
 
 import { percent, round1, sum, uid } from '../core/utils.js';
-import { gradeFor } from '../engine/analytics.js';
+import { isCompletePaper } from '../engine/analytics.js';
+import { paperGrade } from '../engine/grades.js';
 import { getMarkingProvider } from '../engine/marking.js';
 import * as api from './api.js';
 
@@ -21,10 +22,14 @@ export function createSession({
   paper_id = null,
   paper_type = null,
   time_limit_minutes = null,
+  extra_time_percent = 0,
   timer = 'off',
   mark_mode = 'each',
   total_marks = null,
 }) {
+  const adjustment = timer === 'countdown' && [0, 25, 50].includes(extra_time_percent) ? extra_time_percent : 0;
+  const baseMinutes = Number.isFinite(time_limit_minutes) && time_limit_minutes > 0 ? time_limit_minutes : null;
+  const effectiveMinutes = baseMinutes == null ? null : baseMinutes * (1 + adjustment / 100);
   return {
     session_id: uid('ses'),
     kind,
@@ -34,7 +39,10 @@ export function createSession({
     paper_type,
     question_ids,
     total_marks, // only used for papers with no extracted questions (marks entered as one total)
-    time_limit_minutes,
+    base_time_limit_minutes: baseMinutes,
+    extra_time_percent: adjustment,
+    time_limit_minutes: effectiveMinutes,
+    time_limit_ms: effectiveMinutes == null ? null : effectiveMinutes * 60000,
     timer: { mode: timer, elapsed_ms: 0, running_since: null },
     mark_mode,
     answers: {}, // question_id → typed answer (kept for review now, AI marking in Phase 4)
@@ -57,7 +65,8 @@ export function retrySession(session) {
     question_ids: [...session.question_ids],
     paper_id: session.paper_id,
     paper_type: session.paper_type,
-    time_limit_minutes: session.time_limit_minutes,
+    time_limit_minutes: session.base_time_limit_minutes ?? session.time_limit_minutes,
+    extra_time_percent: session.extra_time_percent || 0,
     timer: session.timer.mode,
     mark_mode: session.mark_mode,
     total_marks: session.total_marks,
@@ -85,10 +94,15 @@ export function pauseTimer(session, now = Date.now()) {
   session.timer.running_since = null;
 }
 
+export function timeLimitMs(session) {
+  return session.time_limit_ms ?? (session.time_limit_minutes ? session.time_limit_minutes * 60000 : null);
+}
+
 /** Seconds left on a countdown (negative once over time); null when there is no limit. */
 export function remainingSeconds(session, now = Date.now()) {
-  if (session.timer.mode !== 'countdown' || !session.time_limit_minutes) return null;
-  return session.time_limit_minutes * 60 - elapsedMs(session, now) / 1000;
+  const limit = timeLimitMs(session);
+  if (session.timer.mode !== 'countdown' || limit == null) return null;
+  return (limit - elapsedMs(session, now)) / 1000;
 }
 
 // ── finishing ──
@@ -162,7 +176,8 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
   }
   const percentage = max > 0 ? round1(percent(awarded, max)) : 0;
   const graded = LOGS_PAPER.has(session.kind) && max > 0 && unmarked === 0;
-  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries, subject.grade_policy) : null;
+  const gradeResult = graded ? paperGrade({ paper, subject, awarded, max, fullPaper: session.kind === 'full_paper' && session.paper_id === paper?.paper_id && isCompletePaper(paper) }) : { grade: null, basis: null, source: null, notional: false };
+  const grade = gradeResult.grade;
 
   session.status = 'completed';
   session.completed_at = now;
@@ -171,9 +186,17 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
     max_marks: max,
     percentage,
     grade,
+    grade_basis: gradeResult.basis,
+    grade_source: gradeResult.source,
+    grade_notional: gradeResult.notional,
     questions_marked: questionAttempts.length,
     questions_unmarked: unmarked,
     duration_seconds: Math.round(elapsedMs(session) / 1000),
+    overtime_seconds: session.timer.mode === 'countdown' && timeLimitMs(session) != null
+      ? Math.max(0, (elapsedMs(session) - timeLimitMs(session)) / 1000) : null,
+    base_time_limit_minutes: session.base_time_limit_minutes ?? session.time_limit_minutes,
+    extra_time_percent: session.extra_time_percent || 0,
+    time_limit_ms: timeLimitMs(session),
   };
 
   const logsPaper = max > 0 && unmarked === 0 && (LOGS_PAPER.has(session.kind) || (session.kind === 'question_set' && questionAttempts.length >= 2));
@@ -192,7 +215,14 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
         session_id: session.session_id,
         session_kind: session.kind,
         duration_seconds: session.result.duration_seconds,
+        overtime_seconds: session.result.overtime_seconds,
+        base_time_limit_minutes: session.result.base_time_limit_minutes,
+        extra_time_percent: session.result.extra_time_percent,
+        time_limit_ms: session.result.time_limit_ms,
         grade,
+        grade_basis: gradeResult.basis,
+        grade_source: gradeResult.source,
+        grade_notional: gradeResult.notional,
       }
     : null;
 

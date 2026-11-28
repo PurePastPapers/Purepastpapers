@@ -9,11 +9,12 @@ import { gradesIn, latestByQuestion, masteryByNode, paperHistory, ragFor, target
 import { countByNode, filterQuestions, foreignSpecPoints, unlockSuggestions } from '../../engine/filter-engine.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
+import { gradeLabel } from '../grade-label.js';
 import { icon } from '../icons.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
 import { textbookMasteryByNode } from '../../engine/textbook-index.js';
-import { attemptInSubject, practicePool, questionAvailability, scopeBundle } from '../student.js';
+import { attemptInSubject, practicePool, mistakeEntries, questionAvailability, scopeBundle } from '../student.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { saveSubjectSettings, scStyle, targetGrade, tintPage } from '../subject-colours.js';
 import { addSubject, editSubject } from '../enrol.js';
@@ -99,6 +100,7 @@ export async function mount(element, context) {
         sub: `${subject.level} · ${subject.board} ${subject.spec_code} · ${subject.spec_notes}`,
         actions: subject.has_written_exam
           ? html`${canPractise ? html`<a class="btn btn--primary" href="${findQuestions}">${icon('sliders')} Find questions</a>` : ''}
+              ${canPractise ? html`<a class="btn" href="${links.mistakes(subjectId, viewTier)}">Redo my mistakes (${mistakeEntries(bundle, progress, viewTier).length})</a>` : ''}
               <a class="btn" href="${links.papers(subjectId, undefined, linkedTier)}">Full past papers</a>
               <a class="btn btn--ghost" href="${subject.official_url}" target="_blank" rel="noopener">${subject.board} site ${icon('external', { size: 15 })}</a>`
           : '',
@@ -216,7 +218,7 @@ export async function mount(element, context) {
             </ul>
             ${recent.length
               ? html`<p class="label" style="margin-top:14px">Your last ${recent.length === 1 ? 'paper' : `${recent.length} papers`}</p>
-                  <p class="row row--tight" style="margin-top:6px">${recent.map((attempt) => html`<span class="band" data-band="${targetBand(attempt.grade, target, subject.grade_scheme)}" title="${attempt.title || ''}">${attempt.grade}</span>`)}</p>`
+                  <p class="row row--tight" style="margin-top:6px">${recent.map((attempt) => html`<span class="band" data-band="${targetBand(attempt.grade, target, subject.grade_scheme)}" title="${attempt.title || ''} · ${gradeLabel(attempt)}">${attempt.grade}</span>`)}</p>`
               : ''}`
         : ''}
     </section>`;

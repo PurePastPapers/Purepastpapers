@@ -14,9 +14,11 @@ import {
 } from '../../engine/analytics.js';
 import { columnChart, lineChart } from '../charts.js';
 import { doodle } from '../doodles.js';
+import { gradeLabel } from '../grade-label.js';
 import { icon } from '../icons.js';
 import { questionRef, questionSnippet } from '../question-view.js';
-import { attemptInSubject, loadStudent, startQuestionSet, startSingle } from '../student.js';
+import { attemptInSubject, loadStudent, mistakeEntries, scopeBundle, startQuestionSet, startSingle } from '../student.js';
+import { savedTier } from '../../engine/tiers.js';
 import { tintPage } from '../subject-colours.js';
 import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -82,7 +84,9 @@ export async function mount(element, context) {
     const levels = byDifficulty(latestList).filter((level) => level.count);
     const recent = [...attempts, ...waitingList.map((entry) => ({ ...entry, waiting: true, timestamp: entry.updated_at }))]
       .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, 8);
+    const redoSubjects = scope.map(bundle => ({ bundle, count: mistakeEntries(scopeBundle(bundle, progress), progress).length })).filter(item => item.count);
     return html`<div class="stack stack--lg">
+      <section class="card"><h2 class="card__title">Redo my mistakes</h2><p class="muted small">Questions where your latest marked attempt lost marks. Corrected retakes leave this list.</p>${redoSubjects.length ? html`<div class="row">${redoSubjects.map(({ bundle, count }) => html`<a class="btn" href="${links.mistakes(bundle.subject.subject_id, savedTier(bundle.subject, progress))}">${bundle.subject.subject} (${count})</a>`)}</div>` : html`<p>No marked mistakes to redo in this selection.</p>`}</section>
       <section class="grid grid--stats" aria-label="Summary">
         <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>
         <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
@@ -378,7 +382,7 @@ export async function mount(element, context) {
               </td>
               <td><span class="badge ${attempt.paper_type === 'real_past_paper' ? 'badge--official' : ''}">${PAPER_TYPES[attempt.paper_type]?.label || attempt.paper_type}</span></td>
               <td class="num">${attempt.marks_awarded}/${attempt.max_marks}</td>
-              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag">Grade ${attempt.grade}</span>` : ''}</td>
+              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag" title="${gradeLabel(attempt)}">${attempt.grade} · ${gradeLabel(attempt)}</span>` : ''}</td>
               <td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>
               <td class="right">
                 ${attempt.session_kind === 'offline_test'

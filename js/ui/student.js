@@ -12,6 +12,7 @@ import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
 import { textbookMasteryByNode } from '../engine/textbook-index.js';
 import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from '../engine/tiers.js';
+import { gradeLabel } from './grade-label.js';
 import { icon } from './icons.js';
 import { patternMark } from './patterns.js';
 import { SUBJECT_SWATCHES, scStyle, setSubjectColour, subjectColour, subjectSwatchId, targetGrade } from './subject-colours.js';
@@ -99,6 +100,16 @@ export function questionAvailability(bundle, tier = null) {
   };
 }
 
+/** Latest marked lost parts in the same scoped eligible pool as Practice. */
+export function mistakeEntries(bundle, progress, tier = savedTier(bundle.subject, progress)) {
+  const latest = latestByQuestion(progress.question_attempts);
+  return questionAvailability(bundle, tier).entries.filter(entry =>
+    (entry.parts || [entry]).some(part => {
+      const attempt = latest.get(part.question_id);
+      return attempt && attempt.marks_awarded < attempt.max_marks;
+    }));
+}
+
 /**
  * Learning counts for each tier of a tiered subject ('' = every tier), so the add/edit window
  * can show the right number for the tier picked. Null for an untiered subject.
@@ -177,7 +188,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
             ${actions
               ? html`<footer class="row row--tight">
                   <a class="btn btn--sm" href="${links.papers(id)}">Papers</a>
-                  ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>` : html`<a class="btn btn--sm" href="${links.subject(id)}">Questions coming soon</a>`}
+                  ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>` : html`<a class="btn btn--sm" href="${links.subject(id)}">${questionAvailability(bundle, summary.tier).state === 'scope-empty' ? 'Check your selection' : 'Questions coming soon'}</a>`}
                   <a class="btn btn--sm" href="${links.subject(id)}">Topics</a>
                 </footer>`
               : ''}`
@@ -199,7 +210,7 @@ export function targetLine(subject, progress) {
     <span class="target__grade" title="Target grade">${target || '–'}</span>
     <span>
       <span class="target__label">Target grade${target ? '' : ': not set'}</span>
-      Last paper: <b>${last ? last.grade : 'none yet'}</b>
+      Last paper: <b>${last ? last.grade : 'none yet'}</b>${last ? html`<span class="small muted"> · ${gradeLabel(last)}</span>` : ''}
       ${band ? html`<span class="band" data-band="${band}">${TARGET_BANDS[band].label}</span>` : ''}
     </span>
   </div>`;

@@ -114,7 +114,7 @@ export function wireBoardWaitlist(root) {
       const subject = form.subject.value.trim();
       say(subject ? `You’re on the list. We’ll email you when ${board} ${subject} questions are available.` : `You’re on the list. We’ll email you when ${board} is added.`, 'success');
     } catch (error) {
-      console.warn('Board waitlist sign-up failed', error);
+      console.warn('Board waitlist sign-up failed.');
       say('That didn’t go through. Check your connection and try again.', 'error');
     } finally {
       button.disabled = false;

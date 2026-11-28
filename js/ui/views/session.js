@@ -17,9 +17,12 @@ import { loadReportIndex, reportFold, reportSourceUrl } from '../../data/examine
 import { zoomButton } from '../zoom.js';
 import { ANSWER_MIN, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
-import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
+import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer, timeLimitMs } from '../../data/sessions.js';
+import { byDifficulty, isCompletePaper, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
+import { reportProblemLink } from '../question-report.js';
+import { gradeLabel } from '../grade-label.js';
+import { sessionTimeLabel } from '../extra-time.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
@@ -49,6 +52,7 @@ export async function mount(element, context) {
   const paper = bundle.papersById.get(session.paper_id) || api.getCustomTest(session.paper_id) || null;
   const questions = session.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
   const wholePaper = questions.length === 0; // sat from the PDF and scored as one total
+  const canRetry = session.kind !== 'full_paper' || isCompletePaper(paper);
   const fullPaper = session.kind === 'full_paper';
   const each = session.mark_mode === 'each';
   session.revealed ||= {};
@@ -134,16 +138,18 @@ export async function mount(element, context) {
     display.textContent = timerText();
     const remaining = remainingSeconds(session);
     const wrap = display.closest('.timer');
+    const timerLabel = wrap.querySelector('.timer__left');
+    if (timerLabel) timerLabel.textContent = !isRunning(session) ? 'paused' : remaining !== null && remaining <= 0 ? 'overtime' : 'left';
     wrap.classList.toggle('is-warn', remaining !== null && remaining > 0 && remaining <= 300);
     wrap.classList.toggle('is-over', remaining !== null && remaining <= 0);
     if (session.time_limit_minutes) {
-      const used = clamp(elapsedMs(session) / (session.time_limit_minutes * 60000), 0, 1);
+      const used = clamp(elapsedMs(session) / (timeLimitMs(session)), 0, 1);
       wrap.closest('.runner')?.style.setProperty('--elapsed', used.toFixed(4));
     }
     if (remaining !== null && remaining <= 0 && !session.time_up_noted) {
       session.time_up_noted = true;
       persist();
-      toast('Time is up. Finish when you are ready: the extra time is recorded.', { type: 'info', timeout: 7000 });
+      toast('Time is up. Finish when you are ready: overtime is recorded.', { type: 'info', timeout: 7000 });
     }
   }
 
@@ -171,13 +177,13 @@ export async function mount(element, context) {
           </div>`
         : html`<div class="runner__title">
             <p class="h3">${session.title}</p>
-            <p class="small muted">${sessionLevel} ${subject.subject}${sessionCode ? ` · ${sessionCode}` : ''} · ${KIND_LABELS[session.kind]}</p>
+            <p class="small muted">${sessionLevel} ${subject.subject}${sessionCode ? ` · ${sessionCode}` : ''} · ${KIND_LABELS[session.kind]}${session.extra_time_percent ? ` · +${session.extra_time_percent}% extra time` : ''}</p>
           </div>`}
       <span class="spacer"></span>
       ${stage === 'run' && timed
         ? html`<div class="timer ${running ? '' : 'is-paused'}">
             ${icon(session.timer.mode === 'countdown' ? 'clock' : 'stopwatch')}
-            <span class="timer__value" data-timer aria-label="${session.timer.mode === 'countdown' ? 'Time remaining' : 'Time elapsed'}">${timerText()}</span>
+            <span class="timer__value" title="${sessionTimeLabel(session)}" data-timer aria-label="${session.timer.mode === 'countdown' ? 'Time remaining' : 'Time elapsed'}">${timerText()}</span>
             ${session.timer.mode === 'countdown' || !running ? html`<span class="timer__left">${running ? 'left' : 'paused'}</span>` : ''}
             <button type="button" class="btn btn--icon btn--sm btn--ghost" data-pause aria-label="${running ? 'Pause the clock' : 'Resume the clock'}">
               ${icon(running ? 'pause' : 'play', { size: 16 })}
@@ -189,7 +195,7 @@ export async function mount(element, context) {
             <summary class="btn btn--sm btn--ghost" aria-label="More options">⋯</summary>
             <div class="runner__more-menu" role="group" aria-label="This attempt">
               ${stage === 'run' && !timed && !wholePaper ? html`<button type="button" class="btn btn--sm btn--ghost" data-stopwatch>${icon('stopwatch', { size: 15 })} Start stopwatch</button>` : ''}
-              <button type="button" class="btn btn--sm btn--ghost" data-restart title="Clear everything and start this attempt again">${icon('refresh', { size: 15 })} Restart attempt</button>
+              ${canRetry ? html`<button type="button" class="btn btn--sm btn--ghost" data-restart title="Clear everything and start this attempt again">${icon('refresh', { size: 15 })} Restart attempt</button>` : ''}
             </div>
           </details>
           <button type="button" class="btn btn--sm runner__abandon" data-abandon title="Leave without saving anything from this attempt">Abandon</button>`
@@ -267,7 +273,7 @@ export async function mount(element, context) {
             </h1>
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
-          <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
+          <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}${reportProblemLink(subject, bundle.papersById.get(question.paper_id), question)}</div>
         </article>
         <div class="stack runner__side">
         ${compare
@@ -354,7 +360,7 @@ export async function mount(element, context) {
     const { entry } = item;
     return html`${linkedNote(entry)}
       <div data-zoom-body ${fit ? 'data-fit' : ''}>
-        <div class="qgroup__intro">${linkedIntro(entry)}</div>
+        <div class="qgroup__intro">${linkedIntro(entry)}${reportProblemLink(subject, bundle.papersById.get(entry.paper_id), entry)}</div>
         ${item.questions.map((part) => {
           const label = linkedPartLabel(part, entry);
           const uses = linkedUses(part, entry);
@@ -496,7 +502,7 @@ export async function mount(element, context) {
                         </h2>
                         <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
                       </header>
-                      <div data-zoom-body data-fit>${questionBody(question)}</div>
+                      <div data-zoom-body data-fit>${questionBody(question)}${reportProblemLink(subject, bundle.papersById.get(question.paper_id), question)}</div>
                     </article>
                     <div class="stack runner__side">
                       <section class="card ruled answer-card" data-zoom-src="Your answer · ${label.toLowerCase()}">
@@ -595,7 +601,7 @@ export async function mount(element, context) {
         <article class="card stack">
           <h1 class="h2" tabindex="-1">Sit the paper</h1>
           <p class="muted">
-            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? `You have ${fmtMinutes(session.time_limit_minutes)}, as in the exam.` : 'There is no time limit.'}
+            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? `You have ${sessionTimeLabel(session)}.` : 'There is no time limit.'}
             When you finish, mark it with the mark scheme and enter your total out of ${session.total_marks}.
           </p>
           <div class="row">
@@ -629,7 +635,7 @@ export async function mount(element, context) {
         ${bar({ stage: 'mark' })}
         <header class="mark-head">
           <h1 tabindex="-1">${wholePaper ? 'Mark your paper' : 'Mark your answers'}</h1>
-          <span class="hand">you took ${fmtDuration(elapsedMs(session) / 1000)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}</span>
+          <span class="hand">you took ${fmtDuration(elapsedMs(session) / 1000)}${session.time_limit_minutes ? ` of ${sessionTimeLabel(session)}` : ''}</span>
           ${wholePaper
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
@@ -667,7 +673,7 @@ export async function mount(element, context) {
                   </header>
                   <details class="fold">
                     <summary>Show the question</summary>
-                    ${linkedIntro(entry)}
+                    ${linkedIntro(entry)}${reportProblemLink(subject, bundle.papersById.get(entry.paper_id), entry)}
                     ${item.questions.map((part) => html`<section class="stack stack--sm qgroup__part">
                       <h3 class="field__label">Part ${linkedPartLabel(part, entry)}</h3>
                       ${linkedPartBody(part)}
@@ -693,7 +699,7 @@ export async function mount(element, context) {
                   </header>
                   <details class="fold">
                     <summary>Show the question</summary>
-                    ${questionBody(question)}
+                    ${questionBody(question)}${reportProblemLink(subject, bundle.papersById.get(question.paper_id), question)}
                   </details>
                   ${answerBlock(question)}
                   <div><p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}</div>
@@ -761,9 +767,9 @@ export async function mount(element, context) {
                 <p class="result-hero__pct">${fmtPercent(result.percentage)}</p>
                 <p class="muted">
                   ${[
-                    result.grade ? `grade ${result.grade} on ${paper?.grade_boundaries?.length ? 'this paper’s boundaries' : 'indicative boundaries'}` : '',
+                    result.grade ? `${gradeLabel(result)}: ${result.grade}` : '',
                     band ? TARGET_BANDS[band].label.toLowerCase() + ` (target ${target})` : '',
-                    result.duration_seconds ? `${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}` : '',
+                    result.duration_seconds ? `${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${sessionTimeLabel(session)}` : ''}` : '',
                   ].filter(Boolean).join(' · ')}
                 </p>
               </div>
@@ -773,7 +779,7 @@ export async function mount(element, context) {
               <a class="btn btn--primary" href="${exitHref}" data-exit>${backLabel(exitRoute)}</a>
               ${api.isSignedIn() ? html`<a class="btn" href="${links.hub()}">Open the Data Hub</a>` : html`<a class="btn" href="${links.signup('/hub')}">Create a free account</a>`}
               ${wholePaper ? paperReportLink() : ''}
-              ${!resultSaveFailed && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
+              ${!resultSaveFailed && canRetry && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
             </div>
             ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Temporary guest result; create an account to save it across your devices.'}</p>`}
           </div>
@@ -849,7 +855,7 @@ export async function mount(element, context) {
                       ${anyMarked ? html`<span class="review-card__marks">${sum(marks, (mark) => mark || 0)}/${item.entry.marks}</span>` : html`<span class="small muted">Not marked</span>`}
                     </summary>
                     <div class="stack" style="padding-top:12px">
-                      ${linkedIntro(item.entry)}
+                      ${linkedIntro(item.entry)}${reportProblemLink(subject, bundle.papersById.get(item.entry.paper_id), item.entry)}
                       ${item.questions.map((part, index) => html`<section class="stack stack--sm qgroup__part">
                         <h3 class="field__label">Part ${linkedPartLabel(part, item.entry)} · ${marks[index] ?? 'Unmarked'}/${part.marks}</h3>
                         ${linkedPartBody(part)} ${answerBlock(part)}
@@ -871,7 +877,7 @@ export async function mount(element, context) {
                     ${marks == null ? html`<span class="small muted">Not marked</span>` : html`<span class="rag-dot" data-rag="${ragFor(share)}"></span><span class="review-card__marks">${marks}/${question.marks}</span>`}
                   </summary>
                   <div class="stack" style="padding-top:12px">
-                    ${questionBody(question)} ${answerBlock(question)}
+                    ${questionBody(question)}${reportProblemLink(subject, bundle.papersById.get(question.paper_id), question)} ${answerBlock(question)}
                     <div><p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}</div>
                     ${items[itemIndexOf.get(question.question_id)].questions.length === 1 ? markingReport(question) : ''}
                   </div>
@@ -1098,6 +1104,7 @@ export async function mount(element, context) {
   });
 
   on(element, 'click', '[data-restart]', async () => {
+    if (!canRetry) return toast('This paper is only partly available. Your existing attempt and review are kept.', { type: 'info' });
     const proceed = await confirmDialog({
       title: 'Restart this attempt?',
       message: 'Your typed answers, flags and marks in this attempt are cleared and the clock goes back to the start. Nothing from it is recorded.',
@@ -1140,6 +1147,7 @@ export async function mount(element, context) {
   });
 
   on(element, 'click', '[data-retry]', async () => {
+    if (!canRetry) return;
     const retry = retrySession(session);
     await api.saveSession(retry, { silent: true });
     context.navigate(routeOf(links.session(retry.session_id)), { replace: true });

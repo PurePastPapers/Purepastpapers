@@ -3,6 +3,7 @@
 
 import { DISTINCT_WORKS, paperWorkChoicesValid } from '../engine/paper-choice.js';
 import { officialResourceUrl } from '../engine/question-resources.js';
+import { boundaryIssues } from '../engine/grades.js';
 
 export const SOURCE_TYPE_VALUES = ['real_past_paper', 'ai_past_paper', 'ai_spec_question', 'predicted_paper'];
 export const PAPER_TYPE_VALUES = ['real_past_paper', 'ai_past_paper', 'predicted_paper', 'user_custom_test'];
@@ -156,6 +157,7 @@ export function validatePaper(paper, { questionsById, subjectId }) {
   if (ids.length && marks !== paper.total_marks) {
     warning(`question marks add up to ${marks}, but total_marks is ${paper.total_marks} (fine while a paper is only partly extracted).`);
   }
+  for (const problem of boundaryIssues(paper)) (problem.level === 'error' ? error : warning)(problem.message);
   return issues;
 }
 

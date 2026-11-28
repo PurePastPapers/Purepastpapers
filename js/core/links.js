@@ -20,6 +20,7 @@ export const links = {
   papers: (subjectId = null, paperType = 'real_past_paper', tier = null) => `#${PAPER_LISTS[paperType] || '/papers'}${query({ subject: subjectId, tier })}`,
   paper: (subjectId, paperId) => `#/paper/${enc(subjectId)}/${enc(paperId)}`,
   practice: (params) => `#/practice${query(params)}`,
+  mistakes: (subjectId, tier = null) => `#/practice${query({ subject: subjectId, mode: 'individual', tier, mistakes: 1 })}`,
   exportedTests: (params) => `#/practice/exported${query(params)}`,
   exportedTest: (paperId, params) => `#/practice/exported/${enc(paperId)}${query(params)}`,
   session: (sessionId) => `#/session/${enc(sessionId)}`,

@@ -7,6 +7,7 @@ import { demoReportFor } from '../demo-reports.js';
 import { getBundle } from '../../data/content-repository.js';
 import { questionTier } from '../../engine/tiers.js';
 import { addSubject } from '../enrol.js';
+import { reportProblemLink } from '../question-report.js';
 import { icon } from '../icons.js';
 import { markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { scStyle, tintPage } from '../subject-colours.js';
@@ -71,7 +72,7 @@ export async function mount(element, subjectId) {
         ${marksPill(question.marks)}
       </header>
       <div data-zoom-src="${ref}">
-        <div class="starter-practice__question" data-zoom-body>${questionBody(question)}</div>
+        <div class="starter-practice__question" data-zoom-body>${questionBody(question)}${reportProblemLink(subject, paper, question)}</div>
         <div class="starter-practice__actions">
           <button type="button" class="btn btn--primary" data-starter-scheme aria-expanded="false" aria-controls="starter-scheme">${icon('eye', { size: 16 })} Show mark scheme</button>
           <button type="button" class="btn" data-starter-report aria-expanded="false" aria-controls="starter-report">${icon('book', { size: 16 })} Examiner’s report</button>

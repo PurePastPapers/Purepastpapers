@@ -17,6 +17,8 @@ import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { reportProblemLink } from '../question-report.js';
+import { extraTimeControl } from '../extra-time.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -94,6 +96,7 @@ const defaults = () => ({
   sampleMode: 'all',
   page: 1,
   minutes: DEFAULT_TEST_MINUTES,
+  extraTimePercent: 0,
   difficulty: 'mixed',
   preferUnseen: true,
   prioritiseWeak: false,
@@ -246,7 +249,8 @@ export async function mount(element, context) {
   };
 
   // ── state (kept for the browser tab, so filters survive opening a question and coming back) ──
-  const storageKey = `${APP.storageNamespace}:practice:${user?.user_id || 'guest'}:${subjectId}`;
+  const mistakesRoute = context.query.mistakes === '1';
+  const storageKey = `${APP.storageNamespace}:practice:${user?.user_id || 'guest'}:${subjectId}${mistakesRoute ? ':mistakes' : ''}`;
   let state = { ...defaults(), mode };
   const storage = user ? localStorage : sessionStorage;
   try {
@@ -258,6 +262,7 @@ export async function mount(element, context) {
   } catch {
     /* start from defaults */
   }
+  if (mistakesRoute) state = { ...state, ...defaults(), mode, markStatuses: ['lost'], learnedOnly: false };
   let moduleScopeChanged = false;
   if (bundle.scope) {
     const moduleScopeKey = JSON.stringify([...bundle.scope.modules].map(([level, modules]) => [level, [...modules].sort()]));
@@ -420,9 +425,9 @@ export async function mount(element, context) {
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
   const emptyBank = () => emptyState({
     iconName: 'file',
-    title: 'No practice questions available yet',
-    text: bundle.papers.length ? 'You can still browse the full past papers for this subject.' : 'There are no past papers listed for this subject yet.',
-    action: bundle.papers.length ? html`<a class="btn btn--primary" href="${links.papers(subjectId, 'real_past_paper', viewTier)}">Browse past papers</a>` : '',
+    title: 'No questions in this selection',
+    text: 'This bank has questions, but none match the selected tier, modules or science. Change the selection or use the official papers.',
+    action: bundle.papers.some(paper => paper.paper_type === 'real_past_paper') ? html`<a class="btn btn--primary" href="${links.papers(subjectId, 'real_past_paper', viewTier)}">Browse past papers</a>` : '',
   });
   const representedParents = new Set(pool.map((question) => question.parent_question_id).filter(Boolean));
   const suppressedParents = bundle.questions.filter((question) => !question.part_label && representedParents.has(question.question_id) && question.include_in_custom_pool !== false && enabledSourceTypes().includes(question.source_type)).length;
@@ -979,6 +984,7 @@ export async function mount(element, context) {
       <fieldset class="card ruled builder__card tilt-3">
         <i class="tape tape--c" aria-hidden="true"></i>
         <legend class="builder__title">Length</legend>
+        ${extraTimeControl(state.extraTimePercent)}
         <p class="hand builder__note">roughly how long you have</p>
         <div class="chips">
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
@@ -1224,6 +1230,7 @@ export async function mount(element, context) {
             <div class="row row--tight">
               <button type="button" class="btn btn--sm ${schemeOpen ? '' : 'btn--primary'}" data-scheme="${question.question_id}" aria-expanded="${schemeOpen}">${schemeOpen ? html`${icon('chevronLeft', { size: 15 })} Back to question` : html`${icon('eye', { size: 15 })} Show mark scheme`}</button>
               ${reportButton(qid, paper)}
+              ${reportProblemLink(subject, paper, question)}
               <button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>
               ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, question.paper_id)}">View full paper</a>` : ''}
             </div>
@@ -1296,6 +1303,7 @@ export async function mount(element, context) {
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme' : ''}" data-zoom-src="${schemeOpen ? 'Mark scheme' : 'Part'} ${label(part)} · ${ref}">
                   <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${schemeOpen ? html`${icon('eye', { size: 14 })} Mark scheme ${label(part)}` : html`Part ${label(part)}`}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length && !schemeOpen ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton(schemeOpen ? 'mark scheme' : 'question')}</div>
                   ${schemeOpen ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
+                  ${reportProblemLink(subject, paper, part)}
                 </div>
                 <div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
@@ -1576,6 +1584,7 @@ export async function mount(element, context) {
     element,
     html`${head(subject.subject)}
       ${!user ? html`<p><a class="btn btn--sm" href="${links.subjects({ browse: 1, subject: subjectId, mode, tier: state.tier || (linkedBothTiers ? 'both' : null) })}">Choose another subject</a></p>` : ''}
+      ${mistakesRoute ? banner('Redo my mistakes: questions where your latest marked attempt lost at least one mark. Corrected retakes leave this list.') : ''}
       ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
@@ -1744,6 +1753,7 @@ export async function mount(element, context) {
     update({ keepControls: true });
     $('[data-output]', element)?.scrollIntoView({ block: 'start' });
   });
+  on(element, 'change', '[data-extra-time]', (event, input) => { state.extraTimePercent = Number(input.value); save(); });
   on(element, 'click', '[data-minutes]', (event, button) => change(() => (state.minutes = Number(button.dataset.minutes))));
   on(
     element,
@@ -2269,6 +2279,7 @@ export async function mount(element, context) {
       paper_id: paper.paper_id,
       paper_type: 'user_custom_test',
       time_limit_minutes: minutes,
+      extra_time_percent: state.extraTimePercent,
       timer: 'countdown',
       mark_mode: 'end',
       total_marks: paper.total_marks,

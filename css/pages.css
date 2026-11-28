@@ -2361,3 +2361,19 @@ input[type='checkbox']:not([role='switch']):disabled {
     font-size: 15px;
   }
 }
+
+/* Keep official resources ahead of the question list in mobile reading and tab order. */
+.paper-layout > .paper-resources { grid-column: 2; grid-row: 1; }
+.paper-layout > .paper-qs { grid-column: 1; grid-row: 1; }
+.paper-questions li { grid-template-columns: minmax(44px, max-content) minmax(0, 1fr) auto; }
+.paper-questions__num--part { white-space: nowrap; overflow-wrap: normal; }
+.extra-time { max-width: 22rem; margin-block: 1rem; }
+@media (max-width: 900px) {
+  .paper-layout > .paper-resources, .paper-layout > .paper-qs { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .paper-questions li { grid-template-columns: max-content minmax(0, 1fr); }
+  .paper-questions li > .row { grid-column: 2; flex-wrap: wrap; }
+}
+.attempt-list__grade { min-width: 0; }
+.attempt-list__grade > .small { display: block; max-width: 14rem; }

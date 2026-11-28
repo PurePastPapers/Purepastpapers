@@ -9,6 +9,7 @@ import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js
 import * as api from '../../data/api.js';
 import { paperSummaries, ragFor } from '../../engine/analytics.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
+import { gradeLabel } from '../grade-label.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
 import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
@@ -121,7 +122,7 @@ export async function mount(element, context) {
       <div class="paper-card__foot">
         ${status === 'done'
           ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${summary.best.grade && subject.grade_policy !== 'raw_marks_only'
-                ? html`<span class="grade-stamp" data-rag="${ragFor(summary.best.percentage)}" title="Indicative grade">${summary.best.grade}</span>`
+                ? html`<span class="grade-stamp" data-rag="${ragFor(summary.best.percentage)}" title="${gradeLabel(summary.best)}">${summary.best.grade}</span>`
                 : ragBadge(ragFor(summary.best.percentage), null, { label: false })}</span>
               <a class="btn btn--sm" href="${paperHref(paper)}">Review</a>`
           : status === 'progress'

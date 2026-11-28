@@ -4,6 +4,9 @@
 import { DIFFICULTIES, GRADE_SCHEMES, RAG } from '../config/app.config.js';
 import { localDayKey, percent, startOfDay, startOfWeek } from '../core/utils.js';
 
+// Board-backed grades live in engine/grades.js; re-exported so callers import one module.
+export { BOUNDARY_KINDS, GRADE_BASIS, boundaryMarks, paperGrade, rawBoundaryTable } from './grades.js';
+
 const DAY_MS = 86_400_000;
 
 export const scoreOf = (attempt) => percent(attempt.marks_awarded, attempt.max_marks);
@@ -147,7 +150,10 @@ export function gradeFor(percentage, schemeKey, boundaries = null, gradePolicy =
 
 /** Whether the indexed questions cover the complete printed mark total. */
 export function isCompletePaper(paper) {
-  if (!paper || paper.coverage_status === 'partial') return false;
+  if (!paper || paper.resources_only || paper.coverage_status === 'partial') return false;
+  // Exclusions require explicit choice-aware coverage evidence before offering a full sitting.
+  if (paper.excluded_questions?.length && !(paper.coverage_status === 'complete'
+    && Number.isFinite(paper.available_marks) && paper.available_marks >= paper.total_marks)) return false;
   return !(Number.isFinite(paper.available_marks) && Number.isFinite(paper.total_marks) && paper.available_marks < paper.total_marks);
 }
 

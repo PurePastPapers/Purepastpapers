@@ -9,17 +9,21 @@ import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { loadReportIndex, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
-import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
+import { isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
 import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { testEntries, testPool } from '../../engine/practice-modes.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
+import { extraTimeControl } from '../extra-time.js';
+import { boundaryMarks, paperGrade } from '../../engine/grades.js';
+import { gradeLabel } from '../grade-label.js';
 import { paperDisplayTitle } from '../paper-title.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
 import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
-import { startSingle } from '../student.js';
+import { practicePool, startSingle } from '../student.js';
 import { targetGrade } from '../subject-colours.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, openModal, pageHead, sourceBadge, toast } from '../ui.js';
 
@@ -36,7 +40,9 @@ export async function mount(element, context) {
   const learned = api.learnedSet();
   const latest = latestByQuestion(progress.question_attempts);
   const questions = paper.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
-  const practiceQuestions = collapseLinked(questions, bundle.questionsById);
+  const eligiblePool = testPool(practicePool(bundle), bundle.papersById);
+  const eligibleIds = new Set(eligiblePool.map(question => question.question_id));
+  const practiceQuestions = testEntries(questions.filter(question => eligibleIds.has(question.question_id)), eligiblePool, bundle.questionsById);
   const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
@@ -45,11 +51,9 @@ export async function mount(element, context) {
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
   const target = targetGrade(subject);
-  const schemeBands = subject.grade_policy === 'raw_marks_only' ? [] : GRADE_SCHEMES[subject.grade_scheme]?.bands || [];
-  const bounds = paper.grade_boundaries?.length
-    ? [...paper.grade_boundaries].sort((a, b) => b.min_percentage - a.min_percentage).map((b) => [b.grade, b.min_percentage])
-    : schemeBands;
-  const officialBounds = Boolean(paper.grade_boundaries?.length);
+  const boundaryView = boundaryMarks(paper, subject);
+  const bounds = boundaryView.rows;
+  const officialBounds = ['board', 'board_notional'].includes(boundaryView.basis);
   const SHOW_FIRST = 7;
   let showAll = false;
 
@@ -68,7 +72,7 @@ export async function mount(element, context) {
                   <span>${fmtDate(attempt.timestamp)}</span>
                   <b class="attempt-list__score">${attempt.marks_awarded}/${attempt.max_marks}</b>
                   <span class="rag-dot" data-rag="${ragFor(attempt.percentage)}" title="${fmtPercent(attempt.percentage)}"></span>
-                  ${showGrade ? html`<span class="grade-stamp grade-stamp--sm" data-band="${band || ''}" title="${band ? TARGET_BANDS[band].label : `Grade ${attempt.grade}`}">${attempt.grade}</span>` : html`<span></span>`}
+                  ${showGrade ? html`<span class="attempt-list__grade"><span class="grade-stamp grade-stamp--sm" data-band="${band || ''}" title="${gradeLabel(attempt)}${band ? ` · ${TARGET_BANDS[band].label}` : ''}">${attempt.grade}</span><span class="small muted">${gradeLabel(attempt)}</span></span>` : html`<span></span>`}
                   <span class="attempt-list__act">
                     ${session ? html`<a class="btn btn--sm" href="${links.session(attempt.session_id)}">Review</a>` : html`<span class="muted small">${attempt.session_kind === 'logged' ? 'logged' : ''}</span>`}
                     <button type="button" class="btn btn--sm btn--ghost btn--icon" data-delete-attempt="${index}" aria-label="Delete the attempt from ${fmtDate(attempt.timestamp)}">${icon('trash', { size: 15 })}</button>
@@ -76,7 +80,7 @@ export async function mount(element, context) {
                 </li>`;
               })}
             </ul>
-            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : subject.grade_policy === 'raw_marks_only' ? 'This qualification’s available sample papers are tracked by raw marks; grade boundaries are not available.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
+            <p class="small muted">Each saved grade keeps its original basis. Notional component grades describe this component, not the overall qualification.</p>`
         : html`<div class="empty-doodle">${doodle('blankPaper')}<div>
               <p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>
               <p class="hand empty-doodle__note">your first go will show up here</p>
@@ -135,39 +139,18 @@ export async function mount(element, context) {
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
           : paper.resources_only ? '' : html`${incomplete ? '' : html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${time})</button>
               <button type="button" class="btn" data-start="untimed">Sit untimed</button>`}
-              <button type="button" class="btn" data-log>Log a score</button>`,
+              <button type="button" class="btn" data-log>Log external score</button>`,
       })}
       <p class="row row--tight paper-facts">
         <span class="tag">${groupDot(subject)} ${paper.level || subject.level} ${subject.subject}</span>
         ${sourceBadge(paper)}
         <span class="muted">${facts}</span>
       </p>
+      ${!openSession && !paper.resources_only && !incomplete ? extraTimeControl() : ''}
       ${paper.duration_note ? html`<p class="small muted">${paper.duration_note}</p>` : ''}
       ${paper.is_sample ? banner(paper.sample_note || 'Demo content.', { type: 'demo' }) : ''}
       <div class="split paper-layout">
-        <section class="card ruled tilt-1 paper-qs">
-          <i class="tape tape--c" aria-hidden="true"></i>
-          <div class="section-title">
-            <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
-            ${practiceQuestions.length ? html`<span class="hand">choose a question to practise</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
-          </div>
-          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source; a timed sitting is unavailable.`, { type: 'warn' }) : ''}
-          ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
-          ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
-          ${questions.length
-            ? html`${locked.length
-                  ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
-                  : ''}
-                <div data-questions>${questionRows()}</div>`
-            : paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : paper.component_of ? html`<div class="empty paper-qs__whole">
-                <h3 class="empty__title">Practise this component from the PDF</h3>
-                <p class="empty__text">Open the question paper, then log your score for this component. Individual questions will appear here once they are available in Practice.</p>
-              </div>` : html`<div class="empty paper-qs__whole">
-                <h3 class="empty__title">Sat as a whole paper</h3>
-                <p class="empty__text">This paper’s questions have not been split out yet, so you sit it from the PDF and score it as one total. Once its questions are added they appear here with topic tags and feed Practice.</p>
-              </div>`}
-        </section>
-        <aside class="stack">
+        <aside class="stack paper-resources">
           <section class="card ruled tilt-3">
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">${paper.resources_only ? 'Official links' : 'Get the paper'}</h2>
@@ -176,7 +159,7 @@ export async function mount(element, context) {
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
-                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official examiner’s report (PDF)</a>` : ''}
+                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">${icon('file')} Official examiner’s report (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}
                 </div>`
               : questions.length
@@ -189,17 +172,41 @@ export async function mount(element, context) {
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
                       : ''}`}
           ${bounds.length && !paper.resources_only
-              ? html`<p class="field__label" style="margin-top:20px">${officialBounds ? `Grade boundaries${paper.year ? ` · ${paper.series} ${paper.year}` : ''}` : 'Indicative grade boundaries'}</p>
+              ? html`<p class="field__label" style="margin-top:20px">${boundaryView.notional ? 'Board-published notional component boundaries' : officialBounds ? 'Board-published component boundaries' : boundaryView.basis === 'legacy_percentage' ? 'Legacy percentage boundaries' : 'Indicative grade boundaries'}</p>
                   <div class="boundaries">
-                    ${bounds.map(([grade, minimum]) => html`<span>${grade}<b>${Math.ceil((minimum / 100) * paper.total_marks)}</b></span>`)}
+                    ${bounds.map(({grade, raw_mark}) => html`<span>${grade}<b>${raw_mark}</b></span>`)}
                   </div>
                   <p class="small muted" style="margin-top:8px">
-                    Out of ${paper.total_marks}. ${officialBounds ? `From ${subject.board}, used for your grade on this paper.` : 'Typical boundaries for the level, not this paper’s official ones.'}
+                    Out of ${paper.total_marks}. ${boundaryView.notional ? 'Published by the board for this component; not an overall qualification grade.' : officialBounds ? 'Published by the board for this exact component and series.' : boundaryView.basis === 'legacy_percentage' ? 'Converted from older percentage rows; source provenance is not verified.' : 'Typical boundaries for the level; indicative only.'}
+                    ${boundaryView.source?.url && isSafeUrl(boundaryView.source.url) ? html`<a href="${boundaryView.source.url}" target="_blank" rel="noopener">Boundary source</a>` : ''}
                   </p>`
               : ''}
           </section>
           ${paper.resources_only && !paperHistory(progress.paper_attempts).some(attempt => attempt.paper_id === paper.paper_id) ? '' : html`<div data-attempts>${attemptsCard()}</div>`}
         </aside>
+        <section class="card ruled tilt-1 paper-qs">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          <div class="section-title">
+            <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
+            ${practiceQuestions.length ? html`<span class="hand">choose a question to practise</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
+          </div>
+          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source; a full sitting is unavailable because some required questions or materials are missing. Use the official resources for the complete paper.`, { type: 'warn' }) : ''}
+          ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
+          ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
+          ${practiceQuestions.length
+            ? html`${locked.length
+                  ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
+                  : ''}
+                <div data-questions>${questionRows()}</div>`
+            : paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : paper.component_of ? html`<div class="empty paper-qs__whole">
+                <h3 class="empty__title">Practise this component from the PDF</h3>
+                <p class="empty__text">Open the question paper, then log your score for this component. Individual questions will appear here once they are available in Practice.</p>
+              </div>` : html`<div class="empty paper-qs__whole">
+                <h3 class="empty__title">Sat as a whole paper</h3>
+                <p class="empty__text">This paper’s questions have not been split out yet, so you sit it from the PDF and score it as one total. Once its questions are added they appear here with topic tags and feed Practice.</p>
+              </div>`}
+        </section>
+
       </div>`,
   );
 
@@ -260,7 +267,7 @@ export async function mount(element, context) {
   }
 
   async function start(timed) {
-    if (!isCompletePaper(paper)) return;
+    if (paper.resources_only || !isCompletePaper(paper)) return;
     const selection = await chooseQuestions();
     if (!selection) return;
     const questionIds = paperSessionQuestionIds(paper, selection, bundle.questionsById);
@@ -277,6 +284,7 @@ export async function mount(element, context) {
       paper_id: paper.paper_id,
       paper_type: paper.paper_type,
       time_limit_minutes: timed ? paper.duration_minutes : null,
+      extra_time_percent: Number($('[data-extra-time]', element)?.value || 0),
       timer: timed ? 'countdown' : 'off',
       mark_mode: 'end',
       total_marks: paper.total_marks,
@@ -324,7 +332,7 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-log]', async () => {
     const entry = await openModal({
-      title: 'Log a score',
+      title: 'Log a score from the complete paper',
       body: html`<div class="stack">
         <p class="muted">${api.isSignedIn() ? 'Already sat this paper on paper? Record your mark to add it to your Data Hub.' : 'Already sat this paper on paper? Record your mark temporarily, then create a free account to save it across your devices.'}</p>
         <label class="field">
@@ -364,7 +372,10 @@ export async function mount(element, context) {
       subject_id: subject.subject_id,
       title: paper.title,
       session_kind: 'logged',
-      grade: gradeFor(percentage, subject.grade_scheme, paper.grade_boundaries, subject.grade_policy),
+      ...(() => {
+        const result = paperGrade({ paper, subject, awarded: entry.marks, max: paper.total_marks, fullPaper: true });
+        return { grade: result.grade, grade_basis: result.basis, grade_source: result.source, grade_notional: result.notional };
+      })(),
     });
     setHtml($('[data-attempts]', element), attemptsCard());
     toast(`${api.isSignedIn() ? 'Saved' : 'Recorded temporarily'}: ${entry.marks}/${paper.total_marks} (${fmtPercent(percentage)}).`, { type: 'success' });
