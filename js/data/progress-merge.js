@@ -1,11 +1,23 @@
 // Merge a local edit against the snapshot it was based on and the latest server copy.
 // Missing entries are meaningful deletions; unchanged stale entries never resurrect them.
-const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// JSONB does not preserve object property order. Array order remains meaningful.
+const equal = (a, b) => {
+  if (Object.is(a, b)) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((value, i) => equal(value, b[i]));
+  }
+  const left = Object.keys(a), right = Object.keys(b);
+  return left.length === right.length && left.every(key => Object.hasOwn(b, key) && equal(a[key], b[key]));
+};
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const clone = value => value === undefined ? undefined : structuredClone(value);
+const canonical = value => JSON.stringify(value, (_key, item) => isObject(item)
+  ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 const keys = {
   question_attempts: e => e.attempt_id || `att_${e.question_id}_${e.timestamp}`,
   saved_answers: e => e.attempt_id || `att_${e.question_id}_${e.timestamp}`,
-  paper_attempts: e => e.attempt_id || (e.session_id && `session:${e.session_id}`) || `legacy:${JSON.stringify(e)}`,
+  paper_attempts: e => e.attempt_id || (e.session_id && `session:${e.session_id}`) || `legacy:${canonical(e)}`,
   sessions: e => e.session_id,
   custom_tests: e => e.paper_id,
 };
@@ -45,7 +57,8 @@ export function mergeProgressDocuments(base = {}, local = {}, remote = {}) {
     }
     // A single attempt or session is an atomic edit: don't silently choose between
     // competing changes. Preferences can merge independently by key.
-    if (path === '' || path === 'preferences') {
+    if (path === '' || (path === 'preferences' || path.startsWith('preferences.'))
+      && [b, l, r].every(value => value === undefined || isObject(value))) {
       const out = {};
       for (const key of new Set([...Object.keys(b || {}), ...Object.keys(l || {}), ...Object.keys(r || {})])) {
         const value = merge(b?.[key], l?.[key], r?.[key], path ? `${path}.${key}` : key);

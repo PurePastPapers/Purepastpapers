@@ -44,3 +44,37 @@ test('conflicting legacy IDs are rejected before any entries can be discarded', 
   const missing = doc(); missing.sessions.push({ status:'started' });
   assert.throws(() => merge(missing, missing, missing), /no stable ID/);
 });
+
+test('JSONB object key reordering does not turn a sequential mark edit into a conflict', () => {
+  const base = doc();
+  base.question_attempts.push({attempt_id:'a', question_id:'q', marks_awarded:1, max_marks:2, timestamp:'t'});
+  const local = copy(base); local.question_attempts[0].marks_awarded = 2;
+  const remote = copy(base);
+  remote.question_attempts[0] = {timestamp:'t', max_marks:2, marks_awarded:1, question_id:'q', attempt_id:'a'};
+  assert.equal(merge(base, local, remote).question_attempts[0].marks_awarded, 2);
+});
+
+test('independent nested preference edits merge and competing edits are detected', () => {
+  const base = doc(); base.preferences.subjectColours = {maths:'blue', physics:'red'};
+  const local = copy(base), remote = copy(base);
+  local.preferences.subjectColours.maths = 'green';
+  remote.preferences.subjectColours.physics = 'yellow';
+  remote.preferences.targetGrades = {maths:'A'};
+  assert.deepEqual(merge(base, local, remote).preferences, {
+    subjectColours: {maths:'green', physics:'yellow'}, targetGrades: {maths:'A'},
+  });
+  remote.preferences.subjectColours.maths = 'orange';
+  assert.throws(() => merge(base, local, remote), /another device/);
+});
+
+test('legacy paper attempts have the same identity after JSONB reorders keys', () => {
+  const base = doc();
+  base.paper_attempts.push({paper_id:'p', timestamp:'t', marks_awarded:3, details:{b:2, a:1}});
+  const local = copy(base); local.paper_attempts.push({attempt_id:'new', paper_id:'p', marks_awarded:4});
+  const remote = copy(base);
+  remote.paper_attempts[0] = {details:{a:1, b:2}, marks_awarded:3, timestamp:'t', paper_id:'p'};
+  remote.preferences.timer = true;
+  const result = merge(base, local, remote);
+  assert.equal(result.paper_attempts.length, 2);
+  assert.equal(result.preferences.timer, true);
+});

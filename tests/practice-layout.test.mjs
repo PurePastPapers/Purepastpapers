@@ -2,27 +2,23 @@
 // on Find questions, and the pinned actions on a single question. Needs Playwright with a
 // Chromium browser; the test is skipped where that is not installed.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 const skip = chromium ? false : 'Playwright is not installed';
-const PORT = 5600 + Math.floor(Math.random() * 300);
-const BASE = `http://localhost:${PORT}/`;
+let BASE;
 const SUBJECT = 'EDX_ALEVEL_PHYS_9PH0';
 let server;
 let browser;
 
 before(async () => {
   if (skip) return;
-  server = spawn(process.execPath, [fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(PORT)], { stdio: 'ignore' });
-  for (let i = 0; i < 50; i++) {
-    try { if ((await fetch(BASE)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  const started = await startTestServer();
+  server = started.server;
+  BASE = `${started.base}/`;
   browser = await chromium.launch();
 });
 after(async () => {

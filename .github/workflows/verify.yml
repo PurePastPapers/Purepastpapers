@@ -27,5 +27,7 @@ jobs:
       # Playwright is a pinned development dependency; the published site stays buildless.
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
+      - name: Handwriting browser regressions in isolation
+        run: node --test tests/ink-repository.test.mjs
       - run: npm test
       - run: npm run validate
