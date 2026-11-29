@@ -408,8 +408,10 @@ export async function mount(element, context) {
     return true;
   }
 
+  const sameAiState = (questionId, state) => element.isConnected && aiMarking.get(questionId) === state;
+
   async function aiStateIsCurrent(question, state, capture) {
-    if (state.token !== capture.token || state.source !== capture.source || session.session_id !== capture.sessionId
+    if (!sameAiState(question.question_id, state) || state.token !== capture.token || state.source !== capture.source || session.session_id !== capture.sessionId
       || api.cloudAccountId() !== capture.accountId || aiAttempt(question) !== capture.attemptId) return false;
     if (capture.source === 'typed') {
       const answer = session.answers[question.question_id] || '';
@@ -428,12 +430,13 @@ export async function mount(element, context) {
     if (state.source && source !== state.source) return toast('Choose an answer to mark again.', { type: 'info' });
     state.pending = true;
     if (source === 'typed' && !(await confirmAiPrivacy(state))) { state.pending = false; return; }
+    if (!sameAiState(questionId, state)) return;
     const accountId = api.cloudAccountId();
     const sessionId = session.session_id;
     const token = ++state.token;
     state.accountId = accountId;
     state.source = source;
-    state.phase = source === 'ink' ? 'requesting' : 'requesting';
+    state.phase = 'requesting';
     delete state.message;
     refreshAiPanel(questionId);
     try {
@@ -443,19 +446,25 @@ export async function mount(element, context) {
         if (answerText.length > 6000) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttempt(question);
         const revision = await hashRevision(answerText);
+        if (!sameAiState(questionId, state) || state.token !== token) return;
         const capture = { token, source, accountId, sessionId, attemptId, revision, answerText };
-        const result = await requestAiMarking({ action: 'score', questionId: aiPart(question), attemptId, revision, answerText });
-        if (!await aiStateIsCurrent(question, state, capture)) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
+        const result = await requestAiMarking({
+          action: 'score', questionId: aiPart(question), attemptId, revision: `${session.started_at}:${revision}`, answerText,
+        });
+        const current = await aiStateIsCurrent(question, state, capture);
+        if (!sameAiState(questionId, state)) return;
+        if (!current) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
         state.capture = capture;
         applyMarkingResult(question, state, result);
       } else {
         const snapshot = await ink.snapshot(questionId);
+        if (!sameAiState(questionId, state)) return;
         if (state.token !== token || api.cloudAccountId() !== accountId || session.session_id !== sessionId || !await ink.isCurrent(snapshot)) {
           return invalidateAi(questionId, 'Your handwriting changed. Request a new suggestion.');
         }
         state.snapshot = snapshot;
         state.attemptId = snapshot.attemptId;
-        state.revision = String(snapshot.revision);
+        state.revision = `${session.started_at}:${snapshot.revision}`;
         state.phase = 'confirm-image';
         state.pending = false;
         refreshAiPanel(questionId);
@@ -476,14 +485,18 @@ export async function mount(element, context) {
     if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
     state.pending = true;
     if (!(await confirmAiPrivacy(state))) { state.pending = false; return; }
+    if (!sameAiState(questionId, state)) return;
     const accountId = api.cloudAccountId();
     const token = ++state.token;
     const snapshot = state.snapshot;
-    if (state.accountId !== accountId || !await ink.isCurrent(snapshot)) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
+    const snapshotCurrent = await ink.isCurrent(snapshot);
+    if (!sameAiState(questionId, state)) return;
+    if (state.accountId !== accountId || !snapshotCurrent) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
     state.phase = 'transcribing';
     refreshAiPanel(questionId);
     try {
       const result = await requestAiMarking({ action: 'transcribe', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision, image: snapshot.image });
+      if (!sameAiState(questionId, state)) return;
       if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
         return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
       }
@@ -516,7 +529,9 @@ export async function mount(element, context) {
     const token = ++state.token;
     state.pending = true;
     const snapshot = state.snapshot;
-    if (!await ink.isCurrent(snapshot) || accountId !== api.cloudAccountId()) return invalidateAi(questionId, 'Your handwriting changed. Request a new transcription.');
+    const snapshotCurrent = await ink.isCurrent(snapshot);
+    if (!sameAiState(questionId, state)) return;
+    if (!snapshotCurrent || accountId !== api.cloudAccountId()) return invalidateAi(questionId, 'Your handwriting changed. Request a new transcription.');
     state.phase = 'scoring';
     refreshAiPanel(questionId);
     try {
@@ -524,6 +539,7 @@ export async function mount(element, context) {
         action: 'score', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision,
         answerText, transcriptionId: state.transcription.transcriptionId, image: snapshot.image,
       });
+      if (!sameAiState(questionId, state)) return;
       if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
         return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
       }
@@ -580,7 +596,9 @@ export async function mount(element, context) {
     const capture = state.capture;
     if (!capture) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
     if (state.source === 'ink' && state.transcriptRevision !== await hashRevision(String(state.transcript || ''))) return invalidateAi(questionId, 'The transcription changed. Request a new suggestion.');
-    if (!await aiStateIsCurrent(question, state, capture)) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
+    const current = await aiStateIsCurrent(question, state, capture);
+    if (!sameAiState(questionId, state)) return;
+    if (!current) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
     const previous = session.marks[questionId];
     const previousProvenance = session.mark_provenance?.[questionId];
     const accepted = state.suggestion.marks;
@@ -1585,11 +1603,14 @@ export async function mount(element, context) {
       confirmLabel: 'Restart',
     });
     if (!proceed) return;
+    for (const state of aiMarking.values()) state.token++;
+    aiMarking.clear();
     await ink.clearAll();
     Object.assign(session, {
       answers: {},
       flagged: {},
       marks: {},
+      mark_provenance: {},
       revealed: {},
       current_index: 0,
       status: 'in_progress',
@@ -1648,6 +1669,7 @@ export async function mount(element, context) {
     document.removeEventListener('visibilitychange', saveOnHide);
     window.removeEventListener('pagehide', pauseOnLeave);
     offAiAuth();
+    aiMarking.clear();
     ink.destroy();
     // Skip if it was deleted, or the student signed out (it then belongs to another progress record).
     if (removed || !api.getSession(session.session_id)) return;
