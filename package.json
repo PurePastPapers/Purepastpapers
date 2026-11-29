@@ -8,8 +8,7 @@
     "start": "node tools/serve.mjs",
     "seed": "node tools/seed/build.mjs",
     "validate": "node tools/validate-data.mjs",
-    "test": "node --test \"tests/**/*.test.mjs\"",
-    "study:daily": "NODE_USE_ENV_PROXY=1 node tools/study-summary/daily.mjs"
+    "test": "node --test \"tests/**/*.test.mjs\""
   },
   "engines": {
     "node": ">=18"
