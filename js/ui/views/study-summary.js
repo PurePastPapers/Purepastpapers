@@ -7,7 +7,7 @@ import { privateStudySummary } from '../../data/study-summary.js';
 import { hasValidMark } from '../../engine/analytics.js';
 import { levelLabel } from '../../engine/module-routes.js';
 import {
-  activitySummary, lastPractised, lostMarks, questionLookup, specPointScores, studyDay, studyRange, topicScores,
+  activitySummary, lastPractised, lostMarks, questionLookup, specPointScores, studyDay, studyRange, summaryText, topicScores,
 } from '../../engine/study-summary.js';
 import { questionRef } from '../question-view.js';
 import { fmtPercent } from '../ui.js';
@@ -30,6 +30,25 @@ let subjectFilter = '';
 function unavailable() {
   setHtml(root, html`<p role="status">Study summary unavailable.</p>
     ${authOwner ? '' : html`<p><a class="btn" href="${links.login('/hub/study-summary')}">Go to PPP sign-in</a></p>`}`);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    area.remove();
+    return copied;
+  }
 }
 
 function section(title, content) {
@@ -137,7 +156,13 @@ function render(summary, data, year) {
       <label class="field"><span class="field__label">To</span><input class="input" type="date" name="to" required value="${summary.to}" max="${studyDay(summary.asOf)}"></label>
       <button class="btn btn--primary" type="submit">Apply</button>
     </div>
-  </form>`;
+  </form>
+  <div class="stack">
+    <p class="row row--tight"><button class="btn btn--primary" type="button" data-copy-all>Copy everything for Claude</button>
+      <span class="small" role="status" aria-live="polite" data-copy-status></span></p>
+    <p class="small muted">Copies every row of every table below for the chosen dates and subject, including rows on later pages, as plain text to paste into Claude.</p>
+    <textarea class="input" data-copy-fallback readonly rows="8" hidden aria-label="Study summary text to copy"></textarea>
+  </div>`;
 
   const subjects = [...new Set(rows.map(row => row.subject_id))].map(id => {
     const subject = activitySummary(rows.filter(row => row.subject_id === id));
@@ -175,7 +200,13 @@ function render(summary, data, year) {
       <p>Previously introduced cards due now across all decks: <strong>${summary.flashcards.due}</strong>.</p>`)}
   `);
 
+  const exported = [{
+    title: 'Question activity and marks', headers: ['Subject', 'Distinct questions', 'Attempts', 'Marked', 'Saved unmarked', 'Latest mark per question', 'All recorded marks'],
+    rows: [['Total', score.distinct, score.answered.length, score.marked, score.waiting, scoreLabel(score.latestScore), scoreLabel(score.allScore)], ...subjects], empty: '',
+  }];
   function place(key, ...args) {
+    const [title, headers, rows, empty] = args;
+    exported.push({ title, headers, rows, empty });
     const target = $(`[data-section="${key}"]`, root);
     const details = paged(...args);
     if (details instanceof HTMLElement) target.append(details);
@@ -248,6 +279,36 @@ function render(summary, data, year) {
   if (specs.length < summary.specTicks.length || textbooks.length < summary.textbookTicks.length) {
     root.querySelector('[data-section="textbook"]').insertAdjacentText('afterend', 'Some saved coverage references could not be matched to the current catalogue.');
   }
+
+  $('[data-copy-all]', root).addEventListener('click', async () => {
+    const status = $('[data-copy-status]', root);
+    const fallback = $('[data-copy-fallback]', root);
+    const text = summaryText({
+      lines: [
+        '# PurePastPapers study summary',
+        `Dates: ${summary.from} to ${summary.to} (Europe/London, both days included). Subject: ${subjectFilter ? label(subjectFilter) : 'All subjects'}.`,
+        `As of ${stamp(summary.asOf)}. ${summary.progressUpdatedAt ? `Cloud progress last saved ${stamp(summary.progressUpdatedAt)}; work not yet synced is not included.` : 'No synced cloud progress yet.'}`,
+        'Marks are self-marked against the mark scheme. "Latest marks" use each question\'s most recent mark in the period. Spec points are each question\'s primary official spec points.',
+        year ? 'Last practised looks back 12 months, beyond the chosen dates.' : 'Last practised covers the chosen dates only.',
+      ],
+      tables: exported,
+      footer: [
+        '## Flashcards',
+        `Reviews in the date range across all decks: ${summary.flashcards.reviews}.`,
+        `Previously introduced cards due now across all decks: ${summary.flashcards.due}.`,
+      ],
+    });
+    const rows = exported.reduce((total, part) => total + part.rows.length, 0);
+    if (await copyText(text)) {
+      fallback.hidden = true;
+      status.textContent = `Copied ${rows} rows from ${exported.length} tables. Paste into Claude.`;
+    } else {
+      fallback.value = text;
+      fallback.hidden = false;
+      fallback.select();
+      status.textContent = 'Copying was blocked. The text is selected below: press Ctrl+C (Cmd+C on a Mac).';
+    }
+  });
 
   const form = $('form', root);
   form.addEventListener('submit', event => {

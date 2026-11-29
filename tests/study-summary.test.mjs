@@ -79,3 +79,22 @@ test('spec points, lost marks and last-practised dates follow the latest-mark ru
   assert.equal(last.get('sec'), '2026-11-25T09:00:00.000Z');
   assert.equal(last.size, 4);
 });
+
+test('summary text includes every row, keeps one line per row and says when a table is empty', async () => {
+  const { summaryText } = await import('../js/engine/study-summary.js');
+  const rows = Array.from({ length: 45 }, (_, i) => [`Q${i + 1}`, 'Maths | GCSE', `${i}/4`]);
+  const text = summaryText({
+    lines: ['# Summary'],
+    tables: [
+      { title: 'Attempts', headers: ['Question', 'Subject', 'Marks'], rows, empty: 'None.' },
+      { title: 'Papers', headers: ['Paper'], rows: [], empty: 'No papers in this period.' },
+      { title: 'One', headers: ['A'], rows: [['line\nbreak', null]], empty: '' },
+    ],
+    footer: ['## Flashcards', 'Due: 3.'],
+  });
+  assert.match(text, /## Attempts \(45 rows\)\nQuestion \| Subject \| Marks\nQ1 \| Maths \/ GCSE \| 0\/4\n/);
+  assert.match(text, /\nQ45 \| Maths \/ GCSE \| 44\/4\n/);
+  assert.match(text, /## Papers \(0 rows\)\nNo papers in this period\.\n/);
+  assert.match(text, /## One \(1 row\)\nA\nline break \| —\n/);
+  assert.ok(text.endsWith('## Flashcards\nDue: 3.\n'));
+});
