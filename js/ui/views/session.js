@@ -322,11 +322,14 @@ export async function mount(element, context) {
       : null;
     const focusValue = focusAction ? active.dataset[focusAction] : null;
     panel.replaceWith(replacement);
-    const currentState = aiMarking.get(questionId);
-    const nextTarget = shouldFocusNext && currentState?.phase === 'accepted' ? replacement.querySelector('[data-ai-status]')
-      : shouldFocusNext && currentState?.phase === 'result' ? replacement.querySelector('[data-ai-accept]')
-      : shouldFocusNext && currentState?.phase === 'confirm-image' ? replacement.querySelector('[data-ai-transcribe]')
-        : shouldFocusNext && currentState?.phase === 'confirm-transcript' ? replacement.querySelector('[data-ai-score]') : null;
+    const nextAction = {
+      accepted: '[data-ai-status]',
+      result: '[data-ai-accept]',
+      error: '[data-ai-mark]',
+      'confirm-image': '[data-ai-transcribe]',
+      'confirm-transcript': '[data-ai-score]',
+    }[aiMarking.get(questionId)?.phase];
+    const nextTarget = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
     if (nextTarget) { nextTarget.focus(); nextTarget.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     else if (focusAction) {
       const attr = focusAction.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);

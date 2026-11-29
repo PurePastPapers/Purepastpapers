@@ -763,7 +763,7 @@ export async function mount(element, context) {
   function writingControls(cardId, partId, open) {
     return html`<div class="ink-answer"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button></div>`;
   }
-  const aiCardKey = (cardId, partId) => `${cardId}\u0000${partId}`;
+  const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
   const aiEligiblePractice = (question) => {
     if (timed() || state.mode !== 'individual') return false;
@@ -799,7 +799,6 @@ export async function mount(element, context) {
     const attempt = partAttempt(cardId, partId);
     return state.drafts[partStateKey(cardId, partId)]?.mark ?? (attempt && !attempt.waiting ? String(attempt.marks_awarded) : '');
   };
-  const practiceAiKey = (cardId, partId) => aiCardKey(cardId, partId);
   const practiceAiState = (key, question, cardId, partId) => {
     let value = practiceAi.get(key);
     if (!value) {
@@ -853,10 +852,14 @@ export async function mount(element, context) {
     const attr = action ? [...action.attributes].find(item => item.name.startsWith('data-ai-practice-') && item.value === key)?.name : null;
     const shouldFocusNext = panel.contains(active) || active === document.body;
     panel.replaceWith(replacement);
-    const target = shouldFocusNext && value.phase === 'accepted' ? replacement.querySelector('[data-ai-status]')
-      : shouldFocusNext && value.phase === 'result' ? replacement.querySelector('[data-ai-practice-accept]')
-      : shouldFocusNext && value.phase === 'confirm-image' ? replacement.querySelector('[data-ai-practice-transcribe]')
-        : shouldFocusNext && value.phase === 'confirm-transcript' ? replacement.querySelector('[data-ai-practice-score]') : null;
+    const nextAction = {
+      accepted: '[data-ai-status]',
+      result: '[data-ai-practice-accept]',
+      error: '[data-ai-practice-mark]',
+      'confirm-image': '[data-ai-practice-transcribe]',
+      'confirm-transcript': '[data-ai-practice-score]',
+    }[value.phase];
+    const target = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
     if (target) { target.focus(); target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     else if (attr) replacement.querySelector(`[${attr}="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   }
