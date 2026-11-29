@@ -490,16 +490,6 @@ export default {
         'LO5|Understand how to communicate effectively with stakeholders',
       ]],
     ] },
-    { key: 'U3', title: 'Unit 3: Business decisions', note: 'Externally examined · optional', topics: [
-      ['U3', '3', 'Business decisions', [
-        'LO1|Understand factors to be taken into account when making business decisions',
-        'LO2|Be able to use financial data to inform business decisions',
-        'LO3|Understand how human resource information informs business decisions',
-        'LO4|Understand how marketing information informs business decisions',
-        'LO5|Be able to use resource, project and change management information to inform business decisions',
-        'LO6|Be able to use information to make and justify business decisions',
-      ]],
-    ] },
   ],
 
   OCR_L3_IT_AAQ: [

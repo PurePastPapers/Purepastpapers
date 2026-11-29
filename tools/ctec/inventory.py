@@ -23,8 +23,7 @@ BASE = 'https://www.ocr.org.uk'
 PAGES = {
     'business': ('OCR_L3_BUS_CTEC', 'OCR_CTECBUS', 'https://www.ocr.org.uk/qualifications/cambridge-technicals/business/assessment/',
                  [('U1', 'the-business-environment', 'The business environment', 1),
-                  ('U2', 'working-in-business', 'Working in business', 2),
-                  ('U3', 'business-decisions', 'Business decisions', 3)]),
+                  ('U2', 'working-in-business', 'Working in business', 2)]),
     'sport-and-physical-activity': ('OCR_L3_SPORT_CTEC', 'OCR_CTECSPORT',
                  'https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/assessment/',
                  [('U1', 'body-systems-and-the-effects-of-physical-activity', 'Body systems and the effects of physical activity', 1),
@@ -105,6 +104,7 @@ def main():
                'Sport Unit 3 January 2021: OCR lists no examiners\' report.',
            ],
            'not_used': ['Modified-paper ZIPs (same questions, accessibility formats).',
+                        'Business Unit 3 Business decisions is an optional exam the school does not sit (owner, 29 November 2026).',
                         'Business Units 4 and above and Sport Unit 2 and above are internally assessed (moderated) or outside the school route.']}
     target = REPO / 'data/imports/ctec/inventory.json'
     target.parent.mkdir(parents=True, exist_ok=True)
