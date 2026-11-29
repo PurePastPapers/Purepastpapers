@@ -1279,3 +1279,10 @@ legend {
     grid-template-columns: 1fr;
   }
 }
+.tree__code--long {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tree__title--wide { grid-column: span 2; }
+.tree__topic > summary:has(.tree__title--wide) .tree__meta { grid-column: 3 / -1; }
