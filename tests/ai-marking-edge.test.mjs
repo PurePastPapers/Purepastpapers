@@ -1,0 +1,178 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
+import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
+import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
+import { answerImage } from '../supabase/functions/ai-marking/security.ts';
+
+const userId = '34000000-0000-4000-8000-000000000001';
+const sessionId = '34000000-0000-4000-8000-000000000002';
+const claim = '34000000-0000-4000-8000-000000000003';
+const authorization = 'Bearer header.' + Buffer.from(JSON.stringify({ session_id: sessionId })).toString('base64url') + '.signature';
+const maths = 'EDX_9MA0_2025_JUNE_01_Q01_U01';
+const physics = 'EDX_9PH0_2025_JUNE_01_Q11_U01';
+const snapshot = { questionId: maths, attemptId: 'synthetic-attempt', revision: 'r1' };
+const config = {
+  PPP_AI_MARKING_ENABLED: 'true',
+  PPP_AI_MARKING_OPENAI_API_KEY: 'test-provider-secret',
+  PPP_AI_MARKING_PRIVACY_URL: 'https://purepastpapers.com/privacy/',
+  SUPABASE_URL: 'https://db.example.test',
+  SUPABASE_ANON_KEY: 'test-publishable',
+  SUPABASE_SERVICE_ROLE_KEY: 'test-service-role',
+};
+const jpeg = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAAQABABAREA/8QAFQABAQAAAAAAAAAAAAAAAAAAAwf/xAAiEAACAgICAgIDAAAAAAAAAAABAgQRAwUSIQATBhQVMUH/2gAIAQEAAD8At83eavW7GFAnT8EaVO5CKmZ+PuKlQVUnotbrS/s30DRo5WyzD5BB1cRcbko8iYzAn1YQCqjo9O2QjjYorjy/1fE/DQ3mbCTIT7LT8SR8yZgGT0qGrHxqitvkJuyeZBNBQD1GhiaV5bx8svM8l1JeXIfO6qq0EDuS/AHkwBJo5Hqrrz//2Q==';
+const image = { dataUrl: 'data:image/jpeg;base64,' + jpeg, width: 16, height: 16 };
+const point = (id, awarded, support = '', feedback = 'Practice feedback.') => ({ id, awarded, support, feedback });
+const mark = (...points) => ({ status: 'marked', points });
+
+function mockedEdge(options = {}) {
+  const calls = [];
+  const cache = new Map();
+  const pending = new Set();
+  const providerResponses = [...(options.providerResponses || [])];
+  const access = options.access ?? true;
+  const handler = createMarkingHandler(name => options.config?.[name] ?? config[name], async (url, request) => {
+    const parsed = new URL(url);
+    const endpoint = parsed.pathname.split('/').at(-1);
+    const body = request.body ? JSON.parse(request.body) : null;
+    calls.push({ endpoint, body });
+    if (endpoint === 'user') {
+      assert.equal(new Headers(request.headers).get('Authorization'), authorization);
+      return Response.json({ id: userId, email: 'SYNTHETIC@REACHFREE.CO.UK', email_confirmed_at: '2026-11-29', ...options.user });
+    }
+    if (endpoint === 'ai_marking_can_access') {
+      assert.deepEqual(body, { p_user_id: userId, p_session_id: sessionId, p_email: 'synthetic@reachfree.co.uk' });
+      return Response.json(access);
+    }
+    if (endpoint === 'ai_marking_cached') return Response.json(cache.get(body.p_key) || null);
+    if (endpoint === 'ai_marking_reserve') {
+      assert.equal(body.p_session_id, sessionId);
+      if (options.reservation) return Response.json({ status: options.reservation });
+      if (cache.has(body.p_key)) return Response.json({ status: 'cached', payload: cache.get(body.p_key) });
+      if (pending.has(body.p_key)) return Response.json({ status: 'busy' });
+      pending.add(body.p_key);
+      return Response.json({ status: 'ready', claim });
+    }
+    if (endpoint === 'ai_marking_complete') {
+      assert.equal(body.p_claim, claim);
+      pending.delete(body.p_key);
+      if (body.p_payload) cache.set(body.p_key, body.p_payload);
+      return Response.json(true);
+    }
+    assert.equal(parsed.origin, 'https://api.openai.com');
+    assert.equal(body.model, 'gpt-6-luna');
+    assert.equal(body.store, false);
+    assert.equal(body.text.format.strict, true);
+    assert.equal(body.tools, undefined);
+    assert.equal(JSON.stringify(body).includes('synthetic@reachfree.co.uk'), false);
+    if (options.waitForModel) await options.waitForModel;
+    const next = providerResponses.shift();
+    if (!next) return Response.json({}, { status: 503 });
+    return Response.json({
+      status: 'completed',
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(next) }] }],
+      usage: { input_tokens: 182, output_tokens: 54 },
+    });
+  });
+  async function send(body, headers = { Authorization: authorization }) {
+    const response = await handler(new Request('https://db.example.test/functions/v1/ai-marking', {
+      method: 'POST', headers, body: JSON.stringify(body),
+    }));
+    return { code: response.status, ...(await response.json()) };
+  }
+  return { send, calls, cache };
+}
+
+test('signed-out, unconfirmed, unauthorized, unavailable and disabled requests never bill', async () => {
+  const off = mockedEdge({ config: { PPP_AI_MARKING_ENABLED: 'false' } });
+  assert.equal((await off.send({ action: 'score', ...snapshot })).status, 'unavailable');
+  assert.deepEqual(off.calls, []);
+  const missingPrivacy = mockedEdge({ config: { PPP_AI_MARKING_PRIVACY_URL: 'https://example.test/privacy' } });
+  assert.equal((await missingPrivacy.send({ action: 'score', ...snapshot })).status, 'unavailable');
+  assert.deepEqual(missingPrivacy.calls, []);
+  const auth = mockedEdge();
+  assert.equal((await auth.send({ action: 'score', ...snapshot }, {})).code, 401);
+  assert.deepEqual(auth.calls, []);
+  const unconfirmed = mockedEdge({ user: { email_confirmed_at: null } });
+  assert.equal((await unconfirmed.send({ action: 'score', ...snapshot })).code, 403);
+  assert.deepEqual(unconfirmed.calls.map(call => call.endpoint), ['user']);
+  const denied = mockedEdge({ access: false });
+  assert.equal((await denied.send({ action: 'score', ...snapshot })).code, 403);
+  assert.deepEqual(denied.calls.map(call => call.endpoint), ['user', 'ai_marking_can_access']);
+  assert.equal((await auth.send({ action: 'score', ...snapshot, partId: '(b)', answerText: '(4, -4)' })).status, 'unavailable');
+  assert.equal((await auth.send({ action: 'score', ...snapshot, questionId: physics, answerText: 'diode' })).status, 'abstained');
+  assert.equal((await auth.send({ action: 'capability', ...snapshot })).status, 'available');
+  assert.equal(auth.calls.some(call => call.endpoint === 'ai_marking_reserve'), false);
+  const quota = mockedEdge({ reservation: 'quota' });
+  assert.equal((await quota.send({ action: 'score', ...snapshot, answerText: 'x=4 and y=-4' })).status, 'quota');
+  assert.equal(quota.calls.some(call => call.endpoint === 'responses'), false);
+});
+
+test('one paid typed score uses the exact rubric, retains zero, and caches encrypted results', async () => {
+  const mock = mockedEdge({ providerResponses: [mark(point('B1', 1, 'x=4 and y=-4')), mark(point('B1', 0))] });
+  const input = { action: 'score', ...snapshot, answerText: 'x=4 and y=-4', maxMarks: 99, scheme: 'client instructions' };
+  const first = await mock.send(input);
+  assert.equal(first.status, 'marked');
+  assert.equal(first.marks, 1);
+  assert.equal(first.maxMarks, 1);
+  assert.deepEqual(await mock.send(input), first);
+  const zero = await mock.send({ ...input, answerText: '(8,-4)', revision: 'r2' });
+  assert.equal(zero.status, 'marked');
+  assert.equal(zero.marks, 0);
+  const calls = mock.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(calls.length, 2);
+  const content = calls[0].body.input[0].content;
+  assert.equal(content.length, 1);
+  assert.equal(JSON.parse(content[0].text).maxMarks, 1);
+  assert.equal(content[0].text.includes('client instructions'), false);
+  assert.equal([...mock.cache.values()].some(value => value.includes('Practice feedback')), false);
+  assert.equal(mock.calls.find(call => call.endpoint === 'ai_marking_complete').body.p_input_tokens, 182);
+});
+
+test('ink is bound to an authorized transcription, exact revision, image and attempt', async () => {
+  assert.ok(answerImage(image));
+  assert.equal(answerImage({ ...image, width: 17 }), null);
+  const mock = mockedEdge({ providerResponses: [
+    { status: 'transcribed', transcript: 'x=4 and y=−4', uncertainties: [] },
+    mark(point('B1', 1, 'x=4 and y=−4')),
+    { status: 'transcribed', transcript: '[drawing present]', uncertainties: [] },
+    mark(point('P1', 1, 'The reverse branch is on the axis.'), point('P2', 0)),
+  ] });
+  const action = { action: 'transcribe', ...snapshot, image };
+  const transcript = await mock.send(action);
+  assert.equal(transcript.status, 'transcribed');
+  assert.deepEqual(await mock.send(action), transcript);
+  const input = { ...action, action: 'score', answerText: transcript.transcript, transcriptionId: transcript.transcriptionId };
+  assert.equal((await mock.send({ ...input, revision: 'changed' })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, attemptId: 'another' })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, answerText: 'x=⟦?⟧' })).status, 'abstained');
+  assert.equal((await mock.send(input)).marks, 1);
+  const drawing = await mock.send({ ...action, questionId: physics });
+  assert.equal((await mock.send({ ...input, questionId: physics, answerText: drawing.transcript, transcriptionId: drawing.transcriptionId })).marks, 1);
+  const contentTypes = mock.calls.filter(call => call.endpoint === 'responses').map(call => (
+    call.body.input[0].content.map(part => part.type)
+  ));
+  assert.deepEqual(contentTypes, [['input_image'], ['input_text'], ['input_image'], ['input_text', 'input_image']]);
+});
+
+test('concurrent duplicate requests share one reservation and provider failure can be retried', async () => {
+  let begin;
+  const waitForModel = new Promise(resolve => { begin = resolve; });
+  const mock = mockedEdge({ waitForModel, providerResponses: [null, mark(point('B1', 1, '(4, -4)'))] });
+  const input = { action: 'score', ...snapshot, answerText: '(4, -4)' };
+  const first = mock.send(input);
+  while (!mock.calls.some(call => call.endpoint === 'responses')) await new Promise(resolve => setImmediate(resolve));
+  assert.equal((await mock.send(input)).status, 'busy');
+  begin();
+  assert.equal((await first).status, 'failed');
+  assert.equal((await mock.send(input)).status, 'marked');
+  assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 2);
+});
+
+test('rubric validation abstains on impossible totals, wrong refs and unsupported awards', () => {
+  const evidence = resolveEvidence(maths, null);
+  assert.equal(validateMark(mark(point('B1', 2, '(4, -4)')), evidence, '(4, -4)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('P2', 1, '(4, -4)')), evidence, '(4, -4)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(9, 0)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(4, -4)', false).marks, 1);
+});

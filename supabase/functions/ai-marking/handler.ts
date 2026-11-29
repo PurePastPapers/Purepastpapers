@@ -1,0 +1,162 @@
+import { resolveEvidence } from './evidence.ts';
+import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, UNCLEAR, type Result } from './openai.ts';
+import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
+
+const origins = new Set([
+  'https://purepastpapers.com',
+  'https://www.purepastpapers.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+]);
+type Env = (name: string) => string | undefined;
+type Reservation = {
+  status: 'ready' | 'cached' | 'busy' | 'quota' | 'unavailable';
+  claim?: string;
+  payload?: string;
+};
+
+function configuredKey(env: Env, fallback: string, jsonMap: string): string | undefined {
+  const direct = env(fallback);
+  if (direct) return direct;
+  const key = JSON.parse(env(jsonMap) || '{}')?.default;
+  return typeof key === 'string' && key ? key : undefined;
+}
+
+function configuredPrivacyURL(value?: string) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (origins.has(url.origin) && url.protocol === 'https:' &&
+        /^\/privacy(?:\.html|\/)?$/.test(url.pathname) && !url.username && !url.password &&
+        !url.search && !url.hash) return url.href;
+  } catch {
+    // Keep the feature disabled without a configured PPP privacy notice.
+  }
+  return null;
+}
+
+export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
+  return async (request: Request) => {
+    const origin = request.headers.get('Origin') || '';
+    const headers = new Headers({
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/json; charset=utf-8',
+      'Vary': 'Origin',
+    });
+    const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
+    const unavailable = { status: 'unavailable' };
+    if (origin && !origins.has(origin)) return reply(unavailable, 403);
+    if (origin) headers.set('Access-Control-Allow-Origin', origin);
+    headers.set('Access-Control-Allow-Headers', 'authorization, x-client-info, apikey, content-type');
+    headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (request.method !== 'POST') return reply(unavailable, 405);
+
+    const apiKey = env('PPP_AI_MARKING_OPENAI_API_KEY');
+    const privacyUrl = configuredPrivacyURL(env('PPP_AI_MARKING_PRIVACY_URL'));
+    if (env('PPP_AI_MARKING_ENABLED') !== 'true' || !apiKey || !privacyUrl) return reply(unavailable);
+
+    const authorization = request.headers.get('Authorization');
+    if (!authorization?.startsWith('Bearer ')) return reply(unavailable, 401);
+
+    try {
+      const url = env('SUPABASE_URL');
+      const publicKey = configuredKey(env, 'SUPABASE_ANON_KEY', 'SUPABASE_PUBLISHABLE_KEYS');
+      const serviceKey = configuredKey(env, 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEYS');
+      if (!url || !publicKey || !serviceKey) return reply(unavailable, 503);
+      const auth = await fetcher(`${url}/auth/v1/user`, {
+        headers: { authorization, apikey: publicKey }, signal: AbortSignal.timeout(4000),
+      });
+      if (!auth.ok) return reply(unavailable, auth.status === 401 || auth.status === 403 ? 401 : 503);
+      const user = await auth.json();
+      const sessionId = sessionIdFromVerifiedToken(authorization);
+      const email = typeof user?.email === 'string' ? user.email.toLowerCase() : '';
+      if (!sessionId || !uuid.test(user?.id || '') || !email || !user.email_confirmed_at || user.is_anonymous) {
+        return reply(unavailable, 403);
+      }
+
+      const serviceHeaders = new Headers({ apikey: serviceKey, 'Content-Type': 'application/json' });
+      if (!serviceKey.startsWith('sb_secret_')) serviceHeaders.set('Authorization', `Bearer ${serviceKey}`);
+      async function rpc<T>(name: string, parameters: Record<string, unknown>): Promise<T> {
+        const response = await fetcher(`${url}/rest/v1/rpc/${name}`, {
+          method: 'POST', headers: serviceHeaders, body: JSON.stringify(parameters), signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) throw new Error('Database operation failed');
+        return await response.json();
+      }
+      const identity = { p_user_id: user.id, p_session_id: sessionId, p_email: email };
+      if (await rpc<boolean>('ai_marking_can_access', identity) !== true) return reply(unavailable, 403);
+
+      let input: Record<string, unknown>;
+      try {
+        const raw = await readBoundedJSON(request);
+        if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return reply(unavailable, 400);
+        input = raw as Record<string, unknown>;
+      } catch (error) {
+        return reply(unavailable, error instanceof RangeError ? 413 : 400);
+      }
+      const { action, questionId, partId = null, attemptId, revision } = input;
+      if (typeof questionId !== 'string' || !identifier.test(questionId) ||
+          (partId !== null && (typeof partId !== 'string' || !identifier.test(partId))) ||
+          (action !== 'capability' && action !== 'score' && action !== 'transcribe')) return reply(unavailable, 400);
+      const evidence = resolveEvidence(questionId, partId);
+      if (!evidence) return reply(unavailable);
+      if (action === 'capability') return reply({ status: 'available', privacyUrl });
+      if (typeof attemptId !== 'string' || !identifier.test(attemptId) ||
+          typeof revision !== 'string' || !identifier.test(revision)) return reply(unavailable, 400);
+
+      const image = input.image === undefined ? null : answerImage(input.image);
+      if (input.image !== undefined && !image) return reply({ status: 'abstained' }, 400);
+      const answer = typeof input.answerText === 'string' ? input.answerText.trim() : '';
+      if (action === 'transcribe' && !image) return reply({ status: 'abstained' });
+      if (action === 'score' && (!answer || answer.length > ANSWER_LIMIT ||
+          (evidence.requiresAnswerImage && !image) || (image && answer.includes(UNCLEAR)))) {
+        return reply({ status: 'abstained' });
+      }
+
+      const crypt = await cacheCrypto(apiKey);
+      const rubricRevision = await crypt.key([evidence.revision, evidence.question, evidence.rules, evidence.points, evidence.requiresAnswerImage]);
+      const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, PROMPT_VERSION];
+      const transcriptionId = image ? await crypt.key([...snapshot, 'transcribe', image.dataUrl]) : '';
+      if (action === 'score' && image) {
+        if (typeof input.transcriptionId !== 'string' || !requestKey.test(input.transcriptionId) ||
+            input.transcriptionId !== transcriptionId) return reply({ status: 'abstained' });
+        const previous = await rpc<string | null>('ai_marking_cached', { p_user_id: user.id, p_key: transcriptionId });
+        if (!previous || (await crypt.decrypt<Result>(transcriptionId, previous)).status !== 'transcribed') {
+          return reply({ status: 'abstained' });
+        }
+      } else if (action === 'score' && input.transcriptionId !== undefined) {
+        return reply({ status: 'abstained' });
+      }
+
+      const key = action === 'transcribe' ? transcriptionId : await crypt.key([...snapshot, 'score', answer, transcriptionId]);
+      const reservation = await rpc<Reservation>('ai_marking_reserve', { ...identity, p_key: key });
+      if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
+        return reply(await crypt.decrypt<Result>(key, reservation.payload));
+      }
+      if (['busy', 'quota', 'unavailable'].includes(reservation.status)) return reply({ status: reservation.status });
+      if (reservation.status !== 'ready' || !reservation.claim || !uuid.test(reservation.claim)) return reply(unavailable, 503);
+
+      const start = performance.now();
+      const { result, usage } = await askLuna({
+        apiKey, action, evidence, answer, transcriptionId, fetcher,
+        image: (action === 'transcribe' || evidence.requiresAnswerImage) ? image?.dataUrl : undefined,
+      });
+      const elapsedMs = Math.round(performance.now() - start);
+      const recorded = await rpc<boolean>('ai_marking_complete', {
+        p_user_id: user.id,
+        p_key: key,
+        p_claim: reservation.claim,
+        p_payload: result ? await crypt.encrypt(key, result) : null,
+        p_input_tokens: usage.inputTokens,
+        p_output_tokens: usage.outputTokens,
+        p_elapsed_ms: elapsedMs,
+        p_outcome: result?.status || 'failed',
+      });
+      if (recorded !== true || !result) return reply({ status: 'failed' });
+      return reply(result);
+    } catch {
+      return reply({ status: 'failed' }, 503);
+    }
+  };
+}
