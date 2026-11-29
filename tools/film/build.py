@@ -33,7 +33,7 @@ tags={
 inv=[]
 for y in ['19','20','21','22','23','24','25']:
  for c in ['1','2']:
-  
+
   if y=='19': qp=f's19-8671-0{c}.pdf'; ms=f's19-A670U{c}0-1 EDUQAS A Level Film Studies - Comp {c} MS S19.pdf'
   elif y in ('20','21'): qp=f'O{y}/o{y}-8671-0{c}.pdf'; ms=f'A{y}/a{y}-A670U{c}0-1-ms.pdf'
   elif y=='22': qp=f'Z22/z22-8671-0{c}.pdf'; ms=f'S22/s22-A670U{c}0-1-ms.pdf'
