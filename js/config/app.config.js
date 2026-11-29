@@ -2,7 +2,7 @@
 // or in phases.js — UI code reads these values and never hard-codes them.
 
 export const APP = {
-  name: 'PPP', // PurePastPapers.com — shared across the interface
+  name: 'Pure Past Papers', // user-visible brand; legacy storage keys stay unchanged
   tagline: 'Past papers, filtered to what you have actually learned.',
   version: '0.1.0',
   storageNamespace: 'onspec', // retained so existing accounts and progress stay available

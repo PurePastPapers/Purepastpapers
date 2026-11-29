@@ -232,7 +232,7 @@ export async function mount(element, context) {
       <h1 tabindex="-1">Paused</h1>
       <p>The clock stopped at ${at}. The questions are hidden while you’re paused, so the timing stays fair.</p>
       <button type="button" class="btn btn--primary btn--lg" data-pause>${icon('play', { size: 18 })} Resume</button>
-      <p class="small muted">${api.isSignedIn() ? 'Your answers are saved in this browser.' : 'Your guest answers last until you refresh or close this page.'}</p>
+      <p class="small muted">${api.isSignedIn() ? 'Your answers are saved to your account across your devices.' : 'Your guest answers last until you refresh or close this page.'}</p>
     </section>`;
   };
 
@@ -744,7 +744,7 @@ export async function mount(element, context) {
       html`<div class="runner">
         ${bar({ stage: 'result' })}
         ${resultSaveFailed ? banner(html`Could not save your results. <button type="button" class="linkbtn" data-retry-save>Try saving again</button>`, { type: 'warn' }) : ''}
-        ${!api.isSignedIn() ? banner(html`Your results are temporary. <a href="${links.signup('/hub')}">Create a free account</a> to save and track your marks and progress in this browser.`) : ''}
+        ${!api.isSignedIn() ? banner(html`Your results are temporary. <a href="${links.signup('/hub')}">Create a free account</a> to save and track your marks and progress across your devices.`) : ''}
         <section class="card ruled result-hero">
           <i class="tape tape--c" aria-hidden="true"></i>
           <div class="result-hero__left">
@@ -775,7 +775,7 @@ export async function mount(element, context) {
               ${wholePaper ? paperReportLink() : ''}
               ${!resultSaveFailed && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
             </div>
-            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved in this browser and added to your Data Hub.' : 'Temporary guest result; create an account to save it in this browser.'}</p>`}
+            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Temporary guest result; create an account to save it across your devices.'}</p>`}
           </div>
         </section>
         ${needsImprovement

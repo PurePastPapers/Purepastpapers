@@ -1,0 +1,35 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Tests and data validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # Playwright is a pinned development dependency; the published site stays buildless.
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Handwriting browser regressions in isolation
+        run: node --test tests/ink-repository.test.mjs
+      - name: Vendored SDK and two-device browser sync
+        run: node --test tests/supabase-browser.test.mjs
+      - run: npm test
+      - run: npm run validate
