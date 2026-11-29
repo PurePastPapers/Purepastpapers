@@ -1,0 +1,9 @@
+# Eduqas GCSE Food Preparation and Nutrition C560P1 source checkpoint
+
+The written Component 1 inventory contains eight public live question-paper and scheme pairs for 2018–2019, November 2020–2021, and 2022–2025, plus the combined official specimen. A June 2026 sitting and examiner report are recorded, but a public question paper and scheme are unverified. The specimen written question paper occupies PDF pages 7–22 and its scheme pages 23–43; page 44 begins the non-exam assessment. These page ranges must be respected when producing exports or fallback links.
+
+On 29 November 2026, all nine question and scheme pairs were downloaded, their pinned SHA-256 hashes and page counts were checked, and their printed covers were checked for the qualification, series and role. The 2018 alternative question paper has the same extracted text on each page as the main URL, but pixels differ on seven rendered pages; visual equivalence remains unconfirmed. Reports have not been hashed in this pass.
+
+Run `python3 tools/gcsefood/check_sources.py --cache-dir /path/to/cache` to download or validate the pinned originals and check their cover and specimen ranges. The check does not validate question crops, assessment tagging, scoring, third-party image rights, or practice availability.
+
+The earlier local build described in `build-checkpoint.json` and its generator are not present in this workspace. Its 225 grouped units and 886 available marks are historical unverified build figures, not current published coverage. No student-facing pack was recovered. Its single uploaded June 2025 image catalogue predates the last scheme boundary fix and must not be treated as release-ready. Rebuild from the pinned sources and resolve the crop, scheme, credit, grading and browser checks recorded in the checkpoint before publishing. Keep individually credited material excluded from practice where clearance is not established.

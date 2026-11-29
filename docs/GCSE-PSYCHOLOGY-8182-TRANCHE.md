@@ -1,0 +1,20 @@
+# AQA GCSE Psychology 8182: verified partial import
+
+The June 2019 Paper 1 pack currently includes only the complete Section A, questions 1–6 (25 of the printed 100 marks). Other questions and papers remain unverified and are not claimed as imported. The paper and matching scheme were obtained from the following mirrors; both covers identify GCSE Psychology 8182/1, June 2019. The question paper cover states 100 marks and 1 hour 45 minutes.
+
+- Question paper: https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81821-QP-JUN19.pdf — SHA-256 `1f7d609c6309072c98db75ea638ff73c5996003773b31c98ee0f3c45cf4fe47f`.
+- Mark scheme: https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81821-W-MS-JUN19.pdf — SHA-256 `6a9058e6890f599240a5b8864b6e7708404aae91737ea501c58d1c33e596e2d6`.
+
+Question and scheme images were compared visually with the PDF text and each other. Q1 is one mark (D), Q2 two marks (B and C), and Q3 two marks for features of long-term memory. All are independent memory questions. Questions 4.1 and 4.2 are independent scenarios on context and interference; Q5 evaluates reconstructive memory; Q6 describes Murdock’s study and evaluates its method. Their matching scheme crops and all fourteen asset byte digests were checked. The surviving image catalogue from `origin/codex/8182-gcse-psychology-bank` contains additional crops, but those are not activated by this tranche and have not been reviewed here. The checkpoint's 503-part claim is not independently verified in this reconstruction.
+
+The original AQA material and scheme remain copyright AQA and its licensors. Further asset-specific rights review is required before publishing the wider catalogue. The source links above are mirrors, not AQA-hosted files.
+
+## Further checked questions
+
+Paper 1 questions 7–10 cover perception and bring its imported total to 11 scored parts and 33 marks. For June 2019 Paper 2, questions 3, 4, 6 and 7 are independent and make 15 marks. The matching Paper 2 question paper and mark scheme were downloaded from the corresponding `AQA-81822-QP-JUN19.pdf` and `AQA-81822-W-MS-JUN19.pdf` mirror files; their respective SHA-256 digests are `105f2f21fdbc3ff571b5e3aa42212c07479456afa65030fbd8c375fcd9d706a8` and `faba450a123f1f84c0f430fcfa0f3d6b2526a906c849b5ef8da46e8c930e0c9c`. The printed covers identify GCSE Psychology 8182/2, June 2019; the question paper specifies 100 marks and 1 hour 45 minutes. Question and scheme crops were checked against each other and the printed PDF text.
+
+Paper 2 now contains all of Section A (25 marks) and questions 6–7 (7 marks), totaling 12 scored parts and 32 marks. Questions 1.1–1.3 carry the common instruction; question 2.2 includes the study description without the earlier scored prompt; question 5.2 carries its article. The question and scheme crops and these contexts were visually checked. Other sections remain incomplete.
+
+June 2025 Paper 1 questions 1–3 (5 marks) are also imported. The AQA question paper SHA-256 is `db805eae88ee269b4531b74c71e83b2af7588caa390e8447c754f4445b36801a`; the AQA mark scheme SHA-256 is `78305d896476b81d58e43ffc646172b1b9d645147dca2358476da540e0aaaf28`. Both covers identify June 2025, GCSE Psychology 8182/1. The question paper states 100 marks and 1 hour 45 minutes. All six crops were visually checked and their byte hashes verified. This paper remains partial.
+
+The specimen Paper 1 import contains independent questions 1.1–1.2 (2 marks) only. The AQA copyright-redacted question paper has SHA-256 `5794872a724cdbb09010aaa0c3ec40999c8b6c1689f825355ceeedf9c4859055`; the matching AQA specimen scheme has SHA-256 `641f9581d8e0ce0d5ffe48add3b668098faed7d969811cdad3c38715ffcf07ec`. Both identify specimen GCSE Psychology 8182/1. The paper states 100 marks and 1 hour 45 minutes. The two prompts and schemes were visually checked, and all four crop digests match. The available paper redacts an image needed by question 8; that question is not imported. The scheme image for question 2 appears truncated and is not used.
