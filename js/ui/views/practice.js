@@ -832,7 +832,7 @@ export async function mount(element, context) {
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       <div class="row row--tight ai-marking__action"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button><span class="tag ai-marking__beta">BETA feature</span></div>
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
-      ${status ? html`<p class="small muted ai-marking__status" role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
+      ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
       ${value.phase === 'confirm-image' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-transcribe="${key}">Transcribe handwriting</button></div>` : ''}
       ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="6000">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
       ${['result','accepted'].includes(value.phase) && value.suggestion ? html`<div class="ai-marking__result"><p class="small"><strong>Suggested practice mark: ${value.suggestion.marks}/${value.suggestion.maxMarks} marks</strong></p>${value.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${value.suggestion.earned.join(' · ')}</p>` : ''}${value.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${value.suggestion.missing.join(' · ')}</p>` : ''}${value.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-practice-accept="${key}" ${value.pending ? 'disabled' : ''}>${value.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}<span class="small muted">Your saved mark changes only when you accept this suggestion.</span></div>` : ''}
@@ -890,10 +890,9 @@ export async function mount(element, context) {
         .finally(() => { value.checking = false; refreshPracticeAi(key); });
     }
   }
-  const aiTextRevision = (value) => {
-    let hash = 2166136261;
-    for (let index = 0; index < value.length; index++) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
-    return `${value.length}-${(hash >>> 0).toString(16)}`;
+  const aiTextRevision = async (value) => {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   };
   const aiPracticeFailure = (status) => ({
     abstained: 'The answer or mark scheme needs review. Use the mark scheme to self-mark.',
@@ -918,7 +917,7 @@ export async function mount(element, context) {
   async function practiceAiCurrent(value, capture) {
     if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
       || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
-    if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && aiTextRevision(capture.answerText) === capture.revision;
+    if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && await aiTextRevision(capture.answerText) === capture.revision;
     return Boolean(capture.snapshot) && await practiceInkSnapshot.isCurrent(capture.snapshot);
   }
   function practiceAiSuggestion(result, question) {
@@ -953,7 +952,7 @@ export async function mount(element, context) {
         if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
         if (answerText.length > 6000) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttemptId(value.cardId, value.partId);
-        const revision = aiTextRevision(answerText);
+        const revision = await aiTextRevision(answerText);
         const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
         const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
@@ -1025,7 +1024,7 @@ export async function mount(element, context) {
         value.suggestion = practiceAiSuggestion(result, question);
         value.phase = value.suggestion ? 'result' : 'error';
         value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
-        value.capture = { token, source: 'ink', accountId, cardId: value.cardId, partId: value.partId, attemptId: value.attemptId, snapshot: value.snapshot, transcript: answerText, transcriptRevision: aiTextRevision(answerText) };
+        value.capture = { token, source: 'ink', accountId, cardId: value.cardId, partId: value.partId, attemptId: value.attemptId, snapshot: value.snapshot, transcript: answerText, transcriptRevision: await aiTextRevision(answerText) };
       }
     } catch (error) { if (value.token === token) { value.phase = 'error'; value.message = error?.message || aiPracticeFailure('failed'); } }
     value.pending = false;

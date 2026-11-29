@@ -227,11 +227,9 @@ export async function mount(element, context) {
     const typed = answerPresent(question), handwritten = inkPresent(question);
     return typed && handwritten ? (aiMarking.get(question.question_id)?.source || '') : handwritten ? 'ink' : typed ? 'typed' : '';
   };
-  const hashRevision = (value) => {
-    // A compact, stable revision token. The answer itself never goes in an ID or log.
-    let hash = 2166136261;
-    for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
-    return `${value.length}-${(hash >>> 0).toString(16)}`;
+  const hashRevision = async (value) => {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   };
   const aiState = (question) => {
     let state = aiMarking.get(question.question_id);
@@ -412,7 +410,7 @@ export async function mount(element, context) {
       || api.cloudAccountId() !== capture.accountId || aiAttempt(question) !== capture.attemptId) return false;
     if (capture.source === 'typed') {
       const answer = session.answers[question.question_id] || '';
-      return answer === capture.answerText && hashRevision(answer) === capture.revision;
+      return answer === capture.answerText && await hashRevision(answer) === capture.revision;
     }
     return Boolean(capture.snapshot) && await ink.isCurrent(capture.snapshot);
   }
@@ -441,7 +439,7 @@ export async function mount(element, context) {
         if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
         if (answerText.length > 6000) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttempt(question);
-        const revision = hashRevision(answerText);
+        const revision = await hashRevision(answerText);
         const capture = { token, source, accountId, sessionId, attemptId, revision, answerText };
         const result = await requestAiMarking({ action: 'score', questionId: aiPart(question), attemptId, revision, answerText });
         if (!await aiStateIsCurrent(question, state, capture)) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
@@ -527,7 +525,7 @@ export async function mount(element, context) {
         return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
       }
       state.transcript = answerText;
-      state.transcriptRevision = hashRevision(answerText);
+      state.transcriptRevision = await hashRevision(answerText);
       state.capture = { token, source: 'ink', accountId, sessionId: session.session_id, attemptId: state.attemptId, snapshot, answerText, revision: String(state.revision) };
       applyMarkingResult(question, state, result);
     } catch (error) {
@@ -578,7 +576,7 @@ export async function mount(element, context) {
     refreshAiPanel(questionId);
     const capture = state.capture;
     if (!capture) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
-    if (state.source === 'ink' && state.transcriptRevision !== hashRevision(String(state.transcript || ''))) return invalidateAi(questionId, 'The transcription changed. Request a new suggestion.');
+    if (state.source === 'ink' && state.transcriptRevision !== await hashRevision(String(state.transcript || ''))) return invalidateAi(questionId, 'The transcription changed. Request a new suggestion.');
     if (!await aiStateIsCurrent(question, state, capture)) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
     const previous = session.marks[questionId];
     const previousProvenance = session.mark_provenance?.[questionId];
