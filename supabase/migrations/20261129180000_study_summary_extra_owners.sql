@@ -14,6 +14,7 @@ create table ppp_study_private.extra_owner (
   email_fingerprint bytea not null check (octet_length(email_fingerprint) = 32),
   added_at timestamptz not null default now()
 );
+alter table ppp_study_private.extra_owner enable row level security;
 revoke all on ppp_study_private.extra_owner from public, anon, authenticated;
 
 create or replace function ppp_study_private.allowed() returns boolean
