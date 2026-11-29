@@ -214,10 +214,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_BUS_CTEC', level: 'Level 3', subject: 'Applied Business', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business, 3 Business decisions.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3BUS', id_stem: 'OCR_CTECBUS',
     official_url: `${OCR}/cambridge-technicals/business/assessment/`,
-    catalogue_note: 'Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1, 2 and 3 (January and June series; earlier series are not public). Two January 2025 Unit 3 parts are left out because OCR removed the appendix they use.',
   },
   {
     subject_id: 'OCR_L3_IT_AAQ', level: 'Level 3', subject: 'IT: Data Analytics', board: 'OCR', spec_code: 'H119',
@@ -242,10 +242,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_SPORT_CTEC', level: 'Level 3', subject: 'Sport', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3SPORT', id_stem: 'OCR_CTECSPORT',
     official_url: `${OCR}/cambridge-technicals/sport-and-physical-activity/assessment/`,
-    catalogue_note: 'Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1 and 3 (January and June series; earlier series are not public).',
   },
   {
     subject_id: 'OCR_L3_APPSCI_AAQ', level: 'Level 3', subject: 'Applied Science', board: 'OCR', spec_code: 'H151',

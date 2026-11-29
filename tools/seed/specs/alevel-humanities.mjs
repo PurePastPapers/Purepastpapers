@@ -469,24 +469,35 @@ export default {
   AQA_ALEVEL_ART_7202: [],
 
   OCR_L3_BUS_CTEC: [
-    { key: 'U1', title: 'Unit 1: The business environment', note: 'Externally examined', topics: [
+    { key: 'U1', title: 'Unit 1: The business environment', note: 'Externally examined · mandatory', topics: [
       ['U1', '1', 'The business environment', [
-        '1.1|Types of business and their objectives',
-        '1.2|Functional areas of business and how they work together',
-        '1.3|Organisational structures',
-        '1.4|Financial information: costs, revenue, break-even, cash flow and accounts',
-        '1.5|Businesses and their stakeholders',
-        '1.6|External influences and constraints on business',
-        '1.7|Assessing business performance to inform future activities',
+        'LO1|Understand different types of businesses and their objectives',
+        'LO2|Understand how the functional areas of businesses work together to support the activities of businesses',
+        'LO3|Understand the effect of different organisational structures on how businesses operate',
+        'LO4|Be able to use financial information to check the financial health of businesses',
+        'LO5|Understand the relationship between businesses and stakeholders',
+        'LO6|Understand the external influences and constraints on businesses and how businesses could respond',
+        'LO7|Understand why businesses plan',
+        'LO8|Be able to assess the performance of businesses to inform future business activities',
       ]],
     ] },
-    { key: 'U2', title: 'Unit 2: Working in business', note: 'Externally examined', topics: [
+    { key: 'U2', title: 'Unit 2: Working in business', note: 'Externally examined · mandatory', topics: [
       ['U2', '2', 'Working in business', [
-        '2.1|Protocols to be followed when working in business',
-        '2.2|Organising and arranging meetings',
-        '2.3|Using business documents',
-        '2.4|Prioritising business activities',
-        '2.5|Communicating effectively with stakeholders',
+        'LO1|Understand protocols to be followed when working in business',
+        'LO2|Understand factors that influence the arrangement of business meetings',
+        'LO3|Be able to use business documents',
+        'LO4|Be able to prioritise business tasks',
+        'LO5|Understand how to communicate effectively with stakeholders',
+      ]],
+    ] },
+    { key: 'U3', title: 'Unit 3: Business decisions', note: 'Externally examined · optional', topics: [
+      ['U3', '3', 'Business decisions', [
+        'LO1|Understand factors to be taken into account when making business decisions',
+        'LO2|Be able to use financial data to inform business decisions',
+        'LO3|Understand how human resource information informs business decisions',
+        'LO4|Understand how marketing information informs business decisions',
+        'LO5|Be able to use resource, project and change management information to inform business decisions',
+        'LO6|Be able to use information to make and justify business decisions',
       ]],
     ] },
   ],
@@ -562,21 +573,21 @@ export default {
   ],
 
   OCR_L3_SPORT_CTEC: [
-    { key: 'U1', title: 'Unit 1: Body systems and the effects of physical activity', note: 'Externally examined', topics: [
+    { key: 'U1', title: 'Unit 1: Body systems and the effects of physical activity', note: 'Externally examined · mandatory', topics: [
       ['U1', '1', 'Body systems and the effects of physical activity', [
-        '1.1|The skeletal system in relation to exercise and physical activity',
-        '1.2|The muscular system in relation to exercise and physical activity',
-        '1.3|The cardiovascular system in relation to exercise and physical activity',
-        '1.4|The respiratory system in relation to exercise and physical activity',
-        '1.5|The different energy systems in relation to exercise and physical activity',
+        'LO1|Understand the skeletal system in relation to exercise and physical activity',
+        'LO2|Understand the muscular system in relation to exercise and physical activity',
+        'LO3|Understand the cardiovascular system in relation to exercise and physical activity',
+        'LO4|Understand the respiratory system in relation to exercise and physical activity',
+        'LO5|Understand the different energy systems in relation to exercise and physical activity',
       ]],
     ] },
-    { key: 'U3', title: 'Unit 3: Sports organisation and development', note: 'Externally examined', topics: [
+    { key: 'U3', title: 'Unit 3: Sports organisation and development', note: 'Externally examined · mandatory', topics: [
       ['U3', '3', 'Sports organisation and development', [
-        '3.1|How sport in the UK is organised',
-        '3.2|Sports development',
-        '3.3|How the impact of sports development can be measured',
-        '3.4|Sports development in practice',
+        'LO1|Understand how sport in the UK is organised',
+        'LO2|Understand sports development',
+        'LO3|Understand how the impact of sports development can be measured',
+        'LO4|Understand sports development in practice',
       ]],
     ] },
   ],
