@@ -33,14 +33,6 @@ UNITS = {
             'Be able to prioritise business tasks',
             'Understand how to communicate effectively with stakeholders',
         ], {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}),
-        ('U3', 'Unit 3: Business decisions', 'Externally examined · optional', [
-            'Understand factors to be taken into account when making business decisions',
-            'Be able to use financial data to inform business decisions',
-            'Understand how human resource information informs business decisions',
-            'Understand how marketing information informs business decisions',
-            'Be able to use resource, project and change management information to inform business decisions',
-            'Be able to use information to make and justify business decisions',
-        ], {}),
     ]),
     'OCR_L3_SPORT_CTEC': ('OCR_L3SPORT', [
         ('U1', 'Unit 1: Body systems and the effects of physical activity', 'Externally examined · mandatory', [

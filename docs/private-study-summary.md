@@ -40,3 +40,28 @@ On the deployed site check the response cache and robots headers, an anonymous r
 the endpoint, another student's unchanged Data Hub, and the approved owner signed in via
 the ChatGPT cloud browser. In a separate Work chat, repeat the prompt to check session
 reuse under that account's browser settings.
+
+## Extra accounts
+
+The binding above holds one account. Migration `20261129180000_study_summary_extra_owners.sql`
+adds `ppp_study_private.extra_owner`, a separate list for more accounts. The original binding
+is not changed. Each listed account sees only its own summary, with the same checks as the
+original owner (confirmed, unbanned, live session, unchanged email). Accounts on neither list
+are refused.
+
+Add an account in the SQL editor with its User UID from Authentication → Users, without
+typing its email:
+
+```sql
+with s as (select gen_random_uuid() as salt)
+insert into ppp_study_private.extra_owner (user_id, email_salt, email_fingerprint)
+select u.id, s.salt, sha256(convert_to(s.salt::text || ':' || lower(u.email), 'UTF8'))
+from auth.users u, s
+where u.id = '<user-uid>' and u.email_confirmed_at is not null
+on conflict (user_id) do nothing
+returning user_id;
+```
+
+Remove it with `delete from ppp_study_private.extra_owner where user_id = '<user-uid>';`.
+After an email change, remove and add the account again. Test with
+`supabase/tests/study_summary_extra_owners.sql`.
