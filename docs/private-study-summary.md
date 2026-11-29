@@ -40,3 +40,29 @@ On the deployed site check the response cache and robots headers, an anonymous r
 the endpoint, another student's unchanged Data Hub, and the approved owner signed in via
 the ChatGPT cloud browser. In a separate Work chat, repeat the prompt to check session
 reuse under that account's browser settings.
+
+## Daily revision message (read key)
+
+A scheduled cloud job can read the same summary without a browser session, using a
+read-only key. Migration `20261129150000_study_summary_read_key.sql` adds it.
+
+1. Activate the owner binding above, then apply the migration.
+2. In the Supabase SQL editor, run `select ppp_study_private.issue_read_key();`. It returns
+   a 64-character key once and stores only its SHA-256. Do not paste the key into chat,
+   source, URLs or logs.
+3. Save it as a network secret on the cloud environment that runs the job: host
+   `spjlnvjdstxdajcsljvq.supabase.co`, header `X-Summary-Key`, no prefix. The proxy adds
+   the header; the session never sees the value.
+4. Run `NODE_USE_ENV_PROXY=1 node tools/study-summary/daily.mjs` (or `npm run study:daily`).
+   It prints a plain-text brief: the last 7 and 30 days, subjects, the five topics with the
+   most marks dropped (latest mark per question, as in the Data Hub) and a Practice link
+   for each. Locally, set `PPP_SUMMARY_KEY` in the shell instead of the network secret.
+
+The key works only while the owner binding is active and still matches the owner's
+confirmed, unbanned account. To revoke it, run `delete from ppp_study_private.read_key;`,
+issue a new key, or remove the binding. `last_used_at` on that row shows the latest read.
+The endpoint returns the same projection as the signed-in summary (no answer text or
+handwriting) and answers 404 to a missing, malformed or wrong key.
+
+Test locally with `supabase/tests/study_summary_read_key.sql` and
+`tests/study-summary-daily.test.mjs`.
