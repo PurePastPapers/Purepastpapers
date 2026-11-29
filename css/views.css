@@ -1302,8 +1302,16 @@
 }
 
 .ai-marking__action {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+}
+
+.ai-marking__action > .btn {
+  flex: 0 1 auto;
+  gap: 5px;
+  min-width: 0;
+  padding-inline: 10px;
+  font-size: 0.875rem;
 }
 
 .ai-marking .btn {
@@ -1313,7 +1321,8 @@
 }
 
 .ai-marking__beta.tag {
-  padding: 2px 6px;
+  flex: 0 0 auto;
+  padding: 2px 5px;
   border-color: var(--line-strong);
   background: var(--surface);
   color: var(--ink-2);
