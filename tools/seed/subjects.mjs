@@ -424,6 +424,20 @@ export const subjects = [
     ] },
   },
   {
+    subject_id: 'OCR_GCSE_SPORT_J829', level: 'GCSE', subject: 'Sport Studies (Cambridge National)', board: 'OCR', spec_code: 'J829',
+    spec_notes: 'Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework).', subject_category: 'Applied / Vocational',
+    sp_prefix: 'OCR_CNSPST', id_stem: 'OCR_J829', grade_scheme: 'cnat',
+    official_url: `${OCR}/cambridge-nationals/sport-studies-level-1-2-j829/assessment/`,
+    catalogue_note: 'OCR R184 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.',
+  },
+  {
+    subject_id: 'OCR_GCSE_SPORT_J828', level: 'GCSE', subject: 'Sport Science (Cambridge National)', board: 'OCR', spec_code: 'J828',
+    spec_notes: 'Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework).', subject_category: 'Applied / Vocational',
+    sp_prefix: 'OCR_CNSPSC', id_stem: 'OCR_J828', grade_scheme: 'cnat',
+    official_url: `${OCR}/cambridge-nationals/sport-science-level-1-2-j828/assessment/`,
+    catalogue_note: 'OCR R180 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.',
+  },
+  {
     subject_id: 'EDUQAS_GCSE_FOOD_C560P1', level: 'GCSE', subject: 'Food Preparation & Nutrition', board: 'WJEC Eduqas', spec_code: 'C560P1',
     spec_notes: 'Principles of Food Preparation and Nutrition (Written Exam)', subject_category: 'Applied / Mixed',
     sp_prefix: 'EDUQAS_GCSE_FOOD', id_stem: 'EDUQAS_C560P1',
