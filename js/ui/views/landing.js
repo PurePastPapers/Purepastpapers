@@ -2,7 +2,7 @@
 // the subjects and boards it covers, and what is coming later.
 
 import { FEATURES, PHASES } from '../../config/phases.js';
-import { html, setHtml } from '../../core/dom.js';
+import { focusSection, html, setHtml } from '../../core/dom.js';
 import { getSubjects } from '../../data/content-repository.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
@@ -125,6 +125,7 @@ export async function mount(element, context) {
             <source src="assets/promo/purepastpapers-promo.mp4" type="video/mp4" />
             Your browser can’t play this video. <a href="assets/promo/purepastpapers-promo.mp4">Download it (8 MB)</a>.
           </video>
+          <button type="button" class="lp-video__toggle" data-video-toggle aria-pressed="false" hidden>Pause video</button>
         </figure>
       </section>
 
@@ -213,31 +214,48 @@ export async function mount(element, context) {
   );
   // Arriving from a top-bar link on another page ("Features", "Subjects", "How it works").
   const section = context.query.section && document.getElementById(context.query.section);
-  if (section) requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }));
+  if (section) requestAnimationFrame(() => { section.scrollIntoView({ block: 'start' }); focusSection(section); });
   const stopWaitlist = wireBoardWaitlist(element);
   element.querySelector('[data-open-welcome]')?.addEventListener('click', () => openWelcome({ navigate: context.navigate }));
 
   // The promo video plays muted on a loop, with no controls, while it is on screen (it only starts
   // downloading when the visitor scrolls to it). Browsers only allow autoplay when muted. People who
   // ask for reduced motion, and browsers that block autoplay anyway, get normal controls instead.
+  // While it plays by itself, a small pause button is always available (WCAG 2.2.2).
   const player = element.querySelector('.lp-video__player');
+  const toggle = element.querySelector('[data-video-toggle]');
   let watcher = null;
+  let pausedByVisitor = false;
   if (player) {
     player.muted = true;
     const withControls = () => {
       player.controls = true;
       player.loop = false;
+      if (toggle) toggle.hidden = true;
     };
+    const showToggle = () => {
+      if (!toggle || player.controls) return;
+      toggle.hidden = false;
+      toggle.textContent = pausedByVisitor ? 'Play video' : 'Pause video';
+      toggle.setAttribute('aria-pressed', String(pausedByVisitor));
+    };
+    toggle?.addEventListener('click', () => {
+      pausedByVisitor = !pausedByVisitor;
+      if (pausedByVisitor) player.pause();
+      else player.play().catch(withControls);
+      showToggle();
+    });
+    const autoplay = () => player.play().then(showToggle, withControls);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       withControls();
     } else if ('IntersectionObserver' in window) {
       watcher = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) player.play().catch(withControls);
+        if (entry.isIntersecting) { if (!pausedByVisitor) autoplay(); }
         else player.pause();
       }, { threshold: 0.35 });
       watcher.observe(player);
     } else {
-      player.play().catch(withControls);
+      autoplay();
     }
   }
   return () => {
