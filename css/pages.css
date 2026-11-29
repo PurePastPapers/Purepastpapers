@@ -2361,3 +2361,10 @@ input[type='checkbox']:not([role='switch']):disabled {
     font-size: 15px;
   }
 }
+
+/* Custom test length out of range (practice builder). */
+.builder .field__error {
+  margin: 8px 0 0;
+  color: var(--crit-ink);
+  font-weight: 700;
+}

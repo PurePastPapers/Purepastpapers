@@ -275,7 +275,10 @@ export const backendInfo = () => ({ id: activeAdapter.id, label: activeAdapter.l
 /** Starts "Continue with Google" (cloud accounts only). The browser leaves for Google and returns to auth-callback.html. */
 export async function signInWithGoogle(options = {}) {
   if (!SUPABASE_CONFIGURED) throw new Error('Google sign-in needs cloud accounts, which are not configured.');
-  return supabaseAdapter.signInWithGoogle(options);
+  // Guest practice lives in memory and would be lost when the browser leaves for Google. Stage it in
+  // this tab; the callback copies it into the account only if that account is brand new (see the adapter).
+  const guest = !user && progress ? { progress, inkReferences: guestInkReferences(progress) } : null;
+  return supabaseAdapter.signInWithGoogle({ ...options, guest });
 }
 
 /** `initialProgress` (optional) pre-fills the new account — used by the demo account. */
