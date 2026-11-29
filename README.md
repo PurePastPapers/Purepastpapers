@@ -46,7 +46,7 @@ Browse real questions without an account. Demo questions are hidden; official sa
 | 4.1 | Topic and crossover filtering: a question is offered only if every primary and crossover spec point is learned | `js/engine/filter-engine.js` |
 | 4.2 | Difficulty: Easy, Medium, Hard, Extra hard, Mixed | `js/config/app.config.js`, `js/engine/test-builder.js` |
 | 4.3 | Timed tests and individual questions (STEM); untimed question picker with set texts, marks and optional stopwatch (humanities) | `js/ui/views/practice.js`, `js/ui/views/session.js` |
-| 4.4 | Accounts and the Data Hub: question tracking, RAG topic mastery, paper and test history with grade trends | `js/data/api.js`, `js/ui/views/hub.js` |
+| 4.4 | Accounts and the Data Hub: question tracking, RAG topic mastery, paper and test score history | `js/data/api.js`, `js/ui/views/hub.js` |
 | 8 | Question, paper and user_progress schemas | `js/data/schema.js`, `js/data/api.js` |
 
 Marking in Phase 1 is self-marking against the mark scheme. Typed answers are stored with
@@ -199,9 +199,8 @@ body text Nunito and the handwritten notes Caveat (all three self-hosted in `fon
   cream text and mutes the subject colours; there is no neon.
 - **Subject colours** come from a fixed set of swatches (`js/ui/subject-colours.js`), saved
   in the student's preferences. Pages about one subject tint the background with its colour.
-- **Target grades.** Each subject can have a target grade. Papers are rated against it:
-  above target is *Exceeding target*, at target *Secure*, one grade below *Developing* and
-  two or more below *Needs work* (`targetBand` in `js/engine/analytics.js`).
+- **Target grades.** Students can set a target grade for their subjects. Their paper history
+  shows marks and percentages.
 - **Designs with AI features** are in `designs/to-be-used/`. They are not final: if the owner
   or someone working with them asks for something different, follow that instead.
 
@@ -209,10 +208,9 @@ body text Nunito and the handwritten notes Caveat (all three self-hosted in `fon
 
 Reviewed by the project owner in November 2026.
 
-- **Grades are indicative for now.** `GRADE_SCHEMES` in `app.config.js` uses fixed percentage
-  bands. A paper record can carry real boundaries in `grade_boundaries`. Whenever past papers
-  are sourced (by an AI agent or by hand), also find that paper's official grade boundaries
-  and add them to `grade_boundaries`.
+- **Paper and practice scores.** Results use marks and percentages while the catalogue lacks
+  verified boundaries for individual papers. A future boundary import must match the exact
+  qualification, component, series, tier and mark total, and identify notional component boundaries.
 - **Catalogue details come from each specification's paper structure** (marks, durations,
   series). Keep this approach, and check durations and marks against the board as each real
   paper is added. The catalogue runs to June 2025 (and November 2024); raise `LAST_SUMMER` /

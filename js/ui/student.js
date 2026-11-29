@@ -6,7 +6,7 @@ import { html, on, setHtml } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { getBundles, specIndex } from '../data/content-repository.js';
 import { createSession } from '../data/sessions.js';
-import { TARGET_BANDS, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../engine/analytics.js';
+import { latestByQuestion, masteryByNode, paperHistory, ragFor, totals } from '../engine/analytics.js';
 import { filterQuestions } from '../engine/filter-engine.js';
 import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '../engine/module-routes.js';
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
@@ -186,21 +186,19 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
   </article>`;
 }
 
-/** Target grade box with the last paper's grade judged against it. */
+/** Target grade and most recent paper score. */
 export function targetLine(subject, progress) {
   if (subject.grade_policy === 'raw_marks_only') return html`<div class="target">
     <span class="target__grade" title="Raw marks">Marks</span>
     <span><span class="target__label">Score tracking</span>Paper results use raw marks until official grade boundaries are available.</span>
   </div>`;
   const target = targetGrade(subject);
-  const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id }).find((attempt) => attempt.grade);
-  const band = last && target ? targetBand(last.grade, target, subject.grade_scheme) : null;
+  const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id })[0];
   return html`<div class="target">
     <span class="target__grade" title="Target grade">${target || '–'}</span>
     <span>
       <span class="target__label">Target grade${target ? '' : ': not set'}</span>
-      Last paper: <b>${last ? last.grade : 'none yet'}</b>
-      ${band ? html`<span class="band" data-band="${band}">${TARGET_BANDS[band].label}</span>` : ''}
+      Last score <b>${last ? `${last.marks_awarded}/${last.max_marks}` : '—'}</b>
     </span>
   </div>`;
 }

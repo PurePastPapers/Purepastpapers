@@ -3,7 +3,6 @@
 // timing while in progress; finishing it writes question_attempts and paper_attempts.
 
 import { percent, round1, sum, uid } from '../core/utils.js';
-import { gradeFor } from '../engine/analytics.js';
 import { getMarkingProvider } from '../engine/marking.js';
 import * as api from './api.js';
 
@@ -101,7 +100,7 @@ const pendingResults = new WeakMap();
  * Only deliberate marks create attempts; unmarked questions are left out of the score,
  * but their typed answers are saved to mark later.
  * @param {object} session
- * @param {{ questions: object[], subject: object, paper?: object, totalAwarded?: number }} context
+ * @param {{ questions: object[], totalAwarded?: number }} context
  */
 export function finishSession(session, context) {
   const pending = pendingResults.get(session);
@@ -119,7 +118,7 @@ export function finishSession(session, context) {
   return result;
 }
 
-async function recordResult(session, { questions, subject, paper = null, totalAwarded = null }) {
+async function recordResult(session, { questions, totalAwarded = null }) {
   pauseTimer(session);
   const now = new Date().toISOString();
   const provider = getMarkingProvider();
@@ -161,8 +160,6 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
     awarded = Math.min(max, Math.max(0, Math.round(Number(totalAwarded) || 0)));
   }
   const percentage = max > 0 ? round1(percent(awarded, max)) : 0;
-  const graded = LOGS_PAPER.has(session.kind) && max > 0 && unmarked === 0;
-  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries, subject.grade_policy) : null;
 
   session.status = 'completed';
   session.completed_at = now;
@@ -170,7 +167,7 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
     marks_awarded: awarded,
     max_marks: max,
     percentage,
-    grade,
+    grade: null,
     questions_marked: questionAttempts.length,
     questions_unmarked: unmarked,
     duration_seconds: Math.round(elapsedMs(session) / 1000),
@@ -192,7 +189,7 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
         session_id: session.session_id,
         session_kind: session.kind,
         duration_seconds: session.result.duration_seconds,
-        grade,
+        grade: null,
       }
     : null;
 

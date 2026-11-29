@@ -120,9 +120,7 @@ export async function mount(element, context) {
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       <div class="paper-card__foot">
         ${status === 'done'
-          ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${summary.best.grade && subject.grade_policy !== 'raw_marks_only'
-                ? html`<span class="grade-stamp" data-rag="${ragFor(summary.best.percentage)}" title="Indicative grade">${summary.best.grade}</span>`
-                : ragBadge(ragFor(summary.best.percentage), null, { label: false })}</span>
+          ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${ragBadge(ragFor(summary.best.percentage), null, { label: false })}</span>
               <a class="btn btn--sm" href="${paperHref(paper)}">Review</a>`
           : status === 'progress'
             ? html`<span class="paper-card__status is-progress">In progress</span>

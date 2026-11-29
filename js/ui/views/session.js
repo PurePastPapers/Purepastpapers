@@ -18,8 +18,8 @@ import { zoomButton } from '../zoom.js';
 import { ANSWER_MIN, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
-import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
-import { targetGrade, tintPage } from '../subject-colours.js';
+import { byDifficulty, paperHistory, ragFor } from '../../engine/analytics.js';
+import { tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
@@ -722,13 +722,9 @@ export async function mount(element, context) {
       entry.max += question.marks;
       topics.set(topicOf(question), entry);
     }
-    const target = targetGrade(subject);
-    const band = target && result.grade ? targetBand(result.grade, target, subject.grade_scheme) : null;
-    // Below target (or, with no target/grade, a red score) is flagged plainly as needing improvement.
-    const belowTarget = band === 'developing' || band === 'needs_work';
     // An older attempt saved with every mark blank has no score: show that, not 0% in red.
     const nothingMarked = !wholePaper && !result.max_marks;
-    const needsImprovement = !nothingMarked && (belowTarget || (!band && rag === 'red'));
+    const needsImprovement = !nothingMarked && rag === 'red';
     const weakTopics = [...topics]
       .map(([name, entry]) => ({ name, share: percent(entry.awarded, entry.max) }))
       .filter((topic) => topic.share < 60)
@@ -760,19 +756,8 @@ export async function mount(element, context) {
             ${nothingMarked ? html`<p class="small muted">No question was given a mark, so there is no score. Try these again to answer and mark them.</p>` : ''}
           </div>
           <div class="result-hero__right">
-            <div class="row" style="gap:16px;flex-wrap:nowrap">
-              ${result.grade ? html`<span class="grade-stamp grade-stamp--lg" data-band="${band || ''}" data-rag="${band ? '' : rag}">${result.grade}</span>` : ''}
-              <div>
-                ${nothingMarked ? '' : html`<p class="result-hero__pct">${fmtPercent(result.percentage)}</p>`}
-                <p class="muted">
-                  ${[
-                    result.grade ? `grade ${result.grade} on ${paper?.grade_boundaries?.length ? 'this paper’s boundaries' : 'indicative boundaries'}` : '',
-                    band ? TARGET_BANDS[band].label.toLowerCase() + ` (target ${target})` : '',
-                    result.duration_seconds ? `${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}` : '',
-                  ].filter(Boolean).join(' · ')}
-                </p>
-              </div>
-            </div>
+            ${nothingMarked ? '' : html`<p class="result-hero__pct">${fmtPercent(result.percentage)}</p>`}
+            ${result.duration_seconds ? html`<p class="muted">${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}</p>` : ''}
             ${nothingMarked ? '' : meter(result.percentage, rag, `Score ${fmtPercent(result.percentage)}`)}
             <div class="row">
               <a class="btn btn--primary" href="${exitHref}" data-exit>${backLabel(exitRoute)}</a>
@@ -784,11 +769,9 @@ export async function mount(element, context) {
           </div>
         </section>
         ${needsImprovement
-          ? html`<section class="card improve-note" data-band="${band || 'needs_work'}" role="note">
-              <h2 class="improve-note__title">${belowTarget ? `Below your target of ${target}: this needs improvement` : 'This score needs improvement'}</h2>
-              <p>${belowTarget
-                ? `You got grade ${result.grade}, ${band === 'developing' ? 'one grade' : 'two or more grades'} under your target. `
-                : ''}${weakTopics.length
+          ? html`<section class="card improve-note" data-band="needs_work" role="note">
+              <h2 class="improve-note__title">This score needs improvement</h2>
+              <p>${weakTopics.length
                 ? html`Focus on: ${weakTopics.map((topic, i) => html`${i ? ', ' : ''}<b>${topic.name}</b> (${fmtPercent(topic.share)})`)}. Re-read the mark scheme for the questions you dropped marks on, then try them again.`
                 : 'Go through the mark scheme for the questions you dropped marks on, then try them again.'}</p>
             </section>`
@@ -926,7 +909,7 @@ export async function mount(element, context) {
     savingResults = true;
     try {
       if (!(await inkStored())) return;
-      await finishSession(session, { questions, subject, paper, totalAwarded: session.total_awarded });
+      await finishSession(session, { questions, totalAwarded: session.total_awarded });
       resultSaveFailed = false;
       draw();
       window.scrollTo(0, 0);

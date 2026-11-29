@@ -3,7 +3,6 @@
 // shipped question bank (deterministically), and it is labelled "Demo account" in the UI.
 
 import { clamp, mulberry32, round1 } from '../core/utils.js';
-import { gradeFor } from '../engine/analytics.js';
 import { filterQuestions } from '../engine/filter-engine.js';
 import * as api from './api.js';
 import { getBundles, specIndex } from './content-repository.js';
@@ -97,7 +96,7 @@ async function buildDemoProgress() {
       subject_id: subjectId,
       title: paper.title,
       session_kind: 'logged',
-      grade: gradeFor(actual, bundle.subject.grade_scheme, paper.grade_boundaries, bundle.subject.grade_policy),
+      grade: null,
     });
   }
   for (const [subjectId, title, awarded, max, daysAgo] of [
@@ -117,7 +116,7 @@ async function buildDemoProgress() {
       subject_id: subjectId,
       title,
       session_kind: 'custom_test',
-      grade: gradeFor(percentage, bundle.subject.grade_scheme, null, bundle.subject.grade_policy),
+      grade: null,
     });
   }
   paperAttempts.sort((a, b) => (a.timestamp < b.timestamp ? -1 : 1));
@@ -127,7 +126,7 @@ async function buildDemoProgress() {
     learned_spec_points: [...learned],
     question_attempts: questionAttempts,
     paper_attempts: paperAttempts,
-    // Sample target grades so the My subjects page shows how papers are judged against them.
+    // Sample target grades for the My Subjects page.
     preferences: { targetGrades: { EDX_ALEVEL_MATH_9MA0: 'A', EDX_ALEVEL_FMATH_9FM0: 'B', EDX_ALEVEL_PHYS_9PH0: 'A*', AQA_ALEVEL_GEOG_7037: 'B' } },
   };
 }

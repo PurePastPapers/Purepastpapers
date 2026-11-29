@@ -5,7 +5,7 @@ import { $, html, on, setHtml } from '../../core/dom.js';
 import { percent, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getBundle, getSubjects, specIndex } from '../../data/content-repository.js';
-import { gradesIn, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../../engine/analytics.js';
+import { latestByQuestion, masteryByNode, paperHistory, ragFor, totals } from '../../engine/analytics.js';
 import { countByNode, filterQuestions, foreignSpecPoints, unlockSuggestions } from '../../engine/filter-engine.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
@@ -196,28 +196,17 @@ export async function mount(element, context) {
       <p class="muted">Available sample papers are tracked by marks and percentage. Grade boundaries are not available for these samples.</p>
     </section>`;
     const target = targetGrade(subject);
-    const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
-    const at = grades.indexOf(target);
-    const recent = paperHistory(progress.paper_attempts, { subjectId }).filter((attempt) => attempt.grade).slice(0, 5);
+    const recent = paperHistory(progress.paper_attempts, { subjectId }).slice(0, 5);
     return html`<section class="card ruled tilt-2">
       <i class="tape tape--r" aria-hidden="true"></i>
       <h2 class="card__title">Your target</h2>
       <div class="target" style="margin:12px 0 14px">
         <span class="target__grade">${target || '–'}</span>
-        <span class="small muted">${target ? 'Papers are rated against it.' : 'No target grade yet. Set one to see how your papers compare.'}<br /><button type="button" class="linkbtn" data-settings-edit>${target ? 'Change target' : 'Set a target'}</button></span>
+        <button type="button" class="linkbtn" data-settings-edit>${target ? 'Change target' : 'Set a target grade'}</button>
       </div>
-      ${target
-        ? html`<p class="label">How papers are rated</p>
-            <ul class="band-key">
-              <li><span class="band" data-band="exceeding">Exceeding target</span>${at > 0 ? grades.slice(0, at).join(', ') : '—'}</li>
-              <li><span class="band" data-band="secure">Secure</span>${target}</li>
-              <li><span class="band" data-band="developing">Developing</span>${grades[at + 1] || '—'}</li>
-              <li><span class="band" data-band="needs_work">Needs work</span>${grades[at + 2] ? `${grades[at + 2]} or lower` : '—'}</li>
-            </ul>
-            ${recent.length
-              ? html`<p class="label" style="margin-top:14px">Your last ${recent.length === 1 ? 'paper' : `${recent.length} papers`}</p>
-                  <p class="row row--tight" style="margin-top:6px">${recent.map((attempt) => html`<span class="band" data-band="${targetBand(attempt.grade, target, subject.grade_scheme)}" title="${attempt.title || ''}">${attempt.grade}</span>`)}</p>`
-              : ''}`
+      ${recent.length
+        ? html`<p class="label" style="margin-top:14px">Recent scores</p>
+            <p class="row row--tight" style="margin-top:6px">${recent.map((attempt) => html`<span class="tag" title="${attempt.title || ''}">${attempt.marks_awarded}/${attempt.max_marks}</span>`)}</p>`
         : ''}
     </section>`;
   }

@@ -67,6 +67,24 @@ test('raw-mark qualifications keep session results as marks and percentages with
   assert.equal(api.getProgress().paper_attempts[0].grade, null);
 });
 
+test('full papers and custom tests save scores without using generic qualification grades', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  for (const [kind, title, gradeScheme] of [
+    ['full_paper', 'GCSE Maths Foundation', 'gcse'],
+    ['full_paper', 'AS Maths Paper 1', 'alevel'],
+    ['custom_test', 'Mixed Maths test', 'alevel'],
+  ]) {
+    const session = createSession({ kind, subject_id: 's', title, question_ids: [q.question_id] });
+    session.marks[q.question_id] = q.marks;
+    const result = await finishSession(session, { questions: [q], subject: { grade_scheme: gradeScheme } });
+    assert.equal(result.marks_awarded, q.marks, title);
+    assert.equal(result.percentage, 100, title);
+    assert.equal(result.grade, null, title);
+  }
+  assert.deepEqual(api.getProgress().paper_attempts.map(attempt => attempt.grade), [null, null, null]);
+});
+
 test('concurrent and repeated saves record a completed result only once', async () => {
   globalThis.localStorage = makeStorage();
   await api.init();

@@ -189,7 +189,7 @@ function render(summary, data, year) {
       <p class="small muted">Latest marks in the period for each primary official spec point, ordered by marks dropped. ${year ? 'Last practised is the most recent answer on that spec point in the last 12 months, including dates outside the filter.' : 'Last practised covers the chosen dates only, because the 12-month history did not load.'}</p>
       <div data-section="points"></div>`)}
     ${section('Papers and custom tests', html`
-      <p class="small muted">These results are separate from the question totals. Grades appear when recorded by PPP.</p>
+      <p class="small muted">These results are separate from the question totals.</p>
       <div data-section="results"></div>`)}
     ${section('Enrolment and manually marked coverage', html`
       <p class="small muted">Current coverage and qualifications. The date filter applies to activity and marks.</p>
@@ -251,11 +251,10 @@ function render(summary, data, year) {
     pointRows.map(row => [row.node ? nodeLabel(row.node) : row.id, label(row.subject_id), row.count, scoreLabel(row), row.dropped, lastLabel(row.id)]),
     'No spec point scores in this period.');
 
-  place('results', 'Paper and custom test results', ['Paper or test', 'Subject', 'Recorded', 'Result type', 'Marks', 'Grade'], scoped(summary.results).map(row => [
+  place('results', 'Paper and custom test results', ['Paper or test', 'Subject', 'Recorded', 'Result type', 'Marks'], scoped(summary.results).map(row => [
     bundles.get(row.subject_id)?.papersById.get(row.paper_id)?.title || row.title || 'Practice',
     label(row.subject_id), stamp(row.timestamp), modes[row.mode] || 'Marking detail unavailable',
     hasValidMark(row) ? scoreLabel({ awarded: row.marks_awarded, max: row.max_marks, percentage: 100 * row.marks_awarded / row.max_marks }) : '—',
-    row.grade || '—',
   ]), 'No paper or test results in this period.');
 
   place('enrolled', 'Enrolled qualifications', ['Subject', 'Qualification'], summary.enrolled.filter(id => !subjectFilter || id === subjectFilter).map(id => {

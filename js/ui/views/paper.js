@@ -1,7 +1,7 @@
 // One paper: how to get it, sit it (timed or untimed), log a score, see its questions
 // and your attempt history. Works for official, AI and predicted papers alike.
 
-import { GRADE_SCHEMES, PAPER_TYPES } from '../../config/app.config.js';
+import { PAPER_TYPES } from '../../config/app.config.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
@@ -9,7 +9,7 @@ import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { loadReportIndex, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
-import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
+import { isCompletePaper, latestByQuestion, paperHistory, ragFor } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
@@ -20,7 +20,6 @@ import { paperDisplayTitle } from '../paper-title.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
 import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
 import { startSingle } from '../student.js';
-import { targetGrade } from '../subject-colours.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, openModal, pageHead, sourceBadge, toast } from '../ui.js';
 
 export async function mount(element, context) {
@@ -44,12 +43,6 @@ export async function mount(element, context) {
   const markScheme = isSafeUrl(paper.full_mark_scheme_pdf_url) ? paper.full_mark_scheme_pdf_url : null;
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
-  const target = targetGrade(subject);
-  const schemeBands = subject.grade_policy === 'raw_marks_only' ? [] : GRADE_SCHEMES[subject.grade_scheme]?.bands || [];
-  const bounds = paper.grade_boundaries?.length
-    ? [...paper.grade_boundaries].sort((a, b) => b.min_percentage - a.min_percentage).map((b) => [b.grade, b.min_percentage])
-    : schemeBands;
-  const officialBounds = Boolean(paper.grade_boundaries?.length);
   const SHOW_FIRST = 7;
   let showAll = false;
 
@@ -61,22 +54,18 @@ export async function mount(element, context) {
       ${attempts.length
         ? html`<ul class="attempt-list">
               ${attempts.map((attempt, index) => {
-                const showGrade = attempt.grade && (subject.grade_policy !== 'raw_marks_only' || paper.grade_boundaries?.length);
-                const band = target && showGrade ? targetBand(attempt.grade, target, subject.grade_scheme) : null;
                 const session = attempt.session_id && api.getSession(attempt.session_id);
                 return html`<li>
                   <span>${fmtDate(attempt.timestamp)}</span>
                   <b class="attempt-list__score">${attempt.marks_awarded}/${attempt.max_marks}</b>
                   <span class="rag-dot" data-rag="${ragFor(attempt.percentage)}" title="${fmtPercent(attempt.percentage)}"></span>
-                  ${showGrade ? html`<span class="grade-stamp grade-stamp--sm" data-band="${band || ''}" title="${band ? TARGET_BANDS[band].label : `Grade ${attempt.grade}`}">${attempt.grade}</span>` : html`<span></span>`}
                   <span class="attempt-list__act">
                     ${session ? html`<a class="btn btn--sm" href="${links.session(attempt.session_id)}">Review</a>` : html`<span class="muted small">${attempt.session_kind === 'logged' ? 'logged' : ''}</span>`}
                     <button type="button" class="btn btn--sm btn--ghost btn--icon" data-delete-attempt="${index}" aria-label="Delete the attempt from ${fmtDate(attempt.timestamp)}">${icon('trash', { size: 15 })}</button>
                   </span>
                 </li>`;
               })}
-            </ul>
-            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : subject.grade_policy === 'raw_marks_only' ? 'This qualification’s available sample papers are tracked by raw marks; grade boundaries are not available.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
+            </ul>`
         : html`<div class="empty-doodle">${doodle('blankPaper')}<div>
               <p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>
               <p class="hand empty-doodle__note">your first go will show up here</p>
@@ -188,15 +177,6 @@ export async function mount(element, context) {
                     ${paper.official_source_url
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
                       : ''}`}
-          ${bounds.length && !paper.resources_only
-              ? html`<p class="field__label" style="margin-top:20px">${officialBounds ? `Grade boundaries${paper.year ? ` · ${paper.series} ${paper.year}` : ''}` : 'Indicative grade boundaries'}</p>
-                  <div class="boundaries">
-                    ${bounds.map(([grade, minimum]) => html`<span>${grade}<b>${Math.ceil((minimum / 100) * paper.total_marks)}</b></span>`)}
-                  </div>
-                  <p class="small muted" style="margin-top:8px">
-                    Out of ${paper.total_marks}. ${officialBounds ? `From ${subject.board}, used for your grade on this paper.` : 'Typical boundaries for the level, not this paper’s official ones.'}
-                  </p>`
-              : ''}
           </section>
           ${paper.resources_only && !paperHistory(progress.paper_attempts).some(attempt => attempt.paper_id === paper.paper_id) ? '' : html`<div data-attempts>${attemptsCard()}</div>`}
         </aside>
@@ -364,7 +344,7 @@ export async function mount(element, context) {
       subject_id: subject.subject_id,
       title: paper.title,
       session_kind: 'logged',
-      grade: gradeFor(percentage, subject.grade_scheme, paper.grade_boundaries, subject.grade_policy),
+      grade: null,
     });
     setHtml($('[data-attempts]', element), attemptsCard());
     toast(`${api.isSignedIn() ? 'Saved' : 'Recorded temporarily'}: ${entry.marks}/${paper.total_marks} (${fmtPercent(percentage)}).`, { type: 'success' });

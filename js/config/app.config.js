@@ -38,9 +38,8 @@ export const RAG = { green: 70, amber: 40 };
 export const RAG_LABELS = { green: 'Secure', amber: 'Developing', red: 'Needs work', none: 'No data yet' };
 
 /**
- * Indicative grade bands as minimum percentages. Real boundaries change with every paper
- * and series, so the UI always labels these as indicative. A paper record can carry its own
- * `grade_boundaries` ([{ grade, min_percentage }]) to override the scheme.
+ * Grade scales used for target grades. The legacy percentage thresholds are retained here
+ * for the analytics helpers. Student results are recorded as marks and percentages.
  */
 export const GRADE_SCHEMES = {
   alevel: { label: 'A-Level A*–E', fail: 'U', bands: [['A*', 80], ['A', 70], ['B', 60], ['C', 50], ['D', 40], ['E', 30]] },

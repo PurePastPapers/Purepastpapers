@@ -1,8 +1,8 @@
 // The Comprehensive Data Hub (PRD 4.4): every question attempt, topic mastery with
-// Red / Amber / Green ratings, and paper and test history with grade trends.
+// Red / Amber / Green ratings, and paper and test history with score trends.
 // One filter row (subject) scopes every number, chart and table on the page.
 
-import { DIFFICULTIES, GRADE_SCHEMES, LIMITS, PAPER_TYPES, RAG, RAG_LABELS } from '../../config/app.config.js';
+import { DIFFICULTIES, LIMITS, PAPER_TYPES, RAG, RAG_LABELS } from '../../config/app.config.js';
 import { isEnabled } from '../../config/phases.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import { fmtDate, fmtDayMonth, fmtDuration, fmtRelative, percent, plural, uniq } from '../../core/utils.js';
@@ -379,7 +379,7 @@ export async function mount(element, context) {
               </td>
               <td><span class="badge ${attempt.paper_type === 'real_past_paper' ? 'badge--official' : ''}">${PAPER_TYPES[attempt.paper_type]?.label || attempt.paper_type}</span></td>
               <td class="num">${attempt.marks_awarded}/${attempt.max_marks}</td>
-              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag">Grade ${attempt.grade}</span>` : ''}</td>
+              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })}</td>
               <td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>
               <td class="right">
                 ${attempt.session_kind === 'offline_test'
@@ -396,7 +396,6 @@ export async function mount(element, context) {
   }
 
   function papersTab() {
-    const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     return html`<div class="stack stack--lg">
       <section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -415,7 +414,6 @@ export async function mount(element, context) {
           })}
         </div>
         <div data-history-table>${historyTable()}</div>
-        <p class="small muted" style="margin-top:12px">Grades are indicative (${schemes.join(', ')}): real boundaries change with every paper and series.</p>
       </section>
     </div>`;
   }
