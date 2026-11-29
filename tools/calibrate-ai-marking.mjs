@@ -19,6 +19,7 @@ const record = async (caseId, expected, evidence, action, answer, image) => {
     case: caseId,
     action,
     expected,
+    inputMode: image ? 'ink' : 'typed',
     status: result?.status || 'failed',
     mark: result?.status === 'marked' ? result.marks : null,
     elapsedMs: Math.round(performance.now() - start),
@@ -27,21 +28,21 @@ const record = async (caseId, expected, evidence, action, answer, image) => {
   return result;
 };
 
-for (const fixture of calibrationFixtures) {
-  const evidence = resolveEvidence(fixture.questionId, null);
-  for (const example of fixture.cases) {
-    if ('answer' in example) {
-      await record(example.id, example.expectedMarks, evidence, 'score', example.answer);
-    }
-  }
-}
-
 const { chromium } = await import('playwright');
 const browser = await chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? {
   executablePath: process.env.PPP_CHROMIUM_EXECUTABLE,
   args: ['--no-sandbox'],
 } : {});
 try {
+  for (const fixture of calibrationFixtures) {
+    const evidence = resolveEvidence(fixture.questionId, null);
+    for (const example of fixture.cases) {
+      if ('answer' in example) {
+        await record(example.id, example.expectedMarks, evidence, 'score', example.answer);
+      }
+    }
+  }
+
   const page = await browser.newPage();
   const diodeId = 'EDX_9PH0_2025_JUNE_01_Q11_U01';
   const evidence = resolveEvidence(diodeId, null);
@@ -86,7 +87,7 @@ try {
       await record(example.id, example.expectedMarks, evidence, 'score', transcript.transcript, image);
     } else {
       rows.push({
-        qualification: evidence.qualification, case: example.id, action: 'score',
+        qualification: evidence.qualification, case: example.id, action: 'score', inputMode: 'ink',
         expected: example.expectedMarks, status: 'abstained', mark: null, elapsedMs: 0, inputTokens: 0, outputTokens: 0,
       });
     }
@@ -98,8 +99,15 @@ try {
 const scores = rows.filter(row => row.action === 'score');
 const inputTokens = rows.reduce((total, row) => total + row.inputTokens, 0);
 const outputTokens = rows.reduce((total, row) => total + row.outputTokens, 0);
+const medianDuration = (cases) => {
+  const milliseconds = cases.map(row => row.elapsedMs).filter(ms => ms > 0).sort((a, b) => a - b);
+  return milliseconds.length ? milliseconds[Math.floor(milliseconds.length / 2)] : null;
+};
 console.log(JSON.stringify({
   rows,
+  medianTypedScoreMs: medianDuration(scores.filter(row => row.inputMode === 'typed')),
+  medianInkTranscriptionMs: medianDuration(rows.filter(row => row.action === 'transcribe')),
+  medianInkScoreMs: medianDuration(scores.filter(row => row.inputMode === 'ink')),
   exactMarks: scores.filter(row => row.status === 'marked' && row.mark === row.expected).length,
   scoreCases: scores.length,
   overAwards: scores.filter(row => row.status === 'marked' && row.mark > row.expected).length,
