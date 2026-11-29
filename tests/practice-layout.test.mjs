@@ -158,6 +158,13 @@ test('Practice carries the current mode to any subject that supports it', { skip
     const biology = 'EDX_ALEVEL_BIOL_9BN0';
     const history = 'EDX_ALEVEL_HIST_9HI0';
     const paperOnly = 'AQA_GCSE_PSYCH_8182';
+    // Keep the empty-bank case isolated from changes to the published subject catalogue.
+    await page.route('**/data/packs/index.json', async (route) => {
+      const response = await route.fetch();
+      const index = await response.json();
+      const packs = index.packs.filter((pack) => pack.subject_id !== paperOnly);
+      await route.fulfill({ response, json: { ...index, packs } });
+    });
     await page.goto(BASE);
     await page.evaluate(async enrolled_subjects => {
       const api = await import('/js/data/api.js');
