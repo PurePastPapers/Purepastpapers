@@ -152,6 +152,22 @@ async function restorePendingSignup(email, userId) {
 
   let pending;
   try { pending = JSON.parse(raw); } catch { return null; }
+  return importPending(pending, userId, () => { try { localStorage.removeItem(key); } catch {} });
+}
+
+/** Guest work staged in this tab before leaving for Google (sessionStorage, so it never reaches another tab or learner). */
+const oauthGuestKey = `${namespace}:oauth-guest`;
+function readOAuthGuest() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(oauthGuestKey) || 'null');
+    return saved && Date.now() - Number(saved.at) < 15 * 60 * 1000 ? saved : null;
+  } catch { return null; }
+}
+function clearOAuthGuest() {
+  try { sessionStorage.removeItem(oauthGuestKey); } catch {}
+}
+
+async function importPending(pending, userId, onImported = () => {}) {
   const guestProgress = pending?.progress || pending;
 
   // A different device can save between checking for progress and restoring it.
@@ -165,7 +181,7 @@ async function restorePendingSignup(email, userId) {
   if (inserted?.length) {
     copyGuestPracticeDrafts(userId);
     await adoptGuestInk(userId, pending?.inkReferences).catch(() => {});
-    try { localStorage.removeItem(key); } catch {}
+    onImported();
     return { imported: true, nextRoute: pending?.nextRoute || null };
   }
 
@@ -281,12 +297,17 @@ export const supabaseAdapter = {
   },
 
   /** Sends the browser to Google. `next` is a local route to open afterwards. Never returns normally. */
-  async signInWithGoogle({ next = null } = {}) {
+  async signInWithGoogle({ next = null, guest = null } = {}) {
     const client = await getClient();
     try { sessionStorage.setItem(oauthKey, JSON.stringify({ next: next && next.startsWith('/') && !next.startsWith('//') ? next : null, at: Date.now() })); } catch {}
+    clearOAuthGuest();
+    if (guest?.progress) {
+      try { sessionStorage.setItem(oauthGuestKey, JSON.stringify({ ...guest, at: Date.now() })); } catch { /* too large or blocked: sign-in still works */ }
+    }
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: callbackUrl() } });
     if (error) {
       clearOAuthReturn();
+      clearOAuthGuest();
       throw friendlyAuthError(error);
     }
   },
@@ -298,6 +319,7 @@ export const supabaseAdapter = {
 
   discardOAuthReturn() {
     clearOAuthReturn();
+    clearOAuthGuest();
   },
 
   async signOut() {
@@ -467,7 +489,16 @@ export const supabaseAdapter = {
     if (!data.session?.user) throw new Error('This link is invalid or has expired. Return to the site and try again.');
     const oauth = recovery ? null : readOAuthReturn();
     clearOAuthReturn();
-    const pendingSignup = recovery ? null : await applyPendingSignup(data.session);
+    const oauthGuest = oauth ? readOAuthGuest() : null;
+    clearOAuthGuest();
+    let pendingSignup = recovery ? null : await applyPendingSignup(data.session);
+    // A first Google sign-in keeps the guest work from before the redirect. Only a brand-new
+    // account takes it, and only while it has no saved progress yet (the insert skips an existing
+    // row), so a returning learner never inherits what someone else did as a guest in this tab.
+    if (!pendingSignup?.imported && oauthGuest && isNewAccount(data.session.user)) {
+      const imported = await importPending(oauthGuest, data.session.user.id).catch(() => null);
+      if (imported?.imported) pendingSignup = { ...imported, nextRoute: pendingSignup?.nextRoute || null };
+    }
     if (recovery) {
       try { sessionStorage.setItem(recoverySessionKey, JSON.stringify({ userId: data.session.user.id, at: Date.now() })); } catch {}
     } else {

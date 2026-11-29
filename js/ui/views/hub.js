@@ -46,7 +46,8 @@ export async function mount(element, context) {
   const { progress } = student;
   const bundles = new Map(student.bundles);
   // Keep history for subjects that have since been removed from "My subjects".
-  const strays = uniq([...progress.question_attempts, ...progress.paper_attempts].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
+  // Answers saved to mark later count too, so they stay visible and markable after unenrolling.
+  const strays = uniq([...progress.question_attempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
   for (const [id, bundle] of await getBundles(strays)) bundles.set(id, bundle);
   const subjectOrder = [...bundles.keys()];
 

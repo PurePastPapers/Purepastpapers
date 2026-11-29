@@ -3,7 +3,7 @@
 // Layouts: 'app' | 'public' | 'focus' (distraction-free runner: no top bar).
 
 import { isEnabled, navGroups } from '../config/phases.js';
-import { $, $$, html, on, setHtml } from '../core/dom.js';
+import { $, $$, focusSection, html, on, setHtml } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { icon } from './icons.js';
 import { pppMark } from './logo.js';
@@ -117,6 +117,7 @@ export function mountShell(container) {
     if (!target) return; // not on the landing page: the link goes home and scrolls there
     event.preventDefault();
     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    focusSection(target);
   });
   on(root, 'click', '.menu__item', () => $('[data-menu]', root)?.removeAttribute('open'));
   document.addEventListener('click', (event) => {

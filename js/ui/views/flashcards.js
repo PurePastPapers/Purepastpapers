@@ -279,7 +279,12 @@ export function mount(element, context) {
     if (!specSetRequests.has(deck.id)) {
       const request = (async () => {
         const subjectId = deckSubjectId(deck);
-        if (subjectId) await ensureSpec(subjectId).catch(() => null);
+        // Without the subject's spec map every card would look like an exam skills card, and
+        // applying that would change which cards are in play. Fail instead: nothing is cached,
+        // the saved selection on the server is left alone, and the next visit tries again.
+        if (deck.catalogue_id && !subjectId) throw new Error('This set’s subject could not be loaded.');
+        if (subjectId) await ensureSpec(subjectId);
+        if (subjectId && !mapperFor(subjectId)) throw new Error('This set’s spec points could not be loaded.');
         const mapper = mapperFor(subjectId) || (() => []);
         const sets = describeSets(await flashcards.listDeckSpecSets(deck.id), mapper);
         specSets.set(deck.id, sets);
@@ -333,6 +338,7 @@ export function mount(element, context) {
   async function syncSelection(deck, { force = false } = {}) {
     const sets = await loadSpecSets(deck);
     const choice = choiceFor(deck);
+    if (choice.mode === 'learnt') learnedSet(); // throws if progress is unreadable: never apply "nothing learnt" by accident
     const mapper = mapperFor(deckSubjectId(deck)) || (() => []);
     const request = selectionRequest(sets, mapper, choice, pickerFor(choice));
     const key = `ppp.flashcards.applied.${mountOwner}.${deck.id}`;

@@ -17,7 +17,8 @@ export async function mount(element, context) {
   const next = context.query.next?.startsWith('/') ? context.query.next : null;
   const other = signup ? links.login(next) : links.signup(next);
   context.setTitle(signup ? 'Create an account' : 'Log in');
-  const subjects = signup ? await getSubjects() : [];
+  // Only decorative example names come from this list: the form must still render if it fails.
+  const subjects = signup ? await getSubjects().catch(() => []) : [];
   const names = [...new Set(subjects.map((subject) => subject.subject.replace(/\s*\(.*\)$/, '')))];
   const backend = api.backendInfo();
 
