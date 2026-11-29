@@ -83,6 +83,22 @@ export function practiceModes(bundle) {
   return practiceAvailability(bundle.subject, testEntries(pool, pool, bundle.questionsById));
 }
 
+/** Loaded eligibility, independent of learned-topic and saved Practice filters. */
+export function questionAvailability(bundle, tier = null) {
+  const eligible = (questions) => {
+    const pool = testPool(practicePool({ questions }), bundle.papersById);
+    return testEntries(pool, pool, bundle.questionsById);
+  };
+  const bank = eligible(bundle.unscopedQuestions || bundle.questions);
+  const scoped = eligible(questionsForTier(bundle.questions, tier, bundle.papersById));
+  return {
+    state: bundle.subject.has_written_exam === false ? 'no-written'
+      : !bank.length ? 'empty' : !scoped.length ? 'scope-empty' : 'populated',
+    entries: scoped,
+    modes: practiceAvailability(bundle.subject, scoped).modes,
+  };
+}
+
 /**
  * Learning counts for each tier of a tiered subject ('' = every tier), so the add/edit window
  * can show the right number for the tier picked. Null for an untiered subject.
@@ -161,7 +177,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
             ${actions
               ? html`<footer class="row row--tight">
                   <a class="btn btn--sm" href="${links.papers(id)}">Papers</a>
-                  <a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>
+                  ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>` : html`<a class="btn btn--sm" href="${links.subject(id)}">Questions coming soon</a>`}
                   <a class="btn btn--sm" href="${links.subject(id)}">Topics</a>
                 </footer>`
               : ''}`
@@ -209,7 +225,7 @@ export function manageCard(bundle, summary, progress, { tilt = 0 } = {}) {
         : html`<p class="small muted">${subject.no_written_exam}</p>`}
       <footer class="row row--tight">
         ${subject.has_written_exam ? html`<a class="btn btn--sm btn--primary" href="${links.subject(id)}">Topics learned</a>` : ''}
-        ${subject.has_written_exam ? html`<a class="btn btn--sm" href="${links.practice({ subject: id, mode: 'individual' })}">Browse questions</a>` : ''}
+        ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id, mode: 'individual' })}">Browse questions</a>` : subject.has_written_exam ? html`<a class="btn btn--sm" href="${links.subject(id)}">Question availability</a>` : ''}
         <button type="button" class="btn btn--sm" data-edit="${id}">Edit</button>
         <button type="button" class="linkbtn small subject-card__remove" data-unenrol="${id}">Remove</button>
       </footer>

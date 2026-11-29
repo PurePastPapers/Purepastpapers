@@ -58,7 +58,7 @@ git switch codex/supabase-account-sync-2026-11-16
    reaches project team addresses and is currently limited to 2 emails per hour.
 6. Confirm the project has the email provider enabled. The website URL and publishable
    key are already set in `js/config/supabase.config.js`; both are public values.
-7. After the feature branch is merged and GitHub Pages publishes it, test signup with a
+7. After the feature branch is merged and Cloudflare Workers Builds publishes it, test signup with a
    new email, confirmation, login, password reset, progress sync on another device,
    export/import, and account deletion.
 
@@ -74,13 +74,16 @@ git switch codex/supabase-account-sync-2026-11-16
 - Students can reset their password from the login page and download/import a JSON backup
   from Account. The old “older browser account” login (`/legacy-login`) was removed on
   2026-11-27 because no one had such an account.
-- Progress sync writes a complete JSON snapshot. If the same account is edited at the same
-  time on two devices, the last saved snapshot wins.
+- Progress remains one owner-scoped JSON document. Normal saves use a three-way merge
+  inside compare-and-swap retries: independent attempts survive stale writes and
+  conflicting edits to one attempt are reported. Explicit backup restore/reset replaces
+  the document. Ordinary failed writes are retried by the next save while the page is
+  open; they do not have a durable offline outbox after closing the page.
 
 ## Local setup
 
 Run `npm start` and use `http://localhost:5173`. The project has no bundler, so the
-browser loads `supabase-js` from esm.sh when a Supabase operation is first used. No
+browser loads the pinned local Supabase JS bundle from `js/vendor/supabase/` on first use. No
 `npm install` is needed for the site itself.
 
 ## Google sign-in

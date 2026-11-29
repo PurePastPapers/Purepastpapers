@@ -40,6 +40,7 @@ export function testEntries(matches, pool, questionsById) {
 }
 
 export function practiceAvailability(subject, officialEntries) {
+  if (subject.has_written_exam === false || !officialEntries.length) return { modes: [], defaultMode: undefined };
   const configured = subject.practice_modes || [];
   const hasBuilder = subject.has_written_exam !== false && isEnabled('customPractice')
     && officialEntries.some(question => question.source_type === 'real_past_paper');

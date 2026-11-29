@@ -54,7 +54,7 @@ export const subjects = [
     subject_id: 'EDX_ALEVEL_FMATH_9FM0', level: 'A-Level', subject: 'Further Mathematics', board: 'Edexcel', spec_code: '9FM0',
     spec_notes: 'Core Pure 1 & 2, Further Pure/Stats/Mech/Decision', subject_category: 'STEM',
     sp_prefix: 'EDX_FMATH', id_stem: 'EDX_9FM0', extra_hard: true,
-    official_url: `${PEARSON}/edexcel-a-levels/mathematics-2017${EXAM_MATERIALS}`,
+    official_url: `${PEARSON}/edexcel-a-levels/further-mathematics-2017${EXAM_MATERIALS}`,
     catalogue: { first: 2019, pattern: 'summer', papers: [
       ['P1', 'Paper 1: Core Pure Mathematics 1', 75, 90],
       ['P2', 'Paper 2: Core Pure Mathematics 2', 75, 90],
@@ -214,10 +214,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_BUS_CTEC', level: 'Level 3', subject: 'Applied Business', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business, 3 Business decisions.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3BUS', id_stem: 'OCR_CTECBUS',
     official_url: `${OCR}/cambridge-technicals/business/assessment/`,
-    catalogue_note: 'Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1, 2 and 3 (January and June series; earlier series are not public). Two January 2025 Unit 3 parts are left out because OCR removed the appendix they use.',
   },
   {
     subject_id: 'OCR_L3_IT_AAQ', level: 'Level 3', subject: 'IT: Data Analytics', board: 'OCR', spec_code: 'H119',
@@ -242,10 +242,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_SPORT_CTEC', level: 'Level 3', subject: 'Sport', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3SPORT', id_stem: 'OCR_CTECSPORT',
     official_url: `${OCR}/cambridge-technicals/sport-and-physical-activity/assessment/`,
-    catalogue_note: 'Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1 and 3 (January and June series; earlier series are not public).',
   },
   {
     subject_id: 'OCR_L3_APPSCI_AAQ', level: 'Level 3', subject: 'Applied Science', board: 'OCR', spec_code: 'H151',

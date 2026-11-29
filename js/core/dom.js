@@ -121,3 +121,13 @@ export const readFileText = (file) =>
     reader.onerror = () => reject(new Error('That file could not be read.'));
     reader.readAsText(file);
   });
+
+/**
+ * Moves keyboard focus to a section's heading after an in-page jump, so the next Tab
+ * reaches a control in that section instead of returning to where the jump started.
+ */
+export function focusSection(section) {
+  const heading = section.querySelector('h1, h2') || section;
+  if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+}

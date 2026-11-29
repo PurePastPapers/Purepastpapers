@@ -17,6 +17,8 @@ import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
+import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
@@ -132,7 +134,7 @@ export async function mount(element, context) {
   const availability = new Map([...bundles].map(([id, bundle]) => [id, practiceModes(bundle)]));
   const enrolled = progress.enrolled_subjects.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
   const explicit = bundles.get(requested);
-  const bundle = availability.get(requested)?.modes.length
+  const bundle = explicit
     ? explicit
     : !user && requested
       ? null
@@ -158,6 +160,11 @@ export async function mount(element, context) {
       })}`,
     );
     return;
+  }
+
+  if (!availability.get(bundle.subject.subject_id)?.modes.length) {
+    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    return wireBoardWaitlist(element);
   }
 
   const { subject, spec, textbooks } = bundle;
@@ -409,7 +416,7 @@ export async function mount(element, context) {
   save();
 
   const availableQuestions = practicePool(bundle);
-  const questionBank = mode === 'timed_test' ? testPool(availableQuestions, bundle.papersById) : availableQuestions;
+  const questionBank = testPool(availableQuestions, bundle.papersById);
   const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
   const emptyBank = () => emptyState({
     iconName: 'file',
@@ -977,9 +984,10 @@ export async function mount(element, context) {
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
           <label class="row row--tight row--nowrap small">
             <span class="muted">Custom</span>
-            <input class="input input--sm input--num" type="number" min="5" max="240" step="5" value="${state.minutes}" data-minutes-input aria-label="Custom length in minutes" />
+            <input class="input input--sm input--num" type="number" min="5" max="240" step="5" value="${state.minutes}" data-minutes-input aria-label="Custom length in minutes, 5 to 240" aria-describedby="minutes-error" />
           </label>
         </div>
+        <p class="small field__error" id="minutes-error" data-minutes-error role="alert" hidden>Choose a length from 5 to 240 minutes.</p>
       </fieldset>
       <fieldset class="card ruled builder__card tilt-2">
         <i class="tape tape--c" aria-hidden="true"></i>
@@ -1083,7 +1091,7 @@ export async function mount(element, context) {
         <p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>
         <p class="small muted">
-          ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result in this browser.'}
+          ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
       </div>
@@ -1208,7 +1216,7 @@ export async function mount(element, context) {
           </div>
           <div class="qsplit__side stack stack--sm">
             ${goLine(qid)}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
@@ -1291,7 +1299,7 @@ export async function mount(element, context) {
                   ${schemeOpen ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
                 </div>
                 <div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>
@@ -1743,10 +1751,11 @@ export async function mount(element, context) {
     'input',
     '[data-minutes-input]',
     debounce((event, input) => {
-      const minutes = Math.round(Number(input.value));
-      if (minutes >= 5 && minutes <= 240) change(() => (state.minutes = minutes), { keepControls: true });
+      if (minutesInputValid()) change(() => (state.minutes = Math.round(Number(input.value))), { keepControls: true });
     }, 350),
   );
+  // Checked straight away (not debounced), so Start and Export can refuse a length outside 5 to 240.
+  on(element, 'input', '[data-minutes-input]', () => minutesInputValid());
   on(element, 'click', '[data-difficulty]', (event, button) => change(() => (state.difficulty = button.dataset.difficulty)));
   on(element, 'click', '[data-source]', (event, button) => change(() => (state.source = button.dataset.source)));
   on(element, 'click', '[data-clear-group]', (event, button) => change(() => (state[button.dataset.clearGroup] = [])));
@@ -2198,8 +2207,25 @@ export async function mount(element, context) {
     else toast('That was the last question in this list.', { type: 'info' });
   });
 
+  /** False (and the error shown) when the custom length box holds a value outside 5 to 240 minutes. */
+  function minutesInputValid() {
+    const input = $('[data-minutes-input]', element);
+    if (!input) return true;
+    const minutes = Math.round(Number(input.value));
+    const valid = input.value.trim() !== '' && Number.isFinite(minutes) && minutes >= 5 && minutes <= 240;
+    input.setAttribute('aria-invalid', String(!valid));
+    const error = $('[data-minutes-error]', element);
+    if (error) error.hidden = valid;
+    return valid;
+  }
+  const refuseLength = () => {
+    toast('Choose a test length from 5 to 240 minutes first.', { type: 'error' });
+    $('[data-minutes-input]', element)?.focus();
+  };
+
   on(element, 'click', '[data-export-test]', async (event, button) => {
     const built = button.dataset.exportTest === 'built';
+    if (built && !minutesInputValid()) return refuseLength();
     const ids = built ? currentTest?.question_ids : state.selected;
     if (!ids?.length) return;
     const title = built ? `Custom ${fmtMinutes(currentTest.time_limit_minutes)} test · ${subject.subject}` : `Question set · ${subject.subject}`;
@@ -2233,6 +2259,7 @@ export async function mount(element, context) {
   });
 
   on(element, 'click', '[data-start-test]', async (event, button) => {
+    if (!minutesInputValid()) return refuseLength();
     const test = currentTest;
     if (!test?.questions.length) return;
     button.disabled = true;

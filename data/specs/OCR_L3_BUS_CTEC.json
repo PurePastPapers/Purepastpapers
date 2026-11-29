@@ -1,47 +1,204 @@
 {
-  "subject_id": "OCR_L3_BUS_CTEC",
-  "sections": [
+ "subject_id": "OCR_L3_BUS_CTEC",
+ "sections": [
+  {
+   "id": "OCR_L3BUS_SEC_U1",
+   "title": "Unit 1: The business environment",
+   "note": "Externally examined · mandatory",
+   "topics": [
     {
-      "id": "OCR_L3BUS_SEC_U1",
-      "title": "Unit 1: The business environment",
-      "note": "Externally examined",
-      "topics": [
-        {
-          "id": "OCR_L3BUS_U1",
-          "code": "1",
-          "title": "The business environment",
-          "kind": "topic",
-          "points": [
-            {"id":"OCR_L3BUS_U1_1.1","code":"1.1","title":"Types of business and their objectives"},
-            {"id":"OCR_L3BUS_U1_1.2","code":"1.2","title":"Functional areas of business and how they work together"},
-            {"id":"OCR_L3BUS_U1_1.3","code":"1.3","title":"Organisational structures"},
-            {"id":"OCR_L3BUS_U1_1.4","code":"1.4","title":"Financial information: costs, revenue, break-even, cash flow and accounts"},
-            {"id":"OCR_L3BUS_U1_1.5","code":"1.5","title":"Businesses and their stakeholders"},
-            {"id":"OCR_L3BUS_U1_1.6","code":"1.6","title":"External influences and constraints on business"},
-            {"id":"OCR_L3BUS_U1_1.7","code":"1.7","title":"Assessing business performance to inform future activities"}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "OCR_L3BUS_SEC_U2",
-      "title": "Unit 2: Working in business",
-      "note": "Externally examined",
-      "topics": [
-        {
-          "id": "OCR_L3BUS_U2",
-          "code": "2",
-          "title": "Working in business",
-          "kind": "topic",
-          "points": [
-            {"id":"OCR_L3BUS_U2_2.1","code":"2.1","title":"Protocols to be followed when working in business"},
-            {"id":"OCR_L3BUS_U2_2.2","code":"2.2","title":"Organising and arranging meetings"},
-            {"id":"OCR_L3BUS_U2_2.3","code":"2.3","title":"Using business documents"},
-            {"id":"OCR_L3BUS_U2_2.4","code":"2.4","title":"Prioritising business activities"},
-            {"id":"OCR_L3BUS_U2_2.5","code":"2.5","title":"Communicating effectively with stakeholders"}
-          ]
-        }
-      ]
+     "id": "OCR_L3BUS_U1",
+     "code": "1",
+     "title": "The business environment",
+     "kind": "topic",
+     "points": [
+      {
+       "id": "OCR_L3BUS_U1_LO1",
+       "code": "LO1",
+       "title": "Understand different types of businesses and their objectives"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO2",
+       "code": "LO2",
+       "title": "Understand how the functional areas of businesses work together to support the activities of businesses"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO3",
+       "code": "LO3",
+       "title": "Understand the effect of different organisational structures on how businesses operate"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO4",
+       "code": "LO4",
+       "title": "Be able to use financial information to check the financial health of businesses"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO5",
+       "code": "LO5",
+       "title": "Understand the relationship between businesses and stakeholders"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO6",
+       "code": "LO6",
+       "title": "Understand the external influences and constraints on businesses and how businesses could respond"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO7",
+       "code": "LO7",
+       "title": "Understand why businesses plan"
+      },
+      {
+       "id": "OCR_L3BUS_U1_LO8",
+       "code": "LO8",
+       "title": "Be able to assess the performance of businesses to inform future business activities"
+      }
+     ]
     }
+   ]
+  },
+  {
+   "id": "OCR_L3BUS_SEC_U2",
+   "title": "Unit 2: Working in business",
+   "note": "Externally examined · mandatory",
+   "topics": [
+    {
+     "id": "OCR_L3BUS_U2",
+     "code": "2",
+     "title": "Working in business",
+     "kind": "topic",
+     "points": [
+      {
+       "id": "OCR_L3BUS_U2_LO1",
+       "code": "LO1",
+       "title": "Understand protocols to be followed when working in business"
+      },
+      {
+       "id": "OCR_L3BUS_U2_LO2",
+       "code": "LO2",
+       "title": "Understand factors that influence the arrangement of business meetings"
+      },
+      {
+       "id": "OCR_L3BUS_U2_LO3",
+       "code": "LO3",
+       "title": "Be able to use business documents"
+      },
+      {
+       "id": "OCR_L3BUS_U2_LO4",
+       "code": "LO4",
+       "title": "Be able to prioritise business tasks"
+      },
+      {
+       "id": "OCR_L3BUS_U2_LO5",
+       "code": "LO5",
+       "title": "Understand how to communicate effectively with stakeholders"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OCR_L3BUS_SEC_U3",
+   "title": "Unit 3: Business decisions",
+   "note": "Externally examined · optional",
+   "topics": [
+    {
+     "id": "OCR_L3BUS_U3",
+     "code": "3",
+     "title": "Business decisions",
+     "kind": "topic",
+     "points": [
+      {
+       "id": "OCR_L3BUS_U3_LO1",
+       "code": "LO1",
+       "title": "Understand factors to be taken into account when making business decisions"
+      },
+      {
+       "id": "OCR_L3BUS_U3_LO2",
+       "code": "LO2",
+       "title": "Be able to use financial data to inform business decisions"
+      },
+      {
+       "id": "OCR_L3BUS_U3_LO3",
+       "code": "LO3",
+       "title": "Understand how human resource information informs business decisions"
+      },
+      {
+       "id": "OCR_L3BUS_U3_LO4",
+       "code": "LO4",
+       "title": "Understand how marketing information informs business decisions"
+      },
+      {
+       "id": "OCR_L3BUS_U3_LO5",
+       "code": "LO5",
+       "title": "Be able to use resource, project and change management information to inform business decisions"
+      },
+      {
+       "id": "OCR_L3BUS_U3_LO6",
+       "code": "LO6",
+       "title": "Be able to use information to make and justify business decisions"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "legacy_ids": {
+  "OCR_L3BUS_U1_1.1": [
+   "OCR_L3BUS_U1_LO1"
+  ],
+  "OCR_L3BUS_U1_1.2": [
+   "OCR_L3BUS_U1_LO2"
+  ],
+  "OCR_L3BUS_U1_1.3": [
+   "OCR_L3BUS_U1_LO3"
+  ],
+  "OCR_L3BUS_U1_1.4": [
+   "OCR_L3BUS_U1_LO4"
+  ],
+  "OCR_L3BUS_U1_1.5": [
+   "OCR_L3BUS_U1_LO5"
+  ],
+  "OCR_L3BUS_U1_1.6": [
+   "OCR_L3BUS_U1_LO6"
+  ],
+  "OCR_L3BUS_U1_1.7": [
+   "OCR_L3BUS_U1_LO8"
+  ],
+  "OCR_L3BUS_U2_2.1": [
+   "OCR_L3BUS_U2_LO1"
+  ],
+  "OCR_L3BUS_U2_2.2": [
+   "OCR_L3BUS_U2_LO2"
+  ],
+  "OCR_L3BUS_U2_2.3": [
+   "OCR_L3BUS_U2_LO3"
+  ],
+  "OCR_L3BUS_U2_2.4": [
+   "OCR_L3BUS_U2_LO4"
+  ],
+  "OCR_L3BUS_U2_2.5": [
+   "OCR_L3BUS_U2_LO5"
   ]
+ },
+ "point_order": [
+  "OCR_L3BUS_U1_LO1",
+  "OCR_L3BUS_U1_LO2",
+  "OCR_L3BUS_U1_LO3",
+  "OCR_L3BUS_U1_LO4",
+  "OCR_L3BUS_U1_LO5",
+  "OCR_L3BUS_U1_LO6",
+  "OCR_L3BUS_U1_LO7",
+  "OCR_L3BUS_U1_LO8",
+  "OCR_L3BUS_U2_LO1",
+  "OCR_L3BUS_U2_LO2",
+  "OCR_L3BUS_U2_LO3",
+  "OCR_L3BUS_U2_LO4",
+  "OCR_L3BUS_U2_LO5",
+  "OCR_L3BUS_U3_LO1",
+  "OCR_L3BUS_U3_LO2",
+  "OCR_L3BUS_U3_LO3",
+  "OCR_L3BUS_U3_LO4",
+  "OCR_L3BUS_U3_LO5",
+  "OCR_L3BUS_U3_LO6"
+ ]
 }

@@ -201,14 +201,14 @@ try {
   const search = page.locator('[data-search]');
   await search.waitFor();
   await page.getByText('Page 1 of 135', { exact: true }).waitFor();
-  assert.equal(await page.locator('.flashcards__row').count(), 24, 'initial manager render is limited to one card page');
+  assert.equal(await page.locator('.fc-row').count(), 24, 'initial manager render is limited to one card page');
   const spec = page.locator('[data-spec-point]');
   await spec.selectOption('spec::1.1');
-  await page.getByText('3237 matching cards · 0 in play', { exact: true }).waitFor();
-  assert.equal(await page.locator('.flashcards__row').count(), 24, 'filtered counts cover every page');
+  await page.getByText('3,237 cards · 0 in play', { exact: true }).waitFor();
+  assert.equal(await page.locator('.fc-row').count(), 24, 'filtered counts cover every page');
   await spec.selectOption('spec::1.10');
   await page.getByText('Genetics retrieval', { exact: true }).waitFor();
-  assert.equal(await page.locator('.flashcards__row').count(), 1, 'near-prefix specification points stay distinct');
+  assert.equal(await page.locator('.fc-row').count(), 1, 'near-prefix specification points stay distinct');
   await spec.selectOption('');
   await page.getByText('Membrane transport', { exact: true }).waitFor();
   await search.evaluate((input) => { window.originalCardSearch = input; });
@@ -218,7 +218,8 @@ try {
   assert.equal(await search.evaluate((input) => input === window.originalCardSearch && input === document.activeElement), true,
     'results must update without replacing the focused search control');
 
-  await page.getByRole('button', { name: /^(Study|Start studying)$/ }).click();
+  // The manager shows Study in its header and its side panel; both start the same deck.
+  await page.getByRole('button', { name: /^(Study|Start studying)$/ }).first().click();
   await page.getByRole('button', { name: /Choose cards/ }).waitFor();
   assert.equal(await heading('All caught up').count(), 0, 'a fully suspended deck should guide the student to topics');
 

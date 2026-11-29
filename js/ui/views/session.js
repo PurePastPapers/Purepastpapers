@@ -23,7 +23,7 @@ import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
-import { createSessionInk } from '../session-ink.js';
+import { createSessionInk } from '../session-ink.js?v=audit-fixes-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, soonBadge, toast } from '../ui.js';
 
@@ -232,7 +232,7 @@ export async function mount(element, context) {
       <h1 tabindex="-1">Paused</h1>
       <p>The clock stopped at ${at}. The questions are hidden while you’re paused, so the timing stays fair.</p>
       <button type="button" class="btn btn--primary btn--lg" data-pause>${icon('play', { size: 18 })} Resume</button>
-      <p class="small muted">${api.isSignedIn() ? 'Your answers are saved in this browser.' : 'Your guest answers last until you refresh or close this page.'}</p>
+      <p class="small muted">${api.isSignedIn() ? 'Your answers are saved to your account across your devices.' : 'Your guest answers last until you refresh or close this page.'}</p>
     </section>`;
   };
 
@@ -287,7 +287,7 @@ export async function mount(element, context) {
           <label class="field">
             <span class="card__title row row--between">Your answer <span class="muted">(optional)</span> ${zoomButton('answer box')}</span>
             ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
-            <textarea class="textarea" data-answer="${id}" placeholder="Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
+            <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${numberOf(question)}" placeholder="Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
           </label>
           ${ink.controls(id)}
         </section>
@@ -365,7 +365,7 @@ export async function mount(element, context) {
             ${scheme
               ? marksInput(part, `Marks for ${label}, out of ${part.marks}`)
               : html`<label class="field"><span class="field__label">Your answer to ${label}</span>
-                  <textarea class="textarea" data-answer="${part.question_id}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>
+                  <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>
                   ${ink.controls(part.question_id)}`}
           </section>`;
         })}
@@ -504,7 +504,7 @@ export async function mount(element, context) {
                         <label class="field">
                           <span class="card__title row row--between">Your answer ${zoomButton('answer box')}</span>
                           ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
-                          <textarea class="textarea" data-answer="${id}" placeholder="Optional. Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
+                          <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${label}" placeholder="Optional. Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
                         </label>
                         ${ink.controls(id)}
                       </section>
@@ -726,7 +726,9 @@ export async function mount(element, context) {
     const band = target && result.grade ? targetBand(result.grade, target, subject.grade_scheme) : null;
     // Below target (or, with no target/grade, a red score) is flagged plainly as needing improvement.
     const belowTarget = band === 'developing' || band === 'needs_work';
-    const needsImprovement = belowTarget || (!band && rag === 'red');
+    // An older attempt saved with every mark blank has no score: show that, not 0% in red.
+    const nothingMarked = !wholePaper && !result.max_marks;
+    const needsImprovement = !nothingMarked && (belowTarget || (!band && rag === 'red'));
     const weakTopics = [...topics]
       .map(([name, entry]) => ({ name, share: percent(entry.awarded, entry.max) }))
       .filter((topic) => topic.share < 60)
@@ -744,21 +746,24 @@ export async function mount(element, context) {
       html`<div class="runner">
         ${bar({ stage: 'result' })}
         ${resultSaveFailed ? banner(html`Could not save your results. <button type="button" class="linkbtn" data-retry-save>Try saving again</button>`, { type: 'warn' }) : ''}
-        ${!api.isSignedIn() ? banner(html`Your results are temporary. <a href="${links.signup('/hub')}">Create a free account</a> to save and track your marks and progress in this browser.`) : ''}
+        ${!api.isSignedIn() ? banner(html`Your results are temporary. <a href="${links.signup('/hub')}">Create a free account</a> to save and track your marks and progress across your devices.`) : ''}
         <section class="card ruled result-hero">
           <i class="tape tape--c" aria-hidden="true"></i>
           <div class="result-hero__left">
             <p class="hand">${KIND_LABELS[session.kind].toLowerCase()} complete</p>
             ${result.questions_unmarked ? html`<p class="small muted">${plural(result.questions_unmarked, 'question')} left unmarked. This score covers marked questions only and is not a full paper result.</p>` : ''}
             <h1 class="result-hero__score" tabindex="-1">
-              <span class="result-hero__value">${result.marks_awarded}</span><span class="result-hero__max"> / ${result.max_marks}</span>
+              ${nothingMarked
+                ? html`<span class="result-hero__value">Not marked</span>`
+                : html`<span class="result-hero__value">${result.marks_awarded}</span><span class="result-hero__max"> / ${result.max_marks}</span>`}
             </h1>
+            ${nothingMarked ? html`<p class="small muted">No question was given a mark, so there is no score. Try these again to answer and mark them.</p>` : ''}
           </div>
           <div class="result-hero__right">
             <div class="row" style="gap:16px;flex-wrap:nowrap">
               ${result.grade ? html`<span class="grade-stamp grade-stamp--lg" data-band="${band || ''}" data-rag="${band ? '' : rag}">${result.grade}</span>` : ''}
               <div>
-                <p class="result-hero__pct">${fmtPercent(result.percentage)}</p>
+                ${nothingMarked ? '' : html`<p class="result-hero__pct">${fmtPercent(result.percentage)}</p>`}
                 <p class="muted">
                   ${[
                     result.grade ? `grade ${result.grade} on ${paper?.grade_boundaries?.length ? 'this paper’s boundaries' : 'indicative boundaries'}` : '',
@@ -768,14 +773,14 @@ export async function mount(element, context) {
                 </p>
               </div>
             </div>
-            ${meter(result.percentage, rag, `Score ${fmtPercent(result.percentage)}`)}
+            ${nothingMarked ? '' : meter(result.percentage, rag, `Score ${fmtPercent(result.percentage)}`)}
             <div class="row">
               <a class="btn btn--primary" href="${exitHref}" data-exit>${backLabel(exitRoute)}</a>
               ${api.isSignedIn() ? html`<a class="btn" href="${links.hub()}">Open the Data Hub</a>` : html`<a class="btn" href="${links.signup('/hub')}">Create a free account</a>`}
               ${wholePaper ? paperReportLink() : ''}
               ${!resultSaveFailed && (questions.length || sessionPaper) ? html`<button type="button" class="btn" data-retry>${icon('refresh', { size: 16 })} ${session.kind === 'full_paper' ? 'Sit it again' : 'Try these again'}</button>` : ''}
             </div>
-            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved in this browser and added to your Data Hub.' : 'Temporary guest result; create an account to save it in this browser.'}</p>`}
+            ${resultSaveFailed ? '' : html`<p class="small muted"><span class="rag-dot" data-rag="green" style="width:10px;height:10px;vertical-align:-1px"></span> ${api.isSignedIn() ? 'Saved to your account and added to your Data Hub.' : 'Temporary guest result; create an account to save it across your devices.'}</p>`}
           </div>
         </section>
         ${needsImprovement
@@ -896,16 +901,31 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── actions ─────────────────────────────────
 
-  /** Unmarked questions with a typed answer: these are saved to mark later when the session ends. */
-  const typedUnmarked = () => questions.filter((question) => !Number.isInteger(session.marks[question.question_id]) && String(session.answers[question.question_id] || '').trim());
+  /** Unmarked questions with a typed or handwritten answer. */
+  const answeredUnmarked = () => questions.filter((question) => !Number.isInteger(session.marks[question.question_id]) && (String(session.answers[question.question_id] || '').trim() || session.ink_answers?.[question.question_id]));
   const unmarkedMessage = (unmarked) => `${plural(unmarked, 'question')} ${unmarked === 1 ? 'has' : 'have'} no mark and will be left out of the score.`;
+
+  /**
+   * Waits for handwriting to reach this device's storage. If a write still fails, the student
+   * chooses: stay (the strokes are kept in this tab and retried) or carry on without them.
+   */
+  async function inkStored() {
+    if (await ink.flush()) return true;
+    return confirmDialog({
+      title: 'Handwriting not saved',
+      message: 'At least one handwritten answer could not be saved on this device, even after a retry. Stay on this page to keep it, or carry on and it may be lost.',
+      cancelLabel: 'Stay and keep it',
+      confirmLabel: 'Carry on anyway',
+      danger: true,
+    });
+  }
 
   let savingResults = false;
   async function complete() {
     if (savingResults) return;
     savingResults = true;
     try {
-      await ink.flush();
+      if (!(await inkStored())) return;
       await finishSession(session, { questions, subject, paper, totalAwarded: session.total_awarded });
       resultSaveFailed = false;
       draw();
@@ -926,10 +946,19 @@ export async function mount(element, context) {
 
   async function finishAnswering() {
     if (each) {
-      const typed = typedUnmarked();
+      const written = answeredUnmarked();
       if (markedCount() === 0) {
-        // Nothing marked: nothing to record. A typed answer is not kept as a separate "mark later" record.
-        if (typed.length && !(await confirmDialog({ title: 'Leave without marking?', message: 'No marks were given, so nothing will be recorded.', confirmLabel: 'Leave' }))) return;
+        // Nothing marked: nothing to record. An answer (typed or handwritten) is not kept as a separate
+        // "mark later" record, so ask first: Cancel keeps the attempt and its handwriting resumable.
+        const hasInk = written.some((question) => session.ink_answers?.[question.question_id]);
+        if (written.length && !(await confirmDialog({
+          title: 'Leave without marking?',
+          message: hasInk
+            ? 'No marks were given, so nothing will be recorded and this attempt, including your handwritten answers, is deleted. Cancel to go back and mark them.'
+            : 'No marks were given, so nothing will be recorded.',
+          confirmLabel: 'Leave',
+          danger: hasInk,
+        }))) return;
         removed = true;
         await api.deleteSession(session.session_id);
         leave();
@@ -967,7 +996,7 @@ export async function mount(element, context) {
       confirmLabel: 'Finish',
     });
     if (!proceed) return;
-    await ink.flush();
+    if (!(await inkStored())) return;
     pauseTimer(session);
     session.status = 'marking';
     await api.saveSession(session, { silent: true });
@@ -1077,6 +1106,10 @@ export async function mount(element, context) {
       if (session.total_awarded == null) return toast(`Enter your total out of ${session.total_marks} first.`, { type: 'error' });
       return complete();
     }
+    if (questions.length && markedCount() === 0) {
+      // A blank mark is not a zero: with nothing marked there is no score to save.
+      return toast('Nothing is marked yet. Give each answer a mark (0 counts) before saving your results.', { type: 'error', timeout: 7000 });
+    }
     const unmarked = questions.length - markedCount();
     if (unmarked > 0) {
       const proceed = await confirmDialog({
@@ -1100,11 +1133,12 @@ export async function mount(element, context) {
   on(element, 'click', '[data-restart]', async () => {
     const proceed = await confirmDialog({
       title: 'Restart this attempt?',
-      message: 'Your typed answers, flags and marks in this attempt are cleared and the clock goes back to the start. Nothing from it is recorded.',
+      message: 'Your typed and handwritten answers, flags and marks in this attempt are cleared and the clock goes back to the start. Nothing from it is recorded.',
       cancelLabel: 'Keep going',
       confirmLabel: 'Restart',
     });
     if (!proceed) return;
+    await ink.clearAll();
     Object.assign(session, {
       answers: {},
       flagged: {},

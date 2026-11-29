@@ -11,7 +11,8 @@ import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResp
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { LEGACY_SPEC_IDS } from '../config/spec-id-migrations.js';
-import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport, retainOfflineProgress } from './offline-progress.js';
+import { mergeProgressDocuments, paperAttemptKey } from './progress-merge.js';
+import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport } from './offline-progress.js';
 
 const guestExportsKey = `${APP.storageNamespace}:guest-pdf-tests`;
 
@@ -46,6 +47,9 @@ export const events = createBus();
 let user = null;
 let progress = null;
 let learnedCache = null;
+let progressBase = null;
+let progressViewBase = null;
+let progressWrites = Promise.resolve();
 
 /** PRD 8.4 user_progress document, plus sessions, custom tests and preferences. */
 const emptyProgress = (userId) => ({
@@ -86,9 +90,45 @@ function requireProgress() {
   return progress;
 }
 
+// Serialise all account document changes, including exported-test and ink saves.
+// The preceding local snapshot lets queued edits be rebased onto the document
+// that actually committed, including independent changes from another device.
+function queueProgressWrite(update = null) {
+  const owner = user.user_id, adapter = activeAdapter, doc = progress;
+  const snapshot = structuredClone(doc);
+  const submissionBase = structuredClone(progressViewBase || progressBase || emptyProgress(owner));
+  progressViewBase = structuredClone(snapshot);
+  const previous = progressWrites;
+  const write = previous.catch(() => null).then(async prior => {
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    const same = prior?.owner === owner && prior.doc === doc;
+    const base = same ? prior.fresh : structuredClone(progressBase || emptyProgress(owner));
+    const desired = same ? mergeProgressDocuments(submissionBase, snapshot, base) : snapshot;
+    let value;
+    const fresh = normalise(await adapter.updateProgress(owner, remote => {
+      const merged = mergeProgressDocuments(base, desired, normalise(remote, owner));
+      if (update) value = update(merged);
+      return merged;
+    }), owner);
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    try {
+      // Rebase both the visible document and the most recently submitted local
+      // image. A later edit may have observed a remote addition since submission.
+      const view = mergeProgressDocuments(desired, progressViewBase, fresh);
+      const visible = mergeProgressDocuments(desired, doc, fresh);
+      progressBase = structuredClone(fresh);
+      progressViewBase = view;
+      Object.assign(doc, visible);
+    } catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
+    learnedCache = null;
+    return { owner, doc, snapshot, fresh, value };
+  });
+  progressWrites = write;
+  return write;
+}
+
 async function persist({ silent = false } = {}) {
-  // Guest selections and attempts live only in memory until an account is created.
-  if (user) await activeAdapter.saveProgress(user.user_id, progress);
+  if (user) await queueProgressWrite();
   if (!silent) events.emit('progress', progress);
 }
 
@@ -126,6 +166,8 @@ export async function init() {
         saved = await activeAdapter.loadProgress(user.user_id);
       }
       progress = normalise(saved, user.user_id);
+      progressBase = structuredClone(progress);
+      progressViewBase = structuredClone(progress);
     } catch (error) {
       // Never replace a cloud snapshot with an empty guest document after a read failure.
       console.warn('Saved progress could not be restored; continuing with public browsing:', error);
@@ -233,7 +275,10 @@ export const backendInfo = () => ({ id: activeAdapter.id, label: activeAdapter.l
 /** Starts "Continue with Google" (cloud accounts only). The browser leaves for Google and returns to auth-callback.html. */
 export async function signInWithGoogle(options = {}) {
   if (!SUPABASE_CONFIGURED) throw new Error('Google sign-in needs cloud accounts, which are not configured.');
-  return supabaseAdapter.signInWithGoogle(options);
+  // Guest practice lives in memory and would be lost when the browser leaves for Google. Stage it in
+  // this tab; the callback copies it into the account only if that account is brand new (see the adapter).
+  const guest = !user && progress ? { progress, inkReferences: guestInkReferences(progress) } : null;
+  return supabaseAdapter.signInWithGoogle({ ...options, guest });
 }
 
 /** `initialProgress` (optional) pre-fills the new account — used by the demo account. */
@@ -278,6 +323,8 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     } catch { /* storage may be unavailable; progress remains intact */ }
   }
   progress = normalise(initialProgress || guestProgress, user.user_id);
+  progressBase = structuredClone(progress);
+  progressViewBase = structuredClone(progress);
   learnedCache = null;
   try {
     await activeAdapter.saveProgress(user.user_id, progress);
@@ -355,6 +402,8 @@ export async function signIn(details) {
   const previousAdapter = activeAdapter;
   const previousProgress = progress || emptyProgress('guest');
   const previousLearnedCache = learnedCache;
+  const previousProgressBase = progressBase;
+  const previousProgressViewBase = progressViewBase;
   activeAdapter = backendAdapter;
   try {
     user = await activeAdapter.signIn(details);
@@ -366,6 +415,8 @@ export async function signIn(details) {
       saved = await activeAdapter.loadProgress(user.user_id);
     }
     progress = normalise(saved, user.user_id);
+    progressBase = structuredClone(progress);
+    progressViewBase = structuredClone(progress);
     learnedCache = null;
     events.emit('auth', user);
     return user;
@@ -375,6 +426,8 @@ export async function signIn(details) {
     activeAdapter = previousAdapter;
     progress = previousProgress;
     learnedCache = previousLearnedCache;
+    progressBase = previousProgressBase;
+    progressViewBase = previousProgressViewBase;
     throw error;
   }
 }
@@ -641,27 +694,9 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
     return { ...entry, waiting: true };
   };
   if (user && activeAdapter === supabaseAdapter && hasInk !== undefined) {
-    const owner = user.user_id;
-    const updated = await supabaseAdapter.updateProgress(owner, (remote) => {
-      const target = normalise(remote, owner);
-      change(target);
-      return target;
-    });
-    // A concurrent mark may have moved this answer out of the waiting list.
-    const marked = markedAttempt(updated, id);
-    const index = waitingIndex(updated, id);
-    const result = marked ? { ...marked, waiting: false } : index >= 0 ? { ...updated.saved_answers[index], waiting: true } : null;
-    if (progress === doc && cloudAccountId() === owner) {
-      const localIndex = waitingIndex(doc, id);
-      if (localIndex >= 0) doc.saved_answers.splice(localIndex, 1);
-      if (marked) {
-        const localMarked = markedAttempt(doc, id);
-        if (localMarked) Object.assign(localMarked, marked);
-        else doc.question_attempts.push(marked);
-      } else if (index >= 0) doc.saved_answers.push(updated.saved_answers[index]);
-      events.emit('progress', doc);
-    }
-    return result;
+    const { value } = await queueProgressWrite(change);
+    events.emit('progress', doc);
+    return value;
   }
   const hadWaiting = waitingIndex(doc, id) >= 0;
   const result = change(doc);
@@ -763,13 +798,19 @@ export async function removeSavedAnswer(attemptId) {
 
 /** Logs a paper score entered by hand (a paper sat on paper). */
 export async function addPaperAttempt(paperAttempt) {
-  requireProgress().paper_attempts.push(paperAttempt);
+  paperAttempt.attempt_id ||= uid('paperatt');
+  const attempts = requireProgress().paper_attempts;
+  const key = paperAttemptKey(paperAttempt);
+  const index = attempts.findIndex(candidate => paperAttemptKey(candidate) === key);
+  if (index < 0) attempts.push(paperAttempt);
+  else attempts[index] = paperAttempt;
   await persist();
 }
 
 export async function deletePaperAttempt(paperAttempt) {
   const doc = requireProgress();
-  doc.paper_attempts = doc.paper_attempts.filter((candidate) => candidate !== paperAttempt);
+  const key = paperAttemptKey(paperAttempt);
+  doc.paper_attempts = doc.paper_attempts.filter(candidate => paperAttemptKey(candidate) !== key);
   await persist();
 }
 
@@ -791,39 +832,23 @@ export const offlineAttempts = (paperId) => requireProgress().sessions.filter(se
 let offlineWrites = Promise.resolve();
 function writeOffline(update) {
   const accountId = user?.user_id ?? null;
-  const adapter = activeAdapter;
+  const doc = requireProgress();
+  if (accountId) return queueProgressWrite(update).then(result => result.value);
   const promise = offlineWrites.catch(() => {}).then(async () => {
-    if ((user?.user_id ?? null) !== accountId) throw new Error('Your account changed. Open the test again.');
-    let value;
-    if (accountId && adapter.updateProgress) {
-      const fresh = await adapter.updateProgress(accountId, remote => {
-        const doc = normalise(remote || requireProgress(), accountId);
-        value = update(doc);
-        return doc;
-      });
-      if (user?.user_id !== accountId) throw new Error('Your account changed. Open the test again.');
-      // A practice or syllabus edit may have changed the in-memory document while
-      // this request was queued. Merge just the exported tests and their attempts.
-      Object.assign(requireProgress(), retainOfflineProgress(requireProgress(), fresh));
-    } else {
-      const doc = structuredClone(requireProgress());
-      value = update(doc);
-      if (accountId) await adapter.saveProgress(accountId, doc);
-      else {
-        try {
-          sessionStorage.setItem(guestExportsKey, JSON.stringify({
-            custom_tests: doc.custom_tests.filter(isStoredTestExport),
-            sessions: doc.sessions.filter(isOfflineSession),
-            question_attempts: doc.question_attempts.filter(attempt => attempt.session_id?.startsWith('paper_')),
-            paper_attempts: doc.paper_attempts.filter(attempt => attempt.session_kind === 'offline_test'),
-          }));
-        } catch {
-          throw new Error('This browser could not save the exported test. Free up browser storage and try again.');
-        }
-      }
-      if ((user?.user_id ?? null) !== accountId) throw new Error('Your account changed. Open the test again.');
-      Object.assign(requireProgress(), doc);
+    if (user || progress !== doc) throw new Error('Your account changed. Open the test again.');
+    const copy = structuredClone(doc);
+    const value = update(copy);
+    try {
+      sessionStorage.setItem(guestExportsKey, JSON.stringify({
+        custom_tests: copy.custom_tests.filter(isStoredTestExport),
+        sessions: copy.sessions.filter(isOfflineSession),
+        question_attempts: copy.question_attempts.filter(attempt => attempt.session_id?.startsWith('paper_')),
+        paper_attempts: copy.paper_attempts.filter(attempt => attempt.session_kind === 'offline_test'),
+      }));
+    } catch {
+      throw new Error('This browser could not save the exported test. Free up browser storage and try again.');
     }
+    Object.assign(doc, copy);
     return value;
   });
   offlineWrites = promise;
@@ -870,11 +895,22 @@ export async function exportDataWithInk() {
 
 async function replaceProgress(replacement) {
   const account = user;
-  await activeAdapter.saveProgress(account.user_id, replacement, { replace: true });
-  if (user?.user_id !== account.user_id) return;
-  progress = replacement;
-  learnedCache = null;
-  events.emit('progress', progress);
+  const adapter = activeAdapter;
+  const doc = progress;
+  // Place replacement in the same queue. Edits queued against the old document
+  // fail their ownership/document check before they can reach the adapter.
+  const write = progressWrites.catch(() => {}).then(async () => {
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    await adapter.saveProgress(account.user_id, replacement, { replace: true });
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    progress = replacement;
+    progressBase = structuredClone(replacement);
+    progressViewBase = structuredClone(replacement);
+    learnedCache = null;
+    events.emit('progress', progress);
+  });
+  progressWrites = write;
+  await write;
 }
 
 export async function importData(data) {

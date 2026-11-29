@@ -22,9 +22,14 @@ async function getJson(path) {
 
 /** Load the report catalogue before drawing links and controls. */
 export function loadReportIndex() {
-  indexPromise ||= getJson('data/reports/index.json').catch(() => ({ papers: {} })).then((index) => {
+  // A failed fetch is not cached: the next visit asks again. Until then the index reads as
+  // `failed`, so a missing report is reported as "couldn't load", never as "no comments".
+  indexPromise ||= getJson('data/reports/index.json').then((index) => {
     indexed = index;
     return index;
+  }, () => {
+    indexPromise = null;
+    return { papers: {}, failed: true };
   });
   return indexPromise;
 }
@@ -38,6 +43,7 @@ export async function loadReport(paper) {
   const id = paper.paper_id;
   if (!reports.has(id)) {
     const pending = loadReportIndex().then(async (index) => {
+      if (index.failed) throw new Error('The examiner report catalogue could not load');
       const entry = index.papers?.[id];
       if (!entry) return null;
       if (!/^[a-z]+\/[A-Z0-9_]+\.json$/.test(entry.file)) throw new Error('Invalid examiner report path');

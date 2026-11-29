@@ -2,16 +2,14 @@
 // by a small fake (served in place of supabase-js) so no real account or email is involved.
 // Needs Playwright with a Chromium browser; the test is skipped where that is not installed.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 const skip = chromium ? false : 'Playwright is not installed';
-const PORT = 5900 + Math.floor(Math.random() * 300);
-const BASE = `http://localhost:${PORT}/`;
+let BASE;
 let server;
 let browser;
 
@@ -79,11 +77,9 @@ export function createClient() {
 
 before(async () => {
   if (skip) return;
-  server = spawn(process.execPath, [fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(PORT)], { stdio: 'ignore' });
-  for (let i = 0; i < 50; i++) {
-    try { if ((await fetch(BASE)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  const started = await startTestServer();
+  server = started.server;
+  BASE = `${started.base}/`;
   browser = await chromium.launch();
 });
 after(async () => {
@@ -95,7 +91,7 @@ async function openPage(viewport, route) {
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#${route}`);
   await page.waitForSelector('[data-form]', { state: 'attached' });
   return { page, errors };
@@ -105,7 +101,7 @@ async function signUp(viewport, email = 'sam@example.com', { waitForPopup = true
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#/signup`);
   await page.waitForSelector('[data-form]');
   await page.fill('input[name=displayName]', 'Sam');
@@ -232,7 +228,7 @@ test('an account confirmed elsewhere does not leave the sign-up form stuck waiti
   const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   // This browser still remembers a sign-up from earlier.
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
