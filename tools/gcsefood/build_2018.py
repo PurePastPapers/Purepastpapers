@@ -1,0 +1,28 @@
+"""Build source-linked, manually mapped June 2018 Food paper units."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PID = 'EDUQAS_C560P1_2018_JUNE_C1'
+SUBJECT = 'EDUQAS_GCSE_FOOD_C560P1'
+QP = 'https://pastpapers.download.wjec.co.uk/s18-5560-01.pdf'
+MS = 'https://pastpapers.download.wjec.co.uk/s18-C560ua0-1-eduqas-foodprep-comp1-ms.pdf'
+QHASH = '6c1e53b14bda6993883031bedcbcc0fd134a248628f6dbd95c3079a784bab99c'
+MHASH = 'eea37de214c2fed57f400dc8dd79e6145ac5887826a43d78a02bf658877213c3'
+# number, part, marks, question page, first and last scheme page, spec points, prompt
+rows = [(1, 'a', 3, 3, 5, 5, ['A6_6.2'], 'Breadmaking: true or false'), (1, 'b', 2, 3, 5, 5, ['A4_4.1'], 'Raising agents for bread'), (1, 'c', 4, 3, 5, 5, ['A1_1.1', 'A6_6.1'], 'Bread products and origin'), (1, 'd', 2, 3, 6, 6, ['A2_2.1', 'A2_2.2'], 'Nutrients in bread'), (1, 'e', 4, 3, 6, 6, ['A4_4.1'], 'Conditions affecting fermentation'), (2, 'a', 1, 4, 7, 7, ['A2_2.1', 'A1_1.3'], 'Comparing fat in meats'), (2, 'b', 1, 4, 7, 7, ['A2_2.2', 'A1_1.3'], 'Minerals in meat'), (2, 'c', 2, 4, 7, 7, ['A1_1.3'], 'Red and white meats'), (2, 'd', 2, 4, 8, 8, ['A2_2.1', 'A1_1.3'], 'Protein values in meat'), (2, 'e', 3, 5, 8, 8, ['A6_6.2'], 'Shaping and forming meat'), (2, 'f', 4, 5, 8, 8, ['A4_4.1'], 'Changes when meat is cooked'), (3, 'a', 2, 6, 9, 9, ['A3_3.2'], 'Definition of vegan diet'), (3, 'b', 6, 6, 9, 10, ['A3_3.2', 'A6_6.1'], 'Vegan diet, choice and nutrition'), (4, 'a', 2, 7, 11, 11, ['A2_2.1', 'A2_2.2'], 'Macronutrients and micronutrients'), (4, 'b', 1, 7, 11, 11, ['A2_2.1'], 'Carbohydrate production in plants'), (4, 'c', 3, 7, 11, 11, ['A2_2.1', 'A3_3.2'], 'Health consequences of high sugar intake'), (4, 'd', 6, 7, 12, 13, ['A2_2.1', 'A3_3.2'], 'Soluble and insoluble fibre'), (5, 'a', 2, 8, 14, 14, ['A3_3.2'], 'Lactose intolerance'), (5, 'b', 2, 8, 14, 14, ['A6_6.3', 'A3_3.2'], 'Modifying a drink for lactose intolerance'), (5, 'c', 4, 8, 14, 15, ['A4_4.2'], 'Natural decay of fruit'), (6, 'a', 1, 9, 16, 16, ['A3_3.1'], 'Measuring energy'), (6, 'b', 2, 9, 16, 16, ['A3_3.1'], 'Energy balance'), (6, 'c', 8, 9, 17, 18, ['A3_3.1'], 'Individual energy requirements'), (7, 'a', 3, 10, 19, 19, ['A4_4.2'], 'Factors affecting microbial growth'), (7, 'b', 4, 10, 19, 19, ['A4_4.2'], 'Handling and storing high-risk foods'), (7, 'c', 6, 10, 20, 21, ['A5_5.2', 'A4_4.2'], 'Positive use of microorganisms'), (8, '', 10, 12, 22, 24, ['A5_5.2', 'A6_6.1'], 'Food labelling and consumers'), (9, '', 10, 13, 25, 26, ['A5_5.1', 'A6_6.1'], 'Environmental awareness when shopping')]
+questions=[]
+for number,part,marks,qp,sp,send,points,preview in rows:
+    qid = f'{PID}_Q{number}{part.upper()}'
+    resources=[{'kind':'question_pdf','label':f'Official question paper: question {number}{"("+part+")" if part else ""} (PDF page {qp})','url':f'{QP}#page={qp}'}]
+    if number == 1:
+        resources.append({'kind':'question_pdf','label':'Official visual stimulus for Question 1 (PDF page 2)','url':f'{QP}#page=2'})
+    context={'official_resources':resources,'official_scheme_required':True}
+    q={'question_id':qid,'source_type':'real_past_paper','is_sample':False,'paper_id':PID,'subject_id':SUBJECT,'board':'WJEC Eduqas','level':'GCSE','subject':'Food Preparation & Nutrition','subject_category':'Applied / Mixed','spec_code':'C560P1','qualification_code':'C560P1','year':2018,'series':'June','component':'C560UA0-1','question_number':str(number),'section':'Section A' if number==1 else 'Section B','marks':marks,'estimated_minutes':max(1,round(marks*1.05)),'difficulty':'hard' if marks>=6 else 'medium' if marks>=3 else 'easy','include_in_custom_pool':True,'extended_response':marks>=6,'primary_spec_points':['EDUQAS_GCSE_FOOD_'+x for x in points],'crossover_spec_points':[],'preview_text':preview,'scheme_scope':'part' if part else 'full_question','scheme_question_number':f'{number}{"("+part+")" if part else ""}','content':{'question_html':'','question_image_url':None,'mark_scheme_html':'','mark_scheme_image_url':None},'context':context,'provenance':{'review_status':'model_reviewed','reviewer_type':'model','question_source_sha256':QHASH,'scheme_source_sha256':MHASH,'question_source_url':f'{QP}#page={qp}','scheme_source_url':f'{MS}#page={sp}','scheme_pdf_pages_1_based':[sp,send],'question_pdf_page_1_based':qp,'source_note':'Official PDF sources; read the full labelled unit and its complete scheme, including any continuation pages.'}}
+    if part:q.update(parent_question_id=f'{PID}_Q{number}',part_label=f'({part})')
+    questions.append(q)
+assert sum(q['marks'] for q in questions)==100
+paper={'paper_id':PID,'paper_type':'real_past_paper','subject_id':SUBJECT,'board':'WJEC Eduqas','level':'GCSE','subject':'Food Preparation & Nutrition','spec_code':'C560P1','qualification_code':'C560P1','year':2018,'series':'June','paper_code':'C1','official_paper_code':'C560UA0-1','tier':None,'title':'June 2018 Component 1: Principles of food preparation and nutrition','total_marks':100,'duration_minutes':105,'question_ids':[q['question_id'] for q in questions],'is_sample':False,'is_official_sample':False,'catalogue_verified':True,'catalogue_generated':False,'full_paper_pdf_url':QP,'full_mark_scheme_pdf_url':MS,'official_source_url':QP,'excluded_questions':[], 'practice_coverage_note':'Online practice links to official PDFs for all 100 marks. Some units and mark schemes continue on the next PDF page.'}
+output=ROOT/'data/packs/gcsefood'/f'{PID}.json'
+output.parent.mkdir(parents=True,exist_ok=True)
+output.write_text(json.dumps({'pack_id':'eduqas_c560p1_2018_june_c1','papers':[paper],'questions':questions},ensure_ascii=False,separators=(',',':'))+'\n')

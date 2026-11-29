@@ -48,3 +48,25 @@ for (const [year, series] of [[2020,'NOVEMBER'],[2021,'NOVEMBER'],[2022,'JUNE'],
   assert.deepEqual(validateBundle({subject: {subject_id: 'AQA_GCSE_RS_8062'}, papers, questions, questionsById: new Map(questions.map(q => [q.question_id, q]))}, index), []);
   assert.equal(testPool(questions, new Map([[paper.paper_id, paper]])).length, 30);
 });
+for (const sample of ['SAM1','SAM2','SAM2026']) for (const component of ['13','15']) test(`${sample} ${component}: official specimen, correct assessment tariffs`, () => {
+  const {papers, questions} = read(`../data/packs/gcsers/AQA_8062_${sample}_${component}.json`);
+  const [paper] = papers;
+  const tariff = sample === 'SAM2026' ? [1,1,4,6,15,1,1,4,6,12] : [1,2,4,5,15,1,2,4,5,12];
+  assert.equal(paper.is_official_sample, true);
+  assert.ok(questions.every(q => q.is_official_sample));
+  assert.deepEqual(questions.map(q => q.marks), tariff);
+  assert.equal(questions.reduce((sum,q) => sum+q.marks,0), 51);
+  assert.deepEqual(validateBundle({subject: {subject_id:'AQA_GCSE_RS_8062'}, papers, questions, questionsById: new Map(questions.map(q => [q.question_id,q]))}, index), []);
+  assert.equal(testPool(questions, new Map([[paper.paper_id, paper]])).length, 10);
+});
+for (const sample of ['SAM1','SAM2','SAM2026']) test(`${sample} 2A: specimen themes preserve choice and exclude shared SPaG`, () => {
+  const {papers, questions} = read(`../data/packs/gcsers/AQA_8062_${sample}_2A.json`);
+  const [paper] = papers; const byId = new Map(questions.map(q => [q.question_id,q]));
+  assert.equal(paper.is_official_sample,true);
+  assert.deepEqual(questions.map(q => q.marks),Array(6).fill(sample === 'SAM2026' ? [1,1,4,6,12] : [1,2,4,5,12]).flat());
+  const selection=paperQuestionSelection(paper,paperChoiceGroups(paper),[[0,1,2,3]],byId);
+  assert.equal(paperSessionQuestionIds(paper,selection,byId).length,20);
+  assert.equal(selection.reduce((sum,id)=>sum+byId.get(id).marks,0),96);
+  assert.equal(paper.official_maximum_marks,99);
+  assert.deepEqual(validateBundle({subject:{subject_id:'AQA_GCSE_RS_8062'},papers,questions,questionsById:byId},index),[]);
+});

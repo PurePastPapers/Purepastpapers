@@ -161,5 +161,21 @@
   "future_series": {
     "2026_JUNE": "Restricted by WJEC publication schedule until July 2027; not acquired.",
     "policy_url": "https://www.eduqas.co.uk/media/kdyfu1c1/wjec-publication-policy-updated-2024.pdf"
-  }
+  },
+  "additional_resource_aliases": [
+    {
+      "component": 1,
+      "url": "https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-7/eng/sam2-component-1-v2.pdf",
+      "sha256": "8fcad3d9475d0ffdd3998b59f2b3908258a348504085fbdc90a14bddf90a2535",
+      "same_page_text_as": "SAM2023_C1",
+      "comparison": "PyMuPDF page text equality on every page; file hashes differ; treated as duplicate source, not a second question set."
+    },
+    {
+      "component": 2,
+      "url": "https://resource.download.wjec.co.uk/vtc/2017-18/17-18_3-8/eng/al-component-2-sams-v2.pdf",
+      "sha256": "942d0237136da38a3e22f687cda1c94886ac7bd0eef7331a5392f703004fb6ac",
+      "same_page_text_as": "SAM2023_C2",
+      "comparison": "PyMuPDF page text equality on every page; file hashes differ; treated as duplicate source, not a second question set."
+    }
+  ]
 }
