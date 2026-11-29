@@ -11,7 +11,7 @@ import { testPool } from '../js/engine/practice-modes.js';
 const bytes = path => readFileSync(new URL(`../${path}`, import.meta.url));
 const json = path => JSON.parse(bytes(path));
 const SUBJECTS = {
-  OCR_L3_BUS_CTEC: { slug: 'ctecbus', prefix: 'OCR_L3BUS', units: { U1: 90, U2: 60, U3: 60 }, papers: 27, questions: 564 },
+  OCR_L3_BUS_CTEC: { slug: 'ctecbus', prefix: 'OCR_L3BUS', units: { U1: 90, U2: 60 }, papers: 18, questions: 427 },
   OCR_L3_SPORT_CTEC: { slug: 'ctecsport', prefix: 'OCR_L3SPORT', units: { U1: 70, U3: 60 }, papers: 18, questions: 400 },
 };
 const index = json('data/packs/index.json').packs;
@@ -88,7 +88,7 @@ for (const [subjectId, meta] of Object.entries(SUBJECTS)) {
   });
 }
 
-test('Business context: Unit 1 scenario and research brief, Unit 2 passages, Unit 3 case study', () => {
+test('Business context: Unit 1 scenario and research brief, Unit 2 passages; no Unit 3', () => {
   const pack = id => json(`data/packs/ctecbus/${id}.json`);
   const unit = (id, label) => pack(id).questions.find(part => part.question_number + (part.part_label || '') === label);
   const scenario = unit('OCR_CTECBUS_2022_JUNE_U1', '31');
@@ -99,10 +99,7 @@ test('Business context: Unit 1 scenario and research brief, Unit 2 passages, Uni
   // OCR's public June 2025 insert is the June 2024 brief, so it is not attached.
   assert.equal(unit('OCR_CTECBUS_2025_JUNE_U1', '22').context.figures, undefined);
   assert.deepEqual(unit('OCR_CTECBUS_2022_JUNE_U2', '3').context.intros.map(item => item.label), ['Text 3']);
-  const caseStudy = unit('OCR_CTECBUS_2025_JANUARY_U3', '7').context.figures;
-  assert(caseStudy.length >= 3 && caseStudy.every(figure => figure.source === 'insert'));
-  const [paper] = pack('OCR_CTECBUS_2025_JANUARY_U3').papers;
-  assert.deepEqual(paper.excluded_questions.map(row => row.question_number), ['2(a)', '2(b)']);
+  assert(!index.some(entry => /OCR_CTECBUS_\d{4}_\w+_U3/.test(entry.file)), 'Business Unit 3 is not sat at the school');
 });
 
 test('Sport: a figure printed under a part stays in that part, not in the next question', () => {

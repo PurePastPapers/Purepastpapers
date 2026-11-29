@@ -214,10 +214,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_BUS_CTEC', level: 'Level 3', subject: 'Applied Business', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business, 3 Business decisions.', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3BUS', id_stem: 'OCR_CTECBUS',
     official_url: `${OCR}/cambridge-technicals/business/assessment/`,
-    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1, 2 and 3 (January and June series; earlier series are not public). Two January 2025 Unit 3 parts are left out because OCR removed the appendix they use.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1 and 2 (January and June series; earlier series are not public). Unit 3 Business decisions is optional and not sat at the school.',
   },
   {
     subject_id: 'OCR_L3_IT_AAQ', level: 'Level 3', subject: 'IT: Data Analytics', board: 'OCR', spec_code: 'H119',

@@ -10,20 +10,20 @@ removed (as for IT), so only real OCR papers are shown.
 
 | Subject | Units (exam) | Series | Papers | Scored parts | Marks |
 | --- | --- | --- | ---: | ---: | ---: |
-| Applied Business | 1 The business environment (90, 2 h), 2 Working in business (60, 1 h 30), 3 Business decisions (60, 1 h 30) | Jan 2021, Jan and Jun 2022-2025 | 27 | 564 | 1886 of 1890 |
+| Applied Business | 1 The business environment (90, 2 h), 2 Working in business (60, 1 h 30) | Jan 2021, Jan and Jun 2022-2025 | 18 | 427 | 1350 of 1350 |
 | Sport | 1 Body systems and the effects of physical activity (70, 1 h 30), 3 Sports organisation and development (60, 1 h) | Jan 2021, Jan and Jun 2022-2025 | 18 | 400 | 1170 of 1170 |
 
 - Every paper reconciles to its printed total: one scored unit per printed tariff; a part
-  printed with two tariffs (Business Jan 2022 Unit 3 4(a), [1] + [2]) is one 3-mark unit.
+  printed with two tariffs on one part is merged into one unit (the extractor supports it).
 - Not public: June 2021 (no series), anything before January 2021, Sport Unit 3 January 2021
   examiners' report. Login-only routes (Teach Cambridge) were not used.
-- Left out: Business January 2025 Unit 3 2(a) and 2(b) (4 marks). OCR removed Appendix 1 of
-  the insert (third-party copyright) and both parts need its data. The paper is marked
-  `coverage_status: partial` with `excluded_questions`.
 - OCR's public June 2025 Unit 1 insert link serves the June 2024 research brief, so no brief
   is attached to June 2025 Section B (noted on the paper as `source_note`).
-- Business Unit 3 is an optional unit. William was asked whether the school sits it; it is
-  included until he says otherwise (drop the `_U3` Business packs from the index to remove it).
+- Business Unit 3 Business decisions (optional exam) is not imported: William confirmed on
+  29 November 2026 that the school sits Units 1 and 2 only. The pipeline still supports it
+  (case-study pages as figures, the January 2025 copyright exclusion in `build.py`): add
+  `('U3', 'business-decisions', 'Business decisions', 3)` back to `inventory.py` and the U3
+  outcomes back to `build_spec.py`.
 
 ## Context shown with each part (unscored)
 
@@ -34,8 +34,6 @@ removed (as for IT), so only real OCR papers are shown.
   charts printed sideways (June 2022 page 13, January 2025 page 16) are turned upright and
   attached to the question that uses them.
 - Business Unit 2: the "Text N" passage on every part of question N.
-- Business Unit 3: the case study (insert or pre-release, pages 2 onward, without the cover,
-  blank pages, OCR's back-cover block or copyright-removed appendices) on every part.
 - Answer furniture is never context: tick instructions, draft boxes ("You may use this box"),
   "Name of business" lines, numbered answer lines.
 
@@ -64,7 +62,7 @@ and appends old-ID aliases to `js/config/spec-id-migrations.js` by text insertio
 ## Known limits
 
 - Tags are model-reviewed (`reviewer_type: model`) against the unit learning outcomes:
-  keyword scoring of the question and its mark-scheme rows, then 69 corrections by hand
+  keyword scoring of the question and its mark-scheme rows, then hand corrections in `tools/ctec/tag-overrides.json`
   after review of every low-confidence tag and a random sample.
 - Mark schemes are the unit's own rows. Sport June 2023 Unit 3 2(c)(i) and (ii) share one
   row and are labelled `parent_part`. Sport June 2024 Unit 1 Q21 prints full-width level rows
