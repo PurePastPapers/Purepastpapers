@@ -105,3 +105,22 @@ export function lostMarks(latest) {
     .map(attempt => ({ ...attempt, dropped: attempt.max_marks - attempt.marks_awarded }))
     .sort((a, b) => b.dropped - a.dropped || (a.timestamp < b.timestamp ? 1 : -1));
 }
+
+/**
+ * Plain text of the whole summary for pasting into an assistant: every row of every
+ * table, not just the page shown on screen.
+ * @param {{ lines: string[], tables: { title: string, note?: string, headers: string[], rows: any[][], empty: string }[], footer?: string[] }} parts
+ */
+export function summaryText({ lines, tables, footer = [] }) {
+  const cell = value => String(value ?? '').replace(/\s+/g, ' ').replace(/\|/g, '/').trim() || '—';
+  const out = [...lines];
+  for (const { title, note, headers, rows, empty } of tables) {
+    out.push('', `## ${title} (${rows.length} ${rows.length === 1 ? 'row' : 'rows'})`);
+    if (note) out.push(note);
+    if (!rows.length) { out.push(empty); continue; }
+    out.push(headers.map(cell).join(' | '));
+    for (const row of rows) out.push(row.map(cell).join(' | '));
+  }
+  if (footer.length) out.push('', ...footer);
+  return out.join('\n') + '\n';
+}
