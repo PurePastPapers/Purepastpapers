@@ -709,25 +709,29 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self' } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
+  const provenance = markedBy === 'ai-suggested' ? markedBy : 'self';
   if (target) {
     if (target.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
     if (hasInk !== undefined) target.has_ink = hasInk;
     if (hasText(answer)) target.answer = answer;
     if (target.marks_awarded !== marks) {
-      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks }];
+      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks, marked_by: target.marked_by || 'self' }];
       target.marks_awarded = marks;
+      target.marked_by = provenance;
       target.max_marks = question.marks;
       target.edited_at = new Date().toISOString();
+    } else if (markedBy === 'ai-suggested') {
+      target.marked_by = provenance;
     }
     await persist();
     return target;
   }
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
-    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: 'self', inline: true };
+    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;
@@ -745,8 +749,9 @@ export async function changeQuestionMark(attemptOrQuestionId, marks) {
   if (attempt.session_id?.startsWith('paper_')) throw new Error('Change these marks from the exported test review.');
   if (!validMark(marks, attempt.max_marks)) throw new Error('Enter a whole number within the available marks.');
   if (attempt.marks_awarded === marks) return attempt;
-  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks }];
+  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks, marked_by: attempt.marked_by || 'self' }];
   attempt.marks_awarded = marks;
+  attempt.marked_by = 'self';
   attempt.edited_at = new Date().toISOString();
   await persist();
   return attempt;

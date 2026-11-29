@@ -57,6 +57,11 @@ At the beginning of every agent session, read this file and `docs/supabase-setup
 
 Never put passwords, SMTP credentials, Supabase secret keys, access tokens, or other secrets in this document, GitHub, logs, or chat.
 
+## A-level STEM AI marking beta
+
+- See `docs/AI-MARKING.md` for the Luna-only Edge Function, six verified question parts, school and developer access, private cache and activation checks. Keep the normal self-mark provider active. Only an explicit request in a marking control can produce a suggestion, and only an explicit acceptance can save it.
+- The initial evidence catalogue covers a verified June 2025 question in each of 9MA0, 9FM0, 9BN0, 9PH0, H432 and H446. Unsupported parts abstain or use ordinary self-marking. An existing authorized PPP API project credential, verified privacy notice, cache cleanup and synthetic live calibration are prerequisites for enabling submissions.
+
 ## Private study summary
 
 - The browser-only study summary at `/study-summary/` reads projected progress from
