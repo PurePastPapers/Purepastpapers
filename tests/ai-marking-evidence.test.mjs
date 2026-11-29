@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { linkGroups } from '../js/engine/linked-parts.js';
 import { calibrationFixtures, evidenceFixtures, resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 
 const expectedQualificationIds = new Map([
+  ['EDX_9MA0_2018_JUNE_01_Q06_U01', '9MA0'],
   ['EDX_9MA0_2025_JUNE_01_Q01_U01', '9MA0'],
   ['EDX_9FM0_2025_JUNE_P1_Q01_U01', '9FM0'],
   ['EDX_9BN0_2025_JUNE_01_Q01_U01', '9BN0'],
@@ -13,13 +15,12 @@ const expectedQualificationIds = new Map([
   ['OCR_H446_2025_JUNE_01_Q01_a', 'H446'],
 ]);
 
-test('evidence catalogue contains only the six reviewed A-level qualification seeds', () => {
+test('evidence catalogue contains only the seven reviewed A-level seed parts', () => {
   assert.equal(evidenceFixtures.length, expectedQualificationIds.size);
   for (const evidence of evidenceFixtures) {
     assert.equal(evidence.qualification.match(/\(([^)]+)\)$/)?.[1], expectedQualificationIds.get(evidence.questionId));
     assert.equal(evidence.board.length > 0, true);
-    assert.match(evidence.paper, /June 2025/);
-    assert.equal(evidence.series, 'June 2025');
+    assert.ok(evidence.paper.includes(evidence.series));
     assert.equal(evidence.points.reduce((sum, point) => sum + point.marks, 0), evidence.maxMarks);
     assert.equal(new Set(evidence.points.map((point) => point.id)).size, evidence.points.length);
     assert.match(evidence.source.questionPdfUrl, /^https:\/\//);
@@ -37,6 +38,7 @@ test('source image crops match the pinned catalogue checksums', async () => {
     for (const [assetPath, expectedHash] of [
       [evidence.source.questionAsset, evidence.source.questionAssetSha256],
       [evidence.source.schemeAsset, evidence.source.schemeAssetSha256],
+      ...(evidence.source.contextAsset ? [[evidence.source.contextAsset, evidence.source.contextAssetSha256]] : []),
     ]) {
       const [, subjectFolder, paperId, fileName] = assetPath.split('/');
       const cataloguePath = new URL(`../data/${subjectFolder}-assets/${paperId}.json`, import.meta.url);
@@ -46,6 +48,27 @@ test('source image crops match the pinned catalogue checksums', async () => {
       assert.equal(actualHash, expectedHash, `${evidence.questionId} ${fileName}`);
     }
   }
+});
+
+test('the additional Maths seed is an actual member of a canonical linked group', async () => {
+  const evidence = resolveEvidence('EDX_9MA0_2018_JUNE_01_Q06_U01', '(a)');
+  assert.ok(evidence);
+  assert.equal(evidence.linkedGroupId, 'LINKED_EDX_9MA0_2018_JUNE_01_Q06_U01');
+  const pack = JSON.parse(await readFile(new URL('../data/packs/maths/EDX_9MA0_2018_JUNE_01.json', import.meta.url), 'utf8'));
+  const selected = new Set([
+    evidence.questionId,
+    'EDX_9MA0_2018_JUNE_01_Q06_U02',
+  ]);
+  const questions = new Map(pack.questions.filter((question) => selected.has(question.question_id))
+    .map((question) => [question.question_id, question]));
+  const papers = new Map(pack.papers.map((paper) => [paper.paper_id, paper]));
+  const groups = linkGroups(questions, papers);
+  assert.deepEqual(groups.get(evidence.linkedGroupId), [
+    'EDX_9MA0_2018_JUNE_01_Q06_U01',
+    'EDX_9MA0_2018_JUNE_01_Q06_U02',
+  ]);
+  assert.deepEqual(questions.get(evidence.questionId).depends_on_question_ids, undefined);
+  assert.deepEqual(questions.get('EDX_9MA0_2018_JUNE_01_Q06_U02').depends_on_question_ids, [evidence.questionId]);
 });
 
 test('resolver requires an exact canonical question ID and matching part when supplied', () => {

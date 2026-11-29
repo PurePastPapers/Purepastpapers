@@ -4,7 +4,7 @@ Students request a suggestion for one verified scored unit. Practice Individual 
 
 ## Verified evidence
 
-The reviewed catalogue starts with six parts from June 2025, one per qualification. Exact IDs, rubric entries, source PDFs and crop hashes are in `supabase/functions/ai-marking/evidence.ts`. The tests verify the shipped crop bytes. Add further units only after checking the exact printed part, scheme and required context. The resolver leaves other units unavailable, including uncatalogued official samples and AS papers.
+The reviewed catalogue starts with seven parts. It includes one June 2025 part per qualification and one linked June 2018 Maths part. Exact IDs, rubric entries, source PDFs and crop hashes are in `supabase/functions/ai-marking/evidence.ts`. The tests verify the shipped crop bytes. Add further units only after checking the exact printed part, scheme and required context. The resolver leaves other units unavailable, including uncatalogued official samples and AS papers.
 
 Typed answers use one call. Handwriting uses a bounded JPEG of the saved answer, followed by scoring after the student checks the transcription. The scoring call receives the image only if the rubric requires visual evidence. Both calls use `gpt-6-luna`. The functions keep API state off with `store: false`. OpenAI abuse-monitoring retention depends on the API project settings and must be confirmed separately.
 

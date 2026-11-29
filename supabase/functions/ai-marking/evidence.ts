@@ -21,6 +21,7 @@ export type Evidence = {
   rules: string;
   points: readonly EvidencePoint[];
   requiresAnswerImage: boolean;
+  linkedGroupId?: string;
   source: {
     questionPdfUrl: string;
     markSchemePdfUrl: string;
@@ -30,12 +31,47 @@ export type Evidence = {
     schemeAsset: string;
     questionAssetSha256: string;
     schemeAssetSha256: string;
+    contextAsset?: string;
+    contextAssetSha256?: string;
     schemeScope: 'part';
     schemeCheck: 'verified' | 'reference_matched' | 'manually_verified';
   };
 };
 
 const records: readonly Evidence[] = [
+  {
+    questionId: 'EDX_9MA0_2018_JUNE_01_Q06_U01',
+    partId: '(a)',
+    linkedGroupId: 'LINKED_EDX_9MA0_2018_JUNE_01_Q06_U01',
+    board: 'Pearson Edexcel',
+    qualification: 'A-level Mathematics (9MA0)',
+    paper: 'June 2018 · A-Level Pure Mathematics 01 · Question 6(a)',
+    series: 'June 2018',
+    revision: 'ba372695f8ccd8239f9910602036ee8d368cbb66450e50a97834df8e8a1a7da5:51437fbea531d172d035f10c86ed75ce28251ee726d203393a7f85620bbb9b05',
+    maxMarks: 3,
+    question: 'The circle C has centre A with coordinates (7, 5). The line l, with equation y = 2x + 1, is the tangent to C at the point P, as shown in Figure 3. Show that an equation of the line PA is 2y + x = 17.',
+    rules: 'Award M1 for using perpendicular gradients to deduce that the gradient of PA is −1/2; condone a missing negative sign only if followed by correct work. Award M1 for the method of finding the equation of a line with gradient −1/2 through (7, 5); a sight of y − 5 = −1/2(x − 7) is sufficient for this method mark. If using y = mx + c, the candidate must proceed to c = ... to score this method mark. Award A1 for completing the proof with no errors or omissions to obtain 2y + x = 17. A correct alternate form of the final equation is equivalent.',
+    points: [
+      { id: 'M1', marks: 1, criterion: 'Uses perpendicular gradients to deduce that the gradient of PA is −1/2.' },
+      { id: 'M1_2', marks: 1, criterion: 'Finds the equation of a line with gradient −1/2 through point (7, 5); sight of y − 5 = −1/2(x − 7) is sufficient.' },
+      { id: 'A1', marks: 1, criterion: 'Completes the proof with no errors or omissions and obtains 2y + x = 17 (or an equivalent equation).' },
+    ],
+    requiresAnswerImage: false,
+    source: {
+      questionPdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-que-2018.pdf',
+      markSchemePdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-01-ms-2018.pdf',
+      questionSourceSha256: 'ba372695f8ccd8239f9910602036ee8d368cbb66450e50a97834df8e8a1a7da5',
+      schemeSourceSha256: '51437fbea531d172d035f10c86ed75ce28251ee726d203393a7f85620bbb9b05',
+      questionAsset: 'assets/maths/EDX_9MA0_2018_JUNE_01/Q06_U01.webp',
+      schemeAsset: 'assets/maths/EDX_9MA0_2018_JUNE_01/Q06_U01_scheme.webp',
+      questionAssetSha256: '1e56d1d228755e4e2bbac4a6b33e57225e253461b9bc2c316db35dc6a5493aad',
+      schemeAssetSha256: '74db0442f8a7d223f297401dd8ef8a17da36c88ff75300a8e610466b4396cd29',
+      contextAsset: 'assets/maths/EDX_9MA0_2018_JUNE_01/Q06_U01_context.webp',
+      contextAssetSha256: '7753adec404434e1f52ed6537c343646af9a3af963e12836cdf907b658cefb92',
+      schemeScope: 'part',
+      schemeCheck: 'verified',
+    },
+  },
   {
     questionId: 'EDX_9MA0_2025_JUNE_01_Q01_U01',
     partId: '(a)',
@@ -225,6 +261,14 @@ export const evidenceFixtures: readonly Evidence[] = records;
 
 /** Independently worked calibration cases for catalogue/rubric checks; not model outputs. */
 export const calibrationFixtures = [
+  {
+    questionId: 'EDX_9MA0_2018_JUNE_01_Q06_U01',
+    cases: [
+      { id: 'correct', answer: 'The gradient of PA is −1/2. Through (7,5): y−5=−1/2(x−7), so 2y+x=17.', awardedPointIds: ['M1', 'M1_2', 'A1'], expectedMarks: 3 },
+      { id: 'partial', answer: 'The gradient of PA is −1/2.', awardedPointIds: ['M1'], expectedMarks: 1 },
+      { id: 'incorrect', answer: 'The gradient of PA is 2, so PA is parallel to the tangent.', awardedPointIds: [], expectedMarks: 0 },
+    ],
+  },
   {
     questionId: 'EDX_9MA0_2025_JUNE_01_Q01_U01',
     cases: [
