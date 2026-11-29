@@ -18,6 +18,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
   const chains = new Map();
   const syncTimers = new Map();
   const transfers = new Map();
+  const failed = new Set(); // keys whose latest local write was rejected
   session.ink_open ||= {};
 
   const responseIdFor = (id) => session.attempt_ids?.[id] || `${session.session_id}:${id}`;
@@ -38,6 +39,18 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
 
   const fieldFor = (id) => element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`);
   const wrapperFor = (id) => element.querySelector(`[data-session-ink="${CSS.escape(id)}"]`);
+
+  function writeRecord(key, record) {
+    const chain = (chains.get(key) || Promise.resolve()).catch(() => {}).then(async () => {
+      const latest = values.get(key) || record;
+      const saved = await api.inkRepository().save({ ...latest, revision: latest.revision || 1 });
+      if (!saved.conflict && values.get(key) === latest) values.set(key, saved);
+      return saved;
+    });
+    chains.set(key, chain);
+    chain.then(() => { if (chains.get(key) === chain) failed.delete(key); }, () => { if (chains.get(key) === chain) failed.add(key); });
+    return chain;
+  }
 
   function persistRecord(id, sections, editor) {
     const responseId = responseIdFor(id);
@@ -61,13 +74,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     else if (session.ink_answers) delete session.ink_answers[id];
     onChange(id);
     editor?.setSaveState('Saving on this device…');
-    const chain = (chains.get(key) || Promise.resolve()).catch(() => {}).then(async () => {
-      const latest = values.get(key) || record;
-      const saved = await api.inkRepository().save({ ...latest, revision: latest.revision || 1 });
-      if (!saved.conflict && values.get(key) === latest) values.set(key, saved);
-      return saved;
-    });
-    chains.set(key, chain);
+    const chain = writeRecord(key, record);
     chain.then((saved) => {
       if (chains.get(key) !== chain) return;
       editor?.setSaveState(saved.conflict
@@ -193,10 +200,38 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     hasInk,
     afterRender,
     beforeRender,
-    /** Waits for writing still being saved, then stops listening. */
+    /**
+     * Waits for writing still being saved and retries any rejected write once.
+     * Resolves true only when every handwritten answer is stored on this device.
+     */
     async flush() {
       for (const editor of editors.values()) editor.finishStroke();
       await Promise.allSettled([...chains.values()]);
+      if (failed.size) await Promise.allSettled([...failed].map((key) => writeRecord(key, values.get(key))));
+      return failed.size === 0;
+    },
+    /**
+     * Restart: every handwritten answer in this attempt is cleared (saved as an empty answer, so the
+     * cleared copy also replaces the synced one) and the boxes go back to typing.
+     */
+    async clearAll() {
+      beforeRender();
+      const ids = Object.keys(session.ink_answers || {});
+      await Promise.allSettled(ids.map(async (id) => {
+        const responseId = responseIdFor(id);
+        const key = `${responseId}\u0000${id}`;
+        await chains.get(key)?.catch(() => {});
+        let record = values.get(key);
+        if (!record) {
+          try { record = (await api.loadInkState(responseId, id)).record; } catch { record = null; }
+        }
+        if (!record) return;
+        values.set(key, { ...record, sections: record.sections.map((section) => ({ ...section, strokes: [] })), updatedAt: new Date().toISOString() });
+        await writeRecord(key, values.get(key));
+      }));
+      session.ink_answers = {};
+      session.ink_open = {};
+      api.syncInk().catch(() => {});
     },
     destroy() {
       beforeRender();
