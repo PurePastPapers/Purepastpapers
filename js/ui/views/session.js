@@ -165,6 +165,7 @@ export async function mount(element, context) {
   const aiMarking = new Map();
   let aiCatalogue;
   let aiBatch;
+  let aiAutoTried = false;
   let aiPrivacyConfirmedAccount = null;
   let aiApplyingMark = null;
   const aiPart = (question) => question.question_id;
@@ -350,6 +351,16 @@ export async function mount(element, context) {
     if (!element.isConnected || aiCatalogue !== catalogue || api.cloudAccountId() !== accountId) return;
     for (const panel of element.querySelectorAll('[data-ai-panel]')) refreshAiPanel(panel.dataset.aiPanel, { follow: false });
     refreshAiBatch();
+    autoRunAiBatch();
+  }
+
+  // When a test or paper is finished, AI marking starts by itself for the typed answers it supports.
+  // It runs once per visit: cancelling the privacy notice or a later visit leaves the manual button.
+  function autoRunAiBatch() {
+    if (aiAutoTried || !aiBatchEligible || session.status !== 'marking' || !aiCatalogue?.result || aiBatch?.running) return;
+    if (!aiBatchPending().length) return;
+    aiAutoTried = true;
+    void runAiBatch();
   }
 
   const aiSuggestion = (result) => ({
@@ -1448,6 +1459,7 @@ export async function mount(element, context) {
     bindInkPreviews(element);
     if (session.status === 'in_progress') ink.afterRender();
     startCapabilityChecks();
+    autoRunAiBatch();
     if (focus) $('h1', element)?.focus({ preventScroll: true });
   }
 
