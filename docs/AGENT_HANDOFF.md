@@ -1,12 +1,73 @@
 # Agent handoff: Supabase accounts and progress sync
 
-Last updated: 2026-11-22 (Europe/London)
+Last updated: 2026-11-28 (Europe/London)
+
+## Current release state (28 November 2026)
+
+This section supersedes historical implementation/deployment claims below. Production
+is Cloudflare Workers Builds from main (`wrangler.jsonc`), not GitHub Pages. The Pages
+history remains useful for incident context only.
+
+- Security hotfix PR #89 merged as `3239996086b21594262cbb6c16d6a47f13f57fbe`.
+  Production migration `lockdown_import_staging` is recorded remotely as
+  `20261128191520`; checked-in source is `20261128191434_lockdown_import_staging.sql`.
+  All three `_ppp_pol_*` staging tables have RLS and no PUBLIC/anon/authenticated
+  grants. Four internal trigger helpers have no browser EXECUTE grants. Rows and
+  service-role access remain intact; the waitlist RPC stays intentionally public.
+  See `docs/SECURITY-LOCKDOWN-2026-11-28.md` and its rollback-only SQL fixture.
+- CI PR #92 merged as `1c9374873b5056dd30d5c03d3abb5e3901d006f5`. The
+  `Tests and data validation` job runs exact npm test/validate commands on Node 24.
+  Initial registered run: 456 passed, 34 skipped, zero failures; validator: zero
+  errors, 75 inherited coverage warnings. Required-check enforcement is unverified:
+  the connector cannot change branch protection, and browser settings need sign-in.
+- Lane 1 PR #98 merged as `274ac74f08934487d4c63843015f328d6bbd823b` from
+  functional head `f90824d477078ffa115ca8b4325c0bcc0b1cd7a2`. It self-hosts
+  Supabase JS 2.119.2 and merges ordinary
+  progress changes inside the existing CAS loop. It preserves independent attempts,
+  preferences and deliberate deletions, rejects competing edits, serializes restore
+  with normal saves, and guards queued writes against account switching. Failed
+  ordinary writes remain in memory for the next save; no durable offline outbox is
+  claimed. Physical-device/auth-delivery checks remain separate from fixture tests.
+- Final functional CI run `46184538995` passed isolated handwriting (6 tests), the
+  real vendored-SDK two-browser fixture (1 test), and the full suite (509 tests:
+  507 passed, 2 optional skips, 0 failed). The SDK test also passed within that
+  full suite. Validator: 0 errors, 75 inherited coverage warnings. The two skips
+  are the Python/Pillow/NumPy crop check and the opt-in PDF module-worker browser
+  check. Queue regression coverage includes adoption/deletion interleavings,
+  persistent conflict rejection, same-object paper retries and stable legacy IDs.
+- Priority/public merges: #90 `dfcff14fadf63c1095cecf00dd7541b087bcd192`,
+  #91 `6f1452f76b7282911f8b2712cf0a14bdc33c0376`, #96
+  `82df3e42ca52eac35395c7a4419540d75d8479e9`, and #93
+  `7e6b27067447feb4809d6810fb6f0b0c1f4437c0`. Grade API #94 and dependent
+  student feature #97 remain held; privacy/contact #95 is a blocked draft.
+- Import/review inputs are excluded from Cloudflare assets except the required
+  `data/imports/maths/textbook-question-links.json` mapping. Do not remove it without
+  moving the registry and runtime target together.
+- Recomputed baseline: 38 subjects; 1,562 merged catalogue records and 22,619 total
+  question records; runtime exposes 1,020 papers, including 882 question-bearing
+  papers and 22,372 real scored units (1,800 official sample units). Further Maths
+  has 152 source/sample components and 2,763 scored units. Two Art subjects have no
+  written exam; eleven written banks have no eligible practice entries.
+- `docs/AUDIT-RELEASE-2026-11-28.md` tracks the serial queue, evidence and blockers.
+  A merge SHA alone must never be reported as a verified Cloudflare deployment.
+
+## Privacy policy agreement (30 November 2026)
+
+- Public policy at `/privacy/` (version and contact in `js/config/privacy.config.js`; contact is temporarily william@burdis.org). Agreements live in `public.privacy_acceptances` (migration `20261130101425_privacy_acceptances.sql`, applied to production): own-row select/insert only, cascades on account deletion.
+- Sign-up (email and Google) needs the agreement tick first; the login page needs it only for Google. Email sign-ups carry `privacy_version` in user metadata; the callback records `google`/`signup` agreements before guest work is copied in.
+- `api.init()` and `api.signIn()` hold any cloud account without an agreement to the current version in guest mode (nothing loaded or saved) and the app shows a blocking popup (`js/ui/privacy-gate.js`). Declining signs out and keeps accounts made before `PRIVACY_REQUIRED_FROM` or that agreed to an earlier version; a newer account that never agreed is deleted.
+- To publish a new policy: edit `privacy/index.html`, then bump `PRIVACY_POLICY_VERSION`; everyone is asked again. Test fakes must answer `privacy_acceptances` (see `tests/privacy-consent.test.mjs`). Draft PR #95 is superseded for the privacy page.
 
 ## Start here
 
 At the beginning of every agent session, read this file and `docs/supabase-setup.md` before changing code or Supabase settings. Update and commit this handoff after each significant milestone and before context or usage limits.
 
 Never put passwords, SMTP credentials, Supabase secret keys, access tokens, or other secrets in this document, GitHub, logs, or chat.
+
+## A-level STEM AI marking beta
+
+- See `docs/AI-MARKING.md` for the Luna-only Edge Function, seven verified question parts, school and developer access, private cache and activation checks. Keep the normal self-mark provider active. Only an explicit request in a marking control can produce a suggestion, and only an explicit acceptance can save it.
+- The initial evidence catalogue covers a verified June 2025 question in each of 9MA0, 9FM0, 9BN0, 9PH0, H432 and H446, plus a linked 9MA0 June 2018 part. Unsupported parts abstain or use ordinary self-marking. An existing authorized PPP API project credential, verified privacy notice, cache cleanup and synthetic live calibration are prerequisites for enabling submissions.
 
 ## Private study summary
 

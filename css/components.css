@@ -1279,3 +1279,119 @@ legend {
     grid-template-columns: 1fr;
   }
 }
+.tree__code--long {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tree__title--wide { grid-column: span 2; }
+.tree__topic > summary:has(.tree__title--wide) .tree__meta { grid-column: 3 / -1; }
+
+/* ── home page: exam board request (left) + site feedback (right) ── */
+.dash-forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  align-items: start;
+  margin-top: 54px;
+}
+.dash-forms > .card {
+  margin: 0;
+  max-width: none;
+}
+.dash-forms .board-waitlist__form {
+  grid-template-columns: 1fr;
+}
+.dash-forms .board-waitlist__email {
+  grid-column: auto;
+}
+@media (max-width: 900px) {
+  .dash-forms {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 40px;
+  }
+}
+
+/* ── site feedback (js/ui/site-feedback.js) ── */
+.site-feedback {
+  position: relative;
+  padding: 26px 26px 22px;
+  text-align: left;
+}
+.site-feedback__title {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+.site-feedback--compact .site-feedback__title {
+  font-size: 21px;
+}
+.site-feedback__text {
+  margin: 0 0 18px;
+  color: var(--ink-2);
+}
+.site-feedback__form {
+  display: grid;
+  gap: 14px;
+}
+.site-feedback__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.site-feedback__kinds legend {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.site-feedback__kind input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.site-feedback__kind span {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.site-feedback__kind input:checked + span {
+  background: var(--ink);
+  color: var(--surface);
+}
+.site-feedback__kind input:focus-visible + span {
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+.site-feedback__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.site-feedback__status {
+  margin: 0;
+}
+.site-feedback__status.is-success {
+  color: var(--good-ink);
+  font-weight: 600;
+}
+.site-feedback__status.is-error {
+  color: var(--crit-ink);
+  font-weight: 600;
+}
+.site-feedback [aria-invalid='true'] {
+  border-color: var(--crit-ink);
+}
+@media (max-width: 640px) {
+  .site-feedback {
+    padding: 22px 16px 18px;
+  }
+}

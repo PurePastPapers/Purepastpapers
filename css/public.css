@@ -1,0 +1,12 @@
+/* Shared public shell only. Student views retain their own layout. */
+.landing-sections { display: none; }
+.app[data-page='landing'] .landing-sections { display: flex; justify-content: center; gap: 24px; padding: 12px 16px 0; flex-wrap: wrap; }
+.landing-sections a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.guest-menu summary { min-width: 44px; min-height: 44px; list-style: none; cursor: pointer; }
+.guest-menu summary::-webkit-details-marker { display: none; }
+.guest-menu .menu__panel { width: min(280px, calc(100vw - 28px)); }
+.guest-menu .menu__item { min-height: 44px; }
+.guest-menu .menu__item.is-active { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+.topnav__tabs { white-space: nowrap; }
+@media (min-width: 1081px) { .app[data-layout='public'] .topnav { gap: 16px; padding-inline: 24px; } .app[data-layout='public'] .topnav__tab { padding-inline: 10px; font-size: 17px; } }
+@media (min-width: 1081px) and (max-width: 1240px) { .app[data-layout='public'] .brand__name { display: none; } }

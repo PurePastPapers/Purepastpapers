@@ -1,0 +1,7 @@
+# OCR GCSE PE J587: 2018–2020 import review
+
+The June 2018, June 2019 and November 2020 pairs each contain 23 whole numbered questions and 60 marks per paper. The 2020 paper IDs retain the existing Autumn label. Records group all printed parts and link to the first page of the question and its scheme, with continuation on later pages. Third-party photos and figures remain in the original OCR-authored PDFs.
+
+The source files are public archives hosted by Save My Exams and Revision World, not OCR-operated sites. Each archive was downloaded and its SHA-256 matched against the cached file used to build the pack; all twelve links responded successfully when checked. PDF covers, components, identities, page counts and 60-mark cover statements were checked. Extracted marks reconcile to 60 per paper. All 138 question and scheme starts were checked against text; 2018 Paper 2 has printed tariff text joined to answer-line characters, so extraction searches the bracketed marks at the end of each line. Specification tags reflect the assessed content. These are model reviews; independent examiner and browser review remain outstanding. No examiner reports with verified URLs were supplied by the source inventory for these sittings.
+
+Each pack retains source URLs, page anchors, source regions, printed tariffs and exact source hashes. The paper and scheme remain copyright OCR and its licensors. Availability and cover identities are documented in `data/imports/j587/source-inventory.json`.
