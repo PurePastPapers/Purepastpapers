@@ -110,9 +110,9 @@ test('AI marking is available before the scheme in Practice and reviews test ans
     await answer.fill('(a) 32i − 16j. (b) 16√5 m.');
     await mark.click();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await card.getByText('Suggested practice mark: 3/3 marks').waitFor();
-    await card.getByRole('button', { name: 'Use this mark', exact: true }).click();
-    await card.getByText(/Suggested mark saved: 3\/3/).waitFor();
+    await card.getByText(/Suggested mark: 3 out of 3/).waitFor();
+    await card.getByRole('button', { name: 'Use 3/3', exact: true }).click();
+    await card.getByText(/Saved 3 out of 3/).waitFor();
 
     for (const kind of ['custom_test', 'full_paper']) {
       await page.setViewportSize(kind === 'custom_test' ? { width: 1280, height: 960 } : { width: 390, height: 844 });
@@ -137,13 +137,12 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
       assert.equal(await page.getByRole('button', { name: 'Save results' }).isDisabled(), true);
       await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
-      await batch.getByText('AI suggested 5/5 marks across 2 answers.').waitFor();
-      await batch.getByText('See suggested marks by question').click();
-      assert.equal(await batch.locator('li').count(), 2);
+      await batch.getByText(/Suggested total: 5 out of 5/).waitFor();
+      assert.equal(await batch.locator('[data-ai-batch-item]').count(), 2);
       assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [speed, vector]);
       const before = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id).marks, id);
       assert.deepEqual(before, { [selfMarked]: 1 });
-      await batch.getByRole('button', { name: 'Use suggested marks' }).click();
+      await batch.getByRole('button', { name: 'Use these marks' }).click();
       await batch.getByText('Added 2 suggested marks to this attempt.').waitFor();
       await page.getByRole('button', { name: 'Save results' }).click();
       await page.waitForFunction(async id => (await import('/js/data/api.js')).getSession(id)?.status === 'completed', id);
@@ -198,7 +197,10 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     await question.getByRole('button', { name: 'Transcribe handwriting', exact: true }).click();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await question.getByRole('button', { name: 'Score this answer', exact: true }).click();
-    await question.getByText('Suggested practice mark: 2/2 marks').waitFor();
+    await question.getByText(/Suggested mark: 2 out of 2/).waitFor();
+    await question.getByRole('button', { name: 'Mark it myself', exact: true }).click();
+    await mark.waitFor();
+    assert.equal(await question.getByText(/Suggested mark:/).count(), 0);
     const calls = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
     assert.deepEqual(calls.map(call => [call.action, call.questionId]), [['transcribe', asQuestion], ['score', asQuestion]]);
     assert.equal(calls[1].transcriptionId, 'qa-transcript');
@@ -226,10 +228,11 @@ test('History question picker shows the suggested best-fit band and lets pupils 
     await card.locator('textarea[data-answer]').fill('The two extracts differ on the scale of structural economic change.');
     await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await card.getByText('Suggested practice mark: 12/20 marks').waitFor();
-    await card.getByText('Suggested band · Level 3 (9–12 marks)').waitFor();
-    await card.getByRole('button', { name: 'Use this mark', exact: true }).click();
-    await card.getByText(/Suggested mark saved: 12\/20/).waitFor();
+    await card.getByText(/Suggested mark: 12 out of 20 · Level 3 \(9–12 marks\)/).waitFor();
+    await card.getByText('Good:').waitFor();
+    await card.getByText('Next time:').waitFor();
+    await card.getByRole('button', { name: 'Use 12/20', exact: true }).click();
+    await card.getByText(/Saved 12 out of 20/).waitFor();
   } finally {
     await browser?.close();
     server.kill();

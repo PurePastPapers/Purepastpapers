@@ -22,6 +22,7 @@ import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
+import { aiMarkingHeading, aiMarkingIntro, aiSuggestionBlock } from '../ai-feedback.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -824,21 +825,23 @@ export async function mount(element, context) {
       : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
         : value.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
           : value.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
-            : value.phase === 'accepted' ? `Suggested mark saved: ${value.suggestion?.marks}/${value.suggestion?.maxMarks}. You can still change it yourself.`
-              : value.phase === 'result' ? 'Suggested practice mark. Your saved mark has not changed.'
-                : value.capability === 'checking' ? 'Checking availability…' : '';
+            : ['accepted', 'result'].includes(value.phase) ? ''
+              : value.capability === 'checking' ? 'Checking availability…' : '';
     const labelText = value.phase === 'requesting' ? 'Preparing answer…'
       : value.phase === 'transcribing' ? 'Reading handwriting…'
         : value.phase === 'scoring' ? 'Scoring…'
           : value.phase === 'error' ? 'Retry AI marking'
             : value.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
+    const showButton = !['result', 'accepted'].includes(value.phase) || !value.suggestion;
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
-      <div class="row row--tight ai-marking__action"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button><span class="tag ai-marking__beta">BETA feature</span></div>
+      ${aiMarkingHeading()}
+      ${showButton && value.phase === 'ready' && hasAnswer && !status ? aiMarkingIntro() : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
       ${value.phase === 'confirm-image' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-transcribe="${key}">Transcribe handwriting</button></div>` : ''}
       ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="${aiMarkingAnswerLimit(question)}">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
-      ${['result','accepted'].includes(value.phase) && value.suggestion ? html`<div class="ai-marking__result"><p class="small"><strong>Suggested practice mark: ${value.suggestion.marks}/${value.suggestion.maxMarks} marks</strong></p>${value.suggestion.band ? html`<p class="small">Suggested band · ${value.suggestion.band.label} (${value.suggestion.band.min}–${value.suggestion.band.max} marks)</p>` : ''}${value.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${value.suggestion.earned.join(' · ')}</p>` : ''}${value.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${value.suggestion.missing.join(' · ')}</p>` : ''}${value.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-practice-accept="${key}" ${value.pending ? 'disabled' : ''}>${value.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}<span class="small muted">Your saved mark changes only when you accept this suggestion.</span></div>` : ''}
+      ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry }) : ''}
     </section>`;
   }
 
@@ -857,7 +860,7 @@ export async function mount(element, context) {
     const shouldFocusNext = panel.contains(active) || active === document.body;
     panel.replaceWith(replacement);
     const nextAction = {
-      accepted: '[data-ai-status]',
+      accepted: '[data-ai-result]',
       result: '[data-ai-practice-accept]',
       error: '[data-ai-practice-mark]',
       'confirm-image': '[data-ai-practice-transcribe]',
@@ -2206,6 +2209,19 @@ export async function mount(element, context) {
   on(element, 'click', '[data-ai-practice-transcribe]', (event, button) => { void transcribePracticeAi(button.dataset.aiPracticeTranscribe); });
   on(element, 'click', '[data-ai-practice-score]', (event, button) => { void scorePracticeAi(button.dataset.aiPracticeScore); });
   on(element, 'click', '[data-ai-practice-accept]', (event, button) => { void acceptPracticeAi(button.dataset.aiPracticeAccept); });
+  on(element, 'click', '[data-ai-practice-dismiss]', (event, button) => {
+    const key = button.dataset.aiPracticeDismiss;
+    const value = practiceAi.get(key);
+    if (!value || value.pending || value.phase !== 'result') return;
+    value.token++;
+    value.suggestion = null;
+    value.snapshot = null;
+    value.transcription = null;
+    value.saveRetry = false;
+    value.phase = 'ready';
+    value.message = '';
+    refreshPracticeAi(key);
+  });
   on(element, 'input', '[data-ai-practice-transcript]', (event, area) => {
     const value = practiceAi.get(area.dataset.aiPracticeTranscript);
     if (!value) return;

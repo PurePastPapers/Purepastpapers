@@ -21,6 +21,7 @@ import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retr
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
+import { aiMarkingHeading, aiMarkingIntro, aiSuggestionBlock } from '../ai-feedback.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=audit-fixes-1';
@@ -259,14 +260,16 @@ export async function mount(element, context) {
         : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
           : state.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
             : state.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
-            : state.phase === 'accepted' ? `Suggested mark saved: ${state.suggestion?.marks}/${state.suggestion?.maxMarks}. You can still change it yourself.`
-              : state.phase === 'result' ? 'Suggested practice mark. Your saved mark has not changed.'
+            : ['accepted', 'result'].includes(state.phase) ? ''
               : state.phase === 'checking' ? 'Checking availability…'
                 : '';
+    const showButton = !['result', 'accepted'].includes(state.phase) || !state.suggestion;
     return html`<section class="ai-marking" data-ai-panel="${id}" aria-label="Suggested AI mark">
-      <div class="row row--tight ai-marking__action">
-        <button type="button" class="btn btn--sm btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button><span class="tag ai-marking__beta">BETA feature</span>
-      </div>
+      ${aiMarkingHeading()}
+      ${showButton && state.phase === 'ready' && hasAnswer && !status ? aiMarkingIntro() : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action">
+        <button type="button" class="btn btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button>
+      </div>` : ''}
       ${answerPresent(question) && inkPresent(question) ? html`<fieldset class="ai-marking__sources">
         <legend class="small muted">Choose the answer to mark</legend>
         <label><input type="radio" name="ai-source-${id}" value="typed" data-ai-source="${id}" ${state.source === 'typed' ? 'checked' : ''}> Typed answer</label>
@@ -283,14 +286,7 @@ export async function mount(element, context) {
         <label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-transcript="${id}" maxlength="${aiMarkingAnswerLimit(question)}">${state.transcript}</textarea></label>
         <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Score this answer</button>
       </div>` : ''}
-      ${['result', 'accepted'].includes(state.phase) && state.suggestion ? html`<div class="ai-marking__result" data-ai-result>
-        <p class="small"><strong>Suggested practice mark: ${state.suggestion.marks}/${state.suggestion.maxMarks} marks</strong></p>
-        ${state.suggestion.band ? html`<p class="small">Suggested band · ${state.suggestion.band.label} (${state.suggestion.band.min}–${state.suggestion.band.max} marks)</p>` : ''}
-        ${state.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${state.suggestion.earned.join(' · ')}</p>` : ''}
-        ${state.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${state.suggestion.missing.join(' · ')}</p>` : ''}
-        ${state.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-accept="${id}" ${state.pending ? 'disabled' : ''}>${state.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}
-        <span class="small muted">You can also enter your own mark above.</span>
-      </div>` : ''}
+      ${['result', 'accepted'].includes(state.phase) && state.suggestion ? aiSuggestionBlock({ suggestion: state.suggestion, phase: state.phase, key: id, attrs: { accept: 'data-ai-accept', dismiss: 'data-ai-dismiss' }, pending: state.pending, saveRetry: state.saveRetry }) : ''}
     </section>`;
   }
 
@@ -326,7 +322,7 @@ export async function mount(element, context) {
     const focusValue = focusAction ? active.dataset[focusAction] : null;
     panel.replaceWith(replacement);
     const nextAction = {
-      accepted: '[data-ai-status]',
+      accepted: '[data-ai-result]',
       result: '[data-ai-accept]',
       error: '[data-ai-mark]',
       'confirm-image': '[data-ai-transcribe]',
@@ -677,19 +673,26 @@ export async function mount(element, context) {
     const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
     const attemptMax = sum(questions, question => question.marks);
     const running = Boolean(aiBatch?.running);
-    return html`<h2 class="h2">AI marking</h2>
-      <p class="small muted">Mark supported typed answers one at a time. Review the suggestions before saving your result. Use the individual question controls for handwriting.</p>
-      <div class="row row--tight">
-        <button type="button" class="btn btn--sm btn--primary" data-ai-batch-start ${running || !pending.length ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>
-        ${unapplied.length ? html`<button type="button" class="btn btn--sm" data-ai-batch-apply ${running ? 'disabled' : ''}>${aiBatch?.stage === 'applying' && running ? 'Saving marks…' : 'Use suggested marks'}</button>` : ''}
-      </div>
-      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : 'No other typed answers are ready for AI marking.')}</p>
+    const short = question => `${aiMarking.get(question.question_id).suggestion.marks}/${question.marks}`;
+    return html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>
+      ${scored.length ? '' : html`<p class="small ai-marking__intro">AI can read your typed answers and suggest a mark for each from the real mark scheme. Use the question controls below for handwriting.</p>`}
+      ${pending.length || running && aiBatch?.stage === 'marking' ? html`<div class="row row--tight">
+        <button type="button" class="btn btn--primary" data-ai-batch-start ${running || !pending.length ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>
+      </div>` : ''}
+      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : scored.length ? '' : 'No other typed answers are ready for AI marking.')}</p>
       ${scored.length ? html`<div class="ai-marking__result">
-        <p class="small"><strong>AI suggested ${awarded}/${scoredMax} marks across ${plural(scored.length, 'answer')}.</strong></p>
+        <p class="ai-marking__mark">Suggested total: ${awarded} out of ${scoredMax}<span class="ai-marking__band"> · ${plural(scored.length, 'answer')}</span></p>
         ${scoredMax < attemptMax ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
-        <details><summary class="small">See suggested marks by question</summary><ul class="small">
-          ${scored.map(question => html`<li>${numberOf(question)} · ${aiMarking.get(question.question_id).suggestion.marks}/${question.marks}</li>`)}
-        </ul></details>
+        ${scored.map(question => {
+          const suggestion = aiMarking.get(question.question_id).suggestion;
+          const full = suggestion.marks >= question.marks;
+          const note = full ? suggestion.earned?.[0] : suggestion.missing?.[0] || suggestion.earned?.[0];
+          return html`<div class="ai-fb ${full ? 'ai-fb--good' : 'ai-fb--next'}" data-ai-batch-item><h4 class="ai-fb__title">${numberOf(question)} · ${suggestion.marks} out of ${question.marks}</h4>${note ? html`<ul><li>${note}</li></ul>` : ''}</div>`;
+        })}
+        ${unapplied.length ? html`<div class="row row--tight ai-marking__choose">
+          <button type="button" class="btn btn--primary" data-ai-batch-apply ${running ? 'disabled' : ''}>${aiBatch?.stage === 'applying' && running ? 'Saving marks…' : `Use ${unapplied.length === scored.length ? 'these marks' : plural(unapplied.length, 'suggested mark')}`}</button>
+          <span class="small muted">Or enter your own marks below.</span>
+        </div>` : ''}
       </div>` : ''}`;
   }
 
@@ -1690,6 +1693,20 @@ export async function mount(element, context) {
   });
   on(element, 'click', '[data-ai-score]', async (event, button) => { if (!aiBatch?.running) await scoreAiTranscript(button.dataset.aiScore); refreshAiBatch(); });
   on(element, 'click', '[data-ai-accept]', async (event, button) => { if (!aiBatch?.running) await acceptAiMark(button.dataset.aiAccept); refreshAiBatch(); });
+  on(element, 'click', '[data-ai-dismiss]', (event, button) => {
+    const id = button.dataset.aiDismiss;
+    const state = aiMarking.get(id);
+    if (aiBatch?.running || !state || state.pending || state.phase !== 'result') return;
+    state.token++;
+    state.suggestion = null;
+    state.snapshot = null;
+    state.transcription = null;
+    state.saveRetry = false;
+    state.phase = 'ready';
+    state.message = '';
+    refreshAiPanel(id);
+    refreshAiBatch();
+  });
   on(element, 'change', '[data-ai-source]', (event, input) => {
     const state = aiMarking.get(input.dataset.aiSource);
     if (!state) return;
