@@ -21,6 +21,8 @@ The database allows five new provider reservations per user and 100 globally per
 
 Set `PPP_AI_MARKING_ENABLED=false` in **Edge Functions → Secrets** to disable submissions. Normal marking and saved attempts remain available. Remove any separately enabled cleanup job only after checking that expired cache rows have been removed.
 
-## Consented pilot cohort
+## School and developer pilot access
 
-The deployment can use the private database pilot switch when `PPP_AI_MARKING_ENABLED` is unset. The migration creates an empty tester list and leaves the switch off. Populate `ppp_ai_private.pilot_tester` with the approved tester's Auth user ID and exact normalized confirmed email. Existing school-domain and developer checks still apply. New accounts and changed email addresses require approval before they enter this cohort. Publish `/privacy/ai-marking/` and verify the named retention job before turning the database switch on. To pause the pilot, set `ppp_ai_private.pilot_control.enabled=false`. Setting `PPP_AI_MARKING_ENABLED=false` overrides the database switch.
+When `PPP_AI_MARKING_ENABLED` is unset, the database pilot switch controls availability. While enabled, students can use AI marking with a confirmed `@reachfree.co.uk` account after the usual session and identity checks. Verified developers require an explicit binding of their current confirmed email and Auth user ID. The original `ppp_ai_private.pilot_tester` table records the launch cohort and is no longer used to evaluate eligibility.
+
+To pause the pilot, set `ppp_ai_private.pilot_control.enabled=false`. Setting `PPP_AI_MARKING_ENABLED=false` overrides the database switch. Keep the live pilot notice and retention job in place.
