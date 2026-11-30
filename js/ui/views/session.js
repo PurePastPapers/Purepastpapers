@@ -9,7 +9,7 @@ import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingLimits, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=practice-test-1';
+import { aiMarkingCoverage, aiMarkingLimits, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -242,7 +242,7 @@ export async function mount(element, context) {
       aiMarking.set(question.question_id, state);
     }
     state.capability = !aiCatalogue?.result ? 'checking'
-      : aiCatalogue.result.questions.has(question.question_id) ? 'available' : 'unavailable';
+      : aiMarkingCoverage(aiCatalogue.result, question) ? 'available' : 'unavailable';
     state.privacyUrl = aiCatalogue?.result?.privacyUrl || '';
     return state;
   };
@@ -652,13 +652,13 @@ export async function mount(element, context) {
   }
 
   const aiBatchEligible = !wholePaper && ['custom_test', 'full_paper'].includes(session.kind);
-  const aiBatchSupported = () => questions.filter(question => aiEligible(question) && aiCatalogue?.result?.questions.has(question.question_id));
+  const aiBatchSupported = () => questions.filter(question => aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question));
   const aiBatchPending = () => aiBatchSupported().filter(question => {
     const id = question.question_id;
     const state = aiState(question);
     return session.marks[id] == null && !state.pending && ['ready', 'error'].includes(state.phase)
       && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingLimits.maxAnswerChars
-      && !aiCatalogue.result.questions.get(id).requiresAnswerImage;
+      && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
   });
   const aiBatchResults = () => questions.filter(question => {
     const state = aiMarking.get(question.question_id);

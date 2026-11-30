@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=practice-test-1';
+import { aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -814,7 +814,7 @@ export async function mount(element, context) {
     const key = practiceAiKey(cardId, partId);
     const value = practiceAiState(key, question, cardId, partId);
     if (practiceCatalogue?.result) {
-      value.capability = practiceCatalogue.result.questions.has(value.questionId) ? 'available' : 'unavailable';
+      value.capability = aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
       value.privacyUrl = practiceCatalogue.result.privacyUrl;
     }
     if (value.capability === 'unavailable') return '';

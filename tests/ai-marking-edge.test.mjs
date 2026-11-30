@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
@@ -36,6 +37,12 @@ function mockedEdge(options = {}) {
     const endpoint = parsed.pathname.split('/').at(-1);
     const body = request.body ? JSON.parse(request.body) : null;
     calls.push({ endpoint, body });
+    if (parsed.origin === 'https://purepastpapers.com') {
+      assert.equal(request.headers, undefined);
+      if (!options.official) return new Response(null, { status: 404 });
+      try { return new Response(await readFile(new URL('..' + parsed.pathname, import.meta.url))); }
+      catch { return new Response(null, { status: 404 }); }
+    }
     if (endpoint === 'user') {
       assert.equal(new Headers(request.headers).get('Authorization'), authorization);
       return Response.json({ id: userId, email: 'SYNTHETIC@REACHFREE.CO.UK', email_confirmed_at: '2026-11-29', ...options.user });
@@ -69,6 +76,13 @@ function mockedEdge(options = {}) {
     assert.equal(body.text.format.strict, true);
     assert.equal(body.tools, undefined);
     assert.equal(JSON.stringify(body).includes('synthetic@reachfree.co.uk'), false);
+    if (options.official) {
+      const content = body.input[0].content;
+      assert.equal(JSON.parse(content[0].text).label, 'Question 2, part (d)');
+      assert.equal(JSON.parse(content[0].text).maxMarks, 4);
+      assert.ok(content.some(item => item.text === 'Official marking scheme'));
+      assert.ok(content.filter(item => item.type === 'input_image').length >= 3);
+    }
     if (options.waitForModel) await options.waitForModel;
     const next = providerResponses.shift();
     if (!next) return Response.json({}, { status: 503 });
@@ -204,4 +218,23 @@ test('database pilot requires a listed tester and keeps the switch off for other
   assert.equal(capability.privacyUrl, 'https://purepastpapers.com/privacy/ai-marking/');
   assert.equal(accepted.calls.some(call => call.endpoint === 'responses'), false);
   assert.equal((await accepted.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).marks, 1);
+});
+
+test('official A-level scope includes June 2023 Statistics Q2(d) and loads the server-selected scheme', async () => {
+  const answerText = 'H0 p=1/7, H1 p<1/7. X ~ B(110, 1/7). P(X≤9)=0.0383 < 0.05. There is evidence supporting Kamil’s claim.';
+  const edge = mockedEdge({ official: true, providerResponses: [mark(
+    point('1', 1, 'H0 p=1/7, H1 p<1/7'),
+    point('2', 1, 'X ~ B(110, 1/7)'),
+    point('3', 1, 'P(X≤9)=0.0383'),
+    point('4', 1, 'There is evidence supporting Kamil’s claim.'),
+  )] });
+  const catalogue = await edge.send({ action: 'catalogue' });
+  assert.deepEqual(new Set(catalogue.qualifications), new Set(['9MA0', '9FM0', '9BN0', '9PH0', 'H432', 'H446']));
+  const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
+  assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
+  const result = await edge.send({ ...stats, partId: '(d)', scheme: 'Unofficial client scheme', maxMarks: 50 });
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 4);
+  assert.equal(result.maxMarks, 4);
+  assert.equal(edge.calls.filter(({ endpoint }) => endpoint === 'responses').length, 1);
 });
