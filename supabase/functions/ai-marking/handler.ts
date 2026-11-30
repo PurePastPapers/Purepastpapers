@@ -1,6 +1,6 @@
 import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
-import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, UNCLEAR, type Result } from './openai.ts';
+import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, UNCLEAR, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
 const pilotNotice = 'https://purepastpapers.com/privacy/ai-marking/';
@@ -125,13 +125,14 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (input.image !== undefined && !image) return reply({ status: 'abstained' }, 400);
       const answer = typeof input.answerText === 'string' ? input.answerText.trim() : '';
       if (action === 'transcribe' && !image) return reply({ status: 'abstained' });
-      if (action === 'score' && (!answer || answer.length > ANSWER_LIMIT ||
+      const official = 'references' in evidence ? evidence : null;
+      const answerLimit = official?.humanitiesRubric ? HUMANITIES_ANSWER_LIMIT : ANSWER_LIMIT;
+      if (action === 'score' && (!answer || answer.length > answerLimit ||
           (evidence.requiresAnswerImage && !image) || (image && answer.includes(UNCLEAR)))) {
         return reply({ status: 'abstained' });
       }
 
       const crypt = await cacheCrypto(apiKey);
-      const official = 'references' in evidence ? evidence : null;
       const rubricRevision = await crypt.key('points' in evidence
         ? [evidence.revision, evidence.question, evidence.rules, evidence.points, evidence.requiresAnswerImage]
         : [evidence]);
@@ -152,7 +153,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       // Keep existing low-effort cache entries and in-progress transcriptions usable.
       // Medium-effort scores must be recomputed if a low-effort score was already cached.
       const scoreKey = [...snapshot, 'score', answer, transcriptionId];
-      const effort = scoreReasoningEffort(evidence.maxMarks);
+      const effort = scoreReasoningEffort(evidence);
       if (effort !== 'low') scoreKey.push(effort);
       const key = action === 'transcribe' ? transcriptionId : await crypt.key(scoreKey);
       const reservation = await rpc<Reservation>('ai_marking_reserve', { ...identity, p_key: key });

@@ -9,7 +9,7 @@ import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingCandidate, aiMarkingCoverage, aiMarkingLimits, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-2';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -280,11 +280,12 @@ export async function mount(element, context) {
       ${state.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript">
         <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
         ${state.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${state.transcription.uncertainties.join(', ')}</p>` : ''}
-        <label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-transcript="${id}" maxlength="6000">${state.transcript}</textarea></label>
+        <label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-transcript="${id}" maxlength="${aiMarkingAnswerLimit(question)}">${state.transcript}</textarea></label>
         <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Score this answer</button>
       </div>` : ''}
       ${['result', 'accepted'].includes(state.phase) && state.suggestion ? html`<div class="ai-marking__result" data-ai-result>
         <p class="small"><strong>Suggested practice mark: ${state.suggestion.marks}/${state.suggestion.maxMarks} marks</strong></p>
+        ${state.suggestion.band ? html`<p class="small">Suggested band · ${state.suggestion.band.label} (${state.suggestion.band.min}–${state.suggestion.band.max} marks)</p>` : ''}
         ${state.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${state.suggestion.earned.join(' · ')}</p>` : ''}
         ${state.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${state.suggestion.missing.join(' · ')}</p>` : ''}
         ${state.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-accept="${id}" ${state.pending ? 'disabled' : ''}>${state.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}
@@ -358,6 +359,7 @@ export async function mount(element, context) {
   const aiSuggestion = (result) => ({
     marks: result.marks,
     maxMarks: result.maxMarks ?? result.max_marks,
+    band: result.band,
     earned: (result.points || []).filter((point) => Number(point.awarded) > 0 && point.feedback).map((point) => point.feedback),
     missing: (result.points || []).filter((point) => Number(point.awarded) === 0 && point.feedback).map((point) => point.feedback),
   });
@@ -447,7 +449,7 @@ export async function mount(element, context) {
       if (source === 'typed') {
         const answerText = session.answers[questionId] || '';
         if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
-        if (answerText.length > 6000) throw new Error('This answer is too long to mark with AI.');
+        if (answerText.length > aiMarkingAnswerLimit(question)) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttempt(question);
         const revision = await hashRevision(answerText);
         if (!sameAiState(questionId, state) || state.token !== token || api.cloudAccountId() !== accountId) return;
@@ -531,7 +533,7 @@ export async function mount(element, context) {
     if (!question || !state || state.phase !== 'confirm-transcript' || !state.snapshot || state.pending) return;
     const answerText = String(state.transcript || '');
     if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
-    if (answerText.length > 6000) return toast('This transcription is too long to score.', { type: 'error' });
+    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
     const accountId = api.cloudAccountId();
     const token = ++state.token;
     state.pending = true;
@@ -653,7 +655,7 @@ export async function mount(element, context) {
     const id = question.question_id;
     const state = aiState(question);
     return session.marks[id] == null && !state.pending && ['ready', 'error'].includes(state.phase)
-      && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingLimits.maxAnswerChars
+      && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingAnswerLimit(question)
       && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
   });
   const aiBatchResults = () => questions.filter(question => {

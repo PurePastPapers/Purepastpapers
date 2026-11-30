@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-2';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -766,7 +766,7 @@ export async function mount(element, context) {
   const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
   const aiEligiblePractice = (question) => {
-    if (timed() || state.mode !== 'individual' || !api.cloudAccountId()) return false;
+    if (timed() || !api.cloudAccountId()) return false;
     return aiMarkingCandidate(question);
   };
   const aiHasInk = (cardId, partId) => {
@@ -834,8 +834,8 @@ export async function mount(element, context) {
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
       ${value.phase === 'confirm-image' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-transcribe="${key}">Transcribe handwriting</button></div>` : ''}
-      ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="6000">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
-      ${['result','accepted'].includes(value.phase) && value.suggestion ? html`<div class="ai-marking__result"><p class="small"><strong>Suggested practice mark: ${value.suggestion.marks}/${value.suggestion.maxMarks} marks</strong></p>${value.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${value.suggestion.earned.join(' · ')}</p>` : ''}${value.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${value.suggestion.missing.join(' · ')}</p>` : ''}${value.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-practice-accept="${key}" ${value.pending ? 'disabled' : ''}>${value.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}<span class="small muted">Your saved mark changes only when you accept this suggestion.</span></div>` : ''}
+      ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="${aiMarkingAnswerLimit(question)}">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
+      ${['result','accepted'].includes(value.phase) && value.suggestion ? html`<div class="ai-marking__result"><p class="small"><strong>Suggested practice mark: ${value.suggestion.marks}/${value.suggestion.maxMarks} marks</strong></p>${value.suggestion.band ? html`<p class="small">Suggested band · ${value.suggestion.band.label} (${value.suggestion.band.min}–${value.suggestion.band.max} marks)</p>` : ''}${value.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${value.suggestion.earned.join(' · ')}</p>` : ''}${value.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${value.suggestion.missing.join(' · ')}</p>` : ''}${value.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-practice-accept="${key}" ${value.pending ? 'disabled' : ''}>${value.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}<span class="small muted">Your saved mark changes only when you accept this suggestion.</span></div>` : ''}
     </section>`;
   }
 
@@ -883,7 +883,7 @@ export async function mount(element, context) {
 
   async function refreshPracticeAiCapabilities() {
     const accountId = api.cloudAccountId();
-    if (!accountId || timed() || state.mode !== 'individual' || practiceCatalogue || !element.querySelector('[data-ai-practice]')) return;
+    if (!accountId || timed() || practiceCatalogue || !element.querySelector('[data-ai-practice]')) return;
     const catalogue = {};
     practiceCatalogue = catalogue;
     try {
@@ -928,7 +928,7 @@ export async function mount(element, context) {
     const maxMarks = result.maxMarks ?? result.max_marks;
     if (!Number.isInteger(result.marks) || result.marks < 0 || result.marks > question.marks || maxMarks !== question.marks || !Array.isArray(result.points)) return null;
     return {
-      marks: result.marks, maxMarks,
+      marks: result.marks, maxMarks, band: result.band,
       earned: result.points.filter(point => Number(point.awarded) > 0 && point.feedback).map(point => point.feedback),
       missing: result.points.filter(point => Number(point.awarded) === 0 && point.feedback).map(point => point.feedback),
     };
@@ -954,7 +954,7 @@ export async function mount(element, context) {
       if (source === 'typed') {
         const answerText = answerOf(value.cardId, value.partId);
         if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
-        if (answerText.length > 6000) throw new Error('This answer is too long to mark with AI.');
+        if (answerText.length > aiMarkingAnswerLimit(question)) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttemptId(value.cardId, value.partId);
         const revision = await aiTextRevision(answerText);
         const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
@@ -1013,7 +1013,7 @@ export async function mount(element, context) {
     if (!value || !question || value.pending || value.phase !== 'confirm-transcript' || !value.snapshot) return;
     const answerText = String(value.transcript || '');
     if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
-    if (answerText.length > 6000) return toast('This transcription is too long to score.', { type: 'error' });
+    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
     value.pending = true;
     const accountId = api.cloudAccountId();
     const token = ++value.token;
