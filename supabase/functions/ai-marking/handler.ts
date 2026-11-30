@@ -1,4 +1,4 @@
-import { resolveEvidence } from './evidence.ts';
+import { evidenceFixtures, resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, UNCLEAR, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
@@ -106,6 +106,10 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
         return reply(unavailable, error instanceof RangeError ? 413 : 400);
       }
       const { action, questionId, partId = null, attemptId, revision } = input;
+      if (action === 'catalogue') return reply({
+        status: 'available', privacyUrl,
+        questions: evidenceFixtures.map(({ questionId: id, requiresAnswerImage }) => ({ id, requiresAnswerImage })),
+      });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||
           (partId !== null && (typeof partId !== 'string' || !identifier.test(partId))) ||
           (action !== 'capability' && action !== 'score' && action !== 'transcribe')) return reply(unavailable, 400);

@@ -1306,6 +1306,11 @@
   gap: 8px;
 }
 
+.ai-marking--batch[hidden] { display: none; }
+.ai-marking--batch { padding: clamp(12px, 2.5vw, 20px); }
+.ai-marking--batch :is(h2, p, ul) { margin: 0; }
+.ai-marking--batch summary { cursor: pointer; }
+
 .ai-marking__action > .btn {
   flex: 0 1 auto;
   gap: 5px;

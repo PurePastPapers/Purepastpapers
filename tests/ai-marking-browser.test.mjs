@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
+import { startTestServer } from './helpers/server.mjs';
+
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
+
+const subject = 'EDX_ALEVEL_MATH_9MA0';
+const paper = 'EDX_9MA0_2025_JUNE_32';
+const speed = paper + '_Q01_U01';
+const vector = paper + '_Q04_U01';
+const selfMarked = paper + '_Q02_U01';
+
+async function mockAccount(page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('ppp:welcome-seen', '1');
+    window.aiFixtureCalls = [];
+  });
+  await page.route('**/data/packs/index.json', route => route.fulfill({
+    json: { packs: [{ file: 'maths/' + paper + '.json', subject_id: subject }] },
+  }));
+  await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `
+      const user = { id: 'ai-qa', email: 'ai-qa@example.test', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
+      let progress = { enrolled_subjects: ['${subject}'] };
+      let stamp = '2026-11-30T10:00:00Z';
+      let paying = false;
+      export function createClient() {
+        return {
+          auth: {
+            async getSession() { return { data: { session: { user } } }; },
+            async getUser() { return { data: { user } }; },
+            onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+          },
+          from(table) {
+            let update;
+            const query = {
+              select() { return query; },
+              eq() { return query; },
+              order() { return query; },
+              limit() { return query; },
+              abortSignal() { return query; },
+              update(value) { update = value; return query; },
+              async maybeSingle() { return { data: { progress, updated_at: stamp } }; },
+              then(resolve) {
+                if (update) { progress = update.progress; stamp = update.updated_at; }
+                return Promise.resolve({ data: update ? [{ user_id: user.id }] : [] }).then(resolve);
+              },
+            };
+            return query;
+          },
+          async rpc() { return { data: false }; },
+          functions: {
+            async invoke(name, { body }) {
+              if (name !== 'ai-marking') return { data: {} };
+              window.aiFixtureCalls.push(body);
+              if (body.action === 'catalogue') return { data: {
+                status: 'available', privacyUrl: '/privacy/',
+                questions: ['${speed}', '${vector}'].map(id => ({ id, requiresAnswerImage: false })),
+              } };
+              if (paying) throw Error('AI requests overlapped');
+              paying = true;
+              await new Promise(resolve => setTimeout(resolve, 150));
+              paying = false;
+              const maxMarks = body.questionId === '${speed}' ? 2 : 3;
+              return { data: { status: 'marked', marks: maxMarks, maxMarks, points: [] } };
+            },
+          },
+        };
+      }`,
+  }));
+}
+
+test('AI marking is available before the scheme in Practice and reviews test answers in order', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 90_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await mockAccount(page);
+    await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
+    const card = page.locator(`[data-card="${vector}"]`);
+    await card.waitFor();
+    const answer = card.locator('textarea[data-answer]');
+    if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+    const mark = card.getByRole('button', { name: 'Mark with AI', exact: true });
+    await mark.waitFor();
+    assert.equal(await mark.isDisabled(), true);
+    assert.equal(await card.getByRole('button', { name: 'Show mark scheme' }).isVisible(), true);
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
+    await answer.fill('(a) 32i − 16j. (b) 16√5 m.');
+    await mark.click();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await card.getByText('Suggested practice mark: 3/3 marks').waitFor();
+    await card.getByRole('button', { name: 'Use this mark', exact: true }).click();
+    await card.getByText(/Suggested mark saved: 3\/3/).waitFor();
+
+    for (const kind of ['custom_test', 'full_paper']) {
+      await page.setViewportSize(kind === 'custom_test' ? { width: 1280, height: 960 } : { width: 390, height: 844 });
+      const id = await page.evaluate(async ({ kind, subject, paper, speed, vector, selfMarked }) => {
+        window.aiFixtureCalls.length = 0;
+        const { createSession } = await import('/js/data/sessions.js');
+        const api = await import('/js/data/api.js');
+        const session = createSession({
+          kind, subject_id: subject, title: 'Synthetic AI marking attempt', paper_id: paper,
+          question_ids: [speed, selfMarked, vector], mark_mode: 'end', timer: 'off',
+        });
+        session.answers = { [speed]: '23 m/s', [selfMarked]: 'Checked manually', [vector]: '(a) 32i − 16j. (b) 16√5 m.' };
+        session.marks[selfMarked] = 1;
+        await api.saveSession(session, { silent: true });
+        location.hash = '#/session/' + session.session_id;
+        return session.session_id;
+      }, { kind, subject, paper, speed, vector, selfMarked });
+      await page.locator('.runner__bar [data-finish]').click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+      const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+      await batch.waitFor();
+      await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+      assert.equal(await page.getByRole('button', { name: 'Save results' }).isDisabled(), true);
+      await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
+      await batch.getByText('AI suggested 5/5 marks across 2 answers.').waitFor();
+      await batch.getByText('See suggested marks by question').click();
+      assert.equal(await batch.locator('li').count(), 2);
+      assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [speed, vector]);
+      const before = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id).marks, id);
+      assert.deepEqual(before, { [selfMarked]: 1 });
+      await batch.getByRole('button', { name: 'Use suggested marks' }).click();
+      await batch.getByText('Added 2 suggested marks to this attempt.').waitFor();
+      await page.getByRole('button', { name: 'Save results' }).click();
+      await page.waitForFunction(async id => (await import('/js/data/api.js')).getSession(id)?.status === 'completed', id);
+      const saved = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id), id);
+      assert.deepEqual(saved.marks, { [selfMarked]: 1, [speed]: 2, [vector]: 3 });
+      assert.deepEqual(saved.mark_provenance, { [speed]: 'ai-suggested', [vector]: 'ai-suggested' });
+      assert.equal(saved.result.marks_awarded, 6);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});

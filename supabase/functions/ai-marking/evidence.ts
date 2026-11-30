@@ -243,6 +243,69 @@ const records: readonly Evidence[] = [
       schemeCheck: 'manually_verified',
     },
   },
+  {
+    questionId: 'EDX_9MA0_2025_JUNE_32_Q01_U01',
+    partId: '(a)',
+    board: 'Pearson Edexcel',
+    qualification: 'A-level Mathematics (9MA0)',
+    paper: 'June 2025 · A-Level Mechanics 32 · Question 1(a)',
+    series: 'June 2025',
+    revision: '82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5:92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5',
+    maxMarks: 2,
+    question: 'A car moves in a straight line with constant acceleration 2 m/s². Its speed is 15 m/s in the direction of the acceleration when it passes the signpost. Find its speed 4 s later.',
+    rules: 'Award M1 for v = u + at or any complete method forming an equation in v only. Condone sign errors. If v = u + at is used with 15 on the left as final velocity, award M1 A0. Award M0 for a clearly incorrect constant-acceleration formula or u = 0. Award A1 for 23 m/s, positive, with no later contradictory answer. A final 23 with no visible working scores both marks.',
+    points: [
+      { id: 'M1', marks: 1, criterion: 'Uses a complete method to form an equation for the speed.' },
+      { id: 'A1', marks: 1, criterion: 'Final speed 23 m/s.' },
+    ],
+    requiresAnswerImage: false,
+    source: {
+      questionPdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20250620.pdf',
+      markSchemePdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20250814.pdf',
+      questionSourceSha256: '82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5',
+      schemeSourceSha256: '92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5',
+      questionAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q01_U01.webp',
+      schemeAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q01_U01_scheme.webp',
+      questionAssetSha256: '407d07736a4589e64c79d60a3fd372e6ec5549b1b8a42fccf9692f050e92dc36',
+      schemeAssetSha256: '6dade871e0db976b08878997b78501254b5ece678edbcfc39246c59c354e0866',
+      contextAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q01_U01_context.webp',
+      contextAssetSha256: 'ca22c22d0efe607965bc5ed8439c50b93b3d535edfb8e823c158dbb64b13370b',
+      schemeScope: 'part',
+      schemeCheck: 'verified',
+    },
+  },
+  {
+    questionId: 'EDX_9MA0_2025_JUNE_32_Q04_U01',
+    partId: '(a)–(b)',
+    board: 'Pearson Edexcel',
+    qualification: 'A-level Mathematics (9MA0)',
+    paper: 'June 2025 · A-Level Mechanics 32 · Question 4(a)–(b)',
+    series: 'June 2025',
+    revision: '82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5:92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5',
+    maxMarks: 3,
+    question: 'At time t > 0 seconds the position vector of P relative to O is r = 4t^(3/2)i − t²j metres. (a) Find the position vector of P at t = 4. (b) Find the exact distance of P from O at t = 4.',
+    rules: 'Score both parts. Award B1 only for 32i − 16j or correct column vector with brackets. Award M1 for using Pythagoras on the components of their position vector (an unsimplified square root suffices); follow through from part (a). Award A1 for 16√5 m or an equivalent exact surd from the correct components. Ignore subsequent working after a correct exact distance.',
+    points: [
+      { id: 'B1', marks: 1, criterion: 'Part (a) gives the correct position vector in proper vector notation.' },
+      { id: 'M1', marks: 1, criterion: 'Part (b) finds the magnitude of their vector using Pythagoras.' },
+      { id: 'A1', marks: 1, criterion: 'Part (b) gives the exact distance 16√5 m or an equivalent surd.' },
+    ],
+    requiresAnswerImage: false,
+    source: {
+      questionPdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-que-20250620.pdf',
+      markSchemePdfUrl: 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Mathematics/2017/Exam-materials/9ma0-32-rms-20250814.pdf',
+      questionSourceSha256: '82b851f5530a7ce864ff833a4db4d84ebb366fcfd71207e8523627d43cf738e5',
+      schemeSourceSha256: '92d9796a2e5f0dda73f28d56ac6fa02b77b2f377a7adb402f7347fc4a13d2ff5',
+      questionAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q04_U01.webp',
+      schemeAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q04_U01_scheme.webp',
+      questionAssetSha256: 'acf979705f10270f065f8d45d7ecf64be70cddbe44ff048af11aa40a30b3aece',
+      schemeAssetSha256: 'e32ec70dbbd622eeb6744adffd88f1af0c4321ef4ffca122b9adcedbbbebac5b',
+      contextAsset: 'assets/maths/EDX_9MA0_2025_JUNE_32/Q04_U01_context.webp',
+      contextAssetSha256: '2bbf0974aa190f90953d7dace175f70e0a1be283e0d42db745db3bd1af4878b8',
+      schemeScope: 'part',
+      schemeCheck: 'verified',
+    },
+  },
 ];
 
 const evidenceById = new Map(records.map((entry) => [entry.questionId, entry]));
@@ -261,6 +324,22 @@ export const evidenceFixtures: readonly Evidence[] = records;
 
 /** Independently worked calibration cases for catalogue/rubric checks; not model outputs. */
 export const calibrationFixtures = [
+  {
+    questionId: 'EDX_9MA0_2025_JUNE_32_Q01_U01',
+    cases: [
+      { id: 'correct', answer: 'v = 15 + 2 × 4 = 23 m/s.', awardedPointIds: ['M1', 'A1'], expectedMarks: 2 },
+      { id: 'partial', answer: 'v = 15 + 2 × 4 = 22 m/s.', awardedPointIds: ['M1'], expectedMarks: 1 },
+      { id: 'incorrect', answer: 'v = 0 + 2 × 4 = 8 m/s.', awardedPointIds: [], expectedMarks: 0 },
+    ],
+  },
+  {
+    questionId: 'EDX_9MA0_2025_JUNE_32_Q04_U01',
+    cases: [
+      { id: 'correct', answer: '(a) 32i − 16j. (b) √(32² + (−16)²) = 16√5 m.', awardedPointIds: ['B1', 'M1', 'A1'], expectedMarks: 3 },
+      { id: 'partial', answer: '(a) 32i − 16j. (b) √(32² + (−16)²) = 35.8 m.', awardedPointIds: ['B1', 'M1'], expectedMarks: 2 },
+      { id: 'incorrect', answer: '(a) 16i. (b) 4 m.', awardedPointIds: [], expectedMarks: 0 },
+    ],
+  },
   {
     questionId: 'EDX_9MA0_2018_JUNE_01_Q06_U01',
     cases: [
