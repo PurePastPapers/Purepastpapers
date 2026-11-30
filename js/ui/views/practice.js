@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-1';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-2';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -647,6 +647,7 @@ export async function mount(element, context) {
       saveButton.dataset.inkSave = partId;
       saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
       target.append(saveButton);
+      refreshPracticeAi(practiceAiKey(cardId, partId));
       pencilTransfers.get(target)?.attach(editor);
       if (!value && knownSavedInk && api.cloudAccountId() && navigator.onLine) {
         editor.setSaveState('Loading synced handwriting…');
@@ -662,6 +663,7 @@ export async function mount(element, context) {
           state.inkSaved[valueKey] = record.status === 'saved' && record.sections.some(section => section.strokes.length);
           saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
           editor.setSaveState('Loaded synced handwriting');
+          refreshPracticeAi(practiceAiKey(cardId, partId));
         }).catch(() => {});
       }
       if (!value && !conflicts.length) void api.listInkForPart(partId).then((drafts) => {
@@ -770,8 +772,9 @@ export async function mount(element, context) {
     return aiMarkingCandidate(question);
   };
   const aiHasInk = (cardId, partId) => {
-    const key = inkKey(activeInkResponseId(cardId, partId), partId);
-    return Boolean(state.inkSaved[key] || partAttempt(cardId, partId)?.has_ink);
+    const attempt = partAttempt(cardId, partId);
+    const responseId = attempt?.attempt_id || state.inkAttempts[cardId]?.[partId];
+    return Boolean(attempt?.has_ink || (responseId && state.inkSaved[inkKey(responseId, partId)]));
   };
   const practiceInkSnapshot = createPracticeInkSnapshot({
     getCurrent: ({ cardId, partId }) => {
