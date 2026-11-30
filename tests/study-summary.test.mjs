@@ -98,3 +98,11 @@ test('summary text includes every row, keeps one line per row and says when a ta
   assert.match(text, /## One \(1 row\)\nA\nline break \| —\n/);
   assert.ok(text.endsWith('## Flashcards\nDue: 3.\n'));
 });
+
+test('"All time" asks for the longest range the summary RPC accepts', () => {
+  // public.private_study_summary refuses p_to - p_from > 365 days.
+  for (const now of [new Date('2026-11-30T12:00:00Z'), new Date('2028-02-29T23:30:00Z'), new Date('2027-03-28T00:30:00Z')]) {
+    const { from, to } = studyRange(366, now);
+    assert.equal((Date.parse(to) - Date.parse(from)) / 86_400_000, 365);
+  }
+});

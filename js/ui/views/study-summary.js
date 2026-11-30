@@ -24,7 +24,20 @@ const scoreLabel = score => score.max ? `${score.awarded}/${score.max} (${fmtPer
 const modes = { overall: 'Overall marks only', parts: 'Per-question marks', unmarked: 'Saved as completed, unmarked' };
 let request;
 let authOwner;
-let range = studyRange(30);
+// Quick ranges. "All time" asks for the longest range the summary RPC allows (366 days);
+// cloud accounts only began in November 2026, so for now that is every recorded answer.
+const PERIODS = [
+  { id: '7', label: '7 days', days: 7 },
+  { id: '30', label: '30 days', days: 30 },
+  { id: 'month', label: 'This month', days: 'month' },
+  { id: 'all', label: 'All time', days: 366 },
+];
+const PERIOD_KEY = 'ppp:study-summary-period';
+function savedPeriod() {
+  try { return PERIODS.find(period => period.id === localStorage.getItem(PERIOD_KEY)) || PERIODS[1]; } catch { return PERIODS[1]; }
+}
+let period = savedPeriod();
+let range = studyRange(period.days);
 let subjectFilter = '';
 
 function unavailable() {
@@ -141,11 +154,11 @@ function render(summary, data, year) {
   const scoped = rows => rows.filter(row => !subjectFilter || row.subject_id === subjectFilter);
   const rows = scoped(activity);
   const score = activitySummary(rows);
-  const periods = ['7 days', '30 days', 'This month'];
   const currentOptions = [...options].filter(id => registered.has(id)).sort((a, b) => label(a).localeCompare(label(b)));
   if (subjectFilter && !currentOptions.includes(subjectFilter)) currentOptions.push(subjectFilter);
   const filter = html`<form class="stack" aria-label="Study summary filters">
-    <div class="row row--tight">${periods.map((name, index) => html`<button class="btn btn--sm" type="button" data-period="${index}">${name}</button>`)}</div>
+    <div class="row row--tight">${PERIODS.map(item => html`<button class="btn btn--sm ${period?.id === item.id ? 'btn--primary' : ''}" type="button" data-period="${item.id}" aria-pressed="${period?.id === item.id}">${item.label}</button>`)}</div>
+    ${period?.id === 'all' ? html`<p class="small muted">All time loads the last 12 months, the most the summary can show at once. Accounts only began in November 2026, so this is everything you have done.</p>` : ''}
     <div class="row">
       <label class="field"><span class="field__label">Subject</span>
         <select class="select" name="subject"><option value="">All subjects</option>
@@ -315,12 +328,15 @@ function render(summary, data, year) {
     event.preventDefault();
     const values = new FormData(form);
     subjectFilter = values.get('subject');
+    period = null; // custom dates: no quick range is selected
     load({ from: values.get('from'), to: values.get('to') }, true);
   });
   for (const button of form.querySelectorAll('[data-period]')) {
     button.addEventListener('click', () => {
       subjectFilter = form.elements.subject.value;
-      load(studyRange([7, 30, 'month'][button.dataset.period]), true);
+      period = PERIODS.find(item => item.id === button.dataset.period) || PERIODS[1];
+      try { localStorage.setItem(PERIOD_KEY, period.id); } catch { /* private storage may be unavailable */ }
+      load(studyRange(period.days), true);
     });
   }
 }
