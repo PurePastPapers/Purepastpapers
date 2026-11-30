@@ -16,6 +16,7 @@ import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
 import { getBundle, getSubjects } from './data/content-repository.js';
 import { closeWelcome } from './ui/welcome.js';
+import { openPrivacyGate } from './ui/privacy-gate.js';
 import { banner, loadingBlock, toast } from './ui/ui.js';
 import { links } from './core/links.js';
 
@@ -37,7 +38,7 @@ function flashcardsView() {
     }, { once: true });
     document.head.append(stylesheet);
   });
-  return Promise.all([import('./ui/views/flashcards.js?v=hub-flashcards-ppp-1'), flashcardsStyles]).then(([view]) => view);
+  return Promise.all([import('./ui/views/flashcards.js?v=audit-fixes-1'), flashcardsStyles]).then(([view]) => view);
 }
 
 /**
@@ -47,21 +48,21 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=board-waitlist-1') : import('./ui/views/landing.js?v=board-waitlist-1')) },
-  { path: '/login', load: () => import('./ui/views/auth.js'), guestOnly: true, options: { mode: 'login' } },
-  { path: '/signup', load: () => import('./ui/views/auth.js'), guestOnly: true, options: { mode: 'signup' } },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=no-add-later-1') : import('./ui/views/landing.js?v=audit-fixes-1')) },
+  { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
+  { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
   { path: '/reset-password', load: () => import('./ui/views/recovery.js'), options: { mode: 'reset' } },
   { path: '/subjects', load: () => import('./ui/views/subjects.js?v=board-waitlist-1') },
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=practice-ink-3') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=humanities-marking-2') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=session-ink-1'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=humanities-marking-2'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
-  { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-flashcards-1'), auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-wrong-test-1'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
@@ -278,12 +279,15 @@ async function start() {
     if (user) handleRoute(); // guest-only pages redirect onwards from here
     else navigate('/'); // signed out or account deleted
   });
+  // An account that hasn't agreed to the current privacy policy stays in guest mode until it answers.
+  api.events.on('privacy', () => openPrivacyGate());
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('unhandledrejection', (event) => {
     console.error(event.reason);
     toast(event.reason?.message || 'Something went wrong.', { type: 'error' });
   });
   handleRoute();
+  if (api.privacyQuestion()) openPrivacyGate();
 }
 
 start();

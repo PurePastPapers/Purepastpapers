@@ -392,5 +392,66 @@ export default {
     ] },
   ],
 
+  OCR_GCSE_SPORT_J829: [
+    { key: 'R184', title: 'Unit R184: Contemporary issues in sport', note: 'Externally examined · mandatory', topics: [
+      ['TA1', '1', 'Issues which affect participation in sport', [
+        '1.1|User groups',
+        '1.2|Possible barriers',
+        '1.3|Possible barrier solutions',
+        '1.4|Factors which can positively and negatively impact upon the popularity of sport in the UK',
+        '1.5|Emerging/new sports in the UK',
+      ]],
+      ['TA2', '2', 'The role of sport in promoting values', [
+        '2.1|Sport values',
+        '2.2|The Olympic and Paralympic movement',
+        '2.3|Sporting values initiatives and campaigns',
+        '2.4|The importance of etiquette and sporting behaviour',
+        '2.5|The use of Performance Enhancing Drugs (PEDs) in sport',
+      ]],
+      ['TA3', '3', 'The implications of hosting a major sporting event for a city or country', [
+        '3.1|The features of a major sporting event',
+        '3.2|Positive and negative pre-event aspects of hosting a major sporting event',
+        '3.3|Potential positive and negative aspects of hosting a major sporting event',
+      ]],
+      ['TA4', '4', 'The role National Governing Bodies (NGBs) play in the development of their sport', [
+        '4.1|National Governing Bodies (NGBs)',
+      ]],
+      ['TA5', '5', 'The use of technology in sport', [
+        '5.1|The role of technology in sport',
+        '5.2|Positive and negative effects of the use of technology in sport',
+      ]],
+    ] },
+  ],
+
+  OCR_GCSE_SPORT_J828: [
+    { key: 'R180', title: 'Unit R180: Reducing the risk of sports injuries and dealing with common medical conditions', note: 'Externally examined · mandatory', topics: [
+      ['TA1', '1', 'Different factors which influence the risk and severity of injury', [
+        '1.1|Extrinsic factors',
+        '1.2|Intrinsic factors',
+      ]],
+      ['TA2', '2', 'Warm up and cool down routines', [
+        '2.1|Key components of a warm up',
+        '2.2|Physiological and psychological benefits of a warm up',
+        '2.3|Key components of a cool down',
+        '2.4|Physiological benefits of a cool down',
+      ]],
+      ['TA3', '3', 'Different types and causes of sports injuries', [
+        '3.1|Acute injuries',
+        '3.2|Chronic injuries',
+      ]],
+      ['TA4', '4', 'Reducing risk, treatment and rehabilitation of sports injuries and medical conditions', [
+        '4.1|Measures that can be taken before and during participation in sport or physical activity to reduce risk and severity of injury/medical conditions',
+        '4.2|Responses and treatment to injuries and medical conditions in a sporting context',
+      ]],
+      ['TA5', '5', 'Causes, symptoms and treatment of medical conditions', [
+        '5.1|Asthma',
+        '5.2|Diabetes',
+        '5.3|Epilepsy',
+        '5.4|Sudden Cardiac Arrest (SCA)',
+        '5.5|Other medical conditions',
+      ]],
+    ] },
+  ],
+
   AQA_GCSE_ART_8201: [],
 };

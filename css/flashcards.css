@@ -423,6 +423,16 @@
 .fc-studytop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .fc-studyset { display: flex; gap: 8px; align-items: center; background: var(--sc); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 14px 4px 6px; font-size: 14px; max-width: 100%; }
 .fc-studyset--own { padding-left: 12px; }
+.fc-studynav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.flashcards.flashcards--site .fc-focusbtn { min-height: 0; padding: 4px 10px; font-size: 13px; gap: 6px; box-shadow: none; border-width: 1.5px; background: var(--surface); }
+.flashcards.flashcards--site .fc-focusbtn[aria-pressed='true'] { opacity: .7; }
+.flashcards.flashcards--site .fc-focusbtn[aria-pressed='true']:hover, .flashcards.flashcards--site .fc-focusbtn[aria-pressed='true']:focus-visible { opacity: 1; }
+
+/* focus mode: only the card, the progress bar and the count (plus a quiet way out) */
+html.fc-focus body { background-image: none; }
+html.fc-focus .topnav, html.fc-focus .landing-sections, html.fc-focus .site-foot { display: none; }
+html.fc-focus .fc-studyback, html.fc-focus .fc-studyset { display: none; }
+html.fc-focus .flashcards.flashcards--site { padding-top: 40px; }
 .fc-studymeter { height: 10px; border: 2px solid var(--ink); border-radius: 4px; background: var(--surface); overflow: hidden; }
 .fc-studymeter i { display: block; height: 100%; width: 0; background: var(--sc); transition: width .2s; }
 .flashcards--site .flashcards__study-progress { background: none; padding: 0; }

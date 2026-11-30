@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {}
@@ -45,6 +46,8 @@ test('vendored SDK restores two sessions and safely syncs stale progress without
         if (method === 'OPTIONS') return route.fulfill({status:204, headers});
         if (url.pathname === '/auth/v1/token' && method === 'POST') { tokens++; return respond(route, 200, session); }
         if (url.pathname === '/auth/v1/user' && method === 'GET') return respond(route, 200, user);
+        // The account already agreed to the current privacy policy; repeat agreements are ignored.
+        if (url.pathname === '/rest/v1/privacy_acceptances') return respond(route, method === 'GET' ? 200 : 201, method === 'GET' ? [{policy_version:PRIVACY_POLICY_VERSION}] : []);
         if (url.pathname === '/rest/v1/user_progress') {
           if (method === 'GET') return respond(route, 200, row ? [copy(row)] : []);
           if (method === 'POST') {
@@ -75,17 +78,20 @@ test('vendored SDK restores two sessions and safely syncs stale progress without
     const q1 = {question_id:'q1',subject_id:'s',marks:5,source_type:'real_past_paper',difficulty:'easy'};
     const q2 = {...q1, question_id:'q2'};
     const first = await desktop.evaluate(q => window.ppp.saveQuestionMark(q, 2, {reattempt:true}), q1);
-    const second = await mobile.evaluate(q => window.ppp.saveQuestionMark(q, 3, {reattempt:true}), q2);
+    const second = await mobile.evaluate(q => window.ppp.saveQuestionMark(q, 0, {reattempt:true, markedBy:'ai-suggested'}), q2);
     for (const page of [desktop, mobile]) {
       assert.equal(await load(page), id);
       assert.deepEqual((await page.evaluate(() => window.ppp.getProgress().question_attempts.map(a => a.attempt_id))).sort(), [first.attempt_id,second.attempt_id].sort());
     }
+    const accepted = await desktop.evaluate(attemptId => window.ppp.getProgress().question_attempts.find(a => a.attempt_id === attemptId), second.attempt_id);
+    assert.equal(accepted.marks_awarded, 0, 'the accepted zero syncs to the other browser');
+    assert.equal(accepted.marked_by, 'ai-suggested');
     await desktop.evaluate(attempt => window.ppp.removeAttempt(attempt), first.attempt_id);
     await mobile.evaluate(attempt => window.ppp.changeQuestionMark(attempt, 4), second.attempt_id);
     for (const page of [desktop, mobile]) {
       assert.equal(await load(page), id);
       const attempts = await page.evaluate(() => window.ppp.getProgress().question_attempts);
-      assert.equal(attempts.length, 1); assert.equal(attempts[0].attempt_id, second.attempt_id); assert.equal(attempts[0].marks_awarded, 4);
+      assert.equal(attempts.length, 1); assert.equal(attempts[0].attempt_id, second.attempt_id); assert.equal(attempts[0].marks_awarded, 4); assert.equal(attempts[0].marked_by, 'self');
     }
     assert.ok(tokens >= 2); assert.equal(inserts, 1); assert.ok(updates >= 3);
     assert.ok(vendor.some(path => path.endsWith('/supabase-js-2.119.2.mjs')), 'the real vendored SDK was requested');

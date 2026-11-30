@@ -3,7 +3,7 @@
 // every subject's banks.
 //
 //   npm run stats          → rewrite data/stats.json
-//   (tests/site-stats.test.mjs fails in CI when the file is out of date)
+//   (the Home page stats workflow refreshes the file after data changes on main)
 //
 // papers_with_questions and questions count real papers only: site-written demo papers and
 // resources-only components (NEA, speaking) are left out, and a question counts once however
@@ -33,7 +33,7 @@ export async function computeSiteStats() {
   const subjects = await load('subjects.json');
   const packs = [];
   for (const entry of (await load('packs/index.json', { packs: [] })).packs || []) {
-    if (entry.enabled !== false) packs.push(await load(`packs/${entry.file}`));
+    if (entry.enabled !== false) packs.push({ entry, pack: await load(`packs/${entry.file}`) });
   }
   let specPoints = 0;
   let cataloguePapers = 0;
@@ -46,7 +46,8 @@ export async function computeSiteStats() {
 
     const papers = new Map((await load(`papers/${id}.json`, [])).map((paper) => [paper.paper_id, paper]));
     const questions = new Map((await load(`questions/${id}.json`, [])).map((question) => [question.question_id, question]));
-    for (const pack of packs) {
+    for (const { entry, pack } of packs) {
+      if (entry.subject_id && entry.subject_id !== id) continue;
       for (const paper of pack.papers || []) if (paper.subject_id === id) papers.set(paper.paper_id, { ...papers.get(paper.paper_id), ...paper });
       for (const question of pack.questions || []) if (question.subject_id === id) questions.set(question.question_id, question);
     }
