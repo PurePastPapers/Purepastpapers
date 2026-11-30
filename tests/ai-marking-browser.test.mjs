@@ -134,8 +134,7 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
       const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
       await batch.waitFor();
-      // AI marking starts by itself once the attempt is finished.
-      await page.getByRole('button', { name: 'Mark typed answers', exact: true }).waitFor();
+      await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
       assert.equal(await page.getByRole('button', { name: 'Save results' }).isDisabled(), true);
       await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
       await batch.getByText(/Suggested total: 5 out of 5/).waitFor();
