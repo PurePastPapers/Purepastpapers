@@ -130,7 +130,6 @@ export async function mount(element, context) {
           <h2 id="later-title">Coming later</h2>
           <div class="soon-list">
             ${SOON.filter((item) => !FEATURES[item.feature]?.enabled).map((item) => html`<a class="tag tag--soon" href="${item.href}">${item.label}</a>`)}
-            <a class="tag" href="${links.subjects()}">+ Add a subject</a>
           </div>
         </section>
       </div>
