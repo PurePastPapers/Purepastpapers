@@ -9,10 +9,27 @@ const banks = [
   ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
 ] as const;
 
-const officialBanks = new Map<string, { slug: string; subject: string; code: string; level: 'AS' | 'A-Level' }>(banks.flatMap(([board, slug, subject, aLevel, asLevel]) => [
-  [`${board}_${aLevel}`, { slug, subject, code: aLevel, level: 'A-Level' }] as const,
-  [`${board}_${asLevel}`, { slug, subject, code: asLevel, level: 'AS' }] as const,
-]));
+const humanitiesBanks = [
+  ['EDX', 'history', 'EDX_ALEVEL_HIST_9HI0', '9HI0'],
+  ['AQA', 'psychology', 'AQA_ALEVEL_PSYCH_7182', '7182', '7181'],
+  ['AQA', 'sociology', 'AQA_ALEVEL_SOC_7192', '7192', '7191'],
+  ['AQA', 'politics', 'AQA_ALEVEL_POL_7152', '7152'],
+  ['AQA', 'geography', 'AQA_ALEVEL_GEOG_7037', '7037', '7036'],
+] as const;
+
+type Bank = { slug: string; subject: string; code: string; level: 'AS' | 'A-Level' | 'Level 3'; humanities: boolean };
+const officialBanks = new Map<string, Bank>();
+function registerBanks(rows: readonly (readonly [string, string, string, string, string?])[], humanities: boolean) {
+  for (const [board, slug, subject, aLevel, asLevel] of rows) {
+    officialBanks.set(`${board}_${aLevel}`, { slug, subject, code: aLevel, level: 'A-Level', humanities });
+    if (asLevel) officialBanks.set(`${board}_${asLevel}`, { slug, subject, code: asLevel, level: 'AS', humanities });
+  }
+}
+registerBanks(banks, false);
+registerBanks(humanitiesBanks, true);
+officialBanks.set('OCR_CTECBUS', {
+  slug: 'ctecbus', subject: 'OCR_L3_BUS_CTEC', code: 'Cambridge Technical', level: 'Level 3', humanities: true,
+});
 export const officialQualifications = [...officialBanks.values()].map(({ code }) => code);
 
 type Reference = { role: string; name: string };
@@ -28,6 +45,7 @@ type Question = {
   part_label?: string;
   scheme_scope?: string;
   scheme_part?: string;
+  extended_response?: boolean;
   content?: { question_image_url?: string; mark_scheme_image_url?: string };
   context?: {
     full_question_image_url?: string;
@@ -35,11 +53,12 @@ type Question = {
     lead_in_image_url?: string;
     erratum_image_url?: string;
     shared_stem_html?: string;
+    booklet_image_url?: string;
     intros?: { image_url?: string }[];
     figures?: { image_url?: string }[];
     article?: { page_image_urls?: string[] };
   };
-  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string };
+  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string; scheme_levels_regions?: unknown[] };
 };
 
 export type OfficialQuestion = {
@@ -53,6 +72,7 @@ export type OfficialQuestion = {
   scope: string;
   references: Reference[];
   bundleUrl: string;
+  humanitiesRubric?: 'levels' | 'scheme';
 };
 
 const site = 'https://purepastpapers.com';
@@ -87,7 +107,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const [, paper, key] = match;
   const bank = officialBanks.get(key);
   if (!bank) return null;
-  const { slug, code, subject, level } = bank;
+  const { slug, code, subject, level, humanities } = bank;
   const pack = await publishedJson(`${site}/data/packs/${slug}/${paper}.json`, fetcher, 8_000_000) as { questions?: Question[] } | null;
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
@@ -109,6 +129,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
     context?.stem_image_url,
     context?.lead_in_image_url,
     context?.erratum_image_url,
+    context?.booklet_image_url,
     ...(context?.intros || []).map(item => item.image_url),
     ...(context?.figures || []).map(item => item.image_url),
     ...(context?.article?.page_image_urls || []),
@@ -123,6 +144,8 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   }
   references.push({ role: 'Selected question crop (only this unit is scored)', name: questionAsset });
   references.push({ role: 'Official marking scheme', name: schemeAsset });
+  // Geography's 6-mark evidence and fieldwork tasks use level descriptors too.
+  const hasLevels = q.extended_response || q.provenance.scheme_levels_regions?.length || (slug === 'geography' && q.marks >= 6);
   return {
     questionId: id, partId: q.part_label || id, maxMarks: q.marks,
     revision: `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`,
@@ -130,6 +153,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
     stem: String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' ').slice(0, 3500),
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,
     scope: [q.scheme_scope, q.scheme_part].filter(Boolean).join(' '),
+    ...(humanities ? { humanitiesRubric: hasLevels ? 'levels' : 'scheme' } : {}),
     references, bundleUrl: `${site}/data/${slug}-assets/${paper}.json`,
   };
 }
@@ -140,7 +164,7 @@ export async function loadOfficialImages(question: OfficialQuestion, fetcher: ty
   let size = 0;
   for (const { role, name } of question.references) {
     const value = bundle?.assets?.[name]?.base64;
-    if (!value || value.length > 1_500_000 || !/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
+    if (!value || value.length > 2_000_000 || !/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
     size += value.length;
     if (size > 6_500_000) return null;
     images.push({ role, dataUrl: `data:image/webp;base64,${value}` });

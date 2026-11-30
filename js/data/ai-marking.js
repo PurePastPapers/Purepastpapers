@@ -3,7 +3,8 @@
 import { getClient } from './adapters/supabase-adapter.js';
 
 const FUNCTION_NAME = 'ai-marking';
-const MAX_ANSWER_CHARS = 6000;
+const STEM_ANSWER_CHARS = 6000;
+const MAX_ANSWER_CHARS = 12000;
 const MAX_IMAGE_BYTES = 1024 * 1024;
 const MAX_IMAGE_PIXELS = 4_000_000;
 
@@ -57,17 +58,29 @@ export async function requestAiMarkingCatalogue() {
   };
 }
 
-export const aiMarkingLimits = Object.freeze({ maxAnswerChars: MAX_ANSWER_CHARS, maxImageBytes: MAX_IMAGE_BYTES, maxImagePixels: MAX_IMAGE_PIXELS });
-
 const STEM_MARKING_CODES = new Set([
   '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0',
   '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
 ]);
 
-// Only try the capability check for AS and A-level STEM past-paper questions.
+const HUMANITIES_MARKING_CODES = new Set([
+  '9HI0', '7182', '7181', '7192', '7191', '7152',
+  '7037', '7036',
+]);
+
+const appliedBusiness = question => question?.subject_id === 'OCR_L3_BUS_CTEC'
+  && question.level === 'Level 3' && question.qualification_code === 'Cambridge Technical';
+
+export function aiMarkingAnswerLimit(question) {
+  return HUMANITIES_MARKING_CODES.has(question?.qualification_code) || appliedBusiness(question)
+    ? MAX_ANSWER_CHARS : STEM_ANSWER_CHARS;
+}
+
+// Only ask availability for approved official past-paper banks.
 export function aiMarkingCandidate(question) {
-  return (question.level === 'AS' || question.level === 'A-Level')
-    && STEM_MARKING_CODES.has(question.qualification_code)
+  const advanced = (question.level === 'AS' || question.level === 'A-Level')
+    && (STEM_MARKING_CODES.has(question.qualification_code) || HUMANITIES_MARKING_CODES.has(question.qualification_code));
+  return (advanced || appliedBusiness(question))
     && question.source_type === 'real_past_paper'
     && question.provenance?.review_status === 'model_reviewed'
     && Boolean(question.content?.question_image_url && question.content?.mark_scheme_image_url);

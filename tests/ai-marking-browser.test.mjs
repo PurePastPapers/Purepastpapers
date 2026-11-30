@@ -15,19 +15,19 @@ const selfMarked = paper + '_Q02_U01';
 const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U02';
 
-async function mockAccount(page, paperId = paper) {
+async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths') {
   await page.addInitScript(() => {
     localStorage.setItem('ppp:welcome-seen', '1');
     window.aiFixtureCalls = [];
   });
   await page.route('**/data/packs/index.json', route => route.fulfill({
-    json: { packs: [{ file: 'maths/' + paperId + '.json', subject_id: subject }] },
+    json: { packs: [{ file: slug + '/' + paperId + '.json', subject_id: subjectId }] },
   }));
   await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
       const user = { id: 'ai-qa', email: 'ai-qa@example.test', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
-      let progress = { enrolled_subjects: ['${subject}'] };
+      let progress = { enrolled_subjects: ['${subjectId}'] };
       let stamp = '2026-11-30T10:00:00Z';
       let paying = false;
       export function createClient() {
@@ -61,7 +61,7 @@ async function mockAccount(page, paperId = paper) {
               window.aiFixtureCalls.push(body);
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
-                qualifications: ['9MA0', '8MA0'],
+                qualifications: ['9MA0', '8MA0', '9HI0'],
                 questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
               if (paying) throw Error('AI requests overlapped');
@@ -70,6 +70,11 @@ async function mockAccount(page, paperId = paper) {
               paying = false;
               if (body.action === 'transcribe') return { data: {
                 status: 'transcribed', transcript: 'Daily mean wind speed; light.', uncertainties: [], transcriptionId: 'qa-transcript',
+              } };
+              if (body.questionId.startsWith('EDX_9HI0_')) return { data: {
+                status: 'marked', marks: 12, maxMarks: 20, band: { label: 'Level 3', min: 9, max: 12 },
+                points: [{ id: 'strength-0', awarded: 1, feedback: 'Relevant comparison of the sources.' },
+                         { id: 'improvement-0', awarded: 0, feedback: 'Evaluate the second interpretation more directly.' }],
               } };
               const maxMarks = ['${speed}', '${asQuestion}'].includes(body.questionId) ? 2 : 3;
               return { data: { status: 'marked', marks: maxMarks, maxMarks, points: [] } };
@@ -197,6 +202,34 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     const calls = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
     assert.deepEqual(calls.map(call => [call.action, call.questionId]), [['transcribe', asQuestion], ['score', asQuestion]]);
     assert.equal(calls[1].transcriptionId, 'qa-transcript');
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+
+test('History question picker shows the suggested best-fit band and lets pupils accept the mark', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
+    const historySubject = 'EDX_ALEVEL_HIST_9HI0';
+    const historyPaper = 'EDX_9HI0_2017_JUNE_1H';
+    await mockAccount(page, historyPaper, historySubject, 'history');
+    await page.goto(base + '/#/practice?subject=' + historySubject + '&mode=picker');
+    const card = page.locator(`[data-card="${historyPaper}_Q05_U01"]`);
+    await card.locator('textarea[data-answer]').fill('The two extracts differ on the scale of structural economic change.');
+    await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await card.getByText('Suggested practice mark: 12/20 marks').waitFor();
+    await card.getByText('Suggested band · Level 3 (9–12 marks)').waitFor();
+    await card.getByRole('button', { name: 'Use this mark', exact: true }).click();
+    await card.getByText(/Suggested mark saved: 12\/20/).waitFor();
   } finally {
     await browser?.close();
     server.kill();
