@@ -1,6 +1,6 @@
 import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
-import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, UNCLEAR, type Result } from './openai.ts';
+import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, UNCLEAR, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
 const pilotNotice = 'https://purepastpapers.com/privacy/ai-marking/';
@@ -149,7 +149,12 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
         return reply({ status: 'abstained' });
       }
 
-      const key = action === 'transcribe' ? transcriptionId : await crypt.key([...snapshot, 'score', answer, transcriptionId]);
+      // Keep existing low-effort cache entries and in-progress transcriptions usable.
+      // Medium-effort scores must be recomputed if a low-effort score was already cached.
+      const scoreKey = [...snapshot, 'score', answer, transcriptionId];
+      const effort = scoreReasoningEffort(evidence.maxMarks);
+      if (effort !== 'low') scoreKey.push(effort);
+      const key = action === 'transcribe' ? transcriptionId : await crypt.key(scoreKey);
       const reservation = await rpc<Reservation>('ai_marking_reserve', { ...identity, p_key: key });
       if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
         return reply(await crypt.decrypt<Result>(key, reservation.payload));
