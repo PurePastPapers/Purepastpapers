@@ -10,7 +10,7 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, transferPencilStroke } from './ink-editor.js?v=practice-ink-3';
+import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=practice-ink-3';
 
 export function createSessionInk(element, session, { onChange = () => {} } = {}) {
   const editors = new Map();
@@ -18,11 +18,17 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
   const chains = new Map();
   const syncTimers = new Map();
   const transfers = new Map();
+  const failed = new Set(); // keys whose latest local write was rejected
   session.ink_open ||= {};
 
   const responseIdFor = (id) => session.attempt_ids?.[id] || `${session.session_id}:${id}`;
   const hasInk = (id) => Boolean(session.ink_answers?.[id]);
   const isOpen = (id) => Boolean(session.ink_open[id]);
+  const answerFingerprint = async (id) => {
+    const bytes = new TextEncoder().encode(String(session.answers?.[id] || ''));
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+  };
 
   /** The switch and writing area for one answer box. Put it after the textarea's field. */
   function controls(id) {
@@ -38,6 +44,18 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
 
   const fieldFor = (id) => element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`);
   const wrapperFor = (id) => element.querySelector(`[data-session-ink="${CSS.escape(id)}"]`);
+
+  function writeRecord(key, record) {
+    const chain = (chains.get(key) || Promise.resolve()).catch(() => {}).then(async () => {
+      const latest = values.get(key) || record;
+      const saved = await api.inkRepository().save({ ...latest, revision: latest.revision || 1 });
+      if (!saved.conflict && values.get(key) === latest) values.set(key, saved);
+      return saved;
+    });
+    chains.set(key, chain);
+    chain.then(() => { if (chains.get(key) === chain) failed.delete(key); }, () => { if (chains.get(key) === chain) failed.add(key); });
+    return chain;
+  }
 
   function persistRecord(id, sections, editor) {
     const responseId = responseIdFor(id);
@@ -61,13 +79,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     else if (session.ink_answers) delete session.ink_answers[id];
     onChange(id);
     editor?.setSaveState('Saving on this device…');
-    const chain = (chains.get(key) || Promise.resolve()).catch(() => {}).then(async () => {
-      const latest = values.get(key) || record;
-      const saved = await api.inkRepository().save({ ...latest, revision: latest.revision || 1 });
-      if (!saved.conflict && values.get(key) === latest) values.set(key, saved);
-      return saved;
-    });
-    chains.set(key, chain);
+    const chain = writeRecord(key, record);
     chain.then((saved) => {
       if (chains.get(key) !== chain) return;
       editor?.setSaveState(saved.conflict
@@ -188,16 +200,83 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
   element.addEventListener('click', onClick);
   element.addEventListener('pointerdown', onPointerDown);
 
+  async function apiFlush() {
+    for (const editor of editors.values()) editor.finishStroke();
+    await Promise.allSettled([...chains.values()]);
+    if (failed.size) await Promise.allSettled([...failed].map((key) => writeRecord(key, values.get(key))));
+    return failed.size === 0;
+  }
+  async function clearAll() {
+      beforeRender();
+      const ids = Object.keys(session.ink_answers || {});
+      await Promise.allSettled(ids.map(async (id) => {
+        const responseId = responseIdFor(id);
+        const key = `${responseId}\u0000${id}`;
+        await chains.get(key)?.catch(() => {});
+        let record = values.get(key);
+        if (!record) {
+          try { record = (await api.loadInkState(responseId, id)).record; } catch { record = null; }
+        }
+        if (!record) return;
+        values.set(key, { ...record, sections: record.sections.map((section) => ({ ...section, strokes: [] })), updatedAt: new Date().toISOString() });
+        await writeRecord(key, values.get(key));
+      }));
+      session.ink_answers = {};
+      session.ink_open = {};
+      api.syncInk().catch(() => {});
+  }
+
   return {
     controls,
     hasInk,
+    /** Flush and snapshot only this committed part of this session attempt. */
+    async snapshot(questionId) {
+      const partId = String(questionId || '');
+      if (!partId || !session.question_ids?.includes(partId)) throw new Error('Select a question in this session first.');
+      const responseId = responseIdFor(partId);
+      const ownerId = api.inkRepository().ownerId;
+      const typedAnswerFingerprint = await answerFingerprint(partId);
+      if (session.ink_answers?.[partId] !== responseId) throw new Error('No saved handwritten answer is available for this question.');
+      if (!await apiFlush()) throw new Error('Handwriting could not be saved. Your original writing is still available; try saving again.');
+      if (api.inkRepository().ownerId !== ownerId || responseIdFor(partId) !== responseId) throw new Error('The account or attempt changed. Select the answer again.');
+      const state = await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 });
+      if (api.inkRepository().ownerId !== ownerId || responseIdFor(partId) !== responseId) throw new Error('The account or attempt changed. Select the answer again.');
+      if (state.conflicts?.length) throw new Error('This answer has a conflicting saved version. Review the versions before marking it.');
+      const record = state.record;
+      if (!record || record.ownerId !== ownerId || record.responseId !== responseId || record.partId !== partId || record.status !== 'saved' || !record.sections.some(section => section.strokes.length)) {
+        throw new Error('The latest saved handwriting is unavailable. Your original writing has been kept.');
+      }
+      const image = await renderInkImage(record);
+      if (api.inkRepository().ownerId !== ownerId || responseIdFor(partId) !== responseId) throw new Error('The account or attempt changed. Select the answer again.');
+      if (await answerFingerprint(partId) !== typedAnswerFingerprint) throw new Error('The answer changed while its handwriting was being prepared. Review the current answer and try again.');
+      return {
+        attemptId: responseId,
+        responseId,
+        partId,
+        ownerId,
+        sessionId: session.session_id,
+        revision: record.revision,
+        typedAnswerFingerprint,
+        identity: `${ownerId}:${responseId}:${partId}:${record.revision}:${typedAnswerFingerprint}`,
+        answerSource: 'ink',
+        image,
+      };
+    },
+    /** Used before transcription confirmation and before scoring to reject stale results. */
+    async isCurrent(snapshot) {
+      if (!snapshot || snapshot.ownerId !== api.inkRepository().ownerId || snapshot.sessionId !== session.session_id) return false;
+      const { responseId, partId } = snapshot;
+      if (!responseId || !partId || responseIdFor(partId) !== responseId || !session.question_ids?.includes(partId) || session.ink_answers?.[partId] !== responseId) return false;
+      if (await answerFingerprint(partId) !== snapshot.typedAnswerFingerprint) return false;
+      try {
+        const state = await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 });
+        return api.inkRepository().ownerId === snapshot.ownerId && !state.conflicts?.length && state.record?.ownerId === snapshot.ownerId && state.record?.revision === snapshot.revision && state.record?.status === 'saved';
+      } catch { return false; }
+    },
     afterRender,
     beforeRender,
-    /** Waits for writing still being saved, then stops listening. */
-    async flush() {
-      for (const editor of editors.values()) editor.finishStroke();
-      await Promise.allSettled([...chains.values()]);
-    },
+    async flush() { return apiFlush(); },
+    clearAll,
     destroy() {
       beforeRender();
       element.removeEventListener('click', onClick);

@@ -90,7 +90,7 @@ async function exportQuestion(page) {
     }
     // This is a local demo-profile check; return a minimal no-session client instead of
     // depending on the externally hosted Supabase package in the headless test runner.
-    await context.route(/https:\/\/esm\.sh\/@supabase\/supabase-js@2\?bundle/, route => route.fulfill({
+    await context.route(/\/js\/vendor\/supabase\/supabase-js-2\.119\.2\.mjs/, route => route.fulfill({
       status: 200,
       contentType: 'application/javascript',
       headers: {'access-control-allow-origin': '*'},

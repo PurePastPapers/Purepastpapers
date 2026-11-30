@@ -111,7 +111,7 @@ export async function mount(element, context) {
           <section class="card ruled tilt-2">
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">Your data</h2>
-            <p class="muted small" style="margin:4px 0 14px">Everything you’ve saved so far.</p>
+            <p class="muted small" style="margin:4px 0 14px">Everything you’ve saved so far. How we use it is in our <a href="/privacy/">privacy policy</a>.</p>
             <div class="glance">
               <div><b>${progress.enrolled_subjects.length}</b><span>subjects</span></div>
               <div><b>${progress.learned_spec_points.length}</b><span>spec points learned</span></div>

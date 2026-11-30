@@ -1,24 +1,15 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
 
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {}
 
 async function withInkBrowser(run, contextOptions = {}) {
-  const port = 6300 + Math.floor(Math.random() * 500);
-  const base = `http://127.0.0.1:${port}`;
-  const server = spawn(process.execPath, [
-    fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(port),
-  ], { stdio: 'ignore' });
+  const { server, base } = await startTestServer();
   let browser;
   try {
-    for (let attempt = 0; attempt < 50; attempt += 1) {
-      try { if ((await fetch(base)).ok) break; } catch {}
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
     browser = await chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? {
       executablePath: process.env.PPP_CHROMIUM_EXECUTABLE,
       args: ['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage'],

@@ -12,6 +12,8 @@ PPP stands for PurePastPapers.com. Shared branding lives in `js/config/app.confi
 
 **Reuse this workflow for another subject:** [Subject question-bank agent prompt](docs/prompts/SUBJECT-QUESTION-BANK-AGENT.md).
 
+**Teacher terminal (planned, not built):** [plan and owner decisions](docs/TEACHER-TERMINAL-PLAN.md). Read before any teacher, class or homework work.
+
 **Start here for future agents:** [Curriculum and question tagging](docs/curriculum-and-question-tagging.md), with links to the Phase 1 and import plans.
 
 See the [latest browser audit](docs/browser-audit-2026-11-14.md) for verified behavior, regression commands and remaining gaps.
@@ -24,7 +26,9 @@ ES modules do not load from `file://`, so serve the folder:
 npm start
 ```
 
-Then open http://localhost:5173. Any static host works for deployment (GitHub Pages, Netlify, Vercel).
+Then open http://localhost:5173. Production uses Cloudflare Workers Builds from
+`main`, configured in `wrangler.jsonc`; `.assetsignore` controls the published files.
+GitHub Pages is historical and is not the release path.
 
 Browse real questions without an account. Demo questions are hidden; official sample assessments remain clearly labelled. Create a free account to sync progress across devices.
 
@@ -52,14 +56,24 @@ each session, ready for AI marking in Phase 4.
 
 ## Content: what ships, and what you need to add
 
-- **Official paper catalogue (886 papers).** Every exam series for each subject, generated
-  from the specification's paper structure, with a link to the exam board's past-paper
-  page. PDFs are not hosted: papers are the boards' copyright. A student opens the paper
-  on the board's site, sits it here against the clock and logs the mark.
-- **Demo records (249, in 40 historical demo papers).** Hidden from all question and paper discovery. Their IDs remain available only so old saved sessions and marks still resolve. `CONTENT.showSampleContent` is false; official sample assessments use a separate flag and remain available.
+- **Catalogue and source banks (recomputed 28 November 2026).** Validation merges
+  1,562 paper records and 22,619 question records across 38 subjects. Runtime discovery
+  shows 1,020 paper entries after hiding demos and superseded placeholders; 882 papers
+  contain 22,372 real scored units. Of those units, 1,800 are official samples.
+  Twenty-five banks have eligible practice entries, eleven written banks are pending,
+  and two Art subjects have no written exam. A catalogue record is not evidence of an
+  available question bank. Source images, hosted PDFs and official links depend on the
+  recorded source and resource restrictions; copyright remains with the boards.
+- **Demo records (247 question records).** Hidden from question and paper discovery.
+  Their IDs remain available so historical sessions resolve. `CONTENT.showSampleContent`
+  is false; official sample assessments remain separately labelled.
 - **Edexcel Maths source bank:** 32 A-level and 23 AS public exam booklets (2018–2025), plus five official samples: 602 original source questions / 1,110 scored units. Source images, schemes, reviewed tags and year scope are active. Recent restricted 2026 sources are excluded. See [coverage and limitations](docs/MATHS-HANDOVER.md).
 - **Edexcel Biology A (Salters-Nuffield) source bank:** 27 A-level and 20 AS public exam booklets (2016–2025), plus five official samples: 458 original source questions / 1,951 model-reviewed scored units on the official Issue 4 specification, with Paper 3 article context. Restricted 2026 sources are excluded. See [coverage and limitations](docs/BIOLOGY-HANDOVER.md).
-- **Edexcel Further Mathematics (9FM0 A-Level, 8FM0 AS):** one subject with official option routes (10 AS routes 2A–2K, 10 A-Level option pairs). Students pick their qualification(s) and route; the topic tree, papers and practice show Core Pure plus the chosen modules. Specification rebuilt from the official specs (262 points). No real questions imported yet: Pearson exam materials were unreachable from the build host. See [handover and gaps](docs/FURTHER-MATHS-HANDOVER.md).
+- **Edexcel Further Mathematics (9FM0 A-Level, 8FM0 AS):** 152 imported source/sample
+  components, 974 original questions and 2,763 scored units, with route-aware Core Pure
+  and option modules. This includes 133 released exam components and 19 unique sample
+  components. The June 2019 AS Core Pure examiner report is missing; restricted 2026
+  materials remain excluded. See [source coverage and routes](docs/FURTHER-MATHS-HANDOVER.md).
 - **AS / A-Level labels:** subjects holding both qualifications label every paper card and paper/session header from the paper's own level and code (`js/engine/paper-identity.js`, audited by `tests/paper-labels.test.mjs`).
 
 ### Adding real papers and questions
@@ -134,7 +148,26 @@ navigation, stays separate from official papers, and its questions join the prac
 - The Supabase project URL and publishable key are in `js/config/supabase.config.js`. These are public values; do not add a secret key to the site.
 - Setup instructions, SQL migration, redirect URLs, and function deployment are in [docs/supabase-setup.md](docs/supabase-setup.md).
 
-The site has no bundler, so the browser loads `supabase-js` from esm.sh the first time an auth or sync operation is used. No npm install is needed for the static site.
+The browser lazily loads the pinned, self-hosted Supabase JS 2.119.2 bundle under
+`js/vendor/supabase/`; it has no secondary CDN imports. No npm install is needed for
+the static site. Source, licence and build details accompany the bundle.
+
+Ordinary progress saves merge local changes against their loaded baseline and the
+latest account document inside the existing compare-and-swap retry loop. Independent
+attempts and preferences survive stale writes; competing edits to one attempt report
+a conflict. Failed writes keep local changes available for retry while the page stays
+open. Backup import/reset explicitly replace the document and share the write queue.
+There is no durable offline outbox for ordinary progress after closing the page.
+Handwriting keeps its separate revision/conflict protocol.
+
+`Verify / Tests and data validation` installs pinned Playwright 1.62.1 and Chromium,
+then runs handwriting and real-SDK browser checks in isolation, `npm test`, and
+`npm run validate` on every PR and main push using Node 24. Contributor tests use
+`npm ci` and `npx playwright install --with-deps chromium`; serving the website
+still needs no installed dependencies. Browser tests are optional only where
+Playwright is absent locally. Physical iPad and real Auth delivery remain separate.
+See [the release record](docs/AUDIT-RELEASE-2026-11-28.md) and
+[production database verification](docs/SECURITY-LOCKDOWN-2026-11-28.md).
 
 Content is read through `js/data/content-repository.js`, the equivalent seam for moving the question database server-side.
 

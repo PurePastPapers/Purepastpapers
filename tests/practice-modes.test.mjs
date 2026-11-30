@@ -61,7 +61,7 @@ test('papers-only, demo-only, coursework and missing required material cannot en
   const missingArticle = { context: { article: { page_image_urls: [] } } };
   const missingDependency = { depends_on_question_ids: ['missing'] };
   const oldMode = { practice_modes: ['picker', 'timed_test'] };
-  const unavailable = { modes: ['picker'], defaultMode: 'picker' };
+  const unavailable = { modes: [], defaultMode: undefined };
   assert.deepEqual(practiceModes(bundleOf([], oldMode)), unavailable);
   for (const patch of [hidden, demo, missingStimulus, missingAudio, missingScheme, missingArticle, missingDependency]) {
     assert.deepEqual(practiceModes(bundleOf([{ ...question, ...patch }], oldMode)), unavailable);
@@ -69,7 +69,7 @@ test('papers-only, demo-only, coursework and missing required material cannot en
   assert.deepEqual(practiceModes(bundleOf([question], oldMode, { ...paper, is_sample: true })), unavailable);
   assert.deepEqual(practiceModes(bundleOf([question], oldMode, { ...paper, resources_only: true })), unavailable);
   assert.deepEqual(practiceModes(bundleOf([question], { ...oldMode, has_written_exam: false })), unavailable);
-  assert.equal(resolvePracticeMode(unavailable, 'timed_test'), 'picker');
+  assert.equal(resolvePracticeMode(unavailable, 'timed_test'), undefined);
 });
 
 test('a temporary empty scope keeps Build a Test and an oversized essay receives its full time', () => {

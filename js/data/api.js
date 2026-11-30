@@ -10,8 +10,10 @@ import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
 import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
+import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
 import { LEGACY_SPEC_IDS } from '../config/spec-id-migrations.js';
-import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport, retainOfflineProgress } from './offline-progress.js';
+import { mergeProgressDocuments, paperAttemptKey } from './progress-merge.js';
+import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport } from './offline-progress.js';
 
 const guestExportsKey = `${APP.storageNamespace}:guest-pdf-tests`;
 
@@ -46,6 +48,9 @@ export const events = createBus();
 let user = null;
 let progress = null;
 let learnedCache = null;
+let progressBase = null;
+let progressViewBase = null;
+let progressWrites = Promise.resolve();
 
 /** PRD 8.4 user_progress document, plus sessions, custom tests and preferences. */
 const emptyProgress = (userId) => ({
@@ -86,10 +91,127 @@ function requireProgress() {
   return progress;
 }
 
+// Serialise all account document changes, including exported-test and ink saves.
+// The preceding local snapshot lets queued edits be rebased onto the document
+// that actually committed, including independent changes from another device.
+function queueProgressWrite(update = null) {
+  const owner = user.user_id, adapter = activeAdapter, doc = progress;
+  const snapshot = structuredClone(doc);
+  const submissionBase = structuredClone(progressViewBase || progressBase || emptyProgress(owner));
+  progressViewBase = structuredClone(snapshot);
+  const previous = progressWrites;
+  const write = previous.catch(() => null).then(async prior => {
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    const same = prior?.owner === owner && prior.doc === doc;
+    const base = same ? prior.fresh : structuredClone(progressBase || emptyProgress(owner));
+    const desired = same ? mergeProgressDocuments(submissionBase, snapshot, base) : snapshot;
+    let value;
+    const fresh = normalise(await adapter.updateProgress(owner, remote => {
+      const merged = mergeProgressDocuments(base, desired, normalise(remote, owner));
+      if (update) value = update(merged);
+      return merged;
+    }), owner);
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    try {
+      // Rebase both the visible document and the most recently submitted local
+      // image. A later edit may have observed a remote addition since submission.
+      const view = mergeProgressDocuments(desired, progressViewBase, fresh);
+      const visible = mergeProgressDocuments(desired, doc, fresh);
+      progressBase = structuredClone(fresh);
+      progressViewBase = view;
+      Object.assign(doc, visible);
+    } catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
+    learnedCache = null;
+    return { owner, doc, snapshot, fresh, value };
+  });
+  progressWrites = write;
+  return write;
+}
+
 async function persist({ silent = false } = {}) {
-  // Guest selections and attempts live only in memory until an account is created.
-  if (user) await activeAdapter.saveProgress(user.user_id, progress);
+  if (user) await queueProgressWrite();
   if (!silent) events.emit('progress', progress);
+}
+
+// ─────────────────────────────── privacy policy ───────────────────────────────
+// A cloud account must have agreed to the current privacy policy before anything is loaded or
+// saved for it. Until it has, the site stays in guest mode and the app asks (event 'privacy').
+
+let privacyPending = null; // { user, agreedBefore, isNew } while the app is asking
+
+/** True when this account has agreed to the current version, recording an agreement it gave at sign-up. */
+async function hasCurrentPrivacyAgreement(authUser) {
+  // Ticked on the email sign-up form: Supabase Auth keeps that with the account. Copy it into the
+  // agreements table too (the callback page usually has already; a repeat is ignored).
+  if (authUser.privacy_signup_version === PRIVACY_POLICY_VERSION) {
+    supabaseAdapter.recordPrivacyAgreement(authUser.user_id, 'signup').catch((error) => console.warn(error));
+    return { agreed: true, agreedBefore: true };
+  }
+  const versions = await supabaseAdapter.privacyAgreements();
+  if (versions.includes(PRIVACY_POLICY_VERSION)) return { agreed: true, agreedBefore: true };
+  return { agreed: false, agreedBefore: versions.length > 0 };
+}
+
+function holdForPrivacy(authUser, agreedBefore, guestDoc = null) {
+  const created = Date.parse(authUser.created_at);
+  privacyPending = {
+    user: authUser,
+    agreedBefore,
+    // Made after online agreement began and never agreed: declining removes the account.
+    isNew: !agreedBefore && Number.isFinite(created) && created >= Date.parse(PRIVACY_REQUIRED_FROM),
+  };
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestDoc || guestProgress();
+  progressBase = null;
+  progressViewBase = null;
+  learnedCache = null;
+}
+
+/** { name, email, agreedBefore, isNew } while the site is waiting for an answer, else null. */
+export function privacyQuestion() {
+  if (!privacyPending) return null;
+  const { user: pendingUser, agreedBefore, isNew } = privacyPending;
+  return { name: pendingUser.display_name, email: pendingUser.email, agreedBefore, isNew };
+}
+
+/** The student agreed (and confirmed they are 13+ or a parent agreed): record it and open the account. */
+export async function acceptPrivacy() {
+  if (!privacyPending) return user;
+  await supabaseAdapter.recordPrivacyAgreement(privacyPending.user.user_id, 'prompt');
+  privacyPending = null;
+  await init();
+  events.emit('auth', user);
+  return user;
+}
+
+/**
+ * The student declined. An existing account is signed out and kept (they can agree next time);
+ * a new account that never agreed is deleted. Either way the site carries on in guest mode.
+ * Returns { deleted }.
+ */
+export async function declinePrivacy() {
+  if (!privacyPending) return { deleted: false };
+  const { user: pendingUser, isNew } = privacyPending;
+  privacyPending = null;
+  try {
+    if (isNew) {
+      await supabaseAdapter.deleteUser(pendingUser.user_id, pendingUser.email);
+      if (globalThis.indexedDB) await ink.deleteInkOwnerData(pendingUser.user_id).catch(() => {});
+    } else {
+      await supabaseAdapter.signOut();
+    }
+  } catch (error) {
+    // Never leave the account signed in after a refusal.
+    await supabaseAdapter.signOut().catch(() => {});
+    if (isNew) throw error;
+  }
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestProgress();
+  learnedCache = null;
+  events.emit('auth', null);
+  return { deleted: isNew };
 }
 
 // ───────────────────────────────── accounts ─────────────────────────────────
@@ -97,6 +219,7 @@ async function persist({ silent = false } = {}) {
 /** Restores the logged-in user (if any). Call once at start-up. */
 export async function init() {
   activeAdapter = backendAdapter;
+  privacyPending = null;
   try {
     user = await activeAdapter.currentUser();
   } catch (error) {
@@ -118,6 +241,22 @@ export async function init() {
   // A confirmed session means nothing is waiting any more (for example the email link was
   // opened in another tab), so the sign-up form must not stay paused for this browser.
   if (user) setAwaitingConfirmation(null);
+  if (user && activeAdapter === supabaseAdapter) {
+    try {
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user);
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore);
+        return null;
+      }
+    } catch (error) {
+      // Without knowing, nothing may be loaded or saved: carry on as a guest.
+      console.warn('Privacy agreement could not be checked; continuing with public browsing:', error);
+      user = null;
+      progress = guestProgress();
+      learnedCache = null;
+      return null;
+    }
+  }
   if (user) {
     try {
       let saved = await activeAdapter.loadProgress(user.user_id);
@@ -126,6 +265,8 @@ export async function init() {
         saved = await activeAdapter.loadProgress(user.user_id);
       }
       progress = normalise(saved, user.user_id);
+      progressBase = structuredClone(progress);
+      progressViewBase = structuredClone(progress);
     } catch (error) {
       // Never replace a cloud snapshot with an empty guest document after a read failure.
       console.warn('Saved progress could not be restored; continuing with public browsing:', error);
@@ -231,9 +372,13 @@ async function deleteAttemptInk(attempt) {
 export const backendInfo = () => ({ id: activeAdapter.id, label: activeAdapter.label, syncsAcrossDevices: activeAdapter.syncsAcrossDevices, cloudConfigured: SUPABASE_CONFIGURED });
 
 /** Starts "Continue with Google" (cloud accounts only). The browser leaves for Google and returns to auth-callback.html. */
+/** `privacyAgreed` must be true: the student ticked the privacy agreement first. */
 export async function signInWithGoogle(options = {}) {
   if (!SUPABASE_CONFIGURED) throw new Error('Google sign-in needs cloud accounts, which are not configured.');
-  return supabaseAdapter.signInWithGoogle(options);
+  // Guest practice lives in memory and would be lost when the browser leaves for Google. Stage it in
+  // this tab; the callback copies it into the account only if that account is brand new (see the adapter).
+  const guest = !user && progress ? { progress, inkReferences: guestInkReferences(progress) } : null;
+  return supabaseAdapter.signInWithGoogle({ ...options, guest });
 }
 
 /** `initialProgress` (optional) pre-fills the new account — used by the demo account. */
@@ -261,6 +406,7 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     return null;
   }
   user = created;
+  if (chosenAdapter === supabaseAdapter) await supabaseAdapter.recordPrivacyAgreement(user.user_id, 'signup').catch((error) => console.warn(error));
   // Carry a guest's browser search and unsaved question draft into the new account.
   if (guestProgress && typeof sessionStorage !== 'undefined') {
     const prefix = `${APP.storageNamespace}:practice:guest:`;
@@ -278,6 +424,8 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     } catch { /* storage may be unavailable; progress remains intact */ }
   }
   progress = normalise(initialProgress || guestProgress, user.user_id);
+  progressBase = structuredClone(progress);
+  progressViewBase = structuredClone(progress);
   learnedCache = null;
   try {
     await activeAdapter.saveProgress(user.user_id, progress);
@@ -335,7 +483,8 @@ export function watchConfirmation(email, onConfirmed) {
 export async function finishConfirmedSignup() {
   setAwaitingConfirmation(null);
   await init();
-  events.emit('auth', user);
+  if (privacyPending) events.emit('privacy', privacyQuestion());
+  else events.emit('auth', user);
   return user;
 }
 
@@ -355,17 +504,33 @@ export async function signIn(details) {
   const previousAdapter = activeAdapter;
   const previousProgress = progress || emptyProgress('guest');
   const previousLearnedCache = learnedCache;
+  const previousProgressBase = progressBase;
+  const previousProgressViewBase = progressViewBase;
   activeAdapter = backendAdapter;
   try {
     user = await activeAdapter.signIn(details);
     setAwaitingConfirmation(null);
     setLegacyMode(false);
+    if (activeAdapter === supabaseAdapter) {
+      // Nothing may load for this account until its privacy agreement is known.
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user).catch(async (error) => {
+        await supabaseAdapter.signOut().catch(() => {});
+        throw error;
+      });
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore, previousUser ? null : previousProgress);
+        events.emit('privacy', privacyQuestion());
+        return null;
+      }
+    }
     let saved = await activeAdapter.loadProgress(user.user_id);
     if (!saved && activeAdapter === supabaseAdapter) {
       await supabaseAdapter.restorePendingSignup(user.email, user.user_id);
       saved = await activeAdapter.loadProgress(user.user_id);
     }
     progress = normalise(saved, user.user_id);
+    progressBase = structuredClone(progress);
+    progressViewBase = structuredClone(progress);
     learnedCache = null;
     events.emit('auth', user);
     return user;
@@ -375,6 +540,8 @@ export async function signIn(details) {
     activeAdapter = previousAdapter;
     progress = previousProgress;
     learnedCache = previousLearnedCache;
+    progressBase = previousProgressBase;
+    progressViewBase = previousProgressViewBase;
     throw error;
   }
 }
@@ -641,27 +808,9 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
     return { ...entry, waiting: true };
   };
   if (user && activeAdapter === supabaseAdapter && hasInk !== undefined) {
-    const owner = user.user_id;
-    const updated = await supabaseAdapter.updateProgress(owner, (remote) => {
-      const target = normalise(remote, owner);
-      change(target);
-      return target;
-    });
-    // A concurrent mark may have moved this answer out of the waiting list.
-    const marked = markedAttempt(updated, id);
-    const index = waitingIndex(updated, id);
-    const result = marked ? { ...marked, waiting: false } : index >= 0 ? { ...updated.saved_answers[index], waiting: true } : null;
-    if (progress === doc && cloudAccountId() === owner) {
-      const localIndex = waitingIndex(doc, id);
-      if (localIndex >= 0) doc.saved_answers.splice(localIndex, 1);
-      if (marked) {
-        const localMarked = markedAttempt(doc, id);
-        if (localMarked) Object.assign(localMarked, marked);
-        else doc.question_attempts.push(marked);
-      } else if (index >= 0) doc.saved_answers.push(updated.saved_answers[index]);
-      events.emit('progress', doc);
-    }
-    return result;
+    const { value } = await queueProgressWrite(change);
+    events.emit('progress', doc);
+    return value;
   }
   const hadWaiting = waitingIndex(doc, id) >= 0;
   const result = change(doc);
@@ -674,25 +823,29 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self' } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
+  const provenance = markedBy === 'ai-suggested' ? markedBy : 'self';
   if (target) {
     if (target.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
     if (hasInk !== undefined) target.has_ink = hasInk;
     if (hasText(answer)) target.answer = answer;
     if (target.marks_awarded !== marks) {
-      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks }];
+      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks, marked_by: target.marked_by || 'self' }];
       target.marks_awarded = marks;
+      target.marked_by = provenance;
       target.max_marks = question.marks;
       target.edited_at = new Date().toISOString();
+    } else if (markedBy === 'ai-suggested') {
+      target.marked_by = provenance;
     }
     await persist();
     return target;
   }
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
-    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: 'self', inline: true };
+    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;
@@ -710,8 +863,9 @@ export async function changeQuestionMark(attemptOrQuestionId, marks) {
   if (attempt.session_id?.startsWith('paper_')) throw new Error('Change these marks from the exported test review.');
   if (!validMark(marks, attempt.max_marks)) throw new Error('Enter a whole number within the available marks.');
   if (attempt.marks_awarded === marks) return attempt;
-  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks }];
+  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks, marked_by: attempt.marked_by || 'self' }];
   attempt.marks_awarded = marks;
+  attempt.marked_by = 'self';
   attempt.edited_at = new Date().toISOString();
   await persist();
   return attempt;
@@ -763,13 +917,19 @@ export async function removeSavedAnswer(attemptId) {
 
 /** Logs a paper score entered by hand (a paper sat on paper). */
 export async function addPaperAttempt(paperAttempt) {
-  requireProgress().paper_attempts.push(paperAttempt);
+  paperAttempt.attempt_id ||= uid('paperatt');
+  const attempts = requireProgress().paper_attempts;
+  const key = paperAttemptKey(paperAttempt);
+  const index = attempts.findIndex(candidate => paperAttemptKey(candidate) === key);
+  if (index < 0) attempts.push(paperAttempt);
+  else attempts[index] = paperAttempt;
   await persist();
 }
 
 export async function deletePaperAttempt(paperAttempt) {
   const doc = requireProgress();
-  doc.paper_attempts = doc.paper_attempts.filter((candidate) => candidate !== paperAttempt);
+  const key = paperAttemptKey(paperAttempt);
+  doc.paper_attempts = doc.paper_attempts.filter(candidate => paperAttemptKey(candidate) !== key);
   await persist();
 }
 
@@ -791,39 +951,23 @@ export const offlineAttempts = (paperId) => requireProgress().sessions.filter(se
 let offlineWrites = Promise.resolve();
 function writeOffline(update) {
   const accountId = user?.user_id ?? null;
-  const adapter = activeAdapter;
+  const doc = requireProgress();
+  if (accountId) return queueProgressWrite(update).then(result => result.value);
   const promise = offlineWrites.catch(() => {}).then(async () => {
-    if ((user?.user_id ?? null) !== accountId) throw new Error('Your account changed. Open the test again.');
-    let value;
-    if (accountId && adapter.updateProgress) {
-      const fresh = await adapter.updateProgress(accountId, remote => {
-        const doc = normalise(remote || requireProgress(), accountId);
-        value = update(doc);
-        return doc;
-      });
-      if (user?.user_id !== accountId) throw new Error('Your account changed. Open the test again.');
-      // A practice or syllabus edit may have changed the in-memory document while
-      // this request was queued. Merge just the exported tests and their attempts.
-      Object.assign(requireProgress(), retainOfflineProgress(requireProgress(), fresh));
-    } else {
-      const doc = structuredClone(requireProgress());
-      value = update(doc);
-      if (accountId) await adapter.saveProgress(accountId, doc);
-      else {
-        try {
-          sessionStorage.setItem(guestExportsKey, JSON.stringify({
-            custom_tests: doc.custom_tests.filter(isStoredTestExport),
-            sessions: doc.sessions.filter(isOfflineSession),
-            question_attempts: doc.question_attempts.filter(attempt => attempt.session_id?.startsWith('paper_')),
-            paper_attempts: doc.paper_attempts.filter(attempt => attempt.session_kind === 'offline_test'),
-          }));
-        } catch {
-          throw new Error('This browser could not save the exported test. Free up browser storage and try again.');
-        }
-      }
-      if ((user?.user_id ?? null) !== accountId) throw new Error('Your account changed. Open the test again.');
-      Object.assign(requireProgress(), doc);
+    if (user || progress !== doc) throw new Error('Your account changed. Open the test again.');
+    const copy = structuredClone(doc);
+    const value = update(copy);
+    try {
+      sessionStorage.setItem(guestExportsKey, JSON.stringify({
+        custom_tests: copy.custom_tests.filter(isStoredTestExport),
+        sessions: copy.sessions.filter(isOfflineSession),
+        question_attempts: copy.question_attempts.filter(attempt => attempt.session_id?.startsWith('paper_')),
+        paper_attempts: copy.paper_attempts.filter(attempt => attempt.session_kind === 'offline_test'),
+      }));
+    } catch {
+      throw new Error('This browser could not save the exported test. Free up browser storage and try again.');
     }
+    Object.assign(doc, copy);
     return value;
   });
   offlineWrites = promise;
@@ -870,11 +1014,22 @@ export async function exportDataWithInk() {
 
 async function replaceProgress(replacement) {
   const account = user;
-  await activeAdapter.saveProgress(account.user_id, replacement, { replace: true });
-  if (user?.user_id !== account.user_id) return;
-  progress = replacement;
-  learnedCache = null;
-  events.emit('progress', progress);
+  const adapter = activeAdapter;
+  const doc = progress;
+  // Place replacement in the same queue. Edits queued against the old document
+  // fail their ownership/document check before they can reach the adapter.
+  const write = progressWrites.catch(() => {}).then(async () => {
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    await adapter.saveProgress(account.user_id, replacement, { replace: true });
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    progress = replacement;
+    progressBase = structuredClone(replacement);
+    progressViewBase = structuredClone(replacement);
+    learnedCache = null;
+    events.emit('progress', progress);
+  });
+  progressWrites = write;
+  await write;
 }
 
 export async function importData(data) {

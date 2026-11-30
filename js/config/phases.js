@@ -116,7 +116,7 @@ export function navGroups() {
       { path: '/', label: 'Home', icon: 'home' },
       { path: '/papers', label: 'Past papers', icon: 'file', match: ['/paper', ...live.map((item) => item.path)] },
       { path: '/practice', label: 'Practice', icon: 'sliders' },
-      { path: '/flashcards', label: 'Flashcards', icon: 'file' },
+      { path: '/flashcards', label: 'Flashcards', icon: 'flashcards' },
       { path: '/hub', label: 'Data Hub', icon: 'chart' },
     ],
     more: [{ path: '/subjects', label: 'My subjects', icon: 'cap', match: ['/subject'] }, ...PHASED_NAV],
