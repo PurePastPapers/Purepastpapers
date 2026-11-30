@@ -27,7 +27,7 @@ test('public HTML stays aligned with the live merged content and works without s
 test('sitemap lists only actual public pages and private responses keep their rules', async () => {
   const sitemap = await read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.deepEqual(locs,['https://purepastpapers.com/','https://purepastpapers.com/papers/','https://purepastpapers.com/subjects/']);
+  assert.deepEqual(locs,['https://purepastpapers.com/','https://purepastpapers.com/papers/','https://purepastpapers.com/subjects/','https://purepastpapers.com/privacy/']);
   assert.match(await read('robots.txt'), /Sitemap: https:\/\/purepastpapers.com\/sitemap.xml/);
   const headers = await read('_headers');
   assert.match(headers, /\/study-summary\/\n  Cache-Control: private, no-store\n  X-Robots-Tag: noindex, nofollow, noarchive/);

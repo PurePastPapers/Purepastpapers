@@ -1,0 +1,14 @@
+// The privacy policy every account must agree to (/privacy/). Agreements are stored in
+// public.privacy_acceptances (supabase/migrations/20261130101425_privacy_acceptances.sql).
+//
+// To publish a new version: update privacy/index.html (including its version date), then
+// change PRIVACY_POLICY_VERSION. Everyone is asked to agree again at their next sign-in or
+// the next time they open the site while signed in.
+export const PRIVACY_POLICY_VERSION = '2026-11-30';
+export const PRIVACY_POLICY_URL = '/privacy/';
+export const PRIVACY_CONTACT_EMAIL = 'william@burdis.org';
+
+// Accounts that existed before online agreement started had agreed on paper. If one of those
+// declines a policy, it is signed out and kept. An account made after this moment that has
+// never agreed to any version was never allowed to exist, so declining deletes it.
+export const PRIVACY_REQUIRED_FROM = '2026-11-30T10:30:00Z';

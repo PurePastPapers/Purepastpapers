@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 test('ink answer save adopts a concurrent mark and the full remote baseline', async () => {
   globalThis.window = {};
@@ -8,6 +9,7 @@ test('ink answer save adopts a concurrent mark and the full remote baseline', as
   const { supabaseAdapter } = await import('../js/data/adapters/supabase-adapter.js');
   let remote = null;
   supabaseAdapter.currentUser = async () => ({user_id:'u'});
+  supabaseAdapter.privacyAgreements = async () => [PRIVACY_POLICY_VERSION];
   supabaseAdapter.loadProgress = async () => structuredClone(remote);
   supabaseAdapter.updateProgress = async (_, fn) => { remote = fn(structuredClone(remote)); return structuredClone(remote); };
   const api = await import('../js/data/api.js');

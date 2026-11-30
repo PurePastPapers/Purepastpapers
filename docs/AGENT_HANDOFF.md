@@ -51,6 +51,13 @@ history remains useful for incident context only.
 - `docs/AUDIT-RELEASE-2026-11-28.md` tracks the serial queue, evidence and blockers.
   A merge SHA alone must never be reported as a verified Cloudflare deployment.
 
+## Privacy policy agreement (30 November 2026)
+
+- Public policy at `/privacy/` (version and contact in `js/config/privacy.config.js`; contact is temporarily william@burdis.org). Agreements live in `public.privacy_acceptances` (migration `20261130101425_privacy_acceptances.sql`, applied to production): own-row select/insert only, cascades on account deletion.
+- Sign-up (email and Google) needs the agreement tick first; the login page needs it only for Google. Email sign-ups carry `privacy_version` in user metadata; the callback records `google`/`signup` agreements before guest work is copied in.
+- `api.init()` and `api.signIn()` hold any cloud account without an agreement to the current version in guest mode (nothing loaded or saved) and the app shows a blocking popup (`js/ui/privacy-gate.js`). Declining signs out and keeps accounts made before `PRIVACY_REQUIRED_FROM` or that agreed to an earlier version; a newer account that never agreed is deleted.
+- To publish a new policy: edit `privacy/index.html`, then bump `PRIVACY_POLICY_VERSION`; everyone is asked again. Test fakes must answer `privacy_acceptances` (see `tests/privacy-consent.test.mjs`). Draft PR #95 is superseded for the privacy page.
+
 ## Start here
 
 At the beginning of every agent session, read this file and `docs/supabase-setup.md` before changing code or Supabase settings. Update and commit this handoff after each significant milestone and before context or usage limits.

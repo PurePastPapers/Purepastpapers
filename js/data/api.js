@@ -10,6 +10,7 @@ import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
 import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
+import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
 import { LEGACY_SPEC_IDS } from '../config/spec-id-migrations.js';
 import { mergeProgressDocuments, paperAttemptKey } from './progress-merge.js';
 import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport } from './offline-progress.js';
@@ -132,11 +133,93 @@ async function persist({ silent = false } = {}) {
   if (!silent) events.emit('progress', progress);
 }
 
+// ─────────────────────────────── privacy policy ───────────────────────────────
+// A cloud account must have agreed to the current privacy policy before anything is loaded or
+// saved for it. Until it has, the site stays in guest mode and the app asks (event 'privacy').
+
+let privacyPending = null; // { user, agreedBefore, isNew } while the app is asking
+
+/** True when this account has agreed to the current version, recording an agreement it gave at sign-up. */
+async function hasCurrentPrivacyAgreement(authUser) {
+  // Ticked on the email sign-up form: Supabase Auth keeps that with the account. Copy it into the
+  // agreements table too (the callback page usually has already; a repeat is ignored).
+  if (authUser.privacy_signup_version === PRIVACY_POLICY_VERSION) {
+    supabaseAdapter.recordPrivacyAgreement(authUser.user_id, 'signup').catch((error) => console.warn(error));
+    return { agreed: true, agreedBefore: true };
+  }
+  const versions = await supabaseAdapter.privacyAgreements();
+  if (versions.includes(PRIVACY_POLICY_VERSION)) return { agreed: true, agreedBefore: true };
+  return { agreed: false, agreedBefore: versions.length > 0 };
+}
+
+function holdForPrivacy(authUser, agreedBefore, guestDoc = null) {
+  const created = Date.parse(authUser.created_at);
+  privacyPending = {
+    user: authUser,
+    agreedBefore,
+    // Made after online agreement began and never agreed: declining removes the account.
+    isNew: !agreedBefore && Number.isFinite(created) && created >= Date.parse(PRIVACY_REQUIRED_FROM),
+  };
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestDoc || guestProgress();
+  progressBase = null;
+  progressViewBase = null;
+  learnedCache = null;
+}
+
+/** { name, email, agreedBefore, isNew } while the site is waiting for an answer, else null. */
+export function privacyQuestion() {
+  if (!privacyPending) return null;
+  const { user: pendingUser, agreedBefore, isNew } = privacyPending;
+  return { name: pendingUser.display_name, email: pendingUser.email, agreedBefore, isNew };
+}
+
+/** The student agreed (and confirmed they are 13+ or a parent agreed): record it and open the account. */
+export async function acceptPrivacy() {
+  if (!privacyPending) return user;
+  await supabaseAdapter.recordPrivacyAgreement(privacyPending.user.user_id, 'prompt');
+  privacyPending = null;
+  await init();
+  events.emit('auth', user);
+  return user;
+}
+
+/**
+ * The student declined. An existing account is signed out and kept (they can agree next time);
+ * a new account that never agreed is deleted. Either way the site carries on in guest mode.
+ * Returns { deleted }.
+ */
+export async function declinePrivacy() {
+  if (!privacyPending) return { deleted: false };
+  const { user: pendingUser, isNew } = privacyPending;
+  privacyPending = null;
+  try {
+    if (isNew) {
+      await supabaseAdapter.deleteUser(pendingUser.user_id, pendingUser.email);
+      if (globalThis.indexedDB) await ink.deleteInkOwnerData(pendingUser.user_id).catch(() => {});
+    } else {
+      await supabaseAdapter.signOut();
+    }
+  } catch (error) {
+    // Never leave the account signed in after a refusal.
+    await supabaseAdapter.signOut().catch(() => {});
+    if (isNew) throw error;
+  }
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestProgress();
+  learnedCache = null;
+  events.emit('auth', null);
+  return { deleted: isNew };
+}
+
 // ───────────────────────────────── accounts ─────────────────────────────────
 
 /** Restores the logged-in user (if any). Call once at start-up. */
 export async function init() {
   activeAdapter = backendAdapter;
+  privacyPending = null;
   try {
     user = await activeAdapter.currentUser();
   } catch (error) {
@@ -158,6 +241,22 @@ export async function init() {
   // A confirmed session means nothing is waiting any more (for example the email link was
   // opened in another tab), so the sign-up form must not stay paused for this browser.
   if (user) setAwaitingConfirmation(null);
+  if (user && activeAdapter === supabaseAdapter) {
+    try {
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user);
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore);
+        return null;
+      }
+    } catch (error) {
+      // Without knowing, nothing may be loaded or saved: carry on as a guest.
+      console.warn('Privacy agreement could not be checked; continuing with public browsing:', error);
+      user = null;
+      progress = guestProgress();
+      learnedCache = null;
+      return null;
+    }
+  }
   if (user) {
     try {
       let saved = await activeAdapter.loadProgress(user.user_id);
@@ -273,6 +372,7 @@ async function deleteAttemptInk(attempt) {
 export const backendInfo = () => ({ id: activeAdapter.id, label: activeAdapter.label, syncsAcrossDevices: activeAdapter.syncsAcrossDevices, cloudConfigured: SUPABASE_CONFIGURED });
 
 /** Starts "Continue with Google" (cloud accounts only). The browser leaves for Google and returns to auth-callback.html. */
+/** `privacyAgreed` must be true: the student ticked the privacy agreement first. */
 export async function signInWithGoogle(options = {}) {
   if (!SUPABASE_CONFIGURED) throw new Error('Google sign-in needs cloud accounts, which are not configured.');
   // Guest practice lives in memory and would be lost when the browser leaves for Google. Stage it in
@@ -306,6 +406,7 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     return null;
   }
   user = created;
+  if (chosenAdapter === supabaseAdapter) await supabaseAdapter.recordPrivacyAgreement(user.user_id, 'signup').catch((error) => console.warn(error));
   // Carry a guest's browser search and unsaved question draft into the new account.
   if (guestProgress && typeof sessionStorage !== 'undefined') {
     const prefix = `${APP.storageNamespace}:practice:guest:`;
@@ -382,7 +483,8 @@ export function watchConfirmation(email, onConfirmed) {
 export async function finishConfirmedSignup() {
   setAwaitingConfirmation(null);
   await init();
-  events.emit('auth', user);
+  if (privacyPending) events.emit('privacy', privacyQuestion());
+  else events.emit('auth', user);
   return user;
 }
 
@@ -409,6 +511,18 @@ export async function signIn(details) {
     user = await activeAdapter.signIn(details);
     setAwaitingConfirmation(null);
     setLegacyMode(false);
+    if (activeAdapter === supabaseAdapter) {
+      // Nothing may load for this account until its privacy agreement is known.
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user).catch(async (error) => {
+        await supabaseAdapter.signOut().catch(() => {});
+        throw error;
+      });
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore, previousUser ? null : previousProgress);
+        events.emit('privacy', privacyQuestion());
+        return null;
+      }
+    }
     let saved = await activeAdapter.loadProgress(user.user_id);
     if (!saved && activeAdapter === supabaseAdapter) {
       await supabaseAdapter.restorePendingSignup(user.email, user.user_id);

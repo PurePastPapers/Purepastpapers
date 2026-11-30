@@ -16,6 +16,7 @@ import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
 import { getBundle, getSubjects } from './data/content-repository.js';
 import { closeWelcome } from './ui/welcome.js';
+import { openPrivacyGate } from './ui/privacy-gate.js';
 import { banner, loadingBlock, toast } from './ui/ui.js';
 import { links } from './core/links.js';
 
@@ -278,12 +279,15 @@ async function start() {
     if (user) handleRoute(); // guest-only pages redirect onwards from here
     else navigate('/'); // signed out or account deleted
   });
+  // An account that hasn't agreed to the current privacy policy stays in guest mode until it answers.
+  api.events.on('privacy', () => openPrivacyGate());
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('unhandledrejection', (event) => {
     console.error(event.reason);
     toast(event.reason?.message || 'Something went wrong.', { type: 'error' });
   });
   handleRoute();
+  if (api.privacyQuestion()) openPrivacyGate();
 }
 
 start();

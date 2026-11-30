@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {}
@@ -45,6 +46,8 @@ test('vendored SDK restores two sessions and safely syncs stale progress without
         if (method === 'OPTIONS') return route.fulfill({status:204, headers});
         if (url.pathname === '/auth/v1/token' && method === 'POST') { tokens++; return respond(route, 200, session); }
         if (url.pathname === '/auth/v1/user' && method === 'GET') return respond(route, 200, user);
+        // The account already agreed to the current privacy policy; repeat agreements are ignored.
+        if (url.pathname === '/rest/v1/privacy_acceptances') return respond(route, method === 'GET' ? 200 : 201, method === 'GET' ? [{policy_version:PRIVACY_POLICY_VERSION}] : []);
         if (url.pathname === '/rest/v1/user_progress') {
           if (method === 'GET') return respond(route, 200, row ? [copy(row)] : []);
           if (method === 'POST') {
