@@ -5,11 +5,11 @@
 // Marking goes through the provider in engine/marking.js, so AI marking (Phase 4) slots in
 // without changing this view.
 
-import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-2';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -25,7 +25,7 @@ import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, li
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=audit-fixes-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
-import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, soonBadge, toast } from '../ui.js';
+import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
 
@@ -80,6 +80,8 @@ export async function mount(element, context) {
   const ink = createSessionInk(element, session, {
     onChange: (id) => {
       persist();
+      clearAiOnlySessionMark(id);
+      invalidateAi(id, 'Your handwriting changed. Request a new suggestion.');
       if (scrollMode) paletteFor(id)?.classList.toggle('is-answered', answered(id));
     },
   });
@@ -159,6 +161,17 @@ export async function mount(element, context) {
   const sessionPaper = session.paper_id ? bundle.papersById.get(session.paper_id) : null;
   const sessionLevel = sessionPaper ? levelOf(sessionPaper, subject) || subject.level : subject.level;
   const sessionCode = sessionPaper && isMultiLevel(subject, bundle.papers) ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '';
+  const aiMarking = new Map();
+  let aiCatalogue;
+  let aiBatch;
+  let aiPrivacyConfirmedAccount = null;
+  let aiApplyingMark = null;
+  const aiPart = (question) => question.question_id;
+  const aiAttempt = (question) => session.attempt_ids?.[question.question_id] || `${session.session_id}:${question.question_id}`;
+  const aiEligible = (question) => {
+    if (!api.cloudAccountId()) return false;
+    return aiMarkingCandidate(question);
+  };
   function bar({ stage, question = null, position = 0 }) {
     const running = isRunning(session);
     const timed = session.timer.mode !== 'off';
@@ -207,10 +220,542 @@ export async function mount(element, context) {
     </div>`;
   }
 
-  const aiMarkingNote = () =>
-    isEnabled('aiMarking')
-      ? ''
-      : html`<p class="small muted aisoon">${icon('sparkle', { size: 15 })}<span>You mark this yourself for now. AI marking of typed answers:</span> ${soonBadge('aiMarking')}</p>`;
+  const answerPresent = (question) => Boolean(String(session.answers[question.question_id] || '').trim());
+  const inkPresent = (question) => Boolean(session.ink_answers?.[question.question_id]);
+  const answerSource = (question) => {
+    const typed = answerPresent(question), handwritten = inkPresent(question);
+    return typed && handwritten ? (aiMarking.get(question.question_id)?.source || '') : handwritten ? 'ink' : typed ? 'typed' : '';
+  };
+  const hashRevision = async (value) => {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  };
+  const aiState = (question) => {
+    let state = aiMarking.get(question.question_id);
+    if (!state) {
+      const typed = answerPresent(question), handwritten = inkPresent(question);
+      state = { source: typed && handwritten ? '' : handwritten ? 'ink' : typed ? 'typed' : '', phase: 'ready', token: 0 };
+      aiMarking.set(question.question_id, state);
+    }
+    state.capability = !aiCatalogue?.result ? 'checking'
+      : aiMarkingCoverage(aiCatalogue.result, question) ? 'available' : 'unavailable';
+    state.privacyUrl = aiCatalogue?.result?.privacyUrl || '';
+    return state;
+  };
+  function aiControls(question) {
+    if (!aiEligible(question)) return '';
+    const state = aiState(question);
+    if (state.capability === 'unavailable') return '';
+    const id = question.question_id;
+    const available = state.capability === 'available';
+    const hasAnswer = answerPresent(question) || inkPresent(question);
+    const busy = state.pending || ['requesting', 'transcribing', 'scoring'].includes(state.phase);
+    const buttonLabel = state.phase === 'requesting' ? 'Marking…'
+      : state.phase === 'transcribing' ? 'Reading handwriting…'
+        : state.phase === 'scoring' ? 'Scoring…'
+        : state.phase === 'error' ? 'Retry AI marking' : state.phase === 'checking' ? 'Checking availability…' : 'Mark with AI';
+    const status = state.phase === 'error' || state.saveRetry ? state.message || 'AI marking is unavailable right now.'
+      : state.capability === 'unavailable' ? 'AI marking is not available for this question or account.'
+        : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
+          : state.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
+            : state.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
+            : state.phase === 'accepted' ? `Suggested mark saved: ${state.suggestion?.marks}/${state.suggestion?.maxMarks}. You can still change it yourself.`
+              : state.phase === 'result' ? 'Suggested practice mark. Your saved mark has not changed.'
+              : state.phase === 'checking' ? 'Checking availability…'
+                : '';
+    return html`<section class="ai-marking" data-ai-panel="${id}" aria-label="Suggested AI mark">
+      <div class="row row--tight ai-marking__action">
+        <button type="button" class="btn btn--sm btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button><span class="tag ai-marking__beta">BETA feature</span>
+      </div>
+      ${answerPresent(question) && inkPresent(question) ? html`<fieldset class="ai-marking__sources">
+        <legend class="small muted">Choose the answer to mark</legend>
+        <label><input type="radio" name="ai-source-${id}" value="typed" data-ai-source="${id}" ${state.source === 'typed' ? 'checked' : ''}> Typed answer</label>
+        <label><input type="radio" name="ai-source-${id}" value="ink" data-ai-source="${id}" ${state.source === 'ink' ? 'checked' : ''}> Handwriting</label>
+      </fieldset>` : ''}
+      ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
+      ${state.phase === 'confirm-image' ? html`<div class="ai-marking__transcript">
+        <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
+        <button type="button" class="btn btn--sm btn--primary" data-ai-transcribe="${id}">Transcribe handwriting</button>
+      </div>` : ''}
+      ${state.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript">
+        <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
+        ${state.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${state.transcription.uncertainties.join(', ')}</p>` : ''}
+        <label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-transcript="${id}" maxlength="${aiMarkingAnswerLimit(question)}">${state.transcript}</textarea></label>
+        <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Score this answer</button>
+      </div>` : ''}
+      ${['result', 'accepted'].includes(state.phase) && state.suggestion ? html`<div class="ai-marking__result" data-ai-result>
+        <p class="small"><strong>Suggested practice mark: ${state.suggestion.marks}/${state.suggestion.maxMarks} marks</strong></p>
+        ${state.suggestion.band ? html`<p class="small">Suggested band · ${state.suggestion.band.label} (${state.suggestion.band.min}–${state.suggestion.band.max} marks)</p>` : ''}
+        ${state.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${state.suggestion.earned.join(' · ')}</p>` : ''}
+        ${state.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${state.suggestion.missing.join(' · ')}</p>` : ''}
+        ${state.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-accept="${id}" ${state.pending ? 'disabled' : ''}>${state.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}
+        <span class="small muted">You can also enter your own mark above.</span>
+      </div>` : ''}
+    </section>`;
+  }
+
+  function invalidateAi(questionId, message = '') {
+    const state = aiMarking.get(questionId);
+    if (!state) return;
+    state.token++;
+    state.pending = false;
+    state.suggestion = null;
+    state.saveRetry = false;
+    state.transcription = null;
+    state.transcript = null;
+    state.snapshot = null;
+    state.phase = message ? 'error' : 'ready';
+    if (message) state.message = message;
+    else delete state.message;
+    refreshAiPanel(questionId);
+  }
+
+  function refreshAiPanel(questionId, { follow = true } = {}) {
+    const panel = element.querySelector(`[data-ai-panel="${CSS.escape(questionId)}"]`);
+    const question = bundle.questionsById.get(questionId);
+    if (!panel || !question) return;
+    const temporary = document.createElement('div');
+    setHtml(temporary, aiControls(question));
+    const replacement = temporary.firstElementChild;
+    if (!replacement) { panel.remove(); return; }
+    const active = document.activeElement;
+    const shouldFocusNext = follow && (panel.contains(active) || active === document.body);
+    const focusAction = active?.closest('[data-ai-panel]') === panel
+      ? ['aiMark', 'aiTranscribe', 'aiScore', 'aiAccept'].find((key) => active.dataset?.[key] !== undefined)
+      : null;
+    const focusValue = focusAction ? active.dataset[focusAction] : null;
+    panel.replaceWith(replacement);
+    const nextAction = {
+      accepted: '[data-ai-status]',
+      result: '[data-ai-accept]',
+      error: '[data-ai-mark]',
+      'confirm-image': '[data-ai-transcribe]',
+      'confirm-transcript': '[data-ai-score]',
+    }[aiMarking.get(questionId)?.phase];
+    const nextTarget = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
+    if (nextTarget) { nextTarget.focus(); nextTarget.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else if (focusAction) {
+      const attr = focusAction.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+      replacement.querySelector(`[data-${attr}="${CSS.escape(focusValue)}"]`)?.focus({ preventScroll: true });
+    }
+  }
+
+  async function startCapabilityChecks() {
+    if (session.status !== 'marking' && !(session.status === 'in_progress' && each && session.timer.mode === 'off')) return;
+    const accountId = api.cloudAccountId();
+    if (!accountId || aiCatalogue || !element.querySelector('[data-ai-panel]')) return;
+    const catalogue = {};
+    aiCatalogue = catalogue;
+    try {
+      catalogue.result = await requestAiMarkingCatalogue();
+    } catch {
+      catalogue.result = { questions: new Map() };
+    }
+    if (!element.isConnected || aiCatalogue !== catalogue || api.cloudAccountId() !== accountId) return;
+    for (const panel of element.querySelectorAll('[data-ai-panel]')) refreshAiPanel(panel.dataset.aiPanel, { follow: false });
+    refreshAiBatch();
+  }
+
+  const aiSuggestion = (result) => ({
+    marks: result.marks,
+    maxMarks: result.maxMarks ?? result.max_marks,
+    band: result.band,
+    earned: (result.points || []).filter((point) => Number(point.awarded) > 0 && point.feedback).map((point) => point.feedback),
+    missing: (result.points || []).filter((point) => Number(point.awarded) === 0 && point.feedback).map((point) => point.feedback),
+  });
+
+  function aiFailureMessage(status) {
+    return ({
+      abstained: 'The answer or mark scheme needs review. Use the mark scheme to self-mark.',
+      unavailable: 'AI marking is not available for this question or account. Use the mark scheme to self-mark.',
+      quota: 'AI marking is unavailable right now. Use the mark scheme to self-mark.',
+      busy: 'A request is already running. Try again in a moment.',
+      failed: 'Could not create a suggestion. Your saved mark is unchanged. You can retry or self-mark.',
+    })[status] || 'AI marking is unavailable right now. Your saved mark is unchanged. You can retry or self-mark.';
+  }
+
+  async function confirmAiPrivacy(state, count = 0) {
+    const accountId = api.cloudAccountId();
+    if (!count && aiPrivacyConfirmedAccount === accountId) return true;
+    const link = state.privacyUrl && isSafeUrl(state.privacyUrl)
+      ? html`<a href="${state.privacyUrl}" target="_blank" rel="noopener">Privacy information</a>`
+      : '';
+    const accepted = await confirmDialog({
+      title: 'About AI marking',
+      message: count
+        ? `AI will receive up to ${plural(count, 'typed answer')}, one at a time, with the corresponding questions and mark schemes. Remove personal information before continuing.`
+        : 'Your selected answer and the relevant exam question and mark scheme will be sent securely to create a suggested practice mark. Do not include personal information in your answer.',
+      extra: link ? html`<p class="small">${link}</p>` : '',
+      cancelLabel: 'Cancel',
+      confirmLabel: count ? 'Mark typed answers' : 'Continue',
+    });
+    if (accepted && api.cloudAccountId() === accountId) aiPrivacyConfirmedAccount = accountId;
+    return accepted && api.cloudAccountId() === accountId;
+  }
+
+  function applyMarkingResult(question, state, result) {
+    if (result?.status !== 'marked') {
+      state.phase = 'error';
+      state.message = aiFailureMessage(result?.status);
+      return false;
+    }
+    const maxMarks = result.maxMarks ?? result.max_marks;
+    if (!Number.isInteger(result.marks) || result.marks < 0 || result.marks > question.marks || maxMarks !== question.marks || !Array.isArray(result.points)) {
+      state.phase = 'error';
+      state.message = 'The suggestion could not be checked. Your saved mark is unchanged.';
+      return false;
+    }
+    state.suggestion = aiSuggestion({ ...result, maxMarks });
+    state.saveRetry = false;
+    state.phase = 'result';
+    delete state.message;
+    return true;
+  }
+
+  const sameAiState = (questionId, state) => element.isConnected && aiMarking.get(questionId) === state;
+
+  async function aiStateIsCurrent(question, state, capture) {
+    if (!sameAiState(question.question_id, state) || state.token !== capture.token || state.source !== capture.source || session.session_id !== capture.sessionId
+      || api.cloudAccountId() !== capture.accountId || aiAttempt(question) !== capture.attemptId) return false;
+    if (capture.source === 'typed') {
+      const answer = session.answers[question.question_id] || '';
+      return answer === capture.answerText && await hashRevision(answer) === capture.revision;
+    }
+    return Boolean(capture.snapshot) && await ink.isCurrent(capture.snapshot);
+  }
+
+  async function submitAiMark(questionId, batch = null) {
+    if (aiBatch?.running && aiBatch !== batch) return toast('Wait for AI marking to finish.', { type: 'info' });
+    const question = bundle.questionsById.get(questionId);
+    const state = question && aiState(question);
+    if (!question || !state || state.capability !== 'available' || state.pending || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase)) return;
+    const source = answerSource(question);
+    if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
+    if (answerPresent(question) && inkPresent(question) && !state.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
+    if (batch && (source !== 'typed' || session.marks[questionId] != null)) return;
+    state.pending = true;
+    if (!batch && source === 'typed' && !(await confirmAiPrivacy(state))) { state.pending = false; return; }
+    if (!sameAiState(questionId, state)) return;
+    const accountId = api.cloudAccountId();
+    const sessionId = session.session_id;
+    const token = ++state.token;
+    state.accountId = accountId;
+    state.source = source;
+    state.phase = 'requesting';
+    delete state.message;
+    refreshAiPanel(questionId, { follow: !batch });
+    let outcome;
+    try {
+      if (source === 'typed') {
+        const answerText = session.answers[questionId] || '';
+        if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
+        if (answerText.length > aiMarkingAnswerLimit(question)) throw new Error('This answer is too long to mark with AI.');
+        const attemptId = aiAttempt(question);
+        const revision = await hashRevision(answerText);
+        if (!sameAiState(questionId, state) || state.token !== token || api.cloudAccountId() !== accountId) return;
+        const capture = { token, source, accountId, sessionId, attemptId, revision, answerText };
+        const result = await requestAiMarking({
+          action: 'score', questionId: aiPart(question), attemptId, revision: `${session.started_at}:${revision}`, answerText,
+        });
+        const current = await aiStateIsCurrent(question, state, capture);
+        if (!sameAiState(questionId, state)) return;
+        if (!current) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
+        state.capture = capture;
+        outcome = applyMarkingResult(question, state, result) ? 'marked'
+          : result.status === 'marked' ? 'abstained' : result.status;
+      } else {
+        const snapshot = await ink.snapshot(questionId);
+        if (!sameAiState(questionId, state)) return;
+        if (state.token !== token || api.cloudAccountId() !== accountId || session.session_id !== sessionId || !await ink.isCurrent(snapshot)) {
+          return invalidateAi(questionId, 'Your handwriting changed. Request a new suggestion.');
+        }
+        state.snapshot = snapshot;
+        state.attemptId = snapshot.attemptId;
+        state.revision = `${session.started_at}:${snapshot.revision}`;
+        state.phase = 'confirm-image';
+        state.pending = false;
+        refreshAiPanel(questionId);
+        return;
+      }
+    } catch (error) {
+      if (state.token !== token) return;
+      state.phase = 'error';
+      state.message = error?.message || 'Could not create a suggestion. Your saved mark is unchanged.';
+      outcome = 'failed';
+    }
+    state.pending = false;
+    refreshAiPanel(questionId, { follow: !batch });
+    return outcome;
+  }
+
+  async function transcribeAiAnswer(questionId) {
+    const question = bundle.questionsById.get(questionId);
+    const state = question && aiState(question);
+    if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
+    state.pending = true;
+    if (!(await confirmAiPrivacy(state))) { state.pending = false; return; }
+    if (!sameAiState(questionId, state)) return;
+    const accountId = api.cloudAccountId();
+    const token = ++state.token;
+    const snapshot = state.snapshot;
+    const snapshotCurrent = await ink.isCurrent(snapshot);
+    if (!sameAiState(questionId, state)) return;
+    if (state.accountId !== accountId || !snapshotCurrent) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
+    state.phase = 'transcribing';
+    refreshAiPanel(questionId);
+    try {
+      const result = await requestAiMarking({ action: 'transcribe', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision, image: snapshot.image });
+      if (!sameAiState(questionId, state)) return;
+      if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
+        return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
+      }
+      if (result?.status !== 'transcribed' || typeof result.transcript !== 'string' || !result.transcriptionId) {
+        state.phase = 'error';
+        state.message = aiFailureMessage(result?.status || 'failed');
+      } else {
+        state.transcription = result;
+        state.transcript = result.transcript;
+        state.phase = 'confirm-transcript';
+        delete state.message;
+      }
+    } catch (error) {
+      if (state.token !== token) return;
+      state.phase = 'error';
+      state.message = error?.message || aiFailureMessage('failed');
+    }
+    state.pending = false;
+    refreshAiPanel(questionId);
+  }
+
+  async function scoreAiTranscript(questionId) {
+    const question = bundle.questionsById.get(questionId);
+    const state = question && aiState(question);
+    if (!question || !state || state.phase !== 'confirm-transcript' || !state.snapshot || state.pending) return;
+    const answerText = String(state.transcript || '');
+    if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
+    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
+    const accountId = api.cloudAccountId();
+    const token = ++state.token;
+    state.pending = true;
+    const snapshot = state.snapshot;
+    const snapshotCurrent = await ink.isCurrent(snapshot);
+    if (!sameAiState(questionId, state)) return;
+    if (!snapshotCurrent || accountId !== api.cloudAccountId()) return invalidateAi(questionId, 'Your handwriting changed. Request a new transcription.');
+    state.phase = 'scoring';
+    refreshAiPanel(questionId);
+    try {
+      const result = await requestAiMarking({
+        action: 'score', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision,
+        answerText, transcriptionId: state.transcription.transcriptionId, image: snapshot.image,
+      });
+      if (!sameAiState(questionId, state)) return;
+      if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
+        return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
+      }
+      state.transcript = answerText;
+      state.transcriptRevision = await hashRevision(answerText);
+      state.capture = { token, source: 'ink', accountId, sessionId: session.session_id, attemptId: state.attemptId, snapshot, answerText, revision: String(state.revision) };
+      applyMarkingResult(question, state, result);
+    } catch (error) {
+      if (state.token !== token) return;
+      state.phase = 'error';
+      state.message = error?.message || aiFailureMessage('failed');
+    }
+    state.pending = false;
+    refreshAiPanel(questionId);
+  }
+
+  function writePickerValue(questionId, value) {
+    const picker = element.querySelector(`[data-markbox="${CSS.escape(questionId)}"] [data-markpick]`);
+    if (!picker) return;
+    const button = picker.querySelector(`[data-pick="${value}"]`);
+    if (button) { button.click(); return; }
+    const range = picker.querySelector('[data-pick-range]');
+    if (range) { range.value = String(value); range.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+
+  function clearAiOnlySessionMark(questionId) {
+    if (session.status === 'completed' || session.mark_provenance?.[questionId] !== 'ai-suggested') return;
+    delete session.marks[questionId];
+    delete session.mark_provenance?.[questionId];
+    const picker = element.querySelector(`[data-markbox="${CSS.escape(questionId)}"] [data-markpick]`);
+    if (picker) {
+      picker.dataset.rag = 'none';
+      picker.classList.add('is-unset');
+      picker.style.setProperty('--fill', '0%');
+      picker.querySelectorAll('[data-pick]').forEach(button => button.setAttribute('aria-checked', 'false'));
+      const hidden = picker.querySelector('input[type="hidden"]');
+      if (hidden) hidden.value = '';
+      const range = picker.querySelector('[data-pick-range]');
+      if (range) range.value = '0';
+      const output = picker.querySelector('[data-pick-value]');
+      if (output) output.innerHTML = '<span class="markpick__hint">Slide to your mark</span>';
+    }
+    const markbar = $('[data-markbar]', element);
+    if (markbar && !wholePaper) markbar.textContent = markbarText();
+    persist();
+  }
+
+  async function acceptAiMark(questionId, { batch = false } = {}) {
+    const question = bundle.questionsById.get(questionId);
+    const state = question && aiState(question);
+    if (!question || !state || state.phase !== 'result' || !state.suggestion || state.pending || (batch && session.marks[questionId] != null)) return;
+    state.pending = true;
+    refreshAiPanel(questionId, { follow: !batch });
+    const capture = state.capture;
+    if (!capture) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
+    if (state.source === 'ink' && state.transcriptRevision !== await hashRevision(String(state.transcript || ''))) return invalidateAi(questionId, 'The transcription changed. Request a new suggestion.');
+    const current = await aiStateIsCurrent(question, state, capture);
+    if (!sameAiState(questionId, state)) return;
+    if (!current) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
+    if (batch && session.marks[questionId] != null) { state.pending = false; return; }
+    const previous = session.marks[questionId];
+    const previousProvenance = session.mark_provenance?.[questionId];
+    const accepted = state.suggestion.marks;
+    aiApplyingMark = questionId;
+    writePickerValue(questionId, accepted);
+    session.marks[questionId] = accepted;
+    (session.mark_provenance ||= {})[questionId] = 'ai-suggested';
+    aiApplyingMark = null;
+    state.phase = 'accepted';
+    try {
+      await api.saveSession(session, { silent: true });
+      state.pending = false;
+      if (session.marks[questionId] !== accepted || session.mark_provenance?.[questionId] !== 'ai-suggested') return;
+      const markbar = $('[data-markbar]', element);
+      if (markbar && !wholePaper) markbar.textContent = markbarText();
+      refreshAiPanel(questionId, { follow: !batch });
+      if (!batch) toast(`Suggested mark accepted: ${accepted}/${question.marks}.`, { type: 'success' });
+      return true;
+    } catch {
+      state.pending = false;
+      if (session.marks[questionId] === accepted) {
+        aiApplyingMark = questionId;
+        if (previous == null) {
+          delete session.marks[questionId];
+          const markbox = element.querySelector(`[data-markbox="${CSS.escape(questionId)}"]`);
+          if (markbox) setHtml(markbox, markPicker({ id: questionId, max: question.marks, attr: 'marks' }));
+        }
+        else { session.marks[questionId] = previous; writePickerValue(questionId, previous); }
+        aiApplyingMark = null;
+        if (previousProvenance) (session.mark_provenance ||= {})[questionId] = previousProvenance;
+        else delete session.mark_provenance?.[questionId];
+      }
+      state.phase = 'result';
+      state.saveRetry = true;
+      state.message = 'Could not save this mark. Your answer is still here; try again.';
+      refreshAiPanel(questionId, { follow: !batch });
+      toast('Could not save the mark. Try again.', { type: 'error' });
+    }
+  }
+
+  const aiBatchEligible = !wholePaper && ['custom_test', 'full_paper'].includes(session.kind);
+  const aiBatchSupported = () => questions.filter(question => aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question));
+  const aiBatchPending = () => aiBatchSupported().filter(question => {
+    const id = question.question_id;
+    const state = aiState(question);
+    return session.marks[id] == null && !state.pending && ['ready', 'error'].includes(state.phase)
+      && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingAnswerLimit(question)
+      && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
+  });
+  const aiBatchResults = () => questions.filter(question => {
+    const state = aiMarking.get(question.question_id);
+    return state?.suggestion && ['result', 'accepted'].includes(state.phase);
+  });
+  const aiBatchUnapplied = () => aiBatchResults().filter(question => {
+    const id = question.question_id;
+    return aiMarking.get(id).phase === 'result' && session.marks[id] == null;
+  });
+
+  function aiBatchContents() {
+    const supported = aiBatchSupported();
+    if (!supported.length) return '';
+    const pending = aiBatchPending();
+    const scored = aiBatchResults();
+    const unapplied = aiBatchUnapplied();
+    const awarded = scored.reduce((total, question) => total + aiMarking.get(question.question_id).suggestion.marks, 0);
+    const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
+    const attemptMax = sum(questions, question => question.marks);
+    const running = Boolean(aiBatch?.running);
+    return html`<h2 class="h2">AI marking</h2>
+      <p class="small muted">Mark supported typed answers one at a time. Review the suggestions before saving your result. Use the individual question controls for handwriting.</p>
+      <div class="row row--tight">
+        <button type="button" class="btn btn--sm btn--primary" data-ai-batch-start ${running || !pending.length ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>
+        ${unapplied.length ? html`<button type="button" class="btn btn--sm" data-ai-batch-apply ${running ? 'disabled' : ''}>${aiBatch?.stage === 'applying' && running ? 'Saving marks…' : 'Use suggested marks'}</button>` : ''}
+      </div>
+      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : 'No other typed answers are ready for AI marking.')}</p>
+      ${scored.length ? html`<div class="ai-marking__result">
+        <p class="small"><strong>AI suggested ${awarded}/${scoredMax} marks across ${plural(scored.length, 'answer')}.</strong></p>
+        ${scoredMax < attemptMax ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
+        <details><summary class="small">See suggested marks by question</summary><ul class="small">
+          ${scored.map(question => html`<li>${numberOf(question)} · ${aiMarking.get(question.question_id).suggestion.marks}/${question.marks}</li>`)}
+        </ul></details>
+      </div>` : ''}`;
+  }
+
+  function refreshAiBatch() {
+    const panel = element.querySelector('[data-ai-batch]');
+    if (!panel) return;
+    const contents = aiBatchContents();
+    const active = panel.contains(document.activeElement);
+    panel.hidden = !aiBatchSupported().length;
+    setHtml(panel, contents);
+    if (active) panel.querySelector('[role="status"]')?.focus({ preventScroll: true });
+    const save = element.querySelector('[data-save-results]');
+    if (save) save.disabled = Boolean(aiBatch?.running);
+  }
+
+  const currentAiBatch = batch => aiBatch === batch && element.isConnected && session.status === 'marking'
+    && session.started_at === batch.startedAt && api.cloudAccountId() === batch.accountId;
+
+  async function runAiBatch() {
+    if (!aiBatchEligible || session.status !== 'marking' || aiBatch?.running) return;
+    const candidates = aiBatchPending();
+    if (!candidates.length) return;
+    const batch = { running: true, stage: 'marking', accountId: api.cloudAccountId(), startedAt: session.started_at };
+    aiBatch = batch;
+    refreshAiBatch();
+    try {
+      if (!(await confirmAiPrivacy(aiState(candidates[0]), candidates.length))) return;
+      for (const [index, question] of candidates.entries()) {
+        if (!currentAiBatch(batch)) return;
+        batch.message = `Checking answer ${index + 1} of ${candidates.length} · ${numberOf(question)}`;
+        refreshAiBatch();
+        const outcome = await submitAiMark(question.question_id, batch);
+        if (outcome === 'abstained' || outcome === 'marked' || !outcome) continue;
+        batch.message = outcome === 'quota'
+          ? 'You reached the AI marking limit. Review the suggestions below and use the mark schemes for the remaining answers.'
+          : 'AI marking paused. Review any suggestions below or try the remaining answers again.';
+        return;
+      }
+      batch.message = 'AI marking finished. Review the suggested marks and any answers that still need a mark.';
+    } finally {
+      batch.running = false;
+      if (currentAiBatch(batch)) refreshAiBatch();
+    }
+  }
+
+  async function applyAiBatch() {
+    if (!aiBatchEligible || session.status !== 'marking' || aiBatch?.running) return;
+    const suggestions = aiBatchUnapplied();
+    if (!suggestions.length) return;
+    const batch = { running: true, stage: 'applying', accountId: api.cloudAccountId(), startedAt: session.started_at };
+    aiBatch = batch;
+    refreshAiBatch();
+    let saved = 0;
+    try {
+      for (const question of suggestions) {
+        if (!currentAiBatch(batch)) return;
+        if (await acceptAiMark(question.question_id, { batch: true })) saved++;
+      }
+    } finally {
+      batch.running = false;
+      batch.message = saved ? `Added ${plural(saved, 'suggested mark')} to this attempt.` : 'No marks were added. Review the suggestions below.';
+      if (currentAiBatch(batch)) refreshAiBatch();
+    }
+  }
+
+  const aiMarkingNote = () => '';
 
   const savedInk = question => inkPreview(session.ink_answers?.[question.question_id], question.question_id);
   const answerBlock = (question) => {
@@ -280,7 +825,7 @@ export async function mount(element, context) {
               <div data-zoom-body>${markSchemeBody(question)}</div>
               ${reportFold({ key: question.question_id, units: [question], paper: bundle.papersById.get(question.paper_id) })}
             </article>
-            <section class="card stack">${marksInput(question)} ${aiMarkingNote()}</section>`
+            <section class="card stack">${marksInput(question)} ${session.timer.mode !== 'off' ? '' : aiControls(question)} ${aiMarkingNote()}</section>`
           : ''}
         <section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -363,7 +908,7 @@ export async function mount(element, context) {
             ${scheme ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
             ${scheme ? answerBlock(part) : ''}
             ${scheme
-              ? marksInput(part, `Marks for ${label}, out of ${part.marks}`)
+              ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
               : html`<label class="field"><span class="field__label">Your answer to ${label}</span>
                   <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>
                   ${ink.controls(part.question_id)}`}
@@ -634,6 +1179,7 @@ export async function mount(element, context) {
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
+        ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
           ? html`<section class="card ruled stack mark-step">
               <i class="tape tape--c" aria-hidden="true"></i>
@@ -680,6 +1226,7 @@ export async function mount(element, context) {
                       ${answerBlock(part)}
                       <div><p class="label">Mark scheme</p>${markSchemeBody(part, { wholeQuestion: false })}</div>
                       ${marksInput(part, `Marks for ${label}, out of ${part.marks}`)}
+                      ${aiControls(part)}
                     </section>`;
                   })}
                   ${markingReport(item.questions.at(-1))}
@@ -699,11 +1246,12 @@ export async function mount(element, context) {
                   <div><p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}</div>
                   ${markingReport(question)}
                   ${marksInput(question)}
+                  ${aiControls(question)}
                 </article>`;
             })}
         <div class="markbar">
           <p class="num" data-markbar>${wholePaper ? 'Enter your total to finish' : markbarText()}</p>
-          <button type="button" class="btn btn--primary btn--lg" data-save-results>Save results</button>
+          <button type="button" class="btn btn--primary btn--lg" data-save-results ${aiBatch?.running ? 'disabled' : ''}>Save results</button>
         </div>
       </div>`,
     );
@@ -879,6 +1427,7 @@ export async function mount(element, context) {
     else drawRun();
     bindInkPreviews(element);
     if (session.status === 'in_progress') ink.afterRender();
+    startCapabilityChecks();
     if (focus) $('h1', element)?.focus({ preventScroll: true });
   }
 
@@ -998,7 +1547,12 @@ export async function mount(element, context) {
       session.marks[id] = value;
       input.value = String(value);
     }
-    persist();
+    if (aiApplyingMark !== id) {
+      delete session.mark_provenance?.[id];
+      invalidateAi(id, 'Your mark changed. Request a new suggestion if you want to compare again.');
+      refreshAiBatch();
+      persist();
+    }
     const markbar = $('[data-markbar]', element);
     if (markbar && !wholePaper) markbar.textContent = markbarText();
   }
@@ -1023,6 +1577,8 @@ export async function mount(element, context) {
   on(element, 'input', '[data-answer]', (event, area) => {
     if (area.value.trim()) session.answers[area.dataset.answer] = area.value;
     else delete session.answers[area.dataset.answer];
+    clearAiOnlySessionMark(area.dataset.answer);
+    invalidateAi(area.dataset.answer, 'Your answer changed. Request a new suggestion for the current answer.');
     persist();
     if (scrollMode) paletteFor(area.dataset.answer)?.classList.toggle('is-answered', answered(area.dataset.answer));
   });
@@ -1085,6 +1641,7 @@ export async function mount(element, context) {
   }
 
   on(element, 'click', '[data-save-results]', async () => {
+    if (aiBatch?.running) return;
     if (wholePaper) {
       if (session.total_awarded == null) return toast(`Enter your total out of ${session.total_marks} first.`, { type: 'error' });
       return complete();
@@ -1105,6 +1662,33 @@ export async function mount(element, context) {
     return complete();
   });
 
+  on(element, 'click', '[data-ai-batch-start]', runAiBatch);
+  on(element, 'click', '[data-ai-batch-apply]', applyAiBatch);
+  on(element, 'click', '[data-ai-mark]', async (event, button) => { await submitAiMark(button.dataset.aiMark); refreshAiBatch(); });
+  on(element, 'click', '[data-ai-transcribe]', (event, button) => { if (!aiBatch?.running) void transcribeAiAnswer(button.dataset.aiTranscribe); });
+  on(element, 'input', '[data-ai-transcript]', (event, area) => {
+    const state = aiMarking.get(area.dataset.aiTranscript);
+    if (state?.phase === 'confirm-transcript') state.transcript = area.value;
+    else if (state?.phase === 'result') invalidateAi(area.dataset.aiTranscript, 'The transcription changed. Request a new suggestion.');
+  });
+  on(element, 'click', '[data-ai-score]', async (event, button) => { if (!aiBatch?.running) await scoreAiTranscript(button.dataset.aiScore); refreshAiBatch(); });
+  on(element, 'click', '[data-ai-accept]', async (event, button) => { if (!aiBatch?.running) await acceptAiMark(button.dataset.aiAccept); refreshAiBatch(); });
+  on(element, 'change', '[data-ai-source]', (event, input) => {
+    const state = aiMarking.get(input.dataset.aiSource);
+    if (!state) return;
+    state.source = input.value;
+    invalidateAi(input.dataset.aiSource);
+    refreshAiBatch();
+  });
+
+  const offAiAuth = api.events.on('auth', () => {
+    aiPrivacyConfirmedAccount = null;
+    aiCatalogue = undefined;
+    aiBatch = undefined;
+    aiMarking.clear();
+    if (session.status === 'marking' || session.status === 'in_progress' && each && session.timer.mode === 'off') draw({ focus: false });
+  });
+
   // Exit links step back through history rather than adding a new entry, so the browser's
   // Back button never reopens a session the student has just left.
   on(element, 'click', '[data-exit]', (event) => {
@@ -1121,11 +1705,15 @@ export async function mount(element, context) {
       confirmLabel: 'Restart',
     });
     if (!proceed) return;
+    for (const state of aiMarking.values()) state.token++;
+    aiMarking.clear();
+    aiBatch = undefined;
     await ink.clearAll();
     Object.assign(session, {
       answers: {},
       flagged: {},
       marks: {},
+      mark_provenance: {},
       revealed: {},
       current_index: 0,
       status: 'in_progress',
@@ -1183,6 +1771,8 @@ export async function mount(element, context) {
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
     document.removeEventListener('visibilitychange', saveOnHide);
     window.removeEventListener('pagehide', pauseOnLeave);
+    offAiAuth();
+    aiMarking.clear();
     ink.destroy();
     // Skip if it was deleted, or the student signed out (it then belongs to another progress record).
     if (removed || !api.getSession(session.session_id)) return;

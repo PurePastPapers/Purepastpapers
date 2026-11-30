@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
 import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
@@ -45,7 +46,7 @@ test('signed-in Psychology handwriting opens on a slow connection', { skip }, as
     await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
       contentType: 'application/javascript',
       body: `
-        const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: {} };
+        const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
         export function createClient() {
           return {
             auth: {
@@ -158,6 +159,13 @@ test('Practice carries the current mode to any subject that supports it', { skip
     const biology = 'EDX_ALEVEL_BIOL_9BN0';
     const history = 'EDX_ALEVEL_HIST_9HI0';
     const paperOnly = 'AQA_GCSE_PSYCH_8182';
+    // Keep the empty-bank case isolated from changes to the published subject catalogue.
+    await page.route('**/data/packs/index.json', async (route) => {
+      const response = await route.fetch();
+      const index = await response.json();
+      const packs = index.packs.filter((pack) => pack.subject_id !== paperOnly);
+      await route.fulfill({ response, json: { ...index, packs } });
+    });
     await page.goto(BASE);
     await page.evaluate(async enrolled_subjects => {
       const api = await import('/js/data/api.js');
@@ -504,7 +512,7 @@ test('Practice saves ink locally during a slow account write and reopens it on a
       await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
         contentType: 'application/javascript',
         body: `
-          const user = { id: 'ink-sync-test', email: 'ink-sync@example.com', user_metadata: {} };
+          const user = { id: 'ink-sync-test', email: 'ink-sync@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
           const call = (action, args) => fetch('/__practice_ink_qa', {
             method: 'POST', body: JSON.stringify({ action, args }),
           }).then(response => response.json());

@@ -24,7 +24,7 @@ for (const subject of subjects) {
 }
 const brand = `<span class="public-mark" aria-hidden="true"><svg viewBox="${PPP_VIEWBOX}"><path fill="currentColor" fill-rule="evenodd" d="${PPP_PATH}"/></svg></span>Pure Past Papers`;
 const nav = `<header class="public-header"><a class="brand" href="/">${brand}</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/papers/">Past papers</a><a href="/#/practice">Practice</a><a href="/subjects/">Subjects</a><a href="/#/flashcards">Flashcards</a><a href="/#/hub">Data Hub</a><a href="/#/login">Log in</a><a href="/#/signup">Sign up</a></nav></header>`;
-const footer = `<footer class="public-footer"><p>Pure Past Papers is an independent revision project, unaffiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Exam materials remain the copyright of their owners.</p></footer>`;
+const footer = `<footer class="public-footer"><nav aria-label="Information"><a href="/privacy/">Privacy policy</a></nav><p>Pure Past Papers is an independent revision project, unaffiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Exam materials remain the copyright of their owners.</p></footer>`;
 export function metadata(path, title, description, noindex = false) {
   return `<title>${esc(title)} · Pure Past Papers</title>
     <meta name="description" content="${esc(description)}" />
@@ -64,7 +64,7 @@ outputs.set('papers/index.html', page('/papers/', 'Browse past papers', 'Browse 
 outputs.set('subjects/index.html', page('/subjects/', 'Subjects and exam boards', 'Find GCSE, A-Level and Level 3 specifications and see which have practice questions available.', `<h1>Subjects and exam boards</h1><p class="public-lead">Find your level, exam board and specification. Each card shows whether a question bank is available.</p><p>For school option choices or set texts, check the qualification details before practising.</p>${catalogue()}`));
 outputs.set('404.html', page('/404.html', 'Page not found', 'This page could not be found. Return to Pure Past Papers or browse subjects.', `<p class="public-eyebrow">404</p><h1>That page could not be found</h1><p>The address may be mistyped or the page may have moved.</p><div class="public-actions"><a href="/">Home</a><a href="/papers/">Past papers</a><a href="/#/practice">Practice</a></div>`, true));
 outputs.set('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /study-summary/\nDisallow: /auth-callback\nSitemap: https://purepastpapers.com/sitemap.xml\n');
-outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/papers/','/subjects/'].map(p=>`  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/papers/','/subjects/','/privacy/'].map(p=>`  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 let stale = false;
 for (const [path, contents] of outputs) {
   const url = new URL(path, ROOT);

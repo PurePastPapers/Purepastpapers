@@ -50,6 +50,40 @@ test('timed sessions never invent zero marks; manual paper totals remain support
   assert.equal(api.getProgress().paper_attempts.length, 1);
 });
 
+test('an accepted individual suggestion uses its existing attempt and remains editable', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  const attemptId = 'synthetic-accepted-attempt';
+  await api.saveQuestionMark(q, 0, { attemptId, markedBy: 'ai-suggested', answer: 'synthetic work' });
+  await api.saveQuestionMark(q, 0, { attemptId, markedBy: 'ai-suggested', answer: 'synthetic work' });
+  assert.equal(api.getProgress().question_attempts.length, 1);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  await api.changeQuestionMark(attemptId, 4);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'self');
+  await api.undoQuestionMark(q.question_id, { attemptId });
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  assert.equal(api.getProgress().question_attempts[0].marks_awarded, 0);
+});
+
+test('an accepted AI zero keeps its provenance and is recorded once on Finish', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  await api.signUp({ email: 'ai-mark@example.test', password: 'password123', displayName: 'Marks' });
+  const session = createSession({ kind: 'custom_test', subject_id: 's', title: 'Test', question_ids: ['q1', 'q2'] });
+  const second = { ...q, question_id: 'q2' };
+  session.marks.q1 = 0;
+  session.mark_provenance = { q1: 'ai-suggested' };
+  await api.saveSession(session);
+  await api.init();
+  const reopened = api.getSession(session.session_id);
+  const context = { questions: [q, second], subject: {} };
+  await Promise.all([finishSession(reopened, context), finishSession(reopened, context)]);
+  assert.equal(api.getProgress().question_attempts.length, 1);
+  assert.equal(api.getProgress().question_attempts[0].marks_awarded, 0);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  assert.equal(reopened.result.questions_unmarked, 1);
+});
+
 test('raw-mark qualifications keep session results as marks and percentages without generic grades', async () => {
   globalThis.localStorage = makeStorage();
   await api.init();

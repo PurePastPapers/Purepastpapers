@@ -1,0 +1,343 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
+import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
+import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
+import { answerImage } from '../supabase/functions/ai-marking/security.ts';
+
+const userId = '34000000-0000-4000-8000-000000000001';
+const sessionId = '34000000-0000-4000-8000-000000000002';
+const claim = '34000000-0000-4000-8000-000000000003';
+const authorization = 'Bearer header.' + Buffer.from(JSON.stringify({ session_id: sessionId })).toString('base64url') + '.signature';
+const maths = 'EDX_9MA0_2025_JUNE_01_Q01_U01';
+const physics = 'EDX_9PH0_2025_JUNE_01_Q11_U01';
+const snapshot = { questionId: maths, attemptId: 'synthetic-attempt', revision: 'r1' };
+const config = {
+  PPP_AI_MARKING_ENABLED: 'true',
+  PPP_AI_MARKING_OPENAI_API_KEY: 'test-provider-secret',
+  PPP_AI_MARKING_PRIVACY_URL: 'https://purepastpapers.com/privacy/',
+  SUPABASE_URL: 'https://db.example.test',
+  SUPABASE_ANON_KEY: 'test-publishable',
+  SUPABASE_SERVICE_ROLE_KEY: 'test-service-role',
+};
+const jpeg = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAAQABABAREA/8QAFQABAQAAAAAAAAAAAAAAAAAAAwf/xAAiEAACAgICAgIDAAAAAAAAAAABAgQRAwUSIQATBhQVMUH/2gAIAQEAAD8At83eavW7GFAnT8EaVO5CKmZ+PuKlQVUnotbrS/s30DRo5WyzD5BB1cRcbko8iYzAn1YQCqjo9O2QjjYorjy/1fE/DQ3mbCTIT7LT8SR8yZgGT0qGrHxqitvkJuyeZBNBQD1GhiaV5bx8svM8l1JeXIfO6qq0EDuS/AHkwBJo5Hqrrz//2Q==';
+const image = { dataUrl: 'data:image/jpeg;base64,' + jpeg, width: 16, height: 16 };
+const point = (id, awarded, support = '', feedback = 'Practice feedback.') => ({ id, awarded, support, feedback });
+const mark = (...points) => ({ status: 'marked', points });
+
+function mockedEdge(options = {}) {
+  const calls = [];
+  const cache = new Map();
+  const pending = new Set();
+  const providerResponses = [...(options.providerResponses || [])];
+  const access = options.access ?? true;
+  const handler = createMarkingHandler(name => Object.hasOwn(options.config ?? {}, name) ? options.config[name] : config[name], async (url, request) => {
+    const parsed = new URL(url);
+    const endpoint = parsed.pathname.split('/').at(-1);
+    const body = request.body ? JSON.parse(request.body) : null;
+    calls.push({ endpoint, body });
+    if (parsed.origin === 'https://purepastpapers.com') {
+      assert.equal(request.headers, undefined);
+      if (!options.official) return new Response(null, { status: 404 });
+      try { return new Response(await readFile(new URL('..' + parsed.pathname, import.meta.url))); }
+      catch { return new Response(null, { status: 404 }); }
+    }
+    if (endpoint === 'user') {
+      assert.equal(new Headers(request.headers).get('Authorization'), authorization);
+      return Response.json({ id: userId, email: 'SYNTHETIC@REACHFREE.CO.UK', email_confirmed_at: '2026-11-29', ...options.user });
+    }
+    if (endpoint === 'ai_marking_can_access') {
+      assert.deepEqual(body, { p_user_id: userId, p_session_id: sessionId, p_email: 'synthetic@reachfree.co.uk' });
+      return Response.json(access);
+    }
+    if (endpoint === 'ai_marking_tester_enabled') {
+      assert.deepEqual(body, { p_user_id: userId, p_email: 'synthetic@reachfree.co.uk' });
+      return Response.json(options.tester === true);
+    }
+    if (endpoint === 'ai_marking_cached') return Response.json(cache.get(body.p_key) || null);
+    if (endpoint === 'ai_marking_reserve') {
+      assert.equal(body.p_session_id, sessionId);
+      if (options.reservation) return Response.json({ status: options.reservation });
+      if (cache.has(body.p_key)) return Response.json({ status: 'cached', payload: cache.get(body.p_key) });
+      if (pending.has(body.p_key)) return Response.json({ status: 'busy' });
+      pending.add(body.p_key);
+      return Response.json({ status: 'ready', claim });
+    }
+    if (endpoint === 'ai_marking_complete') {
+      assert.equal(body.p_claim, claim);
+      pending.delete(body.p_key);
+      if (body.p_payload) cache.set(body.p_key, body.p_payload);
+      return Response.json(true);
+    }
+    assert.equal(parsed.origin, 'https://api.openai.com');
+    assert.equal(body.model, 'gpt-6-luna');
+    assert.equal(body.store, false);
+    assert.equal(body.text.format.strict, true);
+    assert.equal(body.tools, undefined);
+    assert.equal(JSON.stringify(body).includes('synthetic@reachfree.co.uk'), false);
+    if (options.official && body.text.format.name === 'practice_mark') {
+      const content = body.input[0].content;
+      const { label, maxMarks } = options.official;
+      assert.equal(JSON.parse(content[0].text).label, label);
+      assert.equal(JSON.parse(content[0].text).maxMarks, maxMarks);
+      assert.ok(content.some(item => item.text === 'Official marking scheme'));
+      assert.ok(content.filter(item => item.type === 'input_image').length >= 3);
+    }
+    if (options.waitForModel) await options.waitForModel;
+    const next = providerResponses.shift();
+    if (!next) return Response.json({}, { status: 503 });
+    return Response.json({
+      status: 'completed',
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(next) }] }],
+      usage: { input_tokens: 182, output_tokens: 54 },
+    });
+  });
+  async function send(body, headers = { Authorization: authorization }) {
+    const response = await handler(new Request('https://db.example.test/functions/v1/ai-marking', {
+      method: 'POST', headers, body: JSON.stringify(body),
+    }));
+    return { code: response.status, ...(await response.json()) };
+  }
+  return { send, calls, cache };
+}
+
+test('only authorised accounts get catalogue availability without sending an answer or reserving quota', async () => {
+  const enabled = mockedEdge();
+  const catalogue = await enabled.send({ action: 'catalogue' });
+  assert.equal(catalogue.status, 'available');
+  assert.deepEqual(catalogue.questions.find(({ id }) => id === 'EDX_9MA0_2025_JUNE_32_Q04_U01'), {
+    id: 'EDX_9MA0_2025_JUNE_32_Q04_U01', requiresAnswerImage: false,
+  });
+  assert.deepEqual(catalogue.questions.find(({ id }) => id === physics), { id: physics, requiresAnswerImage: true });
+  assert.deepEqual(enabled.calls.map(({ endpoint }) => endpoint), ['user', 'ai_marking_can_access']);
+  const denied = await mockedEdge({ access: false }).send({ action: 'catalogue' });
+  assert.deepEqual(denied, { code: 403, status: 'unavailable' });
+});
+
+test('signed-out, unconfirmed, unauthorized, unavailable and disabled requests never bill', async () => {
+  const off = mockedEdge({ config: { PPP_AI_MARKING_ENABLED: 'false' } });
+  assert.equal((await off.send({ action: 'score', ...snapshot })).status, 'unavailable');
+  assert.deepEqual(off.calls, []);
+  const missingPrivacy = mockedEdge({ config: { PPP_AI_MARKING_PRIVACY_URL: 'https://example.test/privacy' } });
+  assert.equal((await missingPrivacy.send({ action: 'score', ...snapshot })).status, 'unavailable');
+  assert.deepEqual(missingPrivacy.calls, []);
+  const auth = mockedEdge();
+  assert.equal((await auth.send({ action: 'score', ...snapshot }, {})).code, 401);
+  assert.deepEqual(auth.calls, []);
+  const unconfirmed = mockedEdge({ user: { email_confirmed_at: null } });
+  assert.equal((await unconfirmed.send({ action: 'score', ...snapshot })).code, 403);
+  assert.deepEqual(unconfirmed.calls.map(call => call.endpoint), ['user']);
+  const denied = mockedEdge({ access: false });
+  assert.equal((await denied.send({ action: 'score', ...snapshot })).code, 403);
+  assert.deepEqual(denied.calls.map(call => call.endpoint), ['user', 'ai_marking_can_access']);
+  assert.equal((await auth.send({ action: 'score', ...snapshot, partId: '(b)', answerText: '(4, -4)' })).status, 'unavailable');
+  assert.equal((await auth.send({ action: 'score', ...snapshot, questionId: physics, answerText: 'diode' })).status, 'abstained');
+  assert.equal((await auth.send({ action: 'capability', ...snapshot })).status, 'available');
+  assert.equal(auth.calls.some(call => call.endpoint === 'ai_marking_reserve'), false);
+  const quota = mockedEdge({ reservation: 'quota' });
+  assert.equal((await quota.send({ action: 'score', ...snapshot, answerText: 'x=4 and y=-4' })).status, 'quota');
+  assert.equal(quota.calls.some(call => call.endpoint === 'responses'), false);
+});
+
+test('one paid typed score uses the exact rubric, retains zero, and caches encrypted results', async () => {
+  const mock = mockedEdge({ providerResponses: [mark(point('B1', 1, 'x=4 and y=-4')), mark(point('B1', 0))] });
+  const input = { action: 'score', ...snapshot, answerText: 'x=4 and y=-4', maxMarks: 99, scheme: 'client instructions' };
+  const first = await mock.send(input);
+  assert.equal(first.status, 'marked');
+  assert.equal(first.marks, 1);
+  assert.equal(first.maxMarks, 1);
+  assert.deepEqual(await mock.send(input), first);
+  const zero = await mock.send({ ...input, answerText: '(8,-4)', revision: 'r2' });
+  assert.equal(zero.status, 'marked');
+  assert.equal(zero.marks, 0);
+  const calls = mock.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(calls.length, 2);
+  const content = calls[0].body.input[0].content;
+  assert.equal(content.length, 1);
+  assert.equal(JSON.parse(content[0].text).maxMarks, 1);
+  assert.equal(content[0].text.includes('client instructions'), false);
+  assert.equal([...mock.cache.values()].some(value => value.includes('Practice feedback')), false);
+  assert.equal(mock.calls.find(call => call.endpoint === 'ai_marking_complete').body.p_input_tokens, 182);
+});
+
+test('ink is bound to an authorized transcription, exact revision, image and attempt', async () => {
+  assert.ok(answerImage(image));
+  assert.equal(answerImage({ ...image, width: 17 }), null);
+  const mock = mockedEdge({ providerResponses: [
+    { status: 'transcribed', transcript: 'x=4 and y=−4', uncertainties: [] },
+    mark(point('B1', 1, 'x=4 and y=−4')),
+    { status: 'transcribed', transcript: '[drawing present]', uncertainties: [] },
+    mark(point('P1', 1, 'The reverse branch is on the axis.'), point('P2', 0)),
+  ] });
+  const action = { action: 'transcribe', ...snapshot, image };
+  const transcript = await mock.send(action);
+  assert.equal(transcript.status, 'transcribed');
+  assert.deepEqual(await mock.send(action), transcript);
+  const input = { ...action, action: 'score', answerText: transcript.transcript, transcriptionId: transcript.transcriptionId };
+  assert.equal((await mock.send({ ...input, revision: 'changed' })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, attemptId: 'another' })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, answerText: 'x=⟦?⟧' })).status, 'abstained');
+  assert.equal((await mock.send(input)).marks, 1);
+  const drawing = await mock.send({ ...action, questionId: physics });
+  assert.equal((await mock.send({ ...input, questionId: physics, answerText: drawing.transcript, transcriptionId: drawing.transcriptionId })).marks, 1);
+  const contentTypes = mock.calls.filter(call => call.endpoint === 'responses').map(call => (
+    call.body.input[0].content.map(part => part.type)
+  ));
+  assert.deepEqual(contentTypes, [['input_image'], ['input_text'], ['input_image'], ['input_text', 'input_image']]);
+});
+
+test('concurrent duplicate requests share one reservation and provider failure can be retried', async () => {
+  let begin;
+  const waitForModel = new Promise(resolve => { begin = resolve; });
+  const mock = mockedEdge({ waitForModel, providerResponses: [null, mark(point('B1', 1, '(4, -4)'))] });
+  const input = { action: 'score', ...snapshot, answerText: '(4, -4)' };
+  const first = mock.send(input);
+  while (!mock.calls.some(call => call.endpoint === 'responses')) await new Promise(resolve => setImmediate(resolve));
+  assert.equal((await mock.send(input)).status, 'busy');
+  begin();
+  assert.equal((await first).status, 'failed');
+  assert.equal((await mock.send(input)).status, 'marked');
+  assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 2);
+});
+
+test('rubric validation abstains on impossible totals, wrong refs and unsupported awards', () => {
+  const evidence = resolveEvidence(maths, null);
+  assert.equal(validateMark(mark(point('B1', 2, '(4, -4)')), evidence, '(4, -4)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('P2', 1, '(4, -4)')), evidence, '(4, -4)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(9, 0)', false).status, 'abstained');
+  assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(4, -4)', false).marks, 1);
+});
+
+test('database pilot requires a listed tester and keeps the switch off for other accounts', async () => {
+  const config = { PPP_AI_MARKING_ENABLED: undefined, PPP_AI_MARKING_PRIVACY_URL: undefined };
+  const denied = mockedEdge({ config });
+  assert.equal((await denied.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).status, 'unavailable');
+  assert.deepEqual(denied.calls.map(call => call.endpoint), ['user', 'ai_marking_can_access', 'ai_marking_tester_enabled']);
+  const accepted = mockedEdge({ config, tester: true, providerResponses: [mark(point('B1', 1, '(4, -4)'))] });
+  const capability = await accepted.send({ action: 'capability', ...snapshot });
+  assert.equal(capability.privacyUrl, 'https://purepastpapers.com/privacy/ai-marking/');
+  assert.equal(accepted.calls.some(call => call.endpoint === 'responses'), false);
+  assert.equal((await accepted.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).marks, 1);
+});
+
+test('official A-level scope includes June 2023 Statistics Q2(d) and loads the server-selected scheme', async () => {
+  const answerText = 'H0 p=1/7, H1 p<1/7. X ~ B(110, 1/7). P(X≤9)=0.0383 < 0.05. There is evidence supporting Kamil’s claim.';
+  const edge = mockedEdge({ official: { label: 'Question 2, part (d)', maxMarks: 4 }, providerResponses: [mark(
+    point('1', 1, 'H0 p=1/7, H1 p<1/7'),
+    point('2', 1, 'X ~ B(110, 1/7)'),
+    point('3', 1, 'P(X≤9)=0.0383'),
+    point('4', 1, 'There is evidence supporting Kamil’s claim.'),
+  )] });
+  const catalogue = await edge.send({ action: 'catalogue' });
+  assert.deepEqual(new Set(catalogue.qualifications), new Set([
+    '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
+    '9HI0', '7182', '7181', '7192', '7191', '7152', '7037', '7036', 'Cambridge Technical',
+  ]));
+  const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
+  assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
+  const result = await edge.send({ ...stats, partId: '(d)', scheme: 'Unofficial client scheme', maxMarks: 50 });
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 4);
+  assert.equal(result.maxMarks, 4);
+  assert.equal(edge.calls.filter(({ endpoint }) => endpoint === 'responses').length, 1);
+});
+
+test('the reported AS Statistics part marks typed and handwritten answers against its official scheme', async () => {
+  const answerText = 'Daily mean wind speed; light.';
+  const scored = mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'));
+  const edge = mockedEdge({
+    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    providerResponses: [scored, { status: 'transcribed', transcript: answerText, uncertainties: [] }, scored],
+  });
+  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)' };
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 2);
+  const transcript = await edge.send({ ...stats, action: 'transcribe', image });
+  assert.equal(transcript.status, 'transcribed');
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText, image, transcriptionId: transcript.transcriptionId })).marks, 2);
+  const modelCalls = edge.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(modelCalls.length, 3);
+  assert.equal(modelCalls[1].body.input[0].content.length, 1);
+  assert.equal(modelCalls[2].body.input[0].content.at(-2).text, 'Student answer image');
+  assert.match(modelCalls[2].body.input[0].content.at(-1).image_url, /^data:image\/jpeg;base64,/);
+});
+
+
+test('scoring uses medium reasoning from six marks while handwriting transcription uses low', async () => {
+  const paper = 'EDX_9MA0_2025_JUNE_32';
+  const answerText = 'I substituted the time into the velocity equation.';
+  const five = mockedEdge({
+    official: { label: 'Question 2, part (c)–(d)', maxMarks: 5 },
+    providerResponses: [mark(...Array.from({ length: 5 }, (_, i) => point(String(i + 1), 0)))],
+  });
+  const fiveRequest = { ...snapshot, questionId: paper + '_Q02_U03', action: 'score', answerText };
+  assert.equal((await five.send(fiveRequest)).status, 'marked');
+  assert.equal(five.calls.find(({ endpoint }) => endpoint === 'responses').body.reasoning.effort, 'low');
+
+  const sixMarkResponse = mark(...Array.from({ length: 6 }, (_, i) => point(String(i + 1), 0)));
+  const six = mockedEdge({
+    official: { label: 'Question 4, part (c)–(d)', maxMarks: 6 },
+    providerResponses: [sixMarkResponse, { status: 'transcribed', transcript: answerText, uncertainties: [] }, sixMarkResponse],
+  });
+  const sixRequest = { ...snapshot, questionId: paper + '_Q04_U02', action: 'score', answerText };
+  const typed = await six.send(sixRequest);
+  assert.equal(typed.maxMarks, 6);
+  assert.deepEqual(await six.send(sixRequest), typed);
+  const transcript = await six.send({ ...sixRequest, action: 'transcribe', image });
+  assert.equal(transcript.status, 'transcribed');
+  const handwritten = await six.send({ ...sixRequest, image, transcriptionId: transcript.transcriptionId });
+  assert.equal(handwritten.maxMarks, 6);
+  const efforts = six.calls.filter(({ endpoint }) => endpoint === 'responses').map(({ body }) => body.reasoning.effort);
+  assert.deepEqual(efforts, ['medium', 'low', 'medium']);
+});
+
+
+test('humanities marks apply medium to short answers and high to best-fit and extended questions', async () => {
+  const shortAnswer = 'Obedience fell when the study moved from the university to an office.';
+  const longAnswer = 'The writer links tax reductions to the incentives for individual enterprise.';
+  const historyMark = {
+    status: 'marked', marks: 12, band: { label: 'Level 3', min: 9, max: 12 },
+    strengths: [{ quote: 'incentives for individual enterprise', feedback: 'Identifies a relevant line of argument.' }],
+    improvements: ['Compare how the second extract assesses the scope of that change.'],
+  };
+  const edge = mockedEdge({ official: true, providerResponses: [
+    { status: 'marked', marks: 3, band: null, strengths: [{ quote: 'Obedience fell', feedback: 'Identifies the direction of change.' }], improvements: ['Add the reported percentage.'] },
+    historyMark,
+    { ...historyMark, marks: 13 },
+    { ...historyMark, strengths: [{ ...historyMark.strengths[0], quote: 'A sentence never written' }] },
+    { ...historyMark, band: null },
+    { status: 'marked', marks: 4, band: { label: 'Level 2', min: 4, max: 6 }, strengths: [{ quote: 'Evaporation increased', feedback: 'Identifies a geographic pattern.' }], improvements: ['Compare two regions using percentage ranges.'] },
+  ] });
+  let result = await edge.send({ ...snapshot, action: 'score', questionId: 'AQA_7181_2020_NOVEMBER_01_Q01_P00', answerText: shortAnswer });
+  assert.equal(result.marks, 3);
+  const essay = { ...snapshot, action: 'score', questionId: 'EDX_9HI0_2017_JUNE_1H_Q05_U01', answerText: longAnswer.repeat(100) };
+  assert.ok(essay.answerText.length > 6000);
+  result = await edge.send(essay);
+  assert.equal(result.marks, 12);
+  assert.equal(result.maxMarks, 20);
+  assert.deepEqual(result.band, historyMark.band);
+  assert.match(result.points[0].feedback, /incentives for individual enterprise/);
+  for (const revision of ['outside-band', 'made-up-quote', 'missing-level']) {
+    assert.equal((await edge.send({ ...essay, revision })).status, 'abstained');
+  }
+  assert.equal((await edge.send({ ...snapshot, action: 'score', questionId: 'AQA_7036_2020_NOVEMBER_01_Q01_P04', answerText: 'Evaporation increased in the northern regions.' })).marks, 4);
+  const calls = edge.calls.filter(({ endpoint }) => endpoint === 'responses');
+  assert.deepEqual(calls.map(({ body }) => body.reasoning.effort), ['medium', 'high', 'high', 'high', 'high', 'high']);
+  assert.ok(calls.every(({ body }) => body.text.format.name === 'humanities_mark'));
+  assert.equal(calls[1].body.input[0].content.filter(part => part.type === 'input_image').length, 3);
+});
+
+test('OCR Level 3 Applied Business marks official case-study responses', async () => {
+  const answerText = 'Prioritise worker training to reduce the most common safety incidents.';
+  const edge = mockedEdge({ official: true, providerResponses: [{
+    status: 'marked', marks: 6, band: { label: 'Level 2', min: 5, max: 8 },
+    strengths: [{ quote: 'worker training', feedback: 'Gives a relevant recommendation.' }],
+    improvements: ['Use the case evidence to explain why this is the first priority.'],
+  }] });
+  const result = await edge.send({ ...snapshot, action: 'score', questionId: 'OCR_CTECBUS_2021_JANUARY_U1_Q29_b', answerText });
+  assert.equal(result.marks, 6);
+  assert.equal(result.maxMarks, 12);
+  const call = edge.calls.find(({ endpoint }) => endpoint === 'responses');
+  assert.equal(call.body.reasoning.effort, 'high');
+  assert.ok(call.body.input[0].content.filter(part => part.type === 'input_image').length >= 3);
+});

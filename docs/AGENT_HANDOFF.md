@@ -51,11 +51,23 @@ history remains useful for incident context only.
 - `docs/AUDIT-RELEASE-2026-11-28.md` tracks the serial queue, evidence and blockers.
   A merge SHA alone must never be reported as a verified Cloudflare deployment.
 
+## Privacy policy agreement (30 November 2026)
+
+- Public policy at `/privacy/` (version and contact in `js/config/privacy.config.js`; contact is temporarily william@burdis.org). Agreements live in `public.privacy_acceptances` (migration `20261130101425_privacy_acceptances.sql`, applied to production): own-row select/insert only, cascades on account deletion.
+- Sign-up (email and Google) needs the agreement tick first; the login page needs it only for Google. Email sign-ups carry `privacy_version` in user metadata; the callback records `google`/`signup` agreements before guest work is copied in.
+- `api.init()` and `api.signIn()` hold any cloud account without an agreement to the current version in guest mode (nothing loaded or saved) and the app shows a blocking popup (`js/ui/privacy-gate.js`). Declining signs out and keeps accounts made before `PRIVACY_REQUIRED_FROM` or that agreed to an earlier version; a newer account that never agreed is deleted.
+- To publish a new policy: edit `privacy/index.html`, then bump `PRIVACY_POLICY_VERSION`; everyone is asked again. Test fakes must answer `privacy_acceptances` (see `tests/privacy-consent.test.mjs`). Draft PR #95 is superseded for the privacy page.
+
 ## Start here
 
 At the beginning of every agent session, read this file and `docs/supabase-setup.md` before changing code or Supabase settings. Update and commit this handoff after each significant milestone and before context or usage limits.
 
 Never put passwords, SMTP credentials, Supabase secret keys, access tokens, or other secrets in this document, GitHub, logs, or chat.
+
+## A-level STEM AI marking beta
+
+- See `docs/AI-MARKING.md` for the Luna-only Edge Function, seven verified question parts, school and developer access, private cache and activation checks. Keep the normal self-mark provider active. Only an explicit request in a marking control can produce a suggestion, and only an explicit acceptance can save it.
+- The initial evidence catalogue covers a verified June 2025 question in each of 9MA0, 9FM0, 9BN0, 9PH0, H432 and H446, plus a linked 9MA0 June 2018 part. Unsupported parts abstain or use ordinary self-marking. An existing authorized PPP API project credential, verified privacy notice, cache cleanup and synthetic live calibration are prerequisites for enabling submissions.
 
 ## Private study summary
 

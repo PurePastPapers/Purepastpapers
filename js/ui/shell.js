@@ -96,6 +96,7 @@ function frame() {
         Pure Past Papers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark
         schemes remain the copyright of their exam boards.
       </p>
+      <p><a href="/privacy/">Privacy policy</a></p>
     </footer>
   </div>`;
 }
