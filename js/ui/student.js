@@ -12,7 +12,7 @@ import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
 import { textbookMasteryByNode } from '../engine/textbook-index.js';
 import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from '../engine/tiers.js';
-import { gradeLabel } from './grade-label.js';
+import { gradeLabel, hasBoardGrade } from './grade-label.js';
 import { icon } from './icons.js';
 import { patternMark } from './patterns.js';
 import { SUBJECT_SWATCHES, scStyle, setSubjectColour, subjectColour, subjectSwatchId, targetGrade } from './subject-colours.js';
@@ -204,13 +204,13 @@ export function targetLine(subject, progress) {
     <span><span class="target__label">Score tracking</span>Paper results use raw marks until official grade boundaries are available.</span>
   </div>`;
   const target = targetGrade(subject);
-  const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id }).find((attempt) => attempt.grade);
-  const band = last && target ? targetBand(last.grade, target, subject.grade_scheme) : null;
+  const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id })[0];
+  const band = hasBoardGrade(last) && target ? targetBand(last.grade, target, subject.grade_scheme) : null;
   return html`<div class="target">
     <span class="target__grade" title="Target grade">${target || '–'}</span>
     <span>
       <span class="target__label">Target grade${target ? '' : ': not set'}</span>
-      Last paper: <b>${last ? last.grade : 'none yet'}</b>${last ? html`<span class="small muted"> · ${gradeLabel(last)}</span>` : ''}
+      Last score <b>${last ? `${last.marks_awarded}/${last.max_marks}` : '—'}</b>${hasBoardGrade(last) ? html`<span class="small muted"> · ${gradeLabel(last)}: ${last.grade}</span>` : ''}
       ${band ? html`<span class="band" data-band="${band}">${TARGET_BANDS[band].label}</span>` : ''}
     </span>
   </div>`;

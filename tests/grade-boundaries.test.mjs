@@ -6,24 +6,24 @@ import { boundaryMarks, paperGrade, GRADE_BASIS } from '../js/engine/analytics.j
 import { boundaryIssues } from '../js/engine/grades.js';
 import { validatePaper } from '../js/data/schema.js';
 
-const source = (extra) => ({ kind: 'component', board: 'Pearson Edexcel', series: 'June 2024', component_code: 'X', max_marks: 75, url: 'https://example.org/gb.pdf', page: 1, ...extra });
+const source = (extra) => ({ kind: 'component', board: 'Pearson Edexcel', series: 'June 2024', max_marks: 75, url: 'https://example.org/gb.pdf', document: 'June 2024 boundaries', page: 1, ...extra });
 
 // Fixture IDs handed to lane 3 (student views) for integration tests.
 export const FIXTURES = {
   ALEVEL_75: {
-    paper_id: 'FIXTURE_ALEVEL_75', board: 'Pearson Edexcel', total_marks: 75,
+    paper_id: 'FIXTURE_ALEVEL_75', board: 'Edexcel', total_marks: 75, year: 2024, series: 'June', qualification_code: '9FM0', official_paper_code: '9FM0/01',
     grade_boundaries: [{ grade: 'A*', raw_mark: 61 }, { grade: 'A', raw_mark: 51 }, { grade: 'B', raw_mark: 42 }, { grade: 'C', raw_mark: 33 }, { grade: 'D', raw_mark: 25 }, { grade: 'E', raw_mark: 17 }],
-    grade_boundary_source: source({ component_code: '9FM0/01' }),
+    grade_boundary_source: source({ qualification_code: '9FM0', component_code: '9FM0/01', grades: ['A*', 'A', 'B', 'C', 'D', 'E'] }),
   },
   GCSE_90_HIGHER: {
-    paper_id: 'FIXTURE_GCSE_90_H', board: 'AQA', total_marks: 90, tier: 'Higher',
+    paper_id: 'FIXTURE_GCSE_90_H', board: 'AQA', total_marks: 90, tier: 'Higher', year: 2024, series: 'June', spec_code: '8300', official_paper_code: '8300/1H',
     grade_boundaries: [{ grade: '9', raw_mark: 79 }, { grade: '8', raw_mark: 70 }, { grade: '7', raw_mark: 61 }, { grade: '6', raw_mark: 49 }, { grade: '5', raw_mark: 37 }, { grade: '4', raw_mark: 26 }, { grade: '3', raw_mark: 20 }],
-    grade_boundary_source: source({ kind: 'notional_component', board: 'AQA', component_code: '8300/1H', tier: 'Higher', max_marks: 90 }),
+    grade_boundary_source: source({ kind: 'notional_component', board: 'AQA', qualification_code: '8300', component_code: '8300/1H', tier: 'Higher', max_marks: 90, grades: ['9', '8', '7', '6', '5', '4', '3'] }),
   },
   COMBINED_70: {
-    paper_id: 'FIXTURE_COMBINED_70', board: 'AQA', total_marks: 70,
+    paper_id: 'FIXTURE_COMBINED_70', board: 'AQA', total_marks: 70, year: 2024, series: 'June', spec_code: '8464', official_paper_code: '8464/B/1H', option_code: 'B', tier: 'Higher',
     grade_boundaries: [{ grade: '9-9', raw_mark: 60 }, { grade: '9-8', raw_mark: 57 }, { grade: '8-8', raw_mark: 54 }, { grade: '4-4', raw_mark: 22 }, { grade: '1-1', raw_mark: 3 }],
-    grade_boundary_source: source({ kind: 'notional_component', board: 'AQA', component_code: '8464/B/1H', max_marks: 70 }),
+    grade_boundary_source: source({ kind: 'notional_component', board: 'AQA', qualification_code: '8464', component_code: '8464/B/1H', option: 'B', tier: 'Higher', max_marks: 70, grades: ['9-9', '9-8', '8-8', '4-4', '1-1'] }),
   },
   LEGACY_80: { paper_id: 'FIXTURE_LEGACY_80', total_marks: 80, grade_boundaries: [{ grade: 'A*', min_percentage: 80 }, { grade: 'A', min_percentage: 66.67 }] },
 };
@@ -110,4 +110,26 @@ test('validator rejects bad boundary data and accepts good and legacy data', () 
   assert.match(broken({ grade_boundary_source: { ...FIXTURES.ALEVEL_75.grade_boundary_source, board: 'AQA' } }).join(), /does not match paper board/);
   const paper = { paper_id: 'P', subject_id: 'S', paper_type: 'real_past_paper', title: 'T', total_marks: 75, duration_minutes: 90, ...FIXTURES.ALEVEL_75, paper_id: 'P', board: 'Pearson Edexcel' };
   assert.equal(validatePaper(paper, { questionsById: new Map(), subjectId: 'S' }).filter((item) => item.level === 'error').length, 0);
+});
+
+
+test('a raw table needs provenance for the same paper in validation and at runtime', () => {
+  const paper = FIXTURES.COMBINED_70;
+  const invalidSources = [
+    { board: undefined }, { grades: undefined }, { document: '' }, { page: 0 },
+    { qualification_code: '8465' }, { component_code: '8464/B/2H' },
+    { tier: 'Foundation' }, { option: 'C' }, { series: 'June 2023' },
+  ];
+  for (const patch of invalidSources) {
+    const invalid = { ...paper, grade_boundary_source: { ...paper.grade_boundary_source, ...patch } };
+    assert.ok(boundaryIssues(invalid).some(({ level }) => level === 'error'), JSON.stringify(patch));
+    assert.equal(boundaryMarks(invalid, { grade_policy: 'raw_marks_only' }).basis, null);
+    assert.equal(paperGrade({ paper: invalid, subject: gcse, awarded: 60, max: 70, fullPaper: true }).basis, GRADE_BASIS.indicative);
+  }
+  const invalidRows = { ...paper, grade_boundaries: [{ grade: '9-9', raw_mark: 71 }] };
+  assert.equal(boundaryMarks(invalidRows, { grade_policy: 'raw_marks_only' }).basis, null);
+  const autumn = { ...paper, series: 'Autumn', grade_boundary_source: { ...paper.grade_boundary_source, series: 'October 2024' } };
+  assert.ok(boundaryIssues(autumn).some(({ level }) => level === 'error'));
+  assert.deepEqual(boundaryIssues({ ...autumn, exam_series: 'October 2024' }), []);
+  assert.ok(boundaryIssues({ ...autumn, exam_series: 'November 2024' }).some(({ level }) => level === 'error'));
 });

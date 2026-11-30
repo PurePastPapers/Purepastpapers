@@ -2,19 +2,20 @@
 // Red / Amber / Green ratings, and paper and test history with grade trends.
 // One filter row (subject) scopes every number, chart and table on the page.
 
-import { DIFFICULTIES, GRADE_SCHEMES, LIMITS, PAPER_TYPES, RAG, RAG_LABELS } from '../../config/app.config.js';
+import { DIFFICULTIES, LIMITS, PAPER_TYPES, RAG, RAG_LABELS } from '../../config/app.config.js';
 import { isEnabled } from '../../config/phases.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import { fmtDate, fmtDayMonth, fmtDuration, fmtRelative, percent, plural, uniq } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { privateStudySummary } from '../../data/study-summary.js';
+import { lostMarks } from '../../engine/study-summary.js';
 import { getBundles, specIndex } from '../../data/content-repository.js';
 import {
   attemptCounts, byDifficulty, currentStreak, latestByQuestion, masteryByNode, paperHistory, ragFor, scoreOf, totals, weeklyActivity,
 } from '../../engine/analytics.js';
 import { columnChart, lineChart } from '../charts.js';
 import { doodle } from '../doodles.js';
-import { gradeLabel } from '../grade-label.js';
+import { gradeLabel, hasBoardGrade } from '../grade-label.js';
 import { icon } from '../icons.js';
 import { questionRef, questionSnippet } from '../question-view.js';
 import { attemptInSubject, loadStudent, mistakeEntries, scopeBundle, startQuestionSet, startSingle } from '../student.js';
@@ -48,7 +49,8 @@ export async function mount(element, context) {
   const { progress } = student;
   const bundles = new Map(student.bundles);
   // Keep history for subjects that have since been removed from "My subjects".
-  const strays = uniq([...progress.question_attempts, ...progress.paper_attempts].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
+  // Answers saved to mark later count too, so they stay visible and markable after unenrolling.
+  const strays = uniq([...progress.question_attempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
   for (const [id, bundle] of await getBundles(strays)) bundles.set(id, bundle);
   const subjectOrder = [...bundles.keys()];
 
@@ -76,6 +78,82 @@ export async function mount(element, context) {
     return null;
   };
   const cleanups = [];
+
+  // Questions whose latest mark is below full marks, grouped by subject, most marks dropped first.
+  // A test session belongs to one subject, so the dialog picks one.
+  const wrongBySubject = new Map();
+  for (const attempt of lostMarks(latest)) {
+    const found = find(attempt.question_id);
+    if (!found) continue;
+    const id = found.bundle.subject.subject_id;
+    if (!wrongBySubject.has(id)) wrongBySubject.set(id, { bundle: found.bundle, questions: [] });
+    wrongBySubject.get(id).questions.push(found.question);
+  }
+  const wrongCount = [...wrongBySubject.values()].reduce((total, entry) => total + entry.questions.length, 0);
+
+  function wrongTestButton() {
+    return html`<button type="button" class="btn btn--primary hub-wrong-test" data-wrong-test ${wrongCount ? '' : 'disabled'}
+      title="${wrongCount ? '' : 'Nothing to redo yet: every question you have marked has full marks.'}">
+      ${icon('refresh', { size: 16 })} Test me on what I got wrong${wrongCount ? html` <span class="hub-wrong-test__count">${wrongCount}</span>` : ''}
+    </button>`;
+  }
+
+  async function startWrongTest() {
+    const subjects = [...wrongBySubject.values()];
+    if (!subjects.length) return;
+    const limitFor = (entry) => Math.min(entry.questions.length, LIMITS.questionSetMax);
+    const nameOf = (entry) => `${entry.bundle.subject.level} ${entry.bundle.subject.subject}`;
+    const first = subjects[0];
+    const hint = (entry) => `You lost marks on ${plural(entry.questions.length, 'question')} in ${nameOf(entry)}. `
+      + `The test starts with the ones you dropped most marks on${entry.questions.length > LIMITS.questionSetMax ? `, up to ${LIMITS.questionSetMax} at a time` : ''}.`;
+    const choice = await openModal({
+      title: 'Test me on what I got wrong',
+      body: html`<div class="stack">
+        ${subjects.length > 1
+          ? html`<label class="field"><span class="field__label">Subject</span>
+              <select class="select" name="subject">${subjects.map((entry) => html`<option value="${entry.bundle.subject.subject_id}">${nameOf(entry)} (${entry.questions.length})</option>`)}</select>
+            </label>`
+          : html`<input type="hidden" name="subject" value="${first.bundle.subject.subject_id}" />`}
+        <label class="field"><span class="field__label">Number of questions</span>
+          <input class="input" type="number" name="count" inputmode="numeric" min="1" max="${limitFor(first)}" step="1" value="${Math.min(10, limitFor(first))}" required />
+        </label>
+        <p class="small muted" data-wrong-hint>${hint(first)}</p>
+      </div>`,
+      onOpen: (dialog) => {
+        const select = dialog.querySelector('select[name="subject"]');
+        select?.addEventListener('change', () => {
+          const entry = wrongBySubject.get(select.value);
+          const input = dialog.querySelector('input[name="count"]');
+          input.max = limitFor(entry);
+          input.value = Math.min(Number(input.value) || 10, limitFor(entry));
+          dialog.querySelector('[data-wrong-hint]').textContent = hint(entry);
+        });
+      },
+      actions: [
+        { label: 'Cancel', cancel: true },
+        {
+          label: 'Start test',
+          variant: 'primary',
+          validate: (dialog) => {
+            const entry = wrongBySubject.get(dialog.querySelector('[name="subject"]').value);
+            const count = Number(dialog.querySelector('input[name="count"]').value);
+            return Number.isInteger(count) && count >= 1 && count <= limitFor(entry) ? null : `Choose a whole number from 1 to ${limitFor(entry)}.`;
+          },
+          collect: (dialog) => ({
+            subjectId: dialog.querySelector('[name="subject"]').value,
+            count: Number(dialog.querySelector('input[name="count"]').value),
+          }),
+        },
+      ],
+    });
+    if (!choice) return;
+    const entry = wrongBySubject.get(choice.subjectId);
+    const questions = entry.questions.slice(0, choice.count);
+    startQuestionSet({
+      subject: entry.bundle.subject, questions,
+      title: `${nameOf(entry)}: ${plural(questions.length, 'question')} I got wrong`,
+    }, context.navigate);
+  }
 
   // ───────────────────────────────── overview ─────────────────────────────────
 
@@ -382,7 +460,7 @@ export async function mount(element, context) {
               </td>
               <td><span class="badge ${attempt.paper_type === 'real_past_paper' ? 'badge--official' : ''}">${PAPER_TYPES[attempt.paper_type]?.label || attempt.paper_type}</span></td>
               <td class="num">${attempt.marks_awarded}/${attempt.max_marks}</td>
-              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag" title="${gradeLabel(attempt)}">${attempt.grade} · ${gradeLabel(attempt)}</span>` : ''}</td>
+              <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${hasBoardGrade(attempt) ? html`<span class="tag" title="${gradeLabel(attempt)}">${attempt.grade} · ${gradeLabel(attempt)}</span>` : ''}</td>
               <td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>
               <td class="right">
                 ${attempt.session_kind === 'offline_test'
@@ -399,7 +477,6 @@ export async function mount(element, context) {
   }
 
   function papersTab() {
-    const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     return html`<div class="stack stack--lg">
       <section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -418,7 +495,6 @@ export async function mount(element, context) {
           })}
         </div>
         <div data-history-table>${historyTable()}</div>
-        <p class="small muted" style="margin-top:12px">Grades are indicative (${schemes.join(', ')}): real boundaries change with every paper and series.</p>
       </section>
     </div>`;
   }
@@ -475,9 +551,12 @@ export async function mount(element, context) {
             html`<a class="chip ${bundle.subject.subject_id === subjectId ? 'is-on' : ''}" href="${href({ subject: bundle.subject.subject_id })}" aria-current="${bundle.subject.subject_id === subjectId ? 'true' : 'false'}">${groupDot(bundle.subject)}${bundle.subject.subject}</a>`,
         )}
       </nav>
-      <nav class="seg hub-tabs" aria-label="Data Hub sections">
-        ${TABS.map((item) => html`<a class="seg__opt ${item.id === tab ? 'is-on' : ''}" href="${href({ tab: item.id })}" aria-current="${item.id === tab ? 'page' : 'false'}">${item.label}</a>`)}
-      </nav>
+      <div class="hub-tabs-row">
+        <nav class="seg hub-tabs" aria-label="Data Hub sections">
+          ${TABS.map((item) => html`<a class="seg__opt ${item.id === tab ? 'is-on' : ''}" href="${href({ tab: item.id })}" aria-current="${item.id === tab ? 'page' : 'false'}">${item.label}</a>`)}
+        </nav>
+        ${tab === 'overview' ? wrongTestButton() : ''}
+      </div>
       ${body}`,
   );
   const cloudAccount = api.cloudAccountId();
@@ -605,6 +684,7 @@ export async function mount(element, context) {
     const found = find(button.dataset.retry);
     if (found) startSingle(found.question, context.navigate);
   });
+  on(element, 'click', '[data-wrong-test]', () => startWrongTest());
   on(element, 'click', '[data-retry-weak]', () => {
     const bundle = scope[0];
     const questions = latestList

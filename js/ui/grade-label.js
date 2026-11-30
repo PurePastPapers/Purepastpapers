@@ -1,3 +1,7 @@
+export function hasBoardGrade(record) {
+  return Boolean(record?.grade) && ['board', 'board_notional'].includes(record.grade_basis);
+}
+
 // History labels use evidence saved with the attempt, never today's paper table.
 export function gradeLabel(record) {
   if (!record?.grade) return 'Raw marks';

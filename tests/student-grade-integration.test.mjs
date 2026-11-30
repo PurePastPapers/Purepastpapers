@@ -7,7 +7,7 @@ import { gradeLabel } from '../js/ui/grade-label.js';
 import { questionReportDetails, reportProblemLink } from '../js/ui/question-report.js';
 import { links } from '../js/core/links.js';
 
-const paper = {paper_id:'p', total_marks:75, grade_boundaries:[{grade:'A',raw_mark:51},{grade:'B',raw_mark:42}], grade_boundary_source:{kind:'notional_component',max_marks:75,series:'June 2024',component_code:'X',url:'https://example.org/boundaries.pdf'}};
+const paper = {paper_id:'p', total_marks:75, board:'Edexcel', year:2024, series:'June', spec_code:'9MA0', paper_code:'X', grade_boundaries:[{grade:'A',raw_mark:51},{grade:'B',raw_mark:42}], grade_boundary_source:{kind:'notional_component',max_marks:75,series:'June 2024',component_code:'X', qualification_code:'9MA0', board:'Edexcel', grades:['A','B'], document:'June 2024 boundaries', page:1, url:'https://example.org/boundaries.pdf'}};
 const subject = {subject_id:'s',subject:'Maths',board:'Edexcel',spec_code:'9MA0',grade_scheme:'alevel'};
 const makeStorage=()=>{const data=new Map();return {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)}};
 
@@ -31,7 +31,8 @@ test('custom tests never inherit an exact-paper board grade', async()=>{
   await api.init();
   const session=createSession({kind:'custom_test',subject_id:'s',paper_id:'p',total_marks:75});
   const result=await finishSession(session,{questions:[],subject,paper,totalAwarded:51});
-  assert.equal(result.grade_basis,'indicative');
+  assert.equal(result.grade_basis,null);
+  assert.equal(result.grade,null);
 });
 test('problem reports allow only public source context, including multipart references',()=>{
   const q={question_id:'q',paper_id:'p',question_number:2,part_label:'(b)(i)',qualification_code:'9MA0',answer:'private',email:'private',session_id:'private',marks_awarded:1};

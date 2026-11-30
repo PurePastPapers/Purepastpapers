@@ -14,6 +14,7 @@ import { addSubjectButton, addSubjectTile, loadStudent, subjectCard, subjectSumm
 import { confirmDialog, fmtPercent } from '../ui.js';
 import { links } from '../../core/links.js';
 import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
+import { siteFeedback, wireSiteFeedback } from '../site-feedback.js';
 
 const SESSION_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Question' };
 
@@ -129,12 +130,14 @@ export async function mount(element, context) {
           <h2 id="later-title">Coming later</h2>
           <div class="soon-list">
             ${SOON.filter((item) => !FEATURES[item.feature]?.enabled).map((item) => html`<a class="tag tag--soon" href="${item.href}">${item.label}</a>`)}
-            <a class="tag" href="${links.subjects()}">+ Add a subject</a>
           </div>
         </section>
       </div>
 
-      ${boardWaitlist({ source: 'dashboard', title: 'Need another exam board?', email: user.is_demo ? '' : user.email, compact: true })}`,
+      <div class="dash-forms">
+        ${boardWaitlist({ source: 'dashboard', title: 'Need another exam board?', email: user.is_demo ? '' : user.email, compact: true })}
+        ${siteFeedback({ source: 'dashboard', email: user.is_demo ? '' : user.email, compact: true })}
+      </div>`,
   );
 
   on(element, 'click', '[data-hide-notice]', async () => {
@@ -153,9 +156,11 @@ export async function mount(element, context) {
     context.refresh();
   });
   const stopWaitlist = wireBoardWaitlist(element);
+  const stopFeedback = wireSiteFeedback(element);
   const stopPicker = wireColourPicker(element);
   return () => {
     stopWaitlist();
+    stopFeedback();
     stopPicker?.();
   };
 }

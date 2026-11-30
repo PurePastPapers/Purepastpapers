@@ -9,7 +9,7 @@ import { gradesIn, latestByQuestion, masteryByNode, paperHistory, ragFor, target
 import { countByNode, filterQuestions, foreignSpecPoints, unlockSuggestions } from '../../engine/filter-engine.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
-import { gradeLabel } from '../grade-label.js';
+import { gradeLabel, hasBoardGrade } from '../grade-label.js';
 import { icon } from '../icons.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
@@ -200,15 +200,15 @@ export async function mount(element, context) {
     const target = targetGrade(subject);
     const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
     const at = grades.indexOf(target);
-    const recent = paperHistory(progress.paper_attempts, { subjectId }).filter((attempt) => attempt.grade).slice(0, 5);
+    const recent = paperHistory(progress.paper_attempts, { subjectId }).filter(hasBoardGrade).slice(0, 5);
     return html`<section class="card ruled tilt-2">
       <i class="tape tape--r" aria-hidden="true"></i>
       <h2 class="card__title">Your target</h2>
       <div class="target" style="margin:12px 0 14px">
         <span class="target__grade">${target || '–'}</span>
-        <span class="small muted">${target ? 'Papers are rated against it.' : 'No target grade yet. Set one to see how your papers compare.'}<br /><button type="button" class="linkbtn" data-settings-edit>${target ? 'Change target' : 'Set a target'}</button></span>
+        <span class="small muted">${target && recent.length ? 'Your board-backed results can be compared with this target.' : ''}<br /><button type="button" class="linkbtn" data-settings-edit>${target ? 'Change target' : 'Set a target'}</button></span>
       </div>
-      ${target
+      ${target && recent.length
         ? html`<p class="label">How papers are rated</p>
             <ul class="band-key">
               <li><span class="band" data-band="exceeding">Exceeding target</span>${at > 0 ? grades.slice(0, at).join(', ') : '—'}</li>

@@ -19,7 +19,7 @@ import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { extraTimeControl } from '../extra-time.js';
 import { boundaryMarks, paperGrade } from '../../engine/grades.js';
-import { gradeLabel } from '../grade-label.js';
+import { gradeLabel, hasBoardGrade } from '../grade-label.js';
 import { paperDisplayTitle } from '../paper-title.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
 import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
@@ -51,9 +51,8 @@ export async function mount(element, context) {
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
   const target = targetGrade(subject);
-  const boundaryView = boundaryMarks(paper, subject);
+  const boundaryView = boundaryMarks(paper, subject, { boardOnly: true });
   const bounds = boundaryView.rows;
-  const officialBounds = ['board', 'board_notional'].includes(boundaryView.basis);
   const SHOW_FIRST = 7;
   let showAll = false;
 
@@ -65,7 +64,7 @@ export async function mount(element, context) {
       ${attempts.length
         ? html`<ul class="attempt-list">
               ${attempts.map((attempt, index) => {
-                const showGrade = attempt.grade && (subject.grade_policy !== 'raw_marks_only' || paper.grade_boundaries?.length);
+                const showGrade = hasBoardGrade(attempt);
                 const band = target && showGrade ? targetBand(attempt.grade, target, subject.grade_scheme) : null;
                 const session = attempt.session_id && api.getSession(attempt.session_id);
                 return html`<li>
@@ -80,7 +79,7 @@ export async function mount(element, context) {
                 </li>`;
               })}
             </ul>
-            <p class="small muted">Each saved grade keeps its original basis. Notional component grades describe this component, not the overall qualification.</p>`
+`
         : html`<div class="empty-doodle">${doodle('blankPaper')}<div>
               <p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>
               <p class="hand empty-doodle__note">your first go will show up here</p>
@@ -172,12 +171,12 @@ export async function mount(element, context) {
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
                       : ''}`}
           ${bounds.length && !paper.resources_only
-              ? html`<p class="field__label" style="margin-top:20px">${boundaryView.notional ? 'Board-published notional component boundaries' : officialBounds ? 'Board-published component boundaries' : boundaryView.basis === 'legacy_percentage' ? 'Legacy percentage boundaries' : 'Indicative grade boundaries'}</p>
+              ? html`<p class="field__label" style="margin-top:20px">${boundaryView.notional ? 'Board-published notional component boundaries' : 'Board-published component boundaries'}</p>
                   <div class="boundaries">
                     ${bounds.map(({grade, raw_mark}) => html`<span>${grade}<b>${raw_mark}</b></span>`)}
                   </div>
                   <p class="small muted" style="margin-top:8px">
-                    Out of ${paper.total_marks}. ${boundaryView.notional ? 'Published by the board for this component; not an overall qualification grade.' : officialBounds ? 'Published by the board for this exact component and series.' : boundaryView.basis === 'legacy_percentage' ? 'Converted from older percentage rows; source provenance is not verified.' : 'Typical boundaries for the level; indicative only.'}
+                    Out of ${paper.total_marks}. ${'Published by the board for this component and series.'}
                     ${boundaryView.source?.url && isSafeUrl(boundaryView.source.url) ? html`<a href="${boundaryView.source.url}" target="_blank" rel="noopener">Boundary source</a>` : ''}
                   </p>`
               : ''}
@@ -373,7 +372,7 @@ export async function mount(element, context) {
       title: paper.title,
       session_kind: 'logged',
       ...(() => {
-        const result = paperGrade({ paper, subject, awarded: entry.marks, max: paper.total_marks, fullPaper: true });
+        const result = paperGrade({ paper, subject, awarded: entry.marks, max: paper.total_marks, fullPaper: true, boardOnly: true });
         return { grade: result.grade, grade_basis: result.basis, grade_source: result.source, grade_notional: result.notional };
       })(),
     });
