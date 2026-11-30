@@ -12,6 +12,8 @@ PPP stands for PurePastPapers.com. Shared branding lives in `js/config/app.confi
 
 **Reuse this workflow for another subject:** [Subject question-bank agent prompt](docs/prompts/SUBJECT-QUESTION-BANK-AGENT.md).
 
+**Teacher terminal (planned, not built):** [plan and owner decisions](docs/TEACHER-TERMINAL-PLAN.md). Read before any teacher, class or homework work.
+
 **Start here for future agents:** [Curriculum and question tagging](docs/curriculum-and-question-tagging.md), with links to the Phase 1 and import plans.
 
 See the [latest browser audit](docs/browser-audit-2026-11-14.md) for verified behavior, regression commands and remaining gaps.
