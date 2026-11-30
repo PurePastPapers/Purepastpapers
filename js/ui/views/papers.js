@@ -8,6 +8,7 @@ import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { paperSummaries, ragFor } from '../../engine/analytics.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
 import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
@@ -33,7 +34,7 @@ export async function mount(element, context) {
   const { progress, bundles } = student;
   const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
   const requestedBundle = bundles.get(requested);
-  const bundle = requestedBundle?.subject.has_written_exam
+  const bundle = requestedBundle
     ? requestedBundle
     : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
   const pageTitle = paperType === 'real_past_paper' ? 'Past papers' : typeInfo.plural;
@@ -54,6 +55,10 @@ export async function mount(element, context) {
   }
 
   const { subject } = bundle;
+  if (subject.has_written_exam === false) {
+    setHtml(element, html`${head(subject.subject)}${questionAvailabilityNotice(bundle, 'no-written')}`);
+    return;
+  }
   const isEnrolled = enrolled.includes(bundle);
   const visibleSubjects = isEnrolled ? enrolled : [...enrolled, bundle];
   if (isEnrolled && progress.preferences.lastSubject !== subject.subject_id) api.setPreference('lastSubject', subject.subject_id);

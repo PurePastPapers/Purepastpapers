@@ -16,6 +16,7 @@ import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
 import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
+import { paperDisplayTitle } from '../paper-title.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
 import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
 import { startSingle } from '../student.js';
@@ -75,7 +76,7 @@ export async function mount(element, context) {
                 </li>`;
               })}
             </ul>
-            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : subject.grade_policy === 'raw_marks_only' ? 'This paper is tracked by raw marks.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
+            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : subject.grade_policy === 'raw_marks_only' ? 'This qualification’s available sample papers are tracked by raw marks; grade boundaries are not available.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
         : html`<div class="empty-doodle">${doodle('blankPaper')}<div>
               <p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>
               <p class="hand empty-doodle__note">your first go will show up here</p>
@@ -128,7 +129,7 @@ export async function mount(element, context) {
           { label: subject.subject, href: links.papers(subject.subject_id, paper.paper_type, progress.enrolled_subjects.includes(subject.subject_id) ? null : paper.tier) },
           ...(paper.year ? [{ label: `${paper.series} ${paper.year}` }] : []),
         ],
-        title: paper.title.replace(paper.year ? `${paper.series} ${paper.year} ` : '', ''),
+        title: paperDisplayTitle(paper),
         actions: openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
@@ -182,7 +183,7 @@ export async function mount(element, context) {
                 ? html`<p class="muted">This paper is here question by question, with its mark scheme.</p>`
                 : html`${paper.resources_only ? '' : html`<p class="muted">
                       Open ${subject.board}’s past papers page and look for the <strong>${paper.series} ${paper.year}</strong> series,
-                      <strong>${paper.title.replace(`${paper.series} ${paper.year} `, '')}</strong>.
+                      <strong>${paperDisplayTitle(paper)}</strong>.
                     </p>`}
                     ${paper.official_source_url
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
@@ -325,7 +326,7 @@ export async function mount(element, context) {
     const entry = await openModal({
       title: 'Log a score',
       body: html`<div class="stack">
-        <p class="muted">${api.isSignedIn() ? 'Already sat this paper on paper? Record your mark to add it to your Data Hub.' : 'Already sat this paper on paper? Record your mark temporarily, then create a free account to save it in this browser.'}</p>
+        <p class="muted">${api.isSignedIn() ? 'Already sat this paper on paper? Record your mark to add it to your Data Hub.' : 'Already sat this paper on paper? Record your mark temporarily, then create a free account to save it across your devices.'}</p>
         <label class="field">
           <span class="field__label">Marks out of ${paper.total_marks}</span>
           <input class="input" type="number" name="marks" min="0" max="${paper.total_marks}" step="1" inputmode="numeric" required />

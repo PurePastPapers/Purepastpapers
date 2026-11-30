@@ -42,3 +42,59 @@ test('date shortcuts use London calendar days across daylight saving', () => {
   assert.deepEqual(studyRange(7, midnightInLondon), { from: '2026-06-25', to: '2026-07-01' });
   assert.deepEqual(studyRange('month', midnightInLondon), { from: '2026-07-01', to: '2026-07-01' });
 });
+
+test('spec points, lost marks and last-practised dates follow the latest-mark rules', async () => {
+  const { lastPractised, lostMarks, questionLookup, specPointScores } = await import('../js/engine/study-summary.js');
+  const index = createSpecIndex();
+  index.add({ subject_id: 'S', sections: [{ id: 'sec', title: 'Algebra and number', topics: [
+    { id: 'T', code: '2', title: 'Algebra', points: [{ id: 'P1', code: '2.1', title: 'Indices' }, { id: 'P2', code: '2.2', title: 'Surds' }] },
+  ] }] });
+  const questions = questionLookup([{ questionsById: new Map([
+    ['q1', { primary_spec_points: ['P1'] }],
+    ['q2', { primary_spec_points: ['P1', 'P2'] }],
+    ['q3', { primary_spec_points: ['P2'] }],
+  ]) }]);
+  const row = (question_id, awarded, max, at) => ({
+    question_id, subject_id: 'S', timestamp: at, activity_at: at, in_activity_period: true, in_mark_period: true,
+    marks_awarded: awarded, max_marks: max,
+  });
+  const latest = activitySummary([
+    row('q1', 0, 4, '2026-11-01T10:00:00Z'), row('q1', 4, 4, '2026-11-20T10:00:00Z'),
+    row('q2', 1, 3, '2026-11-10T10:00:00Z'), row('q3', 0, 2, '2026-11-15T10:00:00Z'),
+  ]).latest;
+
+  assert.deepEqual(specPointScores(latest, questions, index).map(p => [p.id, p.count, p.awarded, p.max, p.dropped, p.subject_id]),
+    [['P2', 2, 1, 5, 4, 'S'], ['P1', 2, 5, 7, 2, 'S']]);
+  // q1 was retaken to full marks, so only q2 and q3 remain; equal drops list the newer mark first.
+  assert.deepEqual(lostMarks(latest).map(r => [r.question_id, r.dropped]), [['q3', 2], ['q2', 2]]);
+
+  const last = lastPractised([
+    row('q1', 4, 4, '2026-11-20T10:00:00Z'), row('q3', 0, 2, '2026-11-15T10:00:00Z'),
+    { question_id: 'q2', activity_at: '2026-11-25T09:00:00Z', waiting: true },
+    { question_id: 'unknown', activity_at: '2026-11-28T09:00:00Z' },
+  ], questions, index);
+  assert.equal(last.get('P1'), '2026-11-25T09:00:00.000Z');
+  assert.equal(last.get('P2'), '2026-11-25T09:00:00.000Z');
+  assert.equal(last.get('T'), '2026-11-25T09:00:00.000Z');
+  assert.equal(last.get('sec'), '2026-11-25T09:00:00.000Z');
+  assert.equal(last.size, 4);
+});
+
+test('summary text includes every row, keeps one line per row and says when a table is empty', async () => {
+  const { summaryText } = await import('../js/engine/study-summary.js');
+  const rows = Array.from({ length: 45 }, (_, i) => [`Q${i + 1}`, 'Maths | GCSE', `${i}/4`]);
+  const text = summaryText({
+    lines: ['# Summary'],
+    tables: [
+      { title: 'Attempts', headers: ['Question', 'Subject', 'Marks'], rows, empty: 'None.' },
+      { title: 'Papers', headers: ['Paper'], rows: [], empty: 'No papers in this period.' },
+      { title: 'One', headers: ['A'], rows: [['line\nbreak', null]], empty: '' },
+    ],
+    footer: ['## Flashcards', 'Due: 3.'],
+  });
+  assert.match(text, /## Attempts \(45 rows\)\nQuestion \| Subject \| Marks\nQ1 \| Maths \/ GCSE \| 0\/4\n/);
+  assert.match(text, /\nQ45 \| Maths \/ GCSE \| 44\/4\n/);
+  assert.match(text, /## Papers \(0 rows\)\nNo papers in this period\.\n/);
+  assert.match(text, /## One \(1 row\)\nA\nline break \| —\n/);
+  assert.ok(text.endsWith('## Flashcards\nDue: 3.\n'));
+});

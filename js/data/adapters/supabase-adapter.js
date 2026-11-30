@@ -1,7 +1,8 @@
 // Supabase Auth + a row-level-security protected user_progress document.
-// The app is a static site with no bundler, so supabase-js is loaded from esm.sh on demand.
+// The app is a static site with no bundler; the pinned browser SDK is self-hosted.
 import { APP, LIMITS } from '../../config/app.config.js';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../../config/supabase.config.js';
+import { PRIVACY_POLICY_VERSION } from '../../config/privacy.config.js';
 import { deleteInkOwnerData } from '../ink.js';
 
 import { adoptGuestInk } from '../ink.js';
@@ -18,7 +19,7 @@ export async function getClient() {
     throw new Error('Cloud accounts are not configured yet.');
   }
   clientPromise ??= (async () => {
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2?bundle');
+    const { createClient } = await import('../../vendor/supabase/supabase-js-2.119.2.mjs');
     return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true },
     });
@@ -31,10 +32,38 @@ function publicUser(user) {
   return {
     user_id: user.id,
     email: user.email || '',
-    display_name: String(user.user_metadata?.display_name || user.email?.split('@')[0] || 'Student'),
+    // display_name is what the student chose here; a Google sign-in supplies full_name / name.
+    display_name: String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student'),
     created_at: user.created_at || new Date().toISOString(),
     is_demo: false,
+    // False only for an account that has never had an email + password identity (a Google-only
+    // account). When Supabase omits the identities list, assume a password exists.
+    has_password: Array.isArray(user.identities) ? user.identities.some((identity) => identity.provider === 'email') : true,
+    // The policy version ticked on the email sign-up form, recorded once the account is confirmed.
+    privacy_signup_version: user.user_metadata?.privacy_version || null,
   };
+}
+
+/** Saves that the signed-in account agreed to the current privacy policy. Repeats are ignored. */
+async function recordPrivacyAgreement(client, userId, method) {
+  const { error } = await client.from('privacy_acceptances').upsert(
+    { user_id: userId, policy_version: PRIVACY_POLICY_VERSION, age_confirmed: true, method },
+    { onConflict: 'user_id,policy_version', ignoreDuplicates: true },
+  );
+  if (error) throw new Error(`Could not save that you agreed to the privacy policy: ${error.message}`);
+}
+
+// A Google sign-in leaves the site and comes back to auth-callback.html. This marker (same tab,
+// same origin) lets the callback tell it from an email link and remembers where to go next.
+const oauthKey = `${namespace}:oauth-return`;
+function readOAuthReturn() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(oauthKey) || 'null');
+    return saved && Date.now() - Number(saved.at) < 15 * 60 * 1000 ? saved : null;
+  } catch { return null; }
+}
+function clearOAuthReturn() {
+  try { sessionStorage.removeItem(oauthKey); } catch {}
 }
 
 /**
@@ -96,6 +125,12 @@ function clearRecoverySession() {
   try { sessionStorage.removeItem(recoverySessionKey); } catch {}
 }
 
+function isNewAccount(user) {
+  const created = Date.parse(user.created_at);
+  const last = Date.parse(user.last_sign_in_at);
+  return Number.isFinite(created) && Number.isFinite(last) && Math.abs(last - created) < 60 * 1000;
+}
+
 function callbackUrl() {
   // Keep the callback on the same origin so its staged signup snapshot is available.
   // Apex, www, and localhost callback URLs are each allow-listed in Supabase.
@@ -129,6 +164,22 @@ async function restorePendingSignup(email, userId) {
 
   let pending;
   try { pending = JSON.parse(raw); } catch { return null; }
+  return importPending(pending, userId, () => { try { localStorage.removeItem(key); } catch {} });
+}
+
+/** Guest work staged in this tab before leaving for Google (sessionStorage, so it never reaches another tab or learner). */
+const oauthGuestKey = `${namespace}:oauth-guest`;
+function readOAuthGuest() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(oauthGuestKey) || 'null');
+    return saved && Date.now() - Number(saved.at) < 15 * 60 * 1000 ? saved : null;
+  } catch { return null; }
+}
+function clearOAuthGuest() {
+  try { sessionStorage.removeItem(oauthGuestKey); } catch {}
+}
+
+async function importPending(pending, userId, onImported = () => {}) {
   const guestProgress = pending?.progress || pending;
 
   // A different device can save between checking for progress and restoring it.
@@ -142,7 +193,7 @@ async function restorePendingSignup(email, userId) {
   if (inserted?.length) {
     copyGuestPracticeDrafts(userId);
     await adoptGuestInk(userId, pending?.inkReferences).catch(() => {});
-    try { localStorage.removeItem(key); } catch {}
+    onImported();
     return { imported: true, nextRoute: pending?.nextRoute || null };
   }
 
@@ -173,7 +224,7 @@ export const supabaseAdapter = {
       email: address,
       password,
       options: {
-        data: { display_name: String(displayName || '').trim() },
+        data: { display_name: String(displayName || '').trim(), privacy_version: PRIVACY_POLICY_VERSION, privacy_age_confirmed: true },
         emailRedirectTo: callbackUrl(),
       },
     });
@@ -255,6 +306,33 @@ export const supabaseAdapter = {
     const { data, error } = await client.auth.signInWithPassword({ email: validEmail(email), password });
     if (error) throw friendlyAuthError(error);
     return publicUser(data.user);
+  },
+
+  /** Sends the browser to Google. `next` is a local route to open afterwards. Never returns normally. */
+  async signInWithGoogle({ next = null, guest = null, privacyAgreed = false } = {}) {
+    const client = await getClient();
+    const privacy = privacyAgreed ? PRIVACY_POLICY_VERSION : null;
+    try { sessionStorage.setItem(oauthKey, JSON.stringify({ next: next && next.startsWith('/') && !next.startsWith('//') ? next : null, privacy, at: Date.now() })); } catch {}
+    clearOAuthGuest();
+    if (guest?.progress) {
+      try { sessionStorage.setItem(oauthGuestKey, JSON.stringify({ ...guest, at: Date.now() })); } catch { /* too large or blocked: sign-in still works */ }
+    }
+    const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: callbackUrl() } });
+    if (error) {
+      clearOAuthReturn();
+      clearOAuthGuest();
+      throw friendlyAuthError(error);
+    }
+  },
+
+  /** True when this page load is the return from a Google sign-in started in this tab. */
+  isOAuthReturn() {
+    return Boolean(readOAuthReturn());
+  },
+
+  discardOAuthReturn() {
+    clearOAuthReturn();
+    clearOAuthGuest();
   },
 
   async signOut() {
@@ -347,6 +425,19 @@ export const supabaseAdapter = {
     }
   },
 
+  /** The privacy policy versions the signed-in account has agreed to. */
+  async privacyAgreements() {
+    const client = await getClient();
+    const { data, error } = await client.from('privacy_acceptances').select('policy_version');
+    if (error) throw new Error(`Could not check your privacy agreement: ${error.message}`);
+    return (data || []).map((row) => row.policy_version);
+  },
+
+  /** `method` is 'signup', 'google' or 'prompt' (the sign-in question). */
+  async recordPrivacyAgreement(userId, method) {
+    return recordPrivacyAgreement(await getClient(), userId, method);
+  },
+
   /** Whether the signed-in account is listed in public.site_owners (checked by row-level security). */
   async isSiteOwner() {
     const client = await getClient();
@@ -370,14 +461,16 @@ export const supabaseAdapter = {
     return this.updateProgress(userId, remote => replace ? snapshot : retainOfflineProgress(snapshot, remote));
   },
 
-  /** Compare-and-swap the account's progress, preserving other devices' offline attempt commits. */
+  /** Compare-and-swap one owner document; rerun the caller's merge on contention. */
   updateProgress(userId, update) {
     const save = writeQueue.catch(() => {}).then(async () => {
       const client = await getClient();
       for (let retry = 0; retry < 6; retry += 1) {
+        await requireInkOwner(client, userId);
         const { data: row, error: readError } = await client.from('user_progress')
           .select('progress,updated_at').eq('user_id', userId).maybeSingle();
         if (readError) throw new Error(`Could not read your saved progress: ${readError.message}`);
+        await requireInkOwner(client, userId);
         const document = update(row?.progress ?? null);
         const stamp = new Date(Math.max(Date.now(), Date.parse(row?.updated_at || 0) + (row ? 1 : 0))).toISOString();
         const changes = { progress: document, updated_at: stamp };
@@ -420,7 +513,24 @@ export const supabaseAdapter = {
     const { data, error } = await client.auth.getSession();
     if (error) throw new Error(error.message);
     if (!data.session?.user) throw new Error('This link is invalid or has expired. Return to the site and try again.');
-    const pendingSignup = recovery ? null : await applyPendingSignup(data.session);
+    const oauth = recovery ? null : readOAuthReturn();
+    clearOAuthReturn();
+    const oauthGuest = oauth ? readOAuthGuest() : null;
+    clearOAuthGuest();
+    // The student ticked the privacy agreement before pressing Continue with Google.
+    // Record it before anything is saved to the account. Without it, the site asks first.
+    // An email sign-up ticked it on the form, which is kept with the account until confirmed.
+    const agreedBy = oauth?.privacy === PRIVACY_POLICY_VERSION ? 'google'
+      : !recovery && data.session.user.user_metadata?.privacy_version === PRIVACY_POLICY_VERSION ? 'signup' : null;
+    if (agreedBy) await recordPrivacyAgreement(client, data.session.user.id, agreedBy).catch((recordError) => console.warn(recordError));
+    let pendingSignup = recovery ? null : await applyPendingSignup(data.session);
+    // A first Google sign-in keeps the guest work from before the redirect. Only a brand-new
+    // account takes it, and only while it has no saved progress yet (the insert skips an existing
+    // row), so a returning learner never inherits what someone else did as a guest in this tab.
+    if (!pendingSignup?.imported && oauthGuest && agreedBy === 'google' && isNewAccount(data.session.user)) {
+      const imported = await importPending(oauthGuest, data.session.user.id).catch(() => null);
+      if (imported?.imported) pendingSignup = { ...imported, nextRoute: pendingSignup?.nextRoute || null };
+    }
     if (recovery) {
       try { sessionStorage.setItem(recoverySessionKey, JSON.stringify({ userId: data.session.user.id, at: Date.now() })); } catch {}
     } else {
@@ -429,7 +539,8 @@ export const supabaseAdapter = {
     return {
       user: publicUser(data.session.user),
       importedGuestProgress: Boolean(pendingSignup?.imported),
-      nextRoute: pendingSignup?.nextRoute || null,
+      // A first Google sign-in is a new account (welcome tour); a returning one opens the dashboard.
+      nextRoute: pendingSignup?.nextRoute || (oauth ? oauth.next || (isNewAccount(data.session.user) ? '/subjects?welcome=1' : '/') : null),
       recovery,
     };
   },

@@ -3,17 +3,19 @@ import { $, html, on, raw, setHtml } from '../../core/dom.js';
 import { confirmDialog, openModal, toast } from '../ui.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';
 import { icon } from '../icons.js';
+import { pppMark } from '../logo.js';
 import { cloudAccountId, getProgress, learnedSet, setPreference } from '../../data/api.js';
 import { ensureSpec, getSubject, specIndex } from '../../data/content-repository.js';
 import { subjectColour } from '../subject-colours.js';
-import { catalogueScreen, homePage, setPage } from './flashcards-pages.js?v=own-sets-1';
-import * as own from './flashcards-own.js?v=own-sets-1';
+import { catalogueScreen, homePage, setPage } from './flashcards-pages.js?v=own-sets-ppp-1';
+import * as own from './flashcards-own.js?v=own-sets-ppp-1';
 import {
   cardsPerPoint, countInPlay, createTagMapper, describeSets, generalCount, inPlay, progressPerPoint, requestSignature, selectionRequest,
 } from '../../flashcards/spec-map.js?v=flashcard-progress-1';
 
 const plural = (n, singular, pluralForm = `${singular}s`) => `${n} ${n === 1 ? singular : pluralForm}`;
 const dateLabel = (value) => value ? new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const FOCUS_KEY = 'ppp:flashcard-focus';
 const tagList = (tags) => Array.isArray(tags) ? tags : [];
 const specOrder = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 const specLabel = (tag) => tag.replace(/^(?:PPP::)?Spec::/i, '')
@@ -140,6 +142,7 @@ export function mount(element, context) {
   let addingCatalogue = null;
   let queueTimer = null;
   let study = null;
+  let focusMode = (() => { try { return localStorage.getItem(FOCUS_KEY) === '1'; } catch { return false; } })();
   const activeReviews = new Map();
   let importState = null;
   let importSource = 'anki';
@@ -278,7 +281,12 @@ export function mount(element, context) {
     if (!specSetRequests.has(deck.id)) {
       const request = (async () => {
         const subjectId = deckSubjectId(deck);
-        if (subjectId) await ensureSpec(subjectId).catch(() => null);
+        // Without the subject's spec map every card would look like an exam skills card, and
+        // applying that would change which cards are in play. Fail instead: nothing is cached,
+        // the saved selection on the server is left alone, and the next visit tries again.
+        if (deck.catalogue_id && !subjectId) throw new Error('This set’s subject could not be loaded.');
+        if (subjectId) await ensureSpec(subjectId);
+        if (subjectId && !mapperFor(subjectId)) throw new Error('This set’s spec points could not be loaded.');
         const mapper = mapperFor(subjectId) || (() => []);
         const sets = describeSets(await flashcards.listDeckSpecSets(deck.id), mapper);
         specSets.set(deck.id, sets);
@@ -332,6 +340,7 @@ export function mount(element, context) {
   async function syncSelection(deck, { force = false } = {}) {
     const sets = await loadSpecSets(deck);
     const choice = choiceFor(deck);
+    if (choice.mode === 'learnt') learnedSet(); // throws if progress is unreadable: never apply "nothing learnt" by accident
     const mapper = mapperFor(deckSubjectId(deck)) || (() => []);
     const request = selectionRequest(sets, mapper, choice, pickerFor(choice));
     const key = `ppp.flashcards.applied.${mountOwner}.${deck.id}`;
@@ -723,9 +732,10 @@ export function mount(element, context) {
     const deck = activeDeck();
     const subject = subjectFor(deck);
     const label = deck?.catalogue_id
-      ? html`<span class="fc-stamp" aria-hidden="true">P</span><span><b>${subject?.name || 'PurePastPapers'}</b> · ${entryFor(deck)?.deck_type || study.deckTitle}</span>`
+      ? html`<span class="fc-stamp" aria-hidden="true">${pppMark()}</span><span><b>${subject?.name || 'PurePastPapers'}</b> · ${entryFor(deck)?.deck_type || study.deckTitle}</span>`
       : html`${subject ? html`<span class="fc-dot" aria-hidden="true"></span>` : ''}<span><b>${study.deckTitle}</b>${subject ? ` · ${subject.name}` : ''}</span>`;
-    return html`<div class="fc-studytop"><button class="linkbtn" data-action="exit-study">← Back to the set</button>
+    return html`<div class="fc-studytop"><span class="fc-studynav"><button class="linkbtn fc-studyback" data-action="exit-study">← Back to the set</button>
+          <button type="button" class="btn btn--sm fc-focusbtn" data-action="focus-mode" aria-pressed="${focusMode ? 'true' : 'false'}">${icon(focusMode ? 'x' : 'eye', { size: 14 })} ${focusMode ? 'Exit focus' : 'Focus mode'}</button></span>
         <div class="fc-studyset ${deck?.catalogue_id ? '' : 'fc-studyset--own'}" style="--sc:${subject?.colour || 'var(--surface)'}">${label}${study.topic ? html`<span class="small"> · ${study.topic.split('::').join(' › ')}</span>` : ''}</div>
         <span class="muted small flashcards__study-progress" data-study-progress></span></div>
       <div class="fc-studymeter" style="--sc:${subject?.colour || 'var(--ink)'}" aria-hidden="true"><i data-study-meter></i></div>
@@ -877,6 +887,23 @@ export function mount(element, context) {
     return homePage(pagesModel());
   }
 
+  // Focus mode: the study screen without the site header, footer, set label or background grid.
+  // Remembered on this device, so the next study session opens the same way.
+  function applyFocus() {
+    document.documentElement.classList.toggle('fc-focus', !disposed && view === 'study' && focusMode);
+  }
+
+  function setFocusMode(on) {
+    focusMode = on;
+    try { localStorage.setItem(FOCUS_KEY, on ? '1' : '0'); } catch { /* private mode: just this visit */ }
+    const button = $('[data-action="focus-mode"]', element);
+    if (button) {
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      setHtml(button, html`${icon(on ? 'x' : 'eye', { size: 14 })} ${on ? 'Exit focus' : 'Focus mode'}`);
+    }
+    applyFocus();
+  }
+
   function draw() {
     if (disposed) return;
     clearTimeout(queueTimer);
@@ -887,6 +914,7 @@ export function mount(element, context) {
     setHtml(element, html`<div class="${siteLook ? 'fc' : view === 'study' ? 'flashcards flashcards--site' : 'flashcards'}" data-view="${view}">${page}</div>`);
     for (const box of element.querySelectorAll('[data-part]')) box.indeterminate = true;
     releaseDetachedMedia();
+    applyFocus();
   }
 
   /** Make your own set. Resolves with the new set and how the student wants to add cards. */
@@ -1344,6 +1372,7 @@ export function mount(element, context) {
     for (const menu of element.querySelectorAll('details.fc-menu[open]')) menu.open = false;
     if (action === 'show-answer') { showAnswer(); return; }
     if (action === 'grade') { rateStudy(Number(button.dataset.grade)); return; }
+    if (action === 'focus-mode') { setFocusMode(!focusMode); return; }
     if (action === 'exit-study') {
       study = null;
       if (activeDeck()?.catalogue_id) void openSet(selectedDeck);
@@ -1661,10 +1690,11 @@ export function mount(element, context) {
   const offImportChange = on(element, 'change', '[data-import-form] input, [data-import-form] textarea, [data-import-form] select', clearImportPreview);
   const offSubmit = on(element, 'submit', '[data-import-form]', (event, form) => { event.preventDefault(); void previewImport(form); });
   const onKey = (event) => {
+    if (event.key === 'Escape' && view === 'study' && focusMode && !event.defaultPrevented && !document.querySelector('dialog[open]')) { setFocusMode(false); return; }
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || view !== 'study' || !study?.card) return;
     if (event.target !== document.body && !element.contains(event.target)) return;
     if (event.target.closest?.('input, textarea, select, [contenteditable], audio, video')) return;
-    if (!study.shown && event.code === 'Space' && !event.target.closest?.('button:not([data-action="show-answer"]), a')) { event.preventDefault(); showAnswer(); }
+    if (!study.shown && event.code === 'Space' && !event.target.closest?.('button:not([data-action="show-answer"]):not([data-action="focus-mode"]), a')) { event.preventDefault(); showAnswer(); }
     else if (study.shown && ['1', '2', '3', '4'].includes(event.key)) { event.preventDefault(); rateStudy(Number(event.key)); }
   };
   document.addEventListener('keydown', onKey);
@@ -1678,6 +1708,7 @@ export function mount(element, context) {
   });
   return () => {
     disposed = true;
+    applyFocus();
     importPreviewRequest?.abort();
     clearTimeout(queueTimer);
     clearTimeout(searchTimer);

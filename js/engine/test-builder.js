@@ -140,7 +140,10 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       fill(candidates.filter((question) => question.difficulty === level), minutes * share);
     }
   }
-  fill(candidates, minutes + tolerance - total); // top up with anything that still fits
+  // Top up with anything that still fits. Never past the target: the clock is set to the
+  // target, so a test must not hold more work than the time it gives (one question too long
+  // for the shortest setting is handled separately in buildTest, with a longer clock).
+  fill(candidates, minutes - total);
 
   const repeats = sum([...perTopic.values()], (count) => Math.max(0, count - 1));
   return { questions: chosen, score: Math.abs(minutes - total) + repeats * 0.15 + staleness * 0.2 };

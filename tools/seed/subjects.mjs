@@ -54,7 +54,7 @@ export const subjects = [
     subject_id: 'EDX_ALEVEL_FMATH_9FM0', level: 'A-Level', subject: 'Further Mathematics', board: 'Edexcel', spec_code: '9FM0',
     spec_notes: 'Core Pure 1 & 2, Further Pure/Stats/Mech/Decision', subject_category: 'STEM',
     sp_prefix: 'EDX_FMATH', id_stem: 'EDX_9FM0', extra_hard: true,
-    official_url: `${PEARSON}/edexcel-a-levels/mathematics-2017${EXAM_MATERIALS}`,
+    official_url: `${PEARSON}/edexcel-a-levels/further-mathematics-2017${EXAM_MATERIALS}`,
     catalogue: { first: 2019, pattern: 'summer', papers: [
       ['P1', 'Paper 1: Core Pure Mathematics 1', 75, 90],
       ['P2', 'Paper 2: Core Pure Mathematics 2', 75, 90],
@@ -214,10 +214,10 @@ export const subjects = [
   },
   {
     subject_id: 'OCR_L3_BUS_CTEC', level: 'Level 3', subject: 'Applied Business', board: 'OCR', spec_code: 'Cambridge Technical',
-    spec_notes: 'Cambridge Technical Extended Certificate', subject_category: 'Applied / Vocational',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3BUS', id_stem: 'OCR_CTECBUS',
     official_url: `${OCR}/cambridge-technicals/business/assessment/`,
-    catalogue_note: 'Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.',
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 for Units 1 and 2 (January and June series; earlier series are not public). Unit 3 Business decisions is optional and not sat at the school.',
   },
   {
     subject_id: 'OCR_L3_IT_AAQ', level: 'Level 3', subject: 'IT: Data Analytics', board: 'OCR', spec_code: 'H119',
@@ -241,22 +241,11 @@ export const subjects = [
     ],
   },
   {
-    subject_id: 'OCR_L3_SPORT_CTEC', level: 'Level 3', subject: 'Sport', board: 'OCR', spec_code: '05827',
-    spec_notes: 'Cambridge Technical Extended Certificate in Sport and Physical Activity', subject_category: 'Applied / Vocational',
+    subject_id: 'OCR_L3_SPORT_CTEC', level: 'Level 3', subject: 'Sport', board: 'OCR', spec_code: 'Cambridge Technical',
+    spec_notes: 'Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.', subject_category: 'Applied / Vocational',
     sp_prefix: 'OCR_L3SPORT', id_stem: 'OCR_CTECSPORT',
     official_url: `${OCR}/cambridge-technicals/sport-and-physical-activity/assessment/`,
-    catalogue_note: 'Written exams for Units 01 and 03, including official specimens. The school’s Units 02, 08 and 17 are coursework.',
-    has_catalogue: true,
-    grade_policy: 'raw_marks_only',
-    qualifications: [{code: '05827', label: 'Level 3', is_as: false}],
-    qualification_structure: {
-      school_route: {
-        qualification_code: '05827', qualification_number: '601/7094/3', guided_learning_hours: 360,
-        mandatory_external_units: ['01', '03'], mandatory_nea_units: ['02'], selected_nea_options: ['08', '17'],
-      },
-      unit_table: `${OCR}/cambridge-technicals/sport-and-physical-activity/units/`,
-      school_prospectus: 'https://www.reachfreeschool.co.uk/sixth-form-prospectus',
-    },
+    catalogue_note: 'OCR past papers from January 2021 to June 2025 and official specimen papers for Units 1 and 3.',
   },
   {
     subject_id: 'OCR_L3_APPSCI_AAQ', level: 'Level 3', subject: 'Applied Science', board: 'OCR', spec_code: 'H151',
@@ -433,6 +422,20 @@ export const subjects = [
       ['P1', 'J587/01: Physical factors affecting performance', 60, 60],
       ['P2', 'J587/02: Socio-cultural issues and sports psychology', 60, 60],
     ] },
+  },
+  {
+    subject_id: 'OCR_GCSE_SPORT_J829', level: 'GCSE', subject: 'Sport Studies (Cambridge National)', board: 'OCR', spec_code: 'J829',
+    spec_notes: 'Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework).', subject_category: 'Applied / Vocational',
+    sp_prefix: 'OCR_CNSPST', id_stem: 'OCR_J829', grade_scheme: 'cnat',
+    official_url: `${OCR}/cambridge-nationals/sport-studies-level-1-2-j829/assessment/`,
+    catalogue_note: 'OCR R184 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.',
+  },
+  {
+    subject_id: 'OCR_GCSE_SPORT_J828', level: 'GCSE', subject: 'Sport Science (Cambridge National)', board: 'OCR', spec_code: 'J828',
+    spec_notes: 'Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework).', subject_category: 'Applied / Vocational',
+    sp_prefix: 'OCR_CNSPSC', id_stem: 'OCR_J828', grade_scheme: 'cnat',
+    official_url: `${OCR}/cambridge-nationals/sport-science-level-1-2-j828/assessment/`,
+    catalogue_note: 'OCR R180 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.',
   },
   {
     subject_id: 'EDUQAS_GCSE_FOOD_C560P1', level: 'GCSE', subject: 'Food Preparation & Nutrition', board: 'WJEC Eduqas', spec_code: 'C560P1',
