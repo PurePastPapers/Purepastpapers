@@ -344,6 +344,46 @@
   max-width: 100%;
   margin: 18px 0 30px;
 }
+/* The tabs share a row with "Test me on what I got wrong", which sits in the space on the right. */
+.hub-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin: 18px 0 30px;
+}
+.hub-tabs-row .hub-tabs {
+  margin: 0;
+}
+.hub-wrong-test {
+  margin-left: auto;
+  transform: rotate(-0.6deg);
+}
+.hub-wrong-test__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+:root[data-flat] .hub-wrong-test {
+  transform: none;
+}
+@media (max-width: 720px) {
+  .hub-tabs-row {
+    row-gap: 12px;
+  }
+  .hub-wrong-test {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
 .seg__opt {
   text-decoration: none;
   display: inline-flex;

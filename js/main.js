@@ -61,7 +61,7 @@ const ROUTES = [
   { path: '/practice/exported/:paperId', load: exportedTestsView },
   { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=audit-fixes-1'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
-  { path: '/hub', load: () => import('./ui/views/hub.js?v=audit-fixes-1'), auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-wrong-test-1'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
