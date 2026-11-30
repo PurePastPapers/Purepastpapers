@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-1';
+import { aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-2';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -36,7 +36,7 @@ import { placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
-import { eligibleQualificationCodes, levelLabel, levelOf } from '../../engine/paper-identity.js';
+import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-3';
@@ -59,7 +59,6 @@ const SORTS = {
 };
 
 const PROGRESS_FILTERS = { unmarked: 'Not tried yet', answered: 'Answered, not marked', marked: 'Marked', lost: 'Lost marks', full: 'Full marks' };
-const AI_MARKING_CODES = new Set(['9MA0', '9FM0', '9BN0', '9PH0', 'H432', 'H446']);
 
 const defaults = () => ({
   mode: null,
@@ -768,10 +767,7 @@ export async function mount(element, context) {
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
   const aiEligiblePractice = (question) => {
     if (timed() || state.mode !== 'individual' || !api.cloudAccountId()) return false;
-    const sourcePaper = bundle.papersById.get(question.paper_id);
-    const codes = eligibleQualificationCodes(question, subject);
-    const resolved = codes.length ? codes : eligibleQualificationCodes(sourcePaper, subject);
-    return levelOf(question, subject) === 'A-Level' && resolved.some(code => AI_MARKING_CODES.has(code));
+    return aiMarkingCandidate(question);
   };
   const aiHasInk = (cardId, partId) => {
     const key = inkKey(activeInkResponseId(cardId, partId), partId);
@@ -2314,6 +2310,7 @@ export async function mount(element, context) {
       inkRevisions.set(valueKey, savedRecord.revision);
       state.inkSaved[valueKey] = true;
       save();
+      refreshPracticeAi(practiceAiKey(cardId, partId));
       button.textContent = 'Answer saved';
       editor?.setSaveState(cloud ? 'Saved on this device · Syncing…' : 'Saved on this device');
       toast('Handwritten answer saved on this device.', { type: 'success' });

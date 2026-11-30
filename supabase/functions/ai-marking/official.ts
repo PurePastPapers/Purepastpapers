@@ -1,15 +1,19 @@
 // Resolve published PPP packs by canonical question ID. The client supplies no
 // asset paths, assessment text, mark scheme or mark totals.
-const banks = {
-  EDX_9MA0: ['maths', '9MA0', 'EDX_ALEVEL_MATH_9MA0'],
-  EDX_9FM0: ['fmaths', '9FM0', 'EDX_ALEVEL_FMATH_9FM0'],
-  EDX_9BN0: ['biology', '9BN0', 'EDX_ALEVEL_BIOL_9BN0'],
-  EDX_9PH0: ['physics', '9PH0', 'EDX_ALEVEL_PHYS_9PH0'],
-  OCR_H432: ['chem', 'H432', 'OCR_ALEVEL_CHEM_H432'],
-  OCR_H446: ['cs', 'H446', 'OCR_ALEVEL_CS_H446'],
-} as const;
+const banks = [
+  ['EDX', 'maths', 'EDX_ALEVEL_MATH_9MA0', '9MA0', '8MA0'],
+  ['EDX', 'fmaths', 'EDX_ALEVEL_FMATH_9FM0', '9FM0', '8FM0'],
+  ['EDX', 'biology', 'EDX_ALEVEL_BIOL_9BN0', '9BN0', '8BN0'],
+  ['EDX', 'physics', 'EDX_ALEVEL_PHYS_9PH0', '9PH0', '8PH0'],
+  ['OCR', 'chem', 'OCR_ALEVEL_CHEM_H432', 'H432', 'H032'],
+  ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
+] as const;
 
-export const officialQualifications = Object.values(banks).map(([, code]) => code);
+const officialBanks = new Map<string, { slug: string; subject: string; code: string; level: 'AS' | 'A-Level' }>(banks.flatMap(([board, slug, subject, aLevel, asLevel]) => [
+  [`${board}_${aLevel}`, { slug, subject, code: aLevel, level: 'A-Level' }] as const,
+  [`${board}_${asLevel}`, { slug, subject, code: asLevel, level: 'AS' }] as const,
+]));
+export const officialQualifications = [...officialBanks.values()].map(({ code }) => code);
 
 type Reference = { role: string; name: string };
 type Question = {
@@ -52,7 +56,7 @@ export type OfficialQuestion = {
 };
 
 const site = 'https://purepastpapers.com';
-const canonicalId = /^((EDX_(?:9MA0|9FM0|9BN0|9PH0)|OCR_(?:H432|H446))_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
+const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
 
 async function publishedJson(url: string, fetcher: typeof fetch, limit: number): Promise<unknown> {
   const response = await fetcher(url, { redirect: 'error', signal: AbortSignal.timeout(6500) });
@@ -81,10 +85,12 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const match = canonicalId.exec(id);
   if (!match) return null;
   const [, paper, key] = match;
-  const [slug, code, subject] = banks[key as keyof typeof banks];
+  const bank = officialBanks.get(key);
+  if (!bank) return null;
+  const { slug, code, subject, level } = bank;
   const pack = await publishedJson(`${site}/data/packs/${slug}/${paper}.json`, fetcher, 8_000_000) as { questions?: Question[] } | null;
   const q = pack?.questions?.find(question => question.question_id === id);
-  if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== 'A-Level' || q.qualification_code !== code ||
+  if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;

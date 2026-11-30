@@ -76,10 +76,11 @@ function mockedEdge(options = {}) {
     assert.equal(body.text.format.strict, true);
     assert.equal(body.tools, undefined);
     assert.equal(JSON.stringify(body).includes('synthetic@reachfree.co.uk'), false);
-    if (options.official) {
+    if (options.official && body.text.format.name === 'practice_mark') {
       const content = body.input[0].content;
-      assert.equal(JSON.parse(content[0].text).label, 'Question 2, part (d)');
-      assert.equal(JSON.parse(content[0].text).maxMarks, 4);
+      const { label, maxMarks } = options.official;
+      assert.equal(JSON.parse(content[0].text).label, label);
+      assert.equal(JSON.parse(content[0].text).maxMarks, maxMarks);
       assert.ok(content.some(item => item.text === 'Official marking scheme'));
       assert.ok(content.filter(item => item.type === 'input_image').length >= 3);
     }
@@ -222,14 +223,14 @@ test('database pilot requires a listed tester and keeps the switch off for other
 
 test('official A-level scope includes June 2023 Statistics Q2(d) and loads the server-selected scheme', async () => {
   const answerText = 'H0 p=1/7, H1 p<1/7. X ~ B(110, 1/7). P(X≤9)=0.0383 < 0.05. There is evidence supporting Kamil’s claim.';
-  const edge = mockedEdge({ official: true, providerResponses: [mark(
+  const edge = mockedEdge({ official: { label: 'Question 2, part (d)', maxMarks: 4 }, providerResponses: [mark(
     point('1', 1, 'H0 p=1/7, H1 p<1/7'),
     point('2', 1, 'X ~ B(110, 1/7)'),
     point('3', 1, 'P(X≤9)=0.0383'),
     point('4', 1, 'There is evidence supporting Kamil’s claim.'),
   )] });
   const catalogue = await edge.send({ action: 'catalogue' });
-  assert.deepEqual(new Set(catalogue.qualifications), new Set(['9MA0', '9FM0', '9BN0', '9PH0', 'H432', 'H446']));
+  assert.deepEqual(new Set(catalogue.qualifications), new Set(['9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046']));
   const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
   assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
   const result = await edge.send({ ...stats, partId: '(d)', scheme: 'Unofficial client scheme', maxMarks: 50 });
@@ -237,4 +238,23 @@ test('official A-level scope includes June 2023 Statistics Q2(d) and loads the s
   assert.equal(result.marks, 4);
   assert.equal(result.maxMarks, 4);
   assert.equal(edge.calls.filter(({ endpoint }) => endpoint === 'responses').length, 1);
+});
+
+test('the reported AS Statistics part marks typed and handwritten answers against its official scheme', async () => {
+  const answerText = 'Daily mean wind speed; light.';
+  const scored = mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'));
+  const edge = mockedEdge({
+    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    providerResponses: [scored, { status: 'transcribed', transcript: answerText, uncertainties: [] }, scored],
+  });
+  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)' };
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 2);
+  const transcript = await edge.send({ ...stats, action: 'transcribe', image });
+  assert.equal(transcript.status, 'transcribed');
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText, image, transcriptionId: transcript.transcriptionId })).marks, 2);
+  const modelCalls = edge.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(modelCalls.length, 3);
+  assert.equal(modelCalls[1].body.input[0].content.length, 1);
+  assert.equal(modelCalls[2].body.input[0].content.at(-2).text, 'Student answer image');
+  assert.match(modelCalls[2].body.input[0].content.at(-1).image_url, /^data:image\/jpeg;base64,/);
 });
