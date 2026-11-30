@@ -12,14 +12,16 @@ const paper = 'EDX_9MA0_2025_JUNE_32';
 const speed = paper + '_Q01_U01';
 const vector = paper + '_Q04_U01';
 const selfMarked = paper + '_Q02_U01';
+const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
+const asQuestion = asPaper + '_Q03_U02';
 
-async function mockAccount(page) {
+async function mockAccount(page, paperId = paper) {
   await page.addInitScript(() => {
     localStorage.setItem('ppp:welcome-seen', '1');
     window.aiFixtureCalls = [];
   });
   await page.route('**/data/packs/index.json', route => route.fulfill({
-    json: { packs: [{ file: 'maths/' + paper + '.json', subject_id: subject }] },
+    json: { packs: [{ file: 'maths/' + paperId + '.json', subject_id: subject }] },
   }));
   await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
     contentType: 'application/javascript',
@@ -59,14 +61,17 @@ async function mockAccount(page) {
               window.aiFixtureCalls.push(body);
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
-                qualifications: ['9MA0'],
+                qualifications: ['9MA0', '8MA0'],
                 questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
               if (paying) throw Error('AI requests overlapped');
               paying = true;
               await new Promise(resolve => setTimeout(resolve, 150));
               paying = false;
-              const maxMarks = body.questionId === '${speed}' ? 2 : 3;
+              if (body.action === 'transcribe') return { data: {
+                status: 'transcribed', transcript: 'Daily mean wind speed; light.', uncertainties: [], transcriptionId: 'qa-transcript',
+              } };
+              const maxMarks = ['${speed}', '${asQuestion}'].includes(body.questionId) ? 2 : 3;
               return { data: { status: 'marked', marks: maxMarks, maxMarks, points: [] } };
             },
           },
@@ -144,6 +149,54 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     }
     assert.deepEqual(errors, []);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+
+test('AS Statistics shows AI marking and enables it immediately after saving handwriting', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
+    await mockAccount(page, asPaper);
+    await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
+    const question = page.locator(`[data-card="${asQuestion}"]`);
+    const mark = question.getByRole('button', { name: 'Mark with AI', exact: true });
+    await mark.waitFor();
+    assert.equal(await mark.isDisabled(), true);
+    await question.getByRole('button', { name: 'Write with Pencil' }).click();
+    const canvas = question.locator('.ink-editor__canvas');
+    await canvas.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      // A synthetic pen is not registered with native pointer capture.
+      element.setPointerCapture = () => {};
+      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 35], ['pointerup', 55]]) {
+        element.dispatchEvent(new PointerEvent(type, {
+          bubbles: true, pointerType: 'pen', pointerId: 10, button: 0,
+          buttons: type === 'pointerup' ? 0 : 1, pressure: 0.7,
+          clientX: bounds.left + 30 + offset, clientY: bounds.top + 25,
+        }));
+      }
+    });
+    await question.getByRole('button', { name: 'Save handwritten answer', exact: true }).click();
+    await question.getByRole('button', { name: 'Answer saved', exact: true }).waitFor();
+    assert.equal(await mark.isEnabled(), true);
+    await mark.click();
+    await question.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
+    await question.getByRole('button', { name: 'Transcribe handwriting', exact: true }).click();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await question.getByRole('button', { name: 'Score this answer', exact: true }).click();
+    await question.getByText('Suggested practice mark: 2/2 marks').waitFor();
+    const calls = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
+    assert.deepEqual(calls.map(call => [call.action, call.questionId]), [['transcribe', asQuestion], ['score', asQuestion]]);
+    assert.equal(calls[1].transcriptionId, 'qa-transcript');
   } finally {
     await browser?.close();
     server.kill();

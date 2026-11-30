@@ -9,7 +9,7 @@ import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingCoverage, aiMarkingLimits, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-1';
+import { aiMarkingCandidate, aiMarkingCoverage, aiMarkingLimits, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=stem-marking-2';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -28,7 +28,6 @@ import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
-const AI_MARKING_CODES = new Set(['9MA0', '9FM0', '9BN0', '9PH0', 'H432', 'H446']);
 
 export async function mount(element, context) {
   const session = api.getSession(context.params.sessionId);
@@ -171,10 +170,7 @@ export async function mount(element, context) {
   const aiAttempt = (question) => session.attempt_ids?.[question.question_id] || `${session.session_id}:${question.question_id}`;
   const aiEligible = (question) => {
     if (!api.cloudAccountId()) return false;
-    const sourcePaper = bundle.papersById.get(question.paper_id);
-    const codes = eligibleQualificationCodes(question, subject);
-    const resolvedCodes = codes.length ? codes : eligibleQualificationCodes(sourcePaper, subject);
-    return levelOf(question, subject) === 'A-Level' && resolvedCodes.some((code) => AI_MARKING_CODES.has(code));
+    return aiMarkingCandidate(question);
   };
   function bar({ stage, question = null, position = 0 }) {
     const running = isRunning(session);

@@ -59,13 +59,25 @@ export async function requestAiMarkingCatalogue() {
 
 export const aiMarkingLimits = Object.freeze({ maxAnswerChars: MAX_ANSWER_CHARS, maxImageBytes: MAX_IMAGE_BYTES, maxImagePixels: MAX_IMAGE_PIXELS });
 
+const STEM_MARKING_CODES = new Set([
+  '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0',
+  '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
+]);
+
+// Only try the capability check for AS and A-level STEM past-paper questions.
+export function aiMarkingCandidate(question) {
+  return (question.level === 'AS' || question.level === 'A-Level')
+    && STEM_MARKING_CODES.has(question.qualification_code)
+    && question.source_type === 'real_past_paper'
+    && question.provenance?.review_status === 'model_reviewed'
+    && Boolean(question.content?.question_image_url && question.content?.mark_scheme_image_url);
+}
+
 /** Availability advertised by the server. It independently resolves the official evidence on submission. */
 export function aiMarkingCoverage(catalogue, question) {
   if (!catalogue) return null;
   const specific = catalogue.questions.get(question.question_id);
   if (specific) return specific;
-  if (catalogue.qualifications?.has(question.qualification_code) &&
-      question.source_type === 'real_past_paper' && question.provenance?.review_status === 'model_reviewed' &&
-      question.content?.question_image_url && question.content?.mark_scheme_image_url) return { requiresAnswerImage: false };
-  return null;
+  return catalogue.qualifications?.has(question.qualification_code) && aiMarkingCandidate(question)
+    ? { requiresAnswerImage: false } : null;
 }
