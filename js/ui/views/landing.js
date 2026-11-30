@@ -2,14 +2,17 @@
 // the subjects and boards it covers, and what is coming later.
 
 import { FEATURES, PHASES } from '../../config/phases.js';
-import { html, setHtml } from '../../core/dom.js';
+import { focusSection, html, setHtml } from '../../core/dom.js';
 import { getSubjects } from '../../data/content-repository.js';
+import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { SUBJECT_SWATCHES } from '../subject-colours.js';
 import { liveBadge } from '../ui.js';
 import { openWelcome } from '../welcome.js';
+import { demoForVisit } from '../demo-subjects.js';
 import { links } from '../../core/links.js';
 import { savedWhere } from '../device.js';
+import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
 
 /** The four phases, used on the Account and coming-soon pages. */
 export function roadmap() {
@@ -24,12 +27,12 @@ export function roadmap() {
 }
 
 const FEATURE_CARDS = [
-  { icon: 'file', title: 'Official past papers', text: 'Browse available exam papers and mark schemes for your specification. Time yourself and log your mark.' },
+  { icon: 'file', doodle: 'papers', title: 'Official past papers', text: 'Browse available exam papers and mark schemes for your specification. Time yourself and log your mark.' },
   { icon: 'check', title: 'Filter by spec point', text: 'Choose the exact points you’ve covered, such as 2.1–2.6, and find questions tagged to them.' },
-  { icon: 'clock', title: 'Customisable practice', text: 'Timed mini-papers for STEM, or pick essay questions by set text and marks for humanities.' },
+  { icon: 'clock', doodle: 'practice', title: 'Customisable practice', text: 'Timed mini-papers for STEM, or pick essay questions by set text and marks for humanities.' },
   { icon: 'list', title: 'Difficulty levels', text: 'Easy, medium, hard or mixed, so practice matches where you are.' },
-  { icon: 'chart', title: 'Data Hub', text: 'With a free account, track marks, mistakes and progress on your phone, laptop and tablet.' },
-  { icon: 'target', title: 'Your subjects, your colours', text: 'Pick your subjects once, set up for your boards and specs, and give each one its own colour.' },
+  { icon: 'chart', doodle: 'hub', title: 'Data Hub', text: 'With a free account, track marks, mistakes and progress across your devices.' },
+  { icon: 'target', doodle: 'subjects', title: 'Your subjects, your colours', text: 'Pick your subjects once, set up for your boards and specs, and give each one its own colour.' },
 ];
 
 const STEPS = [
@@ -62,9 +65,12 @@ async function loadStats(subjects) {
 }
 
 export async function mount(element, context) {
-  context.setTitle('PurePastPapers');
+  context.setTitle('Past papers and practice');
   const subjects = await getSubjects();
   const stats = await loadStats(subjects);
+  if (!element.isConnected) return;
+  const demo = demoForVisit();
+  const swatch = SUBJECT_SWATCHES.find(({ id }) => id === demo.swatch);
   element.classList.add('view--landing');
   const boardOrder = Object.values(BOARD_NAMES);
   const boards = [...new Set(subjects.map((subject) => BOARD_NAMES[subject.board] || subject.board))].sort((a, b) => boardOrder.indexOf(a) - boardOrder.indexOf(b));
@@ -82,10 +88,10 @@ export async function mount(element, context) {
           <p class="lp-hero__lede">
             Find questions for the topics you’ve covered. Filter by specification point, exam board, subject, year and difficulty.
           </p>
-          <p class="lp-hero__reassurance">Browse questions and use filters for free. A free account tracks your marks, mistakes and progress ${savedWhere()}.</p>
+          <p class="lp-hero__reassurance">Browse questions and use filters for free. Create a free account to track marks, mistakes and progress ${savedWhere()}.</p>
           <div class="lp-hero__actions">
-            <a class="btn btn--primary btn--lg" href="${links.subjects({ welcome: 1 })}">Browse questions →</a>
-            <a class="btn btn--lg lp-hero__signup" href="${links.signup()}">Create a free account</a>
+            <a class="btn btn--primary btn--lg" href="${links.subjects({ browse: 1 })}">Browse questions →</a>
+            <a class="btn btn--lg lp-demo" style="--demo-colour:${swatch.hex}" href="${links.practice({ starter: 1, subject: demo.id })}">Try a ${demo.name} demo</a>
           </div>
           <p class="lp-devices">${icon('phone', { size: 18 })}<span>Start on your phone.</span>${icon('laptop', { size: 20 })}<span>Sit full papers on your laptop or tablet. Same account, same progress.</span></p>
         </div>
@@ -113,17 +119,30 @@ export async function mount(element, context) {
         </div>
       </section>
 
+      <section class="lp-section lp-video" id="video" aria-labelledby="video-title">
+        <h2 id="video-title">See why it works</h2>
+        <figure class="card lp-video__card tilt-3">
+          <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
+          <video class="lp-video__player" muted loop playsinline preload="metadata" poster="assets/promo/purepastpapers-promo-poster.jpg" aria-label="Pure Past Papers promo video, playing silently on a loop">
+            <source src="assets/promo/purepastpapers-promo.mp4" type="video/mp4" />
+            Your browser can’t play this video. <a href="assets/promo/purepastpapers-promo.mp4">Download it (8 MB)</a>.
+          </video>
+          <button type="button" class="lp-video__toggle" data-video-toggle aria-pressed="false" hidden>Pause video</button>
+        </figure>
+      </section>
+
       <section class="lp-section" id="features" aria-labelledby="features-title">
         <h2 id="features-title">What’s inside</h2>
         <p class="hand">Find the right questions and practise your way.</p>
         <div class="lp-grid">
           ${FEATURE_CARDS.map(
             (feature, index) =>
-              html`<article class="card ruled lp-feature tilt-${[1, 3, 2, 4, 3, 1][index]}">
+              html`<article class="card ruled lp-feature ${feature.doodle ? 'lp-feature--doodle' : ''} tilt-${[1, 3, 2, 4, 3, 1][index]}">
                 <i class="tape ${['tape--l', 'tape--c', 'tape--r', 'tape--c', 'tape--br', 'tape--r'][index]}" aria-hidden="true"></i>
                 <span class="ic" aria-hidden="true">${icon(feature.icon, { size: 18 })}</span>
                 <h3>${feature.title}</h3>
                 <p>${feature.text}</p>
+                ${feature.doodle ? doodle(feature.doodle, 'lp-feature__doodle') : ''}
               </article>`,
           )}
         </div>
@@ -178,6 +197,7 @@ export async function mount(element, context) {
           ${stats.catalogue_papers ? html`<div class="card tilt-2"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.catalogue_papers)}</b><span>past papers</span></div>` : ''}
           ${stats.spec_points ? html`<div class="card tilt-4"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.spec_points)}</b><span>spec points</span></div>` : ''}
         </div>
+        ${boardWaitlist({ source: 'home' })}
       </section>
 
       ${soon.length
@@ -196,7 +216,53 @@ export async function mount(element, context) {
   );
   // Arriving from a top-bar link on another page ("Features", "Subjects", "How it works").
   const section = context.query.section && document.getElementById(context.query.section);
-  if (section) requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }));
+  if (section) requestAnimationFrame(() => { section.scrollIntoView({ block: 'start' }); focusSection(section); });
+  const stopWaitlist = wireBoardWaitlist(element);
   element.querySelector('[data-open-welcome]')?.addEventListener('click', () => openWelcome({ navigate: context.navigate }));
 
+  // The promo video plays muted on a loop, with no controls, while it is on screen (it only starts
+  // downloading when the visitor scrolls to it). Browsers only allow autoplay when muted. People who
+  // ask for reduced motion, and browsers that block autoplay anyway, get normal controls instead.
+  // While it plays by itself, a small pause button is always available (WCAG 2.2.2).
+  const player = element.querySelector('.lp-video__player');
+  const toggle = element.querySelector('[data-video-toggle]');
+  let watcher = null;
+  let pausedByVisitor = false;
+  if (player) {
+    player.muted = true;
+    const withControls = () => {
+      player.controls = true;
+      player.loop = false;
+      if (toggle) toggle.hidden = true;
+    };
+    const showToggle = () => {
+      if (!toggle || player.controls) return;
+      toggle.hidden = false;
+      toggle.textContent = pausedByVisitor ? 'Play video' : 'Pause video';
+      toggle.setAttribute('aria-pressed', String(pausedByVisitor));
+    };
+    toggle?.addEventListener('click', () => {
+      pausedByVisitor = !pausedByVisitor;
+      if (pausedByVisitor) player.pause();
+      else player.play().catch(withControls);
+      showToggle();
+    });
+    const autoplay = () => player.play().then(showToggle, withControls);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      withControls();
+    } else if ('IntersectionObserver' in window) {
+      watcher = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { if (!pausedByVisitor) autoplay(); }
+        else player.pause();
+      }, { threshold: 0.35 });
+      watcher.observe(player);
+    } else {
+      autoplay();
+    }
+  }
+  return () => {
+    stopWaitlist();
+    watcher?.disconnect();
+    player?.pause();
+  };
 }

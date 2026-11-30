@@ -234,7 +234,7 @@
 .glance--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.testlist li {
+.testlist > li {
   border-bottom: 1.5px dashed var(--line-strong);
 }
 .testpreview__actions {
@@ -283,9 +283,12 @@
   .builder {
     grid-template-columns: minmax(0, 1fr);
   }
+  .builder__card,
+  .testpreview {
+    transform: none;
+  }
 }
-.testlist li {
-  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+.testlist > li {
   border-top: 0;
   padding: 8px 0;
   font-size: 15px;
@@ -340,6 +343,46 @@
   width: max-content;
   max-width: 100%;
   margin: 18px 0 30px;
+}
+/* The tabs share a row with "Test me on what I got wrong", which sits in the space on the right. */
+.hub-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin: 18px 0 30px;
+}
+.hub-tabs-row .hub-tabs {
+  margin: 0;
+}
+.hub-wrong-test {
+  margin-left: auto;
+  transform: rotate(-0.6deg);
+}
+.hub-wrong-test__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+:root[data-flat] .hub-wrong-test {
+  transform: none;
+}
+@media (max-width: 720px) {
+  .hub-tabs-row {
+    row-gap: 12px;
+  }
+  .hub-wrong-test {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
 }
 .seg__opt {
   text-decoration: none;
@@ -409,7 +452,10 @@
 }
 .target__grade {
   flex: none;
-  width: 46px;
+  min-width: 46px;
+  padding: 0 6px;
+  white-space: nowrap;
+  width: auto;
   height: 46px;
   display: grid;
   place-items: center;
@@ -927,6 +973,10 @@
   font-size: 34px;
   line-height: 1.1;
 }
+.gbtn { gap: 12px; }
+.gbtn:disabled { opacity: .7; cursor: progress; }
+.auth__or { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; color: var(--ink-2); font-size: 13px; }
+.auth__or::before, .auth__or::after { content: ''; flex: 1; border-top: 2px dashed var(--line-strong); }
 .auth__note {
   text-align: center;
   font-size: 19px;
@@ -977,6 +1027,10 @@
 .paper-layout [data-attempts] > .card {
   padding: 30px 30px 28px;
 }
+.paper-layout .btn--block {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .paper-qs .section-title {
   align-items: baseline;
   margin-bottom: 14px;
@@ -995,6 +1049,10 @@
 }
 .paper-questions__num {
   font: 400 24px/1 var(--font-display);
+}
+.paper-questions__num--part {
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 .paper-questions__text {
   font-size: 16px;
@@ -1100,6 +1158,12 @@
 @media (max-width: 900px) {
   .paper-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* A long rotated question list extends beyond the phone's page gutters. */
+  .paper-layout > .paper-qs {
+    transform: none;
   }
 }
 .paper-facts + .banner {
@@ -1899,6 +1963,9 @@
   font-size: 58px;
   line-height: 1;
 }
+.studio-lock__mark .ppp-mark {
+  width: 60px;
+}
 .studio-lock__title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -2185,14 +2252,18 @@ input[type='checkbox']:not([role='switch']):disabled {
   color: var(--warn-ink);
   font-weight: 600;
 }
-.later {
+.markfoot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 4px 12px;
+  min-height: 22px;
 }
-.later__note:empty { display: none; }
-.qgroup__foot .later { flex-basis: 100%; }
+.markfoot__saved {
+  color: var(--good-ink);
+  font-weight: 600;
+}
+.markfoot [hidden] { display: none; }
 .progress-checkpoints .checkpoint { min-width: 0; }
 .progress-checkpoints .checkpoint span { min-width: 0; overflow-wrap: anywhere; }
 
@@ -2305,3 +2376,46 @@ input[type='checkbox']:not([role='switch']):disabled {
 .attempt-full__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .attempt-full__actions { margin-left: auto; }
 .attempt-answer { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); }
+
+/* Combined Science double grades (9-9 to 1-1): 17 choices plus "Not sure yet". */
+.grade-picks--double {
+  gap: 8px;
+}
+.grade-picks--double .grade-pick span {
+  min-width: 58px;
+  height: 44px;
+  font-size: 18px;
+}
+
+/* Science switch (Combined Science): four choices stay on one row on phones. */
+@media (max-width: 560px) {
+  .science-switch .seg {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    width: 100%;
+  }
+  .science-switch .seg__opt {
+    justify-content: center;
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 15px;
+  }
+}
+
+/* Custom test length out of range (practice builder). */
+.builder .field__error {
+  margin: 8px 0 0;
+  color: var(--crit-ink);
+  font-weight: 700;
+}
+
+/* Privacy policy agreement (js/ui/privacy-gate.js) */
+.privacy-tick { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 6px; font-size: 14px; line-height: 1.45; cursor: pointer; border-radius: 10px; padding: 8px 10px; border: 2px solid transparent; }
+.privacy-tick input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.privacy-tick--needed { border-color: var(--rule-red); background: rgba(200, 90, 80, 0.06); }
+.privacy-tick__hint { margin: 0 0 12px; }
+.modal.privacy-gate { width: min(560px, calc(100vw - 28px)); overflow: visible; }
+.modal.privacy-gate::backdrop { background: rgba(30, 22, 14, 0.6); backdrop-filter: blur(2px); }
+.privacy-gate__points { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
+.privacy-gate__points li { margin-bottom: 6px; }
+.privacy-gate .modal__foot { flex-wrap: wrap; gap: 10px; }

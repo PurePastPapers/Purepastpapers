@@ -5,6 +5,10 @@
 import { $, $$, html, on, setHtml } from '../core/dom.js';
 import { icon } from './icons.js';
 
+// Long labels such as "Historical interpretations" would squeeze the title into a narrow
+// column, so they sit on their own line above the title instead of in the code column.
+const longCode = (code) => String(code ?? '').length > 16;
+
 const KIND_TAGS = { option: 'Option', set_text: 'Set text', skill: 'Skill' };
 
 /**
@@ -38,9 +42,9 @@ export function mountSpecTree(root, { spec, selected, enabled = null, noun = 'se
       <summary>
         <span class="tree__caret">${icon('chevronRight', { size: 16 })}</span>
         <input type="checkbox" class="tree__check" data-topic-check="${topic.id}" aria-label="${topic.title}: select every spec point" />
-        <span class="tree__code">${topic.code}</span>
-        <span class="tree__title">
-          ${topic.title} ${KIND_TAGS[topic.kind] ? html`<span class="tag">${KIND_TAGS[topic.kind]}</span>` : ''}
+        ${longCode(topic.code) ? '' : html`<span class="tree__code">${topic.code}</span>`}
+        <span class="tree__title ${longCode(topic.code) ? 'tree__title--wide' : ''}">
+          ${longCode(topic.code) ? html`<span class="tree__code tree__code--long">${topic.code}</span>` : ''}${topic.title} ${KIND_TAGS[topic.kind] ? html`<span class="tag">${KIND_TAGS[topic.kind]}</span>` : ''}
         </span>
         <span class="tree__meta" data-topic-meta="${topic.id}"></span>
       </summary>
@@ -48,9 +52,9 @@ export function mountSpecTree(root, { spec, selected, enabled = null, noun = 'se
         ${topic.points.filter((point) => shown(point.id)).map((point) => html`<li class="tree__point ${usable(point.id) ? '' : 'is-disabled'}" data-point-row="${point.id}" title="${usable(point.id) ? '' : disabledHint}">
           <label>
             <input type="checkbox" class="tree__check" data-point="${point.id}" ${usable(point.id) ? '' : 'disabled'} />
-            <span class="tree__code">${point.code}</span>
-            <span class="tree__title">
-              ${point.title} ${point.tier ? html`<span class="tag">${point.tier}</span>` : ''}
+            ${longCode(point.code) ? '' : html`<span class="tree__code">${point.code}</span>`}
+            <span class="tree__title ${longCode(point.code) ? 'tree__title--wide' : ''}">
+              ${longCode(point.code) ? html`<span class="tree__code tree__code--long">${point.code}</span>` : ''}${point.title} ${point.tier ? html`<span class="tag">${point.tier}</span>` : ''}
             </span>
           </label>
           <span class="tree__meta" data-point-meta="${point.id}"></span>

@@ -2219,8 +2219,16 @@
           "2.2.1(a)"
         ],
         "qualification_code": "H046",
-        "extraction_version": "ocr-cs-layout-v3"
-      }
+        "extraction_version": "ocr-cs-layout-v3",
+        "context_from_linked_part": "OCR_H046_SAMPLE_01_Q05_a_i",
+        "dependency_detected": {
+          "OCR_H046_SAMPLE_01_Q05_a_i": "wording names (a)(i): \"part (i)\""
+        },
+        "dependency_detected_on": "2026-11-20"
+      },
+      "depends_on_question_ids": [
+        "OCR_H046_SAMPLE_01_Q05_a_i"
+      ]
     },
     {
       "question_id": "OCR_H046_SAMPLE_01_Q06_W",
@@ -2731,15 +2739,6 @@
               0.267083,
               0.976245,
               0.621514
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.033595,
-              0.142531,
-              0.966405,
-              0.799363
             ]
           }
         ],

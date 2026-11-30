@@ -4165,7 +4165,8 @@
         ],
         "prerequisite_codes": [],
         "qualification_code": "H432",
-        "extraction_version": "ocr-chem-layout-v2"
+        "extraction_version": "ocr-chem-layout-v2",
+        "dependency_review": "The question supplies the increase in Kp. The calculated value is not used to infer the change in temperature."
       }
     },
     {
@@ -5045,7 +5046,16 @@
       "scheme_scope": "part",
       "scheme_question_number": "20(b)(v)",
       "context": {
-        "stem_image_url": "assets/chem/OCR_H432_2019_JUNE_01/CTX_Q20_b_v_earlier.webp"
+        "intros": [
+          {
+            "label": "Question 20",
+            "image_url": "assets/chem/OCR_H432_2019_JUNE_01/CTX_Q20.webp"
+          },
+          {
+            "label": "Part 20(b)",
+            "image_url": "assets/chem/OCR_H432_2019_JUNE_01/CTX_Q20_b.webp"
+          }
+        ]
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -5068,18 +5078,9 @@
             "page": 24,
             "bbox": [
               0.023755,
-              0.65175,
+              0.65343,
               0.976245,
               0.868441
-            ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              0.023755,
-              0.102466,
-              0.976245,
-              0.149499
             ]
           }
         ],

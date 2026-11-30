@@ -1,0 +1,194 @@
+.ink-editor {
+  --ink-border: var(--border, #dbe2ea);
+  --ink-surface: var(--surface, #fff);
+  --ink-muted: var(--muted, #64748b);
+  color: inherit;
+  width: 100%;
+}
+
+.ink-answer {
+  display: grid;
+  gap: .55rem;
+}
+
+.qsplit__answerfield[hidden] {
+  display: none;
+}
+
+.ink-answer > [data-ink-toggle] {
+  justify-self: start;
+}
+
+.ink-answer__save {
+  justify-self: start;
+}
+
+.ink-answer__conflicts {
+  padding: .65rem;
+  border: 1px solid var(--ink-border);
+  border-radius: .55rem;
+  background: color-mix(in srgb, var(--ink-surface) 92%, #f59e0b 8%);
+}
+
+.ink-answer__conflicts > summary {
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.ink-answer__conflict {
+  display: grid;
+  gap: .5rem;
+  padding-top: .65rem;
+}
+
+.ink-answer__conflict + .ink-answer__conflict {
+  margin-top: .75rem;
+  border-top: 1px solid var(--ink-border);
+}
+
+.ink-answer__drafts {
+  padding: .55rem .65rem;
+  border: 1px solid var(--ink-border);
+  border-radius: .5rem;
+}
+
+.ink-answer__drafts > summary {
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.ink-answer__draft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .55rem;
+  color: var(--ink-muted);
+  font-size: .78rem;
+}
+
+.ink-editor__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .5rem 0;
+}
+
+.ink-editor__control {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--ink-muted);
+  font-size: .78rem;
+}
+
+.ink-editor__control input[type="color"] {
+  width: 2rem;
+  height: 2rem;
+  padding: .15rem;
+  border: 1px solid var(--ink-border);
+  border-radius: .45rem;
+  background: var(--ink-surface);
+}
+
+.ink-editor__control input[type="range"] {
+  width: 4.25rem;
+}
+
+.ink-editor__status {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: .78rem;
+}
+
+.ink-editor__sections {
+  overflow: hidden;
+  border: 1px solid var(--ink-border);
+  border-radius: .6rem;
+  background-color: #fafbff;
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), #e5e9f1 calc(100% - 1px));
+  background-size: 100% 2rem;
+}
+
+.ink-editor__add-space {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-block: .5rem;
+}
+
+.ink-editor__canvas {
+  position: relative;
+  width: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.ink-editor__canvas > canvas {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.ink-editor--readonly .ink-editor__toolbar {
+  min-height: 1rem;
+}
+
+.ink-editor--readonly .ink-editor__canvas {
+  cursor: default;
+  touch-action: auto;
+}
+
+@media (any-pointer: coarse) {
+  /* Keep the tablet answer column stable when Safari's toolbar changes height. */
+  .qsplit:has([data-ink-toggle]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qsplit:has([data-ink-toggle]) > .qsplit__side {
+    position: static;
+  }
+
+  .qsplit__answer[data-answer] {
+    touch-action: none;
+  }
+
+  .ink-editor:not(.ink-editor--readonly) .ink-editor__sections {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ink-editor__toolbar {
+    gap: .35rem;
+  }
+
+  .ink-editor__status {
+    width: 100%;
+    margin-left: 0;
+  }
+
+}
+
+/* Handwritten answers in papers and tests (js/ui/session-ink.js). */
+.session-ink {
+  margin-top: .6rem;
+}
+
+.session-ink__target[hidden],
+.answer-card textarea[hidden],
+.qgroup__part textarea[hidden] {
+  display: none;
+}
+
+.session-ink__bar {
+  align-items: center;
+  flex-wrap: wrap;
+}

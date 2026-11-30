@@ -1,6 +1,5 @@
 // Customisable Practice (PRD 4.1–4.3).
-//   STEM subjects       → "Timed test" builder + "Individual questions"
-//   Humanities subjects → untimed "Question picker" (plus a timed test for mixed subjects)
+// The timed test builder and the individual-question browser share the subject's question bank.
 // Everything here draws from the unified question pool through the filtering engine, so a
 // student is never given a question that needs a topic they have not marked as learned.
 
@@ -8,31 +7,41 @@ import {
   APP, DEFAULT_TEST_MINUTES, DIFFICULTIES, LIMITS, MARK_BANDS, MIXED, PRACTICE_MODES, TEST_DURATIONS,
 } from '../../config/app.config.js';
 import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js';
-import { $, html, on, setHtml } from '../../core/dom.js';
+import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-2';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
+import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
-import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry } from '../../engine/linked-parts.js';
+import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
+import { wireBoardWaitlist } from '../board-waitlist.js';
+import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
-import { loadStudent, practicePool, startQuestionSet, subjectPills } from '../student.js';
+import { loadStudent, practiceModes, practicePool, startQuestionSet, subjectPills } from '../student.js';
 import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
+import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validScience } from '../../engine/sciences.js';
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
+import { hasExaminerReport, loadReportIndex, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
 import { placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
-import { links, routeOf } from '../../core/links.js';
+import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
+import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { savedWhere } from '../device.js';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-3';
+import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
 const SOURCE_CHOICES = [
@@ -83,6 +92,7 @@ const defaults = () => ({
   years: [],
   series: '',
   tier: '',
+  science: '',
   paper: '',
   sampleMode: 'all',
   page: 1,
@@ -92,8 +102,10 @@ const defaults = () => ({
   prioritiseWeak: false,
   seed: Math.floor(Math.random() * 1e9),
   selected: [],
+  selectionVersion: 1,
   closedQuestions: [],
   schemeQuestions: [],
+  reportQuestions: [],
   contextQuestions: [],
   referenceQuestions: [],
   drafts: {},
@@ -104,20 +116,43 @@ const defaults = () => ({
 
 const toggle = (list, value) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
 
+let pendingChoiceFocus;
+
 export async function mount(element, context) {
+  const choiceFocus = pendingChoiceFocus;
+  pendingChoiceFocus = undefined;
   context.setTitle('Practice');
-  const student = await loadStudent();
-  const { progress, bundles, latest } = student;
   const user = api.currentUser();
-  const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.practice_modes.length);
-  const head = (crumb) =>
-    pageHead({
+  if (!user && context.query.starter === '1') {
+    const starter = await import('./starter-question.js');
+    return starter.mount(element, context.query.subject);
+  }
+  const requested = context.query.subject;
+  const subjectIds = api.getProgress().enrolled_subjects;
+  const [student] = await Promise.all([
+    loadStudent(requested ? [...subjectIds, requested] : subjectIds),
+    loadReportIndex(),
+  ]);
+  const { progress, bundles, latest } = student;
+  const availability = new Map([...bundles].map(([id, bundle]) => [id, practiceModes(bundle)]));
+  const enrolled = progress.enrolled_subjects.filter(id => availability.get(id)?.modes.length).map(id => bundles.get(id));
+  const explicit = bundles.get(requested);
+  const bundle = explicit
+    ? explicit
+    : !user && requested
+      ? null
+      : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
+  const head = (crumb) => html`${pageHead({
       title: 'Find questions',
       sub: 'Browse questions or build a test',
       crumbs: [{ label: 'Home', href: links.home() }, { label: 'Practice', href: links.practice() }, ...(crumb ? [{ label: crumb }] : [])],
-    });
+    })}`;
 
-  if (!enrolled.length) {
+  if (!bundle) {
+    if (!user && element.isConnected) {
+      const browse = links.subjects({ browse: 1, mode: context.query.mode });
+      return context.navigate(routeOf(browse), { replace: true });
+    }
     setHtml(
       element,
       html`${head()}${emptyState({
@@ -130,8 +165,11 @@ export async function mount(element, context) {
     return;
   }
 
-  const wanted = context.query.subject || progress.preferences.lastSubject;
-  const bundle = enrolled.find((candidate) => candidate.subject.subject_id === wanted) || enrolled[0];
+  if (!availability.get(bundle.subject.subject_id)?.modes.length) {
+    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    return wireBoardWaitlist(element);
+  }
+
   const { subject, spec, textbooks } = bundle;
   // Paper choices name their level when the subject holds AS and A-Level papers.
   const paperOptionLabel = (paper) => {
@@ -139,17 +177,26 @@ export async function mount(element, context) {
     return level && !paper.title.split(/[\s·:]+/).includes(level) ? `${level} · ${paper.title}` : paper.title;
   };
   const subjectId = subject.subject_id;
+  const { modes } = availability.get(subjectId);
+  const mode = resolvePracticeMode(availability.get(subjectId), context.query.mode);
+  const switchSubject = (id) => links.practice({ subject: id, mode: resolvePracticeMode(availability.get(id), mode) });
+  const hasExports = () => api.exportedTests().some(test => test.subject_id === subjectId);
+  const exportedTestsLink = () => html`<a class="btn btn--sm" href="${links.exportedTests({ subject: subjectId })}"
+    data-exported-tests ${hasExports() ? '' : 'hidden'}>Exported tests</a>`;
+  const isEnrolled = progress.enrolled_subjects.includes(subjectId);
+  const subjects = isEnrolled ? enrolled : [...enrolled, bundle];
   // Subjects whose scored units carry a reviewed introduced_year use it for the
   // Year 12 / Year 13-only filters, and treat Year 13 as cumulative.
   const unitContentYears = subject.content_year_source === 'introduced_year';
-  const qualificationOptions = subject.qualifications || [];
+  const qualificationOptions = (subject.qualifications || []).filter(({ code }) => !bundle.scope || bundle.scope.levels.includes(code));
+  const showTestQualifications = bundle.scope || bundle.papers.some(paper => paper.eligible_qualification_codes?.length > 1);
   const qualificationLabel = (code) => {
     const option = qualificationOptions.find((item) => item.code === code);
     return option ? `${option.label} papers` : `${code} papers`;
   };
   const curriculum = await getCurriculum(subjectId);
   let curriculumPoints = null;
-  if (progress.preferences.lastSubject !== subjectId) api.setPreference('lastSubject', subjectId);
+  if (isEnrolled && progress.preferences.lastSubject !== subjectId) api.setPreference('lastSubject', subjectId);
 
   // ── tiers (owner request 2026-11-19) ──
   // A tiered GCSE starts on the student's saved tier. A science with no saved tier asks for one
@@ -157,22 +204,28 @@ export async function mount(element, context) {
   // tiers for this browser tab only; it never changes the saved tier.
   const tiered = isTiered(subject);
   const savedSubjectTier = savedTier(subject, progress);
-  if (tiered && tierRequired(subject) && !savedSubjectTier) {
+  const linkedTier = !user || !isEnrolled ? validTier(subject, context.query.tier) : null;
+  const linkedBothTiers = !user && context.query.tier === 'both';
+  const tierPref = linkedBothTiers ? '' : linkedTier || savedSubjectTier || '';
+  if (tiered && tierRequired(subject) && !tierPref && !linkedBothTiers) {
     tintPage(subject);
     setHtml(
       element,
       html`${head(subject.subject)}
         <div class="stack stack--lg" style="${scStyle(subject)}">
-          ${subjectPills(enrolled, subjectId, (id) => links.practice({ subject: id }))}
+          ${subjectPills(subjects, subjectId, switchSubject)}
+          ${hasExports() ? html`<div class="row">${exportedTestsLink()}</div>` : ''}
           <section class="card ruled tier-prompt" data-tier-prompt>
             <h2 class="card__title">Choose Foundation or Higher for ${subject.subject}</h2>
-            <p class="muted">Questions and tests are built from one tier’s papers. Choose yours to start; you can change it later in the subject’s settings. Your saved ticks, marks and history are kept.</p>
+            <p class="muted">Questions and tests are built from one tier’s papers. ${isEnrolled ? 'Choose yours to start. You can change it later in the subject’s settings.' : 'Choose a tier to browse this subject.'}</p>
             <div class="row row--tight">${subject.tiers.map((tier) => html`<button type="button" class="btn" data-save-tier="${tier}">${tier}</button>`)}</div>
           </section>
         </div>`,
     );
     on(element, 'click', '[data-save-tier]', async (event, button) => {
-      await saveSubjectSettings(subjectId, { tier: validTier(subject, button.dataset.saveTier) });
+      const tier = validTier(subject, button.dataset.saveTier);
+      if (!user || !isEnrolled) return context.navigate(routeOf(links.practice({ ...context.query, subject: subjectId, tier })), { replace: true });
+      await saveSubjectSettings(subjectId, { tier });
       context.refresh();
     });
     return;
@@ -181,7 +234,7 @@ export async function mount(element, context) {
   const readTierOverride = () => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(tierOverrideKey) || 'null');
-      return saved && saved.pref === (savedSubjectTier || '') && (saved.tier === '' || validTier(subject, saved.tier)) ? saved.tier : null;
+      return saved && saved.pref === tierPref && (saved.tier === '' || validTier(subject, saved.tier)) ? saved.tier : null;
     } catch {
       return null;
     }
@@ -189,7 +242,7 @@ export async function mount(element, context) {
   const writeTierOverride = (tier) => {
     try {
       if (tier === null) sessionStorage.removeItem(tierOverrideKey);
-      else sessionStorage.setItem(tierOverrideKey, JSON.stringify({ pref: savedSubjectTier || '', tier }));
+      else sessionStorage.setItem(tierOverrideKey, JSON.stringify({ pref: tierPref, tier }));
     } catch {
       /* not essential */
     }
@@ -197,16 +250,28 @@ export async function mount(element, context) {
 
   // ── state (kept for the browser tab, so filters survive opening a question and coming back) ──
   const storageKey = `${APP.storageNamespace}:practice:${user?.user_id || 'guest'}:${subjectId}`;
-  let state = { ...defaults(), mode: subject.practice_modes.includes('individual') ? 'individual' : subject.practice_modes.includes('picker') ? 'picker' : subject.practice_modes[0] };
+  let state = { ...defaults(), mode };
   const storage = user ? localStorage : sessionStorage;
   try {
     const saved = JSON.parse(storage.getItem(storageKey) || '{}');
     // Covered topics became the default in Nov 2026. Filters saved before then
     // had it off by default, so those return to the automatic setting once.
     if (saved.coveredDefaultVersion !== 1) { delete saved.learnedOnly; delete saved.testFocusVersion; }
-    state = { ...state, ...saved, coveredDefaultVersion: 1 };
+    state = { ...state, ...saved, mode, coveredDefaultVersion: 1, selectionVersion: saved.selectionVersion || 0 };
   } catch {
     /* start from defaults */
+  }
+  let moduleScopeChanged = false;
+  if (bundle.scope) {
+    const moduleScopeKey = JSON.stringify([...bundle.scope.modules].map(([level, modules]) => [level, [...modules].sort()]));
+    moduleScopeChanged = state.moduleScopeKey !== moduleScopeKey;
+    state.moduleScopeKey = moduleScopeKey;
+    state.qualifications = state.qualifications.filter((code) => qualificationOptions.some((option) => option.code === code));
+    if (state.paper && !bundle.papers.some((paper) => paper.paper_id === state.paper)) state.paper = '';
+    if (moduleScopeChanged) {
+      state.testFocusVersion = 0;
+      state.page = 1;
+    }
   }
   // Preserve a previously saved single-year selection.
   if (!Array.isArray(state.years)) state.years = [];
@@ -215,15 +280,18 @@ export async function mount(element, context) {
   // A tiered GCSE starts on the tier chosen when the subject was added (subject settings):
   // every visit starts there unless this tab switched tier on purpose. Changing the saved tier
   // drops that switch, so the new tier is the default for every later visit and test.
-  const tierPref = savedSubjectTier || '';
   if (tiered) {
-    const override = readTierOverride();
+    const override = !user && (linkedTier || linkedBothTiers) ? null : readTierOverride();
     state.tier = override ?? tierPref;
     state.tierPref = tierPref;
   } else if ((state.tierPref ?? '') !== tierPref) { state.tier = tierPref; state.tierPref = tierPref; }
   // The tier whose spec points are shown (null = every point).
   const viewTier = tiered ? validTier(subject, state.tier) : null;
-  const tierSpec = specForTier(spec, viewTier);
+  // Combined Science: '' = all three sciences, or one science's section, questions and papers.
+  const sciences = sciencesOf(subject);
+  state.science = validScience(subject, state.science) || '';
+  const viewScience = state.science || null;
+  const tierSpec = specForScience(specForTier(spec, viewTier), viewScience);
   const save = () => {
     try {
       storage.setItem(storageKey, JSON.stringify(state));
@@ -232,9 +300,6 @@ export async function mount(element, context) {
     }
   };
 
-  const modes = subject.practice_modes;
-  if (modes.includes(context.query.mode)) state.mode = context.query.mode;
-  else state.mode = modes.includes('individual') ? 'individual' : modes.includes('picker') ? 'picker' : modes[0];
   state.sort = ({ paper: 'paper_order', marks: 'marks_asc', 'marks-desc': 'marks_desc' })[state.sort] || state.sort;
   if (state.sort === 'shuffle') { state.shuffled = true; state.sort = 'newest'; }
   if (!SORTS[state.sort]) state.sort = 'newest';
@@ -245,11 +310,23 @@ export async function mount(element, context) {
   state.markStatuses = [...new Set(state.markStatuses)].filter((id) => PROGRESS_FILTERS[id]);
   delete state.markStatus;
   if (!state.drafts || typeof state.drafts !== 'object') state.drafts = {};
+  if (!state.inkOpen || typeof state.inkOpen !== 'object') state.inkOpen = {};
+  const inkIdentityKey = `${APP.storageNamespace}:ink-attempts:${user?.user_id || 'guest'}`;
+  if (!state.inkAttempts || typeof state.inkAttempts !== 'object') {
+    try {
+      const persistedInkIds = JSON.parse(localStorage.getItem(inkIdentityKey) || '{}');
+      state.inkAttempts = persistedInkIds.attempts || persistedInkIds;
+      state.inkGroups ||= persistedInkIds.groups || {};
+    } catch { state.inkAttempts = {}; }
+  }
+  if (!state.inkGroups || typeof state.inkGroups !== 'object') state.inkGroups = {};
+  if (!state.inkSaved || typeof state.inkSaved !== 'object') state.inkSaved = {};
   // Which go is open on each question is chosen fresh on each visit (the "done this before?" popup).
   state.goes = {};
   if (user) for (const id of Object.keys(state.drafts)) if (api.attemptsFor(id).length) delete state.drafts[id];
   if (!Array.isArray(state.schemeQuestions)) state.schemeQuestions = state.showScheme && state.openQuestion ? [state.openQuestion] : [];
   if (!Array.isArray(state.closedQuestions)) state.closedQuestions = [];
+  if (!Array.isArray(state.reportQuestions)) state.reportQuestions = [];
   delete state.openQuestions;
   delete state.openQuestion;
   if (!Array.isArray(state.contextQuestions)) state.contextQuestions = [];
@@ -259,17 +336,16 @@ export async function mount(element, context) {
   if (!['any', 'all'].includes(state.focusMode)) state.focusMode = 'any';
   if (!['primary', 'primary_and_crossover'].includes(state.focusScope)) state.focusScope = 'primary';
   state.sampleMode = 'all';
-  if (!user) state.learnedOnly = false;
   state.page = Math.max(1, Math.floor(Number(state.page) || 1));
   if (!SOURCE_CHOICES.some((choice) => choice.id === state.source && (!choice.feature || isEnabled(choice.feature)))) state.source = 'official';
 
   const learned = api.learnedSet();
   // Module routes (Further Maths) scope the leaves first; tiered GCSEs use the viewed tier.
-  const subjectLeaves = bundle.scopeLeaves || tierLeaves(specIndex, subjectId, viewTier);
-  if (viewTier && Array.isArray(state.focus) && state.focus.length) {
-    // A topic choice made on the other tier keeps only this tier's points.
-    const inTier = new Set(subjectLeaves);
-    state.focus = state.focus.filter((id) => specIndex.leavesOf(id).some((leaf) => inTier.has(leaf)));
+  const subjectLeaves = scienceLeaves(bundle.scopeLeaves || tierLeaves(specIndex, subjectId, viewTier), spec, viewScience, specIndex);
+  if ((viewTier || viewScience || moduleScopeChanged) && Array.isArray(state.focus) && state.focus.length) {
+    // Keep topic filters in the currently visible syllabus.
+    const visible = new Set(subjectLeaves);
+    state.focus = state.focus.filter((id) => specIndex.leavesOf(id).some((leaf) => visible.has(leaf)));
     if (!state.focus.length) state.focus = null;
   }
   if (!textbooks) state.topicOrganisation = 'official';
@@ -291,9 +367,10 @@ export async function mount(element, context) {
     }
   }
   // Whether "Only topics I've covered" is on for one topic view. Automatic means
-  // on as soon as the student has ticked something in that view.
+  // on as soon as the student has ticked something in that view. Guests can tick topics too
+  // (kept for the visit), so the switch works for them as well as for signed-in students.
   const hasLearning = (textbookView) => (textbookView ? textbooks.ids : subjectLeaves).some((id) => learned.has(id));
-  const coveredFor = (textbookView) => Boolean(user) && (state.learnedOnly === null ? hasLearning(textbookView) : state.learnedOnly);
+  const coveredFor = (textbookView) => (state.learnedOnly === null ? hasLearning(textbookView) : state.learnedOnly);
   // The test's topic list is a draft: covered topics when the switch is on, every topic when off.
   function seedTestFocus() {
     state.testFocus = coveredFor(false) ? subjectLeaves.filter((id) => learned.has(id)) : [...subjectLeaves];
@@ -325,10 +402,31 @@ export async function mount(element, context) {
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
-  state.selected = state.selected.filter((id) => entryOf(id));
+  const visibleQuestionIds = bundle.scope ? new Set(bundle.questions.map((question) => question.question_id)) : null;
+  const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
+  // Older selections stored groups that also included independent siblings. Keep all
+  // of those selected questions under the current groups and individual question ids.
+  const oldGroups = state.selectionVersion < 1 && selected.some((id) => id.startsWith('LINKED_'))
+    ? linkGroups(bundle.questionsById, bundle.papersById, { includeSiblingParts: true })
+    : new Map();
+  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || [id])
+    .map((id) => bundle.questionsById.get(id)?.linked_group?.id || id)
+    .filter((id) => {
+      const entry = entryOf(id);
+      return entry && (!visibleQuestionIds || (entry.part_ids || [id]).every((partId) => visibleQuestionIds.has(partId)));
+    }))];
+  state.selectionVersion = 1;
   save();
 
-  const pool = practicePool(bundle);
+  const availableQuestions = practicePool(bundle);
+  const questionBank = testPool(availableQuestions, bundle.papersById);
+  const pool = questionsForScience(questionBank, viewScience, spec, specIndex);
+  const emptyBank = () => emptyState({
+    iconName: 'file',
+    title: 'No practice questions available yet',
+    text: bundle.papers.length ? 'You can still browse the full past papers for this subject.' : 'There are no past papers listed for this subject yet.',
+    action: bundle.papers.length ? html`<a class="btn btn--primary" href="${links.papers(subjectId, 'real_past_paper', viewTier)}">Browse past papers</a>` : '',
+  });
   const representedParents = new Set(pool.map((question) => question.parent_question_id).filter(Boolean));
   const suppressedParents = bundle.questions.filter((question) => !question.part_label && representedParents.has(question.question_id) && question.include_in_custom_pool !== false && enabledSourceTypes().includes(question.source_type)).length;
   // Answers saved to mark later (kept in the account, so they follow the student between devices).
@@ -357,7 +455,8 @@ export async function mount(element, context) {
         if (whenOf(attempt) > option.when) option.when = whenOf(attempt);
       }
     }
-    return [...options.values()].map((option) => {
+    const targetId = linked ? groupEntry(cardId, bundle.questionsById)?.linked_group?.target_id : null;
+    return [...options.values()].filter((option) => !targetId || option.parts.has(targetId)).map((option) => {
       const marked = [...option.parts.values()].filter((attempt) => !attempt.waiting);
       return {
         ...option,
@@ -376,11 +475,637 @@ export async function mount(element, context) {
   const needsChoice = (cardId) => Boolean(user) && goOptions(cardId).length > 0 &&
     (state.goes[cardId] === undefined || (state.goes[cardId] !== 'new' && !currentGo(cardId)));
   const partAttempt = (cardId, partId) => currentGo(cardId)?.parts.get(partId) || null;
-  const answerOf = (cardId, partId = cardId) => state.drafts[partId]?.answer ?? (partAttempt(cardId, partId)?.answer || '');
+  // Two graph variants can both be visible. Keep their draft answers and marks separate.
+  const partStateKey = (cardId, partId) => cardId?.startsWith('LINKED_BRANCH_') ? `${cardId}:${partId}` : partId;
+  const answerOf = (cardId, partId = cardId) => state.drafts[partStateKey(cardId, partId)]?.answer ?? (partAttempt(cardId, partId)?.answer || '');
+  const inkEditors = new Map();
+  const pendingInkTargets = new WeakSet();
+  const pencilTransfers = new Map();
+  const inkValues = new Map();
+  const inkSaveChains = new Map();
+  const inkRevisions = new Map();
+  const inkSyncTimers = new Map();
+  const inkConflictPreviews = new Map();
+  const practiceAi = new Map();
+  const practiceAiAccepted = new Map();
+  let practiceCatalogue;
+  let practiceAiPrivacyAccount = null;
+  let practiceAiApplyingPart = null;
+  function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
+    clearTimeout(inkSyncTimers.get(valueKey));
+    if (!api.cloudAccountId()) return;
+    inkSyncTimers.set(valueKey, setTimeout(async () => {
+      inkSyncTimers.delete(valueKey);
+      const chain = inkSaveChains.get(valueKey);
+      const current = () => chain === inkSaveChains.get(valueKey);
+      try {
+        const synced = await api.syncInk(response);
+        if (!current()) return;
+        const local = cleared ? 'Cleared on this device' : 'Saved on this device';
+        editor.setSaveState(synced ? (cleared ? 'Cleared and synced' : 'Saved and synced') : `${local} · Sync pending`);
+        if (!synced && navigator.onLine) {
+          const latest = await api.loadInkState(response.responseId, response.partId, { waitForCloudMs: 1200 });
+          if (current() && latest.conflicts?.length) editor.setSaveState('Another version is saved. Switch to keyboard and reopen writing to review both.');
+        }
+      } catch {
+        if (current()) editor.setSaveState('Saved on this device · Sync pending');
+      }
+    }, cleared ? 0 : 1200));
+  }
+  const inkKey = (responseId, partId) => `${responseId}\u0000${partId}`;
+  function ensureInkAttemptId(cardId, partId) {
+    const existing = partAttempt(cardId, partId)?.attempt_id;
+    if (existing) return existing;
+    const byCard = (state.inkAttempts[cardId] ||= {});
+    if (!byCard[partId]) {
+      byCard[partId] = uid('att');
+      save();
+      try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* local draft still saves */ }
+    }
+    return byCard[partId];
+  }
+  function groupAttemptIdFor(cardId) {
+    const current = currentGo(cardId);
+    if (current) return current.key.startsWith('at:') ? null : current.key;
+    if (bundle.questionsById.has(cardId)) return null;
+    const groupAttempts = state.inkGroups;
+    if (!groupAttempts[cardId]) {
+      groupAttempts[cardId] = uid('go');
+      save();
+      try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* local draft still saves */ }
+    }
+    return groupAttempts[cardId];
+  }
+  const activeInkResponseId = (cardId, partId) => ensureInkAttemptId(cardId, partId);
+  function disposeInkEditors() {
+    for (const transfer of pencilTransfers.values()) transfer.cancel();
+    pencilTransfers.clear();
+    for (const editor of inkEditors.values()) editor.destroy();
+    inkEditors.clear();
+    for (const previews of inkConflictPreviews.values()) previews.forEach((preview) => preview.destroy());
+    inkConflictPreviews.clear();
+  }
+  async function mountInkEditors(targets = element.querySelectorAll('[data-ink-target]')) {
+    for (const target of targets) {
+      const partId = target.dataset.inkTarget;
+      const button = target.parentElement.querySelector('[data-ink-toggle]');
+      const cardId = button?.dataset.inkCard;
+      const key = partStateKey(cardId, partId);
+      if (!cardId || !state.inkOpen[key] || inkEditors.has(key) || pendingInkTargets.has(target)) continue;
+      pendingInkTargets.add(target);
+      const responseId = activeInkResponseId(cardId, partId);
+      const valueKey = inkKey(responseId, partId);
+      const knownSavedInk = partAttempt(cardId, partId)?.has_ink || state.inkSaved[valueKey];
+      target.hidden = false;
+      button?.setAttribute('aria-expanded', 'true');
+      button.textContent = 'Use keyboard';
+      let value = null;
+      let conflicts = [];
+      try {
+        await inkSaveChains.get(valueKey)?.catch(() => {});
+        const result = await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 });
+        value = result.record;
+        conflicts = result.conflicts || [];
+      } catch { /* the local editor remains available while storage recovers */ }
+      pendingInkTargets.delete(target);
+      if (!target.isConnected || target.hidden) continue;
+      target.style.minBlockSize = '';
+      value ||= inkValues.get(valueKey) || null;
+      if (value) {
+        inkValues.set(valueKey, value);
+        inkRevisions.set(valueKey, value.revision);
+        state.inkSaved[valueKey] = value.status === 'saved' && value.sections.some((section) => section.strokes.length > 0);
+      }
+      const editor = createInkEditor(target, {
+        value,
+        controlsBelow: true,
+        onChange: (changed) => {
+          invalidatePracticeAi(partId, 'Your handwriting changed. Request a new suggestion for the current answer.');
+          clearTimeout(inkSyncTimers.get(valueKey));
+          const hadSavedInk = Boolean(state.inkSaved[valueKey]);
+          const hasStrokes = changed.sections.some((section) => section.strokes.length > 0);
+          const previousValue = inkValues.get(valueKey);
+          const previouslyHadStrokes = previousValue?.sections?.some((section) => section.strokes.length > 0) || false;
+          if (!hasStrokes && !previouslyHadStrokes) return;
+          if (!hasStrokes) delete state.inkSaved[valueKey];
+          const record = {
+            ...(inkValues.get(valueKey) || {}),
+            schemaVersion: 1,
+            ownerId: api.inkRepository().ownerId,
+            responseId,
+            partId,
+            revision: inkRevisions.get(valueKey) || inkValues.get(valueKey)?.revision || 1,
+            status: !hasStrokes || state.inkSaved[valueKey] ? 'saved' : 'draft',
+            sections: changed.sections,
+            updatedAt: new Date().toISOString(),
+          };
+          inkValues.set(valueKey, record);
+          save();
+          editor?.setSaveState('Saving on this device…');
+          const repository = api.inkRepository();
+          const previousSave = inkSaveChains.get(valueKey) || Promise.resolve();
+          const pendingSave = previousSave.catch(() => {}).then(async () => {
+            const latestRevision = inkRevisions.get(valueKey) || record.revision;
+            const persisted = await repository.save({ ...record, revision: latestRevision });
+            if (!persisted.conflict) {
+              inkRevisions.set(valueKey, persisted.revision);
+              if (inkValues.get(valueKey) === record) inkValues.set(valueKey, persisted);
+            }
+            return persisted;
+          });
+          inkSaveChains.set(valueKey, pendingSave);
+          void pendingSave.then((persisted) => {
+            if (persisted.conflict) {
+              inkValues.delete(valueKey);
+              inkRevisions.delete(valueKey);
+              editor.setSaveState('Another version is saved. Switch to keyboard and reopen writing to review both.');
+              return;
+            }
+            if (inkSaveChains.get(valueKey) !== pendingSave) return;
+            editor.setSaveState(hasStrokes ? 'Saved on this device' : 'Cleared on this device');
+            if (!hasStrokes) {
+              const saveButton = target.querySelector('[data-ink-save]');
+              if (saveButton) saveButton.textContent = 'Save handwritten answer';
+              if (hadSavedInk) {
+                void api.saveAnswerUnmarked(bundle.questionsById.get(partId), answerOf(cardId, partId), {
+                  attemptId: responseId,
+                  groupAttemptId: groupAttemptIdFor(cardId),
+                  hasInk: false,
+                }).catch(() => {});
+              }
+            }
+            queueInkSync(valueKey, { responseId, partId }, editor, { cleared: !hasStrokes });
+          }).catch(() => {
+            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState('Could not save · Try again');
+          });
+        },
+      });
+      inkEditors.set(key, editor);
+      editor.setSaveState(value ? 'Saved on this device' : 'Ready to write');
+      const saveButton = document.createElement('button');
+      saveButton.type = 'button';
+      saveButton.className = 'btn btn--sm btn--primary ink-answer__save';
+      saveButton.dataset.inkSave = partId;
+      saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
+      target.append(saveButton);
+      refreshPracticeAi(practiceAiKey(cardId, partId));
+      pencilTransfers.get(target)?.attach(editor);
+      if (!value && knownSavedInk && api.cloudAccountId() && navigator.onLine) {
+        editor.setSaveState('Loading synced handwriting…');
+        void api.loadInkState(responseId, partId, { waitForCloudMs: 8000 }).then(({ record }) => {
+          if (!target.isConnected || inkEditors.get(key) !== editor || inkValues.has(valueKey)) return;
+          if (!record) {
+            editor.setSaveState('Could not load synced handwriting · Reopen to retry');
+            return;
+          }
+          if (!editor.restoreValue(record)) return;
+          inkValues.set(valueKey, record);
+          inkRevisions.set(valueKey, record.revision);
+          state.inkSaved[valueKey] = record.status === 'saved' && record.sections.some(section => section.strokes.length);
+          saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
+          editor.setSaveState('Loaded synced handwriting');
+          refreshPracticeAi(practiceAiKey(cardId, partId));
+        }).catch(() => {});
+      }
+      if (!value && !conflicts.length) void api.listInkForPart(partId).then((drafts) => {
+        if (!target.isConnected || inkEditors.get(key) !== editor) return;
+        const knownAttempts = new Set(api.attemptsFor(partId).map(attempt => attempt.attempt_id));
+        const otherDrafts = drafts.filter(record => record.responseId !== responseId && !knownAttempts.has(record.responseId));
+        if (!otherDrafts.length) return;
+        const section = document.createElement('details');
+        section.className = 'ink-answer__drafts';
+        const summary = document.createElement('summary');
+        summary.textContent = `Resume another saved draft (${otherDrafts.length})`;
+        section.append(summary);
+        for (const draft of otherDrafts) {
+          const row = document.createElement('div');
+          row.className = 'ink-answer__draft';
+          const label = document.createElement('span');
+          label.textContent = draft.updatedAt ? `Saved ${new Date(draft.updatedAt).toLocaleString('en-GB')}` : 'Saved draft';
+          const resume = document.createElement('button');
+          resume.type = 'button';
+          resume.className = 'btn btn--sm';
+          resume.textContent = 'Resume synced draft';
+          row.append(label, resume);
+          section.append(row);
+          resume.addEventListener('click', () => {
+            const byCard = (state.inkAttempts[cardId] ||= {});
+            byCard[partId] = draft.responseId;
+            try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* current session still has the chosen draft */ }
+            save();
+            update({ keepControls: true, keepPage: true });
+          });
+        }
+        target.append(section);
+      }).catch(() => {});
+      if (conflicts.length) {
+        const section = document.createElement('details');
+        section.className = 'ink-answer__conflicts';
+        const summary = document.createElement('summary');
+        summary.textContent = `${conflicts.length} other saved version${conflicts.length === 1 ? '' : 's'} need review`;
+        section.append(summary);
+        const previews = [];
+        for (const [index, conflict] of conflicts.entries()) {
+          const panel = document.createElement('div');
+          panel.className = 'ink-answer__conflict';
+          const title = document.createElement('p');
+          title.textContent = `Saved version ${index + 1}${conflict.updatedAt ? ` · ${new Date(conflict.updatedAt).toLocaleString('en-GB')}` : ''}`;
+          const previewTarget = document.createElement('div');
+          const actions = document.createElement('div');
+          actions.className = 'row row--tight';
+          const choose = document.createElement('button');
+          choose.type = 'button';
+          choose.className = 'btn btn--sm btn--primary';
+          choose.textContent = 'Use this version';
+          const keep = document.createElement('button');
+          keep.type = 'button';
+          keep.className = 'btn btn--sm';
+          keep.textContent = 'Keep current version';
+          actions.append(choose, keep);
+          panel.append(title, previewTarget, actions);
+          section.append(panel);
+          previews.push(renderInkPreview(previewTarget, conflict));
+          const resolve = async (useConflict) => {
+            choose.disabled = true;
+            keep.disabled = true;
+            try {
+              const result = await api.resolveInkConflict(responseId, partId, conflict, { useConflict });
+              if (useConflict && result?.record) {
+                inkValues.set(valueKey, result.record);
+                inkRevisions.set(valueKey, result.record.revision || 1);
+                state.inkSaved[valueKey] = result.record.status === 'saved';
+              }
+              const latest = await api.loadInkState(responseId, partId);
+              if (latest.record) {
+                inkValues.set(valueKey, latest.record);
+                inkRevisions.set(valueKey, latest.record.revision || 1);
+                state.inkSaved[valueKey] = latest.record.status === 'saved';
+              }
+              section.remove();
+              previews.forEach((preview) => preview.destroy());
+              editor.destroy();
+              inkEditors.delete(key);
+              inkConflictPreviews.delete(key);
+              target.replaceChildren();
+              state.inkOpen[key] = true;
+              await mountInkEditors();
+            } catch (error) {
+              choose.disabled = false;
+              keep.disabled = false;
+              toast(error?.message || 'Could not resolve the saved handwriting versions.', { type: 'error' });
+            }
+          };
+          choose.addEventListener('click', () => resolve(true));
+          keep.addEventListener('click', () => resolve(false));
+        }
+        target.append(section);
+        inkConflictPreviews.set(key, previews);
+      }
+    }
+  }
+  function writingControls(cardId, partId, open) {
+    return html`<div class="ink-answer"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button></div>`;
+  }
+  const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
+  const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
+  const aiEligiblePractice = (question) => {
+    if (timed() || !api.cloudAccountId()) return false;
+    return aiMarkingCandidate(question);
+  };
+  const aiHasInk = (cardId, partId) => {
+    const attempt = partAttempt(cardId, partId);
+    const responseId = attempt?.attempt_id || state.inkAttempts[cardId]?.[partId];
+    return Boolean(attempt?.has_ink || (responseId && state.inkSaved[inkKey(responseId, partId)]));
+  };
+  const practiceInkSnapshot = createPracticeInkSnapshot({
+    getCurrent: ({ cardId, partId }) => {
+      const responseId = activeInkResponseId(cardId, partId);
+      const valueKey = inkKey(responseId, partId);
+      return {
+        cardId, partId, responseId,
+        groupAttemptId: groupAttemptIdFor(cardId),
+        goIdentity: state.goes[cardId] || currentGo(cardId)?.key || null,
+        answerText: answerOf(cardId, partId),
+        saved: Boolean(state.inkSaved[valueKey] || partAttempt(cardId, partId)?.has_ink),
+        editor: inkEditors.get(partStateKey(cardId, partId)),
+      };
+    },
+    flush: async (selection) => {
+      const valueKey = inkKey(selection.responseId, selection.partId);
+      try { await inkSaveChains.get(valueKey); } catch { return false; }
+      return Boolean(state.inkSaved[valueKey] || partAttempt(selection.cardId, selection.partId)?.has_ink);
+    },
+  });
   const markOfPart = (cardId, partId = cardId) => {
     const attempt = partAttempt(cardId, partId);
-    return state.drafts[partId]?.mark ?? (attempt && !attempt.waiting ? String(attempt.marks_awarded) : '');
+    return state.drafts[partStateKey(cardId, partId)]?.mark ?? (attempt && !attempt.waiting ? String(attempt.marks_awarded) : '');
   };
+  const practiceAiState = (key, question, cardId, partId) => {
+    let value = practiceAi.get(key);
+    if (!value) {
+      const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
+      value = { questionId: question.question_id, cardId, partId, source: typed && handwritten ? '' : handwritten ? 'ink' : typed ? 'typed' : '', capability: 'checking', phase: 'ready', token: 0 };
+      practiceAi.set(key, value);
+    }
+    return value;
+  };
+  function aiControlsPractice(question, cardId, partId) {
+    if (!aiEligiblePractice(question)) return '';
+    const key = practiceAiKey(cardId, partId);
+    const value = practiceAiState(key, question, cardId, partId);
+    if (practiceCatalogue?.result) {
+      value.capability = aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
+      value.privacyUrl = practiceCatalogue.result.privacyUrl;
+    }
+    if (value.capability === 'unavailable') return '';
+    const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
+    const hasAnswer = typed || handwritten;
+    const busy = value.pending || ['requesting', 'transcribing', 'scoring'].includes(value.phase);
+    const status = value.phase === 'error' || value.saveRetry ? value.message || 'AI marking is unavailable right now.'
+      : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
+        : value.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
+          : value.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
+            : value.phase === 'accepted' ? `Suggested mark saved: ${value.suggestion?.marks}/${value.suggestion?.maxMarks}. You can still change it yourself.`
+              : value.phase === 'result' ? 'Suggested practice mark. Your saved mark has not changed.'
+                : value.capability === 'checking' ? 'Checking availability…' : '';
+    const labelText = value.phase === 'requesting' ? 'Preparing answer…'
+      : value.phase === 'transcribing' ? 'Reading handwriting…'
+        : value.phase === 'scoring' ? 'Scoring…'
+          : value.phase === 'error' ? 'Retry AI marking'
+            : value.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
+    return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
+      <div class="row row--tight ai-marking__action"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button><span class="tag ai-marking__beta">BETA feature</span></div>
+      ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
+      ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
+      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-transcribe="${key}">Transcribe handwriting</button></div>` : ''}
+      ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="${aiMarkingAnswerLimit(question)}">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
+      ${['result','accepted'].includes(value.phase) && value.suggestion ? html`<div class="ai-marking__result"><p class="small"><strong>Suggested practice mark: ${value.suggestion.marks}/${value.suggestion.maxMarks} marks</strong></p>${value.suggestion.band ? html`<p class="small">Suggested band · ${value.suggestion.band.label} (${value.suggestion.band.min}–${value.suggestion.band.max} marks)</p>` : ''}${value.suggestion.earned.length ? html`<p class="small"><strong>Credit earned</strong> · ${value.suggestion.earned.join(' · ')}</p>` : ''}${value.suggestion.missing.length ? html`<p class="small"><strong>To earn the missing marks</strong> · ${value.suggestion.missing.join(' · ')}</p>` : ''}${value.phase === 'result' ? html`<button type="button" class="btn btn--sm" data-ai-practice-accept="${key}" ${value.pending ? 'disabled' : ''}>${value.saveRetry ? 'Retry saving this mark' : 'Use this mark'}</button>` : ''}<span class="small muted">Your saved mark changes only when you accept this suggestion.</span></div>` : ''}
+    </section>`;
+  }
+
+  function refreshPracticeAi(key) {
+    const panel = element.querySelector(`[data-ai-practice="${CSS.escape(key)}"]`);
+    const value = practiceAi.get(key);
+    const question = value && bundle.questionsById.get(value.questionId);
+    if (!panel || !question) return;
+    const temporary = document.createElement('div');
+    setHtml(temporary, aiControlsPractice(question, value.cardId, value.partId));
+    const replacement = temporary.firstElementChild;
+    if (!replacement) { panel.remove(); return; }
+    const active = document.activeElement;
+    const action = active?.closest('[data-ai-practice]') === panel ? active : null;
+    const attr = action ? [...action.attributes].find(item => item.name.startsWith('data-ai-practice-') && item.value === key)?.name : null;
+    const shouldFocusNext = panel.contains(active) || active === document.body;
+    panel.replaceWith(replacement);
+    const nextAction = {
+      accepted: '[data-ai-status]',
+      result: '[data-ai-practice-accept]',
+      error: '[data-ai-practice-mark]',
+      'confirm-image': '[data-ai-practice-transcribe]',
+      'confirm-transcript': '[data-ai-practice-score]',
+    }[value.phase];
+    const target = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
+    if (target) { target.focus(); target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else if (attr) replacement.querySelector(`[${attr}="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function invalidatePracticeAi(partId, message = '') {
+    for (const [key, value] of practiceAi) {
+      if (value.partId !== partId) continue;
+      const wasMarking = value.pending || value.suggestion || value.snapshot;
+      value.token++;
+      value.pending = false;
+      value.suggestion = null;
+      value.snapshot = null;
+      value.transcription = null;
+      value.saveRetry = false;
+      value.phase = message && wasMarking ? 'error' : 'ready';
+      value.message = message && wasMarking ? message : '';
+      refreshPracticeAi(key);
+    }
+  }
+
+  async function refreshPracticeAiCapabilities() {
+    const accountId = api.cloudAccountId();
+    if (!accountId || timed() || practiceCatalogue || !element.querySelector('[data-ai-practice]')) return;
+    const catalogue = {};
+    practiceCatalogue = catalogue;
+    try {
+      catalogue.result = await requestAiMarkingCatalogue();
+    } catch {
+      catalogue.result = { questions: new Map() };
+    }
+    if (!element.isConnected || api.cloudAccountId() !== accountId) return;
+    for (const panel of element.querySelectorAll('[data-ai-practice]')) refreshPracticeAi(panel.dataset.aiPractice);
+  }
+  const aiTextRevision = async (value) => {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  };
+  const aiPracticeFailure = (status) => ({
+    abstained: 'The answer or mark scheme needs review. Use the mark scheme to self-mark.',
+    unavailable: 'AI marking is not available for this question or account. Use the mark scheme to self-mark.',
+    quota: 'AI marking is unavailable right now. Use the mark scheme to self-mark.',
+    busy: 'A request is already running. Try again in a moment.',
+    failed: 'Could not create a suggestion. Your saved mark is unchanged. You can retry or self-mark.',
+  })[status] || 'AI marking is unavailable right now. Your saved mark is unchanged. You can retry or self-mark.';
+  async function confirmPracticeAiPrivacy(value) {
+    const accountId = api.cloudAccountId();
+    if (practiceAiPrivacyAccount === accountId) return true;
+    const privacy = value.privacyUrl && isSafeUrl(value.privacyUrl) ? html`<a href="${value.privacyUrl}" target="_blank" rel="noopener">Privacy information</a>` : '';
+    const okay = await confirmDialog({
+      title: 'About AI marking',
+      message: 'Your selected answer and the relevant exam question and mark scheme will be sent securely to create a suggested practice mark. Do not include personal information in your answer.',
+      extra: privacy ? html`<p class="small">${privacy}</p>` : '',
+      cancelLabel: 'Cancel', confirmLabel: 'Continue',
+    });
+    if (okay && accountId === api.cloudAccountId()) practiceAiPrivacyAccount = accountId;
+    return okay && accountId === api.cloudAccountId();
+  }
+  async function practiceAiCurrent(value, capture) {
+    if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
+      || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
+    if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && await aiTextRevision(capture.answerText) === capture.revision;
+    return Boolean(capture.snapshot) && await practiceInkSnapshot.isCurrent(capture.snapshot);
+  }
+  function practiceAiSuggestion(result, question) {
+    const maxMarks = result.maxMarks ?? result.max_marks;
+    if (!Number.isInteger(result.marks) || result.marks < 0 || result.marks > question.marks || maxMarks !== question.marks || !Array.isArray(result.points)) return null;
+    return {
+      marks: result.marks, maxMarks, band: result.band,
+      earned: result.points.filter(point => Number(point.awarded) > 0 && point.feedback).map(point => point.feedback),
+      missing: result.points.filter(point => Number(point.awarded) === 0 && point.feedback).map(point => point.feedback),
+    };
+  }
+  async function startPracticeAi(key) {
+    const value = practiceAi.get(key);
+    const question = value && bundle.questionsById.get(value.questionId);
+    if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase)) return;
+    const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId);
+    if (typed && handwritten && !value.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
+    const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
+    if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
+    value.pending = true;
+    if (source === 'typed' && !(await confirmPracticeAiPrivacy(value))) { value.pending = false; return; }
+    const accountId = api.cloudAccountId();
+    const token = ++value.token;
+    value.accountId = accountId;
+    value.source = source;
+    value.phase = 'requesting';
+    delete value.message;
+    refreshPracticeAi(key);
+    try {
+      if (source === 'typed') {
+        const answerText = answerOf(value.cardId, value.partId);
+        if (!answerText.trim()) throw new Error('Type an answer before requesting a suggestion.');
+        if (answerText.length > aiMarkingAnswerLimit(question)) throw new Error('This answer is too long to mark with AI.');
+        const attemptId = aiAttemptId(value.cardId, value.partId);
+        const revision = await aiTextRevision(answerText);
+        const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
+        const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
+        if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
+        if (result?.status !== 'marked') { value.phase = 'error'; value.message = aiPracticeFailure(result?.status); }
+        else {
+          value.suggestion = practiceAiSuggestion(result, question);
+          value.phase = value.suggestion ? 'result' : 'error';
+          value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
+          value.capture = capture;
+        }
+      } else {
+        const snapshot = await practiceInkSnapshot.snapshot({ cardId: value.cardId, partId: value.partId });
+        if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+        value.snapshot = snapshot;
+        value.attemptId = snapshot.attemptId;
+        value.revision = String(snapshot.revision);
+        value.phase = 'confirm-image';
+        value.pending = false;
+        refreshPracticeAi(key);
+        return;
+      }
+    } catch (error) {
+      if (value.token !== token) return;
+      value.phase = 'error';
+      value.message = error?.message || 'Could not create a suggestion. Your saved mark is unchanged.';
+    }
+    value.pending = false;
+    refreshPracticeAi(key);
+  }
+  async function transcribePracticeAi(key) {
+    const value = practiceAi.get(key);
+    const question = value && bundle.questionsById.get(value.questionId);
+    if (!value || !question || value.pending || value.phase !== 'confirm-image' || !value.snapshot) return;
+    value.pending = true;
+    if (!(await confirmPracticeAiPrivacy(value))) { value.pending = false; return; }
+    const accountId = api.cloudAccountId();
+    const token = ++value.token;
+    if (value.accountId !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+    value.phase = 'transcribing';
+    refreshPracticeAi(key);
+    try {
+      const result = await requestAiMarking({ action: 'transcribe', questionId: question.question_id, attemptId: value.attemptId, revision: value.revision, image: value.snapshot.image });
+      if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+      if (result?.status !== 'transcribed' || typeof result.transcript !== 'string' || !result.transcriptionId) {
+        value.phase = 'error'; value.message = aiPracticeFailure(result?.status || 'failed');
+      } else { value.transcription = result; value.transcript = result.transcript; value.phase = 'confirm-transcript'; value.message = ''; }
+    } catch (error) { if (value.token === token) { value.phase = 'error'; value.message = error?.message || aiPracticeFailure('failed'); } }
+    value.pending = false;
+    refreshPracticeAi(key);
+  }
+  async function scorePracticeAi(key) {
+    const value = practiceAi.get(key);
+    const question = value && bundle.questionsById.get(value.questionId);
+    if (!value || !question || value.pending || value.phase !== 'confirm-transcript' || !value.snapshot) return;
+    const answerText = String(value.transcript || '');
+    if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
+    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
+    value.pending = true;
+    const accountId = api.cloudAccountId();
+    const token = ++value.token;
+    if (value.accountId !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+    value.phase = 'scoring';
+    refreshPracticeAi(key);
+    try {
+      const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId: value.attemptId, revision: value.revision, answerText, transcriptionId: value.transcription.transcriptionId, image: value.snapshot.image });
+      if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new suggestion.');
+      if (result?.status !== 'marked') { value.phase = 'error'; value.message = aiPracticeFailure(result?.status); }
+      else {
+        value.suggestion = practiceAiSuggestion(result, question);
+        value.phase = value.suggestion ? 'result' : 'error';
+        value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
+        value.capture = { token, source: 'ink', accountId, cardId: value.cardId, partId: value.partId, attemptId: value.attemptId, snapshot: value.snapshot, transcript: answerText, transcriptRevision: await aiTextRevision(answerText) };
+      }
+    } catch (error) { if (value.token === token) { value.phase = 'error'; value.message = error?.message || aiPracticeFailure('failed'); } }
+    value.pending = false;
+    refreshPracticeAi(key);
+  }
+  function writePracticePicker(partId, score) {
+    const picker = element.querySelector(`[data-mark="${CSS.escape(partId)}"]`)?.closest('[data-markpick]');
+    if (!picker) return;
+    const button = picker.querySelector(`[data-pick="${score}"]`);
+    if (button) { button.click(); return; }
+    const range = picker.querySelector('[data-pick-range]');
+    if (range) { range.value = String(score); range.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+  async function acceptPracticeAi(key) {
+    const value = practiceAi.get(key);
+    const question = value && bundle.questionsById.get(value.questionId);
+    if (!value || !question || value.pending || value.phase !== 'result' || !value.suggestion || !value.capture) return;
+    value.pending = true;
+    refreshPracticeAi(key);
+    const capture = value.capture;
+    if (capture.source === 'ink' && value.transcript !== capture.transcript) return invalidatePracticeAi(value.partId, 'The confirmed transcription changed. Request a new suggestion.');
+    if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'This suggestion is out of date. Request a new one for your current answer.');
+    const previous = markOfPart(value.cardId, value.partId);
+    const accepted = value.suggestion.marks;
+    (state.drafts[partStateKey(value.cardId, value.partId)] ||= {}).mark = String(accepted);
+    practiceAiApplyingPart = value.partId;
+    writePracticePicker(value.partId, accepted);
+    practiceAiApplyingPart = null;
+    save();
+    if (!api.isSignedIn()) {
+      value.phase = 'accepted';
+      value.pending = false;
+      refreshPracticeAi(key);
+      toast(`Suggested mark saved in this browser: ${accepted}/${question.marks}.`, { type: 'success' });
+      return;
+    }
+    const attempt = partAttempt(value.cardId, value.partId);
+    const attemptId = attempt?.attempt_id || activeInkResponseId(value.cardId, value.partId);
+    const groupAttemptId = groupAttemptIdFor(value.cardId);
+    try {
+      if (api.cloudAccountId() !== capture.accountId) throw new Error('Your account changed. Choose the current attempt and try again.');
+      const saved = await api.saveQuestionMark(question, accepted, {
+        attemptId,
+        reattempt: !attempt,
+        answer: answerOf(value.cardId, value.partId),
+        groupAttemptId,
+        ...(capture.source === 'ink' ? { hasInk: true } : {}),
+        markedBy: 'ai-suggested',
+      });
+      if (api.cloudAccountId() !== capture.accountId) throw new Error('Your account changed. Refresh the question before continuing.');
+      state.goes[value.cardId] = groupAttemptId || saved.attempt_id || attemptId;
+      save();
+      refreshLatest();
+      showSaved(element.querySelector(`[data-card="${CSS.escape(value.cardId)}"], [data-group="${CSS.escape(value.cardId)}"]`), `Saved ${accepted}/${question.marks}`, true, !bundle.questionsById.has(value.cardId));
+      value.phase = 'accepted';
+      value.pending = false;
+      value.saveRetry = false;
+      refreshPracticeAi(key);
+      toast(`Suggested mark saved: ${accepted}/${question.marks}.`, { type: 'success' });
+    } catch (error) {
+      value.pending = false;
+      value.phase = 'result';
+      value.saveRetry = true;
+      value.message = error?.message || 'Could not save this mark. Your answer is still here; try again.';
+      (state.drafts[partStateKey(value.cardId, value.partId)] ||= {}).mark = previous === '' ? '' : String(previous);
+      practiceAiApplyingPart = value.partId;
+      writePracticePicker(value.partId, previous === '' ? 0 : Number(previous));
+      practiceAiApplyingPart = null;
+      save();
+      refreshPracticeAi(key);
+      toast(value.message, { type: 'error' });
+    }
+  }
   const cardOf = (node) => node.closest('[data-group]')?.dataset.group || node.closest('[data-card]')?.dataset.card;
   const clock = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const whenLabel = (iso) => `${fmtRelative(iso)} at ${clock(iso)}`;
@@ -464,7 +1189,7 @@ export async function mount(element, context) {
     const qualifications = qualificationOptions.length > 1 ? html`<fieldset class="field"><legend class="field__label">Qualification</legend><div class="chips">${qualificationOptions.map(({code: value, label}) => html`<button type="button" class="chip" data-multi="qualifications" data-value="${value}" aria-pressed="${state.qualifications.includes(value)}">${label}</button>`)}</div><p class="field__hint">Both are included when neither is selected.</p></fieldset>` : '';
     return browser ? html`${qualifications}<div class="browser-paper-filters">${papersAndYears}
     </div>${sourceControl()}`
-      : html`<details class="filter-details" ${state.years.length || state.series || state.tier || state.paper ? 'open' : ''}><summary>Paper filters</summary><div class="stack">${papersAndYears}</div></details>`;
+      : html`<details class="filter-details" ${state.years.length || state.series || state.tier || state.paper || (showTestQualifications && state.qualifications.length) ? 'open' : ''}><summary>Paper filters</summary><div class="stack">${showTestQualifications ? qualifications : ''}${papersAndYears}</div></details>`;
   }
 
   function focusSummary(browser = false) {
@@ -481,7 +1206,6 @@ export async function mount(element, context) {
 
   // The "Only topics I've covered" switch shown on the filter bar and the test builder.
   function coveredSwitch(builder) {
-    if (!user) return '';
     const on = coveredOnly();
     const ticked = hasLearning(textbookMode());
     const hint = !ticked
@@ -512,7 +1236,7 @@ export async function mount(element, context) {
       ${topicOrganisationControl(state.topicOrganisation, {available: Boolean(textbooks)})}
       <p class="field__hint">${textbookMode() ? `Book numbers follow your supplied contents pages.${subject.textbook_example ? ` ${subject.textbook_example}` : ''}` : 'These are official exam-board references; textbook chapter numbers are separate.'}</p>
       ${curriculum.years.length ? html`<div data-curriculum></div>` : ''}
-      ${browser && user && coveredOnly() ? html`<p class="field__hint">Showing the ${plural(learnedCount, textbookMode() ? 'textbook subsection' : 'spec point')} you’ve covered. Untick any you want to leave out. Turn off <b>Only topics I’ve covered</b> to see every topic. <a href="${links.subject(subjectId)}">Edit covered topics</a></p>` : ''}
+      ${browser && coveredOnly() ? html`<p class="field__hint">Showing the ${plural(learnedCount, textbookMode() ? 'textbook subsection' : 'spec point')} you’ve covered. Untick any you want to leave out. Turn off <b>Only topics I’ve covered</b> to see every topic. <a href="${links.subject(subjectId)}">Edit covered topics</a></p>` : ''}
       <div class="stack stack--sm" data-topic-picker>
         <p class="small muted" data-focus-summary>${focusSummary(browser)}</p>
         <div data-selected-points>${selectedPoints()}</div>
@@ -590,7 +1314,7 @@ export async function mount(element, context) {
     });
   }
 
-  // ───────────────────────────────── timed test (STEM) ─────────────────────────────────
+  // ───────────────────────────────── timed test ─────────────────────────────────
 
   let currentTest = null;
 
@@ -607,9 +1331,10 @@ export async function mount(element, context) {
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
           <label class="row row--tight row--nowrap small">
             <span class="muted">Custom</span>
-            <input class="input input--sm input--num" type="number" min="5" max="240" step="5" value="${state.minutes}" data-minutes-input aria-label="Custom length in minutes" />
+            <input class="input input--sm input--num" type="number" min="5" max="240" step="5" value="${state.minutes}" data-minutes-input aria-label="Custom length in minutes, 5 to 240" aria-describedby="minutes-error" />
           </label>
         </div>
+        <p class="small field__error" id="minutes-error" data-minutes-error role="alert" hidden>Choose a length from 5 to 240 minutes.</p>
       </fieldset>
       <fieldset class="card ruled builder__card tilt-2">
         <i class="tape tape--c" aria-hidden="true"></i>
@@ -630,7 +1355,7 @@ export async function mount(element, context) {
         <h2 class="builder__title">Topics</h2>
         <button type="button" class="btn btn--sm filter-reset" data-reset-filters>Reset filters</button>
         ${coveredSwitch(true)}
-        <p class="hand builder__note">${user && coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
+        <p class="hand builder__note">${coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
         <div class="stack">${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
       </div>
       <fieldset class="card ruled builder__card tilt-1">
@@ -644,7 +1369,7 @@ export async function mount(element, context) {
 
   function testPreview(unitMatches, lockedCount) {
     // A linked group goes into a test whole or not at all, and counts as one question.
-    const matches = collapseLinked(unitMatches, bundle.questionsById);
+    const matches = testEntries(unitMatches, pool, bundle.questionsById);
     currentTest = buildTest(matches, {
       minutes: state.minutes,
       difficulty: state.difficulty,
@@ -665,12 +1390,13 @@ export async function mount(element, context) {
             ? 'Choose one or more topics in the list to build this test. Your saved learned topics will stay unchanged.'
             : lockedCount
               ? `${plural(lockedCount, 'question')} need topics you haven’t learned or selected for this test. Add those topics to this test or widen your selection.`
-              : 'Try another difficulty, widen your topics, or add questions for this subject.',
+              : 'Try another difficulty, widen your topics, or check the current paper, tier and module filters.',
+          action: html`<button type="button" class="btn" data-reset-filters>Reset filters</button>`,
         })}
       </div>`;
     }
     return html`<div class="card testpreview tilt-2">
-      <i class="tape tape--c" aria-hidden="true"></i>
+      ${doodle('paperclip', 'testpreview__clip')}
       <header class="testpreview__band"><h2>Your test</h2><span class="hand">ready when you are</span></header>
       <div class="testpreview__body stack">
         <div class="glance glance--3">
@@ -678,6 +1404,9 @@ export async function mount(element, context) {
           <div><b>${test.total_marks}</b><span>marks</span></div>
           <div><b>${test.total_minutes}</b><span>minutes</span></div>
         </div>
+        ${test.time_limit_minutes > test.target_minutes
+          ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give you.`)
+          : ''}
         ${test.short
           ? banner(
               html`Only <strong>${fmtMinutes(test.available_minutes)}</strong> of questions match these settings, so this test is shorter than ${state.minutes} minutes. Widen
@@ -689,17 +1418,24 @@ export async function mount(element, context) {
           ${test.questions.map(
             (question, index) =>
               html`<li>
-                <span class="testlist__num">${index + 1}</span>
-                <span class="testlist__topic">${specIndex.topicOf(question.primary_spec_points[0])?.title || 'Topic'}${question.is_linked_group ? html` <span class="small muted">· ${question.parts.length} linked parts</span>` : ''}</span>
-                ${difficultyBadge(question.difficulty)}
-                <span class="small muted nowrap">${plural(question.marks, 'mark')}</span>
+                <details data-test-preview="${index}">
+                  <summary class="testlist__summary">
+                    <span class="testlist__num">${index + 1}</span>
+                    <span class="testlist__topic">${specIndex.topicOf(question.primary_spec_points[0])?.title || 'Question'}${question.is_linked_group ? html` <span class="small muted">· ${question.parts.length} linked parts</span>` : ''}</span>
+                    ${difficultyBadge(question.difficulty)}
+                    <span class="small muted nowrap">${plural(question.marks, 'mark')}</span>
+                  </summary>
+                  <div class="stack stack--sm" data-test-preview-body></div>
+                </details>
               </li>`,
           )}
         </ol>
         <div class="testpreview__actions">
           <button type="button" class="btn btn--lg" data-shuffle>Shuffle</button>
+          <button type="button" class="btn btn--lg" data-export-test="built">Export PDF</button>
           <button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>
         </div>
+        <p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>
         <p class="small muted">
           ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : `At the end you mark your answers against the mark scheme. Create a free account to save your result ${savedWhere()}.`}
@@ -765,21 +1501,23 @@ export async function mount(element, context) {
     return html`<p class="goline small">${icon('refresh', { size: 14 })}<span>${text}</span><button type="button" class="linkbtn small" data-choose-go="${cardId}">${needsChoice(cardId) ? 'Choose an attempt' : 'Switch'}</button></p>`;
   }
 
-  /** "Save answer, mark later": keeps the answer and records the go as done but not marked. */
-  function laterRow(cardId) {
-    const many = partsOf(cardId).length > 1;
-    const go = currentGo(cardId);
-    const marked = go && go.markedCount > 0 && !go.waiting;
-    const label = !user ? (many ? 'Create free account to save answers' : 'Create free account to save answer')
-      : marked ? (many ? 'Save changed answers' : 'Save changed answer')
-      : go ? (many ? 'Update saved answers' : 'Update saved answer')
-      : (many ? 'Save answers, mark later' : 'Save answer, mark later');
-    const note = !user ? '' : marked ? 'Your mark stays the same.'
-      : go ? `Saved ${whenLabel(go.when).toLowerCase()}, not marked yet.` : 'Counts as done. Mark it whenever you like.';
-    return html`<div class="later">
-      <button type="button" class="btn btn--sm later__btn" data-save-later="${cardId}">${icon('clock', { size: 15 })} ${label}</button>
-      <span class="small muted later__note">${note}</span>
-    </div>`;
+  /** Under the slider: what happened to the mark (saved in place, no button), an undo, and a nudge for guests. */
+  function markFoot(cardId, { saved = '', canUndo = false, group = false } = {}) {
+    return html`<div class="markfoot small">
+      <span class="markfoot__saved" role="status" data-mark-confirmation ${saved ? '' : 'hidden'}>${saved}</span>
+      ${group
+        ? html`<button type="button" class="linkbtn small" data-undo-group="${cardId}" ${canUndo ? '' : 'hidden'}>Undo last save</button>`
+        : html`<button type="button" class="linkbtn small" data-undo="${cardId}" ${canUndo ? '' : 'hidden'}>Undo last save</button>`}
+      ${user ? '' : html`<span class="muted">Marks are not kept yet. <button type="button" class="linkbtn small" data-signup>Create a free account</button> to save your scores.</span>`}
+    </div>
+    <p class="small form-error" role="alert" data-mark-error hidden></p>`;
+  }
+
+  /** The examiner's report toggle. It opens a panel under the question or mark scheme, whichever is showing. */
+  function reportButton(id, paper) {
+    if (!hasExaminerReport(paper)) return '';
+    const open = state.reportQuestions.includes(id);
+    return html`<button type="button" class="btn btn--sm ${open ? 'is-on' : ''}" data-report="${id}" aria-expanded="${open}">${icon('book', { size: 15 })} ${open ? 'Hide examiner’s report' : 'Examiner’s report'}</button>`;
   }
 
   function questionCard(question, { locked = null, partsMissing = null } = {}) {
@@ -805,6 +1543,7 @@ export async function mount(element, context) {
     const canUndo = changing && Boolean(current.inline || current.mark_edits?.length);
     const goes = goOptions(qid).length;
     const paper = bundle.papersById.get(question.paper_id);
+    const reportOpen = hasExaminerReport(paper) && state.reportQuestions.includes(qid);
     return html`<article class="qcard ${selected ? 'is-selected' : ''}" data-card="${qid}">
       <span class="qcard__select">
         <input type="checkbox" class="tree__check" data-select="${question.question_id}" ${selected ? 'checked' : ''} aria-label="Add ${questionRef(question, bundle.papersById)} to set" />
@@ -820,22 +1559,23 @@ export async function mount(element, context) {
             ${schemeOpen
               ? markSchemeBody(question)
               : questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
+            ${reportOpen ? reportPanel({ key: qid, units: [question], paper, view: schemeOpen ? 'scheme' : 'question', label: reportQuestionLabel(question), closeAttr: html`data-report="${qid}"` }) : ''}
           </div>
           <div class="qsplit__side stack stack--sm">
             ${goLine(qid)}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}"><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
-            ${laterRow(qid)}
+            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
+            ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
-              <div class="row row--tight"><button type="button" class="btn btn--primary btn--sm" data-save-mark="${qid}">${user ? (changing ? 'Change mark' : 'Save mark') : 'Create free account to save mark'}</button>
-                ${canUndo ? html`<button type="button" class="btn btn--sm" data-undo="${question.question_id}">Undo last save</button>` : ''}</div>
-              <p class="small form-error" role="alert" data-mark-error hidden></p><p class="small" role="status" data-mark-confirmation hidden></p>
+              ${markFoot(qid, { saved: changing && current && !current.waiting ? `Saved ${current.marks_awarded}/${question.marks}` : '', canUndo })}
             </section>` : ''}
             <div class="row row--tight">
               <button type="button" class="btn btn--sm ${schemeOpen ? '' : 'btn--primary'}" data-scheme="${question.question_id}" aria-expanded="${schemeOpen}">${schemeOpen ? html`${icon('chevronLeft', { size: 15 })} Back to question` : html`${icon('eye', { size: 15 })} Show mark scheme`}</button>
+              ${reportButton(qid, paper)}
+              <button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>
               ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, question.paper_id)}">View full paper</a>` : ''}
             </div>
-            ${paper?.examiner_report_url ? html`<a class="small" href="${paper.examiner_report_url}" target="_blank" rel="noopener">Official examiner’s report</a>` : ''}
           </div>
         </div>` : ''}
       </div>
@@ -872,6 +1612,7 @@ export async function mount(element, context) {
     const selected = state.selected.includes(id);
     const open = !state.closedQuestions.includes(id);
     const schemeOpen = state.schemeQuestions.includes(id);
+    const reportOpen = hasExaminerReport(bundle.papersById.get(entry.paper_id)) && state.reportQuestions.includes(id);
     const attempts = entry.parts.map((part) => latest.get(part.question_id));
     const saved = attempts.every(Boolean);
     const paper = bundle.papersById.get(entry.paper_id);
@@ -898,6 +1639,7 @@ export async function mount(element, context) {
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
+            const key = partStateKey(id, partId);
             return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
               <div class="qsplit">
                 <div class="qsplit__main ${schemeOpen ? 'is-scheme' : ''}" data-zoom-src="${schemeOpen ? 'Mark scheme' : 'Part'} ${label(part)} · ${ref}">
@@ -905,28 +1647,31 @@ export async function mount(element, context) {
                   ${schemeOpen ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
                 </div>
                 <div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}"><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
-                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
+                  ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
+                  ${aiControlsPractice(part, id, partId)}
+                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>
               </div>
             </section>`;
           })}
+          ${reportOpen ? reportPanel({ key: id, units: entry.parts, paper, view: schemeOpen ? 'scheme' : 'question', label: `${entry.parts.length} parts`, group: true, closeAttr: html`data-report="${id}"` }) : ''}
           <div class="qgroup__foot">
             ${schemeOpen
               ? html`<p class="qgroup__total" data-group-total>Total <b>${total}</b> / ${entry.marks}</p>
+                ${markFoot(id, { saved: changing ? `Saved ${go.awarded}/${entry.marks}` : '', canUndo, group: true })}
                 <div class="row row--tight">
-                  <button type="button" class="btn btn--primary btn--sm" data-save-group="${id}">${user ? (changing ? 'Change marks' : `Save marks for all ${entry.parts.length} parts`) : 'Create free account to save marks'}</button>
-                  ${canUndo ? html`<button type="button" class="btn btn--sm" data-undo-group="${id}">Undo last save</button>` : ''}
                   <button type="button" class="btn btn--sm" data-scheme="${id}" aria-expanded="true">${icon('chevronLeft', { size: 15 })} Back to question</button>
-                </div>
-                ${laterRow(id)}
-                <p class="small form-error" role="alert" data-mark-error hidden></p><p class="small" role="status" data-mark-confirmation hidden></p>`
+                  ${reportButton(id, paper)}
+                  <button type="button" class="btn btn--sm btn--primary" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
+                </div>`
               : html`<p class="small muted">Answer all ${entry.parts.length} parts, then check them together.</p>
                 <div class="row row--tight">
                   <button type="button" class="btn btn--primary btn--sm" data-scheme="${id}" aria-expanded="false">${icon('eye', { size: 15 })} Show mark scheme for all parts</button>
+                  ${reportButton(id, paper)}
+                  <button type="button" class="btn btn--sm" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
                   ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, entry.paper_id)}">View full paper</a>` : ''}
-                </div>
-                ${laterRow(id)}`}
+                </div>`}
           </div>` : ''}
       </div>
       <div class="qcard__side">${marksPill(entry.marks)}<button type="button" class="btn btn--sm" data-open="${id}" aria-expanded="${open}">${open ? 'Hide question' : 'Show question'}</button></div>
@@ -988,6 +1733,7 @@ export async function mount(element, context) {
             <div class="row row--tight">
               <label class="check small"><input type="checkbox" data-flag="stopwatch" ${state.stopwatch ? 'checked' : ''} /><span>Run a stopwatch</span></label>
               <button type="button" class="btn btn--sm btn--ghost" data-clear-selection>Clear</button>
+              <button type="button" class="btn btn--sm" data-export-test="selection">Export PDF</button>
               <button type="button" class="btn btn--sm btn--primary" data-start-set>${icon('play', { size: 15 })} Start ${chosen.length === 1 ? 'question' : 'these'}</button>
             </div>
           </div>`
@@ -998,14 +1744,14 @@ export async function mount(element, context) {
           : ''}
       ${sorted.length
         ? html`<div class="qlist">${visible.map((question) => questionCard(question))}</div>`
-        : emptyState({
+        : questionBank.length ? emptyState({
             iconName: 'filter',
             title: 'No questions match',
             text: !hasLearning(textbookMode()) && coveredOnly()
               ? 'Tick the topics you have learned and questions will appear here.'
               : 'Change the filters to see more questions.',
             action: !hasLearning(textbookMode()) && coveredOnly() ? html`<a class="btn btn--primary" href="${links.subject(subjectId)}">Tick learned topics</a>` : null,
-          })}
+          }) : emptyBank()}
       ${sorted.length > PAGE_SIZE ? html`<nav class="row row--between filter-pagination" aria-label="Question results pages"><button type="button" class="btn btn--sm" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''}>Previous</button><span class="small muted" role="status">Page ${state.page} of ${pageCount} · ${(state.page - 1) * PAGE_SIZE + 1}–${Math.min(state.page * PAGE_SIZE, sorted.length)} of ${sorted.length}</span><button type="button" class="btn btn--sm" data-page="${state.page + 1}" ${state.page >= pageCount ? 'disabled' : ''}>Next</button></nav>` : ''}
       ${locked.length
         ? html`<details class="locked">
@@ -1049,6 +1795,7 @@ export async function mount(element, context) {
   // Answer box below short questions and beside long ones, each question sized to fit the
   // screen (js/ui/question-fit.js).
   function fitOpenQuestions() {
+    if (window.matchMedia('(any-pointer: coarse)').matches) return;
     for (const grid of element.querySelectorAll('.qsplit[data-qfit]')) {
       placeQuestion(grid, {
         body: grid.querySelector('.qsplit__main'),
@@ -1060,12 +1807,13 @@ export async function mount(element, context) {
   }
 
   function draw() {
+    disposeInkEditors();
     if (timed()) {
       const { matches, locked } = filterQuestions(scopedPool(), criteria(), engineContext);
       setHtml(
         $('[data-body]', element),
         html`<div class="split split--wide-aside">
-          <div data-controls>${builderControls(matches)}</div>
+          <div data-controls>${builderControls(testEntries(matches, pool, bundle.questionsById))}</div>
           <aside class="sticky" data-output>${testPreview(matches, collapseLocked(locked, bundle.questionsById).length)}</aside>
         </div>`,
       );
@@ -1088,14 +1836,17 @@ export async function mount(element, context) {
     } else {
       setHtml($('[data-output]', element), browserResults());
     }
+    void mountInkEditors();
+    void refreshPracticeAiCapabilities();
   }
 
   /** Re-renders after a filter change. The topic tree keeps its own state, so only the rest redraws. */
   function update({ keepControls = false, resetControls = false } = {}) {
+    disposeInkEditors();
     const controls = resetControls ? null : controlSnapshot();
     const scroll = window.scrollY;
     const active = document.activeElement;
-    const focusKeys = ['open', 'scheme', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
+    const focusKeys = ['open', 'scheme', 'report', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
     const key = focusKeys.find((name) => active?.dataset?.[name] !== undefined);
     const value = key ? active.dataset[key] : null;
     const restore = () => {
@@ -1132,12 +1883,16 @@ export async function mount(element, context) {
       restoreControls(controls);
       restore();
       fitOpenQuestions();
+      void mountInkEditors();
+      void refreshPracticeAiCapabilities();
       return;
     }
     draw();
     restoreControls(controls);
     restore();
     fitOpenQuestions();
+    void mountInkEditors();
+    void refreshPracticeAiCapabilities();
   }
 
   // The Tier control: saved tier by default, the other tier or both tiers on purpose.
@@ -1146,11 +1901,26 @@ export async function mount(element, context) {
     return html`<div class="tier-switch" data-tier-bar>
       <span class="tier-switch__label" id="practice-tier-label">Tier</span>
       <div class="seg" role="radiogroup" aria-labelledby="practice-tier-label">
-        ${options.map(([value, label]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${(state.tier || '') === value}" data-practice-tier="${value}">${label}</button>`)}
+        ${options.map(([value, label]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${(state.tier || '') === value}" tabindex="${(state.tier || '') === value ? 0 : -1}" data-practice-tier="${value}">${label}</button>`)}
       </div>
-      <span class="small muted tier-switch__note">${savedSubjectTier
-        ? (state.tier || '') === savedSubjectTier ? `Your saved tier. Questions and tests use ${savedSubjectTier} papers.` : `Your saved tier is ${savedSubjectTier}. This switch lasts for this tab.`
-        : 'No tier saved. Choose one in the subject’s settings to start on it.'}</span>
+      <span class="small muted tier-switch__note">${!user
+        ? (state.tier ? `Showing ${state.tier} papers.` : 'Showing both tiers.')
+        : savedSubjectTier ? (state.tier || '') === savedSubjectTier ? `Your saved tier. Questions and tests use ${savedSubjectTier} papers.` : `Your saved tier is ${savedSubjectTier}. This switch lasts for this tab.`
+          : 'No tier saved. Choose one in the subject’s settings to start on it.'}</span>
+    </div>`;
+  }
+
+  // The Science control (Combined Science): all three sciences, or one of them.
+  function scienceBar() {
+    const options = [['', 'All three'], ...sciences.map((name) => [name, name])];
+    return html`<div class="tier-switch science-switch" data-science-bar>
+      <span class="tier-switch__label" id="practice-science-label">Science</span>
+      <div class="seg" role="radiogroup" aria-labelledby="practice-science-label">
+        ${options.map(([value, label]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${state.science === value}" tabindex="${state.science === value ? 0 : -1}" data-practice-science="${value}">${label}</button>`)}
+      </div>
+      <span class="small muted tier-switch__note">${state.science
+        ? `Only ${state.science} topics, questions and papers.`
+        : 'Biology, chemistry and physics questions together.'}</span>
     </div>`;
   }
 
@@ -1158,26 +1928,39 @@ export async function mount(element, context) {
   setHtml(
     element,
     html`${head(subject.subject)}
-      ${!user ? banner(html`Browsing and filters are free. Your guest progress lasts until you refresh or close this page. <a href="${links.signup('/practice')}">Create a free account</a> to save it ${savedWhere()}.`) : ''}
+      ${!user ? html`<p><a class="btn btn--sm" href="${links.subjects({ browse: 1, subject: subjectId, mode, tier: state.tier || (linkedBothTiers ? 'both' : null) })}">Choose another subject</a></p>` : ''}
+      ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
-        ${subjectPills(enrolled, subjectId, (id) => links.practice({ subject: id }))}
+        ${subjectPills(subjects, subjectId, switchSubject)}
         ${tiered ? tierBar() : ''}
+        ${sciences.length ? scienceBar() : ''}
         ${moduleScopeBanner(bundle)}
-        ${modes.length > 1
-          ? html`<div class="seg mode-switch" role="tablist">
-              ${[...modes].sort((a, b) => (a === 'timed_test') - (b === 'timed_test')).map(
-                (mode) =>
-                  html`<button type="button" role="tab" class="seg__opt" aria-selected="${state.mode === mode}" data-mode="${mode}" title="${PRACTICE_MODES[mode].blurb}">
-                    ${mode === 'timed_test' ? 'Build a test' : 'Individual questions'}
-                  </button>`,
-              )}
-            </div>`
-          : html`<p class="muted"><strong>${PRACTICE_MODES[modes[0]].label}.</strong> ${PRACTICE_MODES[modes[0]].blurb}</p>`}
-        <div data-body></div>
+        <div class="row" data-practice-modes>
+          ${modes.length > 1
+            ? html`<div class="seg mode-switch" role="tablist" aria-label="Practice mode">
+                ${[...modes].sort((a, b) => (a === 'timed_test') - (b === 'timed_test')).map(
+                  (mode) =>
+                    html`<button type="button" role="tab" class="seg__opt" aria-selected="${state.mode === mode}" tabindex="${state.mode === mode ? 0 : -1}" id="practice-mode-${mode}" aria-controls="practice-mode-panel" data-mode="${mode}" title="${PRACTICE_MODES[mode].blurb}">
+                      ${mode === 'timed_test' ? 'Build a test' : 'Individual questions'}
+                    </button>`,
+                )}
+              </div>`
+            : html`<p class="muted"><strong>${PRACTICE_MODES[modes[0]].label}.</strong> ${PRACTICE_MODES[modes[0]].blurb}</p>`}
+          ${exportedTestsLink()}
+        </div>
+        <div data-body id="practice-mode-panel" ${modes.length > 1 ? html`role="tabpanel" aria-labelledby="practice-mode-${state.mode}"` : ''}></div>
       </div>`,
   );
   draw();
+  if (choiceFocus?.subjectId === subjectId) $(choiceFocus.selector, element)?.focus({ preventScroll: true });
+  if (context.query.filters === 'topics') {
+    const topics = $('[data-section="fpop-topics"]', element);
+    if (topics) {
+      topics.open = true;
+      requestAnimationFrame(() => topics.scrollIntoView({ block: 'nearest' }));
+    }
+  }
   fitOpenQuestions();
   const onResize = debounce(() => { if (element.isConnected) fitOpenQuestions(); else window.removeEventListener('resize', onResize); }, 250);
   window.addEventListener('resize', onResize);
@@ -1194,6 +1977,16 @@ export async function mount(element, context) {
   // Filter bar: one dropdown open at a time; a click outside or Escape closes it.
   element.addEventListener('toggle', (event) => {
     const opened = event.target;
+    if (opened.matches?.('[data-test-preview][open]')) {
+      const question = currentTest?.questions[Number(opened.dataset.testPreview)];
+      const body = $('[data-test-preview-body]', opened);
+      if (question && !body.hasChildNodes()) {
+        setHtml(body, html`<p class="small muted">${question.is_linked_group ? linkedRef(question, bundle.papersById) : questionRef(question, bundle.papersById)}</p>
+          ${question.is_linked_group
+            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part))}`
+            : questionBody(question)}`);
+      }
+    }
     if (!opened.matches?.('.fpop') || !opened.open) return;
     for (const other of element.querySelectorAll('.fpop[open]')) if (other !== opened) other.open = false;
   }, true);
@@ -1209,24 +2002,57 @@ export async function mount(element, context) {
   document.addEventListener('click', closePops);
   document.addEventListener('keydown', closePops);
 
+  const choiceButtons = '[data-practice-tier], [data-practice-science], [data-mode]';
+  on(element, 'keydown', choiceButtons, (event, button) => {
+    const choices = [...button.parentElement.querySelectorAll(choiceButtons)];
+    const current = choices.indexOf(button);
+    const radio = button.getAttribute('role') === 'radio';
+    let next;
+    if (event.key === 'Home') next = choices[0];
+    else if (event.key === 'End') next = choices.at(-1);
+    else if (event.key === 'ArrowRight' || (radio && event.key === 'ArrowDown')) next = choices[(current + 1) % choices.length];
+    else if (event.key === 'ArrowLeft' || (radio && event.key === 'ArrowUp')) next = choices[(current - 1 + choices.length) % choices.length];
+    if (!next) return;
+    event.preventDefault();
+    if (next === button) return;
+    next.focus();
+    next.click();
+  });
+  const keepChoiceFocus = (event, attribute, value) => {
+    if (event.detail === 0) pendingChoiceFocus = { subjectId, selector: `[data-${attribute}="${CSS.escape(value)}"]` };
+  };
+
   on(element, 'click', '[data-practice-tier]', (event, button) => {
     const tier = button.dataset.practiceTier === '' ? '' : validTier(subject, button.dataset.practiceTier);
     if (tier === null || tier === (state.tier || '')) return;
+    keepChoiceFocus(event, 'practice-tier', tier);
     // A tab-only switch: the saved tier is unchanged. A test already running keeps its questions.
-    writeTierOverride(tier === tierPref ? null : tier);
+    if (user) writeTierOverride(tier === tierPref ? null : tier);
     state.tier = tier;
     state.page = 1;
     state.paper = '';
     state.testFocusVersion = 0; // the topic list is seeded again for the new tier
     save();
+    if (!user) return context.navigate(routeOf(links.practice({ ...context.query, subject: subjectId, mode: state.mode, tier: tier || 'both' })), { replace: true });
+    context.refresh();
+  });
+  on(element, 'click', '[data-practice-science]', (event, button) => {
+    const science = validScience(subject, button.dataset.practiceScience) || '';
+    if (science === state.science) return;
+    keepChoiceFocus(event, 'practice-science', science);
+    state.science = science;
+    state.page = 1;
+    state.paper = '';
+    state.testFocusVersion = 0; // the test's topic list is seeded again for the new science
+    save();
     context.refresh();
   });
   on(element, 'click', '[data-mode]', (event, button) => {
-    state.mode = button.dataset.mode;
-    migrateBrowserRange();
-    for (const tab of element.querySelectorAll('[data-mode]')) tab.setAttribute('aria-selected', String(tab === button));
+    const mode = button.dataset.mode;
+    if (mode === state.mode) return;
+    keepChoiceFocus(event, 'mode', mode);
     save();
-    draw();
+    context.navigate(routeOf(links.practice({ ...context.query, subject: subjectId, mode, topic: null, filters: null })), { replace: true });
   });
   on(element, 'change', '[data-filter]', (event, select) => change(() => {
     state[select.dataset.filter] = select.value;
@@ -1234,8 +2060,16 @@ export async function mount(element, context) {
   }));
   on(element, 'click', '[data-range-reset]', () => change(() => { state.rangeFrom = ''; state.rangeTo = ''; }));
   on(element, 'click', '[data-reset-filters]', () => change(() => {
-    const kept = { mode: state.mode, topicOrganisation: state.topicOrganisation, selected: state.selected, drafts: state.drafts, goes: state.goes, closedQuestions: state.closedQuestions, schemeQuestions: state.schemeQuestions, contextQuestions: state.contextQuestions, referenceQuestions: state.referenceQuestions };
-    state = { ...defaults(), ...(user ? {} : { learnedOnly: false }), ...kept, tier: tierPref, tierPref };
+    const kept = {
+      mode: state.mode, science: state.science, topicOrganisation: state.topicOrganisation,
+      selected: state.selected, drafts: state.drafts, goes: state.goes,
+      closedQuestions: state.closedQuestions, schemeQuestions: state.schemeQuestions,
+      reportQuestions: state.reportQuestions, contextQuestions: state.contextQuestions,
+      referenceQuestions: state.referenceQuestions,
+      inkOpen: state.inkOpen, inkAttempts: state.inkAttempts,
+      inkGroups: state.inkGroups, inkSaved: state.inkSaved,
+    };
+    state = { ...defaults(), ...kept, tier: tierPref, tierPref };
     if (tiered && (readTierOverride() ?? tierPref) !== tierPref) {
       // Reset returns to the saved tier; its spec points need the page drawn again.
       writeTierOverride(null);
@@ -1269,10 +2103,11 @@ export async function mount(element, context) {
     'input',
     '[data-minutes-input]',
     debounce((event, input) => {
-      const minutes = Math.round(Number(input.value));
-      if (minutes >= 5 && minutes <= 240) change(() => (state.minutes = minutes), { keepControls: true });
+      if (minutesInputValid()) change(() => (state.minutes = Math.round(Number(input.value))), { keepControls: true });
     }, 350),
   );
+  // Checked straight away (not debounced), so Start and Export can refuse a length outside 5 to 240.
+  on(element, 'input', '[data-minutes-input]', () => minutesInputValid());
   on(element, 'click', '[data-difficulty]', (event, button) => change(() => (state.difficulty = button.dataset.difficulty)));
   on(element, 'click', '[data-source]', (event, button) => change(() => (state.source = button.dataset.source)));
   on(element, 'click', '[data-clear-group]', (event, button) => change(() => (state[button.dataset.clearGroup] = [])));
@@ -1325,8 +2160,8 @@ export async function mount(element, context) {
       const existing = entryOf(id);
       if (!existing) return false;
       // A linked group and one of its own parts must not both be in the set.
-      if (question.is_linked_group && question.part_ids.includes(id)) return true;
-      if (existing.is_linked_group && existing.part_ids.includes(question.question_id)) return true;
+      const existingParts = new Set(existing.part_ids || [id]);
+      if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
       return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
     });
     const retained = state.selected.filter((id) => !conflicts.includes(id) && id !== question.question_id);
@@ -1335,7 +2170,7 @@ export async function mount(element, context) {
       return;
     }
     state.selected = [...retained, question.question_id];
-    if (conflicts.length) toast('Removed the overlapping full question or part from the set.', { type: 'success' });
+    if (conflicts.length) toast('Removed the overlapping question from the set.', { type: 'success' });
   }, { keepControls: true, keepPage: true }));
   on(element, 'click', '[data-remove-selected]', (event, button) => change(() => (state.selected = state.selected.filter((id) => id !== button.dataset.removeSelected)), { keepControls: true, keepPage: true }));
   on(element, 'click', '[data-clear-selection]', () => change(() => (state.selected = []), { keepControls: true, keepPage: true }));
@@ -1343,6 +2178,13 @@ export async function mount(element, context) {
     state.closedQuestions = toggle(state.closedQuestions, button.dataset.open);
   }, { keepControls: true, keepPage: true }));
   on(element, 'click', '[data-scheme]', (event, button) => change(() => (state.schemeQuestions = toggle(state.schemeQuestions, button.dataset.scheme)), { keepControls: true, keepPage: true }));
+  // The report is independent of the mark scheme: it stays open under whichever is showing.
+  on(element, 'click', '[data-report]', (event, button) => {
+    const id = button.dataset.report;
+    const opening = !state.reportQuestions.includes(id);
+    change(() => (state.reportQuestions = toggle(state.reportQuestions, id)), { keepControls: true, keepPage: true });
+    if (opening) revealPanel(element, id);
+  });
   element.addEventListener('toggle', (event) => {
     const id = event.target?.dataset?.questionContext || event.target?.dataset?.questionReferences;
     if (!id) return;
@@ -1357,12 +2199,157 @@ export async function mount(element, context) {
     state.seed = Math.floor(Math.random() * 1e9);
   }, { keepControls: true }));
   on(element, 'input', '[data-answer]', (event, input) => {
-    (state.drafts[input.dataset.answer] ||= {}).answer = input.value;
+    (state.drafts[partStateKey(cardOf(input), input.dataset.answer)] ||= {}).answer = input.value;
+    invalidatePracticeAi(input.dataset.answer, 'Your answer changed. Request a new suggestion for the current answer.');
     save();
+  });
+  on(element, 'click', '[data-ai-practice-mark]', (event, button) => { void startPracticeAi(button.dataset.aiPracticeMark); });
+  on(element, 'click', '[data-ai-practice-transcribe]', (event, button) => { void transcribePracticeAi(button.dataset.aiPracticeTranscribe); });
+  on(element, 'click', '[data-ai-practice-score]', (event, button) => { void scorePracticeAi(button.dataset.aiPracticeScore); });
+  on(element, 'click', '[data-ai-practice-accept]', (event, button) => { void acceptPracticeAi(button.dataset.aiPracticeAccept); });
+  on(element, 'input', '[data-ai-practice-transcript]', (event, area) => {
+    const value = practiceAi.get(area.dataset.aiPracticeTranscript);
+    if (!value) return;
+    value.transcript = area.value;
+    if (value.phase === 'result') invalidatePracticeAi(value.partId, 'The transcription changed. Request a new suggestion.');
+  });
+  on(element, 'change', '[data-ai-practice-source]', (event, input) => {
+    const value = practiceAi.get(input.dataset.aiPracticeSource);
+    if (!value) return;
+    value.source = input.value;
+    invalidatePracticeAi(value.partId);
+  });
+  function setWritingMode(button, open, pencil = null) {
+    const partId = button.dataset.inkPart;
+    const cardId = button.dataset.inkCard;
+    const key = partStateKey(cardId, partId);
+    const target = button.parentElement.querySelector('[data-ink-target]');
+    const typedField = button.closest('.qsplit__side').querySelector('.qsplit__answerfield');
+    target.style.minBlockSize = open ? `${typedField.offsetHeight}px` : '';
+    state.inkOpen[key] = open;
+    typedField.hidden = open;
+    target.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Use keyboard' : 'Write with Pencil';
+    if (open) {
+      if (needsChoice(cardId) && !state.inkAttempts[cardId]?.[partId]) {
+        const waitingInk = goOptions(cardId).find(option => {
+          const attempt = option.parts.get(partId);
+          return attempt?.waiting && attempt.has_ink;
+        });
+        if (waitingInk) state.goes[cardId] = waitingInk.key;
+        else autoGo(cardId);
+      }
+      if (pencil) pencilTransfers.set(target, pencil);
+      target.textContent = 'Opening handwriting…';
+      void mountInkEditors([target]);
+    } else {
+      pencilTransfers.get(target)?.cancel();
+      pencilTransfers.delete(target);
+      inkEditors.get(key)?.destroy();
+      inkEditors.delete(key);
+      inkConflictPreviews.get(key)?.forEach(preview => preview.destroy());
+      inkConflictPreviews.delete(key);
+      target.replaceChildren();
+    }
+    save();
+  }
+  on(element, 'click', '[data-ink-toggle]', (event, button) => {
+    const key = partStateKey(button.dataset.inkCard, button.dataset.inkPart);
+    setWritingMode(button, !state.inkOpen[key]);
+  });
+  on(element, 'pointerdown', 'textarea[data-answer]', (event, input) => {
+    if (event.pointerType !== 'pen' || event.button !== 0) return;
+    const button = input.closest('.qsplit__side')?.querySelector('[data-ink-toggle]');
+    if (button) setWritingMode(button, true, transferPencilStroke(event, element));
+  });
+  on(element, 'click', '[data-ink-save]', async (event, button) => {
+    const partId = button.dataset.inkSave;
+    const cardId = cardOf(button);
+    const key = partStateKey(cardId, partId);
+    const question = bundle.questionsById.get(partId);
+    if (!question || !cardId) return;
+    const editor = inkEditors.get(key);
+    editor?.finishStroke();
+    const sections = editor?.getValue().sections || [];
+    if (!sections.some(section => section.strokes.length)) {
+      toast('Write something before saving a handwritten answer.', { type: 'info' });
+      return;
+    }
+    button.disabled = true;
+    const inkTarget = button.closest('[data-ink-target]');
+    inkTarget?.querySelectorAll('.ink-editor__toolbar button, .ink-editor__toolbar input, .ink-editor__add-space, .ink-editor__canvas').forEach((control) => {
+      control.disabled = true;
+      control.style.pointerEvents = 'none';
+    });
+    const responseId = activeInkResponseId(cardId, partId);
+    const valueKey = inkKey(responseId, partId);
+    const groupAttemptId = groupAttemptIdFor(cardId);
+    const answer = answerOf(cardId, partId);
+    const cloud = api.cloudAccountId();
+    try {
+      await inkSaveChains.get(valueKey)?.catch(() => {});
+      clearTimeout(inkSyncTimers.get(valueKey));
+      editor?.setSaveState('Saving on this device…');
+      const record = {
+        ...(inkValues.get(valueKey) || editor?.getValue() || {}),
+        schemaVersion: 1,
+        ownerId: api.inkRepository().ownerId,
+        responseId,
+        partId,
+        revision: inkRevisions.get(valueKey) || inkValues.get(valueKey)?.revision || 1,
+        status: 'saved',
+        sections: editor?.getValue().sections || inkValues.get(valueKey)?.sections || [],
+        updatedAt: new Date().toISOString(),
+      };
+      const savedRecord = await api.inkRepository().save(record);
+      if (savedRecord.conflict) {
+        inkValues.delete(valueKey);
+        inkRevisions.delete(valueKey);
+        update({ keepControls: true, keepPage: true });
+        toast('This answer changed in another tab. Choose which version to keep.', { type: 'info' });
+        return;
+      }
+      inkValues.set(valueKey, savedRecord);
+      inkRevisions.set(valueKey, savedRecord.revision);
+      state.inkSaved[valueKey] = true;
+      save();
+      refreshPracticeAi(practiceAiKey(cardId, partId));
+      button.textContent = 'Answer saved';
+      editor?.setSaveState(cloud ? 'Saved on this device · Syncing…' : 'Saved on this device');
+      toast('Handwritten answer saved on this device.', { type: 'success' });
+
+      // Keep the ink outbox moving even if updating the account's attempt fails.
+      void Promise.allSettled([
+        api.saveAnswerUnmarked(question, answer, { attemptId: responseId, groupAttemptId, hasInk: true }),
+        api.syncInk({ responseId, partId }),
+      ]).then(async ([attempt, upload]) => {
+        if (!cloud || inkValues.get(valueKey) !== savedRecord || api.cloudAccountId() !== cloud) return;
+        if (attempt.status === 'fulfilled' && upload.status === 'fulfilled' && upload.value) {
+          editor?.setSaveState('Saved and synced');
+          return;
+        }
+        editor?.setSaveState(attempt.status === 'rejected' ? 'Saved on this device · Tap Save to retry' : 'Saved on this device · Sync pending');
+        if (upload.status === 'fulfilled' && !upload.value && navigator.onLine) {
+          const latest = await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 });
+          if (latest.conflicts?.length && inkValues.get(valueKey) === savedRecord) update({ keepControls: true, keepPage: true });
+        }
+      }).catch(() => {});
+    } catch (error) {
+      editor?.setSaveState('Could not save · Try again');
+      toast(error?.message || 'Could not save this handwritten answer.', { type: 'error' });
+    } finally {
+      button.disabled = false;
+      inkTarget?.querySelectorAll('.ink-editor__toolbar button, .ink-editor__toolbar input, .ink-editor__add-space, .ink-editor__canvas').forEach((control) => {
+        control.disabled = false;
+        control.style.pointerEvents = '';
+      });
+    }
   });
   bindMarkPickers(element);
   on(element, 'input', '[data-mark]', (event, input) => {
-    (state.drafts[input.dataset.mark] ||= {}).mark = input.value;
+    (state.drafts[partStateKey(cardOf(input), input.dataset.mark)] ||= {}).mark = input.value;
+    if (practiceAiApplyingPart !== input.dataset.mark) invalidatePracticeAi(input.dataset.mark, 'Your mark changed. Request a new suggestion if you want to compare again.');
     save();
   });
   const refreshLatest = () => {
@@ -1404,9 +2391,14 @@ export async function mount(element, context) {
       });
       if (!choice) return false;
       state.goes[cardId] = choice;
+      if (choice === 'new') {
+        delete state.inkAttempts[cardId];
+        delete state.inkGroups[cardId];
+        try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* session state still has the new go */ }
+      }
       const go = choice === 'new' ? null : options.find((option) => option.key === choice);
       for (const part of parts) {
-        const draft = (state.drafts[part.question_id] ||= {});
+        const draft = (state.drafts[partStateKey(cardId, part.question_id)] ||= {});
         const attempt = go?.parts.get(part.question_id);
         draft.answer = attempt?.answer || (go ? '' : draft.answer || '');
         if (attempt && !attempt.waiting) draft.mark = String(attempt.marks_awarded);
@@ -1417,23 +2409,26 @@ export async function mount(element, context) {
       choosing = false;
     }
   }
-  // Clicking into the answer box of a question done before asks which go this is.
-  on(element, 'focusin', '[data-answer]', async (event, input) => {
+  // Re-trying a question done before starts a new attempt without asking; "Switch" on the goline
+  // still lets the student change an earlier one instead. Every attempt is kept.
+  const autoGo = (cardId) => {
+    if (!needsChoice(cardId)) return;
+    state.goes[cardId] = 'new';
+    delete state.inkAttempts[cardId];
+    delete state.inkGroups[cardId];
+    try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* current session still has the new go */ }
+  };
+  on(element, 'focusin', '[data-answer]', (event, input) => {
     const cardId = cardOf(input);
-    if (!cardId || !needsChoice(cardId)) return;
-    input.blur();
-    if (!(await chooseGo(cardId))) return;
-    redraw();
-    element.querySelector(`[data-answer="${CSS.escape(input.dataset.answer)}"]`)?.focus();
+    if (cardId) autoGo(cardId);
   });
   on(element, 'click', '[data-choose-go]', async (event, button) => {
     if (await chooseGo(button.dataset.chooseGo)) redraw();
   });
   /** Before saving, a question done before must have its go chosen. Returns true to carry on. */
   const goChosen = async (cardId) => {
-    if (!needsChoice(cardId)) return true;
-    if (await chooseGo(cardId)) redraw();
-    return false;
+    autoGo(cardId);
+    return true;
   };
   /** The id a linked question's new go shares across its parts (kept once the go exists). */
   const groupGoId = (cardId) => {
@@ -1446,68 +2441,82 @@ export async function mount(element, context) {
     return context.navigate(routeOf(links.signup(routeOf(links.practice({ subject: subjectId })))));
   };
 
-  const saveMark = async (id) => {
-    if (pendingMarks.has(id)) return;
-    const question = bundle.questionsById.get(id);
-    const value = element.querySelector(`[data-mark="${CSS.escape(id)}"]`)?.value ?? state.drafts[id]?.mark;
-    (state.drafts[id] ||= {}).mark = value;
-    const card = element.querySelector(`[data-mark="${CSS.escape(id)}"]`)?.closest('article');
+  /** Shows the result in place (no redraw), so the slider's colour and animation are not interrupted. */
+  const showSaved = (card, text, canUndo, group = false) => {
+    const confirmation = card?.querySelector('[data-mark-confirmation]');
+    if (confirmation) { confirmation.hidden = false; confirmation.textContent = text; }
+    const undo = card?.querySelector(group ? '[data-undo-group]' : '[data-undo]');
+    if (undo) undo.hidden = !canUndo;
     const error = card?.querySelector('[data-mark-error]');
-    if (value == null || value === '' || !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > question.marks) {
-      error.hidden = false;
-      error.textContent = `Choose a whole number from 0 to ${question.marks}.`;
-      return;
-    }
-    if (!user) return goToSignup();
-    if (!(await goChosen(id))) return;
+    if (error) error.hidden = true;
+  };
+  const showError = (card, message) => {
+    const error = card?.querySelector('[data-mark-error]');
+    if (error) { error.hidden = false; error.textContent = message; }
+  };
+
+  // A mark saves as soon as the slider settles: one attempt per question (later moves update it).
+  const saveMark = async (id) => {
+    const question = bundle.questionsById.get(id);
+    const input = element.querySelector(`[data-mark="${CSS.escape(id)}"]`);
+    const card = input?.closest('article');
+    const value = input?.value ?? state.drafts[id]?.mark;
+    if (!question || value == null || value === '') return;
+    (state.drafts[id] ||= {}).mark = value;
+    if (!Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > question.marks) return;
+    if (!user) { save(); return; }   // guests keep the mark in their draft; the card says how to keep it
+    if (pendingMarks.has(id)) { markAgain.add(id); return; }
+    autoGo(id);
     pendingMarks.add(id);
-    for (const button of card.querySelectorAll('[data-save-mark]')) button.disabled = true;
     try {
       const attempt = partAttempt(id, id);
       const saved = await api.saveQuestionMark(question, Number(value), { attemptId: attempt?.attempt_id, reattempt: !attempt, answer: answerOf(id) });
       state.goes[id] = saved.attempt_id;
-      const confirmation = card?.querySelector('[data-mark-confirmation]');
-      if (confirmation) { confirmation.hidden = false; confirmation.textContent = `Saved ${value}/${question.marks}.`; }
-      // Persist drafts before any delayed refresh. Do not redraw another route
-      // after navigation, or allow duplicate clicks to create extra attempts.
       save();
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-      if (!element.isConnected) return;
-      redraw();
-      toast(`Saved ${value}/${question.marks}.`, { type: 'success' });
+      refreshLatest();
+      showSaved(card, `Saved ${value}/${question.marks}`, true);
     } catch (failure) {
-      if (error) { error.hidden = false; error.textContent = failure.message; }
+      showError(card, failure.message);
     } finally {
       pendingMarks.delete(id);
-      for (const button of card.querySelectorAll('[data-save-mark]')) button.disabled = false;
+      if (markAgain.delete(id) && element.isConnected) saveMark(id);
     }
   };
-  on(element, 'click', '[data-save-mark]', (event, button) => saveMark(button.dataset.saveMark));
-  // A linked group saves one attempt per part, after checking every part has a mark.
+  const markAgain = new Set();
+  const markTimers = new Map();
+  const queueSave = (key, task) => {
+    clearTimeout(markTimers.get(key));
+    markTimers.set(key, setTimeout(() => { markTimers.delete(key); if (element.isConnected) task(); }, 350));
+  };
+  on(element, 'change', '[data-mark]', (event, input) => {
+    if (practiceAiApplyingPart === input.dataset.mark) return;
+    invalidatePracticeAi(input.dataset.mark, 'Your mark changed. Request a new suggestion if you want to compare again.');
+    const groupId = input.closest('[data-group]')?.dataset.group;
+    if (groupId) queueSave(groupId, () => saveGroup(groupId));
+    else queueSave(input.dataset.mark, () => saveMark(input.dataset.mark));
+  });
+  on(element, 'click', '[data-signup]', () => goToSignup());
+
+  // A linked group saves one attempt per part as soon as every part has a mark.
   const saveGroup = async (groupId) => {
-    if (pendingMarks.has(groupId)) return;
     const entry = groupEntry(groupId, bundle.questionsById);
     const card = element.querySelector(`[data-group="${CSS.escape(groupId)}"]`);
     if (!entry || !card) return;
-    const error = card.querySelector('[data-mark-error]');
     const values = entry.parts.map((part) => {
-      const value = card.querySelector(`[data-mark="${CSS.escape(part.question_id)}"]`)?.value ?? state.drafts[part.question_id]?.mark;
-      (state.drafts[part.question_id] ||= {}).mark = value;
+      const key = partStateKey(groupId, part.question_id);
+      const value = card.querySelector(`[data-mark="${CSS.escape(part.question_id)}"]`)?.value ?? state.drafts[key]?.mark;
+      (state.drafts[key] ||= {}).mark = value;
       return value;
     });
-    const missing = entry.parts.filter((part, index) => {
+    const complete = entry.parts.every((part, index) => {
       const value = values[index];
-      return value == null || value === '' || !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > part.marks;
+      return value != null && value !== '' && Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= part.marks;
     });
-    if (missing.length) {
-      error.hidden = false;
-      error.textContent = `Choose a mark for ${missing.map((part) => linkedPartLabel(part, entry)).join(', ')}.`;
-      return;
-    }
-    if (!user) return goToSignup();
-    if (!(await goChosen(groupId))) return;
+    if (!complete) return;   // saves once every part has a mark; the running total shows meanwhile
+    if (!user) { save(); return; }
+    if (pendingMarks.has(groupId)) { markAgain.add(groupId); return; }
+    autoGo(groupId);
     pendingMarks.add(groupId);
-    for (const button of card.querySelectorAll('[data-save-group]')) button.disabled = true;
     try {
       const go = currentGo(groupId);
       const shared = groupGoId(groupId);
@@ -1517,22 +2526,16 @@ export async function mount(element, context) {
       }
       state.goes[groupId] = shared || go.key;
       const total = values.reduce((sum, value) => sum + Number(value), 0);
-      const confirmation = card.querySelector('[data-mark-confirmation]');
-      if (confirmation) { confirmation.hidden = false; confirmation.textContent = `Saved ${total}/${entry.marks}.`; }
       save();
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-      if (!element.isConnected) return;
-      redraw();
-      toast(`Saved ${total}/${entry.marks}.`, { type: 'success' });
+      refreshLatest();
+      showSaved(card, `Saved ${total}/${entry.marks}`, true, true);
     } catch (failure) {
-      error.hidden = false;
-      error.textContent = failure.message;
+      showError(card, failure.message);
     } finally {
       pendingMarks.delete(groupId);
-      for (const button of card.querySelectorAll('[data-save-group]')) button.disabled = false;
+      if (markAgain.delete(groupId) && element.isConnected) saveGroup(groupId);
     }
   };
-  on(element, 'click', '[data-save-group]', (event, button) => saveGroup(button.dataset.saveGroup));
   on(element, 'click', '[data-undo-group]', async (event, button) => {
     const groupId = button.dataset.undoGroup;
     const go = currentGo(groupId);
@@ -1540,7 +2543,7 @@ export async function mount(element, context) {
       const attempt = go?.parts.get(part.question_id);
       if (!attempt || attempt.waiting || (!attempt.inline && !attempt.mark_edits?.length)) continue;
       await api.undoQuestionMark(part.question_id, { attemptId: attempt.attempt_id });
-      delete state.drafts[part.question_id]?.mark;
+      delete state.drafts[partStateKey(groupId, part.question_id)]?.mark;
     }
     redraw();
     toast('Last mark save undone.', { type: 'success' });
@@ -1560,30 +2563,60 @@ export async function mount(element, context) {
     toast('Last mark save undone.', { type: 'success' });
   });
 
-  // "Save answer, mark later" (or save a changed answer on an earlier go).
-  on(element, 'click', '[data-save-later]', async (event, button) => {
-    const cardId = button.dataset.saveLater;
-    const parts = partsOf(cardId);
-    if (!parts.length) return;
-    if (!user) return goToSignup();
-    if (!(await goChosen(cardId))) return;
+  // Next question: close this card and open the one below it. Never asks anything, and a typed
+  // answer stays in the draft (state.drafts) whether or not it was marked.
+  on(element, 'click', '[data-next]', (event, button) => {
+    const cards = [...element.querySelectorAll('article[data-card], article[data-group]')];
+    const here = button.closest('article');
+    const next = cards[cards.indexOf(here) + 1];
+    const id = button.dataset.next;
+    const nextId = next?.dataset.card || next?.dataset.group;
+    change(() => {
+      if (!state.closedQuestions.includes(id)) state.closedQuestions.push(id);
+      state.schemeQuestions = state.schemeQuestions.filter((item) => item !== id);
+      if (nextId) state.closedQuestions = state.closedQuestions.filter((item) => item !== nextId);
+    }, { keepControls: true, keepPage: true });
+    if (nextId) requestAnimationFrame(() => element.querySelector(`[data-card="${CSS.escape(nextId)}"], [data-group="${CSS.escape(nextId)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    else toast('That was the last question in this list.', { type: 'info' });
+  });
+
+  /** False (and the error shown) when the custom length box holds a value outside 5 to 240 minutes. */
+  function minutesInputValid() {
+    const input = $('[data-minutes-input]', element);
+    if (!input) return true;
+    const minutes = Math.round(Number(input.value));
+    const valid = input.value.trim() !== '' && Number.isFinite(minutes) && minutes >= 5 && minutes <= 240;
+    input.setAttribute('aria-invalid', String(!valid));
+    const error = $('[data-minutes-error]', element);
+    if (error) error.hidden = valid;
+    return valid;
+  }
+  const refuseLength = () => {
+    toast('Choose a test length from 5 to 240 minutes first.', { type: 'error' });
+    $('[data-minutes-input]', element)?.focus();
+  };
+
+  on(element, 'click', '[data-export-test]', async (event, button) => {
+    const built = button.dataset.exportTest === 'built';
+    if (built && !minutesInputValid()) return refuseLength();
+    const ids = built ? currentTest?.question_ids : state.selected;
+    if (!ids?.length) return;
+    const title = built ? `Custom ${fmtMinutes(currentTest.time_limit_minutes)} test · ${subject.subject}` : `Question set · ${subject.subject}`;
     button.disabled = true;
     try {
-      const go = currentGo(cardId);
-      const linked = !bundle.questionsById.has(cardId);
-      const shared = linked ? groupGoId(cardId) : null;
-      let saved = null;
-      for (const part of parts) {
-        const text = element.querySelector(`[data-answer="${CSS.escape(part.question_id)}"]`)?.value ?? answerOf(cardId, part.question_id);
-        saved = await api.saveAnswerUnmarked(part, text, { attemptId: go?.parts.get(part.question_id)?.attempt_id, groupAttemptId: shared });
-      }
-      state.goes[cardId] = linked ? shared || go.key : saved.attempt_id;
-      redraw();
-      const kept = go && !go.waiting && go.markedCount;
-      toast(kept ? 'Answer changed. Your mark stays the same.'
-        : parts.length > 1 ? 'Answers saved. They count as done, and you can mark them later.' : 'Answer saved. It counts as done, and you can mark it later.', { type: 'success' });
+      const snapshot = createTestSnapshot({ bundle, ids, title });
+      const { offerTestPdf } = await import('../test-pdf.js?v=20261127-pdf3');
+      await offerTestPdf({
+        snapshot, questions: resolveTestSnapshot(snapshot, bundle), existing: Boolean(api.getCustomTest(snapshot.id)),
+      });
+    } catch (error) {
+      toast(error.message, { type: 'error' });
     } finally {
       button.disabled = false;
+      const exportedTests = $('[data-exported-tests]', element);
+      if (exportedTests && element.isConnected) {
+        exportedTests.hidden = !hasExports();
+      }
     }
   });
 
@@ -1599,10 +2632,11 @@ export async function mount(element, context) {
   });
 
   on(element, 'click', '[data-start-test]', async (event, button) => {
+    if (!minutesInputValid()) return refuseLength();
     const test = currentTest;
     if (!test?.questions.length) return;
     button.disabled = true;
-    const minutes = state.minutes;
+    const minutes = test.time_limit_minutes;
     const paper = {
       paper_id: uid('CUSTOM'),
       paper_type: 'user_custom_test',

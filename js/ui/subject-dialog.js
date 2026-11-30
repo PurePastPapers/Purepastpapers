@@ -9,6 +9,7 @@ import { html, setHtml } from '../core/dom.js';
 import { gradesIn } from '../engine/analytics.js';
 import { SUBJECT_SWATCHES, subjectSwatchId, subjectTier, targetGrade } from './subject-colours.js';
 import { openModal } from './ui.js';
+import { patternMark } from './patterns.js';
 import { tierRequired } from '../engine/tiers.js';
 import { hasModuleRoutes } from '../engine/module-routes.js';
 import { readRouteFields, routeFields, savedModuleChoice, wireRouteFields } from './module-scope.js';
@@ -16,10 +17,10 @@ import { readRouteFields, routeFields, savedModuleChoice, wireRouteFields } from
 const preview = (subject, swatchHex, target, leaves, learningUnit, coveredCount, tier) =>
   html`<p class="hand subject-dialog__how">how it will look</p>
     <div class="card subject-card" style="--sc:${swatchHex}" data-preview>
-      <header class="subject-card__band"><h3>${subject.subject}</h3><span class="cdot" aria-hidden="true"></span></header>
+      <header class="subject-card__band">${patternMark(subject)}<h3>${subject.subject}</h3><span class="cdot" aria-hidden="true"></span></header>
       <div class="subject-card__body">
         <p class="subject-card__meta">${subject.level} · ${subject.board} ${subject.spec_code}${Array.isArray(subject.tiers) ? html` · <span data-preview-tier>${tier ? `${tier} tier` : 'Tier not chosen'}</span>` : ''}</p>
-        <div class="target"><span class="target__grade" data-preview-grade>${target || '–'}</span><span><span class="target__label">Target grade</span>Last paper: <b>none yet</b></span></div>
+        <div class="target"><span class="target__grade" data-preview-grade>${subject.grade_policy === 'raw_marks_only' ? 'Marks' : target || '–'}</span><span><span class="target__label">${subject.grade_policy === 'raw_marks_only' ? 'Score tracking' : 'Target grade'}</span>Last paper: <b>none yet</b></span></div>
         <span class="segbar" aria-hidden="true">${Array.from({ length: 8 }, () => html`<i></i>`)}</span>
         ${subject.has_written_exam && leaves ? html`<p class="subject-card__meta"><span data-preview-covered>${coveredCount}</span>/<span data-preview-leaves>${leaves}</span> ${learningUnit} learned</p>` : ''}
       </div>
@@ -53,9 +54,10 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
       .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     return codes.length ? `Papers ${codes.join(', ')}` : null;
   };
+  const combined = subject.grade_scheme === 'gcse_combined';
   const TIER_INFO = {
-    Foundation: { grades: 'Grades 1 to 5', papers: 'F' },
-    Higher: { grades: 'Grades 4 to 9', papers: 'H' },
+    Foundation: { grades: combined ? 'Grades 1-1 to 5-5' : 'Grades 1 to 5', papers: 'F' },
+    Higher: { grades: combined ? 'Grades 4-4 to 9-9' : 'Grades 4 to 9', papers: 'H' },
   };
   const tierCard = (value, title, line1, line2) =>
     html`<label class="tier-pick"><input type="radio" name="tier" value="${value}" ${value === startTier ? 'checked' : ''} /><span class="tier-pick__card"><b>${title}</b><span>${line1}</span><small>${line2}</small></span></label>`;
@@ -101,15 +103,17 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
             ${routeFields(subject, startModules)}
           </fieldset>`
         : ''}
-      <fieldset class="step">
+      ${subject.grade_policy === 'raw_marks_only' ? '' : html`<fieldset class="step">
         <legend><i>${step++}</i>Set your target grade</legend>
-        <p class="step__hint">Your papers are rated against this instead of fixed percentages.</p>
-        <div class="grade-picks" role="radiogroup" aria-label="Target grade">
+        <p class="step__hint">${combined
+          ? 'Combined Science is one double award, so set one grade for all three sciences, from 9-9 down to 1-1. Your papers are rated against it.'
+          : 'Your papers are rated against this instead of fixed percentages.'}</p>
+        <div class="grade-picks${combined ? ' grade-picks--double' : ''}" role="radiogroup" aria-label="Target grade">
           ${grades.map((grade) => html`<label class="grade-pick"><input type="radio" name="target" value="${grade}" ${grade === target ? 'checked' : ''} /><span>${grade}</span></label>`)}
           <label class="grade-pick grade-pick--unsure"><input type="radio" name="target" value="" ${target ? '' : 'checked'} /><span>Not sure yet</span></label>
         </div>
         <div data-key>${key(target)}</div>
-      </fieldset>
+      </fieldset>`}
       ${mode === 'add' && subject.has_written_exam
         ? html`<fieldset class="step">
             <legend><i>${step++}</i>What have you learned so far?</legend>

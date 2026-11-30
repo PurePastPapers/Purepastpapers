@@ -53,6 +53,7 @@ function snooze(days = SNOOZE_DAYS) {
 let navigateTo = null;
 let sheet = null;
 let currentPath = '/';
+let lastRoute = null;
 let guestWork = 0;
 
 // ───────────────────────────── guest sheet (phones) ─────────────────────────────
@@ -251,6 +252,8 @@ export function installFunnel({ navigate }) {
 /** Call on every route change. */
 export function onRoute(path) {
   currentPath = path;
+  if (path === lastRoute) return;
+  lastRoute = path;
   const state = load();
   state.views = (state.views || 0) + 1;
   save(state);

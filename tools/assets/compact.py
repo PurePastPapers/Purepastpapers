@@ -18,7 +18,7 @@ questions that use them show blank. This tool:
 Idempotent: a crop already at or below its grey-level target is not re-encoded. Re-run after any
 import or refine.py run that rewrites catalogues:  python3 tools/assets/compact.py
 """
-import base64, collections, hashlib, io, json, os, re, sys
+import argparse, base64, collections, hashlib, io, json, os, re, sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -44,6 +44,17 @@ def decode(b64):
 def ink_share(rgb):
     grey = np.asarray(rgb.convert('L'))
     return float((grey < 160).mean())
+
+
+def blank_stem(rgb, paper_id):
+    if ink_share(rgb) < BLANK_INK:
+        return True
+    if paper_id.startswith('EDX_9FM0_') and paper_id.endswith(('_P1', '_P2')) and rgb.height <= 100:
+        # Some Core Pure stems contain only the booklet border and barcode.
+        # These can look inky overall while the printed question body is empty.
+        body = np.asarray(rgb.convert('L'))[:, int(rgb.width * 0.105):int(rgb.width * 0.82)]
+        return not (body < 120).any()
+    return False
 
 
 def colourful(rgb):
@@ -113,7 +124,7 @@ def work(job):
     blanks, recoded = [], 0
     for name, asset in catalogue['assets'].items():
         rgb = decode(asset['base64']).convert('RGB')
-        if name in blank_candidates and ink_share(rgb) < BLANK_INK:
+        if name in blank_candidates and blank_stem(rgb, catalogue['paper_id']):
             blanks.append(name)
             continue
         if colourful(rgb) or photo(rgb):
@@ -127,12 +138,20 @@ def work(job):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--slug', help='Compact catalogues for one subject')
+    parser.add_argument('--paper', action='append', help='Compact only the selected paper IDs')
+    args = parser.parse_args()
+    if args.paper and not args.slug:
+        parser.error('--paper requires --slug')
     index = json.loads((DATA / 'packs/index.json').read_text())
     pack_files = [DATA / 'packs' / entry['file'] for entry in index['packs']]
     # Packs that are built but not listed (e.g. Computer Science) still own catalogues.
     for folder in (DATA / 'packs').iterdir():
         if folder.is_dir():
             pack_files += [p for p in folder.glob('*.json') if p not in pack_files]
+    if args.slug:
+        pack_files = [p for p in pack_files if p.parent.name == args.slug and (not args.paper or p.stem in args.paper)]
     packs = {p: json.loads(p.read_text()) for p in pack_files}
     stems = collections.defaultdict(set)  # catalogue path -> stem asset names
     for pack in packs.values():
@@ -142,7 +161,8 @@ def main():
             if m:
                 slug, paper, name = m.groups()
                 stems[str(DATA / f'{slug}-assets/{paper}.json')].add(name)
-    catalogues = sorted(str(p) for p in DATA.glob('*-assets/*.json'))
+    catalogue_dir = f'{args.slug}-assets' if args.slug else '*-assets'
+    catalogues = sorted(str(p) for p in DATA.glob(f'{catalogue_dir}/*.json') if not args.paper or p.stem in args.paper)
     jobs = [(c, stems.get(c, set())) for c in catalogues]
     removed = collections.defaultdict(list)  # url -> catalogue
     totals = collections.Counter()

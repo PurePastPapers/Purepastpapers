@@ -6,12 +6,27 @@ import { APP, LIMITS } from '../config/app.config.js';
 import { createBus } from '../core/bus.js';
 import { uid } from '../core/utils.js';
 import { latestByQuestion } from '../engine/analytics.js';
-import { localAdapter } from './adapters/local-adapter.js';
-import { supabaseAdapter } from './adapters/supabase-adapter.js';
+import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
+import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
+import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
+import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
 import { LEGACY_SPEC_IDS } from '../config/spec-id-migrations.js';
+import { mergeProgressDocuments, paperAttemptKey } from './progress-merge.js';
+import { isExportedTest, isOfflineSession, isStoredTestExport, putExport, putOfflineAttempt, removeOfflinePart, removeTestExport } from './offline-progress.js';
 
-/** The cloud adapter is the default when configured; browser-only accounts use an explicit legacy login. */
+const guestExportsKey = `${APP.storageNamespace}:guest-pdf-tests`;
+
+function guestProgress() {
+  const doc = emptyProgress('guest');
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(guestExportsKey) || 'null');
+    if (saved) Object.assign(doc, saved);
+  } catch {}
+  return normalise(doc, 'guest');
+}
+
+/** The cloud adapter is the default when configured; the disposable demo account runs on the browser-only adapter. */
 const backendAdapter = SUPABASE_CONFIGURED ? supabaseAdapter : localAdapter;
 const legacyModeKey = `${APP.storageNamespace}:legacy-mode`;
 let activeAdapter = backendAdapter;
@@ -33,6 +48,9 @@ export const events = createBus();
 let user = null;
 let progress = null;
 let learnedCache = null;
+let progressBase = null;
+let progressViewBase = null;
+let progressWrites = Promise.resolve();
 
 /** PRD 8.4 user_progress document, plus sessions, custom tests and preferences. */
 const emptyProgress = (userId) => ({
@@ -73,10 +91,127 @@ function requireProgress() {
   return progress;
 }
 
+// Serialise all account document changes, including exported-test and ink saves.
+// The preceding local snapshot lets queued edits be rebased onto the document
+// that actually committed, including independent changes from another device.
+function queueProgressWrite(update = null) {
+  const owner = user.user_id, adapter = activeAdapter, doc = progress;
+  const snapshot = structuredClone(doc);
+  const submissionBase = structuredClone(progressViewBase || progressBase || emptyProgress(owner));
+  progressViewBase = structuredClone(snapshot);
+  const previous = progressWrites;
+  const write = previous.catch(() => null).then(async prior => {
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    const same = prior?.owner === owner && prior.doc === doc;
+    const base = same ? prior.fresh : structuredClone(progressBase || emptyProgress(owner));
+    const desired = same ? mergeProgressDocuments(submissionBase, snapshot, base) : snapshot;
+    let value;
+    const fresh = normalise(await adapter.updateProgress(owner, remote => {
+      const merged = mergeProgressDocuments(base, desired, normalise(remote, owner));
+      if (update) value = update(merged);
+      return merged;
+    }), owner);
+    if (user?.user_id !== owner || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Please sign in again.');
+    try {
+      // Rebase both the visible document and the most recently submitted local
+      // image. A later edit may have observed a remote addition since submission.
+      const view = mergeProgressDocuments(desired, progressViewBase, fresh);
+      const visible = mergeProgressDocuments(desired, doc, fresh);
+      progressBase = structuredClone(fresh);
+      progressViewBase = view;
+      Object.assign(doc, visible);
+    } catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
+    learnedCache = null;
+    return { owner, doc, snapshot, fresh, value };
+  });
+  progressWrites = write;
+  return write;
+}
+
 async function persist({ silent = false } = {}) {
-  // Guest selections and attempts live only in memory until an account is created.
-  if (user) await activeAdapter.saveProgress(user.user_id, progress);
+  if (user) await queueProgressWrite();
   if (!silent) events.emit('progress', progress);
+}
+
+// ─────────────────────────────── privacy policy ───────────────────────────────
+// A cloud account must have agreed to the current privacy policy before anything is loaded or
+// saved for it. Until it has, the site stays in guest mode and the app asks (event 'privacy').
+
+let privacyPending = null; // { user, agreedBefore, isNew } while the app is asking
+
+/** True when this account has agreed to the current version, recording an agreement it gave at sign-up. */
+async function hasCurrentPrivacyAgreement(authUser) {
+  // Ticked on the email sign-up form: Supabase Auth keeps that with the account. Copy it into the
+  // agreements table too (the callback page usually has already; a repeat is ignored).
+  if (authUser.privacy_signup_version === PRIVACY_POLICY_VERSION) {
+    supabaseAdapter.recordPrivacyAgreement(authUser.user_id, 'signup').catch((error) => console.warn(error));
+    return { agreed: true, agreedBefore: true };
+  }
+  const versions = await supabaseAdapter.privacyAgreements();
+  if (versions.includes(PRIVACY_POLICY_VERSION)) return { agreed: true, agreedBefore: true };
+  return { agreed: false, agreedBefore: versions.length > 0 };
+}
+
+function holdForPrivacy(authUser, agreedBefore, guestDoc = null) {
+  const created = Date.parse(authUser.created_at);
+  privacyPending = {
+    user: authUser,
+    agreedBefore,
+    // Made after online agreement began and never agreed: declining removes the account.
+    isNew: !agreedBefore && Number.isFinite(created) && created >= Date.parse(PRIVACY_REQUIRED_FROM),
+  };
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestDoc || guestProgress();
+  progressBase = null;
+  progressViewBase = null;
+  learnedCache = null;
+}
+
+/** { name, email, agreedBefore, isNew } while the site is waiting for an answer, else null. */
+export function privacyQuestion() {
+  if (!privacyPending) return null;
+  const { user: pendingUser, agreedBefore, isNew } = privacyPending;
+  return { name: pendingUser.display_name, email: pendingUser.email, agreedBefore, isNew };
+}
+
+/** The student agreed (and confirmed they are 13+ or a parent agreed): record it and open the account. */
+export async function acceptPrivacy() {
+  if (!privacyPending) return user;
+  await supabaseAdapter.recordPrivacyAgreement(privacyPending.user.user_id, 'prompt');
+  privacyPending = null;
+  await init();
+  events.emit('auth', user);
+  return user;
+}
+
+/**
+ * The student declined. An existing account is signed out and kept (they can agree next time);
+ * a new account that never agreed is deleted. Either way the site carries on in guest mode.
+ * Returns { deleted }.
+ */
+export async function declinePrivacy() {
+  if (!privacyPending) return { deleted: false };
+  const { user: pendingUser, isNew } = privacyPending;
+  privacyPending = null;
+  try {
+    if (isNew) {
+      await supabaseAdapter.deleteUser(pendingUser.user_id, pendingUser.email);
+      if (globalThis.indexedDB) await ink.deleteInkOwnerData(pendingUser.user_id).catch(() => {});
+    } else {
+      await supabaseAdapter.signOut();
+    }
+  } catch (error) {
+    // Never leave the account signed in after a refusal.
+    await supabaseAdapter.signOut().catch(() => {});
+    if (isNew) throw error;
+  }
+  user = null;
+  activeAdapter = backendAdapter;
+  progress = guestProgress();
+  learnedCache = null;
+  events.emit('auth', null);
+  return { deleted: isNew };
 }
 
 // ───────────────────────────────── accounts ─────────────────────────────────
@@ -84,6 +219,7 @@ async function persist({ silent = false } = {}) {
 /** Restores the logged-in user (if any). Call once at start-up. */
 export async function init() {
   activeAdapter = backendAdapter;
+  privacyPending = null;
   try {
     user = await activeAdapter.currentUser();
   } catch (error) {
@@ -105,6 +241,22 @@ export async function init() {
   // A confirmed session means nothing is waiting any more (for example the email link was
   // opened in another tab), so the sign-up form must not stay paused for this browser.
   if (user) setAwaitingConfirmation(null);
+  if (user && activeAdapter === supabaseAdapter) {
+    try {
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user);
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore);
+        return null;
+      }
+    } catch (error) {
+      // Without knowing, nothing may be loaded or saved: carry on as a guest.
+      console.warn('Privacy agreement could not be checked; continuing with public browsing:', error);
+      user = null;
+      progress = guestProgress();
+      learnedCache = null;
+      return null;
+    }
+  }
   if (user) {
     try {
       let saved = await activeAdapter.loadProgress(user.user_id);
@@ -113,33 +265,132 @@ export async function init() {
         saved = await activeAdapter.loadProgress(user.user_id);
       }
       progress = normalise(saved, user.user_id);
+      progressBase = structuredClone(progress);
+      progressViewBase = structuredClone(progress);
     } catch (error) {
       // Never replace a cloud snapshot with an empty guest document after a read failure.
       console.warn('Saved progress could not be restored; continuing with public browsing:', error);
       user = null;
       activeAdapter = backendAdapter;
-      progress = emptyProgress('guest');
+      progress = guestProgress();
     }
   } else {
-    progress = emptyProgress('guest');
+    progress = guestProgress();
   }
   learnedCache = null;
+  if (user) syncInk().catch(() => {});
   return user;
 }
 
 export const currentUser = () => user;
 export const isSignedIn = () => Boolean(user);
+export const cloudAccountId = () => activeAdapter === supabaseAdapter ? user?.user_id ?? null : null;
+const inkOwner = () => user?.user_id || 'guest';
+const inkCloud = { deleteInkConflict, deleteInkResponse, loadInkResponses, saveInkResponse };
+const inkAdapter = () => user && activeAdapter === supabaseAdapter ? inkCloud : null;
+export const inkRepository = () => ink.createInkRepository(inkOwner());
+export async function loadInkState(responseId, partId, { waitForCloudMs } = {}) {
+  const owner = inkOwner();
+  const adapter = inkAdapter();
+  const repository = ink.createInkRepository(owner);
+  if (adapter && globalThis.navigator?.onLine !== false) {
+    const controller = waitForCloudMs === undefined ? null : new AbortController();
+    let timer;
+    try {
+      const synced = ink.loadSyncedInk(owner, responseId, partId, adapter, { signal: controller?.signal });
+      if (!controller) return await synced;
+      const deadline = new Promise((resolve, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          reject(controller.signal.reason);
+        }, waitForCloudMs);
+      });
+      return await Promise.race([synced, deadline]);
+    }
+    catch { /* local handwriting remains usable offline */ }
+    finally { clearTimeout(timer); }
+  }
+  const records = (await repository.listByResponse(responseId)).filter(record => record.partId === partId);
+  return { record: records.find(record => !record.conflict) || null, conflicts: records.filter(record => record.conflict) };
+}
+globalThis.addEventListener?.('online', () => syncInk().catch(() => {}));
+globalThis.document?.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') syncInk().catch(() => {});
+});
+export const loadInk = async (responseId, partId) => (await loadInkState(responseId, partId)).record;
+export async function listInkForPart(partId) {
+  if (!inkAdapter() || globalThis.navigator?.onLine === false) return [];
+  return listInkDraftsForPart(inkOwner(), partId);
+}
+const syncingInk = new Map();
+export async function syncInk(response = null) {
+  const adapter = inkAdapter();
+  if (!adapter || !globalThis.indexedDB || globalThis.navigator?.onLine === false) return false;
+  const owner = inkOwner();
+  const done = (syncingInk.get(owner) || Promise.resolve()).catch(() => {}).then(() =>
+    inkOwner() === owner ? ink.syncInkOutbox(owner, adapter, response) : { failed: 0, conflicts: 0 });
+  syncingInk.set(owner, done);
+  try {
+    const { failed, conflicts } = await done;
+    if (failed) throw new Error('Some handwriting could not be synced. Try again when you’re online.');
+    return inkOwner() === owner && !conflicts;
+  } finally {
+    if (syncingInk.get(owner) === done) syncingInk.delete(owner);
+  }
+}
+
+export function resolveInkConflict(responseId, partId, conflict, options) {
+  return ink.resolveInkConflict(inkOwner(), responseId, partId, conflict, options, inkAdapter());
+}
+
+function guestInkReferences(doc) {
+  const refs = new Map();
+  for (const attempt of [...doc.question_attempts, ...doc.saved_answers]) {
+    if (attempt.has_ink) refs.set(attempt.attempt_id, attempt.question_id);
+  }
+  try {
+    const prefix = `${APP.storageNamespace}:practice:guest:`;
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const key = sessionStorage.key(i);
+      if (!key?.startsWith(prefix)) continue;
+      const drafts = JSON.parse(sessionStorage.getItem(key) || '{}').inkAttempts;
+      for (const parts of Object.values(drafts || {})) {
+        for (const [partId, responseId] of Object.entries(parts)) if (typeof responseId === 'string') refs.set(responseId, partId);
+      }
+    }
+  } catch {}
+  return [...refs].slice(0, 1000);
+}
+
+async function deleteAttemptInk(attempt) {
+  if (!attempt?.has_ink) return;
+  const owner = inkOwner();
+  const adapter = inkAdapter();
+  if (adapter?.deleteInkResponse) await adapter.deleteInkResponse(owner, attempt.attempt_id, attempt.question_id);
+  await ink.createInkRepository(owner).remove(attempt.attempt_id, attempt.question_id);
+}
 export const backendInfo = () => ({ id: activeAdapter.id, label: activeAdapter.label, syncsAcrossDevices: activeAdapter.syncsAcrossDevices, cloudConfigured: SUPABASE_CONFIGURED });
+
+/** Starts "Continue with Google" (cloud accounts only). The browser leaves for Google and returns to auth-callback.html. */
+/** `privacyAgreed` must be true: the student ticked the privacy agreement first. */
+export async function signInWithGoogle(options = {}) {
+  if (!SUPABASE_CONFIGURED) throw new Error('Google sign-in needs cloud accounts, which are not configured.');
+  // Guest practice lives in memory and would be lost when the browser leaves for Google. Stage it in
+  // this tab; the callback copies it into the account only if that account is brand new (see the adapter).
+  const guest = !user && progress ? { progress, inkReferences: guestInkReferences(progress) } : null;
+  return supabaseAdapter.signInWithGoogle({ ...options, guest });
+}
 
 /** `initialProgress` (optional) pre-fills the new account — used by the demo account. */
 export async function signUp({ initialProgress = null, redirectTo = null, ...details }) {
   const chosenAdapter = details.isDemo ? localAdapter : backendAdapter;
   const guestProgress = !user ? progress : null;
+  const guestInk = guestProgress ? guestInkReferences(guestProgress) : [];
   activeAdapter = chosenAdapter;
   if (chosenAdapter === supabaseAdapter) setLegacyMode(false);
   else if (SUPABASE_CONFIGURED && details.isDemo) setLegacyMode(true);
   if (chosenAdapter === supabaseAdapter && guestProgress) {
-    await supabaseAdapter.stagePendingSignup(details.email, guestProgress, redirectTo);
+    await supabaseAdapter.stagePendingSignup(details.email, guestProgress, redirectTo, guestInk);
   }
   let created;
   try {
@@ -155,6 +406,7 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     return null;
   }
   user = created;
+  if (chosenAdapter === supabaseAdapter) await supabaseAdapter.recordPrivacyAgreement(user.user_id, 'signup').catch((error) => console.warn(error));
   // Carry a guest's browser search and unsaved question draft into the new account.
   if (guestProgress && typeof sessionStorage !== 'undefined') {
     const prefix = `${APP.storageNamespace}:practice:guest:`;
@@ -172,9 +424,12 @@ export async function signUp({ initialProgress = null, redirectTo = null, ...det
     } catch { /* storage may be unavailable; progress remains intact */ }
   }
   progress = normalise(initialProgress || guestProgress, user.user_id);
+  progressBase = structuredClone(progress);
+  progressViewBase = structuredClone(progress);
   learnedCache = null;
   try {
     await activeAdapter.saveProgress(user.user_id, progress);
+    await ink.adoptGuestInk(user.user_id, guestInk).catch(() => {});
     if (chosenAdapter === supabaseAdapter) await supabaseAdapter.clearPendingSignup(details.email);
   } catch (error) {
     user = null;
@@ -228,7 +483,8 @@ export function watchConfirmation(email, onConfirmed) {
 export async function finishConfirmedSignup() {
   setAwaitingConfirmation(null);
   await init();
-  events.emit('auth', user);
+  if (privacyPending) events.emit('privacy', privacyQuestion());
+  else events.emit('auth', user);
   return user;
 }
 
@@ -248,17 +504,33 @@ export async function signIn(details) {
   const previousAdapter = activeAdapter;
   const previousProgress = progress || emptyProgress('guest');
   const previousLearnedCache = learnedCache;
+  const previousProgressBase = progressBase;
+  const previousProgressViewBase = progressViewBase;
   activeAdapter = backendAdapter;
   try {
     user = await activeAdapter.signIn(details);
     setAwaitingConfirmation(null);
     setLegacyMode(false);
+    if (activeAdapter === supabaseAdapter) {
+      // Nothing may load for this account until its privacy agreement is known.
+      const { agreed, agreedBefore } = await hasCurrentPrivacyAgreement(user).catch(async (error) => {
+        await supabaseAdapter.signOut().catch(() => {});
+        throw error;
+      });
+      if (!agreed) {
+        holdForPrivacy(user, agreedBefore, previousUser ? null : previousProgress);
+        events.emit('privacy', privacyQuestion());
+        return null;
+      }
+    }
     let saved = await activeAdapter.loadProgress(user.user_id);
     if (!saved && activeAdapter === supabaseAdapter) {
       await supabaseAdapter.restorePendingSignup(user.email, user.user_id);
       saved = await activeAdapter.loadProgress(user.user_id);
     }
     progress = normalise(saved, user.user_id);
+    progressBase = structuredClone(progress);
+    progressViewBase = structuredClone(progress);
     learnedCache = null;
     events.emit('auth', user);
     return user;
@@ -268,18 +540,10 @@ export async function signIn(details) {
     activeAdapter = previousAdapter;
     progress = previousProgress;
     learnedCache = previousLearnedCache;
+    progressBase = previousProgressBase;
+    progressViewBase = previousProgressViewBase;
     throw error;
   }
-}
-
-export async function signInLegacy(details) {
-  activeAdapter = localAdapter;
-  user = await localAdapter.signIn(details);
-  setLegacyMode(SUPABASE_CONFIGURED);
-  progress = normalise(await localAdapter.loadProgress(user.user_id), user.user_id);
-  learnedCache = null;
-  events.emit('auth', user);
-  return user;
 }
 
 /**
@@ -314,7 +578,7 @@ export async function signOut() {
   user = null;
   setLegacyMode(false);
   activeAdapter = backendAdapter;
-  progress = emptyProgress('guest');
+  progress = guestProgress();
   learnedCache = null;
   events.emit('auth', null);
 }
@@ -328,11 +592,13 @@ export async function updateProfile(patch) {
 export const changePassword = (currentPassword, newPassword) => activeAdapter.changePassword(user.user_id, currentPassword, newPassword);
 
 export async function deleteAccount() {
-  await activeAdapter.deleteUser(user.user_id, user.email);
+  const owner = user.user_id;
+  await activeAdapter.deleteUser(owner, user.email);
+  if (globalThis.indexedDB) await ink.deleteInkOwnerData(owner).catch(() => {});
   user = null;
   setLegacyMode(false);
   activeAdapter = backendAdapter;
-  progress = emptyProgress('guest');
+  progress = guestProgress();
   learnedCache = null;
   events.emit('auth', null);
 }
@@ -394,7 +660,7 @@ export const getSession = (sessionId) => requireProgress().sessions.find((sessio
 /** Unfinished sessions worth resuming (single-question sessions only once something was entered). */
 export function resumableSessions() {
   return requireProgress()
-    .sessions.filter((session) => session.status !== 'completed')
+    .sessions.filter((session) => session.status !== 'completed' && !isOfflineSession(session))
     .filter((session) => session.kind !== 'single' || Object.keys(session.marks || {}).length > 0)
     .sort((a, b) => (a.started_at < b.started_at ? 1 : -1));
 }
@@ -405,7 +671,7 @@ function upsertSession(session) {
   if (index >= 0) doc.sessions[index] = session;
   else doc.sessions.push(session);
   // Keep storage bounded: old completed sessions go, their attempts stay in the history.
-  const completed = doc.sessions.filter((candidate) => candidate.status === 'completed');
+  const completed = doc.sessions.filter((candidate) => candidate.status === 'completed' && !isOfflineSession(candidate));
   if (completed.length > LIMITS.keptCompletedSessions) {
     const drop = new Set(
       completed
@@ -433,12 +699,16 @@ export async function deleteSession(sessionId) {
 export async function commitSessionResult(session, questionAttempts = [], paperAttempt = null, unmarkedAnswers = []) {
   const doc = requireProgress();
   for (const attempt of questionAttempts) {
-    attempt.attempt_id ||= uid('att');
+    attempt.attempt_id ||= `${session.session_id}:${attempt.question_id}`;
     absorbWaiting(doc, attempt);
   }
-  doc.question_attempts.push(...questionAttempts);
-  for (const entry of unmarkedAnswers) keepWaiting(doc, entry);
-  if (paperAttempt) doc.paper_attempts.push(paperAttempt);
+  for (const attempt of questionAttempts) {
+    if (!doc.question_attempts.some(candidate => candidate.attempt_id === attempt.attempt_id)) doc.question_attempts.push(attempt);
+  }
+  for (const entry of unmarkedAnswers) keepWaiting(doc, {
+    ...entry, attempt_id: entry.attempt_id || `${session.session_id}:${entry.question_id}`,
+  });
+  if (paperAttempt && !doc.paper_attempts.some(candidate => candidate.session_id === session.session_id)) doc.paper_attempts.push(paperAttempt);
   upsertSession(session);
   await persist();
 }
@@ -454,15 +724,17 @@ const waitingIndex = (doc, attemptId) => (attemptId ? doc.saved_answers.findInde
 const markedAttempt = (doc, attemptId) => (attemptId ? doc.question_attempts.find((entry) => entry.attempt_id === attemptId) : null);
 
 /** Adds a go saved to mark later, or updates one when its attempt_id is already waiting. */
-function keepWaiting(doc, { attempt_id = null, question_id, subject_id, answer = '', session_id = null, group_attempt_id = null }, now = new Date().toISOString()) {
+function keepWaiting(doc, { attempt_id = null, question_id, subject_id, answer = '', session_id = null, group_attempt_id = null, has_ink = undefined }, now = new Date().toISOString()) {
   const index = waitingIndex(doc, attempt_id);
   if (index >= 0) {
-    Object.assign(doc.saved_answers[index], { answer, updated_at: now }, session_id ? { session_id } : {});
+    Object.assign(doc.saved_answers[index], { answer, updated_at: now }, session_id ? { session_id } : {},
+      has_ink === undefined ? {} : { has_ink });
     return doc.saved_answers[index];
   }
   const entry = { attempt_id: attempt_id || uid('att'), question_id, subject_id, answer, timestamp: now, updated_at: now };
   if (session_id) entry.session_id = session_id;
   if (group_attempt_id) entry.group_attempt_id = group_attempt_id;
+  if (has_ink) entry.has_ink = true;
   doc.saved_answers.push(entry);
   return entry;
 }
@@ -474,6 +746,7 @@ function absorbWaiting(doc, attempt) {
   const [entry] = doc.saved_answers.splice(index, 1);
   if (hasText(entry.answer) && !hasText(attempt.answer)) attempt.answer = entry.answer;
   attempt.answered_at = entry.timestamp;
+  if (entry.has_ink && attempt.has_ink === undefined) attempt.has_ink = true;
   if (entry.group_attempt_id && !attempt.group_attempt_id) attempt.group_attempt_id = entry.group_attempt_id;
   if (attempt.inline) attempt.saved_answer = entry;
 }
@@ -509,19 +782,40 @@ export function answerFor(questionId) {
  * Save an answer without a mark. With an attemptId it changes that go's answer (a marked
  * go keeps its mark); without one it starts a new go that waits to be marked.
  */
-export async function saveAnswerUnmarked(question, answer = '', { attemptId = null, groupAttemptId = null } = {}) {
+// Apply one answer's change to the current account document. An old Practice
+// tab may otherwise overwrite answers saved on another device.
+export async function saveAnswerUnmarked(question, answer = '', { attemptId = null, groupAttemptId = null, hasInk = undefined } = {}) {
   const doc = requireProgress();
   const text = String(answer || '');
-  const marked = markedAttempt(doc, attemptId);
-  if (marked) {
-    marked.answer = text;
-    marked.answer_edited_at = new Date().toISOString();
-    await persist();
-    return { ...marked, waiting: false };
+  const id = attemptId || uid('att');
+  const now = new Date().toISOString();
+  const change = (target) => {
+    const marked = markedAttempt(target, id);
+    if (marked) {
+      if (marked.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
+      marked.answer = text;
+      if (hasInk !== undefined) marked.has_ink = hasInk;
+      marked.answer_edited_at = now;
+      return { ...marked, waiting: false };
+    }
+    if (hasInk === false && !hasText(text)) {
+      const index = waitingIndex(target, id);
+      if (index >= 0 && target.saved_answers[index].question_id === question.question_id) target.saved_answers.splice(index, 1);
+      return null;
+    }
+    const entry = keepWaiting(target, { attempt_id: id, question_id: question.question_id, subject_id: question.subject_id,
+      answer: text, group_attempt_id: groupAttemptId, has_ink: hasInk }, now);
+    return { ...entry, waiting: true };
+  };
+  if (user && activeAdapter === supabaseAdapter && hasInk !== undefined) {
+    const { value } = await queueProgressWrite(change);
+    events.emit('progress', doc);
+    return value;
   }
-  const entry = keepWaiting(doc, { attempt_id: attemptId, question_id: question.question_id, subject_id: question.subject_id, answer: text, group_attempt_id: groupAttemptId });
-  await persist();
-  return { ...entry, waiting: true };
+  const hadWaiting = waitingIndex(doc, id) >= 0;
+  const result = change(doc);
+  if (result || hadWaiting) await persist();
+  return result;
 }
 
 /**
@@ -529,25 +823,32 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self' } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
+  const provenance = markedBy === 'ai-suggested' ? markedBy : 'self';
   if (target) {
+    if (target.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
+    if (hasInk !== undefined) target.has_ink = hasInk;
     if (hasText(answer)) target.answer = answer;
     if (target.marks_awarded !== marks) {
-      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks }];
+      target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks, marked_by: target.marked_by || 'self' }];
       target.marks_awarded = marks;
+      target.marked_by = provenance;
       target.max_marks = question.marks;
       target.edited_at = new Date().toISOString();
+    } else if (markedBy === 'ai-suggested') {
+      target.marked_by = provenance;
     }
     await persist();
     return target;
   }
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
-    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: 'self', inline: true };
+    difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
+  if (hasInk !== undefined) attempt.has_ink = hasInk;
   absorbWaiting(doc, attempt);
   doc.question_attempts.push(attempt);
   await persist();
@@ -559,10 +860,12 @@ export async function changeQuestionMark(attemptOrQuestionId, marks) {
   const doc = requireProgress();
   const attempt = markedAttempt(doc, attemptOrQuestionId) || latestByQuestion(doc.question_attempts).get(attemptOrQuestionId);
   if (!attempt) throw new Error('There is no mark to change yet.');
+  if (attempt.session_id?.startsWith('paper_')) throw new Error('Change these marks from the exported test review.');
   if (!validMark(marks, attempt.max_marks)) throw new Error('Enter a whole number within the available marks.');
   if (attempt.marks_awarded === marks) return attempt;
-  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks }];
+  attempt.mark_edits = [...(attempt.mark_edits || []), { marks_awarded: attempt.marks_awarded, max_marks: attempt.max_marks, marked_by: attempt.marked_by || 'self' }];
   attempt.marks_awarded = marks;
+  attempt.marked_by = 'self';
   attempt.edited_at = new Date().toISOString();
   await persist();
   return attempt;
@@ -587,6 +890,13 @@ export async function undoQuestionMark(questionId, { attemptId = null } = {}) {
 /** Delete one go at a question, marked or waiting: its answer and mark are gone for good. */
 export async function removeAttempt(attemptId) {
   const doc = requireProgress();
+  const attempt = markedAttempt(doc, attemptId) || doc.saved_answers[waitingIndex(doc, attemptId)];
+  if (attempt?.session_id?.startsWith('paper_')) {
+    // Exported test marks are kept with the test itself, so they are removed there.
+    await deleteAttemptInk(attempt);
+    return writeOffline(offline => removeOfflinePart(offline, attemptId));
+  }
+  await deleteAttemptInk(attempt);
   const before = doc.question_attempts.length + doc.saved_answers.length;
   doc.question_attempts = doc.question_attempts.filter((entry) => entry.attempt_id !== attemptId);
   doc.saved_answers = doc.saved_answers.filter((entry) => entry.attempt_id !== attemptId);
@@ -600,31 +910,77 @@ export async function removeSavedAnswer(attemptId) {
   const doc = requireProgress();
   const index = waitingIndex(doc, attemptId);
   if (index < 0) return;
+  await deleteAttemptInk(doc.saved_answers[index]);
   doc.saved_answers.splice(index, 1);
   await persist();
 }
 
 /** Logs a paper score entered by hand (a paper sat on paper). */
 export async function addPaperAttempt(paperAttempt) {
-  requireProgress().paper_attempts.push(paperAttempt);
+  paperAttempt.attempt_id ||= uid('paperatt');
+  const attempts = requireProgress().paper_attempts;
+  const key = paperAttemptKey(paperAttempt);
+  const index = attempts.findIndex(candidate => paperAttemptKey(candidate) === key);
+  if (index < 0) attempts.push(paperAttempt);
+  else attempts[index] = paperAttempt;
   await persist();
 }
 
 export async function deletePaperAttempt(paperAttempt) {
   const doc = requireProgress();
-  doc.paper_attempts = doc.paper_attempts.filter((candidate) => candidate !== paperAttempt);
+  const key = paperAttemptKey(paperAttempt);
+  doc.paper_attempts = doc.paper_attempts.filter(candidate => paperAttemptKey(candidate) !== key);
   await persist();
 }
 
 // ───────────────────────────── custom tests (PRD 8.3: user_custom_test) ─────────────────────────────
 
-export const getCustomTest = (paperId) => requireProgress().custom_tests.find((paper) => paper.paper_id === paperId) || null;
+export const getCustomTest = (paperId) => requireProgress().custom_tests.find((paper) => paper.paper_id === paperId && !paper.export_deleted) || null;
 
 export async function saveCustomTest(paper) {
   const doc = requireProgress();
-  doc.custom_tests = [...doc.custom_tests.filter((candidate) => candidate.paper_id !== paper.paper_id), paper].slice(-60);
+  const exports = doc.custom_tests.filter(isStoredTestExport);
+  const ordinary = doc.custom_tests.filter(candidate => !isStoredTestExport(candidate) && candidate.paper_id !== paper.paper_id);
+  doc.custom_tests = [...exports, ...[...ordinary, paper].slice(-60)];
   await persist({ silent: true });
 }
+
+export const exportedTests = () => requireProgress().custom_tests.filter(isExportedTest);
+export const offlineAttempts = (paperId) => requireProgress().sessions.filter(session => isOfflineSession(session) && session.paper_id === paperId);
+
+let offlineWrites = Promise.resolve();
+function writeOffline(update) {
+  const accountId = user?.user_id ?? null;
+  const doc = requireProgress();
+  if (accountId) return queueProgressWrite(update).then(result => result.value);
+  const promise = offlineWrites.catch(() => {}).then(async () => {
+    if (user || progress !== doc) throw new Error('Your account changed. Open the test again.');
+    const copy = structuredClone(doc);
+    const value = update(copy);
+    try {
+      sessionStorage.setItem(guestExportsKey, JSON.stringify({
+        custom_tests: copy.custom_tests.filter(isStoredTestExport),
+        sessions: copy.sessions.filter(isOfflineSession),
+        question_attempts: copy.question_attempts.filter(attempt => attempt.session_id?.startsWith('paper_')),
+        paper_attempts: copy.paper_attempts.filter(attempt => attempt.session_kind === 'offline_test'),
+      }));
+    } catch {
+      throw new Error('This browser could not save the exported test. Free up browser storage and try again.');
+    }
+    Object.assign(doc, copy);
+    return value;
+  });
+  offlineWrites = promise;
+  return promise;
+}
+
+export const saveExportedTest = snapshot => writeOffline(doc => putExport(doc, snapshot));
+export const deleteExportedTest = (paperId, createdAt) => writeOffline(doc => removeTestExport(doc, paperId, createdAt));
+export const saveOfflineAttempt = (paperId, options = {}) => writeOffline(doc => {
+  const paper = doc.custom_tests.find(test => test.paper_id === paperId && isExportedTest(test));
+  if (!paper) throw new Error('This exported test is unavailable in your account.');
+  return putOfflineAttempt(doc, paper, options);
+});
 
 // ───────────────────────────── bulk writes, export, import, reset ─────────────────────────────
 
@@ -639,18 +995,55 @@ export function exportData() {
   return { app: 'onspec', exported_at: new Date().toISOString(), user: { ...user }, progress: structuredClone(requireProgress()) };
 }
 
+export async function exportDataWithInk() {
+  const owner = inkOwner();
+  const data = exportData();
+  if (globalThis.indexedDB) data.ink = await ink.exportInkOwnerData(owner);
+  if (inkAdapter()?.loadInkResponses) {
+    const remote = await inkAdapter().loadInkResponses(owner);
+    if (remote.length && !data.ink) data.ink = { schemaVersion: 1, ownerId: owner, records: [] };
+    const seen = new Set(data.ink?.records.map(record => JSON.stringify([record.responseId, record.partId, record.sections])));
+    for (const record of remote) {
+      const key = JSON.stringify([record.responseId, record.partId, record.sections]);
+      if (!seen.has(key)) { data.ink.records.push(record); seen.add(key); }
+    }
+  }
+  if (inkOwner() !== owner) throw new Error('Your account changed. Open the account page again.');
+  return data;
+}
+
+async function replaceProgress(replacement) {
+  const account = user;
+  const adapter = activeAdapter;
+  const doc = progress;
+  // Place replacement in the same queue. Edits queued against the old document
+  // fail their ownership/document check before they can reach the adapter.
+  const write = progressWrites.catch(() => {}).then(async () => {
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    await adapter.saveProgress(account.user_id, replacement, { replace: true });
+    if (user?.user_id !== account.user_id || activeAdapter !== adapter || progress !== doc) throw new Error('Your account changed. Open the account page again.');
+    progress = replacement;
+    progressBase = structuredClone(replacement);
+    progressViewBase = structuredClone(replacement);
+    learnedCache = null;
+    events.emit('progress', progress);
+  });
+  progressWrites = write;
+  await write;
+}
+
 export async function importData(data) {
   const incoming = data?.progress ?? data;
   if (!incoming || !Array.isArray(incoming.question_attempts) || !Array.isArray(incoming.learned_spec_points)) {
     throw new Error('That file is not a PPP progress export.');
   }
-  progress = normalise(incoming, user.user_id);
-  learnedCache = null;
-  await persist();
+  const owner = user.user_id;
+  if (data?.ink) await ink.importInkOwnerData(owner, data.ink);
+  if (inkOwner() !== owner) throw new Error('Your account changed. Open the account page again.');
+  await replaceProgress(normalise(incoming, owner));
+  if (data?.ink) syncInk().catch(() => {});
 }
 
 export async function resetProgress() {
-  progress = emptyProgress(user.user_id);
-  learnedCache = null;
-  await persist();
+  await replaceProgress(emptyProgress(user.user_id));
 }

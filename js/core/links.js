@@ -16,11 +16,15 @@ export const links = {
   subjects: (params) => `#/subjects${query(params)}`,
   /** `params.tier` opens a tiered GCSE on one tier before it is added. */
   subject: (subjectId, params) => `#/subject/${enc(subjectId)}${query(params)}`,
-  /** A paper list (official by default), optionally opened on one subject. */
-  papers: (subjectId = null, paperType = 'real_past_paper') => `#${PAPER_LISTS[paperType] || '/papers'}${query({ subject: subjectId })}`,
+  /** A paper list (official by default), optionally opened on one subject and tier. */
+  papers: (subjectId = null, paperType = 'real_past_paper', tier = null) => `#${PAPER_LISTS[paperType] || '/papers'}${query({ subject: subjectId, tier })}`,
   paper: (subjectId, paperId) => `#/paper/${enc(subjectId)}/${enc(paperId)}`,
   practice: (params) => `#/practice${query(params)}`,
+  exportedTests: (params) => `#/practice/exported${query(params)}`,
+  exportedTest: (paperId, params) => `#/practice/exported/${enc(paperId)}${query(params)}`,
   session: (sessionId) => `#/session/${enc(sessionId)}`,
+  flashcards: (params) => `#/flashcards${query(params)}`,
+  studySummary: () => '/study-summary/',
   hub: (params) => `#/hub${query(params)}`,
   aiPapers: () => '#/ai-papers',
   predicted: () => '#/predicted',
@@ -31,7 +35,6 @@ export const links = {
   /** `email` pre-fills the form; `newcode` explains how to get a new confirmation code. */
   login: (next = null, { email = null, newcode = false } = {}) => `#/login${query({ next, email, newcode: newcode ? 1 : null })}`,
   signup: (next = null) => `#/signup${query({ next })}`,
-  legacyLogin: () => '#/legacy-login',
   forgotPassword: (email = null) => `#/forgot-password${query({ email })}`,
 };
 
@@ -47,6 +50,7 @@ export function backLabel(route) {
   if (path === '/ai-papers') return 'Back to AI papers';
   if (path === '/predicted') return 'Back to predicted papers';
   if (path === '/practice') return 'Back to practice';
+  if (path === '/flashcards') return 'Back to Flashcards';
   if (path === '/hub') return 'Back to the Data Hub';
   if (path.startsWith('/subject/')) return 'Back to the subject';
   if (path === '/subjects') return 'Back to my subjects';

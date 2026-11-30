@@ -104,23 +104,29 @@ export function writeLocalPack(pack) {
   invalidateContent();
 }
 
+export function getPackIndex() {
+  packsPromise ??= fetchJson('packs/index.json').catch((error) => {
+    packsPromise = null;
+    throw error;
+  });
+  return packsPromise;
+}
+
 /** Enabled packs for one subject. An index entry may name its `subject_id`; an
  * entry without one is loaded for every subject (local and older packs). */
 async function getPacks(subjectId) {
-  packsPromise ??= fetchJson('packs/index.json').catch(() => ({ packs: [] }));
-  const index = await packsPromise;
+  const index = await getPackIndex();
   const wanted = (index.packs || []).filter((entry) => entry.enabled !== false && (!entry.subject_id || entry.subject_id === subjectId));
   const packs = await Promise.all(wanted.map((entry) => {
     if (!packPromises.has(entry.file)) {
       packPromises.set(entry.file, fetchJson(`packs/${entry.file}`).then((pack) => ({ ...pack, file: entry.file })).catch((error) => {
-        console.warn(`Content pack "${entry.file}" could not be loaded.`, error);
         packPromises.delete(entry.file);
-        return null;
+        throw error;
       }));
     }
     return packPromises.get(entry.file);
   }));
-  return [...packs.filter(Boolean), readLocalPack()];
+  return [...packs, readLocalPack()];
 }
 
 /** Call after content changes so the next read rebuilds from source. */
@@ -171,7 +177,7 @@ async function loadBundle(subjectId) {
 
   // Parts that build on each other's answers are offered together as one question, and
   // only once every part's topics are learned (engine/linked-parts.js).
-  linkGroups(questionsById);
+  linkGroups(questionsById, papersById);
 
   // Keep papers and questions consistent: a question that names a paper belongs to it.
   for (const question of questionsById.values()) {
@@ -201,11 +207,11 @@ async function loadBundle(subjectId) {
   await Promise.all([...foreignSubjects].map((id) => ensureSpec(id).catch(() => null)));
 
   const hasReviewedSource = questions.some(question => question.provenance?.review_status === 'model_reviewed');
-  // Authenticated source booklets supersede generated catalogue placeholders.
+  // Authenticated source booklets supersede unverified catalogue placeholders.
   // Keep the original lookup records so saved sessions and marks still resolve.
   const generatedIds = new Set(basePapers.map(paper => paper.paper_id));
   const papers = [...papersById.values()].filter(paper => (CONTENT.showSampleContent || !paper.is_sample) && (!hasReviewedSource ||
-    !generatedIds.has(paper.paper_id) || paper.question_ids.some(id =>
+    !generatedIds.has(paper.paper_id) || paper.catalogue_verified === true || paper.resources_only || paper.question_ids.some(id =>
       questionsById.get(id)?.provenance?.review_status === 'model_reviewed')));
   return { subject, spec, papers, papersById, questions, questionsById, textbooks: textbooks?.index || null };
 }

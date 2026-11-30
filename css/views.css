@@ -435,23 +435,38 @@
   display: flex;
   flex-direction: column;
 }
-.testlist li {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto 28px;
-  gap: 10px;
-  align-items: center;
+.testlist > li {
   padding: 6px 0;
   border-top: 1px solid var(--line);
   font-size: 14px;
+}
+.testlist__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.testlist__summary::-webkit-details-marker {
+  display: none;
+}
+.testlist__num::before {
+  content: '▸';
+  margin-inline-end: 4px;
+}
+.testlist details[open] .testlist__num::before {
+  content: '▾';
+}
+[data-test-preview-body]:not(:empty) {
+  padding-block: 10px 4px;
 }
 .testlist__num {
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 .testlist__topic {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .testlist .num {
   text-align: right;
@@ -1139,3 +1154,266 @@
 .runner__part:first-of-type { border-top: 0; margin-top: 8px; padding-top: 0; }
 .runner__part .textarea { min-height: 110px; }
 .runner .qgroup .qcontent { max-width: 760px; }
+
+/* ── Examiner's report panel (js/data/examiner-reports.js) ──
+   Opens under whichever is showing, question or mark scheme, so a student can read the
+   scheme and the examiners' comments together. Text, not crops (docs/EXAMINER-REPORTS.md). */
+.btn.is-on { background: var(--accent-wash); }
+.erpanel {
+  margin-top: 14px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  scroll-margin-top: 90px;
+}
+.erpanel:focus { outline: none; }
+.erpanel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.erpanel__title { font-weight: 700; min-width: 0; }
+.erpanel__title svg, .er-sec__fig svg, .erpanel__warn svg { vertical-align: -2px; margin-right: 4px; }
+.erpanel__title .muted { font-weight: 600; }
+.erpanel__close {
+  flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -6px -6px -6px 0;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.erpanel__close:hover, .erpanel__close:focus-visible { background: var(--surface-3); color: var(--ink); }
+.erpanel__warn { margin: 4px 0 0; color: var(--warn-ink); }
+.erpanel__body { margin-top: 8px; }
+.erpanel__body > * + * { margin-top: 8px; }
+.erpanel__body p, .erpanel__body ul { margin: 0; overflow-wrap: anywhere; }
+.erpanel__body ul { padding-left: 1.3em; list-style: disc; }
+.erpanel__body li + li { margin-top: 2px; }
+.er-sec + .er-sec { padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.er-sec > * + * { margin-top: 6px; }
+.er-sec__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); }
+.er-sec__badge { padding: 0 6px; border-radius: 99px; background: var(--surface-3); font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+.er-sec__sub { font-weight: 700; }
+.er-sec__fig { color: var(--ink-2); }
+.er-part { font-weight: 700; padding-top: 6px; border-top: 1px solid var(--line-strong); }
+.er-general > summary { cursor: pointer; font-weight: 600; }
+.er-general[open] > summary { margin-bottom: 6px; }
+.er-general > p + p { margin-top: 6px; }
+.erpanel__src { padding-top: 8px; border-top: 1px solid var(--line); }
+.erpanel__src a { white-space: nowrap; }
+/* Inside a session the report is a fold under the mark scheme. */
+.erfold { margin-top: 12px; }
+.erfold > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+.erfold > .erpanel { margin-top: 8px; }
+@media (max-width: 600px) {
+  .erpanel { padding: 10px 11px 8px; font-size: 0.92rem; }
+  .qsplit__main.is-scheme > .erpanel { margin-left: -8px; margin-right: -8px; }
+}
+.er-tip { padding: 6px 9px; border-radius: var(--radius-sm); background: var(--accent-wash); }
+.er-tip strong { margin-right: 4px; }
+.er-ex > summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.er-ex[open] > summary { margin-bottom: 6px; }
+.er-ex > ul { padding-left: 1.3em; list-style: disc; }
+.er-ex > ul > li + li { margin-top: 4px; }
+.er-ex > p { margin-top: 6px; }
+/* Crops of the printed report where it uses equations (Maths). Scaled to the panel; the
+   report text is the alt text. */
+.er-crops { position: relative; }
+.er-crops > [data-zoom-body] { display: grid; gap: 4px; cursor: zoom-in; }
+.er-crops > .zoom-btn { margin-top: 4px; }
+.er-crop { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; background: #fff; }
+
+/* The guest entry to Practice uses the same official source crops as the browser. */
+.starter-practice { max-width: 780px; margin-inline: auto; }
+.starter-practice .page-head { margin-block-end: 0; }
+.starter-practice__heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.starter-practice__heading .marks-pill { white-space: nowrap; }
+.starter-practice__question[data-zoom-body] { overflow-x: auto; }
+.starter-practice__question[data-zoom-body] img { min-width: 560px; }
+.starter-practice__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 12px; }
+.starter-practice__more { border-top: 1px solid var(--line); padding-top: 16px; }
+.starter-practice__more > summary { width: fit-content; list-style: none; }
+.starter-practice__more > summary::-webkit-details-marker { display: none; }
+.starter-practice__more[open] > summary svg { transform: rotate(180deg); }
+.starter-practice__choices { padding-top: 14px; }
+.starter-practice__scheme-crop { overflow-x: auto; }
+.starter-practice__scheme-crop .ms { min-width: 640px; }
+
+.lp-demo.btn {
+  background: var(--demo-colour);
+  color: #27231f;
+}
+.lp-demo.btn:hover {
+  background: color-mix(in srgb, var(--demo-colour) 82%, white);
+  color: #27231f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-demo { animation: demo-wobble 600ms ease-in-out 300ms both; }
+}
+@keyframes demo-wobble {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -4deg; }
+  65% { rotate: 3deg; }
+}
+
+/* Data Hub: Flashcards tab */
+.hf-dot { width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--sc); margin-right: 4px; vertical-align: -1px; }
+.hf-pair { grid-template-columns: 1.5fr 1fr; }
+.hf-heat { display: grid; grid-template-rows: repeat(7, 18px); grid-template-columns: repeat(var(--weeks), 1fr); grid-auto-flow: column; gap: 5px; }
+.hf-heat i, .hf-swatch { display: inline-block; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.12); background: var(--surface-3, #f3efe7); }
+.hf-heat i.is-future { visibility: hidden; }
+.hf-heat .lv-1, .hf-swatch.lv-1 { background: #cfe3d2; }
+.hf-heat .lv-2, .hf-swatch.lv-2 { background: #a3cfae; }
+.hf-heat .lv-3, .hf-swatch.lv-3 { background: #6fae80; }
+.hf-heat .lv-4, .hf-swatch.lv-4 { background: #4f9566; }
+.hf-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--ink-3, #6b635a); white-space: nowrap; }
+.hf-key .hf-swatch { width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border-color: var(--ink); }
+.hf-key span .hf-swatch { margin-right: 5px; }
+.hf-swatch.is-known, .hf-bar .is-known { background: #6aa77c; }
+.hf-swatch.is-learning, .hf-bar .is-learning { background: #e4b54a; }
+.hf-ratings { display: flex; height: 24px; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.hf-ratings i { display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 600; color: #2a2622; overflow: hidden; white-space: nowrap; }
+.hf-ratings .is-again { background: #e8a59a; }
+.hf-ratings .is-hard { background: #f0cf87; }
+.hf-ratings .is-good { background: #9ccaa6; }
+.hf-ratings .is-easy { background: #a9c8e6; }
+.hf-ratings + .hf-key + p { margin-top: 16px; }
+.hf-col-bar { width: 32%; min-width: 140px; }
+.hf-bar { display: flex; width: 100%; height: 12px; margin-bottom: 3px; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--surface); }
+.hf-bar i { display: block; height: 100%; }
+@media (max-width: 900px) { .hf-pair { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .hf-heat { grid-template-rows: repeat(7, 14px); gap: 3px; }
+  .hf-hide-phone { display: none; }
+  .hf-col-bar { min-width: 110px; }
+}
+.hf-table td { vertical-align: middle; }
+.hf-set { color: inherit; text-decoration: none; }
+.hf-set:hover { text-decoration: underline; }
+@media (max-width: 700px) { .hf-col-bar { min-width: 120px; } .hf-set { text-decoration: underline; } }
+
+/* AI suggestions live beside the existing self-mark controls. */
+.ai-marking {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin-block-start: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.ai-marking__action {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.ai-marking--batch[hidden] { display: none; }
+.ai-marking--batch { padding: clamp(12px, 2.5vw, 20px); }
+.ai-marking--batch :is(h2, p, ul) { margin: 0; }
+.ai-marking--batch summary { cursor: pointer; }
+
+.ai-marking__action > .btn {
+  flex: 0 1 auto;
+  gap: 5px;
+  min-width: 0;
+  padding-inline: 10px;
+  font-size: 0.875rem;
+}
+
+.ai-marking .btn {
+  min-height: 40px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.ai-marking__beta.tag {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.ai-marking__sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ai-marking__sources label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.875rem;
+}
+
+.ai-marking__status,
+.ai-marking__result p,
+.ai-marking__transcript p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-marking__transcript,
+.ai-marking__result {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.ai-marking__transcript .field {
+  min-width: 0;
+  margin: 0;
+}
+
+.ai-marking__transcript .textarea {
+  min-height: 5rem;
+  line-height: 1.5;
+}
+
+.ai-marking__preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 18rem;
+  justify-self: start;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  object-fit: contain;
+}
+
+.ai-marking__transcript > .btn,
+.ai-marking__result > .btn {
+  justify-self: start;
+}
+
+.ai-marking__result > p:first-child {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .ai-marking .btn,
+  .ai-marking__sources label { min-height: 44px; }
+}
+
+/* Keep keyboard and newly focused result actions clear of the sticky marking bar. */
+.markcard .ai-marking :is(button, textarea, input) {
+  scroll-margin-block: 12px 9rem;
+}

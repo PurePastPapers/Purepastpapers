@@ -4,26 +4,35 @@ import { LIMITS } from '../../config/app.config.js';
 import { $, esc, html, raw, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { getSubjects } from '../../data/content-repository.js';
+import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { links } from '../../core/links.js';
 import { openVerifyEmail, signupSteps } from '../verify-email.js';
+import { privacyTick } from '../privacy-gate.js';
+
+// Google's multicolour "G", unmodified, as their sign-in branding rules require.
+const GOOGLE_G = `<svg class="gbtn__g" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.72A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.18.28-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>`;
 
 export async function mount(element, context) {
   const signup = context.options.mode === 'signup';
-  const legacy = context.options.mode === 'legacy';
   const next = context.query.next?.startsWith('/') ? context.query.next : null;
-  const other = signup ? links.login(next) : legacy ? links.login(next) : links.signup(next);
-  context.setTitle(signup ? 'Create an account' : legacy ? 'Log in to this browser' : 'Log in');
-  const subjects = signup ? await getSubjects() : [];
+  const other = signup ? links.login(next) : links.signup(next);
+  context.setTitle(signup ? 'Create an account' : 'Log in');
+  // Only decorative example names come from this list: the form must still render if it fails.
+  const subjects = signup ? await getSubjects().catch(() => []) : [];
   const names = [...new Set(subjects.map((subject) => subject.subject.replace(/\s*\(.*\)$/, '')))];
   const backend = api.backendInfo();
 
   const formCard = html`<div class="card ruled auth tilt-2">
       <i class="tape tape--c" aria-hidden="true"></i>
-      <h2 class="auth__title">${signup ? 'Create your account' : legacy ? 'Log in to this browser' : 'Log in'}</h2>
-      ${signup ? raw(`<div data-steps>${signupSteps(1)}</div>`) : html`<p class="muted small">${legacy ? 'Open an older account saved only in this browser.' : 'Pick up where you left off.'}</p>`}
-      ${!signup && !legacy && context.query.linkused ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>That email link has already been used</b>If you’ve confirmed your email, just log in. If not, log in anyway and we’ll offer to send a new code.</span></p>` : ''}
-      ${!signup && !legacy && context.query.newcode ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>Need a new code?</b>Log in with your email and password. If your email isn’t confirmed yet, we’ll offer to send a new code.</span></p>` : ''}
+      <h2 class="auth__title">${signup ? 'Create your account' : 'Log in'}</h2>
+      ${signup ? raw(`<div data-steps>${signupSteps(1)}</div>`) : html`<p class="muted small">Pick up where you left off.</p>`}
+      ${!signup && context.query.linkused ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>That email link has already been used</b>If you’ve confirmed your email, just log in. If not, log in anyway and we’ll offer to send a new code.</span></p>` : ''}
+      ${!signup && context.query.newcode ? html`<p class="auth-notice"><span>${raw(INFO)}</span><span><b>Need a new code?</b>Log in with your email and password. If your email isn’t confirmed yet, we’ll offer to send a new code.</span></p>` : ''}
+      ${backend.cloudConfigured ? raw(privacyTick()) : ''}
+      ${backend.cloudConfigured ? html`<p class="field__hint privacy-tick__hint">${signup ? 'Tick this to make an account with Google or email.' : 'Tick this to continue with Google.'}</p>` : ''}
+      ${backend.cloudConfigured ? html`<button type="button" class="btn btn--lg btn--block gbtn" data-google>${raw(GOOGLE_G)}<span>Continue with Google</span></button>
+        <p class="auth__or" aria-hidden="true"><span>or use your email</span></p>` : ''}
       ${signup ? html`<div data-waiting hidden></div>` : ''}
       <form class="stack" data-form novalidate>
         ${signup
@@ -54,21 +63,17 @@ export async function mount(element, context) {
         <button type="submit" class="btn btn--primary btn--lg btn--block">${signup ? 'Create account' : 'Log in'}</button>
       </form>
       <p class="muted" style="text-align:center">
-        ${signup ? html`Already have an account? <a href="${other}">Log in</a>` : legacy ? html`Back to <a href="${links.login(next)}">cloud account login</a>` : html`New here? <a href="${other}">Create a free account</a>`}
+        ${signup ? html`Already have an account? <a href="${other}">Log in</a>` : html`New here? <a href="${other}">Create a free account</a>`}
       </p>
-      ${!signup && !legacy && backend.cloudConfigured ? html`<p class="muted small" style="text-align:center"><a href="${links.forgotPassword()}">Forgot your password?</a></p>
-        <p class="muted small" style="text-align:center">Have an older browser-only account? <a href="${links.legacyLogin()}">Log in to it to export your progress</a>.</p>` : ''}
-      ${legacy ? html`<p class="muted small" style="text-align:center">After logging in, download your progress, log out, then import it into your cloud account.</p>` : ''}
+      ${!signup && backend.cloudConfigured ? html`<p class="muted small" style="text-align:center"><a href="${links.forgotPassword()}">Forgot your password?</a></p>` : ''}
       <p class="hand auth__note">
         ${signup
           ? backend.cloudConfigured
             ? 'You can still browse papers and practise without an account. An account saves your progress.'
             : 'Cloud account sync is not configured yet; progress stays in this browser.'
-          : legacy
-            ? 'This older account stays in this browser. Export its progress to move it to a cloud account.'
-            : backend.syncsAcrossDevices
-              ? 'Your account progress syncs across your devices.'
-              : 'This browser-only account does not sync across devices.'}
+          : backend.syncsAcrossDevices
+            ? 'Your account progress syncs across your devices.'
+            : 'This browser-only account does not sync across devices.'}
       </p>
     </div>`;
 
@@ -76,8 +81,8 @@ export async function mount(element, context) {
     element,
     html`<div class="auth-page ${signup ? '' : 'auth-page--login'}">
       <div class="auth-page__intro">
-        <h1 tabindex="-1">${signup ? 'Make your free account' : legacy ? 'Your earlier account' : 'Welcome back'}</h1>
-        <p class="hand">${signup ? 'so everything you practise is saved in one place' : legacy ? 'saved on this device before account sync was added' : 'your papers, practice and Data Hub are where you left them'}</p>
+        <h1 tabindex="-1">${signup ? 'Make your free account' : 'Welcome back'}</h1>
+        <p class="hand">${signup ? 'so everything you practise is saved in one place' : 'your papers, practice and Data Hub are where you left them'}</p>
         ${signup
           ? html`<div class="card ruled tilt-1 auth-page__get">
                 <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
@@ -93,13 +98,45 @@ export async function mount(element, context) {
                 ${names.slice(0, 7).map((name) => html`<span class="tag">${name}</span>`)}
                 ${names.length > 7 ? html`<span class="tag">+ ${names.length - 7} more</span>` : ''}
               </p>`
-          : ''}
+          : doodle('desk', 'auth-page__desk')}
       </div>
       ${formCard}
     </div>`,
   );
 
-  element.addEventListener('click', (event) => {
+  const tickBox = $('[data-privacy-tick]', element);
+  /** True when the privacy agreement is ticked; otherwise points the student at it. */
+  const requireTick = () => {
+    if (!tickBox || tickBox.checked) return true;
+    const line = $('[data-error]', element);
+    line.textContent = 'Tick the box to agree to the privacy policy first.';
+    line.hidden = false;
+    tickBox.closest('.privacy-tick').classList.add('privacy-tick--needed');
+    tickBox.focus();
+    return false;
+  };
+  tickBox?.addEventListener('change', () => {
+    tickBox.closest('.privacy-tick').classList.remove('privacy-tick--needed');
+    if (tickBox.checked && $('[data-error]', element).textContent.startsWith('Tick the box')) $('[data-error]', element).hidden = true;
+  });
+
+  element.addEventListener('click', async (event) => {
+    const google = event.target.closest('[data-google]');
+    if (google) {
+      if (!requireTick()) return;
+      google.disabled = true;
+      google.querySelector('span').textContent = 'Opening Google…';
+      try {
+        await api.signInWithGoogle({ next, privacyAgreed: true });
+      } catch (error) {
+        google.disabled = false;
+        google.querySelector('span').textContent = 'Continue with Google';
+        const line = $('[data-error]', element);
+        line.textContent = error.message || 'Google sign-in could not start. Try again.';
+        line.hidden = false;
+      }
+      return;
+    }
     const show = event.target.closest('[data-show]');
     if (show) {
       const input = $('[data-password]', element);
@@ -241,6 +278,7 @@ export async function mount(element, context) {
     const data = Object.fromEntries(new FormData(form));
     const email = String(data.email || '').trim();
     if (signup && !String(data.displayName || '').trim()) return fail('Enter your name.');
+    if (signup && !requireTick()) return;
     button.disabled = true;
     try {
       if (signup) {
@@ -256,8 +294,7 @@ export async function mount(element, context) {
         }
       } else {
         if (next) context.afterAuth(next);
-        if (legacy) await api.signInLegacy(data);
-        else await api.signIn(data);
+        await api.signIn(data);
       }
     } catch (error) {
       context.afterAuth(null);

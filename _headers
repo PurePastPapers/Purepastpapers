@@ -1,0 +1,23 @@
+/study-summary/
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+
+/study-summary
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+/study-summary/index.html
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+/auth-callback*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+/404.html
+  X-Robots-Tag: noindex, nofollow
+
+# Preview/version worker hostnames must not become search entries.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

@@ -3,6 +3,7 @@
 // Views are loaded on demand, so a problem in one view never stops the others loading.
 
 import { observeSourceImages } from './data/source-images.js';
+import { observeExaminerReports } from './data/examiner-reports.js';
 import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js';
 import { $, html, setHtml } from './core/dom.js';
@@ -11,16 +12,36 @@ import * as shell from './ui/shell.js';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
+import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
 import { getBundle, getSubjects } from './data/content-repository.js';
-import { closeWelcome, maybeWelcome } from './ui/welcome.js';
+import { closeWelcome } from './ui/welcome.js';
 import { installFunnel, onRoute as funnelRoute } from './ui/funnel.js';
 import { installStackedTables } from './ui/device.js';
+import { openPrivacyGate } from './ui/privacy-gate.js';
 import { banner, loadingBlock, toast } from './ui/ui.js';
 import { links } from './core/links.js';
 
-const papersView = () => import('./ui/views/papers.js');
+// Keep the Practice routes on the same release as their PDF modules.
+const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
+const papersView = () => import('./ui/views/papers.js?v=mobile-tablet-1');
 const comingSoonView = () => import('./ui/views/coming-soon.js');
+let flashcardsStyles;
+function flashcardsView() {
+  flashcardsStyles ??= new Promise((resolve, reject) => {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = new URL('../css/flashcards.css?v=own-sets-ppp-1', import.meta.url);
+    stylesheet.addEventListener('load', resolve, { once: true });
+    stylesheet.addEventListener('error', () => {
+      stylesheet.remove();
+      flashcardsStyles = undefined;
+      reject(new Error('Flashcards styles could not load.'));
+    }, { once: true });
+    document.head.append(stylesheet);
+  });
+  return Promise.all([import('./ui/views/flashcards.js?v=audit-fixes-1'), flashcardsStyles]).then(([view]) => view);
+}
 
 /**
  * auth: true       → signed-in users only (others are sent to log in, then returned)
@@ -29,19 +50,22 @@ const comingSoonView = () => import('./ui/views/coming-soon.js');
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js') : import('./ui/views/landing.js')) },
-  { path: '/login', load: () => import('./ui/views/auth.js'), guestOnly: true, options: { mode: 'login' } },
-  { path: '/signup', load: () => import('./ui/views/auth.js'), guestOnly: true, options: { mode: 'signup' } },
-  { path: '/legacy-login', load: () => import('./ui/views/auth.js'), guestOnly: true, options: { mode: 'legacy' } },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=mobile-tablet-1') : import('./ui/views/landing.js?v=mobile-tablet-1')) },
+  { path: '/login', load: () => import('./ui/views/auth.js?v=mobile-tablet-1'), guestOnly: true, options: { mode: 'login' } },
+  { path: '/signup', load: () => import('./ui/views/auth.js?v=mobile-tablet-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
   { path: '/reset-password', load: () => import('./ui/views/recovery.js'), options: { mode: 'reset' } },
-  { path: '/subjects', load: () => import('./ui/views/subjects.js') },
+  { path: '/subjects', load: () => import('./ui/views/subjects.js?v=mobile-tablet-1') },
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
-  { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js') },
-  { path: '/practice', load: () => import('./ui/views/practice.js') },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js'), layout: 'focus' },
-  { path: '/hub', load: () => import('./ui/views/hub.js'), auth: true },
+  { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=mobile-tablet-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mobile-tablet-1') },
+  { path: '/practice/exported', load: exportedTestsView },
+  { path: '/practice/exported/:paperId', load: exportedTestsView },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mobile-tablet-1'), layout: 'focus' },
+  { path: '/flashcards', load: flashcardsView, auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=mobile-tablet-1'), auth: true },
+  { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
@@ -134,7 +158,7 @@ async function handleRoute() {
     else needsAuth = true;
     options.feature = route.feature;
   }
-  if (route && needsAuth && !signedIn) return navigate(`/login?next=${encodeURIComponent(full)}`, { replace: true });
+  if (route && needsAuth && !signedIn) return navigate(links.login(full).slice(1), { replace: true });
   if (route?.guestOnly && signedIn) {
     const target = afterAuth || (query.next?.startsWith('/') ? query.next : '/');
     afterAuth = null;
@@ -148,7 +172,7 @@ async function handleRoute() {
   }
   cleanup = null;
 
-  shell.setRoute(path, route?.layout || null);
+  shell.setRoute(path, route?.layout || null, full);
   tintPage(null); // subject pages set their own tint once they know the subject
   // Each navigation renders into its own element, so a slow view can never paint over a newer one.
   const view = document.createElement('div');
@@ -203,25 +227,50 @@ async function handleRoute() {
         stopReveals();
       }
     };
-    $('h1', view)?.focus({ preventScroll: true });
-    maybeWelcome({ path, signedIn: api.isSignedIn(), navigate });
-    funnelRoute(path);
+    if (!view.contains(document.activeElement)) $('h1', view)?.focus({ preventScroll: true });
+    funnelRoute(full);
   } catch (error) {
     console.error(error);
     if (ticket !== navigation) return;
+    if (isStaleCodeError(error) && reloadForNewCode()) return;
     setHtml(
       view,
       html`${banner(html`<strong>Something went wrong loading this page.</strong><br /><span class="small">${error.message}</span>`, { type: 'error' })}
         <p style="margin-top:16px"><button type="button" class="btn" data-retry>Try again</button></p>`,
     );
-    $('[data-retry]', view)?.addEventListener('click', handleRoute);
+    $('[data-retry]', view)?.addEventListener('click', isStaleCodeError(error) ? () => location.reload() : handleRoute);
   }
+}
+
+/**
+ * After a new version of the site goes live, a tab that was already open still holds the
+ * old copies of shared modules, so a page loaded afterwards can ask them for something
+ * they do not have ("does not provide an export named …"), or its file can fail to load.
+ * Only a full reload fixes that, so do it once (not again within a minute, to avoid loops).
+ */
+const STALE_CODE = /does not provide an export named|doesn't provide an export named|Importing binding name|dynamically imported module|Importing a module script failed|error loading dynamically imported module/i;
+function isStaleCodeError(error) {
+  return STALE_CODE.test(String(error?.message || error));
+}
+function reloadForNewCode() {
+  const key = 'ppp:reloaded-for-new-code';
+  try {
+    const last = Number(sessionStorage.getItem(key)) || 0;
+    if (Date.now() - last < 60_000) return false;
+    sessionStorage.setItem(key, String(Date.now()));
+  } catch {
+    return false;
+  }
+  location.reload();
+  return true;
 }
 
 async function start() {
   observeSourceImages();
+  observeExaminerReports();
   installZoom();
   installStackedTables();
+  installAssessmentAudioBounds();
   installModuleScopeHandlers({
     getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
     getSpec: async (id) => (await getBundle(id)).spec,
@@ -235,12 +284,15 @@ async function start() {
     if (user) handleRoute(); // guest-only pages redirect onwards from here
     else navigate('/'); // signed out or account deleted
   });
+  // An account that hasn't agreed to the current privacy policy stays in guest mode until it answers.
+  api.events.on('privacy', () => openPrivacyGate());
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('unhandledrejection', (event) => {
     console.error(event.reason);
     toast(event.reason?.message || 'Something went wrong.', { type: 'error' });
   });
   handleRoute();
+  if (api.privacyQuestion()) openPrivacyGate();
 }
 
 start();

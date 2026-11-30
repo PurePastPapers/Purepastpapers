@@ -166,7 +166,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -288,7 +289,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -491,7 +493,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -610,7 +613,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1077,7 +1081,7 @@
               0.023752969121140142,
               0.03360102147105272,
               0.9762470308788599,
-              0.19722401801014752
+              0.18799773
             ]
           }
         ],
@@ -1089,15 +1093,6 @@
               0.73226,
               0.957999,
               0.876581
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.042001,
-              0.045131,
-              0.957999,
-              0.465053
             ]
           }
         ],
@@ -1131,7 +1126,18 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "display_review_assets": {
+          "Q08_scheme.webp": "b6ee246f44a9433927f3a4133f0c3705108ce1efb70e2e5ec59125c3229165dc",
+          "Q08_U01.webp": "70d319ecd27357f249d6fc6174a9408e3ce1f26e3dc72fd3b2e555e023a9cb81"
+        },
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ]
       },
       "part_label": "(a)"
     },
@@ -1206,7 +1212,7 @@
               0.023752969121140142,
               0.03360102147105272,
               0.9762470308788599,
-              0.19722401801014752
+              0.18799773
             ]
           }
         ],
@@ -1233,24 +1239,22 @@
           "G7"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "reviewed_unscored_context",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_bridge_text": "1 Roy is going to enlarge triangle PQR with centre C and scale factor 1 2 He draws triangle XYZ.",
         "context_regions": [
           {
             "page": 9,
             "bbox": [
               0.042001,
-              0.408096,
+              0.045131,
               0.957999,
-              0.461519
+              0.465053
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "reviewed unscored printed context"
         ],
         "part_scheme_regions": [
           {
@@ -1272,7 +1276,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q08_scheme.webp": "b6ee246f44a9433927f3a4133f0c3705108ce1efb70e2e5ec59125c3229165dc",
+          "Q08_U02_context.webp": "378fd5e65cee97a40e009bbda940f574adf360183694af9f5ea74fffef603ee9"
+        }
       },
       "part_label": "(b)"
     },
@@ -1531,7 +1539,7 @@
               0.042001,
               0.143302,
               0.957999,
-              0.413053
+              0.36482942
             ]
           }
         ],
@@ -1565,7 +1573,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "display_review_assets": {
+          "Q11_U01.webp": "6416974b01a0c6429b54107cfca9f0fe202eacab64e15b70f28938dd59230ffb"
+        }
       },
       "part_label": "(a)"
     },
@@ -1612,8 +1624,8 @@
       "scheme_question_number": "11(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q11_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q11_U02_context.webp",
-        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q11_scheme.webp"
+        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q11_scheme.webp",
+        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q11_U01_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1640,7 +1652,7 @@
             "page": 12,
             "bbox": [
               0.042001,
-              0.413053,
+              0.36482942,
               0.957999,
               0.588232
             ]
@@ -1661,23 +1673,6 @@
         "context_basis": "shared_stem",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_bridge_text": "The speed of the signal sent from Earth to Mars in May 2019 was actually less than (cid:117) 3 10 5 km per second.",
-        "context_regions": [
-          {
-            "page": 12,
-            "bbox": [
-              0.042001,
-              0.143302,
-              0.957999,
-              0.410081
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [
-          "names an earlier part",
-          "text printed just before this part"
-        ],
         "part_scheme_regions": [
           {
             "page": 13,
@@ -1698,7 +1693,15 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q11_U02.webp": "917bf8c8e4dbd159bd5a0aa79606f6233e2b84e2d2e3437250948a3f26807dcc"
+        },
+        "context_includes_stem_image": "Q11_stem.webp",
+        "context_regions": [],
+        "context_reasons": [
+          "reviewed shared printed stem"
+        ]
       },
       "part_label": "(b)",
       "depends_on_question_ids": [
@@ -2359,7 +2362,14 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            34,
+            642
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20"
       },
       "part_label": "(a)"
     },
@@ -2394,7 +2404,7 @@
         "EDX_GCSE_MATH_A18"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Solve (1 − x)² = 9/25",
+      "preview_text": "Solve (1 − x)² < 9/25",
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
@@ -2406,7 +2416,6 @@
       "scheme_question_number": "18(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q18_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q18_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2019_JUNE_3H/Q18_scheme.webp"
       },
       "provenance": {
@@ -2452,24 +2461,9 @@
           "A18"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "independent",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 17,
-            "bbox": [
-              0.042001,
-              0.06809,
-              0.957999,
-              0.522362
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q18_stem.webp",
-        "context_reasons": [
-          "earlier \"show that\" result"
-        ],
         "part_scheme_regions": [
           {
             "page": 16,
@@ -2490,7 +2484,15 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            642,
+            1201
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "reviewed_dependencies": []
       },
       "part_label": "(b)"
     },
@@ -2567,7 +2569,7 @@
               0.042001,
               0.179251,
               0.957999,
-              0.535008
+              0.503409161
             ]
           }
         ],
@@ -2600,7 +2602,17 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q19_U01.webp": "a636bd006175dc81819289e3a158c0c8899e8c504539f16b128e4713ca307c13"
+        }
       },
       "part_label": "(a)"
     },
@@ -2705,9 +2717,9 @@
             "page": 18,
             "bbox": [
               0.042001,
-              0.506533,
+              0.5063103192279139,
               0.957999,
-              0.531473
+              0.5315515961395694
             ]
           }
         ],
@@ -2735,7 +2747,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.042001,
+              0.506533,
+              0.957999,
+              0.531473
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2019_JUNE_3H_Q19_U01"
+        ]
       },
       "part_label": "(b)"
     },

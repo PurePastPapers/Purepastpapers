@@ -127,6 +127,7 @@ class Doc:
         self._words = {}
         self._objs = {}
         self._frames = {}
+        self.word_extractor = None
 
     def page(self, page):  # page is 1-based, relative to the record (offset applied here)
         return self.pdf.pages[page + self.offset - 1]
@@ -202,8 +203,9 @@ class Doc:
     def words(self, page):
         if page not in self._words:
             p = self.page(page)
-            ws = [self._shift(page, w) for w in p.extract_words(keep_blank_chars=False, extra_attrs=['size'])
-                  if w.get('upright', True)]
+            extracted = (self.word_extractor(p) if self.word_extractor else
+                         p.extract_words(keep_blank_chars=False, extra_attrs=['size']))
+            ws = [self._shift(page, w) for w in extracted if w.get('upright', True)]
             if not ws and self.ocr_allowed:
                 ws = self.ocr_words(page)
             self._words[page] = ws
@@ -228,14 +230,19 @@ class Doc:
         return self._objs[page]
 
     def render(self, regions, output=None):
-        shifted = [{'page': r['page'] + self.offset, 'bbox': r['bbox']} for r in regions]
         buffer = io.BytesIO()
         pieces = []
-        for region in shifted:
-            im = self.renderer.page(region['page'] - 1)
+        for region in regions:
+            im = self.renderer.page(region['page'] + self.offset - 1)
             left, top, right, bottom = region['bbox']
-            pieces.append(im.crop((round(left * im.width), round(top * im.height),
-                                   round(right * im.width), round(bottom * im.height))))
+            piece = im.crop((round(left * im.width), round(top * im.height),
+                             round(right * im.width), round(bottom * im.height)))
+            rotation = region.get('rotate_degrees', 0)
+            if rotation:
+                if rotation not in (-90, 90, 180):
+                    raise ValueError(f'Unsupported source region rotation: {rotation}')
+                piece = piece.rotate(rotation, expand=True)
+            pieces.append(piece)
         from PIL import Image
         canvas = Image.new('RGB', (max(p.width for p in pieces), sum(p.height for p in pieces) + 12 * (len(pieces) - 1)), 'white')
         y = 0
@@ -339,7 +346,7 @@ def content_trim(doc, regions, stop_at_tariff=False):
 FURNITURE = re.compile(r'DO NOT WRITE|Turn over|Total for|BLANK PAGE|Leave blank|continued|Source:|^\*?[PS]\d{4,}', re.I)
 
 
-def bridge_region(doc, regs):
+def bridge_region(doc, regs, *, short_given=False):
     """Unlabelled text printed after a part's tariff and before the next label, e.g.
     "In reality the stone will be subject to air resistance." before "(d) Explain how
     this would affect...". It introduces the next part, so it belongs to its context."""
@@ -377,7 +384,8 @@ def bridge_region(doc, regs):
     start = noise[-1] + 1 if noise else 0
     for line in lines[start:]:
         text = ' '.join(w['text'] for w in line)
-        if FURNITURE.search(text) or line[0]['x0'] > W_of(line) * 0.6 or len(re.findall(r'[A-Za-z]{2,}', text)) < 4:
+        comes_with_given = short_given and re.match(r'^Given (?:that\b|\w+\s*=)', text)
+        if FURNITURE.search(text) or line[0]['x0'] > W_of(line) * 0.6 or (not comes_with_given and len(re.findall(r'[A-Za-z]{2,}', text)) < 4):
             continue
         # a sentence starts with a capital; lower-case lines are figure labels
         if not re.match(r'[A-Z0-9]', text):
@@ -505,21 +513,45 @@ ANCHOR = re.compile(r'^\*?Q?(\d{1,2})?\*?(?:\(?([a-h])\)?)?((?:\([ivx]{1,4}\))*)
 
 LOOSE = re.compile(r'^\*?Q?(\d{1,2})\*?\(?([a-h])\)?\(?([ivx]{1,4})?\)?\*?$')
 STACKED = re.compile(r'^\(?([a-h])\)?\(?([ivx]{1,4})?\)?$')
+REVERSE_ANCHOR = re.compile(r'^\*?Q?(\d{1,2})?((?:\([a-hivx]{1,4}\))+)\*?$')
 
 
-def scheme_blocks(doc, regions, number):
+def scheme_blocks(doc, regions, number, *, split_alternatives=False, reverse_nested=False):
     """Split one question's scheme regions into blocks keyed by their reference."""
     words = region_words(doc, regions)
     if not words:
         return None
+    total_boundary = None
+    if MARK_COLUMN:
+        # A whole-question source region can continue into the opening of the next
+        # question. Its table header need not contain the word "Question". Stop at
+        # the current question's printed total before expanding any clipped rows.
+        rows = defaultdict(list)
+        for w in words:
+            rows[(w['page'], round(w['top'] / 2.5))].append(w)
+        for key in sorted(rows):
+            row = sorted(rows[key], key=lambda w: w['x0'])
+            text = ' '.join(w['text'] for w in row)
+            if re.match(rf'^\(?Total (?:(?:marks )?for )?Question {int(number)}\s*=', text, re.I):
+                total_boundary = wpos(doc, row[0], pad=2)
+                words = [w for w in words if wpos(doc, w, pad=0) < total_boundary]
+                break
     lines = defaultdict(list)
     for w in words:
         W, _ = doc.size(w['page'])
         if w['x0'] < W * 0.22:
             lines[(w['page'], round(w['top'] / 2.5))].append(w)
     anchors, headers = [], []
+    roman_parent = None
     for key in sorted(lines):
         ws = sorted(lines[key], key=lambda w: w['x0'])
+        if split_alternatives:
+            alternative = re.match(r'^Alt(?:ernative)?\.?\s*(?:(?:[IVX]+|\d+)\s*)?((?:\([a-zivx]+\))+)',
+                                   ' '.join(w['text'] for w in ws), re.I)
+            if alternative:
+                anchors.append({'word': ws[0], 'tokens': re.findall(r'\(([a-zivx]+)\)', alternative.group(1)),
+                                'alternative': True})
+                continue
         picked = [ws[0]]
         for w in ws[1:]:
             # GCSE 1MA1 tables set "5   (a)" with a wider gap between number and part.
@@ -534,6 +566,17 @@ def scheme_blocks(doc, regions, number):
         text = ''.join(w['text'] for w in ws).replace(' ', '')
         if re.match(r'^Question', text, re.I):
             headers.append(ws[0])
+            continue
+        reverse = REVERSE_ANCHOR.fullmatch(text) if reverse_nested else None
+        if reverse:
+            if reverse.group(1) and reverse.group(1) != str(int(number)):
+                continue
+            tokens = re.findall(r'\(([a-hivx]{1,4})\)', reverse.group(2))
+            if tokens[0] in ROMAN:
+                roman_parent = tokens[0]
+            elif roman_parent and len(tokens) == 1:
+                tokens = [roman_parent, *tokens]
+            anchors.append({'word': ws[0], 'tokens': tokens})
             continue
         stacked = STACKED.match(text)
         if stacked and anchors and not anchors[-1]['tokens']:
@@ -554,6 +597,10 @@ def scheme_blocks(doc, regions, number):
         if m.group(1) and m.group(1) != str(int(number)):
             continue
         if not m.group(2) and not m.group(3) and m.group(1):
+            if split_alternatives and anchors:
+                # Pearson's equation and prose in scheme notes can contain the
+                # question number at the margin. The table has already started.
+                continue
             # a bare number must sit on a table row, not a page number or prose
             W, _ = doc.size(ws[0]['page'])
             row = [v for v in words if v['page'] == ws[0]['page'] and abs(v['top'] - ws[0]['top']) < 3 and v['x0'] > ws[-1]['x1']]
@@ -572,7 +619,6 @@ def scheme_blocks(doc, regions, number):
         return None
     blocks = []
     first = regions[0]
-    end_all = (regions[-1]['page'], regions[-1]['bbox'][3])
     # some builds cut a scheme page just through its last mark; take in what straddles the edge
     grown = []
     for r in regions:
@@ -585,6 +631,8 @@ def scheme_blocks(doc, regions, number):
         grown.append({'page': lp, 'bbox': r['bbox'][:3] + [min(1, (max(straddle) + 3) / H)]} if straddle else r)
     regions = grown
     end_all = (regions[-1]['page'], regions[-1]['bbox'][3])
+    if total_boundary:
+        end_all = min(end_all, total_boundary)
     header_rows = []
     for i, a in enumerate(anchors):
         w = a['word']
@@ -599,11 +647,12 @@ def scheme_blocks(doc, regions, number):
         above = [h for h in headers if (h['page'], h['top']) > prev_top and h['page'] == w['page'] and 0 < w['top'] - h['top'] < 60]
         if above:
             start = (w['page'], (min(h['top'] for h in above) - 5) / H)
-        blocks.append({'tokens': a['tokens'], 'start': start, 'has_header': bool(above)})
+        blocks.append({'tokens': a['tokens'], 'start': start, 'has_header': bool(above),
+                       'alternative': a.get('alternative', False)})
     seen_tokens = set()
     for b in blocks:  # a reference seen again starts the Maths "Notes" section
         key = tuple(b['tokens'])
-        b['notes'] = key in seen_tokens
+        b['notes'] = key in seen_tokens or b['alternative']
         seen_tokens.add(key)
     notes_started = False
     for b in blocks:
@@ -638,7 +687,7 @@ def scheme_blocks(doc, regions, number):
         h = min(later, key=lambda h: (h['page'], h['top']))
         last['end'] = (h['page'], (h['top'] - 5) / doc.size(h['page'])[1])
         last['regions'] = clip(regions, last['start'], last['end'])
-    return {'blocks': blocks, 'header': header, 'words': words}
+    return {'blocks': blocks, 'header': header, 'words': words, 'split_alternatives': split_alternatives}
 
 
 def match_tokens(block_tokens, letter, roman):
@@ -679,8 +728,16 @@ def scheme_for_unit(doc, parsed, unit, marks):
     # verify against the Mark column
     counted = [r for b in chosen if not b['notes'] for r in b['regions']]
     total = 0
+    tariffs = []
     total_lines = {(w['page'], round(w['top'] / 3)) for w in parsed['words'] if re.match(r'^\(?Total', w['text'])}
     mark_column = {}
+    fmaths_mark_columns = {}
+    if parsed.get('split_alternatives'):
+        for word in parsed['words']:
+            page = word['page']
+            width, _ = doc.size(page)
+            if word['text'].casefold() in ('mark', 'marks') and word['x0'] > width * 0.6:
+                fmaths_mark_columns[page] = word['x0'] / width
     if MARK_CODES:
         # GCSE 1MA1 tables carry a narrow "Mark" column of codes (M1, A1, B2, P1, C1);
         # guidance prose to the right is full of numbers, so count only that column.
@@ -710,10 +767,28 @@ def scheme_for_unit(doc, parsed, unit, marks):
                 a['page'] == w['page'] and abs(a['top'] - w['top']) < 3 and 0 <= w['x0'] - a['x1'] < 12 and re.fullmatch(r'AO\d', a['text'])
                 for a in parsed['words']):
             continue  # "AO2 1" is an assessment-objective code split in two, not a tariff
-        if (w['x0'] > W * 0.70 and TARIFF.match(w['text'])) or (w['x0'] > W * 0.86 and re.fullmatch(r'\d{1,2}', w['text'])):
+        tariff = w['x0'] > W * 0.70 and TARIFF.match(w['text'])
+        bare_mark = w['x0'] > W * 0.86 and re.fullmatch(r'\d{1,2}', w['text'])
+        if parsed.get('split_alternatives') and (tariff or bare_mark):
+            page = w['page']
+            nearest = min(fmaths_mark_columns, key=lambda n: abs(n - page), default=None)
+            # Exclude wrapped AOs digits and derivative orders in the answer column.
+            if nearest is not None:
+                distance = abs(w['x0'] / W - fmaths_mark_columns[nearest])
+                tariff = tariff and distance < 0.045
+                bare_mark = bare_mark and distance < 0.03
+            else:
+                bare_mark = False
+        if tariff or bare_mark:
             if any(r['page'] == w['page'] and r['bbox'][1] * H <= w['top'] < r['bbox'][3] * H for r in counted):
-                total += int(w['text'].strip('()'))
-    if total == marks:
+                value = int(w['text'].strip('()'))
+                total += value
+                tariffs.append(value)
+    alternative_headings = (parsed.get('split_alternatives') and len(tariffs) > 1
+                            and all(value == marks for value in tariffs)
+                            and any(re.match(r'^(?:Way|Alt(?:ernative)?)[.:]?$', w['text'], re.I)
+                                    for w in region_words(doc, counted)))
+    if total == marks or alternative_headings:
         status = 'verified'
     elif total > marks and 'parent' in kinds:
         status = 'includes_sibling_rows'
@@ -742,7 +817,7 @@ def numbered_refs(text):
             for k, n in re.findall(r'\b(Figure|Fig\.?|Table|Graph|Diagram|Photograph)\s+(\d+)', text)}
 
 
-def refine_question(qdoc, sdoc, units, stats):
+def refine_question(qdoc, sdoc, units, stats, *, further_maths=False):
     """Returns per-unit dict with new regions, or None when the question keeps its old crops."""
     found = find_labels(qdoc, units)
     if not found:
@@ -784,7 +859,7 @@ def refine_question(qdoc, sdoc, units, stats):
             end = min(candidates)
         part_regions[key] = clip(q_regions, begin, end)
         if nxt is not None:
-            bridge = bridge_region(qdoc, part_regions[key])
+            bridge = bridge_region(qdoc, part_regions[key], short_given=further_maths)
             if bridge:
                 bridges.append((norm_label(units[later[0]]['provenance']['original_parts'][later[1]])[0], bridge))
                 part_regions[key] = clip(part_regions[key], (part_regions[key][0]['page'], part_regions[key][0]['bbox'][1]),
@@ -850,6 +925,8 @@ def refine_question(qdoc, sdoc, units, stats):
             nonlocal context_text, context_graphic
             if id(seg) in included:
                 return
+            if further_maths and seg['kind'] == 'part' and 'reviewed_dependencies' in unit['provenance']:
+                return  # linked siblings already have their own crop and answer box
             included.add(id(seg))
             regs = content_trim(qdoc, seg['regions'], stop_at_tariff=tariff) if trim else seg['regions']
             context.extend(regs)
@@ -909,10 +986,12 @@ def refine_question(qdoc, sdoc, units, stats):
                    and not re.search(r'\b(a|an|one|two|some)\s+(\w+\s+)?' + re.escape(n), own_text, re.I)}
         for n in sorted(s_nouns):
             hits = [s for s in earlier if re.search(r'\b' + re.escape(n), s['text'], re.I)]
-            if hits:
-                first = hits[0]
-                lead = [s for s in earlier if s['kind'] == 'leadin' and re.search(r'\b' + re.escape(n), s['text'], re.I)]
-                include(lead[0] if lead else first)
+            # Only a lead-in describes a scenario. An earlier scored part that merely mentions
+            # the noun ("this investigation") is not context: shown with its marks it looked
+            # like the task (audit 2026-11-20). The full question stays one click away.
+            lead = [s for s in earlier if s['kind'] == 'leadin' and re.search(r'\b' + re.escape(n), s['text'], re.I)]
+            if hits and lead:
+                include(lead[0])
                 reasons.append(f'scenario ({n})')
         # 5. "show that" results printed earlier are needed values
         for s in earlier:
@@ -929,7 +1008,9 @@ def refine_question(qdoc, sdoc, units, stats):
 
 def apply_refined(unit, res, units, qdoc, ctx, put, qn, tag, number, stats, old_assets):
     uid = unit['question_id']
-    unit['content']['question_image_url'] = put(f'{qn}_{tag}.webp', qdoc.render(res['own']))
+    inserts = unit['provenance'].get('required_insert_regions', [])
+    suffix = '_with_insert' if inserts else ''
+    unit['content']['question_image_url'] = put(f'{qn}_{tag}{suffix}.webp', qdoc.render(res['own'] + inserts))
     unit['provenance']['source_regions'] = res['own']
     if res.get('bridge_text'):
         unit['provenance']['context_bridge_text'] = res['bridge_text']
@@ -971,7 +1052,9 @@ def apply_refined(unit, res, units, qdoc, ctx, put, qn, tag, number, stats, old_
     if ctx.get('erratum_image_url'):
         ctx['shared_stem_html'] = ('<p>Official erratum notice issued with this paper (unscored context):</p>'
                                    f'<img data-math-image="{ctx["erratum_image_url"]}" alt="Official erratum notice for question {number}" />')
-    deps = [units[d]['question_id'] for d in res['depends_units']]
+    deps = unit['provenance'].get('reviewed_dependencies')
+    if deps is None:
+        deps = [units[d]['question_id'] for d in res['depends_units']]
     if deps:
         unit['depends_on_question_ids'] = deps
         stats['units_with_dependencies'] += 1
@@ -995,9 +1078,16 @@ def open_doc(sources, alias, sha, original_sha, offset, cropbox=False):
     raise FileNotFoundError(sha)
 
 
+def load_review_module(slug, filename):
+    spec = importlib.util.spec_from_file_location(f'{slug}_display_reviews', ROOT / 'tools' / slug / filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys'])
+    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'fmaths', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys'])
     ap.add_argument('--sources', type=Path, required=True)
     ap.add_argument('--paper')
     ap.add_argument('--dry', action='store_true')
@@ -1009,12 +1099,29 @@ def main():
     alias_path = args.sources.parent / 'alias.json'
     alias = json.loads(alias_path.read_text()) if alias_path.exists() else {}
     slug = args.subject
+    biology_display = None
+    further_maths_sources = None
+    option_part_scheme = None
+    gcsebio_display = None
+    if slug == 'gcsebio':
+        gcsebio_display = load_review_module('gcsebio', 'display_reviews.py')
+    if slug == 'biology':
+        overrides_spec = importlib.util.spec_from_file_location(
+            'biology_source_overrides', ROOT / 'tools' / 'biology' / 'source_overrides.py')
+        overrides = importlib.util.module_from_spec(overrides_spec)
+        overrides_spec.loader.exec_module(overrides)
+        biology_display = overrides.display_regions_for
+    if slug == 'fmaths':
+        sys.path.insert(0, str(ROOT / 'tools' / 'fmaths'))
+        import as_sources as further_maths_sources
+        from options import reviewed_option_part_scheme as option_part_scheme
     global MARK_CODES, MARK_COLUMN
     MARK_CODES = slug == 'gcsemaths'
     MARK_COLUMN = slug in ('gcsebio', 'gcsechem', 'gcsephys')
     stats = defaultdict(int)
     report = []
     shard, shards = (int(v) for v in args.shard.split('/'))
+    selected_papers = set()
     for number, pack_path in enumerate(sorted((ROOT / 'data/packs' / slug).glob('*.json'))):
         if number % shards != shard:
             continue
@@ -1022,6 +1129,7 @@ def main():
         pid = pack['papers'][0]['paper_id']
         if args.paper and pid != args.paper:
             continue
+        selected_papers.add(pid)
         cat_path = ROOT / f'data/{slug}-assets/{pid}.json'
         catalogue = json.loads(cat_path.read_text())
         head = None
@@ -1040,6 +1148,15 @@ def main():
         crop = slug in ('physics', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys')  # tools/physics, gcsemaths, gcsebio, gcsechem and gcsephys render the CropBox
         qdoc = open_doc(args.sources, alias, p0['question_source_sha256'], p0['original_question_source_sha256'], p0['question_page_offset'], crop)
         sdoc = open_doc(args.sources, alias, p0['scheme_source_sha256'], p0['original_scheme_source_sha256'], p0['scheme_page_offset'], crop)
+        if further_maths_sources and pid == further_maths_sources.CORE_2019:
+            qdoc._words[28] = further_maths_sources.restore_core_2019_scan_label(
+                pid, p0['question_source_sha256'], qdoc.words(28))
+        if slug == 'fmaths' and pid == 'EDX_9FM0_2019_JUNE_P1':
+            sys.path.insert(0, str(ROOT / 'tools/fmaths'))
+            from core_import import TYPE3_SOURCE, type3_words
+            if p0['question_source_sha256'] != TYPE3_SOURCE:
+                raise ValueError(f'{pid}: Type3 font source changed')
+            qdoc.word_extractor = type3_words
         new_assets = {}
 
         def put(name, data):
@@ -1060,12 +1177,18 @@ def main():
                 if not args.rescheme:
                     continue  # never re-crop a refined question: its regions no longer include the stem
             refined = 'keep' if any(u['provenance'].get('part_display') == 'refined' for u in units) else None
+            reviewed = None
+            if biology_display:
+                reviewed = biology_display(p0['question_source_sha256'], p0['scheme_source_sha256'],
+                                           number, units, qdoc.size, sdoc.size)
             if refined == 'keep':
                 refined = [None] * len(units)
+            elif reviewed is not None:
+                refined = reviewed
             elif not any(qdoc.words(r['page']) for r in units[0]['provenance']['source_regions']):
                 stats['image_only_kept'] += len(units)
             else:
-                refined = refine_question(qdoc, sdoc, units, stats)
+                refined = refine_question(qdoc, sdoc, units, stats, further_maths=slug == 'fmaths')
                 if refined and any(w.get('ocr') for r in units[0]['provenance']['source_regions'] for w in qdoc.words(r['page'])):
                     for res in refined:
                         res['ocr'] = True
@@ -1076,7 +1199,12 @@ def main():
             # scheme rows
             s_regions = units[0]['provenance']['scheme_regions']
             # pdfplumber reads /Rotate pages upright; SAM tables printed sideways yield no upright words (full scheme kept)
-            parsed = scheme_blocks(sdoc, s_regions, number)
+            reverse_nested = slug == 'fmaths' and any(
+                re.match(r'^\([ivx]{1,4}\)\([a-h]\)$', label)
+                for unit in units for tariff in unit['provenance'].get('original_tariffs', [])
+                for label in [tariff['label'], *tariff['printed_labels']])
+            parsed = scheme_blocks(sdoc, s_regions, number, split_alternatives=slug == 'fmaths',
+                                   reverse_nested=reverse_nested)
             for ui, (unit, res) in enumerate(zip(units, refined)):
                 uid = unit['question_id']
                 tag = re.search(r'_(U\d+|P\d+)$', uid).group(1)
@@ -1090,8 +1218,47 @@ def main():
                     report.append({'question': uid, 'status': 'own_crop_has_no_text'})
                 if res is not None:
                     apply_refined(unit, res, units, qdoc, ctx, put, qn, tag, number, stats, catalogue['assets'])
+                    if reviewed is not None:
+                        unit['provenance']['part_display_positioning'] = 'reviewed PDF regions'
+                    if further_maths_sources:
+                        manual_context = further_maths_sources.reviewed_as_context(
+                            pid, p0['question_source_sha256'], number, unit['provenance']['original_parts'], qdoc.size)
+                        if manual_context:
+                            ctx['stem_image_url'] = put(f'{qn}_{tag}_context.webp', qdoc.render(manual_context))
+                            unit['provenance']['context_regions'] = manual_context
+                            unit['provenance']['context_reasons'] = ['reviewed printed context']
+                            unit['provenance'].pop('context_bridge_text', None)
+                            unit['provenance'].pop('context_includes_stem_image', None)
                 # scheme
-                regions, status = (None, 'scheme_unparsed') if parsed is None else scheme_for_unit(sdoc, parsed, unit, unit['marks'])
+                if reviewed is not None:
+                    regions, status = reviewed[ui]['scheme'], 'verified'
+                else:
+                    regions, status = (None, 'scheme_unparsed') if parsed is None else scheme_for_unit(sdoc, parsed, unit, unit['marks'])
+                if further_maths_sources:
+                    manual_scheme = further_maths_sources.reviewed_as_part_scheme(
+                        pid, p0['scheme_source_sha256'], number, unit['provenance']['original_parts'],
+                        unit['marks'], sdoc.size)
+                    if manual_scheme:
+                        regions, status = manual_scheme, 'verified'
+                if gcsebio_display:
+                    manual_scheme = gcsebio_display.part_scheme_review(uid, p0['scheme_source_sha256'])
+                    if manual_scheme:
+                        regions, status = manual_scheme, 'verified'
+                if option_part_scheme:
+                    manual_scheme = option_part_scheme(p0['scheme_source_sha256'], number,
+                                                       unit['provenance']['original_parts'], unit['marks'], sdoc.size)
+                    if manual_scheme:
+                        regions, status = manual_scheme, 'verified'
+                # Pearson printed (1) for 2023 Core Pure 2 Q7(b) even though the
+                # QP and the two B1ft scoring rows allocate two marks.
+                if (slug == 'fmaths' and pid == 'EDX_9FM0_2023_JUNE_P2' and number == '7'
+                        and p0['scheme_source_sha256'] == 'bb5554f543b907b00644b7901d78af9a9adcb83fe82e7e5a536d7b2cfe3457ba'
+                        and unit['provenance']['original_parts'] == ['(b)'] and status == 'marks 1 != 2'):
+                    regions, status = scheme_for_unit(sdoc, parsed, unit, 1)
+                    if regions:
+                        note = 'Pearson’s scheme lists two one-mark points. Its printed subtotal says (1), while the question allocates 2 marks.'
+                        unit['content']['mark_scheme_html'] = f'<p>{note}</p>'
+                        unit['provenance']['part_scheme_note'] = note
                 full_scheme = f'assets/{slug}/{pid}/{qn}_scheme.webp'
                 if regions:
                     unit['content']['mark_scheme_image_url'] = put(f'{qn}_{tag}_scheme.webp', sdoc.render(regions))
@@ -1112,6 +1279,26 @@ def main():
                     report.append({'question': uid, 'status': 'scheme_fallback', 'why': status})
                 if not ctx:
                     unit.pop('context')
+        if gcsebio_display:
+            for unit in pack['questions']:
+                pv = unit['provenance']
+                review = gcsebio_display.display_review(unit['question_id'], pv['question_source_sha256'])
+                if review is None:
+                    continue
+                name = unit['question_id'].removeprefix(f'{pid}_')
+                if 'own' in review:
+                    unit['content']['question_image_url'] = put(f'{name}.webp', qdoc.render(review['own']))
+                    pv['source_regions'] = review['own']
+                    pv['part_display_positioning'] = 'reviewed PDF regions'
+                    pv.pop('own_rows_from_full', None)
+                for field in ('context_includes_stem_image', 'context_rows_from_full', 'context_siblings_removed',
+                              'context_recut_from_full', 'context_from_linked_part', 'context_named_parts',
+                              'context_bridge_text', 'context_stem_from_parts'):
+                    pv.pop(field, None)
+                unit.setdefault('context', {})['stem_image_url'] = put(f'{name}_context.webp', qdoc.render(review['context']))
+                pv['context_regions'] = review['context']
+                pv['context_reasons'] = ['reviewed printed context']
+                pv['context_reviewed'] = '2026-11-22'
         # catalogue: rewrite referenced assets
         text = json.dumps(pack, ensure_ascii=False)
         refs = set(re.findall(r'assets/' + slug + '/' + pid + r'/([A-Za-z0-9_]+\.webp)', text))
@@ -1131,6 +1318,31 @@ def main():
                                            separators=(',', ':')) + '\n')
         print(pid, 'assets', len(catalogue['assets']), '->', len(assets), 'bytes', old_size, '->',
               cat_path.stat().st_size if not args.dry else '(dry)', flush=True)
+    if slug in ('maths', 'fmaths') and not args.dry:
+        spec = importlib.util.spec_from_file_location(
+            'maths_part_display_overrides', ROOT / 'tools/maths/apply_part_display_overrides.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        applied, missing = module.apply_overrides(
+            args.sources, _render.SourceRenderer, paper_ids=selected_papers, slug=slug)
+        stats['reviewed_displays'] = applied
+        if missing:
+            print(f'No checksum-matched PDF for reviewed part-display overrides: {", ".join(missing)}', file=sys.stderr)
+    if slug == 'gcsemaths' and not args.dry:
+        module = load_review_module(slug, 'apply_display_reviews.py')
+        applied, missing = module.apply_reviews(ROOT, args.sources, paper_ids=selected_papers, aliases=alias)
+        stats['reviewed_displays'] = applied
+        for item in missing:
+            print(item, file=sys.stderr)
+    if slug in ('gcsechem', 'gcsephys') and not args.dry:
+        sys.path.insert(0, str(ROOT / 'tools' / slug))
+        module = load_review_module(slug, 'apply_display_reviews.py')
+        if slug == 'gcsechem':
+            stats['reviewed_displays'] = dict(module.apply(ROOT, args.sources, paper_ids=selected_papers))
+        else:
+            from apply_scheme_reviews import apply_reviews as apply_physics_schemes
+            stats['reviewed_displays'] = module.apply_reviews(args.sources, paper_ids=selected_papers)
+            stats['reviewed_schemes'] = apply_physics_schemes(args.sources, paper_ids=selected_papers)
     print(json.dumps(stats, indent=1))
     if args.report:
         args.report.write_text(json.dumps(report, indent=1))

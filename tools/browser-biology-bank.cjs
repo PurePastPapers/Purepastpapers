@@ -28,7 +28,7 @@ const articlePaper = 'EDX_9BN0_2023_JUNE_03';
       await (await import('/js/data/demo.js')).enterDemoAccount();
       await (await import('/js/data/api.js')).setEnrolled(id, true);
     }, subject);
-    await page.goto(base + '/#/practice?subject=' + subject);
+    await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
     await page.waitForSelector('[data-reset-filters]');
     await page.locator('[data-reset-filters]').click();
     await allTopics(page);
@@ -83,13 +83,13 @@ const articlePaper = 'EDX_9BN0_2023_JUNE_03';
     const markedId = await page.locator('[data-card]').first().getAttribute('data-card');
     const zeros = () => page.evaluate(async (id) => ((await import('/js/data/api.js')).getProgress().question_attempts || []).filter((a) => a.question_id === id && a.marks_awarded === 0).length, markedId);
     const zerosBefore = await zeros();
-    await page.locator('[data-save-mark]').first().click();
+    await page.locator('[data-mark-confirmation]:not([hidden])').first().waitFor();   // marks save as the slider settles
     // an account that has tried the question before is asked whether to change that attempt (560c827)
     const fresh = page.getByRole('button', {name: 'Start a new attempt'});
     if (await fresh.waitFor({timeout: 2000}).then(() => true, () => false)) {
       await fresh.click();
       await pickMark(page, 0);
-      await page.locator('[data-save-mark]').first().click();
+      await page.locator('[data-mark-confirmation]:not([hidden])').first().waitFor();   // marks save as the slider settles
     }
     await page.waitForTimeout(1400);
     await page.reload();
@@ -126,7 +126,7 @@ const articlePaper = 'EDX_9BN0_2023_JUNE_03';
 
     // A guest can choose topics without saving learned coverage.
     const guest = await browser.newPage({viewport: {width: 390, height: 900}});
-    await guest.goto(base + '/#/practice?subject=' + subject);
+    await guest.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
     await guest.waitForTimeout(1500);
     const guestLearned = await guest.evaluate(async () => {
       const api = await import('/js/data/api.js');

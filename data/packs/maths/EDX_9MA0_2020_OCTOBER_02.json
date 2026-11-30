@@ -406,7 +406,6 @@
       "scheme_question_number": "3(b)(ii)",
       "context": {
         "full_question_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_02/Q03_full.webp",
-        "stem_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_02/Q03_U02_context.webp",
         "full_scheme_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_02/Q03_scheme.webp"
       },
       "provenance": {
@@ -443,7 +442,7 @@
             "page": 6,
             "bbox": [
               0.038345,
-              0.301716,
+              0.238,
               0.961655,
               0.406398
             ]
@@ -460,26 +459,6 @@
           1
         ],
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 6,
-            "bbox": [
-              0.038345,
-              0.0965,
-              0.961655,
-              0.234362
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.038345,
-              0.238506,
-              0.961655,
-              0.301716
-            ]
-          }
-        ],
         "context_reasons": [
           "earlier \"show that\" result"
         ],
@@ -503,7 +482,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "Part (b) repeats both equations and prints two prompts with one tariff.",
+        "part_display_review_source": "740fb2631fbc3fac4c67ee260382f96e9b510238376d287ee65edca7f84ff3ee"
       },
       "part_label": "(b)"
     },
@@ -1071,9 +1052,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "dependency_detected": {
+          "EDX_9MA0_2020_OCTOBER_02_Q07_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2020_OCTOBER_02_Q07_U01"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2020_OCTOBER_02_Q07_U03",
@@ -1160,7 +1148,7 @@
             "page": 16,
             "bbox": [
               0.038345,
-              0.799961,
+              0.6726,
               0.961655,
               0.841422
             ]
@@ -1182,33 +1170,13 @@
             "page": 16,
             "bbox": [
               0.038345,
-              0.042289,
+              0.534,
               0.961655,
-              0.530341
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.038345,
-              0.561168,
-              0.961655,
-              0.669225
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.038345,
-              0.67337,
-              0.961655,
-              0.799961
+              0.555
             ]
           }
         ],
-        "context_reasons": [
-          "earlier \"show that\" result"
-        ],
+        "context_reasons": [],
         "part_scheme_regions": [
           {
             "page": 14,
@@ -1229,7 +1197,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.038345,
+              0.534,
+              0.961655,
+              0.555
+            ]
+          }
+        ],
+        "part_display_review": "Part (c) prints the iteration formula and starting value; include its two subparts and the sentence defining P.",
+        "part_display_review_source": "740fb2631fbc3fac4c67ee260382f96e9b510238376d287ee65edca7f84ff3ee"
       },
       "part_label": "(c)"
     },
@@ -1720,9 +1701,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "dependency_detected": {
+          "EDX_9MA0_2020_OCTOBER_02_Q10_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2020_OCTOBER_02_Q10_U01"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2020_OCTOBER_02_Q11_U01",
@@ -2448,9 +2436,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "dependency_detected": {
+          "EDX_9MA0_2020_OCTOBER_02_Q12_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(ii)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2020_OCTOBER_02_Q12_U01"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2020_OCTOBER_02_Q12_U03",
@@ -2561,16 +2556,16 @@
             "page": 34,
             "bbox": [
               0.038345,
-              0.042289,
+              0.272,
               0.961655,
-              0.450593
+              0.342
             ]
           },
           {
             "page": 34,
             "bbox": [
               0.038345,
-              0.485682,
+              0.489,
               0.961655,
               0.772444
             ]
@@ -2618,7 +2613,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 34,
+            "bbox": [
+              0.038345,
+              0.272,
+              0.961655,
+              0.342
+            ]
+          },
+          {
+            "page": 34,
+            "bbox": [
+              0.038345,
+              0.489,
+              0.961655,
+              0.772444
+            ]
+          }
+        ],
+        "part_display_review": "The walkway calculation uses the shared parametrisation and Figure 4, not the area exercise.",
+        "part_display_review_source": "740fb2631fbc3fac4c67ee260382f96e9b510238376d287ee65edca7f84ff3ee"
       },
       "part_label": "(b)"
     },
@@ -3022,7 +3039,7 @@
               0.038345,
               0.042289,
               0.961655,
-              0.248313
+              0.202
             ]
           }
         ],
@@ -3058,7 +3075,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 38,
+            "bbox": [
+              0.038345,
+              0.042289,
+              0.961655,
+              0.202
+            ]
+          }
+        ],
+        "part_display_review": "The sign of the rational function is determined from its printed numerator and denominator.",
+        "part_display_review_source": "740fb2631fbc3fac4c67ee260382f96e9b510238376d287ee65edca7f84ff3ee"
       },
       "part_label": "(c)"
     },
@@ -3350,9 +3380,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "dependency_detected": {
+          "EDX_9MA0_2020_OCTOBER_02_Q14_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2020_OCTOBER_02_Q14_U01"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2020_OCTOBER_02_Q15_U01",

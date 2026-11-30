@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { validateBundle, validateQuestion } from '../js/data/schema.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { filterQuestions } from '../js/engine/filter-engine.js';
-import { questionMeta, questionRef } from '../js/ui/question-view.js';
+import { linkedIntro, questionMeta, questionRef } from '../js/ui/question-view.js';
 import { practicePool } from '../js/ui/student.js';
 
 const subjectId = 'PARTS_SUBJECT';
@@ -31,6 +31,21 @@ const bundle = (questions) => ({
 });
 const errors = (questions) => validateBundle(bundle(questions), index).filter((entry) => entry.level === 'error');
 
+test('linked parts share one stem and keep figures needed by later parts', () => {
+  const sharedFigure = {image_url: 'assets/maths/PAPER/shared.webp', label: 'Figure 1'};
+  const first = part('PART_A', {context: {stem_image_url: 'assets/maths/PAPER/stem.webp', figures: [sharedFigure]}});
+  const second = part('PART_B', {context: {
+    stem_image_url: 'assets/maths/PAPER/combined.webp',
+    figures: [sharedFigure, {image_url: 'assets/maths/PAPER/later.webp', label: 'Figure 2'}],
+  }});
+  const markup = String(linkedIntro({parts: [first, second]}));
+  assert.equal(markup.match(/data-math-image="[^"]+\/stem\.webp"/g).length, 1);
+  assert.equal(markup.match(/data-math-image="[^"]+\/shared\.webp"/g).length, 1);
+  assert.match(markup, /\/later\.webp/);
+  assert.doesNotMatch(markup, /\/combined\.webp/);
+  assert.doesNotMatch(String(linkedIntro({parts: [{...first, context: {}}, second]})), /\/combined\.webp/);
+});
+
 test('legacy questions stay valid and a part parent can be a non-assessable grouping id', () => {
   assert.deepEqual(validateQuestion(question('LEGACY'), context), []);
   assert.deepEqual(validateQuestion(part('PAPER_Q7_B', {
@@ -55,20 +70,20 @@ test('optional part and context fields reject malformed imports', () => {
   }
 });
 
-test('a dependent part must provide required earlier information in its visible shared stem', () => {
+test('a dependent part can get earlier working from the prerequisite question', () => {
   const withoutStem = part('B', { depends_on_question_ids: ['A'], context: { full_question_html: '<p>Full original.</p>' } });
-  assert.ok(validateQuestion(withoutStem, context).some((entry) => /shared_stem_html/.test(entry.message)));
+  assert.deepEqual(errors([part('A'), withoutStem]), []);
   const supplied = { ...withoutStem, context: { ...withoutStem.context, shared_stem_html: '<p>For this part, use the result x = 4 from part a.</p>' } };
   assert.deepEqual(validateQuestion(supplied, context), []);
 });
 
-test('dependencies resolve only within their subject bundle, paper and original question', () => {
+test('dependencies resolve within their subject bundle and paper, including separate numbered questions', () => {
   const a = part('A', { part_label: 'a' });
   const b = part('B', { depends_on_question_ids: ['A'], context: { shared_stem_html: '<p>Use the result from a: x = 4.</p>' } });
   assert.deepEqual(errors([a, b]), []);
   assert.ok(errors([b]).some((entry) => /not a question in this subject bundle/.test(entry.message)));
   assert.ok(errors([{ ...a, paper_id: 'OTHER_PAPER' }, b]).some((entry) => /different paper/.test(entry.message)));
-  assert.ok(errors([{ ...a, parent_question_id: 'PAPER_Q8' }, b]).some((entry) => /different parent question/.test(entry.message)));
+  assert.deepEqual(errors([a, {...b, question_number: '8', parent_question_id: 'PAPER_Q8'}]), []);
 });
 
 test('dependency cycles reject just the cyclic records while valid dependency chains pass', () => {

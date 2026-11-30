@@ -1,7 +1,34 @@
 # Site size and image catalogues
 
-The site is published with GitHub Pages, which only publishes reliably up to **1 GB**.
-From the GCSE science deploy on 17 November 2026 the upload was 1.33 to 1.40 GB, and every
+PurePastPapers deploys through Cloudflare Workers Builds using `wrangler.jsonc` and
+`.assetsignore`. Run `node --test tests/site-size.test.mjs` to check the static asset count
+against the 20,000-file Free plan limit and the largest asset against the 25 MiB per-file limit.
+See [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
+
+## Audit measurement (28 November 2026)
+
+The combined release plus explicit deployment-metadata exclusions measures
+3,420 deployable asset files and 1,432,754,437 bytes. The largest file remains
+`data/gcsegeog-assets/AQA_8035_2023_JUNE_01.json` (10,400,789 bytes), below 25 MiB.
+These measurements include the local Supabase SDK and its distribution notices,
+and exclude build/review inputs. Wrangler consumes `_headers` and `_redirects` as
+configuration; explicit exclusions keep the repository budget count aligned with
+that behavior. Build state and local environment inputs are also excluded.
+`npx wrangler deploy --dry-run --outdir /tmp/ppp-wrangler-dryrun` passed with
+Wrangler 4.169.0 without uploading. Its “Read 5724 files” line counts the recursive
+filesystem listing before ignore filtering, not published assets. These are
+checkout/dry-run results, not a Cloudflare production deployment confirmation.
+
+`data/imports/` is excluded except `maths/textbook-question-links.json`, which is
+still fetched by textbook mode through `data/subjects.json`. The regression test
+asserts that declared textbook runtime files, the SDK and licence notices exist
+and are deployable, and that representative review inputs stay excluded. The
+server-side `/supabase` rule is root-anchored so it cannot hide the browser SDK
+under `js/vendor/supabase`. Import inputs remain tracked in Git.
+
+## Previous GitHub Pages deployment
+
+GitHub Pages published reliably up to **1 GB**. From the GCSE science deploy on 17 November 2026 the upload was 1.33 to 1.40 GB, and every
 deploy log warned "Uploaded artifact size ... exceeds the allowed size of 1 GB. Deployment
 might fail." Questions then showed blank on the live site (reported for A-level and GCSE
 Maths), although every pack and catalogue in the repository was intact and rendered locally.
@@ -18,7 +45,6 @@ Maths), although every pack and catalogue in the repository was intact and rende
 
 Result: catalogues 1.84 GB down to 1.06 GB of JSON, about 0.83 GB as uploaded to Pages.
 
-**After any import or `tools/parts/refine.py` run that rewrites catalogues, run
-`python3 tools/assets/compact.py`.** `tests/site-size.test.mjs` fails if the catalogues
-grow back towards the limit, and the Pages deploy log shows the size warning. Once more
-subjects are added, the image catalogues will need hosting of their own.
+**After an import or a `tools/parts/refine.py` run that rewrites catalogues, compact its
+assets with `python3 tools/assets/compact.py --slug SUBJECT`.** This keeps catalogue downloads
+small and removes empty introduction crops. Check the published assets after deployment.

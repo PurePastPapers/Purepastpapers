@@ -37,18 +37,31 @@ export function buildTest(pool, options) {
 
   const allowed = difficulty === 'mixed' ? Object.keys(ratio) : [difficulty];
   const candidates = pool.filter((question) => allowed.includes(question.difficulty));
-  const availableMinutes = sum(candidates, minutesOf);
+  const branchMinutes = new Map();
+  const availableMinutes = sum(candidates, (question) => {
+    const root = question.linked_group?.root_id;
+    if (!root) return minutesOf(question);
+    const previous = branchMinutes.get(root) || 0;
+    const maximum = Math.max(previous, minutesOf(question));
+    branchMinutes.set(root, maximum);
+    return maximum - previous;
+  });
   const tolerance = Math.max(2, Math.round(minutes * 0.06));
 
-  const priority = (question) => {
-    const attempt = latestAttempts.get(question.question_id);
-    if (!attempt) return 0; // unseen
-    const score = attempt.max_marks > 0 ? (attempt.marks_awarded / attempt.max_marks) * 100 : 0;
+  const priorities = new Map(candidates.map((question) => [question.question_id, questionPriority(question)]));
+  const priority = (question) => priorities.get(question.question_id);
+
+  function questionPriority(question) {
+    const ids = question.part_ids || [question.question_id];
+    const attempts = ids.map((id) => latestAttempts.get(id));
+    if (attempts.some((attempt) => !attempt)) return 0; // unseen or incomplete linked question
+    const maxMarks = sum(attempts, (attempt) => attempt.max_marks);
+    const score = maxMarks > 0 ? (sum(attempts, (attempt) => attempt.marks_awarded) / maxMarks) * 100 : 0;
     const weak = score < RAG.green;
     if (prioritiseWeak && weak) return -1;
     if (!preferUnseen) return 0;
     return weak ? 1 : 2.5;
-  };
+  }
 
   let best = null;
   for (let trial = 0; trial < trials && candidates.length; trial++) {
@@ -57,7 +70,12 @@ export function buildTest(pool, options) {
     if (!best || attempt.score < best.score) best = attempt;
   }
 
-  const questions = (best?.questions || []).sort(
+  const chosen = best?.questions || [];
+  // An essay can take longer than the smallest duration setting. Offer the
+  // shortest matching question and give the student enough time to answer it.
+  const oversized = !chosen.length && candidates.reduce((shortest, question) =>
+    !shortest || minutesOf(question) < minutesOf(shortest) ? question : shortest, null);
+  const questions = (oversized ? [oversized] : chosen).sort(
     (a, b) =>
       DIFFICULTY_ORDER[a.difficulty] - DIFFICULTY_ORDER[b.difficulty] ||
       a.marks - b.marks ||
@@ -73,6 +91,7 @@ export function buildTest(pool, options) {
     total_minutes: totalMinutes,
     total_marks: sum(questions, (question) => question.marks),
     target_minutes: minutes,
+    time_limit_minutes: oversized ? Math.ceil(totalMinutes) : minutes,
     available_minutes: availableMinutes,
     candidate_count: candidates.length,
     // true when the pool simply does not hold enough matching questions to fill the time
@@ -85,6 +104,7 @@ export function buildTest(pool, options) {
 function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priority, topicOf }) {
   const chosen = [];
   const used = new Set();
+  const usedParts = new Set();
   const perTopic = new Map();
   let total = 0;
   let staleness = 0;
@@ -96,7 +116,8 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       let pick = null;
       let pickWeight = Infinity;
       for (const question of bucket) {
-        if (used.has(question.question_id) || minutesOf(question) > remaining) continue;
+        if (used.has(question.question_id) || minutesOf(question) > remaining
+          || (question.part_ids || [question.question_id]).some((id) => usedParts.has(id))) continue;
         const weight = priority(question) + random() + 0.75 * (perTopic.get(topicOf(question)) || 0);
         if (weight < pickWeight) {
           pickWeight = weight;
@@ -105,6 +126,7 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       }
       if (!pick) return;
       used.add(pick.question_id);
+      for (const id of pick.part_ids || [pick.question_id]) usedParts.add(id);
       chosen.push(pick);
       remaining -= minutesOf(pick);
       total += minutesOf(pick);
@@ -118,7 +140,10 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       fill(candidates.filter((question) => question.difficulty === level), minutes * share);
     }
   }
-  fill(candidates, minutes + tolerance - total); // top up with anything that still fits
+  // Top up with anything that still fits. Never past the target: the clock is set to the
+  // target, so a test must not hold more work than the time it gives (one question too long
+  // for the shortest setting is handled separately in buildTest, with a longer clock).
+  fill(candidates, minutes - total);
 
   const repeats = sum([...perTopic.values()], (count) => Math.max(0, count - 1));
   return { questions: chosen, score: Math.abs(minutes - total) + repeats * 0.15 + staleness * 0.2 };

@@ -48,6 +48,24 @@ export function createSession({
   };
 }
 
+/** Start a fresh attempt with the same paper, questions and timing settings. */
+export function retrySession(session) {
+  const retry = createSession({
+    kind: session.kind,
+    subject_id: session.subject_id,
+    title: session.title,
+    question_ids: [...session.question_ids],
+    paper_id: session.paper_id,
+    paper_type: session.paper_type,
+    time_limit_minutes: session.time_limit_minutes,
+    timer: session.timer.mode,
+    mark_mode: session.mark_mode,
+    total_marks: session.total_marks,
+  });
+  if (session.source_paper_id) retry.source_paper_id = session.source_paper_id;
+  return retry;
+}
+
 // ── timer ──
 
 export function elapsedMs(session, now = Date.now()) {
@@ -76,6 +94,7 @@ export function remainingSeconds(session, now = Date.now()) {
 // ── finishing ──
 
 const LOGS_PAPER = new Set(['full_paper', 'custom_test']);
+const pendingResults = new WeakMap();
 
 /**
  * Completes a session and records the results in the Data Hub.
@@ -84,7 +103,23 @@ const LOGS_PAPER = new Set(['full_paper', 'custom_test']);
  * @param {object} session
  * @param {{ questions: object[], subject: object, paper?: object, totalAwarded?: number }} context
  */
-export async function finishSession(session, { questions, subject, paper = null, totalAwarded = null }) {
+export function finishSession(session, context) {
+  const pending = pendingResults.get(session);
+  if (pending) return pending;
+  const result = (async () => {
+    // If the progress write failed, the result and attempts are already in the in-memory
+    // document. Save that document again without adding another set of attempts.
+    if (session.status === 'completed' && session.result) {
+      await api.saveSession(session);
+      return session.result;
+    }
+    return recordResult(session, context);
+  })().finally(() => pendingResults.delete(session));
+  pendingResults.set(session, result);
+  return result;
+}
+
+async function recordResult(session, { questions, subject, paper = null, totalAwarded = null }) {
   pauseTimer(session);
   const now = new Date().toISOString();
   const provider = getMarkingProvider();
@@ -112,7 +147,8 @@ export async function finishSession(session, { questions, subject, paper = null,
       // extras used by the Data Hub
       subject_id: session.subject_id,
       session_id: session.session_id,
-      marked_by: mark.marked_by,
+      marked_by: session.mark_provenance?.[question.question_id] === 'ai-suggested' ? 'ai-suggested' : mark.marked_by,
+      ...(session.ink_answers?.[question.question_id] ? { has_ink: true } : {}),
       ...(String(session.answers?.[question.question_id] || '').trim() ? { answer: session.answers[question.question_id] } : {}),
     });
   }
@@ -126,7 +162,7 @@ export async function finishSession(session, { questions, subject, paper = null,
   }
   const percentage = max > 0 ? round1(percent(awarded, max)) : 0;
   const graded = LOGS_PAPER.has(session.kind) && max > 0 && unmarked === 0;
-  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries) : null;
+  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries, subject.grade_policy) : null;
 
   session.status = 'completed';
   session.completed_at = now;
@@ -160,12 +196,9 @@ export async function finishSession(session, { questions, subject, paper = null,
       }
     : null;
 
-  // Typed answers left unmarked are kept, so they show as answered and can be marked later.
-  const scoredIds = new Set(scored.map((question) => question.question_id));
-  const unmarkedAnswers = questions
-    .filter((question) => !scoredIds.has(question.question_id) && String(session.answers?.[question.question_id] || '').trim())
-    .map((question) => ({ attempt_id: session.attempt_ids?.[question.question_id] || null, question_id: question.question_id, subject_id: session.subject_id, answer: session.answers[question.question_id], session_id: session.session_id }));
-  session.result.answers_saved_unmarked = unmarkedAnswers.length;
+  // Answers left unmarked are not kept as separate "mark later" records: an unmarked question is just skipped.
+  const unmarkedAnswers = [];
+  session.result.answers_saved_unmarked = 0;
 
   await api.commitSessionResult(session, questionAttempts, paperAttempt, unmarkedAnswers);
   return session.result;

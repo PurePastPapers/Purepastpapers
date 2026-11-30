@@ -2,16 +2,15 @@
 // by a small fake (served in place of supabase-js) so no real account or email is involved.
 // Needs Playwright with a Chromium browser; the test is skipped where that is not installed.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 const skip = chromium ? false : 'Playwright is not installed';
-const PORT = 5900 + Math.floor(Math.random() * 300);
-const BASE = `http://localhost:${PORT}/`;
+let BASE;
 let server;
 let browser;
 
@@ -19,9 +18,12 @@ let browser;
 // link" by setting window.__fakeSession and firing a storage event, as another tab would.
 const FAKE_SUPABASE = `
 const listeners = [];
+// Signing up ticks the privacy agreement, which Supabase keeps with the account.
+window.__privacyVersion = '${PRIVACY_POLICY_VERSION}';
 window.__resends = 0;
 window.__fakeSession = null;
 export function createClient() {
+  let progressRow = null;
   return {
     auth: {
       async getSession() { return { data: { session: window.__fakeSession }, error: null }; },
@@ -34,7 +36,7 @@ export function createClient() {
       async verifyOtp({ email, token }) {
         window.__verified = token;
         if (token !== '12345678') return { data: {}, error: { code: 'otp_expired', message: 'Token has expired or is invalid' } };
-        window.__fakeSession = { user: { id: 'u1', email, email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam' } } };
+        window.__fakeSession = { user: { id: 'u1', email, email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam', privacy_version: window.__privacyVersion } } };
         return { data: { session: window.__fakeSession }, error: null };
       },
       async resend() {
@@ -45,12 +47,35 @@ export function createClient() {
       onAuthStateChange(fn) { listeners.push(fn); return { data: { subscription: { unsubscribe() {} } } }; },
       async signOut() { window.__fakeSession = null; return { error: null }; },
     },
-    from() {
+    from(table) {
+      if (table === 'privacy_acceptances') {
+        const agreements = { select: async () => ({ data: [], error: null }), upsert: async () => ({ error: null }) };
+        return agreements;
+      }
+      let write;
+      const filters = new Map();
       const query = {
         select() { return query; },
-        eq() { return query; },
-        async maybeSingle() { return { data: null, error: null }; },
-        async upsert() { return { error: null }; },
+        eq(key, value) { filters.set(key, value); return query; },
+        async maybeSingle() { return { data: progressRow, error: null }; },
+        upsert(row, { ignoreDuplicates } = {}) {
+          write = () => {
+            if (progressRow && ignoreDuplicates) return [];
+            progressRow = row;
+            return [{ user_id: row.user_id }];
+          };
+          return query;
+        },
+        insert(row) { write = () => { progressRow = row; return [{ user_id: row.user_id }]; }; return query; },
+        update(changes) {
+          write = () => {
+            if (!progressRow || [...filters].some(([key, value]) => progressRow[key] !== value)) return [];
+            progressRow = { ...progressRow, ...changes };
+            return [{ user_id: progressRow.user_id }];
+          };
+          return query;
+        },
+        then(resolve) { return Promise.resolve({ data: write?.() || [], error: null }).then(resolve); },
       };
       return query;
     },
@@ -59,11 +84,9 @@ export function createClient() {
 
 before(async () => {
   if (skip) return;
-  server = spawn(process.execPath, [fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(PORT)], { stdio: 'ignore' });
-  for (let i = 0; i < 50; i++) {
-    try { if ((await fetch(BASE)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  const started = await startTestServer();
+  server = started.server;
+  BASE = `${started.base}/`;
   browser = await chromium.launch();
 });
 after(async () => {
@@ -75,7 +98,7 @@ async function openPage(viewport, route) {
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#${route}`);
   await page.waitForSelector('[data-form]', { state: 'attached' });
   return { page, errors };
@@ -85,12 +108,13 @@ async function signUp(viewport, email = 'sam@example.com', { waitForPopup = true
   const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.goto(`${BASE}#/signup`);
   await page.waitForSelector('[data-form]');
   await page.fill('input[name=displayName]', 'Sam');
   await page.fill('input[name=email]', email);
   await page.fill('input[name=password]', 'a-long-password-1');
+  await page.check('[data-privacy-tick]');
   await page.locator('[data-form] button[type=submit]').click();
   if (waitForPopup) await page.waitForSelector('dialog.verify[open]');
   return { page, errors };
@@ -119,7 +143,7 @@ test('signing up opens the Check your email popup, and Resend counts down', { sk
 test('the popup turns into You’re in! once the link is opened, then goes to My subjects', { skip }, async () => {
   const { page, errors } = await signUp({ width: 390, height: 844 });
   await page.evaluate(() => {
-    window.__fakeSession = { user: { id: 'u1', email: 'sam@example.com', email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam' } } };
+    window.__fakeSession = { user: { id: 'u1', email: 'sam@example.com', email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam', privacy_version: window.__privacyVersion } } };
     window.dispatchEvent(new StorageEvent('storage'));
   });
   await page.waitForSelector('dialog.verify.verify--done');
@@ -212,7 +236,7 @@ test('an account confirmed elsewhere does not leave the sign-up form stuck waiti
   const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
+  await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   // This browser still remembers a sign-up from earlier.
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
@@ -227,7 +251,7 @@ test('an account confirmed elsewhere does not leave the sign-up form stuck waiti
   // The account was then confirmed via the email link in another tab: once that confirmed
   // session loads here, the remembered sign-up is cleared.
   const cleared = await page.evaluate(async () => {
-    window.__fakeSession = { user: { id: 'u1', email: 'sam@example.com', email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam' } } };
+    window.__fakeSession = { user: { id: 'u1', email: 'sam@example.com', email_confirmed_at: new Date().toISOString(), user_metadata: { display_name: 'Sam', privacy_version: window.__privacyVersion } } };
     const api = await import('/js/data/api.js');
     await api.init();
     return [api.awaitingConfirmation(), localStorage.getItem('onspec:awaiting-confirmation')];

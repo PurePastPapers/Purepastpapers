@@ -445,76 +445,257 @@ export default {
         '6.1|Literary text (essay)',
         '6.2|Film (essay)',
       ], { kind: 'set_text' }],
+      ['WORK', '3.4.1', 'Prescribed literary texts and films', [
+        'WORK_CASA_BERNARDA_ALBA|La casa de Bernarda Alba',
+        'WORK_CRONICA_MUERTE_ANUNCIADA|Crónica de una muerte anunciada',
+        'WORK_AGUA_PARA_CHOCOLATE|Como agua para chocolate',
+        'WORK_REQUIEM_CAMPESINO|Réquiem por un campesino español',
+        'WORK_SOMBRA_DEL_VIENTO|La sombra del viento',
+        'WORK_CASA_DE_LOS_ESPIRITUS|La casa de los espíritus',
+        'WORK_RIMAS|Rimas',
+        'WORK_BICICLETAS_PARA_EL_VERANO|Las bicicletas son para el verano',
+        'WORK_OTRO_ARBOL_DE_GUERNICA|El otro árbol de Guernica',
+        'WORK_CORONEL_NO_TIENE_QUIEN_LE_ESCRIBA|El coronel no tiene quien le escriba',
+        'WORK_LABERINTO_DEL_FAUNO|El laberinto del fauno',
+        'WORK_OCHO_APELLIDOS_VASCOS|Ocho apellidos vascos',
+        'WORK_MARIA_LLENA_ERES_DE_GRACIA|María, llena eres de gracia',
+        'WORK_VOLVER|Volver',
+        'WORK_ABEL|Abel',
+        'WORK_LAS_13_ROSAS|Las 13 rosas',
+      ], { kind: 'set_text' }],
     ] },
   ],
 
   AQA_ALEVEL_ART_7202: [],
 
   OCR_L3_BUS_CTEC: [
-    { key: 'U1', title: 'Unit 1: The business environment', note: 'Externally examined', topics: [
+    { key: 'U1', title: 'Unit 1: The business environment', note: 'Externally examined · mandatory', topics: [
       ['U1', '1', 'The business environment', [
-        '1.1|Types of business and their objectives',
-        '1.2|Functional areas of business and how they work together',
-        '1.3|Organisational structures',
-        '1.4|Financial information: costs, revenue, break-even, cash flow and accounts',
-        '1.5|Businesses and their stakeholders',
-        '1.6|External influences and constraints on business',
-        '1.7|Assessing business performance to inform future activities',
+        'LO1|Understand different types of businesses and their objectives',
+        'LO2|Understand how the functional areas of businesses work together to support the activities of businesses',
+        'LO3|Understand the effect of different organisational structures on how businesses operate',
+        'LO4|Be able to use financial information to check the financial health of businesses',
+        'LO5|Understand the relationship between businesses and stakeholders',
+        'LO6|Understand the external influences and constraints on businesses and how businesses could respond',
+        'LO7|Understand why businesses plan',
+        'LO8|Be able to assess the performance of businesses to inform future business activities',
       ]],
     ] },
-    { key: 'U2', title: 'Unit 2: Working in business', note: 'Externally examined', topics: [
+    { key: 'U2', title: 'Unit 2: Working in business', note: 'Externally examined · mandatory', topics: [
       ['U2', '2', 'Working in business', [
-        '2.1|Protocols to be followed when working in business',
-        '2.2|Organising and arranging meetings',
-        '2.3|Using business documents',
-        '2.4|Prioritising business activities',
-        '2.5|Communicating effectively with stakeholders',
+        'LO1|Understand protocols to be followed when working in business',
+        'LO2|Understand factors that influence the arrangement of business meetings',
+        'LO3|Be able to use business documents',
+        'LO4|Be able to prioritise business tasks',
+        'LO5|Understand how to communicate effectively with stakeholders',
       ]],
     ] },
   ],
 
   OCR_L3_IT_AAQ: [
-    { key: 'F200', title: 'Unit F200: Fundamentals of data analytics', note: 'Externally examined', topics: [
-      ['F200', 'F200', 'Fundamentals of data analytics', [
-        'F200.1|All unit content (add topic areas from the OCR specification)',
+    { key: "F200", title: "Unit F200: Fundamentals of data analytics", note: "Externally examined · H019 and H119", topics: [
+      ["F200_T1", "1", "Understanding data", [
+        "F200.1.1|Data, information and knowledge",
+        "F200.1.2|Big data",
+        "F200.1.3|Data and file formats",
+        "F200.1.4|Data types and classifications",
+      ]],
+      ["F200_T2", "2", "Managing data", [
+        "F200.2.1.1|Data lifecycle management (DLM)",
+        "F200.2.1.2|Data analytics pipeline",
+        "F200.2.2.1|Data assurance considerations",
+        "F200.2.2.2|Data gathering",
+        "F200.2.3.1|Data states",
+        "F200.2.3.2|Data stores",
+        "F200.2.3.3|Data storage",
+        "F200.2.3.4|On-site storage",
+        "F200.2.3.5|Cloud storage",
+        "F200.2.4.1|Data Wrangling",
+        "F200.2.4.2|Data maintenance",
+        "F200.2.5.1|Data analytics",
+        "F200.2.5.2|Types of data analytics",
+        "F200.2.6.1|Presenting data",
+        "F200.2.6.2|Visualising data",
+        "F200.2.7|Archival",
+        "F200.2.8|Destruction",
+      ]],
+      ["F200_T3", "3", "How data can be accessed and managed across platforms", [
+        "F200.3.1|Application Programming Interfaces (API)",
+        "F200.3.2|User access controls",
+        "F200.3.3|Permissions",
+      ]],
+      ["F200_T4", "4", "Legal considerations", [
+        "F200.4.1|Legislation and the role of the ICO when using data",
+      ]],
+      ["F200_T5", "5", "Job roles, skills and attributes in data analytics", [
+        "F200.5.1|Job roles related to data analytics",
+        "F200.5.2|Personal attributes",
+        "F200.5.3|Communication Skills",
       ]],
     ] },
-    { key: 'F201', title: 'Unit F201: Big data and machine learning', note: 'Externally examined', topics: [
-      ['F201', 'F201', 'Big data and machine learning', [
-        'F201.1|All unit content (add topic areas from the OCR specification)',
+    { key: "F201", title: "Unit F201: Big data and machine learning", note: "Externally examined · H119", topics: [
+      ["F201_T1", "1", "The scope of managing big data", [
+        "F201.1.1|The six characteristics (6Vs)",
+        "F201.1.2|The evolution of big data",
+        "F201.1.3|How big data is captured",
+        "F201.1.4|The purpose, importance and use of big data analytics",
+      ]],
+      ["F201_T2", "2", "The infrastructure challenges of big data", [
+        "F201.2.1|Types of big data",
+        "F201.2.2|Data preparation and cleaning techniques for data mining",
+        "F201.2.3|Data mining techniques",
+        "F201.2.4|Big data infrastructure",
+        "F201.2.5|Data science and data analytics",
+        "F201.2.6|Data analytic techniques",
+      ]],
+      ["F201_T3", "3", "Big data, machine learning and artificial intelligence", [
+        "F201.3.1|Artificial Intelligence and machine learning",
+      ]],
+      ["F201_T4", "4", "Legal and ethical issues in data management", [
+        "F201.4.1|Legal issues",
+        "F201.4.2|Ethical issues",
+      ]],
+      ["F201_T5", "5", "Environment and society", [
+        "F201.5.1|Environment",
+        "F201.5.2|Society",
       ]],
     ] },
   ],
 
   OCR_L3_SPORT_CTEC: [
-    { key: 'U1', title: 'Unit 1: Body systems and the effects of physical activity', note: 'Externally examined', topics: [
+    { key: 'U1', title: 'Unit 1: Body systems and the effects of physical activity', note: 'Externally examined · mandatory', topics: [
       ['U1', '1', 'Body systems and the effects of physical activity', [
-        '1.1|The skeletal system in relation to exercise and physical activity',
-        '1.2|The muscular system in relation to exercise and physical activity',
-        '1.3|The cardiovascular system in relation to exercise and physical activity',
-        '1.4|The respiratory system in relation to exercise and physical activity',
-        '1.5|The different energy systems in relation to exercise and physical activity',
+        'LO1|Understand the skeletal system in relation to exercise and physical activity',
+        'LO2|Understand the muscular system in relation to exercise and physical activity',
+        'LO3|Understand the cardiovascular system in relation to exercise and physical activity',
+        'LO4|Understand the respiratory system in relation to exercise and physical activity',
+        'LO5|Understand the different energy systems in relation to exercise and physical activity',
       ]],
     ] },
-    { key: 'U3', title: 'Unit 3: Sports organisation and development', note: 'Externally examined', topics: [
+    { key: 'U3', title: 'Unit 3: Sports organisation and development', note: 'Externally examined · mandatory', topics: [
       ['U3', '3', 'Sports organisation and development', [
-        '3.1|How sport in the UK is organised',
-        '3.2|Sports development',
-        '3.3|How the impact of sports development can be measured',
-        '3.4|Sports development in practice',
+        'LO1|Understand how sport in the UK is organised',
+        'LO2|Understand sports development',
+        'LO3|Understand how the impact of sports development can be measured',
+        'LO4|Understand sports development in practice',
       ]],
     ] },
   ],
 
   OCR_L3_APPSCI_AAQ: [
-    { key: 'F180', title: 'Unit F180: Fundamentals of science', note: 'Externally examined', topics: [
-      ['F180', 'F180', 'Fundamentals of science', [
-        'F180.1|All unit content (add topic areas from the OCR specification)',
-      ]],
+    { key: 'F180_BIO', title: 'Unit F180: Fundamentals of science — Biology', note: 'External exam · Section A · 20 marks', topics: [
+        ['B1', 'B1', 'Topic Area B1: Cell structure and microscopy', [
+          'B1.1.1|1.1.1 Ultrastructure and function of cells and their components',
+          'B1.1.2|1.1.2 Cell specialisation',
+          'B1.1.3|1.1.3 Tissue structure and function',
+          'B1.2.1|1.2.1 Light and electron microscopy',
+          'B1.2.2|1.2.2 Practical 1: Light microscopy',
+        ]],
+        ['B2', 'B2', 'Topic Area B2: Bioenergetics', [
+          'B2.1.1|2.1.1 Site of photosynthesis',
+          'B2.1.2|2.1.2 Biochemistry of photosynthesis',
+          'B2.2.1|2.2.1 Site of cellular respiration',
+          'B2.2.2|2.2.2 Biochemistry of cellular respiration',
+        ]],
+        ['B3', 'B3', 'Topic Area B3: Structure and function of biological molecules', [
+          'B3.1.1|3.1.1 Structure and function of carbohydrates',
+          'B3.1.2|3.1.2 Structure and function of lipids',
+          'B3.1.3|3.1.3 Structure and function of proteins',
+          'B3.1.4|3.1.4 Structure and function of nucleic acids',
+        ]],
+        ['B4', 'B4', 'Topic Area B4: Biodiversity and ecosystems', [
+          'B4.1.1|4.1.1 Distribution of organisms',
+          'B4.2.1|4.2.1 Sampling techniques',
+          'B4.2.2|4.2.2 Practical 2: Sampling',
+        ]],
     ] },
-    { key: 'F181', title: 'Unit F181: Science in society', note: 'Externally examined', topics: [
-      ['F181', 'F181', 'Science in society', [
-        'F181.1|All unit content (add topic areas from the OCR specification)',
+    { key: 'F180_CHEM', title: 'Unit F180: Fundamentals of science — Chemistry', note: 'External exam · Section B · 20 marks', topics: [
+        ['C1', 'C1', 'Topic Area C1: Atomic structure and the Periodic Table', [
+          'C1.1.1|1.1.1 Atomic structure',
+          'C1.2|1.2 The Periodic Table',
+        ]],
+        ['C2', 'C2', 'Topic Area C2: Quantitative chemistry', [
+          'C2.1.1|2.1.1 The mole and molar mass',
+          'C2.1.2|2.1.2 Balancing equations and reacting masses',
+          'C2.1.3|2.1.3 Number of moles in aqueous solutions and preparation of a standard solution',
+          'C2.1.4|2.1.4 Neutralisation',
+          'C2.1.5|2.1.5 Practical 3: Volumetric analysis',
+          'C2.1.6|2.1.6 Moles and volumes of gases',
+        ]],
+        ['C3', 'C3', 'Topic Area C3: Structure and bonding', [
+          'C3.1.1|3.1.1 Bonding',
+          'C3.1.2|3.1.2 Formulae of ions and compounds',
+          'C3.2.1|3.2.1 Physical properties of metals, ionic compounds and covalent substances',
+          'C3.3.1|3.3.1 Core concepts of organic chemistry',
+        ]],
+        ['C4', 'C4', 'Topic Area C4: Rates of reaction and enthalpy changes', [
+          'C4.1.1|4.1.1 Factors which affect reaction rate',
+          'C4.1.2|4.1.2 Practical 4: Investigating reaction rates',
+          'C4.2.1|4.2.1 Exothermic and endothermic reactions',
+          'C4.2.2|4.2.2 Enthalpy change of combustion of alcohols',
+        ]],
+    ] },
+    { key: 'F180_PHYS', title: 'Unit F180: Fundamentals of science — Physics', note: 'External exam · Section C · 20 marks', topics: [
+        ['P1', 'P1', 'Topic Area P1: Electricity', [
+          'P1.1.1|1.1.1 Charge and current',
+          'P1.1.2|1.1.2 Potential difference and resistance',
+          'P1.1.3|1.1.3 Power and energy in circuits',
+          'P1.1.4|1.1.4 Series and parallel circuits',
+          'P1.1.5|1.1.5 Potential dividers',
+          'P1.1.6|1.1.6 Practical 5: Potential divider circuits',
+        ]],
+        ['P2', 'P2', 'Topic Area P2: Motion', [
+          'P2.1.1|2.1.1 Energy stores and energy transfers',
+          'P2.1.2|2.1.2 Work and energy',
+          'P2.1.3|2.1.3 Kinetic and potential energy',
+          'P2.1.4|2.1.4 Power and Efficiency',
+          'P2.1.5|2.1.5 Force',
+          'P2.1.6|2.1.6 Practical 6: Investigating motion',
+        ]],
+        ['P3', 'P3', 'Topic Area P3: Medical physics', [
+          'P3.1.1|3.1.1 The atom',
+          'P3.1.2|3.1.2 Electromagnetic radiation',
+          'P3.1.3|3.1.3 X-rays',
+          'P3.1.4|3.1.4 Wave motion',
+          'P3.1.5|3.1.5 Ultrasound',
+          'P3.2.1|3.2.1 Fundamentals of radioactivity',
+          'P3.2.2|3.2.2 Mathematical analysis of radioactivity',
+          'P3.2.3|3.2.3 Radiation hazards',
+          'P3.2.4|3.2.4 Using radionuclides',
+        ]],
+    ] },
+    { key: 'F181', title: 'Unit F181: Science in society', note: 'Externally examined · 75 minutes · 50 marks', topics: [
+      ['F181_BIO', 'F181.1', 'Topic Area 1: What scientists do', [
+        '1.1.1|1.1.1 The skills scientists use to carry out research into the natural world and developing new technologies',
+        '1.2.1|1.2.1 Steps in the Scientific Method',
+        '1.2.2|1.2.2 The scientific method is a non-linear process',
+        '1.3.1|1.3.1 Scientists can work alone, in a team or collaboratively in an international community',
+        '1.3.2|1.3.2 Successful collaborations in science',
+        '1.3.3|1.3.3 International Scientific Organisations',
+        '1.4|1.4 The role of scientists',
+      ]],
+      ['F181_DATA', 'F181.2', 'Topic Area 2: Handling scientific data', [
+        '2.1|2.1 Types of scientific data',
+        '2.2|2.2 Collecting scientific data',
+        '2.3.1|2.3.1 Scientific data can be stored on a personal, national or international database',
+        '2.3.2|2.3.2 Scientific data can be represented in different graphical forms',
+        '2.4.1|2.4.1 Identifying patterns and relationships to draw conclusions, evaluate hypotheses and inform further investigation',
+      ]],
+      ['F181_DEV', 'F181.3', 'Topic Area 3: Scientific developments', [
+        '3.1.1|3.1.1 Scientific use of terms: hypothesis, prediction, theory and law',
+        '3.1.2|3.1.2 Scientific theory vs scientific law',
+        '3.2.1|3.2.1 New technologies play an important part in continuing scientific development',
+        '3.2.2|3.2.2 Limitations and risks of new technologies in society',
+        '3.3.1|3.3.1 Considerations for scientific developments',
+        '3.3.2|3.3.2 Contemporary issues that science will need to solve in the future',
+      ]],
+      ['F181_COMMS', 'F181.4', 'Topic Area 4: Communicating science', [
+        '4.1.1|4.1.1 Communicating science to the public using the media',
+        '4.1.2|4.1.2 Communicating science between experts',
+        '4.2|4.2 Plagiarism',
+        '4.3|4.3 Using science to inform decision making',
+        '4.4.1|4.4.1 Public trust in the scientific community and developments',
+        '4.4.2|4.4.2 Bias in science communication',
       ]],
     ] },
   ],

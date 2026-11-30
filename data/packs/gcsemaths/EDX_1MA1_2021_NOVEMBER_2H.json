@@ -171,7 +171,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -267,17 +268,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 2,
-            "bbox": [
-              0.041997,
-              0.169501,
-              0.958003,
-              0.35769
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q01_stem.webp",
         "context_reasons": [
           "scenario (line)"
@@ -302,7 +293,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.041997,
+              0.169501,
+              0.958003,
+              0.35769
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)"
     },
@@ -458,7 +462,6 @@
       "scheme_question_number": "2(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q02_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q02_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q02_scheme.webp"
       },
       "provenance": {
@@ -600,7 +603,7 @@
               0.041997,
               0.373427,
               0.958003,
-              0.564678
+              0.531513588
             ]
           }
         ],
@@ -634,7 +637,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q03_U01.webp": "9405d6ac5a17e384afb5df1c680d8b15bdd7a436d8491ce8e77008602ca2c19f"
+        }
       },
       "part_label": "(a)"
     },
@@ -739,9 +751,9 @@
             "page": 4,
             "bbox": [
               0.041997,
-              0.536199,
+              0.5360059391239792,
               0.958003,
-              0.561143
+              0.5612472160356348
             ]
           }
         ],
@@ -769,7 +781,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.041997,
+              0.536199,
+              0.958003,
+              0.561143
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q03_U01"
+        ]
       },
       "part_label": "(b)"
     },
@@ -928,7 +956,6 @@
       "scheme_question_number": "4(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_scheme.webp"
       },
       "provenance": {
@@ -1040,8 +1067,8 @@
       "scheme_question_number": "4(c)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_U03_context.webp",
-        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_scheme.webp",
+        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q04_U03_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1095,9 +1122,9 @@
             "page": 5,
             "bbox": [
               0.041997,
-              0.253695,
+              0.25389755011135856,
               0.958003,
-              0.804632
+              0.8047512991833704
             ]
           }
         ],
@@ -1116,7 +1143,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 5,
+            "bbox": [
+              0.041997,
+              0.253695,
+              0.958003,
+              0.804632
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_named_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q04_U02"
+        ]
       },
       "part_label": "(c)",
       "depends_on_question_ids": [
@@ -1183,7 +1226,7 @@
               0.023752969121140142,
               0.11446470212694458,
               0.9762470308788599,
-              0.4456019118981217
+              0.43637652
             ]
           }
         ],
@@ -1212,7 +1255,10 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "1MA1"
+        "qualification_code": "1MA1",
+        "display_review_assets": {
+          "Q05_scheme.webp": "d1f915e3228b931b429a7c452987e32f5a82d1e29f99eef3551d45c1b77f3177"
+        }
       },
       "question_type": "multiple_choice"
     },
@@ -1289,7 +1335,7 @@
               0.041997,
               0.243563,
               0.958003,
-              0.684054
+              0.485601498
             ]
           }
         ],
@@ -1322,7 +1368,17 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q06_U01.webp": "2d0bc65a94ae2d34d45c71e969c25fd0081375ab1d3613643b48622b2d7e2cd3"
+        }
       },
       "part_label": "(a)"
     },
@@ -1424,9 +1480,9 @@
             "page": 7,
             "bbox": [
               0.041997,
-              0.490287,
+              0.48997772828507796,
               0.958003,
-              0.673678
+              0.6733481811432813
             ]
           }
         ],
@@ -1445,7 +1501,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.041997,
+              0.490287,
+              0.958003,
+              0.673678
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q06_U01"
+        ]
       },
       "part_label": "(b)"
     },
@@ -1814,15 +1886,6 @@
               0.958003,
               0.584745
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.428062
-            ]
           }
         ],
         "original_parts": [
@@ -1863,7 +1926,17 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q09_U02.webp": "115705f7d530c93a6f3836a57f8a6641852ed9a0055868b16d398636e99c1169"
+        }
       },
       "part_label": "(b)"
     },
@@ -1965,9 +2038,9 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.424527
+              0.42464736451373425
             ]
           }
         ],
@@ -1995,7 +2068,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.424527
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q09_U02"
+        ]
       },
       "part_label": "(c)"
     },
@@ -2201,7 +2290,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2311,7 +2401,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -2812,11 +2903,15 @@
               0.023753,
               0.337608,
               0.976247,
-              0.468533
+              0.46429896
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "display_review_assets": {
+          "Q15_U02_scheme.webp": "3aa7732af20e656f09a9b2e45aa00745cc634b22ec8660b4ead5e5cae5b7fa07"
+        }
       },
       "part_label": "(b)"
     },
@@ -2892,7 +2987,7 @@
               0.041997,
               0.076075,
               0.958003,
-              0.750337
+              0.698757743
             ]
           }
         ],
@@ -2925,7 +3020,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q16_U01.webp": "f24b1b49fd1d6f8d7370d0c67f54b3eadcb8a197f3612c8c8a17c8e9ef029b10"
+        }
       },
       "part_label": "(a)"
     },
@@ -2974,8 +3078,8 @@
       "scheme_question_number": "16(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q16_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q16_U02_context.webp",
-        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q16_scheme.webp"
+        "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q16_scheme.webp",
+        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2021_NOVEMBER_2H/Q16_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3030,9 +3134,9 @@
             "page": 17,
             "bbox": [
               0.041997,
-              0.704035,
+              0.7037861915367484,
               0.958003,
-              0.746803
+              0.746844840386043
             ]
           }
         ],
@@ -3051,7 +3155,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.041997,
+              0.704035,
+              0.958003,
+              0.746803
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q16_U01"
+        ]
       },
       "part_label": "(b)"
     },
@@ -3218,7 +3338,7 @@
               0.041997,
               0.344439,
               0.958003,
-              0.502255
+              0.46909079
             ]
           }
         ],
@@ -3251,7 +3371,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q18_U01.webp": "9bf20ae71caea7aba67fc359ab62185f64bb7afebb01d596331881c462a74f3e"
+        }
       },
       "part_label": "(a)"
     },
@@ -3328,7 +3457,7 @@
               0.041997,
               0.502255,
               0.958003,
-              0.866049
+              0.586247613
             ]
           }
         ],
@@ -3353,9 +3482,9 @@
             "page": 19,
             "bbox": [
               0.041997,
-              0.473776,
+              0.473645137342242,
               0.958003,
-              0.49872
+              0.49888641425389757
             ]
           }
         ],
@@ -3374,7 +3503,32 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 19,
+            "bbox": [
+              0.041997,
+              0.473776,
+              0.958003,
+              0.49872
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q18_U01"
+        ],
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q18_U02.webp": "17e4e1a8ab843a97c432dff744f73d8b06d4824883bff15e2017c3998fea4218"
+        }
       },
       "part_label": "(b)"
     },
@@ -3476,9 +3630,9 @@
             "page": 19,
             "bbox": [
               0.041997,
-              0.590933,
+              0.5909428359317,
               0.958003,
-              0.85567
+              0.8559762435040832
             ]
           }
         ],
@@ -3497,7 +3651,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 19,
+            "bbox": [
+              0.041997,
+              0.590933,
+              0.958003,
+              0.85567
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2021_NOVEMBER_2H_Q18_U02"
+        ]
       },
       "part_label": "(c)"
     },

@@ -9,18 +9,24 @@ import { confirmLongPaperOnPhone } from '../funnel.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
+import { loadReportIndex, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
-import { gradeFor, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
+import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
+import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
+import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { marksPill, questionSnippet } from '../question-view.js';
+import { paperDisplayTitle } from '../paper-title.js';
+import { assessmentResourceLinks } from '../assessment-resources.js';
+import { linkedRef, marksPill, questionRef, questionSnippet } from '../question-view.js';
 import { startSingle } from '../student.js';
 import { targetGrade } from '../subject-colours.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, openModal, pageHead, sourceBadge, toast } from '../ui.js';
 
 export async function mount(element, context) {
-  const bundle = await getBundle(context.params.subjectId);
+  const [bundle] = await Promise.all([getBundle(context.params.subjectId), loadReportIndex()]);
   const { subject } = bundle;
   const paper = bundle.papersById.get(context.params.paperId);
   if (!paper) {
@@ -32,13 +38,16 @@ export async function mount(element, context) {
   const learned = api.learnedSet();
   const latest = latestByQuestion(progress.question_attempts);
   const questions = paper.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
-  const locked = questions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
+  const practiceQuestions = collapseLinked(questions, bundle.questionsById);
+  const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
+  const examinerReport = reportSourceUrl(paper);
   const markScheme = isSafeUrl(paper.full_mark_scheme_pdf_url) ? paper.full_mark_scheme_pdf_url : null;
+  const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
   const target = targetGrade(subject);
-  const schemeBands = GRADE_SCHEMES[subject.grade_scheme]?.bands || [];
+  const schemeBands = subject.grade_policy === 'raw_marks_only' ? [] : GRADE_SCHEMES[subject.grade_scheme]?.bands || [];
   const bounds = paper.grade_boundaries?.length
     ? [...paper.grade_boundaries].sort((a, b) => b.min_percentage - a.min_percentage).map((b) => [b.grade, b.min_percentage])
     : schemeBands;
@@ -54,13 +63,14 @@ export async function mount(element, context) {
       ${attempts.length
         ? html`<ul class="attempt-list">
               ${attempts.map((attempt, index) => {
-                const band = target && attempt.grade ? targetBand(attempt.grade, target, subject.grade_scheme) : null;
+                const showGrade = attempt.grade && (subject.grade_policy !== 'raw_marks_only' || paper.grade_boundaries?.length);
+                const band = target && showGrade ? targetBand(attempt.grade, target, subject.grade_scheme) : null;
                 const session = attempt.session_id && api.getSession(attempt.session_id);
                 return html`<li>
                   <span>${fmtDate(attempt.timestamp)}</span>
                   <b class="attempt-list__score">${attempt.marks_awarded}/${attempt.max_marks}</b>
                   <span class="rag-dot" data-rag="${ragFor(attempt.percentage)}" title="${fmtPercent(attempt.percentage)}"></span>
-                  ${attempt.grade ? html`<span class="grade-stamp grade-stamp--sm" data-band="${band || ''}" title="${band ? TARGET_BANDS[band].label : `Grade ${attempt.grade}`}">${attempt.grade}</span>` : html`<span></span>`}
+                  ${showGrade ? html`<span class="grade-stamp grade-stamp--sm" data-band="${band || ''}" title="${band ? TARGET_BANDS[band].label : `Grade ${attempt.grade}`}">${attempt.grade}</span>` : html`<span></span>`}
                   <span class="attempt-list__act">
                     ${session ? html`<a class="btn btn--sm" href="${links.session(attempt.session_id)}">Review</a>` : html`<span class="muted small">${attempt.session_kind === 'logged' ? 'logged' : ''}</span>`}
                     <button type="button" class="btn btn--sm btn--ghost btn--icon" data-delete-attempt="${index}" aria-label="Delete the attempt from ${fmtDate(attempt.timestamp)}">${icon('trash', { size: 15 })}</button>
@@ -68,39 +78,47 @@ export async function mount(element, context) {
                 </li>`;
               })}
             </ul>
-            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
-        : html`<p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>`}
+            <p class="small muted">${officialBounds ? 'Grades use this paper’s official grade boundaries.' : subject.grade_policy === 'raw_marks_only' ? 'This qualification’s available sample papers are tracked by raw marks; grade boundaries are not available.' : `Grades are indicative (${GRADE_SCHEMES[subject.grade_scheme]?.label}). Real boundaries change with every paper.`}</p>`
+        : html`<div class="empty-doodle">${doodle('blankPaper')}<div>
+              <p class="muted small">No attempts yet. Sit the paper here, or log a score if you have already done it on paper.</p>
+              <p class="hand empty-doodle__note">your first go will show up here</p>
+            </div></div>`}
     </section>`;
   }
 
   function questionRows() {
-    const shown = showAll ? questions : questions.slice(0, SHOW_FIRST);
+    const shown = showAll ? practiceQuestions : practiceQuestions.slice(0, SHOW_FIRST);
     return html`<ol class="paper-questions">
         ${shown.map((question) => {
           const missing = missingSpecPoints(question, learned, specIndex);
-          const status = questionStatus(question, latest);
-          const attempt = latest.get(question.question_id);
+          const attempts = (question.part_ids || [question.question_id]).map((id) => latest.get(id));
+          const marked = attempts.every(Boolean);
+          const awarded = marked ? attempts.reduce((sum, attempt) => sum + attempt.marks_awarded, 0) : 0;
+          const status = question.is_linked_group ? ragFor(percent(awarded, question.marks)) : questionStatus(question, latest);
           return html`<li>
-            <span class="paper-questions__num">Q${question.question_number}</span>
+            <span class="paper-questions__num ${question.is_linked_group || question.part_label ? 'paper-questions__num--part' : ''}">${question.is_linked_group ? linkedRef(question) : questionRef(question)}</span>
             <div style="min-width:0">
               <p class="paper-questions__text">${questionSnippet(question, 120)}</p>
               <p class="row row--tight small">
                 ${difficultyBadge(question.difficulty)}
                 ${[...new Set(question.primary_spec_points.map((id) => specIndex.topicOf(id)?.title || specIndex.label(id)))].map((topic) => html`<span class="tag">${topic}</span>`)}
                 ${missing.length ? html`<span class="tag tag--locked" title="${missing.map((id) => specIndex.label(id)).join('; ')}">${icon('lock', { size: 13 })} needs ${plural(missing.length, 'topic')} you have not learned yet</span>` : ''}
-                ${attempt ? html`<span class="lasttime"><span class="rag-dot" data-rag="${status}"></span>last time ${attempt.marks_awarded}/${attempt.max_marks}</span>` : ''}
+                ${marked ? html`<span class="lasttime"><span class="rag-dot" data-rag="${status}"></span>last time ${awarded}/${question.marks}</span>` : ''}
               </p>
             </div>
             <span class="row row--tight row--nowrap">${marksPill(question.marks)}<button type="button" class="btn btn--sm" data-open="${question.question_id}">Practise</button></span>
           </li>`;
         })}
       </ol>
-      ${questions.length > SHOW_FIRST
-        ? html`<p class="center" style="margin-top:14px"><button type="button" class="btn btn--sm" data-more>${showAll ? 'Show fewer questions' : `Show ${questions.length - SHOW_FIRST} more questions`}</button></p>`
+      ${practiceQuestions.length > SHOW_FIRST
+        ? html`<p class="center" style="margin-top:14px"><button type="button" class="btn btn--sm" data-more>${showAll ? 'Show fewer questions' : `Show ${practiceQuestions.length - SHOW_FIRST} more questions`}</button></p>`
         : ''}`;
   }
 
-  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.year ? `${paper.series} ${paper.year}` : null, `${paper.total_marks} marks`, fmtMinutes(paper.duration_minutes), paper.tier ? `${paper.tier} tier` : null]
+  const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
+  const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
+  const incomplete = !isCompletePaper(paper);
+  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
 
@@ -110,15 +128,15 @@ export async function mount(element, context) {
         crumbs: [
           { label: 'Home', href: links.home() },
           { label: PAPER_TYPES[paper.paper_type]?.plural === 'Official past papers' ? 'Past papers' : PAPER_TYPES[paper.paper_type]?.plural || 'Papers', href: links.papers(null, paper.paper_type) },
-          { label: subject.subject, href: links.papers(subject.subject_id, paper.paper_type) },
+          { label: subject.subject, href: links.papers(subject.subject_id, paper.paper_type, progress.enrolled_subjects.includes(subject.subject_id) ? null : paper.tier) },
           ...(paper.year ? [{ label: `${paper.series} ${paper.year}` }] : []),
         ],
-        title: paper.title.replace(paper.year ? `${paper.series} ${paper.year} ` : '', ''),
+        title: paperDisplayTitle(paper),
         actions: openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
-          : html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${fmtMinutes(paper.duration_minutes)})</button>
-              <button type="button" class="btn" data-start="untimed">Sit untimed</button>
+          : paper.resources_only ? '' : html`${incomplete ? '' : html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${time})</button>
+              <button type="button" class="btn" data-start="untimed">Sit untimed</button>`}
               <button type="button" class="btn" data-log>Log a score</button>`,
       })}
       <p class="row row--tight paper-facts">
@@ -132,15 +150,21 @@ export async function mount(element, context) {
         <section class="card ruled tilt-1 paper-qs">
           <i class="tape tape--c" aria-hidden="true"></i>
           <div class="section-title">
-            <h2 class="card__title">Questions</h2>
-            ${questions.length ? html`<span class="hand">practise any one on its own</span><span class="small muted paper-qs__count">${plural(questions.length, 'question')} · ${paper.total_marks} marks</span>` : ''}
+            <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
+            ${practiceQuestions.length ? html`<span class="hand">choose a question to practise</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
           </div>
+          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source; a timed sitting is unavailable.`, { type: 'warn' }) : ''}
+          ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
+          ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
           ${questions.length
             ? html`${locked.length
                   ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
                   : ''}
                 <div data-questions>${questionRows()}</div>`
-            : html`<div class="empty paper-qs__whole">
+            : paper.assessment_note ? html`<p class="muted">${paper.assessment_note}</p>` : paper.component_of ? html`<div class="empty paper-qs__whole">
+                <h3 class="empty__title">Practise this component from the PDF</h3>
+                <p class="empty__text">Open the question paper, then log your score for this component. Individual questions will appear here once they are available in Practice.</p>
+              </div>` : html`<div class="empty paper-qs__whole">
                 <h3 class="empty__title">Sat as a whole paper</h3>
                 <p class="empty__text">This paper’s questions have not been split out yet, so you sit it from the PDF and score it as one total. Once its questions are added they appear here with topic tags and feed Practice.</p>
               </div>`}
@@ -148,24 +172,25 @@ export async function mount(element, context) {
         <aside class="stack">
           <section class="card ruled tilt-3">
             <i class="tape tape--c" aria-hidden="true"></i>
-            <h2 class="card__title">Get the paper</h2>
+            <h2 class="card__title">${paper.resources_only ? 'Official links' : 'Get the paper'}</h2>
             ${paper.source_bundle_url ? html`<a class="btn btn--block btn--left" href="${paper.source_bundle_url}" target="_blank" rel="noopener">Official assessment source bundle (ZIP)</a>` : ''}
-            ${pdf || markScheme
+            ${pdf || markScheme || examinerReport || sourceLinks.length
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
-                  ${paper.examiner_report_url ? html`<a class="btn btn--block btn--left" href="${paper.examiner_report_url}" target="_blank" rel="noopener">Official examiner’s report (PDF)</a>` : ''}
+                  ${sourceLinks}
+                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official examiner’s report (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}
                 </div>`
               : questions.length
                 ? html`<p class="muted">This paper is here question by question, with its mark scheme.</p>`
-                : html`<p class="muted">
-                      The PDF is not hosted here. Open ${subject.board}’s past papers page and look for the <strong>${paper.series} ${paper.year}</strong> series,
-                      <strong>${paper.title.replace(`${paper.series} ${paper.year} `, '')}</strong>.
-                    </p>
+                : html`${paper.resources_only ? '' : html`<p class="muted">
+                      Open ${subject.board}’s past papers page and look for the <strong>${paper.series} ${paper.year}</strong> series,
+                      <strong>${paperDisplayTitle(paper)}</strong>.
+                    </p>`}
                     ${paper.official_source_url
                       ? html`<p style="margin-top:12px"><a class="btn btn--block" href="${paper.official_source_url}" target="_blank" rel="noopener">Open ${subject.board} past papers ${icon('external', { size: 15 })}</a></p>`
                       : ''}`}
-            ${bounds.length
+          ${bounds.length && !paper.resources_only
               ? html`<p class="field__label" style="margin-top:20px">${officialBounds ? `Grade boundaries${paper.year ? ` · ${paper.series} ${paper.year}` : ''}` : 'Indicative grade boundaries'}</p>
                   <div class="boundaries">
                     ${bounds.map(([grade, minimum]) => html`<span>${grade}<b>${Math.ceil((minimum / 100) * paper.total_marks)}</b></span>`)}
@@ -175,7 +200,7 @@ export async function mount(element, context) {
                   </p>`
               : ''}
           </section>
-          <div data-attempts>${attemptsCard()}</div>
+          ${paper.resources_only && !paperHistory(progress.paper_attempts).some(attempt => attempt.paper_id === paper.paper_id) ? '' : html`<div data-attempts>${attemptsCard()}</div>`}
         </aside>
       </div>`,
   );
@@ -185,18 +210,78 @@ export async function mount(element, context) {
     setHtml($('[data-questions]', element), questionRows());
   });
 
+  async function chooseQuestions() {
+    const groups = paperChoiceGroups(paper);
+    if (!groups.length) return paper.question_ids;
+    const workChoices = paper.choice_rule === DISTINCT_WORKS;
+    const choices = (dialog) => groups.map((_, index) =>
+      [...dialog.querySelectorAll(`[name="paper-option-${index}"]:checked`)].map(input => Number(input.value)));
+    return openModal({
+      title: 'Choose your paper questions',
+      body: html`<div class="stack">
+        ${paper.choice_note ? html`<p>${paper.choice_note}</p>` : ''}
+        ${workChoices ? '' : html`<p>Compulsory questions are included. Choose the optional questions you will answer before you start.</p>`}
+        ${pdf ? html`<a href="${pdf}" target="_blank" rel="noopener">Open the original question paper (PDF)</a>` : ''}
+        ${groups.map(({ options, count }, index) => {
+          const units = options.map(ids => ids.map(id => bundle.questionsById.get(id)).filter(Boolean));
+          const numbers = units.map(option => [...new Set(option.map(question => question.question_number))].join(', '));
+          return html`<fieldset class="stack stack--sm">
+            <legend>${workChoices ? 'Choose two essay questions' : `Choice ${index + 1} · Choose ${count}`}</legend>
+            ${units.map((option, optionIndex) => {
+              const number = numbers[optionIndex];
+              const ambiguous = numbers.some((other, otherIndex) => otherIndex !== optionIndex && other === number);
+              const work = option[0]?.work;
+              const label = workChoices && work ? `${questionRef(option[0])} · ${work.title} (${work.type})`
+                : ambiguous ? option.map(question => questionRef(question)).join(', ') : number ? `Question ${number}` : `Option ${optionIndex + 1}`;
+              return html`<label class="check">
+                <input type="${count === 1 ? 'radio' : 'checkbox'}" name="paper-option-${index}" value="${optionIndex}" />
+                <span>${label}</span>
+              </label>`;
+            })}
+          </fieldset>`;
+        })}
+      </div>`,
+      actions: [
+        {label: 'Cancel', cancel: true},
+        {
+          label: 'Continue',
+          variant: 'primary',
+          validate: (dialog) => {
+            const selections = choices(dialog);
+            const missing = groups.findIndex(({ count }, index) => selections[index].length !== count);
+            if (missing >= 0) return workChoices ? 'Choose exactly two essay questions.' : `Choose exactly ${groups[missing].count} in choice ${missing + 1}.`;
+            if (workChoices && !paperQuestionSelection(paper, groups, selections, bundle.questionsById)) {
+              return 'Choose two different texts, or one text and one film.';
+            }
+            return null;
+          },
+          collect: (dialog) => paperQuestionSelection(paper, groups, choices(dialog), bundle.questionsById),
+        },
+      ],
+    });
+  }
+
   async function start(timed) {
+    if (!isCompletePaper(paper)) return;
     const here = await confirmLongPaperOnPhone({
       minutes: timed ? paper.duration_minutes : null,
       route: routeOf(links.paper(subject.subject_id, paper.paper_id)),
       title: paper.title,
     });
     if (!here) return;
+    const selection = await chooseQuestions();
+    if (!selection) return;
+    const questionIds = paperSessionQuestionIds(paper, selection, bundle.questionsById);
+    if (selection.length && !questionIds.length && !(await confirmDialog({
+      title: 'Sit the complete paper from its source',
+      message: `Some questions needed for this sitting are missing here. Use the full source paper and enter your score out of ${paper.total_marks}.`,
+      confirmLabel: 'Sit from source',
+    }))) return;
     const session = createSession({
       kind: 'full_paper',
       subject_id: subject.subject_id,
       title: paper.title,
-      question_ids: paper.question_ids,
+      question_ids: questionIds,
       paper_id: paper.paper_id,
       paper_type: paper.paper_type,
       time_limit_minutes: timed ? paper.duration_minutes : null,
@@ -225,17 +310,21 @@ export async function mount(element, context) {
   // Practising one question opens the whole paper as a mark-as-you-go set, starting on that
   // question, so the number row and Next move straight on without returning here.
   on(element, 'click', '[data-open]', async (event, button) => {
-    const question = bundle.questionsById.get(button.dataset.open);
-    if (questions.length < 2) return startSingle(question, context.navigate);
+    const question = practiceQuestions.find((item) => item.question_id === button.dataset.open);
+    if (!question) return;
+    if (practiceQuestions.length < 2) return startSingle(question, context.navigate);
+    const branchRoot = question.linked_group?.root_id;
+    const chosen = branchRoot ? practiceQuestions.filter((item) => item === question || item.linked_group?.root_id !== branchRoot) : practiceQuestions;
+    const questionIds = expandLinkedIds(chosen.map((item) => item.question_id), bundle.questionsById);
     const session = createSession({
       kind: 'question_set',
       subject_id: subject.subject_id,
       title: `${paper.title}: questions`,
-      question_ids: questions.map((item) => item.question_id),
+      question_ids: questionIds,
       paper_type: 'user_custom_test',
       mark_mode: 'each',
     });
-    session.current_index = Math.max(0, questions.indexOf(question));
+    session.current_index = Math.max(0, questionIds.indexOf(question.part_ids?.[0] || question.question_id));
     session.source_paper_id = paper.paper_id; // where "Save and exit" falls back to
     await api.saveSession(session, { silent: true });
     context.navigate(routeOf(links.session(session.session_id)));
@@ -283,7 +372,7 @@ export async function mount(element, context) {
       subject_id: subject.subject_id,
       title: paper.title,
       session_kind: 'logged',
-      grade: gradeFor(percentage, subject.grade_scheme, paper.grade_boundaries),
+      grade: gradeFor(percentage, subject.grade_scheme, paper.grade_boundaries, subject.grade_policy),
     });
     setHtml($('[data-attempts]', element), attemptsCard());
     toast(`${api.isSignedIn() ? 'Saved' : 'Recorded temporarily'}: ${entry.marks}/${paper.total_marks} (${fmtPercent(percentage)}).`, { type: 'success' });

@@ -1634,7 +1634,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -1770,7 +1771,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1906,7 +1908,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -2021,7 +2024,8 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2133,7 +2137,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -2354,9 +2359,9 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.410428,
+              0.4105419450631032,
               0.958003,
-              0.512499
+              0.512249443207127
             ]
           }
         ],
@@ -2382,7 +2387,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.410428,
+              0.958003,
+              0.512499
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)(i)"
     },
@@ -2488,9 +2506,9 @@
             "page": 18,
             "bbox": [
               0.041997,
-              0.410428,
+              0.4105419450631032,
               0.958003,
-              0.56982
+              0.5701559020044543
             ]
           }
         ],
@@ -2518,9 +2536,31 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_named_parts": [
+          "EDX_9PH0_2021_OCTOBER_02_Q17_U02"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.410428,
+              0.958003,
+              0.56982
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "dependency_detected": {
+          "EDX_9PH0_2021_OCTOBER_02_Q17_U02": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(ii)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_02_Q17_U02"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_02_Q17_U04",
@@ -2616,17 +2656,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 18,
-            "bbox": [
-              0.041997,
-              0.512499,
-              0.958003,
-              0.56982
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q17_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -2651,7 +2681,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.512499,
+              0.958003,
+              0.56982
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -2872,9 +2915,9 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.556518,
+              0.5567928730512249,
               0.958003,
-              0.675569
+              0.6755753526354863
             ]
           }
         ],
@@ -2902,9 +2945,32 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_named_parts": [
+          "EDX_9PH0_2021_OCTOBER_02_Q18_U01"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.556518,
+              0.958003,
+              0.675569
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19",
+        "dependency_detected": {
+          "EDX_9PH0_2021_OCTOBER_02_Q18_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_02_Q18_U01"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_02_Q18_U03",
@@ -3003,17 +3069,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 20,
-            "bbox": [
-              0.041997,
-              0.556518,
-              0.958003,
-              0.675569
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q18_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -3038,7 +3094,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.556518,
+              0.958003,
+              0.675569
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -3133,17 +3202,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 20,
-            "bbox": [
-              0.041997,
-              0.556518,
-              0.958003,
-              0.675569
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q18_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -3168,7 +3227,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.556518,
+              0.958003,
+              0.675569
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(d)"
     },
@@ -3404,9 +3476,9 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.14292,
+              0.1432813659985152,
               0.958003,
-              0.212088
+              0.21232368225686712
             ]
           }
         ],
@@ -3434,9 +3506,31 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_named_parts": [
+          "EDX_9PH0_2021_OCTOBER_02_Q19_U01"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.14292,
+              0.958003,
+              0.212088
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "dependency_detected": {
+          "EDX_9PH0_2021_OCTOBER_02_Q19_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(ii)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_02_Q19_U01"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_02_Q19_U03",
@@ -3546,16 +3640,14 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.14292,
+              0.064,
               0.958003,
-              0.213276
+              0.138
             ]
           }
         ],
-        "context_includes_stem_image": "Q19_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "scenario (lens)"
+          "The qualitative focus comparison uses changes in refractive index and does not require the earlier numerical focal length."
         ],
         "part_scheme_regions": [
           {
@@ -3577,7 +3669,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "The qualitative focus comparison uses changes in refractive index and does not require the earlier numerical focal length.",
+        "part_display_review_source": "38ff6d57f9878db2b1c5fcbdde498ce864d92c585e17c8b2d484f270139f5353"
       },
       "part_label": "(a)(iii)"
     },
@@ -3686,15 +3780,14 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.14292,
+              0.064,
               0.958003,
-              0.212088
+              0.138
             ]
           }
         ],
-        "context_includes_stem_image": "Q19_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "The speed calculation uses the refractive index stated in this part, not the lens focal length."
         ],
         "part_scheme_regions": [
           {
@@ -3716,7 +3809,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "part_display_review": "The speed calculation uses the refractive index stated in this part, not the lens focal length.",
+        "part_display_review_source": "38ff6d57f9878db2b1c5fcbdde498ce864d92c585e17c8b2d484f270139f5353"
       },
       "part_label": "(a)(iv)"
     },
@@ -3820,17 +3915,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 22,
-            "bbox": [
-              0.041997,
-              0.14292,
-              0.958003,
-              0.212088
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q19_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -3855,7 +3940,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.14292,
+              0.958003,
+              0.212088
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -4117,18 +4215,25 @@
             "page": 24,
             "bbox": [
               0.041997,
-              0.425041,
+              0.064,
               0.958003,
-              0.494204
+              0.42
             ]
           }
         ],
-        "context_includes_stem_image": "Q20_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
-        ]
+          "The percentage calculation uses the decay constant found in part (a)(i)."
+        ],
+        "context_named_parts": [
+          "EDX_9PH0_2021_OCTOBER_02_Q20_U01"
+        ],
+        "part_display_review": "The percentage calculation uses the decay constant found in part (a)(i).",
+        "part_display_review_source": "38ff6d57f9878db2b1c5fcbdde498ce864d92c585e17c8b2d484f270139f5353"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)(ii)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_02_Q20_U01"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_02_Q20_U03",
@@ -4251,17 +4356,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.425041,
-              0.958003,
-              0.494204
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q20_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -4286,9 +4381,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.041997,
+              0.425041,
+              0.958003,
+              0.494204
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19",
+        "dependency_detected": {
+          "EDX_9PH0_2021_OCTOBER_02_Q20_U01": "uses the value of an earlier \"Show that\" part"
+        },
+        "dependency_detected_on": "2026-11-20"
       },
-      "part_label": "(a)(iii)"
+      "part_label": "(a)(iii)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_02_Q20_U01"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_02_Q20_U04",
@@ -4405,17 +4520,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.425041,
-              0.958003,
-              0.494204
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q20_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -4450,7 +4555,20 @@
           }
         ],
         "part_scheme_check": "verified",
-        "booklet_pages_trimmed": true
+        "booklet_pages_trimmed": true,
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.041997,
+              0.425041,
+              0.958003,
+              0.494204
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     }

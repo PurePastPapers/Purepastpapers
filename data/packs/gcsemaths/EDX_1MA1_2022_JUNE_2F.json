@@ -836,7 +836,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -946,7 +947,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -1166,7 +1168,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1279,7 +1282,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -1511,7 +1515,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1770,7 +1775,7 @@
               0.041997,
               0.156692,
               0.958003,
-              0.387933
+              0.23058219
             ]
           }
         ],
@@ -1804,7 +1809,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q12_U01.webp": "cb1575dbf990dc4e50f396b54c24d340ba3420cdc96e00213a7c915e879e3063"
+        }
       },
       "part_label": "(a)"
     },
@@ -1851,7 +1859,6 @@
       "scheme_question_number": "12(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q12_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q12_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q12_scheme.webp"
       },
       "provenance": {
@@ -1879,7 +1886,7 @@
             "page": 8,
             "bbox": [
               0.041997,
-              0.387933,
+              0.23058219,
               0.958003,
               0.579454
             ]
@@ -1897,25 +1904,9 @@
           "A17"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "independent",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_bridge_text": "When the input is 8, the output is 154",
-        "context_regions": [
-          {
-            "page": 8,
-            "bbox": [
-              0.041997,
-              0.359454,
-              0.958003,
-              0.384398
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q12_stem.webp",
-        "context_reasons": [
-          "text printed just before this part"
-        ],
         "part_scheme_regions": [
           {
             "page": 8,
@@ -1936,7 +1927,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [],
+        "display_review_assets": {
+          "Q12_U02.webp": "6da4b1be90f06a95ffbfc69f7c8bccd7125d25031bc7e52916dc445d454492e2"
+        }
       },
       "part_label": "(b)"
     },
@@ -2142,7 +2137,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            191,
+            295
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            191
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20"
       },
       "part_label": "(i)"
     },
@@ -2255,7 +2263,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            295,
+            385
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            191
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20"
       },
       "part_label": "(ii)"
     },
@@ -2368,7 +2389,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2464,17 +2486,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 10,
-            "bbox": [
-              0.041997,
-              0.290488,
-              0.958003,
-              0.482261
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q15_stem.webp",
         "context_reasons": [
           "scenario (student)",
@@ -2491,7 +2503,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 10,
+            "bbox": [
+              0.041997,
+              0.290488,
+              0.958003,
+              0.482261
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)"
     },
@@ -2940,7 +2965,7 @@
               0.041997,
               0.14292,
               0.958003,
-              0.661909
+              0.628745364
             ]
           }
         ],
@@ -2973,7 +2998,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q20_U01.webp": "596c7bcf975cb1182c26a92146becdabdcd0a206a4b287cc3b5b5621e9470b3c"
+        }
       },
       "part_label": "(a)"
     },
@@ -3075,9 +3109,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.633431,
+              0.6332590942835932,
               0.958003,
-              0.658375
+              0.6585003711952487
             ]
           }
         ],
@@ -3101,11 +3135,30 @@
               0.023755,
               0.244313,
               0.976245,
-              0.436085
+              0.43185177
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.633431,
+              0.958003,
+              0.658375
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2022_JUNE_2F_Q20_U01"
+        ],
+        "display_review_assets": {
+          "Q20_U02_scheme.webp": "a657b31fb1fea7cd0f1bdd0e566131ebdd9e89cda78667cf2fcc7b480b2e9bbc"
+        }
       },
       "part_label": "(b)"
     },
@@ -3264,7 +3317,6 @@
       "scheme_question_number": "21(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_scheme.webp"
       },
       "provenance": {
@@ -3374,7 +3426,6 @@
       "scheme_question_number": "21(c)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_U03_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q21_scheme.webp"
       },
       "provenance": {
@@ -3698,7 +3749,7 @@
               0.041997,
               0.204662,
               0.958003,
-              0.764212
+              0.67408536
             ]
           }
         ],
@@ -3733,7 +3784,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "display_review_assets": {
+          "Q24_U01.webp": "5307779483430e343b7b8e7df93bbd557570ad69f157a646193948afcc45189f"
+        }
       },
       "part_label": "(a)"
     },
@@ -3782,7 +3837,6 @@
       "scheme_question_number": "24(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q24_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q24_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2022_JUNE_2F/Q24_scheme.webp"
       },
       "provenance": {
@@ -3810,7 +3864,7 @@
             "page": 17,
             "bbox": [
               0.041997,
-              0.764212,
+              0.67408536,
               0.958003,
               0.939716
             ]
@@ -3829,25 +3883,9 @@
           "G14"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "independent",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_bridge_text": "Callum’s method is wrong.",
-        "context_regions": [
-          {
-            "page": 17,
-            "bbox": [
-              0.041997,
-              0.735733,
-              0.958003,
-              0.760677
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q24_stem.webp",
-        "context_reasons": [
-          "text printed just before this part"
-        ],
         "part_scheme_regions": [
           {
             "page": 12,
@@ -3859,7 +3897,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [],
+        "display_review_assets": {
+          "Q24_U02.webp": "740104baf3e315d6061b0e6825b35c24415215beec702ac4da13cc2111700db8"
+        }
       },
       "part_label": "(b)"
     },

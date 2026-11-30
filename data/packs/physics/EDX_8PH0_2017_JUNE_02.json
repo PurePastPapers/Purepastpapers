@@ -1225,7 +1225,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -1355,7 +1356,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1473,7 +1475,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -1937,21 +1940,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "8PH0",
         "part_display": "refined",
-        "context_bridge_text": "At terminal velocity: weight of solid sphere = drag + upthrust",
         "context_regions": [
           {
             "page": 12,
             "bbox": [
               0.041997,
-              0.395071,
+              0.065,
               0.958003,
-              0.42239
+              0.11
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.152,
+              0.958003,
+              0.327
             ]
           }
         ],
-        "context_includes_stem_image": "Q13_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "Keep the supplied terminal-velocity equation and its variable definitions as unscored context for the viscosity calculation."
         ],
         "part_scheme_regions": [
           {
@@ -1973,7 +1983,12 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_stem_from_parts": [
+          "EDX_8PH0_2017_JUNE_02_Q13_U01"
+        ],
+        "part_display_review": "Keep the supplied terminal-velocity equation and its variable definitions as unscored context for the viscosity calculation.",
+        "part_display_review_source": "e21bfb5dcc8ae8e91d9e64262115bc30ceed53fcec113ad175ee1124b07062bc"
       },
       "part_label": "(b)(i)"
     },
@@ -2071,31 +2086,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "8PH0",
         "part_display": "refined",
-        "context_bridge_text": "At terminal velocity: weight of solid sphere = drag + upthrust",
         "context_regions": [
           {
             "page": 12,
             "bbox": [
               0.041997,
-              0.395071,
+              0.065,
               0.958003,
-              0.42239
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.679312
+              0.11
             ]
           }
         ],
-        "context_includes_stem_image": "Q13_stem.webp",
         "context_reasons": [
-          "scenario (student)",
-          "text printed just before this part"
+          "The choice of cylinder depends on wall effects. Keep the experiment introduction and exclude the preceding viscosity calculation."
         ],
         "part_scheme_regions": [
           {
@@ -2117,7 +2120,13 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_stem_from_parts": [
+          "EDX_8PH0_2017_JUNE_02_Q13_U01",
+          "EDX_8PH0_2017_JUNE_02_Q13_U02"
+        ],
+        "part_display_review": "The choice of cylinder depends on wall effects. Keep the experiment introduction and exclude the preceding viscosity calculation.",
+        "part_display_review_source": "e21bfb5dcc8ae8e91d9e64262115bc30ceed53fcec113ad175ee1124b07062bc"
       },
       "part_label": "(b)(ii)"
     },
@@ -2344,9 +2353,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.360129,
+              0.36005939123979214,
               0.958003,
-              0.493363
+              0.49368968077208614
             ]
           }
         ],
@@ -2372,7 +2381,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.360129,
+              0.958003,
+              0.493363
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)(i)"
     },
@@ -2490,9 +2512,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.360129,
+              0.36005939123979214,
               0.958003,
-              0.493363
+              0.49368968077208614
             ]
           }
         ],
@@ -2518,7 +2540,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.360129,
+              0.958003,
+              0.493363
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)(ii)"
     },
@@ -2630,9 +2665,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.360129,
+              0.36005939123979214,
               0.958003,
-              0.493363
+              0.49368968077208614
             ]
           }
         ],
@@ -2658,7 +2693,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.360129,
+              0.958003,
+              0.493363
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)(iii)"
     },
@@ -2776,9 +2824,9 @@
             "page": 14,
             "bbox": [
               0.041997,
-              0.360129,
+              0.36005939123979214,
               0.958003,
-              0.493363
+              0.49368968077208614
             ]
           }
         ],
@@ -2804,7 +2852,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 14,
+            "bbox": [
+              0.041997,
+              0.360129,
+              0.958003,
+              0.493363
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)(iv)"
     },
@@ -2925,9 +2986,9 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.587945
+              0.5879732739420935
             ]
           }
         ],
@@ -2953,7 +3014,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.587945
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)(i)"
     },
@@ -3065,9 +3139,9 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.587945
+              0.5879732739420935
             ]
           }
         ],
@@ -3093,7 +3167,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.587945
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)(ii)"
     },
@@ -3417,9 +3504,9 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.318973
+              0.3192279138827023
             ]
           }
         ],
@@ -3445,7 +3532,19 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.318973
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)(i)"
     },
@@ -3545,9 +3644,9 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.318973
+              0.3192279138827023
             ]
           }
         ],
@@ -3573,7 +3672,19 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.318973
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)(ii)"
     },
@@ -3673,9 +3784,9 @@
             "page": 20,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.306984
+              0.30734966592427615
             ]
           }
         ],
@@ -3703,7 +3814,19 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.306984
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(c)"
     },
@@ -3842,7 +3965,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -3964,17 +4088,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "8PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 22,
-            "bbox": [
-              0.041997,
-              0.451618,
-              0.958003,
-              0.538608
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q17_stem.webp",
         "context_reasons": [
           "scenario (car)"
@@ -3999,7 +4113,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.451618,
+              0.958003,
+              0.538608
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -4151,7 +4278,8 @@
           }
         ],
         "part_scheme_check": "verified",
-        "booklet_pages_trimmed": true
+        "booklet_pages_trimmed": true,
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     }

@@ -52,7 +52,7 @@ html {
 .tabbar {
   display: none;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1080px), (pointer: coarse) {
   .tabbar {
     position: fixed;
     z-index: 70;

@@ -1,6 +1,9 @@
 // Validation of question and paper records against the PRD schemas (section 8).
 // Pure functions, shared by the Content Studio in the browser and tools/validate-data.mjs.
 
+import { DISTINCT_WORKS, paperWorkChoicesValid } from '../engine/paper-choice.js';
+import { officialResourceUrl } from '../engine/question-resources.js';
+
 export const SOURCE_TYPE_VALUES = ['real_past_paper', 'ai_past_paper', 'ai_spec_question', 'predicted_paper'];
 export const PAPER_TYPE_VALUES = ['real_past_paper', 'ai_past_paper', 'predicted_paper', 'user_custom_test'];
 export const DIFFICULTY_VALUES = ['easy', 'medium', 'hard', 'extra_hard'];
@@ -44,8 +47,13 @@ export function validateQuestion(question, { specIndex, paperIds, subjectId }) {
   }
 
   const content = question.content || {};
-  if (!content.question_html && !content.question_image_url) error('content needs question_html or question_image_url.');
-  if (!content.mark_scheme_html && !content.mark_scheme_image_url) warning('no mark scheme (mark_scheme_html or mark_scheme_image_url).');
+  const resources = question.context?.official_resources;
+  const externalPrompt = Array.isArray(resources) && resources.some(resource =>
+    resource?.kind === 'question_pdf' && officialResourceUrl(resource.url));
+  if (!content.question_html && !content.question_image_url && !externalPrompt) error('content needs a question prompt or an official question PDF.');
+  const externalScheme = officialResourceUrl(question.provenance?.scheme_source_url);
+  if (!content.mark_scheme_html && !content.mark_scheme_image_url && !externalScheme) warning('no mark scheme (mark_scheme_html or mark_scheme_image_url).');
+  if (question.context?.official_scheme_required && !externalScheme) error('A required official scheme URL is missing.');
 
   // A part is an independently marked leaf record. Its parent is a grouping id,
   // not necessarily another assessable question in the bank.
@@ -61,7 +69,11 @@ export function validateQuestion(question, { specIndex, paperIds, subjectId }) {
     if (!question.context || typeof question.context !== 'object' || Array.isArray(question.context)) {
       error('context must be an object when supplied.');
     } else {
-      for (const field of ['shared_stem_html', 'full_question_html', 'full_question_image_url']) {
+      if (resources !== undefined && (!Array.isArray(resources) || resources.some(resource =>
+        !resource || !officialResourceUrl(resource.url) || typeof resource.label !== 'string' || !resource.label.trim()))) {
+        error('context.official_resources must contain labelled HTTPS sources.');
+      }
+      for (const field of ['shared_stem_html', 'stem_image_url', 'full_question_html', 'full_question_image_url', 'full_question_pdf_url', 'full_scheme_pdf_url']) {
         if (question.context[field] !== undefined && typeof question.context[field] !== 'string') error(`context.${field} must be a string.`);
       }
     }
@@ -74,11 +86,6 @@ export function validateQuestion(question, { specIndex, paperIds, subjectId }) {
       if (dependencies.some((dependency) => typeof dependency !== 'string' || !dependency.trim())) error('depends_on_question_ids must contain non-empty string ids.');
       if (new Set(dependencies).size !== dependencies.length) error('depends_on_question_ids contains duplicate ids.');
       if (dependencies.includes(question.question_id)) error('depends_on_question_ids cannot include the question itself.');
-      const suppliesContext = (typeof question.context?.shared_stem_html === 'string' && question.context.shared_stem_html.trim()) ||
-        (typeof question.context?.stem_image_url === 'string' && question.context.stem_image_url.trim());
-      if (dependencies.length && !suppliesContext) {
-        error('A question with dependencies needs context.shared_stem_html or context.stem_image_url supplying the earlier information needed to answer this part.');
-      }
     }
   }
   return issues;
@@ -111,13 +118,41 @@ export function validatePaper(paper, { questionsById, subjectId }) {
   // Optional questions ("answer one of"): the paper total counts one question per choice group.
   // A member is one question id, or an array of unit ids forming one option (AQA Geography
   // options are whole multi-part questions): the total counts the largest option.
-  for (const group of Array.isArray(paper.choice_groups) ? paper.choice_groups : []) {
-    const options = group
-      .map((member) => (Array.isArray(member) ? member : [member]).map((id) => questionsById.get(id)).filter(Boolean))
-      .filter((units) => units.length)
-      .map((units) => units.reduce((total, question) => total + question.marks, 0));
-    if (options.length > 1) marks -= options.reduce((total, value) => total + value, 0) - Math.max(...options);
+  // A paper may carry choice_choose, parallel to choice_groups, with how many options the candidate
+  // answers in each group (default 1; AQA GCSE Geography Paper 1 Section C is "answer two of three").
+  // The total then counts the best N options of the group.
+  // Options may share questions (AQA GCSE Geography June 2022 Paper 2: "Section B, or Question 3 plus one
+  // of Questions 4, 5, 6"), so the optional questions are counted once each, then replaced by the best options.
+  const groups = Array.isArray(paper.choice_groups) ? paper.choice_groups : [];
+  const choose = Array.isArray(paper.choice_choose) ? paper.choice_choose : [];
+  if (paper.choice_rule === DISTINCT_WORKS) {
+    const options = Array.isArray(groups[0]) ? groups[0] : [];
+    if (groups.length !== 1 || choose[0] !== 2 || options.length !== ids.length
+      || new Set(options).size !== ids.length || !ids.every(questionId => options.includes(questionId))) {
+      error('A distinct-works paper must offer all essay IDs as individual options in one choose-two group.');
+    }
+    for (const questionId of ids) {
+      const question = questionsById.get(questionId);
+      const work = question?.work;
+      if (!work?.id || !work.title || !['text', 'film'].includes(work.type) || question.marks * 2 !== paper.total_marks) {
+        error(`Essay "${questionId}" must have a work ID, title, type and half the paper marks.`);
+      }
+    }
+    if (!ids.some((first, index) => ids.slice(index + 1).some(second => paperWorkChoicesValid([first, second], questionsById)))) {
+      error('A distinct-works paper must offer at least one valid pair of works.');
+    }
   }
+  groups.forEach((group, index) => {
+    const members = group
+      .map((member) => [...new Set(Array.isArray(member) ? member : [member])].filter((id) => questionsById.has(id)))
+      .filter((ids) => ids.length);
+    const count = Number.isInteger(choose[index]) && choose[index] > 0 ? Math.min(choose[index], members.length) : 1;
+    if (members.length > 1) {
+      const sum = (ids) => ids.reduce((total, id) => total + questionsById.get(id).marks, 0);
+      const best = members.map(sum).sort((a, b) => b - a).slice(0, count).reduce((total, value) => total + value, 0);
+      marks -= sum([...new Set(members.flat())].filter((id) => ids.includes(id))) - best;
+    }
+  });
   if (ids.length && marks !== paper.total_marks) {
     warning(`question marks add up to ${marks}, but total_marks is ${paper.total_marks} (fine while a paper is only partly extracted).`);
   }
@@ -142,9 +177,6 @@ export function validateBundle(bundle, specIndex) {
       const dependency = byId.get(dependencyId);
       if (!dependency) issues.push(issue('error', question.question_id, `Dependency "${dependencyId}" is not a question in this subject bundle.`));
       else if (dependency.paper_id !== question.paper_id) issues.push(issue('error', question.question_id, `Dependency "${dependencyId}" belongs to a different paper.`));
-      else if (question.parent_question_id && dependency.parent_question_id && dependency.parent_question_id !== question.parent_question_id) {
-        issues.push(issue('error', question.question_id, `Dependency "${dependencyId}" belongs to a different parent question.`));
-      }
     }
   }
   // Mark actual cycle participants rather than every record which reaches a

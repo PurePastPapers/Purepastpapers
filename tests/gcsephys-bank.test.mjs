@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {collapseLinked, linkGroups} from '../js/engine/linked-parts.js';
 
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const entries = read('data/packs/index.json').packs.filter(p => p.file.startsWith('gcsephys/'));
@@ -20,6 +21,89 @@ const leavesOf = qual => {
   return {all: new Set(points.map(p => p.id)), higher: new Set(points.filter(p => p.tier === 'Higher').map(p => p.id)), points};
 };
 const LEAVES = {'1PH0': leavesOf('1PH0'), '1SC0': leavesOf('1SC0')};
+
+test('Foundation electromagnet questions keep the choice and its reasons together', () => {
+  const parents = ['EDX_1PH0_2022_JUNE_2F_Q04', 'EDX_1SC0_2022_JUNE_2PF_Q02'];
+  for (const parent of parents) {
+    const siblings = units.filter(q => q.parent_question_id === parent);
+    const questions = new Map(siblings.map(q => [q.question_id, q]));
+    const choice = `${parent}_U01`;
+    const reasons = `${parent}_U02`;
+    assert.deepEqual(questions.get(reasons).depends_on_question_ids, [choice]);
+    linkGroups(questions);
+    const cards = collapseLinked([...questions.values()], questions);
+    assert.deepEqual(cards[0].part_ids, [choice, reasons]);
+    assert.equal(cards[0].marks, 3);
+    assert.deepEqual(cards.slice(1).map(q => q.question_id), siblings.slice(2).map(q => q.question_id));
+  }
+});
+
+test('reviewed Physics context, links and equation-booklet exclusions survive publication', () => {
+  const reviews = read('data/imports/gcsephys/part-display-overrides.json');
+  const questions = new Map(units.map(q => [q.question_id, q]));
+  for (const [id, review] of Object.entries(reviews)) {
+    const question = questions.get(id);
+    assert.ok(question, id);
+    assert.equal(question.provenance.question_source_sha256, review.source_sha256, id);
+    if (review.reviewed_dependencies) {
+      assert.deepEqual(question.provenance.reviewed_dependencies, review.reviewed_dependencies, id);
+      assert.deepEqual(question.depends_on_question_ids || [], review.reviewed_dependencies, id);
+    }
+    if (review.context_regions) {
+      assert.equal(Boolean(question.context.stem_image_url), review.context_regions.length > 0, id);
+      assert.deepEqual(question.provenance.context_regions || [], review.context_regions, id);
+    }
+    if (review.source_regions) assert.deepEqual(question.provenance.source_regions, review.source_regions, id);
+    if (review.full_question_regions) assert.deepEqual(question.provenance.full_question_regions, review.full_question_regions, id);
+    if (review.scheme_regions) {
+      assert.equal(question.scheme_scope, 'part', id);
+      assert.equal(question.provenance.scheme_source_sha256, review.scheme_source_sha256, id);
+      assert.deepEqual(question.provenance.part_scheme_regions, review.scheme_regions, id);
+    }
+  }
+
+  const paper = 'EDX_1PH0_2022_JUNE_2F';
+  const question = questions.get(`${paper}_Q10_U07`);
+  assert.equal(question.part_label, '(c)');
+  assert.equal(question.marks, 2);
+  assert.deepEqual(question.provenance.source_regions.map(region => region.page), [38]);
+  assert.equal(question.provenance.full_question_regions.at(-1).page, 38);
+});
+
+test('whole Physics schemes keep all pages assigned to the printed question', () => {
+  const reviews = read('data/imports/gcsephys/scheme-display-overrides.json');
+  for (const question of units) {
+    const review = reviews[question.parent_question_id];
+    if (!review) continue;
+    assert.equal(question.provenance.scheme_source_sha256, review.scheme_source_sha256, question.question_id);
+    assert.deepEqual(question.provenance.scheme_regions, review.scheme_regions, question.question_id);
+    assert.equal(question.provenance.scheme_region_page_pixels.length, review.scheme_regions.length, question.question_id);
+  }
+  const pages = id => reviews[id].scheme_regions.map(region => region.page);
+  assert.deepEqual(pages('EDX_1PH0_2020_NOVEMBER_1F_Q01'), [5]);
+  assert.deepEqual(pages('EDX_1PH0_2022_JUNE_2H_Q10'), [27, 28, 29, 30]);
+  const sharedTier = 'EDX_1PH0_2021_NOVEMBER_2H';
+  assert.deepEqual(pages(`${sharedTier}_Q01`), [5, 6]);
+  assert.deepEqual(pages(`${sharedTier}_Q02`), [7, 8]);
+  assert.deepEqual(pages(`${sharedTier}_Q03`), [9, 10, 11]);
+  assert.ok(reviews[`${sharedTier}_Q02`].scheme_regions[0].bbox[1] < 0.09);
+  assert.ok(reviews[`${sharedTier}_Q03`].scheme_regions[0].bbox[1] < 0.11);
+});
+
+test('printed reference variants keep the first part scheme and its full fallback', () => {
+  const reviews = read('data/imports/gcsephys/scheme-display-overrides.json');
+  for (const id of ['EDX_1SC0_2022_JUNE_1PH_Q04_U01', 'EDX_1PH0_2021_NOVEMBER_1H_Q10_U01']) {
+    const question = units.find(item => item.question_id === id);
+    const review = reviews[id];
+    const shorthand = id.slice(question.paper_id.length + 1);
+    assert.equal(question.scheme_scope, 'part', id);
+    assert.equal(question.provenance.part_scheme_check, 'verified', id);
+    assert.equal(question.provenance.scheme_source_sha256, review.scheme_source_sha256, id);
+    assert.deepEqual(question.provenance.part_scheme_regions, review.scheme_regions, id);
+    assert.ok(question.content.mark_scheme_image_url.endsWith(`/${shorthand}_scheme.webp`), id);
+    assert.ok(question.context.full_scheme_image_url.endsWith(`/${shorthand.split('_')[0]}_scheme.webp`), id);
+  }
+});
 
 test('active GCSE Physics booklets reconcile to their printed totals and match the coverage inventory', () => {
   assert(packs.length >= 1);

@@ -58,7 +58,7 @@ git switch codex/supabase-account-sync-2026-11-16
    reaches project team addresses and is currently limited to 2 emails per hour.
 6. Confirm the project has the email provider enabled. The website URL and publishable
    key are already set in `js/config/supabase.config.js`; both are public values.
-7. After the feature branch is merged and GitHub Pages publishes it, test signup with a
+7. After the feature branch is merged and Cloudflare Workers Builds publishes it, test signup with a
    new email, confirmation, login, password reset, progress sync on another device,
    export/import, and account deletion.
 
@@ -72,14 +72,48 @@ git switch codex/supabase-account-sync-2026-11-16
   that snapshot when the cloud account has no progress yet. Existing cloud progress is
   never overwritten by the guest snapshot.
 - Students can reset their password from the login page and download/import a JSON backup
-  from Account. Existing browser-only accounts can still be opened from the “older
-  browser account” link on the login page, then exported and imported after signing in to
-  Supabase.
-- Progress sync writes a complete JSON snapshot. If the same account is edited at the same
-  time on two devices, the last saved snapshot wins.
+  from Account. The old “older browser account” login (`/legacy-login`) was removed on
+  2026-11-27 because no one had such an account.
+- Progress remains one owner-scoped JSON document. Normal saves use a three-way merge
+  inside compare-and-swap retries: independent attempts survive stale writes and
+  conflicting edits to one attempt are reported. Explicit backup restore/reset replaces
+  the document. Ordinary failed writes are retried by the next save while the page is
+  open; they do not have a durable offline outbox after closing the page.
 
 ## Local setup
 
 Run `npm start` and use `http://localhost:5173`. The project has no bundler, so the
-browser loads `supabase-js` from esm.sh when a Supabase operation is first used. No
+browser loads the pinned local Supabase JS bundle from `js/vendor/supabase/` on first use. No
 `npm install` is needed for the site itself.
+
+## Google sign-in
+
+The login and sign-up pages have a "Continue with Google" button (cloud accounts only). The
+site calls `supabase.auth.signInWithOAuth({ provider: 'google' })` with the existing
+`auth-callback.html` as `redirectTo`, so the redirect URLs listed above are all it needs.
+
+Setup, done once in two dashboards:
+
+1. **Google Cloud Console → Google Auth Platform.** Create a "Web application" OAuth client.
+   - Authorized JavaScript origins: `https://purepastpapers.com`, `https://www.purepastpapers.com`,
+     `http://localhost:5173`.
+   - Authorized redirect URI: exactly the callback shown in Supabase (Authentication → Sign In /
+     Providers → Google), which is `https://spjlnvjdstxdajcsljvq.supabase.co/auth/v1/callback`.
+   - Scopes: only `email`, `profile`, `openid`. Authorized domains: `purepastpapers.com` and the
+     project domain `spjlnvjdstxdajcsljvq.supabase.co` (Google rejects the bare `supabase.co`).
+   - While the app's publishing status is Testing, only listed test users can sign in. Publish it
+     to production before announcing the button. Google may ask for a privacy policy and terms page.
+2. **Supabase → Authentication → Sign In / Providers → Google.** Switch it on and paste the Client ID
+   and Client Secret. The secret lives only here, never in the repo.
+
+How it behaves:
+
+- A first Google sign-in opens the welcome tour; a returning one opens the dashboard. A `next`
+  route given on the login page is kept across the trip to Google.
+- The name comes from Google (`full_name`) unless the student has set one in Account.
+- Supabase links a Google sign-in to an existing password account with the same email
+  (see Supabase's identity-linking docs). A Google-only account has no password; Account explains
+  how to add one with "Forgot your password?".
+- A cancelled or failed Google sign-in lands on `auth-callback.html` with a Google-specific message.
+- Guest progress made before signing in is not carried over by a Google sign-in (the email sign-up
+  flow stages it; this one does not).

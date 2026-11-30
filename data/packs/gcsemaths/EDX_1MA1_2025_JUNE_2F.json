@@ -492,7 +492,7 @@
               0.023758612497030176,
               0.3319549882431978,
               0.9762413875029698,
-              0.4344071212630164
+              0.42504203
             ]
           }
         ],
@@ -536,7 +536,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q05_scheme.webp": "5ce46374d52409565ddc2588e8d7442923ebb48c7ed8e3c16908b8b808f51ca6"
+        }
       },
       "part_label": "(i)"
     },
@@ -602,7 +605,7 @@
               0.023758612497030176,
               0.3319549882431978,
               0.9762413875029698,
-              0.4344071212630164
+              0.42504203
             ]
           }
         ],
@@ -642,11 +645,16 @@
               0.023759,
               0.383349,
               0.976241,
-              0.451203
+              0.42504203
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "display_review_assets": {
+          "Q05_scheme.webp": "5ce46374d52409565ddc2588e8d7442923ebb48c7ed8e3c16908b8b808f51ca6",
+          "Q05_U02_scheme.webp": "6dcad5ead03d086a1e582959d55be7fdfcb46c296e149bf3363a82ca2d0ad3eb"
+        }
       },
       "part_label": "(ii)"
     },
@@ -710,7 +718,7 @@
               0.023758612497030176,
               0.41761168962042317,
               0.9762413875029698,
-              0.6262949277796439
+              0.61726571
             ]
           }
         ],
@@ -739,7 +747,10 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "1MA1"
+        "qualification_code": "1MA1",
+        "display_review_assets": {
+          "Q06_scheme.webp": "4178e5e704befaf286fe86b38e36e54c5129f993852f96c703c0066f4be057f4"
+        }
       },
       "question_type": "multiple_choice"
     },
@@ -960,7 +971,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -1079,7 +1091,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -1189,7 +1202,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(i)"
     },
@@ -1299,7 +1313,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(ii)"
     },
@@ -1469,7 +1484,7 @@
               0.041997,
               0.407672,
               0.958003,
-              0.686645
+              0.654
             ]
           }
         ],
@@ -1502,7 +1517,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q11_U01.webp": "ed2bd74a11b979d3ec13a66d3cba3f83914db3e87d61c6bca359c5a960d3592c"
+        }
       },
       "part_label": "(a)"
     },
@@ -1549,7 +1567,6 @@
       "scheme_question_number": "11(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q11_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q11_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q11_scheme.webp"
       },
       "provenance": {
@@ -1577,9 +1594,9 @@
             "page": 6,
             "bbox": [
               0.041997,
-              0.686645,
+              0.654,
               0.958003,
-              0.942505
+              0.909
             ]
           }
         ],
@@ -1595,25 +1612,9 @@
           "R11"
         ],
         "prerequisite_statements": [],
-        "context_basis": "shared_stem",
+        "context_basis": "independent",
         "qualification_code": "1MA1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 6,
-            "bbox": [
-              0.041997,
-              0.407672,
-              0.958003,
-              0.68311
-            ]
-          }
-        ],
-        "context_includes_stem_image": "Q11_stem.webp",
-        "context_reasons": [
-          "earlier \"show that\" result",
-          "scenario (car)"
-        ],
         "part_scheme_regions": [
           {
             "page": 8,
@@ -1634,7 +1635,11 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [],
+        "display_review_assets": {
+          "Q11_U02.webp": "2b44cf7678df86f6c7268ebfd6aa9bab1a51524c380e450bfa1e4c2776f5e855"
+        }
       },
       "part_label": "(b)"
     },
@@ -2018,15 +2023,6 @@
               0.958003,
               0.79001
             ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.188033
-            ]
           }
         ],
         "original_parts": [
@@ -2058,7 +2054,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q14_U01.webp": "4608afbe1c28009b3dbfd1327679b88257034ba64906be4f3d8609289da82a46"
+        }
       },
       "part_label": "(a)"
     },
@@ -2163,9 +2168,9 @@
             "page": 9,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.184498
+              0.18485523385300667
             ]
           }
         ],
@@ -2193,7 +2198,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 9,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.184498
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2025_JUNE_2F_Q14_U01"
+        ]
       },
       "part_label": "(b)"
     },
@@ -2365,7 +2386,7 @@
               0.041997,
               0.585042,
               0.958003,
-              0.775247
+              0.742083238
             ]
           }
         ],
@@ -2399,7 +2420,16 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ]
+        ],
+        "display_review_assets": {
+          "Q16_U01.webp": "733da106d1f5bb64f7cc4531f87c399f1ed7e77ba0379e7aa2f69b6377128b14"
+        }
       },
       "part_label": "(a)"
     },
@@ -2501,9 +2531,9 @@
             "page": 11,
             "bbox": [
               0.041997,
-              0.746769,
+              0.746844840386043,
               0.958003,
-              0.771712
+              0.771343726800297
             ]
           }
         ],
@@ -2522,7 +2552,23 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.746769,
+              0.958003,
+              0.771712
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2025_JUNE_2F_Q16_U01"
+        ]
       },
       "part_label": "(b)"
     },
@@ -2676,7 +2722,7 @@
               0.023758612497030176,
               0.11453812562982854,
               0.9762413875029698,
-              0.40518307020490424
+              0.39615387
             ]
           }
         ],
@@ -2705,7 +2751,10 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "1MA1"
+        "qualification_code": "1MA1",
+        "display_review_assets": {
+          "Q18_scheme.webp": "a89627bed3148bd0e300fe5e27eb6cc9986392ac9e4dc22111035a735d1506b4"
+        }
       },
       "question_type": "multiple_choice"
     },
@@ -2925,7 +2974,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -3099,7 +3149,6 @@
       "scheme_question_number": "20(b)",
       "context": {
         "full_question_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q20_full.webp",
-        "stem_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q20_U02_context.webp",
         "full_scheme_image_url": "assets/gcsemaths/EDX_1MA1_2025_JUNE_2F/Q20_scheme.webp"
       },
       "provenance": {
@@ -3342,15 +3391,6 @@
               0.958003,
               0.941377
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.097807
-            ]
           }
         ],
         "original_parts": [
@@ -3383,7 +3423,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "display_review_assets": {
+          "Q22_U01.webp": "1b078b3fc4fc45b0baa7c5f9b09da72357d90c5889f6a58ca40f41e6efe60c40"
+        }
       },
       "part_label": "(a)"
     },
@@ -3486,18 +3529,18 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.449519,
+              0.44988864142538976,
               0.958003,
-              0.939002
+              0.9391239792130661
             ]
           },
           {
             "page": 17,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.094272
+              0.09428359317000742
             ]
           }
         ],
@@ -3526,7 +3569,32 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.449519,
+              0.958003,
+              0.939002
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.094272
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_stem_from_parts": [
+          "EDX_1MA1_2025_JUNE_2F_Q22_U01"
+        ]
       },
       "part_label": "(b)",
       "depends_on_question_ids": [

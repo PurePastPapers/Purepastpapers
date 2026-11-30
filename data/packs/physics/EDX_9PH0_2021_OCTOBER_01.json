@@ -1720,16 +1720,14 @@
             "page": 10,
             "bbox": [
               0.041997,
-              0.539774,
+              0.064,
               0.958003,
-              0.626764
+              0.417
             ]
           }
         ],
-        "context_includes_stem_image": "Q12_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "scenario (ball)"
+          "The projectile calculation uses the initial golf-ball speed found in part (b)(i)."
         ],
         "part_scheme_regions": [
           {
@@ -1760,9 +1758,17 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_named_parts": [
+          "EDX_9PH0_2021_OCTOBER_01_Q12_U02"
+        ],
+        "part_display_review": "The projectile calculation uses the initial golf-ball speed found in part (b)(i).",
+        "part_display_review_source": "8c16949c2ceff9b08a964c86ce915042abd64348860792f3a314a1a94bee8470"
       },
-      "part_label": "(b)(ii)"
+      "part_label": "(b)(ii)",
+      "depends_on_question_ids": [
+        "EDX_9PH0_2021_OCTOBER_01_Q12_U02"
+      ]
     },
     {
       "question_id": "EDX_9PH0_2021_OCTOBER_01_Q13_U01",
@@ -1887,7 +1893,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2007,7 +2014,8 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q13_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -2125,7 +2133,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2264,7 +2273,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -2379,9 +2389,9 @@
             "page": 17,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.114441
+              0.11432813659985153
             ]
           }
         ],
@@ -2407,7 +2417,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.114441
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)(i)"
     },
@@ -2516,9 +2539,9 @@
             "page": 17,
             "bbox": [
               0.041997,
-              0.069328,
+              0.06904231625835189,
               0.958003,
-              0.114441
+              0.11432813659985153
             ]
           }
         ],
@@ -2544,7 +2567,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 17,
+            "bbox": [
+              0.041997,
+              0.069328,
+              0.958003,
+              0.114441
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)(ii)"
     },
@@ -2671,7 +2707,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(d)"
     },
@@ -2789,7 +2826,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(a)"
     },
@@ -2931,7 +2969,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -3038,26 +3077,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 18,
-            "bbox": [
-              0.041997,
-              0.159549,
-              0.958003,
-              0.201426
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.041997,
-              0.472374,
-              0.958003,
-              0.860236
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q15_stem.webp",
         "context_reasons": [
           "scenario (experiment)",
@@ -3083,7 +3103,29 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.159549,
+              0.958003,
+              0.201426
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.472374,
+              0.958003,
+              0.860236
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -3323,17 +3365,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 21,
-            "bbox": [
-              0.041997,
-              0.317346,
-              0.958003,
-              0.375857
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q16_stem.webp",
         "context_reasons": [
           "scenario (particle)"
@@ -3358,7 +3390,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 21,
+            "bbox": [
+              0.041997,
+              0.317346,
+              0.958003,
+              0.375857
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -3603,9 +3648,9 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.472374,
+              0.47216035634743875,
               0.958003,
-              0.500853
+              0.5011135857461024
             ]
           }
         ],
@@ -3631,7 +3676,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.472374,
+              0.958003,
+              0.500853
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(d)(i)"
     },
@@ -3743,9 +3801,9 @@
             "page": 22,
             "bbox": [
               0.041997,
-              0.472374,
+              0.47216035634743875,
               0.958003,
-              0.500853
+              0.5011135857461024
             ]
           }
         ],
@@ -3771,7 +3829,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 22,
+            "bbox": [
+              0.041997,
+              0.472374,
+              0.958003,
+              0.500853
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(d)(ii)"
     },
@@ -4158,17 +4229,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 25,
-            "bbox": [
-              0.041997,
-              0.069342,
-              0.958003,
-              0.227396
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q17_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -4193,7 +4254,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_regions_refined": [
+          {
+            "page": 25,
+            "bbox": [
+              0.041997,
+              0.069342,
+              0.958003,
+              0.227396
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(b)"
     },
@@ -4312,17 +4386,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 25,
-            "bbox": [
-              0.041997,
-              0.069342,
-              0.958003,
-              0.227396
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q17_stem.webp",
         "context_reasons": [
           "earlier \"show that\" result"
@@ -4366,7 +4430,20 @@
           }
         ],
         "part_scheme_check": "verified",
-        "booklet_pages_trimmed": true
+        "booklet_pages_trimmed": true,
+        "context_regions_refined": [
+          {
+            "page": 25,
+            "bbox": [
+              0.041997,
+              0.069342,
+              0.958003,
+              0.227396
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     }

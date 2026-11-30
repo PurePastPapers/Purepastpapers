@@ -148,7 +148,7 @@
             "page": 4,
             "bbox": [
               0.03358860674459223,
-              0.15378766276969863,
+              0.10338848527764695,
               0.9664113932554078,
               0.8446440452428476
             ]
@@ -159,16 +159,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.46316890029464874
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2008364223933086
+              0.46198079997331415
             ]
           }
         ],
@@ -215,13 +206,16 @@
             "page": 4,
             "bbox": [
               0.033589,
-              0.153788,
+              0.10338848527764695,
               0.966411,
               0.518166
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)",
+        "part_scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -288,7 +282,7 @@
             "page": 4,
             "bbox": [
               0.03358860674459223,
-              0.15378766276969863,
+              0.10338848527764695,
               0.9664113932554078,
               0.8446440452428476
             ]
@@ -299,16 +293,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.46316890029464874
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2008364223933086
+              0.46198079997331415
             ]
           }
         ],
@@ -341,21 +326,12 @@
         "part_display": "refined",
         "context_regions": [
           {
-            "page": 2,
-            "bbox": [
-              0.041997,
-              0.435389,
-              0.958003,
-              0.827942
-            ]
-          },
-          {
             "page": 3,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.378228
+              0.37787676317743135
             ]
           }
         ],
@@ -383,7 +359,31 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 2,
+            "bbox": [
+              0.041997,
+              0.435389,
+              0.958003,
+              0.827942
+            ]
+          },
+          {
+            "page": 3,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.378228
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(b)(i)"
     },
@@ -447,7 +447,7 @@
             "page": 4,
             "bbox": [
               0.03358860674459223,
-              0.15378766276969863,
+              0.10338848527764695,
               0.9664113932554078,
               0.8446440452428476
             ]
@@ -458,16 +458,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.46316890029464874
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2008364223933086
+              0.46198079997331415
             ]
           }
         ],
@@ -499,6 +490,22 @@
         "part_display": "refined",
         "context_regions": [
           {
+            "page": 3,
+            "bbox": [
+              0.041997,
+              0.06904231625835189,
+              0.958003,
+              0.37787676317743135
+            ]
+          }
+        ],
+        "context_includes_stem_image": "Q01_stem.webp",
+        "context_reasons": [
+          "scenario (cell)"
+        ],
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
             "page": 2,
             "bbox": [
               0.041997,
@@ -517,10 +524,9 @@
             ]
           }
         ],
-        "context_includes_stem_image": "Q01_stem.webp",
-        "context_reasons": [
-          "scenario (cell)"
-        ]
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(b)(ii)"
     },
@@ -585,7 +591,7 @@
             "page": 6,
             "bbox": [
               0.03358860674459223,
-              0.1996958464024333,
+              0.14002944869447867,
               0.9664113932554078,
               0.5661652884706776
             ]
@@ -605,16 +611,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.442317745461458
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2236479422108165
+              0.4411296232039179
             ]
           }
         ],
@@ -652,13 +649,16 @@
             "page": 6,
             "bbox": [
               0.033589,
-              0.199696,
+              0.14002944869447867,
               0.966411,
               0.441581
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)",
+        "part_scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -723,7 +723,7 @@
             "page": 6,
             "bbox": [
               0.03358860674459223,
-              0.1996958464024333,
+              0.14002944869447867,
               0.9664113932554078,
               0.5661652884706776
             ]
@@ -743,16 +743,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.442317745461458
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2236479422108165
+              0.4411296232039179
             ]
           }
         ],
@@ -805,7 +796,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -872,7 +866,7 @@
             "page": 6,
             "bbox": [
               0.03358860674459223,
-              0.1996958464024333,
+              0.14002944869447867,
               0.9664113932554078,
               0.5661652884706776
             ]
@@ -892,16 +886,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.442317745461458
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2236479422108165
+              0.4411296232039179
             ]
           }
         ],
@@ -955,7 +940,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(c)(i)"
     },
@@ -1019,7 +1007,7 @@
             "page": 6,
             "bbox": [
               0.03358860674459223,
-              0.1996958464024333,
+              0.14002944869447867,
               0.9664113932554078,
               0.5661652884706776
             ]
@@ -1039,16 +1027,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.442317745461458
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2236479422108165
+              0.4411296232039179
             ]
           }
         ],
@@ -1078,7 +1057,13 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
+        "context_regions": [],
+        "context_includes_stem_image": "Q02_stem.webp",
+        "context_reasons": [
+          "scenario (experiment)"
+        ],
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
           {
             "page": 4,
             "bbox": [
@@ -1089,10 +1074,9 @@
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [
-          "scenario (experiment)"
-        ]
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(c)(ii)"
     },
@@ -1158,7 +1142,7 @@
             "page": 6,
             "bbox": [
               0.03358860674459223,
-              0.1996958464024333,
+              0.14002944869447867,
               0.9664113932554078,
               0.5661652884706776
             ]
@@ -1178,16 +1162,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.442317745461458
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.2236479422108165
+              0.4411296232039179
             ]
           }
         ],
@@ -1220,7 +1195,10 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(c)(iii)"
     },
@@ -1296,16 +1274,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.8485647752114818
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.24346545005227638
+              0.8473766477871602
             ]
           }
         ],
@@ -1349,7 +1318,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -1425,16 +1396,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.8485647752114818
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.24346545005227638
+              0.8473766477871602
             ]
           }
         ],
@@ -1478,7 +1440,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -1554,16 +1518,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.8485647752114818
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.24346545005227638
+              0.8473766477871602
             ]
           }
         ],
@@ -1625,7 +1580,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)"
     },
@@ -1701,16 +1658,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.8485647752114818
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.24346545005227638
+              0.8473766477871602
             ]
           }
         ],
@@ -1745,9 +1693,9 @@
             "page": 7,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.097802
+              0.09799554565701558
             ]
           }
         ],
@@ -1764,7 +1712,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.097802
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(d)(i)"
     },
@@ -1839,16 +1801,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.8485647752114818
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.24346545005227638
+              0.8473766477871602
             ]
           }
         ],
@@ -1883,14 +1836,28 @@
             "page": 7,
             "bbox": [
               0.041997,
+              0.06904231625835189,
+              0.958003,
+              0.09799554565701558
+            ]
+          }
+        ],
+        "context_includes_stem_image": "Q03_stem.webp",
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 7,
+            "bbox": [
+              0.041997,
               0.069323,
               0.958003,
               0.097802
             ]
           }
         ],
-        "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": []
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(d)(ii)"
     },
@@ -1984,16 +1951,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2037,7 +1995,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            74,
+            522
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -2131,16 +2103,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2184,7 +2147,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            522,
+            718
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -2278,16 +2255,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2341,7 +2309,25 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            756,
+            987
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ],
+          [
+            718,
+            756
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(i)"
     },
@@ -2435,16 +2421,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2507,7 +2484,25 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            987,
+            1091
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ],
+          [
+            718,
+            756
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(ii)"
     },
@@ -2601,16 +2596,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2673,7 +2659,25 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            1091,
+            1198
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ],
+          [
+            718,
+            756
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(iii)"
     },
@@ -2767,16 +2771,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2830,7 +2825,25 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            1623,
+            1872
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ],
+          [
+            1198,
+            1623
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(d)(i)"
     },
@@ -2924,16 +2937,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -2996,7 +3000,25 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            1872,
+            1998
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ],
+          [
+            1198,
+            1623
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(d)(ii)"
     },
@@ -3090,16 +3112,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.282922250736622
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.13168900294648803
+              0.28173414087005266
             ]
           }
         ],
@@ -3161,7 +3174,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "own_rows_from_full": [
+          [
+            1998,
+            2325
+          ]
+        ],
+        "context_rows_from_full": [
+          [
+            0,
+            74
+          ]
+        ],
+        "context_reviewed": "model review of the rendered question, 2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(e)"
     },
@@ -3246,16 +3273,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -3299,7 +3317,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)(i)"
     },
@@ -3386,16 +3406,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -3426,17 +3437,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.420041,
-              0.958003,
-              0.564903
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q05_stem.webp",
         "context_reasons": [
           "scenario (cell)"
@@ -3452,7 +3453,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.420041,
+              0.958003,
+              0.564903
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)(ii)"
     },
@@ -3537,16 +3552,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -3585,17 +3591,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.420041,
-              0.958003,
-              0.564903
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q05_stem.webp",
         "context_reasons": [
           "scenario (cell)"
@@ -3620,7 +3616,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.420041,
+              0.958003,
+              0.564903
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)(iii)"
     },
@@ -3705,16 +3715,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -3749,9 +3750,9 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.435399
+              0.4350408314773571
             ]
           }
         ],
@@ -3768,7 +3769,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.435399
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(i)"
     },
@@ -3853,16 +3868,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -3906,9 +3912,9 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.435399
+              0.4350408314773571
             ]
           }
         ],
@@ -3934,7 +3940,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.435399
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(ii)"
     },
@@ -4019,16 +4039,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.31172179450622556
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14637391882900858
+              0.3105336914166954
             ]
           }
         ],
@@ -4063,9 +4074,9 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.435399
+              0.4350408314773571
             ]
           }
         ],
@@ -4082,7 +4093,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.435399
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(iii)"
     },
@@ -4147,7 +4172,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4167,16 +4192,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4214,13 +4230,16 @@
             "page": 18,
             "bbox": [
               0.033589,
-              0.145233,
+              0.08554320006004314,
               0.966411,
               0.412496
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)",
+        "part_scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -4285,7 +4304,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4305,16 +4324,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4367,7 +4377,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -4432,7 +4445,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4452,16 +4465,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4514,7 +4518,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(c)"
     },
@@ -4579,7 +4586,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4599,16 +4606,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4643,9 +4641,9 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.405245
+              0.4053452115812918
             ]
           }
         ],
@@ -4671,7 +4669,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.405245
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(d)(i)"
     },
@@ -4738,7 +4751,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4758,16 +4771,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4812,9 +4816,9 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.405245
+              0.4053452115812918
             ]
           }
         ],
@@ -4831,7 +4835,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.405245
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(d)(ii)"
     },
@@ -4896,7 +4915,7 @@
             "page": 18,
             "bbox": [
               0.03358860674459223,
-              0.14523334283813327,
+              0.08554320006004314,
               0.9664113932554078,
               0.7127293032981656
             ]
@@ -4916,16 +4935,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.7222459842220321
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14951050280391603
+              0.7210579195124613
             ]
           }
         ],
@@ -4960,9 +4970,9 @@
             "page": 16,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.405245
+              0.4053452115812918
             ]
           }
         ],
@@ -4988,7 +4998,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.405245
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(d)(iii)"
     },
@@ -5091,16 +5116,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.8750604594921403
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14722935082216515
+              0.8733810600153408
             ]
           }
         ],
@@ -5144,7 +5160,9 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -5246,16 +5264,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.8750604594921403
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14722935082216515
+              0.8733810600153408
             ]
           }
         ],
@@ -5296,7 +5305,9 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -5398,16 +5409,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.8750604594921403
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14722935082216515
+              0.8733810600153408
             ]
           }
         ],
@@ -5439,7 +5441,9 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(i)"
     },
@@ -5541,16 +5545,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.8750604594921403
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14722935082216515
+              0.8733810600153408
             ]
           }
         ],
@@ -5591,7 +5586,9 @@
         "part_display": "refined",
         "context_regions": [],
         "context_includes_stem_image": "Q07_stem.webp",
-        "context_reasons": []
+        "context_reasons": [],
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(ii)"
     },
@@ -5694,16 +5691,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.8750604594921403
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14722935082216515
+              0.8733810600153408
             ]
           }
         ],
@@ -5733,17 +5721,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 18,
-            "bbox": [
-              0.041997,
-              0.425124,
-              0.958003,
-              0.621917
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q07_stem.webp",
         "context_reasons": [
           "earlier figure or data"
@@ -5786,7 +5764,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.041997,
+              0.425124,
+              0.958003,
+              0.621917
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(d)"
     },
@@ -5879,16 +5871,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -5932,7 +5915,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(a)"
     },
@@ -6026,16 +6010,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -6070,9 +6045,9 @@
             "page": 21,
             "bbox": [
               0.041997,
-              0.298384,
+              0.2984409799554566,
               0.958003,
-              0.645331
+              0.6451373422420194
             ]
           }
         ],
@@ -6089,7 +6064,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 21,
+            "bbox": [
+              0.041997,
+              0.298384,
+              0.958003,
+              0.645331
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(i)"
     },
@@ -6183,16 +6172,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -6236,9 +6216,9 @@
             "page": 21,
             "bbox": [
               0.041997,
-              0.298384,
+              0.2984409799554566,
               0.958003,
-              0.645331
+              0.6451373422420194
             ]
           }
         ],
@@ -6255,7 +6235,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 21,
+            "bbox": [
+              0.041997,
+              0.298384,
+              0.958003,
+              0.645331
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(ii)"
     },
@@ -6351,16 +6345,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -6396,9 +6381,9 @@
             "page": 21,
             "bbox": [
               0.041997,
-              0.298384,
+              0.2984409799554566,
               0.958003,
-              0.645331
+              0.6451373422420194
             ]
           }
         ],
@@ -6424,7 +6409,21 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 21,
+            "bbox": [
+              0.041997,
+              0.298384,
+              0.958003,
+              0.645331
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(b)(iii)"
     },
@@ -6472,7 +6471,6 @@
       "scheme_question_number": "8(c)(i)",
       "context": {
         "full_question_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_full.webp",
-        "stem_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_U05_context.webp",
         "full_scheme_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_scheme.webp"
       },
       "provenance": {
@@ -6518,16 +6516,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -6580,7 +6569,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(i)"
     },
@@ -6628,7 +6618,6 @@
       "scheme_question_number": "8(c)(ii)",
       "context": {
         "full_question_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_full.webp",
-        "stem_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_U06_context.webp",
         "full_scheme_image_url": "assets/gcsebio/EDX_1BI0_2024_JUNE_2F/Q08_scheme.webp"
       },
       "provenance": {
@@ -6674,16 +6663,7 @@
               0.03358860674459223,
               0.023761999809904004,
               0.9664113932554078,
-              0.5203402718372777
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.03358860674459223,
-              0.023761999809904004,
-              0.9664113932554078,
-              0.14509077083927385
+              0.5191521662121734
             ]
           }
         ],
@@ -6727,7 +6707,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)"
       },
       "part_label": "(c)(ii)"
     },
@@ -6792,7 +6773,7 @@
             "page": 30,
             "bbox": [
               0.03358860674459223,
-              0.1358235909134112,
+              0.08326206836288537,
               0.9664113932554078,
               0.8004467255964263
             ]
@@ -6830,16 +6811,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.7734952304178423
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.032679738562091505,
-              0.025252525252525252,
-              0.9673202614379085,
-              0.15888888888888894
+              0.7718158092165505
             ]
           }
         ],
@@ -6869,7 +6841,23 @@
         "context_basis": "independent",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
+        "context_regions": [],
+        "context_includes_stem_image": "Q09_stem.webp",
+        "context_reasons": [],
+        "part_scheme_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.033589,
+              0.08326206836288537,
+              0.966411,
+              0.240804
+            ]
+          }
+        ],
+        "part_scheme_check": "reference_matched",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
           {
             "page": 24,
             "bbox": [
@@ -6880,20 +6868,10 @@
             ]
           }
         ],
-        "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [],
-        "part_scheme_regions": [
-          {
-            "page": 30,
-            "bbox": [
-              0.033589,
-              0.135824,
-              0.966411,
-              0.240804
-            ]
-          }
-        ],
-        "part_scheme_check": "reference_matched"
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)",
+        "part_scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)(i)"
     },
@@ -6958,7 +6936,7 @@
             "page": 30,
             "bbox": [
               0.03358860674459223,
-              0.1358235909134112,
+              0.08326206836288537,
               0.9664113932554078,
               0.8004467255964263
             ]
@@ -6996,16 +6974,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.7734952304178423
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.032679738562091505,
-              0.025252525252525252,
-              0.9673202614379085,
-              0.15888888888888894
+              0.7718158092165505
             ]
           }
         ],
@@ -7035,17 +7004,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.069323,
-              0.958003,
-              0.322945
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
@@ -7059,7 +7018,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.322945
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)(ii)"
     },
@@ -7126,7 +7100,7 @@
             "page": 30,
             "bbox": [
               0.03358860674459223,
-              0.1358235909134112,
+              0.08326206836288537,
               0.9664113932554078,
               0.8004467255964263
             ]
@@ -7164,16 +7138,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.7734952304178423
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.032679738562091505,
-              0.025252525252525252,
-              0.9673202614379085,
-              0.15888888888888894
+              0.7718158092165505
             ]
           }
         ],
@@ -7213,17 +7178,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.069323,
-              0.958003,
-              0.322945
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
@@ -7246,7 +7201,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.322945
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(a)(iii)"
     },
@@ -7311,7 +7281,7 @@
             "page": 30,
             "bbox": [
               0.03358860674459223,
-              0.1358235909134112,
+              0.08326206836288537,
               0.9664113932554078,
               0.8004467255964263
             ]
@@ -7349,16 +7319,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.7734952304178423
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.032679738562091505,
-              0.025252525252525252,
-              0.9673202614379085,
-              0.15888888888888894
+              0.7718158092165505
             ]
           }
         ],
@@ -7397,17 +7358,7 @@
         "context_basis": "shared_stem",
         "qualification_code": "1BI0",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 24,
-            "bbox": [
-              0.041997,
-              0.069323,
-              0.958003,
-              0.309375
-            ]
-          }
-        ],
+        "context_regions": [],
         "context_includes_stem_image": "Q09_stem.webp",
         "context_reasons": [
           "scenario (cell)"
@@ -7423,7 +7374,22 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 24,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.309375
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(b)"
     },
@@ -7490,7 +7456,7 @@
             "page": 30,
             "bbox": [
               0.03358860674459223,
-              0.1358235909134112,
+              0.08326206836288537,
               0.9664113932554078,
               0.8004467255964263
             ]
@@ -7528,16 +7494,7 @@
               0.023761999809904004,
               0.03358860674459223,
               0.976238000190096,
-              0.7734952304178423
-            ]
-          },
-          {
-            "page": 35,
-            "bbox": [
-              0.032679738562091505,
-              0.025252525252525252,
-              0.9673202614379085,
-              0.15888888888888894
+              0.7718158092165505
             ]
           }
         ],
@@ -7609,7 +7566,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "scheme_regions_fixed": "verified official question total and scheme boundary (2026-11-22)",
+        "scheme_start_fixed": "verified official table start (2026-11-22)"
       },
       "part_label": "(c)"
     },
@@ -7867,9 +7827,9 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.429147
+              0.429101707498144
             ]
           }
         ],
@@ -7895,7 +7855,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.429147
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)(i)"
     },
@@ -8024,9 +7997,9 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.429147
+              0.429101707498144
             ]
           }
         ],
@@ -8043,7 +8016,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.429147
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(b)(ii)"
     },
@@ -8184,7 +8170,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(c)"
     },
@@ -8313,7 +8300,8 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19"
       },
       "part_label": "(d)"
     },
@@ -8433,9 +8421,9 @@
             "page": 28,
             "bbox": [
               0.041997,
-              0.069323,
+              0.06904231625835189,
               0.958003,
-              0.415577
+              0.41573867854491464
             ]
           }
         ],
@@ -8454,7 +8442,20 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "context_recut_from_full": "2026-11-19",
+        "context_regions_refined": [
+          {
+            "page": 28,
+            "bbox": [
+              0.041997,
+              0.069323,
+              0.958003,
+              0.415577
+            ]
+          }
+        ],
+        "context_siblings_removed": "2026-11-20"
       },
       "part_label": "(e)"
     }

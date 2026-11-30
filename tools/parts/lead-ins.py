@@ -19,7 +19,6 @@ import hashlib
 import io
 import json
 import pathlib
-import sys
 
 from PIL import Image
 
@@ -60,7 +59,10 @@ def lead_in(question, assets, previous_crops=()):
         return None
     own_image = decode(assets[question['content']['question_image_url'].rsplit('/', 1)[1]])
     context_image = decode(assets[stem.rsplit('/', 1)[1]])
-    height = page_height(own_image, own)
+    inserts = prov.get('required_insert_regions') or []
+    if any(region.get('rotate_degrees') in (-90, 90) for region in inserts):
+        return None  # A rotated insert's height is measured on a different source axis.
+    height = page_height(own_image, [*own, *inserts])
     piece = lambda r: round(r['bbox'][3] * height) - round(r['bbox'][1] * height)
     bottom = context_image.height - sum(piece(r) + GAP for r in regions[index + 1:])
     top = bottom - piece(bridge)
@@ -141,10 +143,12 @@ def trim_blank(image):
     return image.crop((0, max(0, rows[0] - 8), width, min(image.height, rows[-1] + 9)))
 
 
-def main(slugs):
+def main(slugs, paper_ids=()):
     made = 0
     for slug in slugs:
         for pack_path in sorted((ROOT / 'data/packs' / slug).glob('*.json')):
+            if paper_ids and pack_path.stem not in paper_ids:
+                continue
             pack = json.loads(pack_path.read_text())
             catalogues = {}
             changed = False
@@ -152,6 +156,9 @@ def main(slugs):
             # which some part depends on another (see linkGroups in js/engine/linked-parts.js).
             linked = {q.get('parent_question_id') for q in pack.get('questions', []) if q.get('depends_on_question_ids')}
             for question in pack.get('questions', []):
+                provenance = question.get('provenance', {})
+                if (provenance.get('lead_in_regions') or provenance.get('source_lead_in_regions')) and question.get('context', {}).get('lead_in_image_url'):
+                    continue  # Already rendered from source-verified PDF coordinates.
                 if question.get('parent_question_id') not in linked and not (question.get('context') or {}).get('lead_in_image_url'):
                     continue
                 if question.get('parent_question_id') not in linked:
@@ -191,4 +198,9 @@ def main(slugs):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['maths', 'gcsemaths', 'physics', 'gcsephys', 'biology', 'gcsebio', 'gcsechem'])
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('slugs', nargs='*')
+    parser.add_argument('--paper', action='append')
+    args = parser.parse_args()
+    main(args.slugs or ['maths', 'gcsemaths', 'physics', 'gcsephys', 'biology', 'gcsebio', 'gcsechem'], args.paper)

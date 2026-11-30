@@ -13,7 +13,26 @@ Pages before the first table header (general marking guidance) are not used.
 import re
 
 ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
-COMPACT = re.compile(r'^(\d{1,2})([a-h])?(i|ii|iii|iv|v|vi|vii|viii|ix|x)?$')
+COMPACT = re.compile(r'^(\d{1,2})([a-hj])?(i|ii|iii|iv|v|vi|vii|viii|ix|x)?$')
+
+# These official schemes have exact ruled rows even where a label is repeated,
+# shortened or blank. Bounds are top-left PDF points on the checked sources.
+REVIEWED_SCHEME_ROWS = {
+    '0c25dae332de1146ff930006d9a848062995861193493c9e5e79481eefd2f171': {
+        '6(b)(i)': [(19, 128, 157)],
+        '6(b)(ii)': [(20, 61, 520)],
+    },
+    'c5d6cddc615c2d962e6a9dfcefe4ad134a3eb1f2c682f2a5dbbd63b1b0a5d14b': {
+        '2(a)(i)': [(8, 68, 527)],
+    },
+    'd168504f38cc76cfa6d04d1e8a9a1195d2db3a3a7add1fbd23540b66cde5ddb7': {
+        '1(b)': [(5, 263, 525)],
+        '1(c)': [(6, 61, 289)],
+    },
+    'fe8969d35a0a1a8ff097258ba2d98298d7738febc03404887a4999e5ccac799f': {
+        '20(b)(v)': [(24, 389, 517)],
+    },
+}
 
 
 def parse_tokens(tokens, prev):
@@ -59,12 +78,12 @@ def label_of(t):
     return q + (f'({p})' if p else '') + (f'({s})' if s else '')
 
 
-def scheme_regions(path, labels, start_page=0):
+def scheme_regions(path, labels, start_page=0, source_sha256=None):
     """labels: unit labels like '1(a)(i)'. Returns {label: {'regions': [...], 'scope': 'unit'|'parent'}}."""
     import pdfplumber
     rows = []   # (page_index, top, bottom, label or None)
     # Label cells: "1", "(a)", "(ii)", bare "a"/"ii" (some years print no brackets) or compact "1aii".
-    LABEL = re.compile(r'^(\d{1,2}|\(?(?:[a-h]|i|ii|iii|iv|v|vi|vii|viii|ix|x|Ii|Iii|Iv|Vi|Vii|Viii|Ix)\)?\*?|\d{1,2}[a-h]?(?:i|ii|iii|iv|v|vi|vii|viii|ix|x)?\*?|[()])$')
+    LABEL = re.compile(r'^(\d{1,2}|\(?(?:[a-hj]|i|ii|iii|iv|v|vi|vii|viii|ix|x|Ii|Iii|Iv|Vi|Vii|Viii|Ix)\)?\*?|\d{1,2}[a-hj]?(?:i|ii|iii|iv|v|vi|vii|viii|ix|x)?\*?|[()])$')
     # (one scheme prints the numeral "Iv"; a lone bracket is a label split across words. Single
     # capitals are never labels: they are answers such as "A" or "B".)
     with pdfplumber.open(path) as pdf:
@@ -214,4 +233,35 @@ def scheme_regions(path, labels, start_page=0):
             else:
                 regions.append({'page': r['page'] + 1, 'bbox': box})
         out[label] = {'regions': regions, 'scope': scope}
+    # The specimen table carries part (i) onto the next page. The diagonal
+    # watermark and total row must not become part of the following scheme.
+    if source_sha256 == 'd14d8cc9d3b7845bb002ae125ab1d7bad5615ccba4d71f6d85511c151a695404':
+        out['1(i)'] = {
+            'scope': 'unit',
+            'regions': [
+                {'page': 31, 'bbox': [0.023755, 0.868441, 0.976245, 0.895317]},
+                {'page': 32, 'bbox': [0.023755, 0.102466, 0.976245, 0.228449]},
+            ],
+        }
+        out['1(j)'] = {
+            'scope': 'unit',
+            'regions': [
+                {'page': 32, 'bbox': [0.023755, 0.102466, 0.976245, 0.133]},
+                {'page': 32, 'bbox': [0.023755, 0.225089, 0.976245, 0.272123]},
+            ],
+        }
+    elif source_sha256 == 'c09c7670c12ca8cb40a40df9675f7d4814d8d2da5f3336db0d0f08869318cfa8':
+        # The following page starts with a fresh header and part (c).
+        scheme = out.get('1(b)(iii)')
+        if scheme:
+            scheme['regions'] = [r for r in scheme['regions'] if r['page'] == 5]
+    for label, reviewed in REVIEWED_SCHEME_ROWS.get(source_sha256, {}).items():
+        if label in labels:
+            out[label] = {
+                'scope': 'unit',
+                'regions': [
+                    {'page': page, 'bbox': [0.023755, round(top / 595.32, 6), 0.976245, round(bottom / 595.32, 6)]}
+                    for page, top, bottom in reviewed
+                ],
+            }
     return out, sorted(by_label)

@@ -2,27 +2,24 @@
 // on Find questions, and the pinned actions on a single question. Needs Playwright with a
 // Chromium browser; the test is skipped where that is not installed.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 const skip = chromium ? false : 'Playwright is not installed';
-const PORT = 5600 + Math.floor(Math.random() * 300);
-const BASE = `http://localhost:${PORT}/`;
+let BASE;
 const SUBJECT = 'EDX_ALEVEL_PHYS_9PH0';
 let server;
 let browser;
 
 before(async () => {
   if (skip) return;
-  server = spawn(process.execPath, [fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(PORT)], { stdio: 'ignore' });
-  for (let i = 0; i < 50; i++) {
-    try { if ((await fetch(BASE)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  const started = await startTestServer();
+  server = started.server;
+  BASE = `${started.base}/`;
   browser = await chromium.launch();
 });
 after(async () => {
@@ -41,6 +38,189 @@ async function demoPage(viewport) {
   await page.waitForSelector('.fbar .fpop');
   return { page, errors };
 }
+
+test('signed-in Psychology handwriting opens on a slow connection', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
+  try {
+    await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
+    await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
+      contentType: 'application/javascript',
+      body: `
+        const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
+        export function createClient() {
+          return {
+            auth: {
+              async getSession() { return { data: { session: { user } } }; },
+              async getUser() { return { data: { user } }; },
+              onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+            },
+            from() {
+              const query = {
+                select() { return query; },
+                eq() { return query; },
+                order() { return query; },
+                limit() { return query; },
+                abortSignal() { return query; },
+                async maybeSingle() { return { data: { progress: { enrolled_subjects: ['AQA_ALEVEL_PSYCH_7182'] } } }; },
+                then() { /* Hold handwriting and draft requests open. */ },
+              };
+              return query;
+            },
+          };
+        }`,
+    }));
+    await page.goto(`${BASE}#/practice?subject=AQA_ALEVEL_PSYCH_7182&mode=individual`);
+    // Authentication bootstraps asynchronously; navigation alone does not mean
+    // the mocked signed-in session has been loaded yet.
+    await page.waitForFunction(async () => (await import('/js/data/api.js')).isSignedIn());
+    assert.equal(await page.evaluate(async () => (await import('/js/data/api.js')).isSignedIn()), true);
+    const answer = page.locator('.ink-answer').first();
+    await answer.getByRole('button', { name: 'Write with Pencil' }).click();
+    await answer.locator('canvas').waitFor({ timeout: 6000 });
+    await answer.getByRole('button', { name: 'Use keyboard' }).click();
+    assert.equal(await answer.getByRole('button', { name: 'Write with Pencil' }).isVisible(), true);
+  } finally { await page.close(); }
+});
+
+test('tablet Practice switches an answer to ink on the first Pencil stroke and keeps the question in place', { skip }, async () => {
+  const viewport = { width: 1194, height: 834 };
+  const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true });
+  try {
+    await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
+    await page.goto(`${BASE}#/practice?subject=${SUBJECT}&mode=individual`);
+    const input = page.locator('textarea[data-answer]').first();
+    await input.fill('Typed working');
+    const side = input.locator('xpath=ancestor::div[contains(@class,"qsplit__side")]');
+    const keyboard = side.getByRole('button', { name: 'Use keyboard' });
+    await input.evaluate(field => {
+      field.scrollIntoView({ block: 'center' });
+      const rect = field.getBoundingClientRect();
+      window.testQuestionLayout = field.closest('.qsplit');
+      const pencil = (type, y) => new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerType: 'pen', pointerId: 7, button: 0,
+        clientX: rect.left + 65, clientY: rect.top + y,
+      });
+      field.dispatchEvent(pencil('pointerdown', 35));
+      document.dispatchEvent(pencil('pointermove', 90));
+      document.dispatchEvent(pencil('pointerup', 90));
+    });
+    const canvas = side.locator('canvas').first();
+    await keyboard.waitFor();
+    await canvas.waitFor();
+    assert.equal(await input.isVisible(), false);
+    assert.equal(await canvas.evaluate(node => getComputedStyle(node.closest('.ink-editor__canvas')).touchAction), 'none');
+    assert.ok(await canvas.evaluate(node => getComputedStyle(node.closest('.qsplit')).gridTemplateColumns.split(' ').length === 1));
+    await page.waitForFunction(() => {
+      const canvas = window.testQuestionLayout.querySelector('canvas');
+      const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+      let inkRows = 0;
+      for (let y = 0; y < canvas.height; y++) {
+        const firstAlpha = y * canvas.width * 4 + 3;
+        for (let x = 0; x < canvas.width; x++) {
+          if (data[firstAlpha + x * 4]) { inkRows++; break; }
+        }
+      }
+      return inkRows > 35;
+    });
+    const before = await canvas.boundingBox();
+    await page.setViewportSize({ ...viewport, height: 750 });
+    const after = await canvas.boundingBox();
+    assert.equal(after.width, before.width);
+    assert.equal(after.height, before.height);
+    await keyboard.click();
+    assert.equal(await input.inputValue(), 'Typed working');
+    assert.equal(await input.isVisible(), true);
+  } finally { await page.close(); }
+});
+
+test('Practice opens on Build a test where the subject offers it; ?mode= still wins', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(BASE);
+  await page.evaluate(async () => { const m = await import('/js/data/demo.js'); await m.enterDemoAccount(); });
+  const selected = async (url) => {
+    await page.goto(`${BASE}${url}`);
+    await page.reload();
+    await page.waitForSelector('[data-mode][aria-selected="true"]');
+    return (await page.locator('[data-mode][aria-selected="true"]').textContent()).trim();
+  };
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Build a test');
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}&mode=individual`), 'Individual questions');
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Build a test', 'the choice is not remembered over the default');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('Practice carries the current mode to any subject that supports it', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  try {
+    const maths = 'EDX_ALEVEL_MATH_9MA0';
+    const biology = 'EDX_ALEVEL_BIOL_9BN0';
+    const history = 'EDX_ALEVEL_HIST_9HI0';
+    const paperOnly = 'AQA_GCSE_PSYCH_8182';
+    // Keep the empty-bank case isolated from changes to the published subject catalogue.
+    await page.route('**/data/packs/index.json', async (route) => {
+      const response = await route.fetch();
+      const index = await response.json();
+      const packs = index.packs.filter((pack) => pack.subject_id !== paperOnly);
+      await route.fulfill({ response, json: { ...index, packs } });
+    });
+    await page.goto(BASE);
+    await page.evaluate(async enrolled_subjects => {
+      const api = await import('/js/data/api.js');
+      await api.signUp({
+        displayName: 'Practice mode test', email: 'practice-mode@onspec.local', password: 'onspec-practice-mode',
+        isDemo: true, initialProgress: { enrolled_subjects },
+      });
+    }, [maths, biology, SUBJECT, history, paperOnly]);
+
+    const activeSubject = (subject) => page.locator(`.subject-pills a[href*="subject=${subject}"][aria-current="true"]`);
+    const selectedMode = (mode) => page.locator(`[data-mode="${mode}"][aria-selected="true"]`);
+    const switchSubject = async (subject, mode) => {
+      await page.locator(`.subject-pills a[href*="subject=${subject}"]`).click();
+      await activeSubject(subject).waitFor();
+      if (mode) await selectedMode(mode).waitFor();
+    };
+    const mixed = page.locator('[data-difficulty="mixed"][aria-checked="true"]');
+
+    await page.goto(`${BASE}#/practice?subject=${maths}&mode=individual`);
+    await activeSubject(maths).waitFor();
+    await selectedMode('individual').waitFor();
+    await switchSubject(biology, 'individual');
+    await page.goBack();
+    await activeSubject(maths).waitFor();
+    await selectedMode('individual').waitFor();
+
+    await page.getByRole('tab', { name: 'Build a test' }).click();
+    await selectedMode('timed_test').waitFor();
+    await switchSubject(SUBJECT, 'timed_test');
+    assert.equal(await mixed.evaluate(button => getComputedStyle(button).backgroundColor), 'rgb(201, 222, 245)');
+    await switchSubject(biology, 'timed_test');
+    assert.equal(await mixed.evaluate(button => getComputedStyle(button).color), 'rgb(25, 51, 77)');
+
+    await page.getByRole('tab', { name: 'Individual questions' }).click();
+    await selectedMode('individual').waitFor();
+    await switchSubject(SUBJECT, 'individual');
+    await switchSubject(history, 'picker');
+    await page.locator('#practice-mode-panel .fbar').waitFor();
+    await page.getByRole('tab', { name: 'Build a test' }).click();
+    await selectedMode('timed_test').waitFor();
+    await switchSubject(biology, 'timed_test');
+    await switchSubject(history, 'timed_test');
+    // Empty banks have no live Practice pill. Explicit links still retain the
+    // requested subject and explain its availability instead of choosing another.
+    assert.equal(await page.locator(`.subject-pills a[href*="subject=${paperOnly}"]`).count(), 0);
+    await page.goto(`${BASE}#/practice?subject=${paperOnly}&mode=timed_test`);
+    await page.getByRole('heading', { name: 'Questions coming soon', exact: true }).waitFor();
+    assert.equal(await page.getByRole('tablist', { name: 'Practice mode' }).count(), 0);
+    assert.equal(await page.locator('[data-board-waitlist] input[name="subject"]').inputValue(), 'Psychology');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="board"]').inputValue(), 'AQA');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="level"]').inputValue(), 'GCSE');
+  } finally {
+    await page.close();
+  }
+});
 
 test('Find questions: the filter is one compact bar of dropdowns', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
@@ -74,6 +254,22 @@ test('Find questions: the filter is one compact bar of dropdowns', { skip }, asy
   assert.equal(await page.locator('.fpop[open]').count(), 0, 'Escape closes the dropdown');
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+test('Resetting question filters keeps the open handwriting editor', { skip }, async () => {
+  const { page, errors } = await demoPage({ width: 1366, height: 900 });
+  try {
+    const toggle = page.locator('[data-ink-toggle]').first();
+    const part = await toggle.getAttribute('data-ink-part');
+    const editor = page.locator(`[data-ink-target="${part}"]`);
+    await toggle.click();
+    await editor.waitFor({ state: 'visible' });
+    await page.locator('[data-reset-filters]').click();
+    await editor.waitFor({ state: 'visible' });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
 });
 
 test('Find questions: answer box beside or below the question, mark scheme replaces the question', { skip }, async () => {
@@ -150,6 +346,24 @@ test('Phone width: nothing overflows the screen sideways', { skip }, async () =>
   assert.ok(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844);
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+test('a long Foundation test preview fits a phone with a question expanded', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    await page.goto(`${BASE}#/practice?subject=EDX_GCSE_BIOL_1BI0&mode=timed_test&tier=Foundation`);
+    await page.locator('[data-minutes="90"]').click();
+    await page.locator('[data-test-preview] > summary').first().click();
+    const image = page.locator('[data-test-preview-body] img').first();
+    await image.waitFor();
+    await page.waitForFunction(() => {
+      const image = document.querySelector('[data-test-preview-body] img');
+      return image?.complete && image.naturalWidth > 0;
+    });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  } finally {
+    await page.close();
+  }
 });
 
 test('Enlarge: question, mark scheme and answer box open large over the page', { skip }, async () => {
@@ -230,16 +444,21 @@ test('Enlarge on a phone: opens zoomed in, and the magnifying glasses zoom in an
   await page.close();
 });
 
-test('Marks: buttons for 1-6 mark questions, a slider for 7 or more', { skip }, async () => {
+test('Marks: a coloured slider for questions over 1 mark', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
   const small = page.locator('.qcard').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
   await small.locator('[data-scheme]').click();
   const picker = page.locator('.qcard [data-markpick]').first();
   await picker.waitFor();
-  assert.deepEqual(await picker.locator('[data-pick]').allTextContents(), ['0', '1', '2', '3']);
-  await picker.locator('[data-pick="2"]').click();
-  assert.equal(await picker.locator('[data-pick="2"]').getAttribute('aria-checked'), 'true');
-  assert.equal(await picker.locator('input[type="hidden"]').inputValue(), '2');
+  assert.equal(await picker.locator('[data-pick]').count(), 0, 'no buttons above 1 mark');
+  const range = picker.locator('[data-pick-range]');
+  await range.fill('1');
+  assert.equal(await picker.getAttribute('data-rag'), 'red');      // 1/3 = 33%
+  await range.fill('2');
+  assert.equal(await picker.getAttribute('data-rag'), 'amber');    // 2/3 = 67%
+  await range.fill('3');
+  assert.equal(await picker.getAttribute('data-rag'), 'green');    // 3/3 = 100%
+  assert.equal(await picker.locator('input[type="hidden"]').inputValue(), '3');
   await page.locator('.qcard [data-scheme][aria-expanded="true"]').first().click();
 
   await page.locator('[data-section="fpop-marks"] > summary').click();
@@ -259,4 +478,109 @@ test('Marks: buttons for 1-6 mark questions, a slider for 7 or more', { skip }, 
   assert.match(await slider.locator('[data-pick-value]').textContent(), new RegExp(`6 / ${max}`));
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+test('Practice saves ink locally during a slow account write and reopens it on another device', { skip }, async () => {
+  const subject = 'AQA_ALEVEL_PSYCH_7182';
+  let progress = { enrolled_subjects: [subject] };
+  let stamp = '2026-11-25T00:00:00.000Z';
+  let ink;
+  let finishProgress;
+  const uploadGate = new Promise(resolve => { finishProgress = resolve; });
+  const first = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true });
+  const second = await browser.newPage();
+  try {
+    for (const page of [first, second]) {
+      await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
+      await page.route('**/__practice_ink_qa', async route => {
+        const { action, args } = route.request().postDataJSON();
+        let data;
+        if (action === 'loadProgress') data = { progress, updated_at: stamp };
+        if (action === 'saveProgress') {
+          await uploadGate;
+          ({ progress, updated_at: stamp } = args);
+          data = [{ user_id: 'ink-sync-test' }];
+        }
+        if (action === 'saveInk') {
+          ink = args.p_record;
+          data = { status: 'saved', revision: ink.revision };
+        }
+        if (action === 'loadInk') data = ink && (!args.response_id || args.response_id === ink.responseId)
+          ? [{ record: ink, revision: ink.revision, updated_at: stamp }] : [];
+        await route.fulfill({ json: { data } });
+      });
+      await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
+        contentType: 'application/javascript',
+        body: `
+          const user = { id: 'ink-sync-test', email: 'ink-sync@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
+          const call = (action, args) => fetch('/__practice_ink_qa', {
+            method: 'POST', body: JSON.stringify({ action, args }),
+          }).then(response => response.json());
+          export function createClient() {
+            return {
+              auth: {
+                async getSession() { return { data: { session: { user } } }; },
+                async getUser() { return { data: { user } }; },
+                onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+              },
+              from(table) {
+                const filters = {};
+                let update;
+                const query = {
+                  select() { return query; },
+                  eq(key, value) { filters[key] = value; return query; },
+                  order() { return query; },
+                  limit() { return query; },
+                  abortSignal() { return query; },
+                  update(value) { update = value; return query; },
+                  maybeSingle() { return call('loadProgress'); },
+                  then(resolve, reject) {
+                    const result = update ? call('saveProgress', update)
+                      : table === 'ink_responses' ? call('loadInk', filters) : Promise.resolve({ data: [] });
+                    return result.then(resolve, reject);
+                  },
+                };
+                return query;
+              },
+              rpc(name, args) {
+                return { abortSignal() { return call('saveInk', args); } };
+              },
+            };
+          }`,
+      }));
+    }
+
+    const url = `${BASE}#/practice?subject=${subject}&mode=individual`;
+    await first.goto(url);
+    const answer = first.locator('.ink-answer').first();
+    await answer.getByRole('button', { name: 'Write with Pencil' }).click();
+    const surface = answer.locator('.ink-editor__canvas');
+    await surface.evaluate(area => {
+      const { left, top } = area.getBoundingClientRect();
+      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 30], ['pointerup', 60]]) {
+        area.dispatchEvent(new PointerEvent(type, {
+          pointerId: 5, pointerType: 'pen', button: 0, clientX: left + 20 + offset, clientY: top + 20 + offset,
+        }));
+      }
+    });
+    await answer.getByRole('button', { name: 'Save handwritten answer' }).click();
+    await answer.getByRole('button', { name: 'Answer saved' }).waitFor();
+    assert.equal(await answer.getByRole('button', { name: 'Answer saved' }).isEnabled(), true);
+    await answer.getByRole('status').getByText('Saved on this device · Syncing…').waitFor();
+    finishProgress();
+    await answer.getByRole('status').getByText('Saved and synced').waitFor();
+
+    await second.goto(url);
+    const reopened = second.locator('.ink-answer').first();
+    await reopened.getByRole('button', { name: 'Write with Pencil' }).click();
+    await reopened.getByRole('button', { name: 'Saved answer' }).waitFor();
+    const restored = await second.evaluate(async ({ responseId, partId }) => {
+      const { createInkRepository } = await import('/js/data/ink.js');
+      return createInkRepository('ink-sync-test').load(responseId, partId);
+    }, { responseId: ink.responseId, partId: ink.partId });
+    assert.deepEqual(restored.sections, ink.sections);
+  } finally {
+    finishProgress();
+    await Promise.all([first.close(), second.close()]);
+  }
 });

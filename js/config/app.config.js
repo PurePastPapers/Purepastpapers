@@ -2,7 +2,7 @@
 // or in phases.js — UI code reads these values and never hard-codes them.
 
 export const APP = {
-  name: 'PPP', // PurePastPapers.com — shared across the interface
+  name: 'Pure Past Papers', // user-visible brand; legacy storage keys stay unchanged
   tagline: 'Past papers, filtered to what you have actually learned.',
   version: '0.1.0',
   storageNamespace: 'onspec', // retained so existing accounts and progress stay available
@@ -29,7 +29,7 @@ export const DIFFICULTY_BY_ID = Object.fromEntries(DIFFICULTIES.map((d) => [d.id
 export const MIXED = { id: 'mixed', label: 'Mixed', description: 'A balanced exam-style mix of Easy, Medium and Hard.' };
 export const MIXED_RATIO = { easy: 0.3, medium: 0.45, hard: 0.25 };
 
-/** Customisable timed tests (STEM). */
+/** Customisable timed tests. */
 export const TEST_DURATIONS = [15, 30, 45, 50, 60, 90];
 export const DEFAULT_TEST_MINUTES = 50;
 
@@ -45,7 +45,22 @@ export const RAG_LABELS = { green: 'Secure', amber: 'Developing', red: 'Needs wo
 export const GRADE_SCHEMES = {
   alevel: { label: 'A-Level A*–E', fail: 'U', bands: [['A*', 80], ['A', 70], ['B', 60], ['C', 50], ['D', 40], ['E', 30]] },
   gcse: { label: 'GCSE 9–1', fail: 'U', bands: [['9', 85], ['8', 75], ['7', 65], ['6', 55], ['5', 45], ['4', 35], ['3', 25], ['2', 15], ['1', 8]] },
+  // Combined Science (Double Award) is graded on a 17-point double scale, 9-9 down to 1-1
+  // (owner request 2026-11-21). Bands sit between the single-grade GCSE bands.
+  gcse_combined: {
+    label: 'GCSE Combined Science 9-9 to 1-1',
+    fail: 'U',
+    bands: [['9-9', 85], ['9-8', 80], ['8-8', 75], ['8-7', 70], ['7-7', 65], ['7-6', 60], ['6-6', 55], ['6-5', 50], ['5-5', 45],
+      ['5-4', 40], ['4-4', 35], ['4-3', 30], ['3-3', 25], ['3-2', 20], ['2-2', 15], ['2-1', 11], ['1-1', 8]],
+  },
   level3: { label: 'Level 3 D*–P', fail: 'U', bands: [['D*', 85], ['D', 70], ['M', 55], ['P', 40]] },
+  // Cambridge Nationals (Level 1/Level 2) award Level 2 Distinction* down to Level 1 Pass.
+  // Bands are indicative only; OCR sets boundaries for each series.
+  cnat: {
+    label: 'Cambridge National L2 D* to L1 P',
+    fail: 'U',
+    bands: [['L2 D*', 85], ['L2 D', 75], ['L2 M', 65], ['L2 P', 55], ['L1 D', 45], ['L1 M', 35], ['L1 P', 25]],
+  },
 };
 
 /** PRD 8.2 — where a question came from. `feature` links to a flag in phases.js. */
@@ -64,7 +79,7 @@ export const PAPER_TYPES = {
   user_custom_test: { label: 'Custom practice', plural: 'Custom practice', feature: 'customPractice' },
 };
 
-/** PRD 4.3 — practice modes; each subject lists the modes it offers in `practice_modes`. */
+/** PRD 4.3 — the registry sets browser modes and default preferences; the bank enables timed tests. */
 export const PRACTICE_MODES = {
   timed_test: { label: 'Timed test', blurb: 'A mini-paper built from your topics, to the length you choose.' },
   individual: { label: 'Individual questions', blurb: 'Browse and attempt single questions, marking as you go.' },

@@ -4,6 +4,8 @@
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
+import { officialResourceUrl, questionResourceUrl } from '../engine/question-resources.js';
+import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
 
@@ -13,12 +15,13 @@ export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
   const context = question.context || {};
   const fullQuestion = context.full_question_html || (context.full_question_image_url && isSafeUrl(context.full_question_image_url));
-  const article = context.article;
-  const articlePages = (article?.page_image_urls || []).filter(isSafeUrl);
+  const fullQuestionPdf = context.official_resources?.some(resource => resource.url === context.full_question_pdf_url)
+    ? null : officialResourceUrl(context.full_question_pdf_url);
   return html`<div class="stack">
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
     ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
     ${resources(question)}
+    ${question.provenance?.source_lead_in_regions && !question.provenance.source_lead_in_in_stem ? partLeadIn(question) : ''}
     <div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
     ${fullQuestion ? html`<details class="question-context" data-question-context="${question.question_id}" ${contextOpen ? 'open' : ''}>
       <summary>Show full question for context</summary>
@@ -27,15 +30,26 @@ export function questionBody(question, { contextOpen = false } = {}) {
         <div class="qcontent">${sanitizeHtml(context.full_question_html)}${image(context.full_question_image_url, 'Full question for context only')}</div>
       </div>
     </details>` : ''}
-    ${article ? articlePages.length ? html`<details class="question-context" data-article-context="${question.question_id}">
+    ${fullQuestionPdf ? html`<a class="small" href="${fullQuestionPdf}" target="_blank" rel="noopener">Open the original question paper for context (PDF)</a>` : ''}
+    ${articleResource(question)}
+  </div>`;
+}
+
+function articleResource(question) {
+  const article = question.context?.article;
+  if (!article) return '';
+  const articlePages = (article.page_image_urls || []).filter(isSafeUrl);
+  const articleUrl = officialResourceUrl(article.url);
+  return articlePages.length ? html`<details class="question-context" data-article-context="${question.question_id}">
       <summary>Pre-release scientific article (unscored context)</summary>
       <div class="stack" style="margin-top:12px">
         <p class="small muted">Pearson issued this article to candidates before the exam. It is context only and carries no marks.</p>
         ${articlePages.map((page, index) => html`<div class="qcontent">${image(page, `Scientific article page ${index + 1}`)}</div>`)}
-        ${article.url && /^https:/i.test(article.url) ? html`<p class="small"><a href="${article.url}" target="_blank" rel="noopener">Open the official article PDF</a></p>` : ''}
+        ${articleUrl ? html`<p class="small"><a href="${articleUrl}" target="_blank" rel="noopener">Open the official article PDF</a></p>` : ''}
       </div>
-    </details>` : html`<p class="small muted">This question uses the pre-release scientific article for its paper. Pearson has not made that article publicly available, so it is not reproduced here.</p>` : ''}
-  </div>`;
+    </details>` : articleUrl
+      ? html`<p class="small"><a href="${articleUrl}" target="_blank" rel="noopener">Open the official pre-release article PDF (unscored context)</a></p>`
+      : html`<p class="small muted">This question uses the pre-release scientific article for its paper. Pearson has not made that article publicly available, so it is not reproduced here.</p>`;
 }
 
 /**
@@ -48,22 +62,47 @@ function resources(question) {
   const stem = context.stem_image_url && isSafeUrl(context.stem_image_url) ? context.stem_image_url : null;
   // Several printed introductions, e.g. a question's code listing and then its part's lead-in.
   const intros = (Array.isArray(context.intros) ? context.intros : []).filter((intro) => intro && isSafeUrl(intro.image_url));
-  const figures = (Array.isArray(context.figures) ? context.figures : []).filter((figure) => figure && isSafeUrl(figure.image_url));
-  if (!stem && !intros.length && !figures.length) return '';
+  const figures = (Array.isArray(context.figures) ? context.figures : []).filter((figure) =>
+    figure && (isSafeUrl(figure.image_url) || /^https:\/\//i.test(figure.official_url || '')));
+  const official = (context.official_resources || []).flatMap(resource => {
+    const url = questionResourceUrl(resource);
+    return url ? [{ ...resource, url }] : [];
+  });
+  if (!stem && !intros.length && !figures.length && !official.length) return '';
   return html`<section class="stack question-resources" aria-label="Resources for this question (unscored)" data-question-resources="${question.question_id}">
     <p class="small muted">Resources for this question. Unscored context: they carry no marks of their own.</p>
     ${stem ? html`<figure class="qcontent"><figcaption class="small">${question.part_label ? `Question ${question.question_number}: introduction and earlier material this part uses` : `Question ${question.question_number} (shared introduction)`}</figcaption>${image(stem, `Introduction to question ${question.question_number}, unscored context`)}</figure>` : ''}
     ${intros.map((intro) => html`<figure class="qcontent"><figcaption class="small">${intro.label} (printed introduction)</figcaption>${image(intro.image_url, `${intro.label}, unscored context`)}</figure>`)}
-    ${figures.map((figure) => html`<figure class="qcontent"><figcaption class="small">${figure.label} · ${figure.source === 'insert' ? 'from the insert' : 'printed earlier in the question paper'}</figcaption>${image(figure.image_url, `${figure.label}, unscored resource`)}</figure>`)}
+    ${official.map(({ kind, label, url, start_seconds, end_seconds }) => html`<div class="stack stack--sm">
+      ${kind === 'audio' ? html`<audio controls preload="none" data-assessment-audio src="${url}" aria-label="${label}"
+        ${Number.isFinite(start_seconds) ? html`data-clip-start="${start_seconds}" data-clip-end="${end_seconds}"` : ''}
+        style="width:100%;max-width:360px"></audio>` : ''}
+      <a class="small" href="${url}" target="_blank" rel="noopener">${label}</a>
+    </div>`)}
+    ${figures.map((figure) => html`<figure class="qcontent">
+      <figcaption class="small">${figure.label} · ${figure.source === 'insert' ? 'from the insert' : figure.source === 'resource_booklet' ? 'from the resources booklet' : 'from the question paper'}</figcaption>
+      ${image(figure.image_url, `${figure.label}, unscored resource`)}
+      ${/^https:\/\//i.test(figure.official_url || '') ? html`<a class="small" href="${figure.official_url}" target="_blank" rel="noopener">Open the official source for ${figure.label}</a>` : ''}
+    </figure>`)}
   </section>`;
 }
 
 export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const { mark_scheme_html: markup, mark_scheme_image_url: url } = question.content || {};
-  if (!markup && !url) return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
+  const source = officialResourceUrl(question.provenance?.scheme_source_url);
+  const transcript = officialResourceUrl(question.provenance?.transcript_source_url);
+  const fullPdf = wholeQuestion && officialResourceUrl(question.context?.full_scheme_pdf_url);
+  const showSource = source && (question.context?.official_scheme_required || (!markup && !url));
+  const archived = question.provenance?.scheme_host_note || question.provenance?.source_host_note;
+  const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
+  if (!markup && !url && !source) return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
   const full = wholeQuestion && question.scheme_scope === 'part' && question.context?.full_scheme_image_url && isSafeUrl(question.context.full_scheme_image_url) ? question.context.full_scheme_image_url : null;
-  return html`<div class="ms">${question.scheme_scope === 'full_question' ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}<div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
-    ${full ? html`<details class="question-context" data-full-scheme="${question.question_id}"><summary>Show the mark scheme for the whole question</summary><div class="qcontent" style="margin-top:12px">${image(full, 'Mark scheme for the whole question, context only')}</div></details>` : ''}</div>`;
+  return html`<div class="ms">${question.scheme_scope === 'full_question' && question.part_label ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}<div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
+    ${full ? html`<details class="question-context" data-full-scheme="${question.question_id}"><summary>Show the mark scheme for the whole question</summary><div class="qcontent" style="margin-top:12px">${image(full, 'Mark scheme for the whole question, context only')}</div></details>` : ''}
+    ${showSource ? html`<p class="small"><a href="${source}" target="_blank" rel="noopener">${sourceLabel}</a></p>` : ''}
+    ${fullPdf && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}
+    ${transcript ? html`<p class="small"><a href="${transcript}" target="_blank" rel="noopener">Open the official listening transcript (PDF)</a></p>` : ''}
+  </div>`;
 }
 
 /** Plain-text opening of a question, for list cards. */
@@ -91,7 +130,7 @@ export function questionSnippet(question, length = 220) {
 export function questionRef(question, papersById) {
   const paper = papersById?.get(question.paper_id);
   const paperLabel = paper ? paper.title.replace(/:.*/, '') : question.source_type === 'ai_spec_question' ? 'AI question' : '';
-  const number = String(question.question_number ?? '');
+  const number = printedQuestionNumber(question);
   // Older packs may already carry "7(b)"; new part records can keep number "7".
   const normalise = (value) => String(value).replace(/[\s()]/g, '').toLowerCase();
   const hasPart = question.part_label && normalise(number).endsWith(normalise(question.part_label));
@@ -125,7 +164,7 @@ export function questionMeta(question, { specIndex = null, topics = true, organi
   const bookTags = [...new Set(textbook.filter(ref => ref.role === 'Assessed').map(ref => `${ref.book} · ${ref.chapter}`))];
   return html`<div class="qcard__meta">
     ${difficultyBadge(question.difficulty)}${level
-      ? html`<span class="tag" data-level="${level}">${level} · ${question.qualification_code || question.spec_code || ''}</span>`
+      ? html`<span class="tag" data-level="${level}">${level} · ${eligibleQualificationCodes(question).join('/')}</span>`
       : question.is_as ? html`<span class="tag">AS · ${question.qualification_code || 'AS'}</span>` : ''}
     <span class="small muted">about ${fmtMinutes(question.estimated_minutes || 1)}</span>
     ${sourceBadge(question)} ${organisation === 'textbook' && bookTags.length
@@ -148,7 +187,8 @@ export function linkedRef(entry, papersById) {
   const numbers = [...new Set(entry.parts.map((part) => String(part.question_number)))];
   if (numbers.length > 1) {
     const paper = papersById?.get(entry.paper_id);
-    return [paper ? paper.title.replace(/:.*/, '') : '', `Q${numbers[0]}–${numbers.at(-1)}`].filter(Boolean).join(' · ');
+    const questions = entry.linked_group?.contiguous ? `Q${numbers[0]}–${numbers.at(-1)}` : numbers.map((number) => `Q${number}`).join(', ');
+    return [paper ? paper.title.replace(/:.*/, '') : '', questions].filter(Boolean).join(' · ');
   }
   return questionRef({ ...entry.parts[0], part_label: entry.part_label }, papersById);
 }
@@ -179,13 +219,40 @@ export function linkedNote(entry) {
 
 /** The question's introduction and printed resources, shown once above the parts. */
 export function linkedIntro(entry) {
-  return resources({ ...entry.parts[0], part_label: '' });
+  const parents = new Set();
+  const assets = new Set();
+  const articles = new Set();
+  const firstUse = (seen, key) => {
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  };
+  return html`${entry.parts.map((part) => {
+    const context = part.context || {};
+    const showStem = firstUse(parents, part.parent_question_id || part.question_number);
+    const extra = {
+      stem_image_url: showStem && firstUse(assets, context.stem_image_url) ? context.stem_image_url : null,
+      intros: Array.isArray(context.intros) ? context.intros.filter((intro) => firstUse(assets, intro?.image_url)) : [],
+      figures: Array.isArray(context.figures) ? context.figures.filter((figure) => firstUse(assets, figure?.image_url)) : [],
+      official_resources: (context.official_resources || []).filter(resource => firstUse(assets, questionResourceUrl(resource))),
+    };
+    const article = context.article && firstUse(articles, context.article.url || part.paper_id);
+    return html`${showStem && context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
+      ${resources({ ...part, part_label: '', context: extra })}
+      ${article ? articleResource(part) : ''}`;
+  })}`;
 }
 
 /** One part's own printed text: anything printed just before its label, then its crop. */
 export function linkedPartBody(part) {
   const { question_html: markup, question_image_url: url } = part.content || {};
-  const lead = part.context?.lead_in_image_url;
-  return html`${lead && isSafeUrl(lead) ? html`<div class="qcontent qgroup__lead">${image(lead, `Text printed before part ${part.part_label || ''}`)}</div>` : ''}
+  return html`${partLeadIn(part)}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>`;
+}
+
+function partLeadIn(part) {
+  const lead = part.context?.lead_in_image_url;
+  return lead && isSafeUrl(lead)
+    ? html`<div class="qcontent qgroup__lead">${image(lead, `Text printed before part ${part.part_label || ''}`)}</div>`
+    : '';
 }

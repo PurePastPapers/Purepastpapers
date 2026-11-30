@@ -3332,8 +3332,16 @@
         ],
         "prerequisite_codes": [],
         "qualification_code": "H446",
-        "extraction_version": "ocr-cs-layout-v3"
-      }
+        "extraction_version": "ocr-cs-layout-v3",
+        "context_from_linked_part": "OCR_H446_SAMPLE_01_Q07_a",
+        "dependency_detected": {
+          "OCR_H446_SAMPLE_01_Q07_a": "wording names (a): \"part (a)\""
+        },
+        "dependency_detected_on": "2026-11-20"
+      },
+      "depends_on_question_ids": [
+        "OCR_H446_SAMPLE_01_Q07_a"
+      ]
     },
     {
       "question_id": "OCR_H446_SAMPLE_01_Q07_c",
@@ -4747,7 +4755,11 @@
         "prerequisite_codes": [],
         "qualification_code": "H446",
         "extraction_version": "ocr-cs-layout-v3"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H446_SAMPLE_01_Q10_a_i",
+        "OCR_H446_SAMPLE_01_Q10_a_ii"
+      ]
     },
     {
       "question_id": "OCR_H446_SAMPLE_01_Q10_b",
@@ -4829,24 +4841,6 @@
               0.351036,
               0.976246,
               0.581141
-            ]
-          },
-          {
-            "page": 53,
-            "bbox": [
-              0.033592,
-              0.108079,
-              0.966408,
-              0.849189
-            ]
-          },
-          {
-            "page": 54,
-            "bbox": [
-              0.023754,
-              0.184756,
-              0.976246,
-              0.361114
             ]
           }
         ],

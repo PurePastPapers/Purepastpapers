@@ -17,6 +17,7 @@ let browser;
 
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const TABLET = { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true };
+const TABLET_LANDSCAPE = { ...TABLET, viewport: { width: 1180, height: 820 } };
 const LAPTOP = { viewport: { width: 1280, height: 800 } };
 
 before(async () => {
@@ -50,12 +51,12 @@ const go = async (page, route) => {
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 test('Tab bar: on phones and tablets, not on laptops, and hidden while sitting a paper', { skip }, async () => {
-  for (const [device, visible] of [[PHONE, true], [TABLET, true], [LAPTOP, false]]) {
+  for (const [device, visible] of [[PHONE, true], [TABLET, true], [TABLET_LANDSCAPE, true], [LAPTOP, false]]) {
     const { page, errors, context } = await open(device, { demo: true });
     await go(page, '/hub');
     assert.equal(await page.locator('.tabbar').isVisible(), visible, `${device.viewport.width}px`);
     if (visible) {
-      assert.deepEqual(await page.locator('.tabbar__item span').allTextContents(), ['Home', 'Papers', 'Practice', 'Data Hub']);
+      assert.deepEqual(await page.locator('.tabbar__item span').allTextContents(), ['Home', 'Papers', 'Practice', 'Flashcards', 'Data Hub']);
       assert.equal((await page.locator('.tabbar__item.is-active span').textContent()).trim(), 'Data Hub');
       for (const box of await page.locator('.tabbar__item').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height))) assert.ok(box >= 44);
     }

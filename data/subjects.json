@@ -32,7 +32,7 @@
     "sp_prefix": "EDX_FMATH",
     "id_stem": "EDX_9FM0",
     "extra_hard": true,
-    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
+    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/further-mathematics-2017.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
     "category_group": "stem",
     "practice_modes": ["timed_test","individual"],
     "grade_scheme": "alevel",
@@ -43,14 +43,14 @@
       "source": "Pearson Edexcel 9FM0 specification Issue 4 (June 2023) and 8FM0 specification Issue 5 (July 2025)",
       "modules": [
         {"id": "CP", "title": "Core Pure Mathematics", "mandatory": true, "papers": {"9FM0": ["01", "02"], "8FM0": ["01"]}, "sections": {"9FM0": "EDX_FMATH_SEC_CP", "8FM0": "EDX_FMATH_SEC_CP"}},
-        {"id": "FP1", "title": "Further Pure Mathematics 1", "papers": {"9FM0": ["3A"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FP1", "8FM0": "EDX_FMATH_SEC_AS_FP1"}},
-        {"id": "FS1", "title": "Further Statistics 1", "papers": {"9FM0": ["3B"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FS1", "8FM0": "EDX_FMATH_SEC_AS_FS1"}},
-        {"id": "FM1", "title": "Further Mechanics 1", "papers": {"9FM0": ["3C"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FM1", "8FM0": "EDX_FMATH_SEC_AS_FM1"}},
-        {"id": "D1", "title": "Decision Mathematics 1", "papers": {"9FM0": ["3D"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_D1", "8FM0": "EDX_FMATH_SEC_AS_D1"}},
-        {"id": "FP2", "title": "Further Pure Mathematics 2", "papers": {"9FM0": ["4A"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FP2", "8FM0": "EDX_FMATH_SEC_AS_FP2"}},
-        {"id": "FS2", "title": "Further Statistics 2", "papers": {"9FM0": ["4B"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FS2", "8FM0": "EDX_FMATH_SEC_AS_FS2"}},
-        {"id": "FM2", "title": "Further Mechanics 2", "papers": {"9FM0": ["4C"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FM2", "8FM0": "EDX_FMATH_SEC_AS_FM2"}},
-        {"id": "D2", "title": "Decision Mathematics 2", "papers": {"9FM0": ["4D"], "8FM0": ["02"]}, "sections": {"9FM0": "EDX_FMATH_SEC_D2", "8FM0": "EDX_FMATH_SEC_AS_D2"}}
+        {"id": "FP1", "title": "Further Pure Mathematics 1", "papers": {"9FM0": ["3A"], "8FM0": ["21"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FP1", "8FM0": "EDX_FMATH_SEC_AS_FP1"}},
+        {"id": "FS1", "title": "Further Statistics 1", "papers": {"9FM0": ["3B"], "8FM0": ["23"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FS1", "8FM0": "EDX_FMATH_SEC_AS_FS1"}},
+        {"id": "FM1", "title": "Further Mechanics 1", "papers": {"9FM0": ["3C"], "8FM0": ["25"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FM1", "8FM0": "EDX_FMATH_SEC_AS_FM1"}},
+        {"id": "D1", "title": "Decision Mathematics 1", "papers": {"9FM0": ["3D"], "8FM0": ["27"]}, "sections": {"9FM0": "EDX_FMATH_SEC_D1", "8FM0": "EDX_FMATH_SEC_AS_D1"}},
+        {"id": "FP2", "title": "Further Pure Mathematics 2", "papers": {"9FM0": ["4A"], "8FM0": ["22"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FP2", "8FM0": "EDX_FMATH_SEC_AS_FP2"}},
+        {"id": "FS2", "title": "Further Statistics 2", "papers": {"9FM0": ["4B"], "8FM0": ["24"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FS2", "8FM0": "EDX_FMATH_SEC_AS_FS2"}},
+        {"id": "FM2", "title": "Further Mechanics 2", "papers": {"9FM0": ["4C"], "8FM0": ["26"]}, "sections": {"9FM0": "EDX_FMATH_SEC_FM2", "8FM0": "EDX_FMATH_SEC_AS_FM2"}},
+        {"id": "D2", "title": "Decision Mathematics 2", "papers": {"9FM0": ["4D"], "8FM0": ["28"]}, "sections": {"9FM0": "EDX_FMATH_SEC_D2", "8FM0": "EDX_FMATH_SEC_AS_D2"}}
       ],
       "routes": {
         "8FM0": [
@@ -356,37 +356,85 @@
     "subject": "Applied Business",
     "board": "OCR",
     "spec_code": "Cambridge Technical",
-    "spec_notes": "Cambridge Technical Extended Certificate",
+    "spec_notes": "Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business.",
     "subject_category": "Applied / Vocational",
     "sp_prefix": "OCR_L3BUS",
     "id_stem": "OCR_CTECBUS",
     "official_url": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/assessment/",
-    "catalogue_note": "Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.",
+    "catalogue_note": "OCR past papers from January 2021 to June 2025 for Units 1 and 2 (January and June series; earlier series are not public). Unit 3 Business decisions is optional and not sat at the school.",
     "category_group": "applied",
     "practice_modes": ["picker","timed_test"],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true
   },
   {
     "subject_id": "OCR_L3_IT_AAQ",
     "level": "Level 3",
-    "subject": "Information Technology",
+    "subject": "IT: Data Analytics",
     "board": "OCR",
-    "spec_code": "Cambridge Advanced National",
-    "spec_notes": "Cambridge Advanced National (F200, F201, etc.)",
+    "spec_code": "H119",
+    "spec_notes": "Cambridge Advanced National Extended Certificate (H119) and Certificate (H019).",
     "subject_category": "Applied / STEM",
     "sp_prefix": "OCR_L3IT",
     "id_stem": "OCR_AAQIT",
-    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/",
-    "catalogue_note": "New qualification (first teaching September 2025): only sample assessment materials exist so far.",
+    "official_url": "https://www.ocr.org.uk/qualifications/alternative-academic-qualifications/it-data-analytics-level-3-h019-h119/assessment/",
+    "catalogue_note": "Official OCR specimens. F200 is shared by H019 and H119. F201 is part of H119 only. The Reach Free School prospectus lists Pearson V Level Digital Systems and Data as a separate qualification.",
     "category_group": "applied",
-    "practice_modes": ["timed_test","individual"],
+    "practice_modes": [
+      "timed_test",
+      "individual"
+    ],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true,
+    "grade_policy": "raw_marks_only",
+    "qualifications": [
+      {
+        "code": "H119",
+        "label": "H119 Extended Certificate",
+        "level": "Level 3",
+        "is_as": false
+      },
+      {
+        "code": "H019",
+        "label": "H019 Certificate",
+        "level": "Level 3",
+        "is_as": false
+      }
+    ],
+    "assessment_references": [
+      {
+        "label": "F202 Spreadsheet data modelling (mandatory NEA · H019 and H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721270-spreadsheet-data-modelling.zip"
+      },
+      {
+        "label": "F203 Relational database design (optional NEA · H119 · PDF)",
+        "url": "https://www.ocr.org.uk/Images/697753-relational-database-design.pdf"
+      },
+      {
+        "label": "F204 Data and the Internet of Everything (optional NEA · H119 · PDF)",
+        "url": "https://www.ocr.org.uk/Images/697759-data-and-the-internet-of-everything-ioe-.pdf"
+      },
+      {
+        "label": "F205 Data visualisation (optional NEA · H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721271-data-visualisation.zip"
+      },
+      {
+        "label": "F206 Data and digital marketing (optional NEA · H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721970-data-and-digital-marketing.zip"
+      },
+      {
+        "label": "F200 annotated teacher specimen (PDF)",
+        "url": "https://www.ocr.org.uk/Images/722886-fundamentals-of-data-analytics-annotated-.pdf"
+      },
+      {
+        "label": "F201 annotated teacher specimen (PDF)",
+        "url": "https://www.ocr.org.uk/Images/722887-big-data-and-machine-learning-annotated-.pdf"
+      }
+    ]
   },
   {
     "subject_id": "OCR_L3_SPORT_CTEC",
@@ -394,37 +442,77 @@
     "subject": "Sport",
     "board": "OCR",
     "spec_code": "Cambridge Technical",
-    "spec_notes": "Cambridge Technical Extended Certificate",
+    "spec_notes": "Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.",
     "subject_category": "Applied / Vocational",
     "sp_prefix": "OCR_L3SPORT",
     "id_stem": "OCR_CTECSPORT",
     "official_url": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/assessment/",
-    "catalogue_note": "Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.",
+    "catalogue_note": "OCR past papers from January 2021 to June 2025 for Units 1 and 3 (January and June series; earlier series are not public).",
     "category_group": "applied",
     "practice_modes": ["picker","timed_test"],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true
   },
   {
     "subject_id": "OCR_L3_APPSCI_AAQ",
     "level": "Level 3",
     "subject": "Applied Science",
     "board": "OCR",
-    "spec_code": "Cambridge Advanced National",
-    "spec_notes": "Cambridge Advanced National (F180, F181, etc.)",
+    "spec_code": "H151",
+    "spec_notes": "Cambridge Advanced National Extended Certificate: F180, F181, F182; school options F183 and F185.",
     "subject_category": "Applied / STEM",
     "sp_prefix": "OCR_L3SCI",
     "id_stem": "OCR_AAQSCI",
-    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/",
-    "catalogue_note": "New qualification (first teaching September 2025): only sample assessment materials exist so far.",
+    "official_url": "https://www.ocr.org.uk/qualifications/alternative-academic-qualifications/applied-science-level-3-h051-h151/assessment/",
+    "catalogue_note": "Official F180 and F181 samples. Public source restrictions leave some questions unavailable; coverage is shown on each paper. NEA assignments are reference resources, not scored practice. No matching public live papers were found on 25 November 2026.",
     "category_group": "applied",
-    "practice_modes": ["timed_test","individual"],
+    "practice_modes": [
+      "timed_test",
+      "individual"
+    ],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true,
+    "grade_policy": "raw_marks_only",
+    "qualifications": [
+      {
+        "code": "H151",
+        "label": "Level 3",
+        "is_as": false
+      }
+    ],
+    "qualification_structure": {
+      "school_route": {
+        "qualification_code": "H151",
+        "mandatory_external_units": [
+          "F180",
+          "F181"
+        ],
+        "mandatory_nea_units": [
+          "F182"
+        ],
+        "selected_nea_options": [
+          "F183",
+          "F185"
+        ]
+      },
+      "other_nea_options": [
+        "F184",
+        "F186"
+      ],
+      "shared_certificate": {
+        "qualification_code": "H051",
+        "mandatory_units": [
+          "F180",
+          "F182"
+        ],
+        "note": "F180 is shared; F181 is not part of H051."
+      },
+      "grading_note": "Practice records raw marks only. Official unit outcomes require the correct series-specific raw-mark-to-UMS conversion and qualification aggregation."
+    }
   },
   {
     "subject_id": "EDX_GCSE_MATH_1MA1",
@@ -455,10 +543,15 @@
     "subject_category": "STEM",
     "sp_prefix": "EDX_GCSE_COMBSCI",
     "id_stem": "EDX_1SC0",
+    "sciences": [
+      "Biology",
+      "Chemistry",
+      "Physics"
+    ],
     "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/sciences-2016.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
     "category_group": "stem",
     "practice_modes": ["timed_test","individual"],
-    "grade_scheme": "gcse",
+    "grade_scheme": "gcse_combined",
     "has_written_exam": true,
     "tiers": ["Foundation", "Higher"],
     "tier_required": true,
@@ -553,10 +646,11 @@
     "subject_category": "Humanities (Essay)",
     "sp_prefix": "AQA_GCSE_ENGLANG",
     "id_stem": "AQA_8700",
-    "official_url": "https://www.aqa.org.uk/subjects/english/gcse/english-language-8700/assessment-resources",
+    "official_url": "https://www.aqa.org.uk/subjects/english/gcse/english-8700/assessment-resources",
     "category_group": "humanities",
     "practice_modes": ["picker"],
     "grade_scheme": "gcse",
+    "grade_policy": "raw_marks_only",
     "has_written_exam": true,
     "extra_hard": false,
     "has_catalogue": true
@@ -598,16 +692,16 @@
     "has_catalogue": true
   },
   {
-    "subject_id": "EDX_GCSE_HIST_1HI0",
+    "subject_id": "OCR_GCSE_HIST_J411",
     "level": "GCSE",
     "subject": "History",
-    "board": "Edexcel",
-    "spec_code": "1HI0",
-    "spec_notes": "Thematic Study, Period Study, British Depth & Modern Depth Study",
+    "board": "OCR",
+    "spec_code": "J411",
+    "spec_notes": "History B (Schools History Project): Crime and Punishment with The Norman Conquest (J411/14), History Around Us (J411/21), Viking Expansion with Living under Nazi Rule (J411/33)",
     "subject_category": "Humanities (Essay)",
-    "sp_prefix": "EDX_GCSE_HIST",
-    "id_stem": "EDX_1HI0",
-    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/history-2016.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
+    "sp_prefix": "OCR_GCSE_HIST",
+    "id_stem": "OCR_J411",
+    "official_url": "https://www.ocr.org.uk/qualifications/gcse/history-b-schools-history-project-j411-from-2016/assessment/",
     "category_group": "humanities",
     "practice_modes": ["picker"],
     "grade_scheme": "gcse",
@@ -634,22 +728,24 @@
     "has_catalogue": true
   },
   {
-    "subject_id": "AQA_GCSE_SPAN_8698",
+    "subject_id": "EDX_GCSE_SPAN_1SP1",
     "level": "GCSE",
     "subject": "Spanish",
-    "board": "AQA",
-    "spec_code": "8698",
-    "spec_notes": "Listening, Speaking, Reading & Writing across 3 Core Themes",
+    "board": "Edexcel",
+    "spec_code": "1SP1",
+    "spec_notes": "Listening, Speaking, Reading & Writing across six thematic contexts (2024 specification, first exams June 2026)",
     "subject_category": "Languages",
-    "sp_prefix": "AQA_GCSE_SPAN",
-    "id_stem": "AQA_8698",
-    "official_url": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8698/assessment-resources",
+    "sp_prefix": "EDX_GCSE_SPAN",
+    "id_stem": "EDX_1SP1",
+    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
     "category_group": "languages",
     "practice_modes": ["picker"],
     "grade_scheme": "gcse",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": true
+    "has_catalogue": true,
+    "tiers": ["Foundation", "Higher"],
+    "catalogue_note": "Official Pearson sample papers are available for both tiers. Listening requires a recording. Speaking is for partner or teacher practice."
   },
   {
     "subject_id": "EDX_GCSE_BUS_1BS0",
@@ -719,6 +815,44 @@
     "category_group": "stem",
     "practice_modes": ["timed_test","individual"],
     "grade_scheme": "gcse",
+    "has_written_exam": true,
+    "extra_hard": false,
+    "has_catalogue": true
+  },
+  {
+    "subject_id": "OCR_GCSE_SPORT_J829",
+    "level": "GCSE",
+    "subject": "Sport Studies (Cambridge National)",
+    "board": "OCR",
+    "spec_code": "J829",
+    "spec_notes": "Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework).",
+    "subject_category": "Applied / Vocational",
+    "sp_prefix": "OCR_CNSPST",
+    "id_stem": "OCR_J829",
+    "grade_scheme": "cnat",
+    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/sport-studies-level-1-2-j829/assessment/",
+    "catalogue_note": "OCR R184 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.",
+    "category_group": "applied",
+    "practice_modes": ["picker","timed_test"],
+    "has_written_exam": true,
+    "extra_hard": false,
+    "has_catalogue": true
+  },
+  {
+    "subject_id": "OCR_GCSE_SPORT_J828",
+    "level": "GCSE",
+    "subject": "Sport Science (Cambridge National)",
+    "board": "OCR",
+    "spec_code": "J828",
+    "spec_notes": "Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework).",
+    "subject_category": "Applied / Vocational",
+    "sp_prefix": "OCR_CNSPSC",
+    "id_stem": "OCR_J828",
+    "grade_scheme": "cnat",
+    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/sport-science-level-1-2-j828/assessment/",
+    "catalogue_note": "OCR R180 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.",
+    "category_group": "applied",
+    "practice_modes": ["picker","timed_test"],
     "has_written_exam": true,
     "extra_hard": false,
     "has_catalogue": true
