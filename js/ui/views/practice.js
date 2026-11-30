@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { requestAiMarking } from '../../data/ai-marking.js';
+import { requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=practice-test-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -488,6 +488,7 @@ export async function mount(element, context) {
   const inkConflictPreviews = new Map();
   const practiceAi = new Map();
   const practiceAiAccepted = new Map();
+  let practiceCatalogue;
   let practiceAiPrivacyAccount = null;
   let practiceAiApplyingPart = null;
   function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
@@ -766,7 +767,7 @@ export async function mount(element, context) {
   const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
   const aiEligiblePractice = (question) => {
-    if (timed() || state.mode !== 'individual') return false;
+    if (timed() || state.mode !== 'individual' || !api.cloudAccountId()) return false;
     const sourcePaper = bundle.papersById.get(question.paper_id);
     const codes = eligibleQualificationCodes(question, subject);
     const resolved = codes.length ? codes : eligibleQualificationCodes(sourcePaper, subject);
@@ -812,6 +813,10 @@ export async function mount(element, context) {
     if (!aiEligiblePractice(question)) return '';
     const key = practiceAiKey(cardId, partId);
     const value = practiceAiState(key, question, cardId, partId);
+    if (practiceCatalogue?.result) {
+      value.capability = practiceCatalogue.result.questions.has(value.questionId) ? 'available' : 'unavailable';
+      value.privacyUrl = practiceCatalogue.result.privacyUrl;
+    }
     if (value.capability === 'unavailable') return '';
     const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
     const hasAnswer = typed || handwritten;
@@ -867,31 +872,31 @@ export async function mount(element, context) {
   function invalidatePracticeAi(partId, message = '') {
     for (const [key, value] of practiceAi) {
       if (value.partId !== partId) continue;
+      const wasMarking = value.pending || value.suggestion || value.snapshot;
       value.token++;
       value.pending = false;
       value.suggestion = null;
       value.snapshot = null;
       value.transcription = null;
-      value.phase = message ? 'error' : 'ready';
-      value.message = message;
+      value.saveRetry = false;
+      value.phase = message && wasMarking ? 'error' : 'ready';
+      value.message = message && wasMarking ? message : '';
       refreshPracticeAi(key);
     }
   }
 
   async function refreshPracticeAiCapabilities() {
-    if (timed() || state.mode !== 'individual') return;
-    for (const [key, value] of practiceAi) {
-      const question = bundle.questionsById.get(value.questionId);
-      if (!question || !aiEligiblePractice(question) || !state.schemeQuestions.includes(value.cardId) || value.capability !== 'checking' || value.checking) continue;
-      value.checking = true;
-      requestAiMarking({ action: 'capability', questionId: value.questionId })
-        .then(result => {
-          value.capability = result.status === 'available' ? 'available' : 'unavailable';
-          value.privacyUrl = typeof result.privacyUrl === 'string' ? result.privacyUrl : '';
-        })
-        .catch(() => { value.capability = 'unavailable'; })
-        .finally(() => { value.checking = false; refreshPracticeAi(key); });
+    const accountId = api.cloudAccountId();
+    if (!accountId || timed() || state.mode !== 'individual' || practiceCatalogue || !element.querySelector('[data-ai-practice]')) return;
+    const catalogue = {};
+    practiceCatalogue = catalogue;
+    try {
+      catalogue.result = await requestAiMarkingCatalogue();
+    } catch {
+      catalogue.result = { questions: new Map() };
     }
+    if (!element.isConnected || api.cloudAccountId() !== accountId) return;
+    for (const panel of element.querySelectorAll('[data-ai-practice]')) refreshPracticeAi(panel.dataset.aiPractice);
   }
   const aiTextRevision = async (value) => {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
@@ -1560,9 +1565,9 @@ export async function mount(element, context) {
             ${goLine(qid)}
             <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
+            ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
-              ${aiControlsPractice(question, qid, question.question_id)}
               ${markFoot(qid, { saved: changing && current && !current.waiting ? `Saved ${current.marks_awarded}/${question.marks}` : '', canUndo })}
             </section>` : ''}
             <div class="row row--tight">
@@ -1644,7 +1649,8 @@ export async function mount(element, context) {
                 <div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
-                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}${aiControlsPractice(part, id, partId)}</section>` : ''}
+                  ${aiControlsPractice(part, id, partId)}
+                  ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>
               </div>
             </section>`;

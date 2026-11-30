@@ -8,6 +8,8 @@ import { calibrationFixtures, evidenceFixtures, resolveEvidence } from '../supab
 const expectedQualificationIds = new Map([
   ['EDX_9MA0_2018_JUNE_01_Q06_U01', '9MA0'],
   ['EDX_9MA0_2025_JUNE_01_Q01_U01', '9MA0'],
+  ['EDX_9MA0_2025_JUNE_32_Q01_U01', '9MA0'],
+  ['EDX_9MA0_2025_JUNE_32_Q04_U01', '9MA0'],
   ['EDX_9FM0_2025_JUNE_P1_Q01_U01', '9FM0'],
   ['EDX_9BN0_2025_JUNE_01_Q01_U01', '9BN0'],
   ['EDX_9PH0_2025_JUNE_01_Q11_U01', '9PH0'],
@@ -15,7 +17,7 @@ const expectedQualificationIds = new Map([
   ['OCR_H446_2025_JUNE_01_Q01_a', 'H446'],
 ]);
 
-test('evidence catalogue contains only the seven reviewed A-level seed parts', () => {
+test('evidence catalogue contains only reviewed A-level parts', () => {
   assert.equal(evidenceFixtures.length, expectedQualificationIds.size);
   for (const evidence of evidenceFixtures) {
     assert.equal(evidence.qualification.match(/\(([^)]+)\)$/)?.[1], expectedQualificationIds.get(evidence.questionId));

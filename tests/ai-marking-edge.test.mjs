@@ -87,6 +87,19 @@ function mockedEdge(options = {}) {
   return { send, calls, cache };
 }
 
+test('only authorised accounts get catalogue availability without sending an answer or reserving quota', async () => {
+  const enabled = mockedEdge();
+  const catalogue = await enabled.send({ action: 'catalogue' });
+  assert.equal(catalogue.status, 'available');
+  assert.deepEqual(catalogue.questions.find(({ id }) => id === 'EDX_9MA0_2025_JUNE_32_Q04_U01'), {
+    id: 'EDX_9MA0_2025_JUNE_32_Q04_U01', requiresAnswerImage: false,
+  });
+  assert.deepEqual(catalogue.questions.find(({ id }) => id === physics), { id: physics, requiresAnswerImage: true });
+  assert.deepEqual(enabled.calls.map(({ endpoint }) => endpoint), ['user', 'ai_marking_can_access']);
+  const denied = await mockedEdge({ access: false }).send({ action: 'catalogue' });
+  assert.deepEqual(denied, { code: 403, status: 'unavailable' });
+});
+
 test('signed-out, unconfirmed, unauthorized, unavailable and disabled requests never bill', async () => {
   const off = mockedEdge({ config: { PPP_AI_MARKING_ENABLED: 'false' } });
   assert.equal((await off.send({ action: 'score', ...snapshot })).status, 'unavailable');

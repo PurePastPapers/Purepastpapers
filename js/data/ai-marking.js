@@ -1,6 +1,5 @@
 // Explicit, authenticated requests to the server-side AI marking function.
-// This module deliberately has no automatic marking behavior; callers invoke it only
-// after a student chooses an AI action in a review surface.
+// Only capability checks run without a student's explicit marking action.
 import { getClient } from './adapters/supabase-adapter.js';
 
 const FUNCTION_NAME = 'ai-marking';
@@ -10,6 +9,7 @@ const MAX_IMAGE_PIXELS = 4_000_000;
 
 function validateRequest(payload) {
   if (!payload || typeof payload !== 'object') throw new TypeError('Invalid marking request.');
+  if (payload.action === 'catalogue') return { action: 'catalogue' };
   if (!['capability', 'transcribe', 'score'].includes(payload.action)) throw new TypeError('Invalid marking action.');
   if (typeof payload.questionId !== 'string' || !payload.questionId) throw new TypeError('Question is unavailable.');
   if (payload.action !== 'capability') {
@@ -37,10 +37,23 @@ export async function requestAiMarking(payload) {
   const client = await getClient();
   const { data, error } = await client.functions.invoke(FUNCTION_NAME, { body });
   // The server returns logical states as JSON, even when the HTTP status is an error.
-  // Supabase may surface those responses as both `data` and `error`; preserve the state.
   if (data && typeof data === 'object' && typeof data.status === 'string') return data;
+  if (typeof error?.context?.json === 'function') {
+    const result = await error.context.json().catch(() => null);
+    if (typeof result?.status === 'string') return result;
+  }
   if (error) throw new Error(error.message || 'AI marking is unavailable right now.');
   throw new Error('AI marking is unavailable right now.');
+}
+
+export async function requestAiMarkingCatalogue() {
+  const result = await requestAiMarking({ action: 'catalogue' });
+  if (result.status === 'failed') throw new Error('Could not check AI marking availability.');
+  return {
+    privacyUrl: result.privacyUrl || '',
+    questions: new Map(result.status === 'available' && Array.isArray(result.questions)
+      ? result.questions.map(({ id, requiresAnswerImage }) => [id, { requiresAnswerImage }]) : []),
+  };
 }
 
 export const aiMarkingLimits = Object.freeze({ maxAnswerChars: MAX_ANSWER_CHARS, maxImageBytes: MAX_IMAGE_BYTES, maxImagePixels: MAX_IMAGE_PIXELS });
