@@ -31,7 +31,7 @@ function mockedEdge(options = {}) {
   const pending = new Set();
   const providerResponses = [...(options.providerResponses || [])];
   const access = options.access ?? true;
-  const handler = createMarkingHandler(name => options.config?.[name] ?? config[name], async (url, request) => {
+  const handler = createMarkingHandler(name => Object.hasOwn(options.config ?? {}, name) ? options.config[name] : config[name], async (url, request) => {
     const parsed = new URL(url);
     const endpoint = parsed.pathname.split('/').at(-1);
     const body = request.body ? JSON.parse(request.body) : null;
@@ -43,6 +43,10 @@ function mockedEdge(options = {}) {
     if (endpoint === 'ai_marking_can_access') {
       assert.deepEqual(body, { p_user_id: userId, p_session_id: sessionId, p_email: 'synthetic@reachfree.co.uk' });
       return Response.json(access);
+    }
+    if (endpoint === 'ai_marking_tester_enabled') {
+      assert.deepEqual(body, { p_user_id: userId, p_email: 'synthetic@reachfree.co.uk' });
+      return Response.json(options.tester === true);
     }
     if (endpoint === 'ai_marking_cached') return Response.json(cache.get(body.p_key) || null);
     if (endpoint === 'ai_marking_reserve') {
@@ -175,4 +179,16 @@ test('rubric validation abstains on impossible totals, wrong refs and unsupporte
   assert.equal(validateMark(mark(point('P2', 1, '(4, -4)')), evidence, '(4, -4)', false).status, 'abstained');
   assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(9, 0)', false).status, 'abstained');
   assert.equal(validateMark(mark(point('B1', 1, '(4, -4)')), evidence, '(4, -4)', false).marks, 1);
+});
+
+test('database pilot requires a listed tester and keeps the switch off for other accounts', async () => {
+  const config = { PPP_AI_MARKING_ENABLED: undefined, PPP_AI_MARKING_PRIVACY_URL: undefined };
+  const denied = mockedEdge({ config });
+  assert.equal((await denied.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).status, 'unavailable');
+  assert.deepEqual(denied.calls.map(call => call.endpoint), ['user', 'ai_marking_can_access', 'ai_marking_tester_enabled']);
+  const accepted = mockedEdge({ config, tester: true, providerResponses: [mark(point('B1', 1, '(4, -4)'))] });
+  const capability = await accepted.send({ action: 'capability', ...snapshot });
+  assert.equal(capability.privacyUrl, 'https://purepastpapers.com/privacy/ai-marking/');
+  assert.equal(accepted.calls.some(call => call.endpoint === 'responses'), false);
+  assert.equal((await accepted.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).marks, 1);
 });

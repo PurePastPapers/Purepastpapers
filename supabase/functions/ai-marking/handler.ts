@@ -2,6 +2,8 @@ import { resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, UNCLEAR, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
+const pilotNotice = 'https://purepastpapers.com/privacy/ai-marking/';
+
 const origins = new Set([
   'https://purepastpapers.com',
   'https://www.purepastpapers.com',
@@ -53,8 +55,9 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
     if (request.method !== 'POST') return reply(unavailable, 405);
 
     const apiKey = env('PPP_AI_MARKING_OPENAI_API_KEY');
-    const privacyUrl = configuredPrivacyURL(env('PPP_AI_MARKING_PRIVACY_URL'));
-    if (env('PPP_AI_MARKING_ENABLED') !== 'true' || !apiKey || !privacyUrl) return reply(unavailable);
+    const enabled = env('PPP_AI_MARKING_ENABLED');
+    const configuredNotice = configuredPrivacyURL(env('PPP_AI_MARKING_PRIVACY_URL'));
+    if (!apiKey || (enabled !== undefined && (enabled !== 'true' || !configuredNotice))) return reply(unavailable);
 
     const authorization = request.headers.get('Authorization');
     if (!authorization?.startsWith('Bearer ')) return reply(unavailable, 401);
@@ -86,6 +89,13 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
       const identity = { p_user_id: user.id, p_session_id: sessionId, p_email: email };
       if (await rpc<boolean>('ai_marking_can_access', identity) !== true) return reply(unavailable, 403);
+      let privacyUrl = configuredNotice;
+      if (enabled === undefined) {
+        if (await rpc<boolean>('ai_marking_tester_enabled', { p_user_id: user.id, p_email: email }) !== true) {
+          return reply(unavailable);
+        }
+        privacyUrl = pilotNotice;
+      }
 
       let input: Record<string, unknown>;
       try {
