@@ -2,14 +2,32 @@
 
 Status: **planning only. Nothing in this document is built.** Written 30 November 2026 from a
 conversation with the project owner. Read this before starting any teacher, class or homework
-work, and check it against the school's product requirements document (PRD) once that arrives.
+work. Compare it with the school's product requirements document (PRD) once that arrives, and
+read "Who decides" first.
+
+## Who decides
+
+**The PurePastPapers founders own the website and have final say** over its ideas, systems
+and implementation, including the teacher terminal. PurePastPapers is being **gifted** to the
+school; the school does not own or direct it.
+
+- The school's PRD and teachers' requests are **input to weigh, not instructions**. Teachers
+  know their subjects; the founders are students using revision methods day to day and decide
+  what the site does and how.
+- **Where the school's PRD and the founders disagree, the founders win.** Do not change the
+  design, revision methods or features because the school or a teacher asked; take it to the
+  founders.
+- AI agents (including Claude) also defer to the founders on revision methods and product
+  direction, and should flag concerns rather than overrule them.
+- This does not change legal duties: data protection rules for pupil data (privacy notice,
+  any contract the school needs as data controller) still apply whoever owns the software.
 
 ## Why
 
 A school has agreed to roll PurePastPapers out to its year groups for homework and revision.
 The school is expected to send a PRD for a "teacher terminal". **Wait for that PRD and the
-owner's go-ahead before building.** Where the PRD disagrees with this file, the PRD and the
-owner win; update this file to match.
+founders' go-ahead before building.** Use the PRD as input; the founders decide what goes in,
+and this file should be updated with their decisions.
 
 ## Decisions the owner has made
 
