@@ -59,7 +59,8 @@ async function mockAccount(page) {
               window.aiFixtureCalls.push(body);
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
-                questions: ['${speed}', '${vector}'].map(id => ({ id, requiresAnswerImage: false })),
+                qualifications: ['9MA0'],
+                questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
               if (paying) throw Error('AI requests overlapped');
               paying = true;

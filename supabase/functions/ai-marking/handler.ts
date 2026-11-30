@@ -1,3 +1,4 @@
+import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, UNCLEAR, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
@@ -107,13 +108,14 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
       const { action, questionId, partId = null, attemptId, revision } = input;
       if (action === 'catalogue') return reply({
-        status: 'available', privacyUrl,
+        status: 'available', privacyUrl, qualifications: officialQualifications,
         questions: evidenceFixtures.map(({ questionId: id, requiresAnswerImage }) => ({ id, requiresAnswerImage })),
       });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||
           (partId !== null && (typeof partId !== 'string' || !identifier.test(partId))) ||
           (action !== 'capability' && action !== 'score' && action !== 'transcribe')) return reply(unavailable, 400);
-      const evidence = resolveEvidence(questionId, partId);
+      const reviewed = resolveEvidence(questionId, null);
+      const evidence = reviewed ? resolveEvidence(questionId, partId) : await resolveOfficialQuestion(questionId, partId, fetcher);
       if (!evidence) return reply(unavailable);
       if (action === 'capability') return reply({ status: 'available', privacyUrl });
       if (typeof attemptId !== 'string' || !identifier.test(attemptId) ||
@@ -129,8 +131,12 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
 
       const crypt = await cacheCrypto(apiKey);
-      const rubricRevision = await crypt.key([evidence.revision, evidence.question, evidence.rules, evidence.points, evidence.requiresAnswerImage]);
-      const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, PROMPT_VERSION];
+      const official = 'references' in evidence ? evidence : null;
+      const rubricRevision = await crypt.key('points' in evidence
+        ? [evidence.revision, evidence.question, evidence.rules, evidence.points, evidence.requiresAnswerImage]
+        : [evidence]);
+
+      const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, official ? PROMPT_VERSION : '1'];
       const transcriptionId = image ? await crypt.key([...snapshot, 'transcribe', image.dataUrl]) : '';
       if (action === 'score' && image) {
         if (typeof input.transcriptionId !== 'string' || !requestKey.test(input.transcriptionId) ||
@@ -152,9 +158,10 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (reservation.status !== 'ready' || !reservation.claim || !uuid.test(reservation.claim)) return reply(unavailable, 503);
 
       const start = performance.now();
+      const officialImages = official && action === 'score' ? await loadOfficialImages(official, fetcher).catch(() => null) : undefined;
       const { result, usage } = await askLuna({
-        apiKey, action, evidence, answer, transcriptionId, fetcher,
-        image: (action === 'transcribe' || evidence.requiresAnswerImage) ? image?.dataUrl : undefined,
+        apiKey, action, evidence, answer, transcriptionId, fetcher, officialImages: officialImages || undefined,
+        image: (action === 'transcribe' || evidence.requiresAnswerImage || official) ? image?.dataUrl : undefined,
       });
       const elapsedMs = Math.round(performance.now() - start);
       const recorded = await rpc<boolean>('ai_marking_complete', {

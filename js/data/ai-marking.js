@@ -51,9 +51,21 @@ export async function requestAiMarkingCatalogue() {
   if (result.status === 'failed') throw new Error('Could not check AI marking availability.');
   return {
     privacyUrl: result.privacyUrl || '',
+    qualifications: new Set(result.status === 'available' && Array.isArray(result.qualifications) ? result.qualifications : []),
     questions: new Map(result.status === 'available' && Array.isArray(result.questions)
       ? result.questions.map(({ id, requiresAnswerImage }) => [id, { requiresAnswerImage }]) : []),
   };
 }
 
 export const aiMarkingLimits = Object.freeze({ maxAnswerChars: MAX_ANSWER_CHARS, maxImageBytes: MAX_IMAGE_BYTES, maxImagePixels: MAX_IMAGE_PIXELS });
+
+/** Availability advertised by the server. It independently resolves the official evidence on submission. */
+export function aiMarkingCoverage(catalogue, question) {
+  if (!catalogue) return null;
+  const specific = catalogue.questions.get(question.question_id);
+  if (specific) return specific;
+  if (catalogue.qualifications?.has(question.qualification_code) &&
+      question.source_type === 'real_past_paper' && question.provenance?.review_status === 'model_reviewed' &&
+      question.content?.question_image_url && question.content?.mark_scheme_image_url) return { requiresAnswerImage: false };
+  return null;
+}
