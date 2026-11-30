@@ -6,6 +6,10 @@ export const PROMPT_VERSION = '2';
 export const ANSWER_LIMIT = 6000;
 export const UNCLEAR = '⟦?⟧';
 
+export function scoreReasoningEffort(maxMarks: number) {
+  return maxMarks >= 6 ? 'medium' : 'low';
+}
+
 type Point = { id: string; awarded: number; feedback: string };
 export type Mark = { status: 'marked'; marks: number; maxMarks: number; points: Point[] };
 export type Transcription = { status: 'transcribed'; transcript: string; uncertainties: string[]; transcriptionId: string };
@@ -199,7 +203,7 @@ export async function askLuna(options: {
       body: JSON.stringify({
         model: MODEL,
         store: false,
-        reasoning: { effort: 'low' },
+        reasoning: { effort: scoring ? scoreReasoningEffort(evidence.maxMarks) : 'low' },
         max_output_tokens: 1800,
         instructions,
         input: [{ role: 'user', content }],

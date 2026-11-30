@@ -258,3 +258,32 @@ test('the reported AS Statistics part marks typed and handwritten answers agains
   assert.equal(modelCalls[2].body.input[0].content.at(-2).text, 'Student answer image');
   assert.match(modelCalls[2].body.input[0].content.at(-1).image_url, /^data:image\/jpeg;base64,/);
 });
+
+
+test('scoring uses medium reasoning from six marks while handwriting transcription uses low', async () => {
+  const paper = 'EDX_9MA0_2025_JUNE_32';
+  const answerText = 'I substituted the time into the velocity equation.';
+  const five = mockedEdge({
+    official: { label: 'Question 2, part (c)–(d)', maxMarks: 5 },
+    providerResponses: [mark(...Array.from({ length: 5 }, (_, i) => point(String(i + 1), 0)))],
+  });
+  const fiveRequest = { ...snapshot, questionId: paper + '_Q02_U03', action: 'score', answerText };
+  assert.equal((await five.send(fiveRequest)).status, 'marked');
+  assert.equal(five.calls.find(({ endpoint }) => endpoint === 'responses').body.reasoning.effort, 'low');
+
+  const sixMarkResponse = mark(...Array.from({ length: 6 }, (_, i) => point(String(i + 1), 0)));
+  const six = mockedEdge({
+    official: { label: 'Question 4, part (c)–(d)', maxMarks: 6 },
+    providerResponses: [sixMarkResponse, { status: 'transcribed', transcript: answerText, uncertainties: [] }, sixMarkResponse],
+  });
+  const sixRequest = { ...snapshot, questionId: paper + '_Q04_U02', action: 'score', answerText };
+  const typed = await six.send(sixRequest);
+  assert.equal(typed.maxMarks, 6);
+  assert.deepEqual(await six.send(sixRequest), typed);
+  const transcript = await six.send({ ...sixRequest, action: 'transcribe', image });
+  assert.equal(transcript.status, 'transcribed');
+  const handwritten = await six.send({ ...sixRequest, image, transcriptionId: transcript.transcriptionId });
+  assert.equal(handwritten.maxMarks, 6);
+  const efforts = six.calls.filter(({ endpoint }) => endpoint === 'responses').map(({ body }) => body.reasoning.effort);
+  assert.deepEqual(efforts, ['medium', 'low', 'medium']);
+});
