@@ -48,7 +48,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=board-waitlist-1') : import('./ui/views/landing.js?v=audit-fixes-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=site-feedback-1') : import('./ui/views/landing.js?v=audit-fixes-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
