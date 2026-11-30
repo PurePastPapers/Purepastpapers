@@ -13,6 +13,7 @@ import { practiceAvailability, testEntries, testPool } from '../engine/practice-
 import { textbookMasteryByNode } from '../engine/textbook-index.js';
 import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from '../engine/tiers.js';
 import { icon } from './icons.js';
+import { patternMark } from './patterns.js';
 import { SUBJECT_SWATCHES, scStyle, setSubjectColour, subjectColour, subjectSwatchId, targetGrade } from './subject-colours.js';
 import { fmtPercent, groupDot } from './ui.js';
 import { links, routeOf } from '../core/links.js';
@@ -82,6 +83,22 @@ export function practiceModes(bundle) {
   return practiceAvailability(bundle.subject, testEntries(pool, pool, bundle.questionsById));
 }
 
+/** Loaded eligibility, independent of learned-topic and saved Practice filters. */
+export function questionAvailability(bundle, tier = null) {
+  const eligible = (questions) => {
+    const pool = testPool(practicePool({ questions }), bundle.papersById);
+    return testEntries(pool, pool, bundle.questionsById);
+  };
+  const bank = eligible(bundle.unscopedQuestions || bundle.questions);
+  const scoped = eligible(questionsForTier(bundle.questions, tier, bundle.papersById));
+  return {
+    state: bundle.subject.has_written_exam === false ? 'no-written'
+      : !bank.length ? 'empty' : !scoped.length ? 'scope-empty' : 'populated',
+    entries: scoped,
+    modes: practiceAvailability(bundle.subject, scoped).modes,
+  };
+}
+
 /**
  * Learning counts for each tier of a tiered subject ('' = every tier), so the add/edit window
  * can show the right number for the tier picked. Null for an untiered subject.
@@ -146,6 +163,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
   const id = subject.subject_id;
   return html`<article class="card subject-card ${tilt ? `tilt-${tilt}` : ''}" style="${scStyle(subject)}" data-subject-card="${id}">
     <header class="subject-card__band">
+      ${patternMark(subject)}
       <h3><a href="${links.subject(id)}">${subject.level === 'GCSE' ? 'GCSE ' : ''}${subject.subject}</a></h3>
       <button type="button" class="cdot" data-colour-for="${id}" aria-label="Change the colour for ${subject.subject}" aria-haspopup="dialog"></button>
     </header>
@@ -159,7 +177,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
             ${actions
               ? html`<footer class="subject-card__actions">
                   <a class="btn btn--sm" href="${links.papers(id)}">Papers</a>
-                  <a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>
+                  ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id })}">Practice</a>` : html`<a class="btn btn--sm" href="${links.subject(id)}">Questions coming soon</a>`}
                   <a class="btn btn--sm" href="${links.subject(id)}">Topics</a>
                   <a class="btn btn--sm" href="${links.flashcards({ subject: id })}">Flashcards</a>
                 </footer>`
@@ -171,6 +189,10 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
 
 /** Target grade box with the last paper's grade judged against it. */
 export function targetLine(subject, progress) {
+  if (subject.grade_policy === 'raw_marks_only') return html`<div class="target">
+    <span class="target__grade" title="Raw marks">Marks</span>
+    <span><span class="target__label">Score tracking</span>Paper results use raw marks until official grade boundaries are available.</span>
+  </div>`;
   const target = targetGrade(subject);
   const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id }).find((attempt) => attempt.grade);
   const band = last && target ? targetBand(last.grade, target, subject.grade_scheme) : null;
@@ -190,6 +212,7 @@ export function manageCard(bundle, summary, progress, { tilt = 0 } = {}) {
   const id = subject.subject_id;
   return html`<article class="card subject-card ${tilt ? `tilt-${tilt}` : ''}" style="${scStyle(subject)}" data-subject-card="${id}">
     <header class="subject-card__band">
+      ${patternMark(subject)}
       <h3><a href="${links.subject(id)}">${subject.level === 'GCSE' ? 'GCSE ' : ''}${subject.subject}</a></h3>
       <button type="button" class="cdot" data-colour-for="${id}" aria-label="Change the colour for ${subject.subject}" aria-haspopup="dialog"></button>
     </header>
@@ -203,7 +226,7 @@ export function manageCard(bundle, summary, progress, { tilt = 0 } = {}) {
         : html`<p class="small muted">${subject.no_written_exam}</p>`}
       <footer class="row row--tight">
         ${subject.has_written_exam ? html`<a class="btn btn--sm btn--primary" href="${links.subject(id)}">Topics learned</a>` : ''}
-        ${subject.has_written_exam ? html`<a class="btn btn--sm" href="${links.practice({ subject: id, mode: 'individual' })}">Browse questions</a>` : ''}
+        ${questionAvailability(bundle, summary.tier).modes.length ? html`<a class="btn btn--sm" href="${links.practice({ subject: id, mode: 'individual' })}">Browse questions</a>` : subject.has_written_exam ? html`<a class="btn btn--sm" href="${links.subject(id)}">Question availability</a>` : ''}
         <button type="button" class="btn btn--sm" data-edit="${id}">Edit</button>
         <button type="button" class="linkbtn small subject-card__remove" data-unenrol="${id}">Remove</button>
       </footer>

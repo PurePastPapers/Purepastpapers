@@ -32,7 +32,7 @@
     "sp_prefix": "EDX_FMATH",
     "id_stem": "EDX_9FM0",
     "extra_hard": true,
-    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
+    "official_url": "https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/further-mathematics-2017.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
     "category_group": "stem",
     "practice_modes": ["timed_test","individual"],
     "grade_scheme": "alevel",
@@ -356,37 +356,85 @@
     "subject": "Applied Business",
     "board": "OCR",
     "spec_code": "Cambridge Technical",
-    "spec_notes": "Cambridge Technical Extended Certificate",
+    "spec_notes": "Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business.",
     "subject_category": "Applied / Vocational",
     "sp_prefix": "OCR_L3BUS",
     "id_stem": "OCR_CTECBUS",
     "official_url": "https://www.ocr.org.uk/qualifications/cambridge-technicals/business/assessment/",
-    "catalogue_note": "Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.",
+    "catalogue_note": "OCR past papers from January 2021 to June 2025 for Units 1 and 2 (January and June series; earlier series are not public). Unit 3 Business decisions is optional and not sat at the school.",
     "category_group": "applied",
     "practice_modes": ["picker","timed_test"],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true
   },
   {
     "subject_id": "OCR_L3_IT_AAQ",
     "level": "Level 3",
-    "subject": "Information Technology",
+    "subject": "IT: Data Analytics",
     "board": "OCR",
-    "spec_code": "Cambridge Advanced National",
-    "spec_notes": "Cambridge Advanced National (F200, F201, etc.)",
+    "spec_code": "H119",
+    "spec_notes": "Cambridge Advanced National Extended Certificate (H119) and Certificate (H019).",
     "subject_category": "Applied / STEM",
     "sp_prefix": "OCR_L3IT",
     "id_stem": "OCR_AAQIT",
-    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/",
-    "catalogue_note": "New qualification (first teaching September 2025): only sample assessment materials exist so far.",
+    "official_url": "https://www.ocr.org.uk/qualifications/alternative-academic-qualifications/it-data-analytics-level-3-h019-h119/assessment/",
+    "catalogue_note": "Official OCR specimens. F200 is shared by H019 and H119. F201 is part of H119 only. The Reach Free School prospectus lists Pearson V Level Digital Systems and Data as a separate qualification.",
     "category_group": "applied",
-    "practice_modes": ["timed_test","individual"],
+    "practice_modes": [
+      "timed_test",
+      "individual"
+    ],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true,
+    "grade_policy": "raw_marks_only",
+    "qualifications": [
+      {
+        "code": "H119",
+        "label": "H119 Extended Certificate",
+        "level": "Level 3",
+        "is_as": false
+      },
+      {
+        "code": "H019",
+        "label": "H019 Certificate",
+        "level": "Level 3",
+        "is_as": false
+      }
+    ],
+    "assessment_references": [
+      {
+        "label": "F202 Spreadsheet data modelling (mandatory NEA · H019 and H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721270-spreadsheet-data-modelling.zip"
+      },
+      {
+        "label": "F203 Relational database design (optional NEA · H119 · PDF)",
+        "url": "https://www.ocr.org.uk/Images/697753-relational-database-design.pdf"
+      },
+      {
+        "label": "F204 Data and the Internet of Everything (optional NEA · H119 · PDF)",
+        "url": "https://www.ocr.org.uk/Images/697759-data-and-the-internet-of-everything-ioe-.pdf"
+      },
+      {
+        "label": "F205 Data visualisation (optional NEA · H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721271-data-visualisation.zip"
+      },
+      {
+        "label": "F206 Data and digital marketing (optional NEA · H119 · ZIP)",
+        "url": "https://www.ocr.org.uk/Images/721970-data-and-digital-marketing.zip"
+      },
+      {
+        "label": "F200 annotated teacher specimen (PDF)",
+        "url": "https://www.ocr.org.uk/Images/722886-fundamentals-of-data-analytics-annotated-.pdf"
+      },
+      {
+        "label": "F201 annotated teacher specimen (PDF)",
+        "url": "https://www.ocr.org.uk/Images/722887-big-data-and-machine-learning-annotated-.pdf"
+      }
+    ]
   },
   {
     "subject_id": "OCR_L3_SPORT_CTEC",
@@ -394,37 +442,77 @@
     "subject": "Sport",
     "board": "OCR",
     "spec_code": "Cambridge Technical",
-    "spec_notes": "Cambridge Technical Extended Certificate",
+    "spec_notes": "Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.",
     "subject_category": "Applied / Vocational",
     "sp_prefix": "OCR_L3SPORT",
     "id_stem": "OCR_CTECSPORT",
     "official_url": "https://www.ocr.org.uk/qualifications/cambridge-technicals/sport-and-physical-activity/assessment/",
-    "catalogue_note": "Examined units are sat in January and June series. The catalogue for this qualification has not been generated yet — use the OCR page.",
+    "catalogue_note": "OCR past papers from January 2021 to June 2025 for Units 1 and 3 (January and June series; earlier series are not public).",
     "category_group": "applied",
     "practice_modes": ["picker","timed_test"],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true
   },
   {
     "subject_id": "OCR_L3_APPSCI_AAQ",
     "level": "Level 3",
     "subject": "Applied Science",
     "board": "OCR",
-    "spec_code": "Cambridge Advanced National",
-    "spec_notes": "Cambridge Advanced National (F180, F181, etc.)",
+    "spec_code": "H151",
+    "spec_notes": "Cambridge Advanced National Extended Certificate: F180, F181, F182; school options F183 and F185.",
     "subject_category": "Applied / STEM",
     "sp_prefix": "OCR_L3SCI",
     "id_stem": "OCR_AAQSCI",
-    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/",
-    "catalogue_note": "New qualification (first teaching September 2025): only sample assessment materials exist so far.",
+    "official_url": "https://www.ocr.org.uk/qualifications/alternative-academic-qualifications/applied-science-level-3-h051-h151/assessment/",
+    "catalogue_note": "Official F180 and F181 samples. Public source restrictions leave some questions unavailable; coverage is shown on each paper. NEA assignments are reference resources, not scored practice. No matching public live papers were found on 25 November 2026.",
     "category_group": "applied",
-    "practice_modes": ["timed_test","individual"],
+    "practice_modes": [
+      "timed_test",
+      "individual"
+    ],
     "grade_scheme": "level3",
     "has_written_exam": true,
     "extra_hard": false,
-    "has_catalogue": false
+    "has_catalogue": true,
+    "grade_policy": "raw_marks_only",
+    "qualifications": [
+      {
+        "code": "H151",
+        "label": "Level 3",
+        "is_as": false
+      }
+    ],
+    "qualification_structure": {
+      "school_route": {
+        "qualification_code": "H151",
+        "mandatory_external_units": [
+          "F180",
+          "F181"
+        ],
+        "mandatory_nea_units": [
+          "F182"
+        ],
+        "selected_nea_options": [
+          "F183",
+          "F185"
+        ]
+      },
+      "other_nea_options": [
+        "F184",
+        "F186"
+      ],
+      "shared_certificate": {
+        "qualification_code": "H051",
+        "mandatory_units": [
+          "F180",
+          "F182"
+        ],
+        "note": "F180 is shared; F181 is not part of H051."
+      },
+      "grading_note": "Practice records raw marks only. Official unit outcomes require the correct series-specific raw-mark-to-UMS conversion and qualification aggregation."
+    }
   },
   {
     "subject_id": "EDX_GCSE_MATH_1MA1",
@@ -562,6 +650,7 @@
     "category_group": "humanities",
     "practice_modes": ["picker"],
     "grade_scheme": "gcse",
+    "grade_policy": "raw_marks_only",
     "has_written_exam": true,
     "extra_hard": false,
     "has_catalogue": true
@@ -655,7 +744,8 @@
     "has_written_exam": true,
     "extra_hard": false,
     "has_catalogue": true,
-    "catalogue_note": "New specification (first exams June 2026): the papers will be added once Pearson publishes them. Sample assessments are on the Pearson page."
+    "tiers": ["Foundation", "Higher"],
+    "catalogue_note": "Official Pearson sample papers are available for both tiers. Listening requires a recording. Speaking is for partner or teacher practice."
   },
   {
     "subject_id": "EDX_GCSE_BUS_1BS0",
@@ -725,6 +815,44 @@
     "category_group": "stem",
     "practice_modes": ["timed_test","individual"],
     "grade_scheme": "gcse",
+    "has_written_exam": true,
+    "extra_hard": false,
+    "has_catalogue": true
+  },
+  {
+    "subject_id": "OCR_GCSE_SPORT_J829",
+    "level": "GCSE",
+    "subject": "Sport Studies (Cambridge National)",
+    "board": "OCR",
+    "spec_code": "J829",
+    "spec_notes": "Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework).",
+    "subject_category": "Applied / Vocational",
+    "sp_prefix": "OCR_CNSPST",
+    "id_stem": "OCR_J829",
+    "grade_scheme": "cnat",
+    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/sport-studies-level-1-2-j829/assessment/",
+    "catalogue_note": "OCR R184 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.",
+    "category_group": "applied",
+    "practice_modes": ["picker","timed_test"],
+    "has_written_exam": true,
+    "extra_hard": false,
+    "has_catalogue": true
+  },
+  {
+    "subject_id": "OCR_GCSE_SPORT_J828",
+    "level": "GCSE",
+    "subject": "Sport Science (Cambridge National)",
+    "board": "OCR",
+    "spec_code": "J828",
+    "spec_notes": "Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework).",
+    "subject_category": "Applied / Vocational",
+    "sp_prefix": "OCR_CNSPSC",
+    "id_stem": "OCR_J828",
+    "grade_scheme": "cnat",
+    "official_url": "https://www.ocr.org.uk/qualifications/cambridge-nationals/sport-science-level-1-2-j828/assessment/",
+    "catalogue_note": "OCR R180 papers from January 2024 (first exams of the 2022 specification) to May 2025, plus the official sample paper.",
+    "category_group": "applied",
+    "practice_modes": ["picker","timed_test"],
     "has_written_exam": true,
     "extra_hard": false,
     "has_catalogue": true

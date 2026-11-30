@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareTestPdf } from '../js/engine/test-pdf-content.js';
-import { createQuestionPdf, createMarkSchemePdf, createCombinedPdf } from '../js/engine/test-pdf-render.js';
+import { answerLineCount, createQuestionPdf, createMarkSchemePdf, createCombinedPdf } from '../js/engine/test-pdf-render.js';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* browser dependency is optional in CI */ }
@@ -137,8 +137,26 @@ test('explicit answer blocks keep separate spaces for linked scored parts', asyn
     ],
   }] });
   const source = new TextDecoder().decode(await pdf.arrayBuffer());
-  const rules = source.match(/\d+(?:\.\d+)? \d+(?:\.\d+)? m [\d.]+ [\d.]+ l S/g) || [];
-  assert.equal(rules.length, 5); // one cover separator and two answer lines per part
+  // Answer lines are drawn in the light rule grey; they scale with marks (2 for 1 mark, 4 for 2).
+  const answerLines = source.match(/0\.74 0\.74 0\.74 RG 0\.6 w\s+[\d.]+ [\d.]+ m [\d.]+ [\d.]+ l S/g) || [];
+  assert.equal(answerLines.length, answerLineCount(1) + answerLineCount(2));
+  assert.equal(answerLines.length, 6);
+  assert.match(extractHexText(new TextEncoder().encode(source)), /\(1 mark\)[\s\S]*\(2 marks\)/);
+});
+
+test('answer lines grow with the marks available', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 12].map(answerLineCount), [2, 4, 5, 7, 8, 10, 20]);
+  assert.equal(answerLineCount(40), 45);
+});
+
+test('every page carries the logo and page number in its footer', async () => {
+  const pdf = await createQuestionPdf({ title: 'Footer test', groups: Array.from({ length: 12 }, (_, index) => group(String(index + 1), 'Item', 6)) });
+  const source = new TextDecoder().decode(await pdf.arrayBuffer());
+  const pages = Number(/\/Count (\d+)/.exec(source)[1]);
+  assert.ok(pages > 1);
+  assert.equal((source.match(/ f\* Q/g) || []).length, pages + 1); // footer mark on each page, plus the cover lockup
+  const text = extractHexText(new TextEncoder().encode(source));
+  assert.match(text, new RegExp(`Page ${pages} of ${pages}`));
 });
 
 test('export cancellation rejects with AbortError', async () => {
@@ -181,7 +199,7 @@ test('browser converts source images and renders sanitized HTML in page and modu
     await new Promise((resolve) => server.close(resolve));
   });
   const executablePath = existsSync('/tmp/chromium') ? '/tmp/chromium' : existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined;
-  browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox', '--single-process', '--no-zygote'] });
+  browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   const result = await page.evaluate(async () => {
@@ -201,12 +219,13 @@ test('browser converts source images and renders sanitized HTML in page and modu
       ],
     }] });
     const main = new Uint8Array(await pdf.arrayBuffer());
-    canvas.width = 100;
-    canvas.height = 420;
+    // Tall enough to force a split across pages (a 100x420 crop now fits on one page).
+    canvas.width = 1000;
+    canvas.height = 4200;
     context.fillStyle = '#fff';
-    context.fillRect(0, 0, 100, 420);
+    context.fillRect(0, 0, 1000, 4200);
     context.fillStyle = '#111';
-    for (let row = 20; row < 420; row += 12) context.fillRect(8, row, 80, 3);
+    for (let row = 20; row < 4200; row += 12) context.fillRect(80, row, 800, 3);
     const tallImage = new Uint8Array(await (await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))).arrayBuffer());
     const tall = await createQuestionPdf({ title: 'Long crop', compact: true, groups: [{
       localNumber: '1', blocks: [{ type: 'image', data: tallImage, mimeType: 'image/png', alt: 'Long source crop' }],
@@ -280,7 +299,10 @@ test('browser converts source images and renders sanitized HTML in page and modu
   assert.match(result.mainText, /\(1\)\/\(2\)/);
   assert.match(result.workerText, /a\^\(3\)/);
   assert.ok((result.tall.match(/\/Subtype \/Image/g) || []).length > 2);
-  assert.match(result.tall, /q 499\.28 0 0/);
+  // The long crop is split into several full-width slices, one after another.
+  const slices = [...result.tall.matchAll(/q ([\d.]+) 0 0 ([\d.]+) [\d.]+ [\d.]+ cm/g)].map((match) => Number(match[1]));
+  assert.ok(slices.length >= 3, `expected the tall crop in 3+ slices, got ${slices.length}`);
+  assert.ok(slices.every((width) => width === slices[0] && width > 480), `slices should share the full content width: ${slices}`);
   assert.match(result.tallText, /Long source crop \(continued\)/);
   assert.deepEqual(realCases.map(item => item.parts), [['Q03_U01', 'Q03_U02'], ['Q04_U02'], ['Q05_U03'], ['Q06_U02', 'Q06_U03'], ['Q02_U01', 'Q02_U02']]);
   assert.equal(realCases[0].marks, 3);

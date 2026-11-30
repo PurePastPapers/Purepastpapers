@@ -50,6 +50,57 @@ test('timed sessions never invent zero marks; manual paper totals remain support
   assert.equal(api.getProgress().paper_attempts.length, 1);
 });
 
+test('an accepted individual suggestion uses its existing attempt and remains editable', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  const attemptId = 'synthetic-accepted-attempt';
+  await api.saveQuestionMark(q, 0, { attemptId, markedBy: 'ai-suggested', answer: 'synthetic work' });
+  await api.saveQuestionMark(q, 0, { attemptId, markedBy: 'ai-suggested', answer: 'synthetic work' });
+  assert.equal(api.getProgress().question_attempts.length, 1);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  await api.changeQuestionMark(attemptId, 4);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'self');
+  await api.undoQuestionMark(q.question_id, { attemptId });
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  assert.equal(api.getProgress().question_attempts[0].marks_awarded, 0);
+});
+
+test('an accepted AI zero keeps its provenance and is recorded once on Finish', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  await api.signUp({ email: 'ai-mark@example.test', password: 'password123', displayName: 'Marks' });
+  const session = createSession({ kind: 'custom_test', subject_id: 's', title: 'Test', question_ids: ['q1', 'q2'] });
+  const second = { ...q, question_id: 'q2' };
+  session.marks.q1 = 0;
+  session.mark_provenance = { q1: 'ai-suggested' };
+  await api.saveSession(session);
+  await api.init();
+  const reopened = api.getSession(session.session_id);
+  const context = { questions: [q, second], subject: {} };
+  await Promise.all([finishSession(reopened, context), finishSession(reopened, context)]);
+  assert.equal(api.getProgress().question_attempts.length, 1);
+  assert.equal(api.getProgress().question_attempts[0].marks_awarded, 0);
+  assert.equal(api.getProgress().question_attempts[0].marked_by, 'ai-suggested');
+  assert.equal(reopened.result.questions_unmarked, 1);
+});
+
+test('raw-mark qualifications keep session results as marks and percentages without generic grades', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  const question = { ...q, question_id: 'h151-q1' };
+  const session = createSession({ kind: 'full_paper', subject_id: 'OCR_L3_APPSCI_AAQ', title: 'F180 Sample', question_ids: [question.question_id] });
+  session.marks[question.question_id] = 5;
+  const result = await finishSession(session, {
+    questions: [question],
+    subject: { grade_scheme: 'level3', grade_policy: 'raw_marks_only' },
+    paper: { total_marks: 5 },
+  });
+  assert.equal(result.marks_awarded, 5);
+  assert.equal(result.percentage, 100);
+  assert.equal(result.grade, null);
+  assert.equal(api.getProgress().paper_attempts[0].grade, null);
+});
+
 test('concurrent and repeated saves record a completed result only once', async () => {
   globalThis.localStorage = makeStorage();
   await api.init();

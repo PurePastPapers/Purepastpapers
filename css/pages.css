@@ -344,6 +344,46 @@
   max-width: 100%;
   margin: 18px 0 30px;
 }
+/* The tabs share a row with "Test me on what I got wrong", which sits in the space on the right. */
+.hub-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin: 18px 0 30px;
+}
+.hub-tabs-row .hub-tabs {
+  margin: 0;
+}
+.hub-wrong-test {
+  margin-left: auto;
+  transform: rotate(-0.6deg);
+}
+.hub-wrong-test__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+:root[data-flat] .hub-wrong-test {
+  transform: none;
+}
+@media (max-width: 720px) {
+  .hub-tabs-row {
+    row-gap: 12px;
+  }
+  .hub-wrong-test {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
 .seg__opt {
   text-decoration: none;
   display: inline-flex;
@@ -933,6 +973,10 @@
   font-size: 34px;
   line-height: 1.1;
 }
+.gbtn { gap: 12px; }
+.gbtn:disabled { opacity: .7; cursor: progress; }
+.auth__or { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; color: var(--ink-2); font-size: 13px; }
+.auth__or::before, .auth__or::after { content: ''; flex: 1; border-top: 2px dashed var(--line-strong); }
 .auth__note {
   text-align: center;
   font-size: 19px;
@@ -982,6 +1026,10 @@
 .paper-layout > aside > .card,
 .paper-layout [data-attempts] > .card {
   padding: 30px 30px 28px;
+}
+.paper-layout .btn--block {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .paper-qs .section-title {
   align-items: baseline;
@@ -1110,6 +1158,12 @@
 @media (max-width: 900px) {
   .paper-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* A long rotated question list extends beyond the phone's page gutters. */
+  .paper-layout > .paper-qs {
+    transform: none;
   }
 }
 .paper-facts + .banner {
@@ -1909,6 +1963,9 @@
   font-size: 58px;
   line-height: 1;
 }
+.studio-lock__mark .ppp-mark {
+  width: 60px;
+}
 .studio-lock__title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -2344,3 +2401,21 @@ input[type='checkbox']:not([role='switch']):disabled {
     font-size: 15px;
   }
 }
+
+/* Custom test length out of range (practice builder). */
+.builder .field__error {
+  margin: 8px 0 0;
+  color: var(--crit-ink);
+  font-weight: 700;
+}
+
+/* Privacy policy agreement (js/ui/privacy-gate.js) */
+.privacy-tick { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 6px; font-size: 14px; line-height: 1.45; cursor: pointer; border-radius: 10px; padding: 8px 10px; border: 2px solid transparent; }
+.privacy-tick input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.privacy-tick--needed { border-color: var(--rule-red); background: rgba(200, 90, 80, 0.06); }
+.privacy-tick__hint { margin: 0 0 12px; }
+.modal.privacy-gate { width: min(560px, calc(100vw - 28px)); overflow: visible; }
+.modal.privacy-gate::backdrop { background: rgba(30, 22, 14, 0.6); backdrop-filter: blur(2px); }
+.privacy-gate__points { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
+.privacy-gate__points li { margin-bottom: 6px; }
+.privacy-gate .modal__foot { flex-wrap: wrap; gap: 10px; }

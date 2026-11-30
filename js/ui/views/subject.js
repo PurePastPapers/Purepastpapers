@@ -7,11 +7,13 @@ import * as api from '../../data/api.js';
 import { getBundle, getSubjects, specIndex } from '../../data/content-repository.js';
 import { gradesIn, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../../engine/analytics.js';
 import { countByNode, filterQuestions, foreignSpecPoints, unlockSuggestions } from '../../engine/filter-engine.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
+import { wireBoardWaitlist } from '../board-waitlist.js';
 import { icon } from '../icons.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
 import { textbookMasteryByNode } from '../../engine/textbook-index.js';
-import { attemptInSubject, practicePool, scopeBundle } from '../student.js';
+import { attemptInSubject, practicePool, questionAvailability, scopeBundle } from '../student.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { saveSubjectSettings, scStyle, targetGrade, tintPage } from '../subject-colours.js';
 import { addSubject, editSubject } from '../enrol.js';
@@ -43,6 +45,8 @@ export async function mount(element, context) {
   const needsTier = tiered && required && !viewTier;
   const tierSpec = specForTier(spec, viewTier);
   const pool = questionsForTier(practicePool(bundle), viewTier, bundle.papersById);
+  const availability = questionAvailability(bundle, viewTier);
+  const canPractise = availability.modes.length > 0;
   const questionCounts = countByNode(pool, specIndex);
   const foreign = foreignSpecPoints(pool, subjectId, specIndex); // spec points owned by other subjects
   // Module routes (Further Maths) list Core Pure plus chosen modules; tiers list one tier.
@@ -94,7 +98,7 @@ export async function mount(element, context) {
         title: subject.subject,
         sub: `${subject.level} · ${subject.board} ${subject.spec_code} · ${subject.spec_notes}`,
         actions: subject.has_written_exam
-          ? html`<a class="btn btn--primary" href="${findQuestions}">${icon('sliders')} Find questions</a>
+          ? html`${canPractise ? html`<a class="btn btn--primary" href="${findQuestions}">${icon('sliders')} Find questions</a>` : ''}
               <a class="btn" href="${links.papers(subjectId, undefined, linkedTier)}">Full past papers</a>
               <a class="btn btn--ghost" href="${subject.official_url}" target="_blank" rel="noopener">${subject.board} site ${icon('external', { size: 15 })}</a>`
           : '',
@@ -105,6 +109,7 @@ export async function mount(element, context) {
         ${moduleScopeBanner(bundle)}
         ${subject.board_note ? banner(subject.board_note, { type: 'warn' }) : ''}
         ${tierControl()}
+        ${availability.state !== 'populated' ? questionAvailabilityNotice(bundle, availability.state) : ''}
         ${subject.has_written_exam && needsTier
           ? html`<section class="card ruled tier-prompt" data-tier-prompt>
               <h2 class="card__title">Choose Foundation or Higher</h2>
@@ -122,12 +127,14 @@ export async function mount(element, context) {
                   </p>
                   ${topicOrganisationControl(organisation, {available: Boolean(textbooks), name: 'covered-organisation'})}
                   ${leaves.length ? html`<div data-tree></div>` : emptyState({ title: 'No specification tree yet', text: 'Topics for this subject have not been added.' })}
-                </details>` : html`<section class="card"><h2>Choose topics for practice</h2><p>You can select any topics without saving a learned-topic list.</p><a class="btn" href="${findQuestions}">Find questions</a></section>`}
+                </details>` : html`<section class="card"><h2>Choose topics for practice</h2><p>You can select any topics without saving a learned-topic list.</p>${canPractise ? html`<a class="btn" href="${findQuestions}">Find questions</a>` : ''}</section>`}
                 <aside class="stack" data-side></aside>
               </div>`
-          : emptyState({ iconName: 'info', title: 'No written exam', text: subject.no_written_exam })}
+          : ''}
       </div>`,
   );
+
+  const stopWaitlist = wireBoardWaitlist(element);
 
   function drawSettings() {
     const holder = $('[data-settings]', element);
@@ -183,6 +190,11 @@ export async function mount(element, context) {
   }
 
   function targetCard() {
+    if (subject.grade_policy === 'raw_marks_only') return html`<section class="card ruled tilt-2">
+      <i class="tape tape--r" aria-hidden="true"></i>
+      <h2 class="card__title">Raw mark tracking</h2>
+      <p class="muted">Available sample papers are tracked by marks and percentage. Grade boundaries are not available for these samples.</p>
+    </section>`;
     const target = targetGrade(subject);
     const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
     const at = grades.indexOf(target);
@@ -231,31 +243,7 @@ export async function mount(element, context) {
 
     setHtml(
       target,
-      html`${enrolled() ? targetCard() : ''}<section class="card ruled tilt-1">
-          <i class="tape tape--c" aria-hidden="true"></i>
-          <h2 class="card__title">More questions match when you cover…</h2>
-          ${pool.length === 0
-            ? html`<p class="muted small" style="margin-top:8px">There are no questions for this subject yet.</p>`
-            : derived.locked.length === 0
-              ? html`<p class="muted small" style="margin-top:8px">All questions in the bank match your covered topics.</p>`
-              : html`<p class="muted small" style="margin:8px 0 12px">
-                    ${plural(derived.locked.length, 'question')} need topics you have not marked as covered. These points match the most additional questions:
-                  </p>
-                  <ul class="unlocklist">
-                    ${derived.suggestions.map(
-                      (entry) =>
-                        html`<li>
-                          <div style="min-width:0">
-                            <p>${labelWithSubject(entry.id)}</p>
-                            <p class="small muted">
-                              ${entry.unlocks ? `Matches ${plural(entry.unlocks, 'question')} on its own` : `Needed by ${plural(entry.needed_by, 'question')}`}
-                            </p>
-                          </div>
-                          ${api.currentUser() ? html`<button type="button" class="btn btn--sm" data-learn="${entry.id}">Mark learned</button>` : ''}
-                        </li>`,
-                    )}
-                  </ul>`}
-        </section>
+      html`${enrolled() ? targetCard() : ''}
         ${foreignGroups.size
           ? html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -388,4 +376,5 @@ export async function mount(element, context) {
   drawEnrolBanner();
   drawStats();
   drawSide();
+  return () => stopWaitlist();
 }

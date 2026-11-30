@@ -147,7 +147,7 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
       // extras used by the Data Hub
       subject_id: session.subject_id,
       session_id: session.session_id,
-      marked_by: mark.marked_by,
+      marked_by: session.mark_provenance?.[question.question_id] === 'ai-suggested' ? 'ai-suggested' : mark.marked_by,
       ...(session.ink_answers?.[question.question_id] ? { has_ink: true } : {}),
       ...(String(session.answers?.[question.question_id] || '').trim() ? { answer: session.answers[question.question_id] } : {}),
     });
@@ -162,7 +162,7 @@ async function recordResult(session, { questions, subject, paper = null, totalAw
   }
   const percentage = max > 0 ? round1(percent(awarded, max)) : 0;
   const graded = LOGS_PAPER.has(session.kind) && max > 0 && unmarked === 0;
-  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries) : null;
+  const grade = graded ? gradeFor(percentage, subject.grade_scheme, paper?.grade_boundaries, subject.grade_policy) : null;
 
   session.status = 'completed';
   session.completed_at = now;

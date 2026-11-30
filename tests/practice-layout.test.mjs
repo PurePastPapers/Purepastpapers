@@ -2,27 +2,24 @@
 // on Find questions, and the pinned actions on a single question. Needs Playwright with a
 // Chromium browser; the test is skipped where that is not installed.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { startTestServer } from './helpers/server.mjs';
+import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 const skip = chromium ? false : 'Playwright is not installed';
-const PORT = 5600 + Math.floor(Math.random() * 300);
-const BASE = `http://localhost:${PORT}/`;
+let BASE;
 const SUBJECT = 'EDX_ALEVEL_PHYS_9PH0';
 let server;
 let browser;
 
 before(async () => {
   if (skip) return;
-  server = spawn(process.execPath, [fileURLToPath(new URL('../tools/serve.mjs', import.meta.url)), String(PORT)], { stdio: 'ignore' });
-  for (let i = 0; i < 50; i++) {
-    try { if ((await fetch(BASE)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 100));
-  }
+  const started = await startTestServer();
+  server = started.server;
+  BASE = `${started.base}/`;
   browser = await chromium.launch();
 });
 after(async () => {
@@ -46,10 +43,10 @@ test('signed-in Psychology handwriting opens on a slow connection', { skip }, as
   const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
   try {
     await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
-    await page.route('https://esm.sh/**', route => route.fulfill({
+    await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
       contentType: 'application/javascript',
       body: `
-        const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: {} };
+        const user = { id: 'ink-test', email: 'ink-test@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
         export function createClient() {
           return {
             auth: {
@@ -73,6 +70,9 @@ test('signed-in Psychology handwriting opens on a slow connection', { skip }, as
         }`,
     }));
     await page.goto(`${BASE}#/practice?subject=AQA_ALEVEL_PSYCH_7182&mode=individual`);
+    // Authentication bootstraps asynchronously; navigation alone does not mean
+    // the mocked signed-in session has been loaded yet.
+    await page.waitForFunction(async () => (await import('/js/data/api.js')).isSignedIn());
     assert.equal(await page.evaluate(async () => (await import('/js/data/api.js')).isSignedIn()), true);
     const answer = page.locator('.ink-answer').first();
     await answer.getByRole('button', { name: 'Write with Pencil' }).click();
@@ -108,7 +108,7 @@ test('tablet Practice switches an answer to ink on the first Pencil stroke and k
     await keyboard.waitFor();
     await canvas.waitFor();
     assert.equal(await input.isVisible(), false);
-    assert.equal(await canvas.evaluate(node => getComputedStyle(node).touchAction), 'none');
+    assert.equal(await canvas.evaluate(node => getComputedStyle(node.closest('.ink-editor__canvas')).touchAction), 'none');
     assert.ok(await canvas.evaluate(node => getComputedStyle(node.closest('.qsplit')).gridTemplateColumns.split(' ').length === 1));
     await page.waitForFunction(() => {
       const canvas = window.testQuestionLayout.querySelector('canvas');
@@ -159,6 +159,13 @@ test('Practice carries the current mode to any subject that supports it', { skip
     const biology = 'EDX_ALEVEL_BIOL_9BN0';
     const history = 'EDX_ALEVEL_HIST_9HI0';
     const paperOnly = 'AQA_GCSE_PSYCH_8182';
+    // Keep the empty-bank case isolated from changes to the published subject catalogue.
+    await page.route('**/data/packs/index.json', async (route) => {
+      const response = await route.fetch();
+      const index = await response.json();
+      const packs = index.packs.filter((pack) => pack.subject_id !== paperOnly);
+      await route.fulfill({ response, json: { ...index, packs } });
+    });
     await page.goto(BASE);
     await page.evaluate(async enrolled_subjects => {
       const api = await import('/js/data/api.js');
@@ -201,9 +208,15 @@ test('Practice carries the current mode to any subject that supports it', { skip
     await selectedMode('timed_test').waitFor();
     await switchSubject(biology, 'timed_test');
     await switchSubject(history, 'timed_test');
-    await switchSubject(paperOnly);
+    // Empty banks have no live Practice pill. Explicit links still retain the
+    // requested subject and explain its availability instead of choosing another.
+    assert.equal(await page.locator(`.subject-pills a[href*="subject=${paperOnly}"]`).count(), 0);
+    await page.goto(`${BASE}#/practice?subject=${paperOnly}&mode=timed_test`);
+    await page.getByRole('heading', { name: 'Questions coming soon', exact: true }).waitFor();
     assert.equal(await page.getByRole('tablist', { name: 'Practice mode' }).count(), 0);
-    await page.getByRole('heading', { name: 'No practice questions available yet' }).waitFor();
+    assert.equal(await page.locator('[data-board-waitlist] input[name="subject"]').inputValue(), 'Psychology');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="board"]').inputValue(), 'AQA');
+    assert.equal(await page.locator('[data-board-waitlist] select[name="level"]').inputValue(), 'GCSE');
   } finally {
     await page.close();
   }
@@ -465,4 +478,109 @@ test('Marks: a coloured slider for questions over 1 mark', { skip }, async () =>
   assert.match(await slider.locator('[data-pick-value]').textContent(), new RegExp(`6 / ${max}`));
   assert.deepEqual(errors, []);
   await page.close();
+});
+
+test('Practice saves ink locally during a slow account write and reopens it on another device', { skip }, async () => {
+  const subject = 'AQA_ALEVEL_PSYCH_7182';
+  let progress = { enrolled_subjects: [subject] };
+  let stamp = '2026-11-25T00:00:00.000Z';
+  let ink;
+  let finishProgress;
+  const uploadGate = new Promise(resolve => { finishProgress = resolve; });
+  const first = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true });
+  const second = await browser.newPage();
+  try {
+    for (const page of [first, second]) {
+      await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
+      await page.route('**/__practice_ink_qa', async route => {
+        const { action, args } = route.request().postDataJSON();
+        let data;
+        if (action === 'loadProgress') data = { progress, updated_at: stamp };
+        if (action === 'saveProgress') {
+          await uploadGate;
+          ({ progress, updated_at: stamp } = args);
+          data = [{ user_id: 'ink-sync-test' }];
+        }
+        if (action === 'saveInk') {
+          ink = args.p_record;
+          data = { status: 'saved', revision: ink.revision };
+        }
+        if (action === 'loadInk') data = ink && (!args.response_id || args.response_id === ink.responseId)
+          ? [{ record: ink, revision: ink.revision, updated_at: stamp }] : [];
+        await route.fulfill({ json: { data } });
+      });
+      await page.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', route => route.fulfill({
+        contentType: 'application/javascript',
+        body: `
+          const user = { id: 'ink-sync-test', email: 'ink-sync@example.com', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
+          const call = (action, args) => fetch('/__practice_ink_qa', {
+            method: 'POST', body: JSON.stringify({ action, args }),
+          }).then(response => response.json());
+          export function createClient() {
+            return {
+              auth: {
+                async getSession() { return { data: { session: { user } } }; },
+                async getUser() { return { data: { user } }; },
+                onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+              },
+              from(table) {
+                const filters = {};
+                let update;
+                const query = {
+                  select() { return query; },
+                  eq(key, value) { filters[key] = value; return query; },
+                  order() { return query; },
+                  limit() { return query; },
+                  abortSignal() { return query; },
+                  update(value) { update = value; return query; },
+                  maybeSingle() { return call('loadProgress'); },
+                  then(resolve, reject) {
+                    const result = update ? call('saveProgress', update)
+                      : table === 'ink_responses' ? call('loadInk', filters) : Promise.resolve({ data: [] });
+                    return result.then(resolve, reject);
+                  },
+                };
+                return query;
+              },
+              rpc(name, args) {
+                return { abortSignal() { return call('saveInk', args); } };
+              },
+            };
+          }`,
+      }));
+    }
+
+    const url = `${BASE}#/practice?subject=${subject}&mode=individual`;
+    await first.goto(url);
+    const answer = first.locator('.ink-answer').first();
+    await answer.getByRole('button', { name: 'Write with Pencil' }).click();
+    const surface = answer.locator('.ink-editor__canvas');
+    await surface.evaluate(area => {
+      const { left, top } = area.getBoundingClientRect();
+      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 30], ['pointerup', 60]]) {
+        area.dispatchEvent(new PointerEvent(type, {
+          pointerId: 5, pointerType: 'pen', button: 0, clientX: left + 20 + offset, clientY: top + 20 + offset,
+        }));
+      }
+    });
+    await answer.getByRole('button', { name: 'Save handwritten answer' }).click();
+    await answer.getByRole('button', { name: 'Answer saved' }).waitFor();
+    assert.equal(await answer.getByRole('button', { name: 'Answer saved' }).isEnabled(), true);
+    await answer.getByRole('status').getByText('Saved on this device · Syncing…').waitFor();
+    finishProgress();
+    await answer.getByRole('status').getByText('Saved and synced').waitFor();
+
+    await second.goto(url);
+    const reopened = second.locator('.ink-answer').first();
+    await reopened.getByRole('button', { name: 'Write with Pencil' }).click();
+    await reopened.getByRole('button', { name: 'Saved answer' }).waitFor();
+    const restored = await second.evaluate(async ({ responseId, partId }) => {
+      const { createInkRepository } = await import('/js/data/ink.js');
+      return createInkRepository('ink-sync-test').load(responseId, partId);
+    }, { responseId: ink.responseId, partId: ink.partId });
+    assert.deepEqual(restored.sections, ink.sections);
+  } finally {
+    finishProgress();
+    await Promise.all([first.close(), second.close()]);
+  }
 });

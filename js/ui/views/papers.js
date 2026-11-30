@@ -4,17 +4,18 @@
 //   /predicted  → AI predicted papers (Phase 3, when its feature flag is enabled)
 
 import { PAPER_TYPES } from '../../config/app.config.js';
-import { $, html, on, setHtml } from '../../core/dom.js';
+import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { paperSummaries, ragFor } from '../../engine/analytics.js';
+import { questionAvailabilityNotice } from '../question-availability.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
 import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
 import { isTiered, savedTier, tierRequired, validTier } from '../../engine/tiers.js';
 import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../ui.js';
 import { links, routeOf } from '../../core/links.js';
-import { isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
+import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 
 const INTRO = {
@@ -33,7 +34,7 @@ export async function mount(element, context) {
   const { progress, bundles } = student;
   const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
   const requestedBundle = bundles.get(requested);
-  const bundle = requestedBundle?.subject.has_written_exam
+  const bundle = requestedBundle
     ? requestedBundle
     : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
   const pageTitle = paperType === 'real_past_paper' ? 'Past papers' : typeInfo.plural;
@@ -54,6 +55,10 @@ export async function mount(element, context) {
   }
 
   const { subject } = bundle;
+  if (subject.has_written_exam === false) {
+    setHtml(element, html`${head(subject.subject)}${questionAvailabilityNotice(bundle, 'no-written')}`);
+    return;
+  }
   const isEnrolled = enrolled.includes(bundle);
   const visibleSubjects = isEnrolled ? enrolled : [...enrolled, bundle];
   if (isEnrolled && progress.preferences.lastSubject !== subject.subject_id) api.setPreference('lastSubject', subject.subject_id);
@@ -72,7 +77,11 @@ export async function mount(element, context) {
   const linkTier = context.query.tier === 'all' ? 'all' : requestedTier;
   const needsTier = tieredSubject && tierRequired(subject) && !(linkTier || chosenTier);
   const levels = [...new Set(papers.filter((paper) => !paper.is_sample).map((paper) => levelOf(paper, subject)).filter(Boolean))];
-  const filters = { year: 'all', code: 'all', status: 'all', level: 'all', tier: linkTier || (tiers.includes(chosenTier) ? chosenTier : 'all') };
+  const qualifications = papers.some(paper => paper.eligible_qualification_codes?.length > 1)
+    ? subject.qualifications || [] : [];
+  const references = paperType === 'real_past_paper'
+    ? (subject.assessment_references || []).filter(reference => isSafeUrl(reference.url)) : [];
+  const filters = { qualification: 'all', year: 'all', code: 'all', status: 'all', level: 'all', tier: linkTier || (tiers.includes(chosenTier) ? chosenTier : 'all') };
   const codesFor = (tier) => [...new Set(papers.filter((paper) => !paper.is_sample && (tier === 'all' || paper.tier === tier)).map((paper) => paper.paper_code))].sort(naturalCompare);
   let codes = codesFor(filters.tier);
 
@@ -106,12 +115,12 @@ export async function mount(element, context) {
       <p class="paper-card__code">${codeLine(paper)}</p>
       <h3><a href="${paperHref(paper)}">${shortTitle(paper)}</a></h3>
       <p class="paper-card__meta">
-        ${paper.total_marks} marks · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
+        ${paper.total_marks} marks${paper.coverage_status === 'partial' || (Number.isFinite(paper.available_marks) && paper.available_marks < paper.total_marks) ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       <div class="paper-card__foot">
         ${status === 'done'
-          ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${summary.best.grade
+          ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${summary.best.grade && subject.grade_policy !== 'raw_marks_only'
                 ? html`<span class="grade-stamp" data-rag="${ragFor(summary.best.percentage)}" title="Indicative grade">${summary.best.grade}</span>`
                 : ragBadge(ragFor(summary.best.percentage), null, { label: false })}</span>
               <a class="btn btn--sm" href="${paperHref(paper)}">Review</a>`
@@ -129,7 +138,7 @@ export async function mount(element, context) {
     const visible = papers.filter(
       (paper) =>
         (filters.status === 'all' || statusOf(paper) === filters.status) &&
-        (paper.is_sample || ((filters.level === 'all' || levelOf(paper, subject) === filters.level) && (filters.year === 'all' || String(paper.year) === filters.year) && (filters.code === 'all' || paper.paper_code === filters.code) && (filters.tier === 'all' || paper.tier === filters.tier))),
+        (paper.is_sample || ((filters.level === 'all' || levelOf(paper, subject) === filters.level) && (filters.qualification === 'all' || eligibleQualificationCodes(paper).includes(filters.qualification)) && (filters.year === 'all' || String(paper.year) === filters.year) && (filters.code === 'all' || paper.paper_code === filters.code) && (filters.tier === 'all' || paper.tier === filters.tier))),
     );
     const demo = visible.filter((paper) => paper.is_sample);
     const bySeries = groupBy(visible.filter((paper) => !paper.is_sample), (paper) => `${paper.year}|${paper.series || ''}`);
@@ -192,6 +201,7 @@ export async function mount(element, context) {
     <div class="card tilt-2 side-filters">
       <i class="tape tape--l" aria-hidden="true"></i>
       <h2 class="h3">Find a paper</h2>
+      ${qualifications.length > 1 ? filterGroup('qualification', 'Qualification', [['all', 'Both'], ...qualifications.map(({code, label}) => [code, label])]) : ''}
       ${levels.length > 1 ? filterGroup('level', 'Level', [['all', 'Both'], ...levels.map((level) => [level, level])]) : ''}
       ${tiers.length > 1 && !tieredSubject ? filterGroup('tier', 'Tier', [['all', 'Both'], ...tiers.map((tier) => [tier, tier])]) : ''}
       ${filterGroup('year', 'Year', [['all', 'All'], ...years.map((year) => [String(year), String(year)])])}
@@ -238,7 +248,12 @@ export async function mount(element, context) {
         ${moduleScopeBanner(bundle)}
         <div class="with-side">
           <aside class="with-side__side" data-side>${sidebar()}</aside>
-          <div class="stack" style="min-width:0">${tierBar() ? html`<div data-tier-holder>${tierBar()}</div>` : ''}<div data-list>${needsTier ? tierPrompt() : list()}</div></div>
+          <div class="stack" style="min-width:0">${tierBar() ? html`<div data-tier-holder>${tierBar()}</div>` : ''}<div data-list>${needsTier ? tierPrompt() : list()}</div>
+            ${references.length ? html`<section class="card ruled stack stack--sm" aria-label="Coursework and teacher references">
+              <h2 class="card__title">Coursework and teacher references</h2>
+              ${references.map(({label, url}) => html`<a href="${url}" target="_blank" rel="noopener">${label}</a>`)}
+            </section>` : ''}
+          </div>
         </div>
       </div>`,
   );

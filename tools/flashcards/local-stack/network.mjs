@@ -18,7 +18,7 @@ export async function request(req) {
 }
 
 export async function install(context) {
-  await context.route('https://esm.sh/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: shim, headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await context.route('**/js/vendor/supabase/supabase-js-2.119.2.mjs', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: shim, headers: { 'Access-Control-Allow-Origin': '*' } }));
   await context.route(`${project}/**`, async (route) => {
     const req = route.request();
     if (req.method() === 'OPTIONS') {

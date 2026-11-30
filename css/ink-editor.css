@@ -122,13 +122,19 @@
 }
 
 .ink-editor__canvas {
-  display: block;
+  position: relative;
   width: 100%;
-  height: auto;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   cursor: crosshair;
+}
+
+.ink-editor__canvas > canvas {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
 }
 
 .ink-editor--readonly .ink-editor__toolbar {
@@ -169,4 +175,20 @@
     margin-left: 0;
   }
 
+}
+
+/* Handwritten answers in papers and tests (js/ui/session-ink.js). */
+.session-ink {
+  margin-top: .6rem;
+}
+
+.session-ink__target[hidden],
+.answer-card textarea[hidden],
+.qgroup__part textarea[hidden] {
+  display: none;
+}
+
+.session-ink__bar {
+  align-items: center;
+  flex-wrap: wrap;
 }
