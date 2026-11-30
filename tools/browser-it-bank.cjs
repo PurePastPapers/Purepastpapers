@@ -63,7 +63,7 @@ async function run(browser, width) {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   try {
-    await context.route(/https:\/\/esm\.sh\/@supabase\/supabase-js@2\?bundle/, route => route.fulfill({
+    await context.route(/\/js\/vendor\/supabase\/supabase-js-2\.119\.2\.mjs/, route => route.fulfill({
       contentType: 'application/javascript',
       headers: {'access-control-allow-origin': '*'},
       body: 'export function createClient(){return {auth:{getSession:async()=>({data:{session:null},error:null})}}}',

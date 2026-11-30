@@ -1,44 +1,120 @@
 {
-  "subject_id": "OCR_L3_SPORT_CTEC",
-  "sections": [
+ "subject_id": "OCR_L3_SPORT_CTEC",
+ "sections": [
+  {
+   "id": "OCR_L3SPORT_SEC_U1",
+   "title": "Unit 1: Body systems and the effects of physical activity",
+   "note": "Externally examined · mandatory",
+   "topics": [
     {
-      "id": "OCR_L3SPORT_SEC_U1",
-      "title": "Unit 1: Body systems and the effects of physical activity",
-      "note": "Externally examined",
-      "topics": [
-        {
-          "id": "OCR_L3SPORT_U1",
-          "code": "1",
-          "title": "Body systems and the effects of physical activity",
-          "kind": "topic",
-          "points": [
-            {"id":"OCR_L3SPORT_U1_1.1","code":"1.1","title":"The skeletal system in relation to exercise and physical activity"},
-            {"id":"OCR_L3SPORT_U1_1.2","code":"1.2","title":"The muscular system in relation to exercise and physical activity"},
-            {"id":"OCR_L3SPORT_U1_1.3","code":"1.3","title":"The cardiovascular system in relation to exercise and physical activity"},
-            {"id":"OCR_L3SPORT_U1_1.4","code":"1.4","title":"The respiratory system in relation to exercise and physical activity"},
-            {"id":"OCR_L3SPORT_U1_1.5","code":"1.5","title":"The different energy systems in relation to exercise and physical activity"}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "OCR_L3SPORT_SEC_U3",
-      "title": "Unit 3: Sports organisation and development",
-      "note": "Externally examined",
-      "topics": [
-        {
-          "id": "OCR_L3SPORT_U3",
-          "code": "3",
-          "title": "Sports organisation and development",
-          "kind": "topic",
-          "points": [
-            {"id":"OCR_L3SPORT_U3_3.1","code":"3.1","title":"How sport in the UK is organised"},
-            {"id":"OCR_L3SPORT_U3_3.2","code":"3.2","title":"Sports development"},
-            {"id":"OCR_L3SPORT_U3_3.3","code":"3.3","title":"How the impact of sports development can be measured"},
-            {"id":"OCR_L3SPORT_U3_3.4","code":"3.4","title":"Sports development in practice"}
-          ]
-        }
-      ]
+     "id": "OCR_L3SPORT_U1",
+     "code": "1",
+     "title": "Body systems and the effects of physical activity",
+     "kind": "topic",
+     "points": [
+      {
+       "id": "OCR_L3SPORT_U1_LO1",
+       "code": "LO1",
+       "title": "Understand the skeletal system in relation to exercise and physical activity"
+      },
+      {
+       "id": "OCR_L3SPORT_U1_LO2",
+       "code": "LO2",
+       "title": "Understand the muscular system in relation to exercise and physical activity"
+      },
+      {
+       "id": "OCR_L3SPORT_U1_LO3",
+       "code": "LO3",
+       "title": "Understand the cardiovascular system in relation to exercise and physical activity"
+      },
+      {
+       "id": "OCR_L3SPORT_U1_LO4",
+       "code": "LO4",
+       "title": "Understand the respiratory system in relation to exercise and physical activity"
+      },
+      {
+       "id": "OCR_L3SPORT_U1_LO5",
+       "code": "LO5",
+       "title": "Understand the different energy systems in relation to exercise and physical activity"
+      }
+     ]
     }
+   ]
+  },
+  {
+   "id": "OCR_L3SPORT_SEC_U3",
+   "title": "Unit 3: Sports organisation and development",
+   "note": "Externally examined · mandatory",
+   "topics": [
+    {
+     "id": "OCR_L3SPORT_U3",
+     "code": "3",
+     "title": "Sports organisation and development",
+     "kind": "topic",
+     "points": [
+      {
+       "id": "OCR_L3SPORT_U3_LO1",
+       "code": "LO1",
+       "title": "Understand how sport in the UK is organised"
+      },
+      {
+       "id": "OCR_L3SPORT_U3_LO2",
+       "code": "LO2",
+       "title": "Understand sports development"
+      },
+      {
+       "id": "OCR_L3SPORT_U3_LO3",
+       "code": "LO3",
+       "title": "Understand how the impact of sports development can be measured"
+      },
+      {
+       "id": "OCR_L3SPORT_U3_LO4",
+       "code": "LO4",
+       "title": "Understand sports development in practice"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "legacy_ids": {
+  "OCR_L3SPORT_U1_1.1": [
+   "OCR_L3SPORT_U1_LO1"
+  ],
+  "OCR_L3SPORT_U1_1.2": [
+   "OCR_L3SPORT_U1_LO2"
+  ],
+  "OCR_L3SPORT_U1_1.3": [
+   "OCR_L3SPORT_U1_LO3"
+  ],
+  "OCR_L3SPORT_U1_1.4": [
+   "OCR_L3SPORT_U1_LO4"
+  ],
+  "OCR_L3SPORT_U1_1.5": [
+   "OCR_L3SPORT_U1_LO5"
+  ],
+  "OCR_L3SPORT_U3_3.1": [
+   "OCR_L3SPORT_U3_LO1"
+  ],
+  "OCR_L3SPORT_U3_3.2": [
+   "OCR_L3SPORT_U3_LO2"
+  ],
+  "OCR_L3SPORT_U3_3.3": [
+   "OCR_L3SPORT_U3_LO3"
+  ],
+  "OCR_L3SPORT_U3_3.4": [
+   "OCR_L3SPORT_U3_LO4"
   ]
+ },
+ "point_order": [
+  "OCR_L3SPORT_U1_LO1",
+  "OCR_L3SPORT_U1_LO2",
+  "OCR_L3SPORT_U1_LO3",
+  "OCR_L3SPORT_U1_LO4",
+  "OCR_L3SPORT_U1_LO5",
+  "OCR_L3SPORT_U3_LO1",
+  "OCR_L3SPORT_U3_LO2",
+  "OCR_L3SPORT_U3_LO3",
+  "OCR_L3SPORT_U3_LO4"
+ ]
 }

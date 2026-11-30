@@ -2,6 +2,7 @@
 // the app and validator do, then counts, per subject, what a student can actually use.
 //   node tools/coverage-ledger.mjs            → prints a table
 //   node tools/coverage-ledger.mjs --json     → machine-readable ledger on stdout
+//   node tools/coverage-ledger.mjs --markdown → report on stdout
 //
 // Buckets (each paper lands in exactly one):
 //   demo            site-written demo content (never real)
@@ -30,14 +31,15 @@ const subjects = await load('subjects.json');
 const specIndex = createSpecIndex();
 for (const subject of subjects) specIndex.add(await load(`specs/${subject.subject_id}.json`));
 const packs = [];
-for (const entry of (await load('packs/index.json', { packs: [] })).packs || []) if (entry.enabled !== false) packs.push(await load(`packs/${entry.file}`));
+for (const entry of (await load('packs/index.json', { packs: [] })).packs || []) if (entry.enabled !== false) packs.push({ entry, pack: await load(`packs/${entry.file}`) });
 
 const ledger = [];
 for (const subject of subjects) {
   const id = subject.subject_id;
   const papersById = new Map((await load(`papers/${id}.json`, [])).map((paper) => [paper.paper_id, { ...paper }]));
   const questionsById = new Map((await load(`questions/${id}.json`, [])).map((question) => [question.question_id, question]));
-  for (const pack of packs) {
+  for (const { entry, pack } of packs) {
+    if (entry.subject_id && entry.subject_id !== id) continue;
     for (const paper of pack.papers || []) if (paper.subject_id === id) papersById.set(paper.paper_id, { ...papersById.get(paper.paper_id), ...paper });
     for (const question of pack.questions || []) if (question.subject_id === id) questionsById.set(question.question_id, question);
   }
@@ -62,7 +64,7 @@ for (const subject of subjects) {
     else if (!ids.length) bucket = 'catalogue_only';
     else bucket = `${isOfficialSample(paper) ? 'sample' : 'live'}_${partial ? 'partial' : 'full'}`;
     buckets[bucket].push(paper.paper_id);
-    if (bucket !== 'demo') units += ids.length;
+    if (!['demo', 'resources_only'].includes(bucket)) units += ids.length;
     if (Array.isArray(paper.grade_boundaries) && paper.grade_boundaries.length && paper.grade_boundaries.every((row) => Number.isInteger(row?.raw_mark))) boundaries += 1;
   }
   const count = Object.fromEntries(Object.entries(buckets).map(([key, list]) => [key, list.length]));
@@ -85,6 +87,24 @@ const totals = ledger.reduce((sum, row) => {
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ subjects: ledger.length, totals, ledger }, null, 2));
+} else if (process.argv.includes('--markdown')) {
+  const fmt = (number) => new Intl.NumberFormat('en-GB').format(number);
+  const columns = ['status', 'catalogue_only', 'live_full', 'live_partial', 'sample_full', 'sample_partial', 'resources_only', 'scored_units'];
+  console.log('# Content coverage ledger');
+  console.log('');
+  console.log('The counts use the published catalogue and enabled packs. Regenerate this report with `node tools/coverage-ledger.mjs --markdown` and the companion JSON with `node tools/coverage-ledger.mjs --json`.');
+  console.log('');
+  console.log(`**${ledger.length} subjects, ${fmt(totals.papers_with_questions)} papers with questions and ${fmt(totals.scored_units)} scored units.** The published packs contain ${totals.board_boundary_papers} papers with raw grade boundaries.`);
+  console.log('');
+  console.log('Partial papers have fewer indexed marks than the printed total after accounting for choices, or carry an explicit partial-coverage flag. The paper IDs are in `coverage-ledger.json`. Catalogue-only papers have no indexed questions. Resources-only components include speaking, coursework and portfolio assessments. Site-written demos are excluded from the headline counts.');
+  console.log('');
+  console.log('| Subject | Status | Catalogue-only | Live full | Live partial | Sample full | Sample partial | Resources-only | Scored units |');
+  console.log('| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const row of ledger) {
+    const label = `${row.level} ${row.subject} (${row.board} ${row.spec_code})`;
+    const values = columns.map((key) => typeof row[key] === 'number' ? fmt(row[key]) : row[key].replaceAll('_', ' '));
+    console.log(`| ${[label, ...values].join(' | ')} |`);
+  }
 } else {
   const cols = ['status', 'catalogue_only', 'sample_full', 'sample_partial', 'live_full', 'live_partial', 'resources_only', 'scored_units', 'board_boundary_papers'];
   console.log(['subject_id', ...cols].join('\t'));
