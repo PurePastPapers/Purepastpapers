@@ -153,6 +153,29 @@ a {
   background: var(--ink);
   color: var(--surface);
 }
+/* Staff only: the Teacher terminal tab sits after the student tabs, set apart by a short rule. */
+.topnav__tab--staff {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 10px;
+  position: relative;
+  border: 1.5px dashed var(--line-strong);
+}
+.topnav__tab--staff::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 20%;
+  bottom: 20%;
+  border-left: 1.5px solid var(--line-strong);
+}
+.topnav__tab--staff.is-active {
+  border-color: var(--ink);
+}
+.menu__item--staff {
+  justify-content: flex-start;
+}
 .topnav__links {
   display: flex;
   gap: 26px;
