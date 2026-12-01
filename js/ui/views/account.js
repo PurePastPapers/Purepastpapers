@@ -8,7 +8,7 @@ import * as api from '../../data/api.js';
 import { getDisplayPref, getThemePreference, setDisplayPref, setThemePreference } from '../theme.js';
 import { SUBJECT_SWATCHES } from '../subject-colours.js';
 import { banner, confirmDialog, pageHead, toast } from '../ui.js';
-import { PHASES } from '../../config/phases.js';
+import { PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { links } from '../../core/links.js';
 
 export async function mount(element, context) {
@@ -27,7 +27,7 @@ export async function mount(element, context) {
       <div><p>${label}</p><p class="small muted">${hint}</p></div>
       <label class="switch"><input type="checkbox" role="switch" data-display="${name}" ${getDisplayPref(name) ? 'checked' : ''} /><span aria-hidden="true"></span><span class="sr-only">${label}</span></label>
     </div>`;
-  const STATUS = { live: ['Live', 'live'], coming_soon: ['Coming later', 'soon'] };
+  const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], coming_soon: ['Coming later', 'soon'] };
 
   setHtml(
     element,
@@ -143,14 +143,14 @@ export async function mount(element, context) {
           </section>
           <section class="card ruled tilt-4">
             <i class="tape tape--r" aria-hidden="true"></i>
-            <h2 class="card__title">What’s coming</h2>
+            <h2 class="card__title">Site roadmap</h2>
             <ol class="phases">
               ${PHASES.map(
                 (phase) =>
                   html`<li>
                     <span class="phases__num" data-status="${STATUS[phase.status]?.[1]}">${phase.id}</span>
                     <div><p class="phases__title">${phase.title}</p><p class="small muted">${phase.summary}</p></div>
-                    <span class="badge ${phase.status === 'live' ? 'badge--live' : 'badge--soon'}">${STATUS[phase.status]?.[0] || ''}</span>
+                    <span class="badge ${phase.status !== 'coming_soon' ? 'badge--live' : 'badge--soon'}">${STATUS[phase.status]?.[0] || ''}</span>
                   </li>`,
               )}
             </ol>

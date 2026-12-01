@@ -150,9 +150,11 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
 
       const start = performance.now();
       const officialImages = official ? await loadOfficialImages(official, fetcher).catch(() => null) : undefined;
-      const { result, usage } = await askLuna({
-        apiKey, evidence, answer, image: image?.dataUrl, fetcher, officialImages: officialImages || undefined,
-      });
+      // Unavailable evidence is an operational failure. Do not cache it as a
+      // judgment about the answer or send a scoring request with an incomplete rubric.
+      const { result, usage } = officialImages === null
+        ? { result: null, usage: { inputTokens: 0, outputTokens: 0 } }
+        : await askLuna({ apiKey, evidence, answer, image: image?.dataUrl, fetcher, officialImages });
       const elapsedMs = Math.round(performance.now() - start);
       const recorded = await rpc<boolean>('ai_marking_complete', {
         p_user_id: user.id,

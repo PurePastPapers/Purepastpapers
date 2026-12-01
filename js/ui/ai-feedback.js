@@ -1,11 +1,19 @@
 // Shared look for AI marking suggestions (approved design "D1", 30 Nov 2026):
 // a plain "Suggested mark: X out of Y" line, a green "Good:" panel, a yellow "Next time:" panel,
 // and a "Use X/Y" button that keeps the suggested mark rather than inviting the student to adjust it.
-import { html } from '../core/dom.js';
+import { html, isSafeUrl } from '../core/dom.js';
 
 export const aiMarkingHeading = () => html`<div class="ai-marking__head"><h3 class="ai-marking__title">AI marking</h3><span class="tag ai-marking__beta">BETA</span></div>`;
 
-export const aiMarkingIntro = () => html`<p class="small ai-marking__intro">AI can read your answer and suggest a mark from the real mark scheme.</p>`;
+export const aiMarkingIntro = (privacyUrl, { batch = false } = {}) => html`<p class="small ai-marking__intro">${batch
+  ? 'OpenAI receives the typed answers you choose to mark, one at a time, with the relevant questions and mark schemes.'
+  : 'OpenAI receives your selected typed answer or handwriting image with the question and mark scheme.'}
+  Leave personal information out of your answers.
+  <a href="${isSafeUrl(privacyUrl) ? privacyUrl : '/privacy/ai-marking/'}" target="_blank" rel="noopener">AI marking privacy notice</a></p>`;
+
+export const aiMarkingLookupError = () => html`
+  <p class="small muted ai-marking__status" role="status">Could not check AI marking availability.</p>
+  <button type="button" class="btn btn--sm" data-ai-catalogue-retry>Retry availability check</button>`;
 
 const markText = suggestion => `${suggestion.marks} out of ${suggestion.maxMarks}`;
 const bandText = band => band ? ` · ${band.label} (${band.min}–${band.max} marks)` : '';

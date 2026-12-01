@@ -32,6 +32,7 @@ function mockedEdge(options = {}) {
   const pending = new Set();
   const providerResponses = [...(options.providerResponses || [])];
   const access = options.access ?? true;
+  let assetFailures = options.assetFailures ?? 0;
   const handler = createMarkingHandler(name => Object.hasOwn(options.config ?? {}, name) ? options.config[name] : config[name], async (url, request) => {
     const parsed = new URL(url);
     const endpoint = parsed.pathname.split('/').at(-1);
@@ -40,6 +41,10 @@ function mockedEdge(options = {}) {
     if (parsed.origin === 'https://purepastpapers.com') {
       assert.equal(request.headers, undefined);
       if (!options.official) return new Response(null, { status: 404 });
+      if (parsed.pathname.startsWith('/data/maths-assets/') && assetFailures > 0) {
+        assetFailures--;
+        return new Response(null, { status: 503 });
+      }
       try { return new Response(await readFile(new URL('..' + parsed.pathname, import.meta.url))); }
       catch { return new Response(null, { status: 404 }); }
     }
@@ -384,4 +389,23 @@ test('humanities marks survive minor slips in quotes, strength count and level l
   assert.equal(result.marks, 0);
   assert.equal(result.band, undefined);
   assert.equal((await send('no-evidence')).status, 'abstained');
+});
+
+test('a temporary official image outage is a retryable failure with no cached verdict', async () => {
+  const edge = mockedEdge({
+    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    assetFailures: 1,
+    providerResponses: [mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'))],
+  });
+  const input = {
+    ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)',
+    action: 'score', answerText: 'Daily mean wind speed; light.',
+  };
+  assert.equal((await edge.send(input)).status, 'failed');
+  assert.equal(edge.cache.size, 0);
+  assert.equal(edge.calls.some(call => call.endpoint === 'responses'), false);
+  const completion = edge.calls.find(call => call.endpoint === 'ai_marking_complete');
+  assert.equal(completion.body.p_outcome, 'failed');
+  assert.equal(completion.body.p_payload, null);
+  assert.equal((await edge.send(input)).marks, 2);
 });

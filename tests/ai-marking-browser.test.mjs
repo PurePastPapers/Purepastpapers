@@ -16,7 +16,7 @@ const selfMarked = paper + '_Q02_U01';
 const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U02';
 
-async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths') {
+async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', { failFirstCatalogue = false } = {}) {
   const pack = JSON.parse(readFileSync(new URL(`../data/packs/${slug}/${paperId}.json`, import.meta.url)));
   const questionMarks = Object.fromEntries(pack.questions.map(question => [question.question_id, question.marks]));
   await page.addInitScript(() => {
@@ -33,6 +33,7 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
       let progress = { enrolled_subjects: ['${subjectId}'] };
       let stamp = '2026-11-30T10:00:00Z';
       let paying = false;
+      let failNextCatalogue = ${failFirstCatalogue};
       export function createClient() {
         return {
           auth: {
@@ -62,6 +63,11 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
             async invoke(name, { body }) {
               if (name !== 'ai-marking') return { data: {} };
               window.aiFixtureCalls.push(body);
+              if (body.action === 'catalogue' && (failNextCatalogue || window.failNextCatalogue)) {
+                failNextCatalogue = false;
+                window.failNextCatalogue = false;
+                return { error: { context: new Response(JSON.stringify({ status: 'unavailable' }), { status: 503 }) } };
+              }
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
                 qualifications: ['9MA0', '8MA0', '9HI0'],
@@ -113,20 +119,22 @@ test('AI marking is available before the scheme in Practice and reviews test ans
     const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await mockAccount(page);
+    await mockAccount(page, paper, subject, 'maths', { failFirstCatalogue: true });
     await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
     const card = page.locator(`[data-card="${vector}"]`);
     await card.waitFor();
     const answer = card.locator('textarea[data-answer]');
     if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+    await card.getByRole('button', { name: 'Retry availability check' }).click();
+    assert.equal(await card.getByRole('link', { name: 'AI marking privacy notice' }).isVisible(), true);
     const mark = card.getByRole('button', { name: 'Mark with AI', exact: true });
     await mark.waitFor();
     assert.equal(await mark.isDisabled(), true);
     assert.equal(await card.getByRole('button', { name: 'Show mark scheme' }).isVisible(), true);
-    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue', 'catalogue']);
     await answer.fill('(a) 32i − 16j. (b) 16√5 m.');
     await mark.click();
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    assert.equal(await page.getByRole('dialog', { name: 'About AI marking' }).count(), 0);
     await card.getByText(/Suggested mark: 3 out of 3/).waitFor();
     await card.getByRole('button', { name: 'Use 3/3', exact: true }).click();
     await card.getByText(/Saved 3 out of 3/).waitFor();
@@ -135,6 +143,7 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       await page.setViewportSize(kind === 'custom_test' ? { width: 1280, height: 960 } : { width: 390, height: 844 });
       const id = await page.evaluate(async ({ kind, subject, paper, speed, vector, selfMarked }) => {
         window.aiFixtureCalls.length = 0;
+        window.failNextCatalogue = true;
         const { createSession } = await import('/js/data/sessions.js');
         const api = await import('/js/data/api.js');
         const session = createSession({
@@ -150,10 +159,11 @@ test('AI marking is available before the scheme in Practice and reviews test ans
       await page.locator('.runner__bar [data-finish]').click();
       await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
       const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+      await page.getByRole('button', { name: 'Retry availability check' }).first().click();
       await batch.waitFor();
+      assert.equal(await batch.getByRole('link', { name: 'AI marking privacy notice' }).isVisible(), true);
       await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
-      assert.equal(await page.getByRole('button', { name: 'Save results' }).isDisabled(), true);
-      await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
+      assert.equal(await page.getByRole('dialog', { name: 'About AI marking' }).count(), 0);
       await batch.getByText(/Suggested total: 5 out of 5/).waitFor();
       assert.equal(await batch.locator('[data-ai-batch-item]').count(), 2);
       assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [speed, vector]);
@@ -210,7 +220,6 @@ test('Build a Test marks more than five typed answers in order and reviews handw
     await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
     const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
     await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
-    await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
     await batch.getByText(/1 answer still needs a mark/).waitFor();
     const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
     assert.deepEqual((await calls()).map(call => [call.action, call.questionId]), typedIds.map(questionId => ['score', questionId]));
@@ -273,7 +282,6 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     await question.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
     assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
     await question.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await question.getByText(/Suggested mark: 2 out of 2/).waitFor();
     await question.getByRole('button', { name: 'Mark it myself', exact: true }).click();
     await mark.waitFor();
@@ -305,7 +313,6 @@ test('History question picker shows the suggested best-fit band and lets pupils 
     const card = page.locator(`[data-card="${historyPaper}_Q05_U01"]`);
     await card.locator('textarea[data-answer]').fill('The two extracts differ on the scale of structural economic change.');
     await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await card.getByText(/Suggested mark: 12 out of 20 · Level 3 \(9–12 marks\)/).waitFor();
     await card.getByText('Good:').waitFor();
     await card.getByText('Next time:').waitFor();
