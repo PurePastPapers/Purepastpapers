@@ -1,0 +1,1857 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-01",
+  "baseline_commit": "91a657c966b6ea2ce906fc57d1e3ef8e45733839",
+  "release": {
+    "audit_pr": 155,
+    "audit_merge": "3c82321f6ef907678a5627cb5b18e038c2b6dd4a",
+    "psychology_reports_pr": 159,
+    "psychology_reports_merge": "59ea6b89fe2d390a42fe07b023cd1487e7d7e316",
+    "production_status": "pending_verification",
+    "last_direct_production_fingerprint_check_utc": "2026-12-01T16:42:51.994296+00:00",
+    "last_direct_production_matching_release_files": 0,
+    "last_direct_production_checked_release_files": 11,
+    "current_tool_observation": "Public asset endpoints could not be retrieved through the available web reader after workspace access ended."
+  },
+  "coverage": {
+    "registered_subjects": 40,
+    "qualification_board_rows": 52,
+    "paper_catalogue_records": 1659,
+    "indexed_question_lookup_records": 25711,
+    "active_practice_units": 25358,
+    "active_units_with_scheme_representation": 25358,
+    "retained_old_pe_parent_ids": 101,
+    "local_browser": {
+      "individual_scored_rows": 50,
+      "builder_reopened_rows": 50,
+      "paper_sitting_reopened_rows": 48,
+      "partial_science_rows": 2,
+      "art_rows_without_written_exam": 2,
+      "scope": "Named representative examples per applicable qualification row. Structural and packaged-asset scans cover all shipped records.",
+      "devices": "Desktop and phone/iPad-sized Chromium emulation"
+    },
+    "raster": {
+      "catalogues": 1048,
+      "decoded_assets": 70682,
+      "geometry_pairs": 34782,
+      "corrupt_or_blank_assets": 0
+    },
+    "external_documents": {
+      "unique_urls": 2976,
+      "pdf_signatures": 2934,
+      "remaining_http_rate_limit_failures": 0
+    }
+  },
+  "ci": {
+    "pr": 159,
+    "head": "f3322d85b57b2d1a3e59791b3c2947fd661d5a5b",
+    "run_id": 46694728875,
+    "url": "https://github.com/PurePastPapers/Purepastpapers/actions/runs/46694728875",
+    "tests": 821,
+    "passed": 819,
+    "failed": 0,
+    "skipped": 2,
+    "validator_errors": 0,
+    "validator_warnings": 83,
+    "log_summary": [
+      "2026-12-01T16:45:53.1018863Z ℹ tests 6",
+      "2026-12-01T16:45:53.1019885Z ℹ pass 6",
+      "2026-12-01T16:45:53.1020276Z ℹ fail 0",
+      "2026-12-01T16:45:53.1021111Z ℹ skipped 0",
+      "2026-12-01T16:45:54.5702697Z ℹ tests 1",
+      "2026-12-01T16:45:54.5703667Z ℹ pass 1",
+      "2026-12-01T16:45:54.5704051Z ℹ fail 0",
+      "2026-12-01T16:45:54.5704975Z ℹ skipped 0",
+      "2026-12-01T16:47:14.2746839Z ℹ tests 821",
+      "2026-12-01T16:47:14.2747261Z ℹ pass 819",
+      "2026-12-01T16:47:14.2747466Z ℹ fail 0",
+      "2026-12-01T16:47:14.2747901Z ℹ skipped 2",
+      "2026-12-01T16:47:15.6515988Z Checked 40 subjects, 1659 papers and 25711 questions: 0 error(s), 83 warning(s)."
+    ]
+  },
+  "banks": [
+    {
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "subject": "Mathematics",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9MA0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "subject": "Mathematics",
+      "board": "Edexcel",
+      "level": "AS",
+      "qualification": "8MA0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_FMATH_9FM0",
+      "subject": "Further Mathematics",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9FM0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_FMATH_9FM0",
+      "subject": "Further Mathematics",
+      "board": "Edexcel",
+      "level": "AS",
+      "qualification": "8FM0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_BIOL_9BN0",
+      "subject": "Biology",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9BN0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_BIOL_9BN0",
+      "subject": "Biology",
+      "board": "Edexcel",
+      "level": "AS",
+      "qualification": "8BN0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8"
+    },
+    {
+      "subject_id": "OCR_ALEVEL_CHEM_H432",
+      "subject": "Chemistry",
+      "board": "OCR",
+      "level": "A-Level",
+      "qualification": "H432",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Chemistry A — Modules 1 to 6"
+    },
+    {
+      "subject_id": "OCR_ALEVEL_CHEM_H432",
+      "subject": "Chemistry",
+      "board": "OCR",
+      "level": "AS",
+      "qualification": "H032",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Chemistry A — Modules 1 to 6"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_PHYS_9PH0",
+      "subject": "Physics",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9PH0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Physics — Topics 1 to 13 (Issue 3)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_PHYS_9PH0",
+      "subject": "Physics",
+      "board": "Edexcel",
+      "level": "AS",
+      "qualification": "8PH0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Physics — Topics 1 to 13 (Issue 3)"
+    },
+    {
+      "subject_id": "OCR_ALEVEL_CS_H446",
+      "subject": "Computer Science",
+      "board": "OCR",
+      "level": "A-Level",
+      "qualification": "H446",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Computer Systems (40%), Algorithms & Programming (40%)"
+    },
+    {
+      "subject_id": "OCR_ALEVEL_CS_H446",
+      "subject": "Computer Science",
+      "board": "OCR",
+      "level": "AS",
+      "qualification": "H046",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Computer Systems (40%), Algorithms & Programming (40%)"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_GEOG_7037",
+      "subject": "Geography",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7037",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_GEOG_7037",
+      "subject": "Geography",
+      "board": "AQA",
+      "level": "AS",
+      "qualification": "7036",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_HIST_9HI0",
+      "subject": "History",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9HI0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Route H: Britain Transformed (1H), USA 1955–92 (2H.2), Witch Craze (33)"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_POL_7152",
+      "subject": "Government & Politics",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7152",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "UK Politics (Paper 1), US & Comparative (Paper 2), Political Ideas (Paper 3)"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_ENGLIT_9ET0",
+      "subject": "English Literature",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "qualification": "9ET0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included"
+    },
+    {
+      "subject_id": "EDX_ALEVEL_ENGLIT_9ET0",
+      "subject": "English Literature",
+      "board": "Edexcel",
+      "level": "AS",
+      "qualification": "8ET0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_PSYCH_7182",
+      "subject": "Psychology",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7182",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_PSYCH_7182",
+      "subject": "Psychology",
+      "board": "AQA",
+      "level": "AS",
+      "qualification": "7181",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_SOC_7192",
+      "subject": "Sociology",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7192",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_SOC_7192",
+      "subject": "Sociology",
+      "board": "AQA",
+      "level": "AS",
+      "qualification": "7191",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included"
+    },
+    {
+      "subject_id": "EDUQAS_ALEVEL_FILM_A670QS",
+      "subject": "Film Studies",
+      "board": "WJEC Eduqas",
+      "level": "A-Level",
+      "qualification": "A670QS",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Component 1: Varieties of Film, Component 2: Global Filmmaking"
+    },
+    {
+      "subject_id": "EDUQAS_ALEVEL_DRAMA_A690QS",
+      "subject": "Drama and Theatre",
+      "board": "WJEC Eduqas",
+      "level": "A-Level",
+      "qualification": "A690QS",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Component 3: Text in Performance (Trojan Women, Saved, Curious Incident)"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_SPAN_7692",
+      "subject": "Spanish",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7692",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Social Issues, Political/Artistic Culture, Literary Texts & Films"
+    },
+    {
+      "subject_id": "AQA_ALEVEL_ART_7202",
+      "subject": "Art & Design: Fine Art",
+      "board": "AQA",
+      "level": "A-Level",
+      "qualification": "7202",
+      "local_individual": "inapplicable_no_written_exam",
+      "local_builder": "inapplicable_no_written_exam",
+      "local_paper": "inapplicable_no_written_exam",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Portfolio (60%) & Externally Set Assignment (40%)"
+    },
+    {
+      "subject_id": "OCR_L3_BUS_CTEC",
+      "subject": "Applied Business",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "Cambridge Technical",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business."
+    },
+    {
+      "subject_id": "OCR_L3_IT_AAQ",
+      "subject": "IT: Data Analytics",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "H119",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge Advanced National Extended Certificate (H119) and Certificate (H019)."
+    },
+    {
+      "subject_id": "OCR_L3_IT_AAQ",
+      "subject": "IT: Data Analytics",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "H019",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Shares eligible F200 specimen with H119."
+    },
+    {
+      "subject_id": "OCR_L3_SPORT_CTEC",
+      "subject": "Sport",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "Cambridge Technical",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development."
+    },
+    {
+      "subject_id": "OCR_L3_APPSCI_AAQ",
+      "subject": "Applied Science",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "H151",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "partial_specimen_detail",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge Advanced National Extended Certificate: F180, F181, F182; school options F183 and F185."
+    },
+    {
+      "subject_id": "OCR_L3_APPSCI_AAQ",
+      "subject": "Applied Science",
+      "board": "OCR",
+      "level": "Level 3",
+      "qualification": "H051",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "partial_specimen_detail",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Shared F180 specimen; F181 belongs to H151."
+    },
+    {
+      "subject_id": "EDX_GCSE_MATH_1MA1",
+      "subject": "Mathematics",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1MA1",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Non-Calc), Papers 2 & 3 (Calc) — Foundation & Higher"
+    },
+    {
+      "subject_id": "EDX_GCSE_COMBSCI_1SC0",
+      "subject": "Combined Science (Double Award)",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1SC0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Biology, Chemistry & Physics (6 Papers, Foundation & Higher)"
+    },
+    {
+      "subject_id": "EDX_GCSE_BIOL_1BI0",
+      "subject": "Biology (Triple / Separate Science)",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1BI0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)"
+    },
+    {
+      "subject_id": "EDX_GCSE_CHEM_1CH0",
+      "subject": "Chemistry (Triple / Separate Science)",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1CH0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)"
+    },
+    {
+      "subject_id": "EDX_GCSE_PHYS_1PH0",
+      "subject": "Physics (Triple / Separate Science)",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1PH0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Topics 1–7, incl. Astronomy) & Paper 2 (Topics 1, 8–15)"
+    },
+    {
+      "subject_id": "OCR_GCSE_CS_J277",
+      "subject": "Computer Science",
+      "board": "OCR",
+      "level": "GCSE",
+      "qualification": "J277",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Computer Systems) & Paper 2 (Computational Thinking & Algorithms)"
+    },
+    {
+      "subject_id": "AQA_GCSE_ENGLANG_8700",
+      "subject": "English Language",
+      "board": "AQA",
+      "level": "GCSE",
+      "qualification": "8700",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Creative Reading & Writing), Paper 2 (Writers' Viewpoints)"
+    },
+    {
+      "subject_id": "EDUQAS_GCSE_ENGLIT_C720QS",
+      "subject": "English Literature",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "qualification": "C720QS",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Macbeth, An Inspector Calls, A Christmas Carol, Poetry Anthology (from 2027), Unseen Poetry"
+    },
+    {
+      "subject_id": "AQA_GCSE_GEOG_8035",
+      "subject": "Geography",
+      "board": "AQA",
+      "level": "GCSE",
+      "qualification": "8035",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Paper 1 (Physical), Paper 2 (Human), Paper 3 (Geographical Applications)"
+    },
+    {
+      "subject_id": "OCR_GCSE_HIST_J411",
+      "subject": "History",
+      "board": "OCR",
+      "level": "GCSE",
+      "qualification": "J411",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "History B (Schools History Project): Crime and Punishment with The Norman Conquest (J411/14), History Around Us (J411/21), Viking Expansion with Living under Nazi Rule (J411/33)"
+    },
+    {
+      "subject_id": "AQA_GCSE_RS_8062",
+      "subject": "Religious Studies (RE)",
+      "board": "AQA",
+      "level": "GCSE",
+      "qualification": "8062",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Specification A — Christianity, Islam & Four Religious/Ethical Themes"
+    },
+    {
+      "subject_id": "EDX_GCSE_SPAN_1SP1",
+      "subject": "Spanish",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1SP1",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Listening, Speaking, Reading & Writing across six thematic contexts (2024 specification, first exams June 2026)"
+    },
+    {
+      "subject_id": "EDX_GCSE_BUS_1BS0",
+      "subject": "Business",
+      "board": "Edexcel",
+      "level": "GCSE",
+      "qualification": "1BS0",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Theme 1 (Investigating Small Business) & Theme 2 (Building a Business)"
+    },
+    {
+      "subject_id": "AQA_GCSE_PSYCH_8182",
+      "subject": "Psychology",
+      "board": "AQA",
+      "level": "GCSE",
+      "qualification": "8182",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cognition & Behaviour (Paper 1), Social Context & Behaviour (Paper 2)"
+    },
+    {
+      "subject_id": "EDUQAS_GCSE_DRAMA_C690QS",
+      "subject": "Drama",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "qualification": "C690QS",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Component 3: Interpreting Theatre (Written Exam)"
+    },
+    {
+      "subject_id": "OCR_GCSE_PE_J587",
+      "subject": "Physical Education (PE)",
+      "board": "OCR",
+      "level": "GCSE",
+      "qualification": "J587",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Physical Factors Affecting Performance & Socio-Cultural Issues"
+    },
+    {
+      "subject_id": "OCR_GCSE_SPORT_J829",
+      "subject": "Sport Studies (Cambridge National)",
+      "board": "OCR",
+      "level": "GCSE",
+      "qualification": "J829",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework)."
+    },
+    {
+      "subject_id": "OCR_GCSE_SPORT_J828",
+      "subject": "Sport Science (Cambridge National)",
+      "board": "OCR",
+      "level": "GCSE",
+      "qualification": "J828",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework)."
+    },
+    {
+      "subject_id": "EDUQAS_GCSE_FOOD_C560P1",
+      "subject": "Food Preparation & Nutrition",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "qualification": "C560P1",
+      "local_individual": "scored",
+      "local_builder": "scored_review_reopened",
+      "local_paper": "scored_review_reopened",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Principles of Food Preparation and Nutrition (Written Exam)"
+    },
+    {
+      "subject_id": "AQA_GCSE_ART_8201",
+      "subject": "Art & Design",
+      "board": "AQA",
+      "level": "GCSE",
+      "qualification": "8201",
+      "local_individual": "inapplicable_no_written_exam",
+      "local_builder": "inapplicable_no_written_exam",
+      "local_paper": "inapplicable_no_written_exam",
+      "production_post_release": "pending",
+      "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
+      "scope": "named example in each applicable route",
+      "notes": "Portfolio (60%) & Externally Set Assignment (40%)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "True prerequisites and independent siblings",
+      "subject_ids": [],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 89,
+      "affected_count_unit": "forked components",
+      "paper_ids": [
+        "EDX_9MA0_2020_OCTOBER_01"
+      ],
+      "question_ids": [
+        "EDX_9MA0_2020_OCTOBER_01_Q11_U01",
+        "EDX_9MA0_2020_OCTOBER_01_Q11_U02"
+      ],
+      "before": "Selecting one follow-up could add an independent sibling through the whole connected group.",
+      "after": "Selection follows the required prerequisite closure, preserves source order and counts each required attempt once.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/multipart-audit.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/engine/linked-parts.js"
+      ],
+      "pr": 155,
+      "printed_references": [
+        "Q11(a)",
+        "Q11(b)"
+      ],
+      "changed_pack_files": []
+    },
+    {
+      "id": "F02",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Marks and difficulty filters on linked cards",
+      "subject_ids": [],
+      "modes": [
+        "individual",
+        "builder"
+      ],
+      "affected_count": 1017,
+      "affected_count_unit": "linked card tariffs",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Filters used a component total that could differ from the displayed selectable card.",
+      "after": "Filter and displayed tariff use the scored units included on the card.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/multipart-audit.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/engine/filter-engine.js"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F03",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Next question at a results-page boundary",
+      "subject_ids": [],
+      "modes": [
+        "individual"
+      ],
+      "affected_count": null,
+      "affected_count_unit": "all affected filtered page boundaries",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Next could stop at the final card of the current result page.",
+      "after": "Next opens the first card on the following results page and retains the previous answer.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/practice-layout.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F04",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "OCR PE independent scored parts",
+      "subject_ids": [
+        "OCR_GCSE_PE_J587"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 18,
+      "affected_count_unit": "papers",
+      "paper_ids": [
+        "OCR_J587_2018_JUNE_P1"
+      ],
+      "question_ids": [
+        "OCR_J587_2018_JUNE_P1_Q22_a",
+        "OCR_J587_2018_JUNE_P1_Q22_b"
+      ],
+      "before": "101 records grouped several independently scored prompts under a numbered question.",
+      "after": "290 printed parts are selectable and markable. All parts have inline schemes. Q22(a) is four marks and Q22(b) is six marks. The two unlettered tasks remain whole questions.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/j587-scored-parts.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/data/packs/jpe-scored-parts.json"
+      ],
+      "pr": 155,
+      "original_parent_records": 101,
+      "scored_children": 290,
+      "exact_part_scheme_crops": 160,
+      "whole_question_scheme_fallbacks": 130,
+      "changed_pack_files": [
+        "data/packs/jpe-scored-parts.json"
+      ]
+    },
+    {
+      "id": "F05",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Saved tests after verified source repairs",
+      "subject_ids": [],
+      "modes": [
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 1821,
+      "affected_count_unit": "verified earlier snapshot fingerprints",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "A source repair could invalidate the representation pinned in a saved test.",
+      "after": "Verified earlier versions resolve using exact revision aliases. Both published versions of all 101 retired PE records remain markable.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/test-snapshot.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/j587-scored-parts.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/engine/source-audit-snapshot-revisions.js"
+      ],
+      "pr": 155,
+      "pe_published_snapshot_checks": 202,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F06",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Film Studies tasks, set films and scheme scope",
+      "subject_ids": [
+        "EDUQAS_ALEVEL_FILM_A670QS"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 126,
+      "affected_count_unit": "source task and set-film links",
+      "paper_ids": [
+        "EDUQAS_A670QS_2025_JUNE_C1"
+      ],
+      "question_ids": [],
+      "before": "Set choices and official scheme targets could open away from the task, grid or indicative material.",
+      "after": "Question cards retain the task and film choices, inline scheme content and precise official grid and indicative-content links.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/film/bank.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/data/packs/film/EDUQAS_A670QS_2025_JUNE_C1.json"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/film/EDUQAS_A670QS_2019_JUNE_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2019_JUNE_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2020_AUTUMN_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2020_AUTUMN_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2021_AUTUMN_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2021_AUTUMN_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2022_JUNE_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2022_JUNE_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2023_JUNE_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2023_JUNE_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2024_JUNE_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2024_JUNE_C2.json",
+        "data/packs/film/EDUQAS_A670QS_2025_JUNE_C1.json",
+        "data/packs/film/EDUQAS_A670QS_2025_JUNE_C2.json",
+        "data/packs/film/EDUQAS_A670QS_SAM2017_C1.json",
+        "data/packs/film/EDUQAS_A670QS_SAM2017_C2.json",
+        "data/packs/film/EDUQAS_A670QS_SAM2023_C1.json",
+        "data/packs/film/EDUQAS_A670QS_SAM2023_C2.json"
+      ]
+    },
+    {
+      "id": "F07",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Drama required paired prompts and extracts",
+      "subject_ids": [
+        "EDUQAS_ALEVEL_DRAMA_A690QS"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": null,
+      "affected_count_unit": "reviewed affected questions",
+      "paper_ids": [
+        "EDUQAS_A690QS_2025_JUNE_C3"
+      ],
+      "question_ids": [],
+      "before": "A required paired prompt and source extract could be omitted or linked repeatedly.",
+      "after": "The paired ten- and thirty-mark tasks and correct extract links are retained in source order.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/drama-2025-bank.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/drama-resource-qa.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/drama/EDUQAS_A690QS_2018_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2019_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2020_AUTUMN_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2021_AUTUMN_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2022_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2023_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2024_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2025_JUNE_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_2027_AEMS_C3.json",
+        "data/packs/drama/EDUQAS_A690QS_SAM_C3.json"
+      ]
+    },
+    {
+      "id": "F08",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Food Preparation graph image paths",
+      "subject_ids": [
+        "EDUQAS_GCSE_FOOD_C560P1"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 4,
+      "affected_count_unit": "graph images",
+      "paper_ids": [
+        "EDUQAS_C560P1_2018_JUNE_C1"
+      ],
+      "question_ids": [
+        "EDUQAS_C560P1_2018_JUNE_C1_Q2A"
+      ],
+      "before": "Hyphenated graph asset paths failed to display and the caption could appear twice.",
+      "after": "Graphs decode through the source-image resolver and each caption appears once.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/source-image-path.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/gcsefood/EDUQAS_C560P1_2018_JUNE_C1.json"
+      ]
+    },
+    {
+      "id": "F09",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "GCSE Religious Studies printed instructions",
+      "subject_ids": [
+        "AQA_GCSE_RS_8062"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 36,
+      "affected_count_unit": "multiple-choice units",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Some prompts omitted printed instructions or included a stray margin tariff.",
+      "after": "Printed instructions and actual task wording are retained and margin artifacts removed.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/gcsers-bank.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/gcsers/AQA_8062_2020_NOVEMBER_13.json",
+        "data/packs/gcsers/AQA_8062_2020_NOVEMBER_15.json",
+        "data/packs/gcsers/AQA_8062_2021_NOVEMBER_13.json",
+        "data/packs/gcsers/AQA_8062_2021_NOVEMBER_15.json",
+        "data/packs/gcsers/AQA_8062_2022_JUNE_13.json",
+        "data/packs/gcsers/AQA_8062_2022_JUNE_15.json",
+        "data/packs/gcsers/AQA_8062_2023_JUNE_13.json",
+        "data/packs/gcsers/AQA_8062_2023_JUNE_15.json",
+        "data/packs/gcsers/AQA_8062_2024_JUNE_13.json",
+        "data/packs/gcsers/AQA_8062_2024_JUNE_15.json",
+        "data/packs/gcsers/AQA_8062_2025_JUNE_13.json",
+        "data/packs/gcsers/AQA_8062_2025_JUNE_15.json",
+        "data/packs/gcsers/AQA_8062_SAM1_13.json",
+        "data/packs/gcsers/AQA_8062_SAM1_15.json",
+        "data/packs/gcsers/AQA_8062_SAM2026_13.json",
+        "data/packs/gcsers/AQA_8062_SAM2026_15.json",
+        "data/packs/gcsers/AQA_8062_SAM2_13.json",
+        "data/packs/gcsers/AQA_8062_SAM2_15.json"
+      ]
+    },
+    {
+      "id": "F10",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Printed order in English Literature",
+      "subject_ids": [
+        "EDUQAS_GCSE_ENGLIT_C720QS"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 7,
+      "affected_count_unit": "papers",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Question resets or labels could produce an order different from the board booklet.",
+      "after": "Complete paper listings retain the source sequence.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/content-paper-order.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F11",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "OCR IT printed tariffs",
+      "subject_ids": [
+        "OCR_L3_IT_AAQ"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 42,
+      "affected_count_unit": "tariffs",
+      "paper_ids": [
+        "OCR_F200_SAMPLE",
+        "OCR_F201_SAMPLE"
+      ],
+      "question_ids": [],
+      "before": "Stored tariffs differed from the printed sample questions.",
+      "after": "Stored and displayed marks follow the verified sample paper.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/it-bank.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/itbank/OCR_F200_SAMPLE.json",
+        "data/packs/itbank/OCR_F201_SAMPLE.json"
+      ]
+    },
+    {
+      "id": "F12",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Geography figure and blank-page crops",
+      "subject_ids": [
+        "AQA_ALEVEL_GEOG_7037"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 11,
+      "affected_count_unit": "reviewed figure/context units",
+      "paper_ids": [
+        "AQA_7036_SAMPLE_01",
+        "AQA_7037_2023_JUNE_02",
+        "AQA_7037_SAMPLE_01",
+        "AQA_7037_SAMPLE_02"
+      ],
+      "question_ids": [],
+      "before": "Blank-page notices or duplicate figure material appeared with the question.",
+      "after": "The relevant question and figure appear with the necessary context.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/geography-bank.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/geography/AQA_7036_2022_JUNE_01.json",
+        "data/packs/geography/AQA_7036_SAMPLE_01.json",
+        "data/packs/geography/AQA_7037_2023_JUNE_02.json",
+        "data/packs/geography/AQA_7037_SAMPLE_01.json",
+        "data/packs/geography/AQA_7037_SAMPLE_02.json"
+      ]
+    },
+    {
+      "id": "F13",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Biology working space and prerequisite crops",
+      "subject_ids": [
+        "EDX_ALEVEL_BIOL_9BN0"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 11,
+      "affected_count_unit": "reviewed crops",
+      "paper_ids": [
+        "EDX_9BN0_2017_JUNE_02",
+        "EDX_9BN0_2018_JUNE_01",
+        "EDX_9BN0_SAMPLE_01"
+      ],
+      "question_ids": [],
+      "before": "Excess working space and repeated context obscured the task.",
+      "after": "Crops preserve the task, diagrams and genuine prerequisites while removing the reviewed repetition and empty space.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/biology-bank.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/biology/EDX_9BN0_2017_JUNE_02.json",
+        "data/packs/biology/EDX_9BN0_2018_JUNE_01.json",
+        "data/packs/biology/EDX_9BN0_SAMPLE_01.json"
+      ]
+    },
+    {
+      "id": "F14",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Physics context repeated or too broad",
+      "subject_ids": [
+        "EDX_ALEVEL_PHYS_9PH0"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 3,
+      "affected_count_unit": "reviewed context prompts",
+      "paper_ids": [],
+      "question_ids": [
+        "EDX_8PH0_2019_JUNE_01_Q16_U04",
+        "EDX_9PH0_2019_JUNE_01_Q13_U05"
+      ],
+      "before": "Legacy shared HTML could repeat the same printed context image.",
+      "after": "Reviewed context appears once, and old saved exports retain exact aliases.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/physics-bank.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/multipart-audit.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/physics/EDX_8PH0_2019_JUNE_01.json",
+        "data/packs/physics/EDX_9PH0_2019_JUNE_01.json"
+      ]
+    },
+    {
+      "id": "F15",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Further Maths polar equation and lead-in in exported tests",
+      "subject_ids": [
+        "EDX_ALEVEL_FMATH_9FM0"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 2,
+      "affected_count_unit": "parts",
+      "paper_ids": [
+        "EDX_9FM0_2023_JUNE_P2"
+      ],
+      "question_ids": [
+        "EDX_9FM0_2023_JUNE_P2_Q04_U02",
+        "EDX_9FM0_2023_JUNE_P2_Q04_U03"
+      ],
+      "before": "The polar equation was omitted from an exported prompt and the tangent statement could repeat.",
+      "after": "Both parts retain the printed equation and show the shared tangent statement once.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/test-pdf-render.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/further-maths.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": [
+        "data/packs/fmaths/EDX_8FM0_2018_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2020_AUTUMN_24.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_23.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_28.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_22.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_24.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_22.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_27.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_28.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_23.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_27.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_01.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_21.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_22.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_23.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_24.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_25.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_26.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_27.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_28.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3B.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P4B.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P4C.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P4D.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3B.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4A.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4B.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4D.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_02.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3A.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3B.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3C.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3D.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4A.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4E.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4F.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4G.json"
+      ]
+    },
+    {
+      "id": "F16",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Sitting instructions, choices and complete paper sources",
+      "subject_ids": [],
+      "modes": [
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 210,
+      "affected_count_unit": "approximately reviewed choice papers",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "A sitting could omit section or choice instructions and its source link.",
+      "after": "The runner and saved review retain the named paper, section choices, attainable total and original source.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/paper-sitting-browser.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/paper-choice.test.mjs"
+      ],
+      "pr": 155,
+      "count_precision": "approximately",
+      "changed_pack_files": []
+    },
+    {
+      "id": "F17",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Collection and partially extracted sitting controls",
+      "subject_ids": [],
+      "modes": [
+        "past_paper"
+      ],
+      "affected_count": 29,
+      "affected_count_unit": "collection-only records",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Collection links or partial extractions could advertise a complete interactive sitting.",
+      "after": "The catalogue describes the available PDF or partial practice and offers applicable controls.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/paper-sitting-browser.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/ui/views/papers.js"
+      ],
+      "pr": 155,
+      "partial_records_reviewed": 11,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F18",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Unavailable required Chemistry stimuli",
+      "subject_ids": [
+        "OCR_ALEVEL_CHEM_H432"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 2,
+      "affected_count_unit": "questions",
+      "paper_ids": [
+        "OCR_H032_2017_JUNE_02"
+      ],
+      "question_ids": [],
+      "before": "Questions with unavailable essential source material could be offered for a sitting.",
+      "after": "The existing availability rules exclude those tasks from eligible sitting questions.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/engine/paper-choice.js",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/paper-choice.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F19",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Custom duration applied at Start and Export",
+      "subject_ids": [],
+      "modes": [
+        "builder"
+      ],
+      "affected_count": null,
+      "affected_count_unit": "all custom-duration tests",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Entering five minutes and immediately starting or exporting could use the previous fifty-minute value.",
+      "after": "Start and Export apply the latest valid duration synchronously. The regression exercises both immediate actions.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/builder-duration-browser.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F20",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Long result-list image hydration and layout",
+      "subject_ids": [],
+      "modes": [
+        "individual"
+      ],
+      "affected_count": null,
+      "affected_count_unit": "long result lists",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Eager source image hydration and layout made long question lists expensive.",
+      "after": "Source images and fitting are deferred until a card approaches the viewport, including hidden details when opened.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/practice-layout.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/ui/question-fit.js"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F21",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Public catalogue counts after source changes",
+      "subject_ids": [],
+      "modes": [
+        "catalogue"
+      ],
+      "affected_count": 40,
+      "affected_count_unit": "registered subjects",
+      "paper_ids": [],
+      "question_ids": [],
+      "before": "Generated pages could retain stale totals and the generator retained all bank bundles.",
+      "after": "Public counts are regenerated and counting releases each loaded bank.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tools/public/build.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/public-pages.test.mjs"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F22",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "Archived OCR Chemistry examiner feedback",
+      "subject_ids": [
+        "OCR_ALEVEL_CHEM_H432"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 7,
+      "affected_count_unit": "component papers",
+      "paper_ids": [
+        "OCR_H032_2016_JUNE_01",
+        "OCR_H032_2016_JUNE_02"
+      ],
+      "question_ids": [],
+      "before": "Older public archive reports had no verified question targets.",
+      "after": "Seven checksum-reviewed reports supply 244 exact links, fourteen shared links and eleven verified omissions. Source availability remains separately classified.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/examiner-report-ocr-archives.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tools/reports/ocr_chemistry_archives.py"
+      ],
+      "pr": 155,
+      "changed_pack_files": []
+    },
+    {
+      "id": "F23",
+      "kind": "confirmed_defect",
+      "status": "merged_verified_by_tests",
+      "title": "June 2019 GCSE Psychology examiner feedback",
+      "subject_ids": [
+        "AQA_GCSE_PSYCH_8182"
+      ],
+      "modes": [
+        "individual",
+        "builder",
+        "past_paper"
+      ],
+      "affected_count": 23,
+      "affected_count_unit": "scored units",
+      "paper_ids": [
+        "AQA_8182_2019_JUNE_P1",
+        "AQA_8182_2019_JUNE_P2"
+      ],
+      "question_ids": [],
+      "before": "Both reports were marked unverified although public archives preserved the AQA-authored PDFs.",
+      "after": "Nineteen scored units have precise page links and four have verified publisher omissions. The app identifies the archived source.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/aqa-examiner-report.test.mjs",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tools/reports/aqa_gcsepsych_archives.py"
+      ],
+      "pr": 159,
+      "merge_commit": "59ea6b89fe2d390a42fe07b023cd1487e7d7e316",
+      "changed_pack_files": []
+    },
+    {
+      "id": "C01",
+      "kind": "source_calibration",
+      "status": "verified_source_discrepancy",
+      "title": "Further Maths Q7(b) source tariff",
+      "subject_ids": [
+        "EDX_ALEVEL_FMATH_9FM0"
+      ],
+      "paper_ids": [
+        "EDX_9FM0_2023_JUNE_P2"
+      ],
+      "question_reference": "Q7(b)",
+      "displayed_part_marks": 2,
+      "combined_group_marks": 8,
+      "detail": "The question-paper tariff resolves the inconsistent scheme subtotal, and the source note remains visible.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/further-maths.test.mjs"
+      ],
+      "changed_pack_files": [
+        "data/packs/fmaths/EDX_8FM0_2018_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2020_AUTUMN_24.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_23.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2022_JUNE_28.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_22.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_24.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2023_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_21.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_22.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_26.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_27.json",
+        "data/packs/fmaths/EDX_8FM0_2024_JUNE_28.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_01.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_23.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_25.json",
+        "data/packs/fmaths/EDX_8FM0_2025_JUNE_27.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_01.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_21.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_22.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_23.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_24.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_25.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_26.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_27.json",
+        "data/packs/fmaths/EDX_8FM0_SAMPLE_28.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2019_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2020_AUTUMN_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2021_AUTUMN_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3B.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P4B.json",
+        "data/packs/fmaths/EDX_9FM0_2022_JUNE_P4C.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2023_JUNE_P4D.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2024_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P1.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P2.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3A.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3B.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P3D.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4A.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4B.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4C.json",
+        "data/packs/fmaths/EDX_9FM0_2025_JUNE_P4D.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_02.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3A.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3B.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3C.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_3D.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4A.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4E.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4F.json",
+        "data/packs/fmaths/EDX_9FM0_SAMPLE_4G.json"
+      ]
+    },
+    {
+      "id": "C02",
+      "kind": "source_calibration",
+      "status": "verified_split",
+      "title": "Maths Q11(a) and Q11(b) examiner comments",
+      "subject_ids": [
+        "EDX_ALEVEL_MATH_9MA0"
+      ],
+      "paper_ids": [
+        "EDX_9MA0_2020_OCTOBER_01"
+      ],
+      "detail": "Separate comments open at the verified PDF pages 6 and 6–7, with independent answers and the correct report when revealing the scheme.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/maths-bank.test.mjs"
+      ],
+      "changed_pack_files": [
+        "data/packs/maths/EDX_8MA0_2025_JUNE_01.json",
+        "data/packs/maths/EDX_8MA0_2025_JUNE_21.json",
+        "data/packs/maths/EDX_9MA0_2019_JUNE_32.json",
+        "data/packs/maths/EDX_9MA0_2020_OCTOBER_01.json",
+        "data/packs/maths/EDX_9MA0_2022_JUNE_32.json"
+      ]
+    },
+    {
+      "id": "B01",
+      "kind": "confirmed_availability_gap",
+      "status": "prepared_local_commit_blocked_by_workspace",
+      "title": "Six archived OCR PE examiner reports",
+      "subject_ids": [
+        "OCR_GCSE_PE_J587"
+      ],
+      "paper_ids": [
+        "OCR_J587_2018_JUNE_P1",
+        "OCR_J587_2018_JUNE_P2",
+        "OCR_J587_2019_JUNE_P1",
+        "OCR_J587_2019_JUNE_P2",
+        "OCR_J587_2020_AUTUMN_P1",
+        "OCR_J587_2020_AUTUMN_P2"
+      ],
+      "source_identifiers": [
+        "538184",
+        "538185",
+        "622573",
+        "622574",
+        "650901",
+        "650902"
+      ],
+      "prepared_commits": [
+        "faebdca8",
+        "2cf9b289"
+      ],
+      "local_integration_commit": "de8e175ccacbf9271e3356dc448d7ef93e44ef6d",
+      "verification": "Six OCR-authored archive PDFs and QP/MS identities were checked in the completed source lane. Sixteen combined archive regression tests passed locally. The final source files cannot be retrieved while the workspace is unavailable.",
+      "scope": "109 question or shared sections across June 2018 and 2019; Autumn 2020 uses paper-wide feedback.",
+      "blocker": "The execution environment is unavailable, and the local commits have not been pushed.",
+      "changed_pack_files": [
+        "data/packs/jpe-scored-parts.json"
+      ]
+    },
+    {
+      "id": "B02",
+      "kind": "source_scope_limit",
+      "status": "ambiguous_publisher_references",
+      "title": "Four unresolved exact feedback references",
+      "question_ids": [
+        "OCR_H432_2020_NOVEMBER_01_Q16_a",
+        "AQA_8035_2020_NOVEMBER_02_Q01_P03",
+        "AQA_8035_2021_NOVEMBER_02_Q01_P08",
+        "AQA_8035_2021_NOVEMBER_02_Q01_P09"
+      ],
+      "detail": "The report wording admits multiple printed targets. Full-PDF feedback retains the documented scope.",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/docs/EXAMINER-REPORT-COVERAGE.md"
+      ],
+      "changed_pack_files": []
+    },
+    {
+      "id": "B03",
+      "kind": "source_availability_limit",
+      "status": "searched_public_sources_unlocated",
+      "title": "Other searched report sources",
+      "paper_ids": [
+        "EDX_8BN0_2022_JUNE_02",
+        "OCR_H032_2021_NOVEMBER_01",
+        "OCR_H032_2021_NOVEMBER_02",
+        "AQA_7036_2020_NOVEMBER_01",
+        "AQA_7036_2020_NOVEMBER_02",
+        "AQA_7037_2021_NOVEMBER_01",
+        "AQA_7037_2021_NOVEMBER_02",
+        "AQA_7152_2020_NOVEMBER_01",
+        "AQA_7152_2020_NOVEMBER_02",
+        "AQA_7152_2020_NOVEMBER_03",
+        "AQA_7152_2021_NOVEMBER_01",
+        "AQA_7152_2021_NOVEMBER_02",
+        "AQA_7152_2021_NOVEMBER_03",
+        "AQA_7181_2020_NOVEMBER_01",
+        "AQA_7181_2020_NOVEMBER_02",
+        "AQA_7191_2020_NOVEMBER_01",
+        "AQA_7191_2020_NOVEMBER_02",
+        "AQA_7192_2025_JUNE_01",
+        "EDUQAS_A670QS_2021_AUTUMN_C1",
+        "EDUQAS_A670QS_2021_AUTUMN_C2",
+        "EDUQAS_A690QS_2020_AUTUMN_C3",
+        "EDUQAS_A690QS_2021_AUTUMN_C3",
+        "AQA_7692_2020_AUTUMN_P1",
+        "AQA_7692_2020_AUTUMN_P2",
+        "AQA_7692_2021_AUTUMN_P1",
+        "AQA_7692_2021_AUTUMN_P2",
+        "AQA_7692_2025_JUNE_P2",
+        "OCR_CTECSPORT_2021_JANUARY_U3",
+        "OCR_J411_2021_NOVEMBER_41",
+        "OCR_J411_2021_NOVEMBER_52",
+        "OCR_J411_2021_NOVEMBER_61",
+        "OCR_J411_2021_NOVEMBER_71",
+        "OCR_J411_2021_NOVEMBER_83",
+        "EDUQAS_C690QS_2021_AUTUMN_C3",
+        "EDUQAS_C560P1_2021_NOVEMBER_C1",
+        "OCR_J587_2021_AUTUMN_P1",
+        "OCR_J587_2021_AUTUMN_P2"
+      ],
+      "detail": "Publisher catalogues and public archives were checked. No matching public PDF was verified for these exact paper identities. Near-matching qualifications, years and components were excluded.",
+      "blocker": "A verified matching public document is needed for new question-level mapping."
+    }
+  ],
+  "limitations": [
+    "The full original per-record inventory, screenshots, workbook and evidence ZIP were generated in the workspace. They could not be exported after the environment became unavailable. This release ledger preserves the recorded verification results and committed regression/source references.",
+    "Post-release production browser replay remains pending. Cloudflare deployment history required a sign-in in the observed browser session.",
+    "The main report integration retains searched-but-unlocated public sources. An unsuccessful search establishes unresolved availability. The six recovered PE sources are specifically tracked in B01."
+  ],
+  "bank_evidence": "Qualification rows and labels were reread from the published data/subjects.json. The additional H051 row follows its documented F180 shared qualification. Route outcomes preserve the completed local browser ledger from the audit. Each route outcome concerns a named representative sample.",
+  "report_source_availability": {
+    "administered_papers": 945,
+    "verified_public_reports": 868,
+    "publisher_confirmed_unpublished": 34,
+    "searched_without_verified_integrated_report": 43,
+    "unsearched_administered_papers": 0,
+    "source_gaps_in_main": [
+      "EDX_8BN0_2022_JUNE_02",
+      "OCR_H032_2021_NOVEMBER_01",
+      "OCR_H032_2021_NOVEMBER_02",
+      "AQA_7036_2020_NOVEMBER_01",
+      "AQA_7036_2020_NOVEMBER_02",
+      "AQA_7037_2021_NOVEMBER_01",
+      "AQA_7037_2021_NOVEMBER_02",
+      "AQA_7152_2020_NOVEMBER_01",
+      "AQA_7152_2020_NOVEMBER_02",
+      "AQA_7152_2020_NOVEMBER_03",
+      "AQA_7152_2021_NOVEMBER_01",
+      "AQA_7152_2021_NOVEMBER_02",
+      "AQA_7152_2021_NOVEMBER_03",
+      "AQA_7181_2020_NOVEMBER_01",
+      "AQA_7181_2020_NOVEMBER_02",
+      "AQA_7191_2020_NOVEMBER_01",
+      "AQA_7191_2020_NOVEMBER_02",
+      "AQA_7192_2025_JUNE_01",
+      "EDUQAS_A670QS_2021_AUTUMN_C1",
+      "EDUQAS_A670QS_2021_AUTUMN_C2",
+      "EDUQAS_A690QS_2020_AUTUMN_C3",
+      "EDUQAS_A690QS_2021_AUTUMN_C3",
+      "AQA_7692_2020_AUTUMN_P1",
+      "AQA_7692_2020_AUTUMN_P2",
+      "AQA_7692_2021_AUTUMN_P1",
+      "AQA_7692_2021_AUTUMN_P2",
+      "AQA_7692_2025_JUNE_P2",
+      "OCR_CTECSPORT_2021_JANUARY_U3",
+      "OCR_J411_2021_NOVEMBER_41",
+      "OCR_J411_2021_NOVEMBER_52",
+      "OCR_J411_2021_NOVEMBER_61",
+      "OCR_J411_2021_NOVEMBER_71",
+      "OCR_J411_2021_NOVEMBER_83",
+      "EDUQAS_C690QS_2021_AUTUMN_C3",
+      "EDUQAS_C560P1_2021_NOVEMBER_C1",
+      "OCR_J587_2018_JUNE_P1",
+      "OCR_J587_2018_JUNE_P2",
+      "OCR_J587_2019_JUNE_P1",
+      "OCR_J587_2019_JUNE_P2",
+      "OCR_J587_2020_AUTUMN_P1",
+      "OCR_J587_2020_AUTUMN_P2",
+      "OCR_J587_2021_AUTUMN_P1",
+      "OCR_J587_2021_AUTUMN_P2"
+    ],
+    "additional_verified_report_papers_prepared": 6
+  }
+}
