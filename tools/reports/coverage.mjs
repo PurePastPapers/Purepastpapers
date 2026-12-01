@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { reportScopeReviewedFor } from '../../js/engine/examiner-report.js';
 
 const coverageKinds = [
   'exact_inline', 'shared_inline', 'parent_inline', 'question_inline', 'section_inline', 'paper_inline',
@@ -65,15 +66,13 @@ export function unitCoverage(unit, report, matches, source, evidence, status) {
     .map(([source_url, numbers]) => ({ source_url, pages: [...numbers].sort((a, b) => a - b) }));
   const exemplarLinks = matches.matches.flatMap(({ section }) => section.exemplar_links || []);
   const confirmedUndiscussed = evidence?.verified_undiscussed_question_ids?.includes(unit.question_id);
-  const complete = report && (evidence?.scope_verified_exhaustive
-    || ['integrated', 'general_only'].includes(report.coverage_status)
-    || (!report.coverage_status && report.sections.length > 0));
+  const reviewedScope = reportScopeReviewedFor(unit, report) || (report && evidence?.scope_verified_exhaustive) || confirmedUndiscussed;
   const noScopedFeedback = !strongestInline && !pagesByUrl.size && !exemplarLinks.length;
-  const unresolvedMatch = noScopedFeedback && report && !complete && !confirmedUndiscussed;
+  const unresolvedMatch = noScopedFeedback && report && !reviewedScope;
   let kind = strongestInline;
   if (!kind && (pagesByUrl.size || exemplarLinks.length)) kind = 'targeted_page';
   if (!kind && inline(report?.general)) kind = 'paper_inline';
-  if (!kind && (complete || confirmedUndiscussed)) kind = 'unmentioned';
+  if (!kind && reviewedScope) kind = 'unmentioned';
   if (!kind && source) kind = 'full_pdf';
   if (!kind && status === 'verified_published') kind = 'published_unintegrated';
   if (!kind && status === 'verified_unpublished') kind = 'verified_unpublished';
@@ -84,7 +83,7 @@ export function unitCoverage(unit, report, matches, source, evidence, status) {
     ...(secondaryPages.length ? { secondary_page_links: secondaryPages } : {}),
     ...(exemplarLinks.length ? { sample_commentary_links: exemplarLinks } : {}),
     ...(unresolvedMatch ? { unresolved_match: true } : {}),
-    ...(noScopedFeedback && (complete || confirmedUndiscussed) ? { no_question_comment: true } : {}),
+    ...(noScopedFeedback && reviewedScope ? { no_question_comment: true } : {}),
   };
 }
 
@@ -122,6 +121,11 @@ function validateReport(root, report, indexEntry, paper, source, issues) {
     sources.add(secondary.source_url);
   }
   if (report.sections.length !== indexEntry.sections) flag('Indexed section count differs from report');
+  const undiscussed = report.verified_undiscussed_question_ids || [];
+  const paperUnits = new Set(paper.question_ids);
+  if (new Set(undiscussed).size !== undiscussed.length || undiscussed.some((id) => !paperUnits.has(id))) {
+    flag('Verified undiscussed units must be unique questions from this paper');
+  }
   const ids = new Set();
   for (const section of [report.general, ...report.sections].filter(Boolean)) {
     if (section !== report.general) {

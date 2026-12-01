@@ -4,32 +4,34 @@
     "AQA_7036_SAMPLE_01": {
       "status": "not_found",
       "search_url": "https://www.aqa.org.uk/subjects/geography/as-level/geography-7036/assessment-resources",
-      "archive_attempts": ["https://filestore.aqa.org.uk/resources/geography/AQA-70361-EX.PDF"],
-      "reason": "A search of AQA's public specimen resources found no matching AS Paper 1 answers and commentary. The candidate legacy endpoint could not be accessed."
+      "archive_attempts": [
+        "https://filestore.aqa.org.uk/resources/geography/AQA-70361-EX.PDF"
+      ],
+      "reason": "AQA’s AS assessment catalogue lists the specimen question paper and mark scheme for Paper 1 and an answers and commentary booklet for Paper 2. No Paper 1 commentary was found in the catalogue or public search. The candidate legacy Paper 1 commentary URL returned HTTP 404."
     },
     "AQA_7036_SAMPLE_02": {
-      "status": "unverified",
+      "status": "verified_published",
       "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70362-EX.PDF",
+      "source_sha256": "8bd5734cf649fbd809fb39672c4ef83208f389a0a5ede6a8d1691e333cf4624b",
       "source_pages": 22,
       "source_kind": "sample_commentary",
-      "archive_publication_observed": true,
-      "reason": "Indexed publisher PDF is marked 7036/2 Sample Set 1 and includes the same studied-place, historical map and factory closure questions shown in Practice. Direct requests for the publisher PDF and modern URL failed during this audit, leaving its current student access and the source checksum unverified."
+      "reason": "AQA’s marked specimen responses. The prompts and marks match the active specimen, and the linked pages contain examiner annotations or commentary. The commentary transcribes “extent” as “extend” in Question 03.4."
     },
     "AQA_7037_SAMPLE_01": {
-      "status": "unverified",
+      "status": "verified_published",
       "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70371-EX-HAZARDS.PDF",
+      "source_sha256": "341a083fc017293d66730b55305f44320db236974567cf1881cf943c870f8d3e",
       "source_pages": 10,
       "source_kind": "sample_commentary",
-      "archive_publication_observed": true,
-      "reason": "Indexed publisher commentary is labelled 7037 Paper 1 Hazards Q05.8. The Park Model prompt resembles Practice part 5.5, and the numbering needs independent resolution against the original booklet. Direct retrieval of the publisher PDF also failed."
+      "reason": "AQA’s marked specimen responses. The prompts and marks match the active specimen, and the linked pages contain examiner annotations or commentary. The resource labels this question 05.8 and the active specimen prints 05.5."
     },
     "AQA_7037_SAMPLE_02": {
-      "status": "unverified",
+      "status": "verified_published",
       "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70372-EX-S1-2.PDF",
+      "source_sha256": "fc9d0939a94d471a7fe3e5cfce62eecded145ffc4eb0afe616d91213079851b8",
       "source_pages": 26,
       "source_kind": "sample_commentary",
-      "archive_publication_observed": true,
-      "reason": "Indexed publisher PDF is marked 7037 Paper 2 Sample Set 1 and its Antarctica question 1.4 matches the Practice prompt. Direct requests for the publisher PDF and modern URL failed during this audit, leaving its current student access and the source checksum unverified."
+      "reason": "AQA’s marked specimen responses. The prompts and marks match the active specimen, and the linked pages contain examiner annotations or commentary."
     }
   }
 }

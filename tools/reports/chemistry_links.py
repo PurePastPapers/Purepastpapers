@@ -23,6 +23,7 @@ SUMMARY_URL = 'https://www.ocr.org.uk/Images/514637-examiner-comment-summary.pdf
 SUMMARY_SHA = 'b67f76e5672005b3343bd847839252a066ad8d7b4405c984824b84634fd96a85'
 PART = r'(?:\([a-z]+\))+'
 HEADING = re.compile(r'^(Questions?\s+|Section [AB] overview$|Paper (?:H[04]32/)?\d+ series overview$)')
+EXEMPLAR_CAPTION = re.compile(r'Exemplar \d+\.?', re.I)
 TOC_ENTRY = re.compile(r'^\s*(.+?)\s*\.{5,}\s*(\d+)\s*$')
 # Corrected from the original question papers and the matching material printed
 # below OCR's heading. The report's own spelling is preserved in `heading`.
@@ -35,6 +36,40 @@ CORRECTIONS = {
     ('OCR_H432_2024_JUNE_01', 28, 'Question 18 (a) (ii)'): '18(b)(ii)',
 }
 WITHDRAWN = {('OCR_H432_2022_JUNE_01', 'Question 13')}
+# The 2018 report discusses (a)(ii) in the final paragraph under the
+# preceding heading. The original question identifies that part by its request
+# for the systematic name of alcohol E.
+PROSE_PARTS = {
+    'OCR_H032_2018_JUNE_01': [('25(a)(ii)', 31, 'Question 25(a)(i)')],
+}
+# These passages continue before the next question heading on the following
+# physical PDF page. The 2020 H432/01 printed footer is one page ahead.
+CONTINUATIONS = {
+    ('OCR_H032_2020_NOVEMBER_01', '21(b)', 5): [6],
+    ('OCR_H032_2020_NOVEMBER_01', '22(c)', 6): [7],
+    ('OCR_H432_2020_NOVEMBER_01', '20(b)', 5): [6],
+}
+# Scored-unit suffixes checked against the full public reports, including the
+# references in overviews and misconception boxes. General paper feedback is
+# still available. H432/01 Autumn 2020 Question 16(a) is kept as unresolved:
+# OCR cites it as a level-of-response question, but the booklet gives it 1 mark.
+UNDISCUSSED = {
+    'OCR_H032_2020_NOVEMBER_02': 'Q02_a',
+    'OCR_H432_2020_NOVEMBER_01': (
+        'Q16_b_i Q17_a Q17_b Q18_a Q18_b Q18_c_i Q19_c Q21_b Q21_c Q22_b_i Q22_b_ii'
+    ),
+    'OCR_H432_2020_NOVEMBER_02': (
+        'Q16_b_i Q16_b_ii Q16_d Q17_a_i Q17_a_iii Q17_b Q17_c_i Q17_c_ii '
+        'Q18_b_i Q18_b_ii Q18_b_iii Q19_a_i Q19_a_ii Q19_c_i Q20_b Q21_a Q21_b_i Q21_b_ii Q21_b_iii'
+    ),
+    'OCR_H432_2021_NOVEMBER_01': (
+        'Q16_b_i Q16_b_ii Q16_b_iii Q16_c_i Q16_c_ii Q19_c_i Q19_c_ii Q19_c_iii Q20_a'
+    ),
+    'OCR_H432_2021_NOVEMBER_02': (
+        'Q16_a_ii Q16_b_iii Q16_c_i Q16_c_ii Q17_a Q17_b_i Q17_c Q18_a_i Q18_a_ii Q18_a_iii '
+        'Q18_b Q18_c_i Q18_c_ii Q18_d_i Q18_d_ii Q19_a_i Q19_a_ii Q20_a_ii Q20_b_i Q20_b_ii'
+    ),
+}
 # The body headings are on these physical pages. OCR's contents can number a
 # page differently, skip a heading, or point to the preceding part.
 CONTENTS_OFFSETS = {'OCR_H032_2024_JUNE_01': 1, 'OCR_H432_2024_JUNE_03': 1}
@@ -168,12 +203,12 @@ def modern_headings(pdf, doc, paper_id):
                     continue
                 heading = ''.join(span['text'] for span in line['spans']).strip()
                 if HEADING.match(heading) and '...' not in heading and len(heading) < 110:
-                    body.append((heading, n))
+                    body.append((heading, n, line['bbox'][1]))
     text = subprocess.run(['pdftotext', '-layout', '-f', '2', '-l', '4', str(pdf), '-'],
                           check=True, capture_output=True, text=True).stdout
     advertised = Counter((match[1], int(match[2])) for line in text.splitlines()
                          if (match := TOC_ENTRY.fullmatch(line)) and HEADING.match(match[1]))
-    expected = Counter((heading, page) for heading, n in body
+    expected = Counter((heading, page) for heading, n, _ in body
                        if (page := CONTENTS_EXCEPTIONS.get((paper_id, heading, n),
                                                            n + CONTENTS_OFFSETS.get(paper_id, 0))) is not None)
     if advertised != expected:
@@ -181,14 +216,49 @@ def modern_headings(pdf, doc, paper_id):
     return body
 
 
+def candidate_responses(doc, headings):
+    """Find labelled candidate images inside a printed question's body."""
+    positions = {}
+    for page in doc:
+        lines = (line for block in page.get_text('dict', flags=fitz.TEXTFLAGS_TEXT)['blocks']
+                 for line in block['lines'])
+        captions = [line['bbox'] for line in lines
+                    if EXEMPLAR_CAPTION.fullmatch(''.join(span['text'] for span in line['spans']).strip())]
+        if captions:
+            images = [image['bbox'] for image in page.get_image_info()
+                      if image['bbox'][2] - image['bbox'][0] >= 75]
+            positions[page.number + 1] = [(caption, image) for caption in captions for image in images
+                                          if image[1] >= caption[3] - 2]
+    responses = {}
+    ordered = sorted(headings, key=lambda heading: (heading[1], heading[2]))
+    stops = ordered[1:] + [('', len(doc), float('inf'))]
+    for (heading, first, first_y), (_, last, last_y) in zip(ordered, stops):
+        if not heading.startswith(('Question ', 'Questions ')):
+            continue
+        pages = []
+        for n in range(first, last + 1):
+            top = first_y if n == first else 0
+            bottom = last_y if n == last else float('inf')
+            # Both caption and image must be inside the same question body.
+            if any(top <= caption[1] < bottom and image[3] <= bottom + 2
+                   for caption, image in positions.get(n, ())):
+                pages.append(n)
+        if pages:
+            responses[heading, first] = pages
+    return responses
+
+
 def scope(paper_id, code, pdf, doc, units):
     sections = []
     general_page = None
+    responses = {}
     if paper_id in AUTUMN:
         general_page = 3
         headings = ((label, page) for page, labels in AUTUMN[paper_id].items() for label in labels.split())
     else:
-        headings = modern_headings(pdf, doc, paper_id)
+        body = modern_headings(pdf, doc, paper_id)
+        headings = ((heading, page) for heading, page, _ in body)
+        responses = candidate_responses(doc, body)
     for heading, page in headings:
         if heading.startswith('Paper '):
             general_page = page
@@ -205,10 +275,22 @@ def scope(paper_id, code, pdf, doc, units):
         elif HEADING.match(heading):
             title = heading
         section = {'id': f's{len(sections) + 1}', 'heading': title,
-                   'targets': targets_for(code, label, units), 'pages': [page], 'paras': []}
+                   'targets': targets_for(code, label, units),
+                   'pages': [page, *CONTINUATIONS.get((paper_id, heading, page), [])], 'paras': []}
         if corrected:
             section['source_heading'] = heading
+        if pages := responses.get((heading, page)):
+            section['figures'] = [{'page': figure_page, 'kind': 'candidate_response'}
+                                  for figure_page in pages]
         sections.append(section)
+    for label, page, source_heading in PROSE_PARTS.get(paper_id, []):
+        source_index = next(i for i, section in enumerate(sections)
+                            if section['heading'] == source_heading and section['pages'][0] == page)
+        sections.insert(source_index + 1, {'heading': f'Question {label}',
+                                          'targets': targets_for(code, label, units),
+                                          'pages': [page], 'paras': [], 'source_heading': source_heading})
+    for index, section in enumerate(sections, 1):
+        section['id'] = f's{index}'
     if general_page is None:
         raise ValueError(f'{paper_id}: missing paper overview')
     verify_targets(paper_id, units, sections)
@@ -240,8 +322,8 @@ def main():
                               if entry['is_sample'] else 'OCR public assessment archive has the question paper and mark scheme but no examiner report for this component.')
                     if paper_id.startswith(('OCR_H032_2016_', 'OCR_H032_2017_')):
                         year = entry['year']
-                        filename = '324357-examiners-report.pdf' if year == 2016 else '507779-h432-examiners-report-june.pdf'
-                        reason += f' The OCR Report to Centres is available on a third-party mirror. OCR’s public PDF at /Images/{filename} returns 404.'
+                        filename = '324357-examiners-report.pdf' if year == 2016 else '508604-h032-examiners-report-june.pdf'
+                        reason += f' A third-party mirror lists the OCR Report to Centres. OCR’s public PDF at /Images/{filename} returns 404.'
                     audit[paper_id] = {'status': 'not_found', 'reason': reason, 'search_url': ARCHIVE}
                     continue
             else:
@@ -280,6 +362,17 @@ def main():
                 audit[paper_id] = {'status': 'verified_published', 'source_url': url, 'search_url': ARCHIVE,
                                    'source_kind': kind, 'source_pages': len(doc), 'source_sha256': sha,
                                    'coverage_status': status, 'reason': reason}
+                if suffixes := UNDISCUSSED.get(paper_id):
+                    ids = [f'{paper_id}_{suffix}' for suffix in suffixes.split()]
+                    if set(ids) - {q['question_id'] for q in pack['questions']}:
+                        raise ValueError(f'{paper_id}: reviewed omissions must identify active scored units')
+                    report['verified_undiscussed_question_ids'] = ids
+                    audit[paper_id]['verified_undiscussed_question_ids'] = ids
+                if paper_id == 'OCR_H432_2020_NOVEMBER_01':
+                    audit[paper_id]['unresolved_scope_notes'] = {
+                        f'{paper_id}_Q16_a': 'OCR names 16(a) on PDF page 3 in a level-of-response bullet. '
+                        'The booklet marks 16(a) as one mark, and the detailed report names 16(c) on page 4.'
+                    }
                 results.append((ROOT / f'data/reports/chem/{paper_id}.json', report))
     for path, report in results:
         write_json(path, report)

@@ -63,6 +63,20 @@ def checksum(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def include_verified_omissions(report, questions):
+    """Retain omissions from the manual source review for the same PDF bytes."""
+    evidence = read_json(ROOT / 'data/imports/reports/ocr-source-audit.json')['papers'].get(report['paper_id'], {})
+    ids = evidence.get('verified_undiscussed_question_ids', [])
+    if not ids:
+        return
+    source_hashes = [source['source_sha256'] for source in report.get('sources', [])]
+    audited_hashes = [source['source_sha256'] for source in evidence.get('additional_sources', [])]
+    if (report['source_sha256'] != evidence['source_sha256'] or source_hashes != audited_hashes
+            or set(ids) - {q['question_id'] for q in questions}):
+        raise ValueError(f'{report["paper_id"]}: verified omissions require a new source review')
+    report['verified_undiscussed_question_ids'] = ids
+
+
 def section_letters(document):
     """Locate printed sections in the source question PDF, in reading order."""
     sections = []
@@ -335,6 +349,7 @@ def report_data(base, paper, bank, questions, extracted_on):
         sections.extend(section | {'source_url': url} for section in extra_sections)
     for number, section in enumerate(sections, start=1):
         section['id'] = f's{number}'
+    include_verified_omissions(report, questions)
     return report
 
 
