@@ -184,7 +184,8 @@ async function loadBundle(subjectId) {
   // Crossover tags may point into other subjects: load those trees too, so the
   // learned-topics gate can expand them and the UI can name them.
   // Hide demos from discovery, retaining lookups for saved historical sessions.
-  const questions = [...questionsById.values()].filter(question => CONTENT.showSampleContent || !question.is_sample);
+  const questions = [...questionsById.values()].filter(question => !question.historical_only
+    && (CONTENT.showSampleContent || !question.is_sample));
   const foreignSubjects = new Set();
   for (const question of questions) {
     for (const id of [...(question.primary_spec_points || []), ...(question.crossover_spec_points || [])]) {
@@ -210,10 +211,14 @@ export function reconcilePaperQuestions(papersById, questionsById) {
   const listings = new Map();
   for (const paper of papersById.values()) {
     listings.set(paper.paper_id, new Set((paper.question_ids || [])
-      .filter(id => questionsById.get(id)?.paper_id === paper.paper_id)));
+      .filter(id => {
+        const question = questionsById.get(id);
+        return question?.paper_id === paper.paper_id && !question.historical_only;
+      })));
   }
   const augmented = new Set();
   for (const question of questionsById.values()) {
+    if (question.historical_only) continue;
     const listing = listings.get(question.paper_id);
     if (listing && !listing.has(question.question_id)) {
       listing.add(question.question_id);

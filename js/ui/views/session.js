@@ -21,7 +21,7 @@ import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retr
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-controls-1';
+import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-privacy-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=marking-ink-2';

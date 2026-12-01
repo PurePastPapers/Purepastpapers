@@ -408,3 +408,14 @@ test('9FM0/02 June 2023 Q4(b)–(c) exports its defining equation and tangent st
   ]));
   assert.equal(skippedStem.question.groups[0].blocks.filter(block => block.alt?.startsWith('Printed lead-in')).length, 1);
 });
+
+test('duplicate lead-in metadata matches the exact stem and ignores a superseded lead crop', async () => {
+  const paperId = 'EDX_9FM0_2022_JUNE_P3B';
+  const { questions } = JSON.parse(await readFile(new URL(`../data/packs/fmaths/${paperId}.json`, import.meta.url)));
+  const { leadInStems } = await import('../js/engine/question-resources.js');
+  const question = questions.find(part => part.question_id === `${paperId}_Q06_U03`);
+  const stem = `assets/fmaths/${paperId}/Q06_U02_context.webp`;
+  assert.ok(leadInStems(question).includes(stem));
+  const revised = { ...question, context: { ...question.context, lead_in_image_url: 'replacement.webp' } };
+  assert.ok(!leadInStems(revised).includes(stem));
+});

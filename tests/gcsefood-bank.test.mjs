@@ -129,3 +129,43 @@ test('Food 2018 units render prompts and preserve visual context', () => {
     }
   }
 });
+
+test('inline Food schemes resolve to source-backed, intact image crops', () => {
+  for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
+    const series = year === 2020 || year === 2021 ? 'NOVEMBER' : 'JUNE';
+    const id = `EDUQAS_C560P1_${year}_${series}_C1`;
+    const current = read(`data/packs/gcsefood/${id}.json`);
+    const catalogue = read(`data/foodscheme-assets/${id}.json`);
+    for (const question of current.questions.filter(q => q.content.mark_scheme_image_url?.startsWith('assets/foodscheme/'))) {
+      const name = question.content.mark_scheme_image_url.split('/').at(-1);
+      const entry = catalogue.assets[name];
+      assert.ok(entry, question.question_id);
+      assert.equal(createHash('sha256').update(Buffer.from(entry.base64, 'base64')).digest('hex'), entry.sha256);
+      assert.equal(question.provenance.scheme_pdf_pages_1_based[0], question.provenance.inline_scheme_source_page);
+      if (question.provenance.inline_scheme_source_pages) assert.deepEqual(question.provenance.inline_scheme_source_pages, [19, 20]);
+      assert.equal(question.context.official_scheme_required, true);
+    }
+  }
+});
+
+test('every Food scheme page image resolves and covers its recorded range', () => {
+  for (const year of [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
+    const series = year === 2020 || year === 2021 ? 'NOVEMBER' : 'JUNE';
+    const id = `EDUQAS_C560P1_${year}_${series}_C1`;
+    const current = read(`data/packs/gcsefood/${id}.json`);
+    const catalogue = read(`data/foodscheme-assets/${id}.json`);
+    for (const question of current.questions) {
+      assert.ok(question.content.mark_scheme_html || question.content.mark_scheme_image_url, question.question_id);
+      if (!question.provenance.inline_scheme_page_images) continue;
+      const [start, end] = question.provenance.scheme_pdf_pages_1_based;
+      assert.deepEqual(question.provenance.inline_scheme_page_images, Array.from({length: end - start + 1}, (_, i) => start + i));
+      for (const n of question.provenance.inline_scheme_page_images) {
+        const name = `page_${n}.webp`;
+        assert.ok(question.content.mark_scheme_html.includes(`assets/foodscheme/${id}/${name}`));
+        const asset = catalogue.assets[name];
+        assert.ok(asset, `${id}/${name}`);
+        assert.equal(createHash('sha256').update(Buffer.from(asset.base64, 'base64')).digest('hex'), asset.sha256);
+      }
+    }
+  }
+});

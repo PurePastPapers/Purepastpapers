@@ -92,6 +92,10 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     pv['source_regions'] = entry['source_regions']
                     own_name = question['content']['question_image_url'].rsplit('/', 1)[-1]
                     question['content']['question_image_url'] = render(own_name, entry['source_regions'], renderer, offset)
+                if 'full_question_regions' in entry:
+                    regions = entry['full_question_regions']
+                    name = context['full_question_image_url'].rsplit('/', 1)[-1]
+                    render(name, regions, renderer, offset)
                 if 'context_regions' in entry:
                     old_stem = context.get('stem_image_url')
                     if old_stem:

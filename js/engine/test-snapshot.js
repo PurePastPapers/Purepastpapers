@@ -2,6 +2,8 @@ import { sha256, toHex } from '../core/sha256.js';
 import { sourceImageChecksums } from '../data/source-images.js?v=20261127-pdf3';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
 import { printedQuestionNumber } from './paper-identity.js';
+import { testSnapshotRevisions } from './test-snapshot-revisions.js';
+import { sourceAuditSnapshotRevisions } from './source-audit-snapshot-revisions.js';
 
 const digest = (value) => toHex(sha256(JSON.stringify(value)));
 const sorted = (value) => Array.isArray(value) ? value.map(sorted) : value && typeof value === 'object'
@@ -130,13 +132,23 @@ export function resolveTestSnapshot(snapshot, bundle) {
   }
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const original = questionsById.get(part.id);
-    const matches = (question) => question && !taken.has(question.question_id)
-      && question.paper_id === part.paperId && question.marks === part.maxMarks
-      && contentFingerprint(question, papersById.get(question.paper_id)) === part.fingerprint;
-    const question = matches(original) ? original : legacy.get(part.id)?.find(matches);
-    if (question) {
-      taken.add(question.question_id);
-      resolved.set(part.id, { question, paper: papersById.get(question.paper_id) });
+    const match = (question) => {
+      if (!question || taken.has(question.question_id)
+        || question.paper_id !== part.paperId || question.marks !== part.maxMarks) return null;
+      const paper = papersById.get(question.paper_id);
+      const current = contentFingerprint(question, paper);
+      if (current === part.fingerprint) return { question, paper };
+      const review = testSnapshotRevisions[question.question_id] || sourceAuditSnapshotRevisions[question.question_id];
+      if (!review || review.before !== part.fingerprint || review.after !== current) return null;
+      return {
+        question, paper, compatibleRevision: true,
+        promptRevised: Boolean(review.promptRevised), compatibleCrops: review.compatibleCrops,
+      };
+    };
+    const item = match(original) || legacy.get(part.id)?.map(match).find(Boolean);
+    if (item) {
+      taken.add(item.question.question_id);
+      resolved.set(part.id, item);
     }
   }
   return resolved;
@@ -192,8 +204,12 @@ export async function verifyTestCrops(snapshot, questions, { checksums = sourceI
     const current = questions.get(part.id);
     if (!current) continue;
     const { prompt, scheme } = crops.get(part.id);
+    const [previousPrompt, revisedPrompt] = current.compatibleCrops || [];
+    const compatiblePrompt = current.compatibleCrops && previousPrompt === part.promptCrops && revisedPrompt === prompt;
     verified.set(part.id, {
-      ...current, promptRevised: part.promptCrops !== prompt, schemeRevised: part.schemeCrops !== scheme,
+      ...current,
+      promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt && !compatiblePrompt)),
+      schemeRevised: part.schemeCrops !== scheme,
     });
   }
   return verified;

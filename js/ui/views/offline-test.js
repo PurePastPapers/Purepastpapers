@@ -52,6 +52,7 @@ function snapshotParts(snapshot, questions) {
     groupReference: group.reference,
     question: resolvedQuestion(questions, part.id),
     paper: resolvedPaper(questions, part.id),
+    promptRevised: Boolean(safeMapGet(questions, part.id)?.promptRevised),
     schemeRevised: Boolean(safeMapGet(questions, part.id)?.schemeRevised),
   })));
 }
@@ -128,12 +129,16 @@ export function renderOfflineMarking(element, {
     const value = Object.prototype.hasOwnProperty.call(marks, part.id) ? marks[part.id] : '';
     const schemePresent = !part.schemeRevised && (question.content?.mark_scheme_html || question.content?.mark_scheme_image_url);
     const sourceScheme = [question.provenance?.scheme_source_url, part.paper?.full_mark_scheme_pdf_url].find(url => url && isSafeUrl(url));
+    const sourceQuestion = [question.provenance?.question_source_url, part.paper?.full_paper_pdf_url].find(url => /^https:\/\//i.test(url || ''));
     return html`<article class="card ruled stack offline-test__part">
       <header class="row row--between">
         <div><h2 class="h2">${display}</h2><p class="small muted">${reference || 'Original source reference unavailable'}</p></div>
         <span class="marks-pill">${max} ${max === 1 ? 'mark' : 'marks'}</span>
       </header>
-      <details class="fold"><summary>Show the question</summary>${questionBody(question)}</details>
+      ${part.promptRevised
+        ? html`<p class="small muted">Refer to your exported test for this question. Its saved prompt version is unavailable online.
+          ${sourceQuestion ? html` <a href="${sourceQuestion}" target="_blank" rel="noopener">Open the official question paper</a>` : ''}</p>`
+        : html`<details class="fold"><summary>Show the question</summary>${questionBody(question)}</details>`}
       ${schemePresent ? html`<section><p class="field__label">Mark scheme for ${display}</p>${markSchemeBody(question)}</section>` : ''}
       ${mode === 'parts' && selected ? html`<div class="offline-test__picker">${markPicker({ id: part.id, max, value, attr: 'offline-mark', label: `Marks for ${display}` })}</div>` : ''}
       ${mode === 'parts' && !selected ? html`<p class="small muted">This alternative is not included in the score.</p>` : ''}

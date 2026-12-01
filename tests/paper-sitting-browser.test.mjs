@@ -78,7 +78,14 @@ test('the catalogue offers a PDF sitting only with a paper-specific source', {
     ] },
   }));
 
-  await page.goto(`${base}/#/paper/${subjectId}/AQA_8700_2019_JUNE_P1`);
+  await page.goto(`${base}/#/papers?subject=${subjectId}`);
+  const catalogueCard = (id) => page.locator('.paper-card').filter({
+    has: page.locator(`a[href="#/paper/${subjectId}/${id}"]`),
+  });
+  const partialCard = catalogueCard(partial);
+  await partialCard.getByRole('link', { name: 'View available questions' }).waitFor();
+  assert.equal(await partialCard.getByRole('link', { name: 'Sit paper' }).count(), 0);
+  await catalogueCard('AQA_8700_2019_JUNE_P1').getByRole('link', { name: 'Find official source' }).click();
   await page.getByRole('heading', { name: 'Find this paper in the official collection' }).waitFor();
   assert.equal(await page.locator('[data-start]').count(), 0);
   assert.match(await page.getByRole('link', { name: 'Open AQA past papers' }).getAttribute('href'), /assessment-resources/);

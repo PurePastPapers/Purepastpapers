@@ -5,6 +5,11 @@ export const MODEL = 'gpt-6-luna';
 export const PROMPT_VERSION = '3';
 export const ANSWER_LIMIT = 6000;
 export const HUMANITIES_ANSWER_LIMIT = 12000;
+export const LONG_ESSAY_OUTPUT_TOKENS = 5000;
+
+export function isLongEssay(evidence: Evidence | OfficialQuestion) {
+  return 'humanitiesRubric' in evidence && evidence.humanitiesRubric === 'levels' && evidence.maxMarks >= 15;
+}
 // Most feedback points of each kind (Good / Next time) shown for one humanities answer.
 export const FEEDBACK_ITEMS = 6;
 
@@ -241,6 +246,9 @@ export async function askLuna(options: {
   const { apiKey, evidence, answer, image } = options;
   const official = 'references' in evidence ? evidence : null;
   const humanities = Boolean(official?.humanitiesRubric);
+  const extendedBudget = isLongEssay(evidence);
+  // This includes both hidden reasoning and the structured scoring response.
+  const outputLimit = extendedBudget ? LONG_ESSAY_OUTPUT_TOKENS : humanities || image ? 2000 : 1800;
   const markingPrompt = humanities ? humanitiesInstructions : official ? officialInstructions : markingInstructions;
   const instructions = image ? `${markingPrompt} ${handwritingInstructions}` : markingPrompt;
   const schema = humanities ? humanitiesSchema : scoreSchema;
@@ -279,12 +287,12 @@ export async function askLuna(options: {
       method: 'POST',
       headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
       redirect: 'error',
-      signal: AbortSignal.timeout(humanities || image ? 38000 : 20000),
+      signal: AbortSignal.timeout(extendedBudget ? 45000 : humanities || image ? 38000 : 20000),
       body: JSON.stringify({
         model: MODEL,
         store: false,
         reasoning: { effort: scoreReasoningEffort(evidence, Boolean(image)) },
-        max_output_tokens: humanities || image ? 2000 : 1800,
+        max_output_tokens: outputLimit,
         instructions,
         input: [{ role: 'user', content }],
         text: { format: {
@@ -297,11 +305,13 @@ export async function askLuna(options: {
     const data = await response.json();
     const usage = {
       inputTokens: safeUsage(data?.usage?.input_tokens, 12000),
-      outputTokens: safeUsage(data?.usage?.output_tokens, 2000),
+      outputTokens: safeUsage(data?.usage?.output_tokens, outputLimit),
     };
     if (data.status === 'incomplete') {
-      logAbstain(evidence, `incomplete ${String(data.incomplete_details?.reason || '')}`);
-      return { result: abstained, usage };
+      const reason = data.incomplete_details?.reason;
+      logAbstain(evidence, `incomplete ${String(reason || '')}`);
+      // The provider ran out of capacity to finish, so there is no student verdict to cache.
+      return { result: reason === 'max_output_tokens' ? null : abstained, usage };
     }
     if (data.status !== 'completed' || !Array.isArray(data.output)) return { result: null, usage };
     const parts = data.output.flatMap((item: { type?: string; role?: string; content?: unknown[] }) => item?.type === 'message' && item.role === 'assistant' && Array.isArray(item.content)

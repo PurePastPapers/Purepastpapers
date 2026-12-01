@@ -123,3 +123,31 @@ test('every referenced Biology crop is packaged losslessly with its recorded che
   }
   assert(assetsChecked > 2000);
 });
+
+test('source-reviewed response crops end after the question tariff and skip the blank rules', () => {
+  const reviewed = [
+    ['2017_JUNE_02', 'Q01_U03', 3], ['2017_JUNE_02', 'Q02_U03', 5],
+    ['2017_JUNE_02', 'Q05_U04', 12], ['2017_JUNE_02', 'Q08_U03', 21],
+    ['2017_JUNE_02', 'Q08_U04', 22], ['2017_JUNE_02', 'Q09_U06', 27],
+    ['2017_JUNE_02', 'Q10_U05', 30], ['2018_JUNE_01', 'Q04_U03', 12],
+    ['2018_JUNE_01', 'Q04_U04', 13], ['2018_JUNE_01', 'Q05_U03', 16],
+    ['2018_JUNE_01', 'Q09_U05', 31],
+  ];
+  for (const [paper, suffix, page] of reviewed) {
+    const id = `EDX_9BN0_${paper}_${suffix}`;
+    const { provenance } = units.find(unit => unit.question_id === id);
+    const [region] = provenance.source_regions;
+    assert.equal(region.page, page, id);
+    assert.ok(region.bbox[3] <= 0.42, id);
+  }
+});
+
+test('sample Biology 12(b)(iii) shares the investigation without repeating its scored prerequisite', () => {
+  const prefix = 'EDX_9BN0_SAMPLE_01_Q12';
+  const earlier = units.find(unit => unit.question_id === `${prefix}_U04`);
+  const later = units.find(unit => unit.question_id === `${prefix}_U05`);
+  assert.deepEqual(later.depends_on_question_ids, [earlier.question_id]);
+  assert.equal(later.context.stem_image_url, earlier.context.stem_image_url);
+  assert.deepEqual(later.provenance.context_regions, earlier.provenance.context_regions);
+  assert.deepEqual(later.provenance.context_regions.map(region => region.page), [30, 31]);
+});

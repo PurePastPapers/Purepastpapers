@@ -118,6 +118,14 @@ export function sectionsFor(question, report) {
   return { scope, matches, parts };
 }
 
+/** Whether a missing match can be shown as absent from the publisher's report. */
+export function reportScopeReviewedFor(question, report) {
+  const status = report?.coverage_status;
+  return status === 'integrated' || status === 'general_only'
+    || (!status && Boolean(report?.sections?.length))
+    || Boolean(report?.verified_undiscussed_question_ids?.includes(question.question_id));
+}
+
 /** PDF page link (browsers open #page=N at that page). */
 export function pageLink(url, page) {
   if (!url || !/^https:\/\//i.test(url)) return null;

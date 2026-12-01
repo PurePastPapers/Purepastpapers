@@ -7,13 +7,13 @@ import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
-import { loadReportIndex, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
+import { loadReportIndex, reportArchiveDetails, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
 import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
-import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
+import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
-import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper } from '../../engine/paper-choice.js';
+import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { paperDisplayTitle } from '../paper-title.js';
@@ -36,13 +36,13 @@ export async function mount(element, context) {
   const learned = api.learnedSet();
   const latest = latestByQuestion(progress.question_attempts);
   const questions = paper.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
-  const practiceQuestions = collapseLinked(questions, bundle.questionsById)
-    .filter(entry => (entry.parts || [entry]).every(unit => !unit.context?.required_stimulus_unavailable));
+  const practiceQuestions = paperPracticeEntries(questions, bundle.questionsById);
   const hasUnavailableQuestions = questions.some(question => question.context?.required_stimulus_unavailable);
   const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
   const examinerReport = reportSourceUrl(paper);
+  const reportArchive = reportArchiveDetails(paper);
   const markScheme = isSafeUrl(paper.full_mark_scheme_pdf_url) ? paper.full_mark_scheme_pdf_url : null;
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
@@ -185,7 +185,8 @@ export async function mount(element, context) {
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
-                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
+                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">${reportArchive ? 'Archived' : 'Official'} ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
+                  ${reportArchive?.publisherSummaryUrl ? html`<a class="btn btn--block btn--left" href="${reportArchive.publisherSummaryUrl}" target="_blank" rel="noopener">OCR qualification summary (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}
                 </div>`
               : questions.length

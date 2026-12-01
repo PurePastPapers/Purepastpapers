@@ -6,6 +6,32 @@
 
 const BRANCH_PREFIX = 'LINKED_BRANCH_';
 
+// These published groups were retired after checking the printed context.
+// Preserve their selected parts in drafts saved before the dependency correction.
+const retiredGroups = new Map([
+  ['LINKED_EDX_9MA0_2020_OCTOBER_01_Q11_U01', ['EDX_9MA0_2020_OCTOBER_01_Q11_U01', 'EDX_9MA0_2020_OCTOBER_01_Q11_U02']],
+  ['LINKED_EDX_9MA0_2022_JUNE_32_Q04_U02', [
+    'EDX_9MA0_2022_JUNE_32_Q04_U02', 'EDX_9MA0_2022_JUNE_32_Q04_U03', 'EDX_9MA0_2022_JUNE_32_Q04_U04',
+  ]],
+  ['LINKED_EDX_9FM0_2022_JUNE_P3D_Q03_U02', ['EDX_9FM0_2022_JUNE_P3D_Q03_U02', 'EDX_9FM0_2022_JUNE_P3D_Q03_U03']],
+  ['LINKED_EDX_9FM0_2023_JUNE_P4D_Q08_U02', ['EDX_9FM0_2023_JUNE_P4D_Q08_U02', 'EDX_9FM0_2023_JUNE_P4D_Q08_U03']],
+]);
+
+export function retiredLinkedMembers(id, questionsById) {
+  const parts = retiredGroups.get(id);
+  return parts?.every((part) => questionsById.has(part)) ? parts : null;
+}
+
+/** Seed new branch drafts from the work originally saved against its individual parts. */
+export function restoreBranchDrafts(drafts, questionsById) {
+  for (const [partId, draft] of Object.entries(drafts)) {
+    const branches = questionsById.get(partId)?.linked_group?.branches || [];
+    for (const branch of branches) {
+      if (branch.question_ids.includes(partId)) drafts[`${branch.id}:${partId}`] ??= { ...draft };
+    }
+  }
+}
+
 /**
  * Finds the linked groups in a subject's questions and marks every member.
  * A group contains only units connected by answer dependencies, including links between

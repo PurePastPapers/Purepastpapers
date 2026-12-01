@@ -17,12 +17,12 @@ import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
-import { collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-controls-1';
+import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-privacy-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -336,6 +336,10 @@ export async function mount(element, context) {
     }, '');
     if (!draft?.typed_at || draft.typed_at <= newest) delete state.drafts[id];
   }
+  if (!state.branchDraftVersion) {
+    restoreBranchDrafts(state.drafts, bundle.questionsById);
+    state.branchDraftVersion = 1;
+  }
   if (!Array.isArray(state.schemeQuestions)) state.schemeQuestions = state.showScheme && state.openQuestion ? [state.openQuestion] : [];
   if (!Array.isArray(state.closedQuestions)) state.closedQuestions = [];
   if (!Array.isArray(state.reportQuestions)) state.reportQuestions = [];
@@ -421,7 +425,7 @@ export async function mount(element, context) {
   const oldGroups = state.selectionVersion < 1 && selected.some((id) => id.startsWith('LINKED_'))
     ? linkGroups(bundle.questionsById, bundle.papersById, { includeSiblingParts: true })
     : new Map();
-  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || [id])
+  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || retiredLinkedMembers(id, bundle.questionsById) || [id])
     .map((id) => bundle.questionsById.get(id)?.linked_group?.id || id)
     .filter((id) => {
       const entry = entryOf(id);
@@ -487,7 +491,7 @@ export async function mount(element, context) {
   const needsChoice = (cardId) => Boolean(user) && goOptions(cardId).length > 0 &&
     (state.goes[cardId] === undefined || (state.goes[cardId] !== 'new' && !currentGo(cardId)));
   const partAttempt = (cardId, partId) => currentGo(cardId)?.parts.get(partId) || null;
-  // Two graph variants can both be visible. Keep their draft answers and marks separate.
+  // Branches can both be visible. Keep their draft answers and marks separate.
   const partStateKey = (cardId, partId) => cardId?.startsWith('LINKED_BRANCH_') ? `${cardId}:${partId}` : partId;
   const answerOf = (cardId, partId = cardId) => state.drafts[partStateKey(cardId, partId)]?.answer ?? (partAttempt(cardId, partId)?.answer || '');
   const inkEditors = new Map();
@@ -1884,7 +1888,8 @@ export async function mount(element, context) {
       if (!main) return;
       // Question and mark scheme together: show both if they fit, else start at the mark scheme.
       const scheme = main.querySelector('.qcompare__scheme');
-      const view = scheme && main.getBoundingClientRect().height > window.innerHeight * 0.85 ? scheme : main;
+      const schemeBelowView = scheme && scheme.getBoundingClientRect().top > window.innerHeight * 0.55;
+      const view = scheme && (schemeBelowView || main.getBoundingClientRect().height > window.innerHeight * 0.85) ? scheme : main;
       const box = view.getBoundingClientRect();
       const header = document.querySelector('.topnav');
       const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
@@ -2125,7 +2130,7 @@ export async function mount(element, context) {
   on(element, 'click', '[data-reset-filters]', () => change(() => {
     const kept = {
       mode: state.mode, science: state.science, topicOrganisation: state.topicOrganisation,
-      selected: state.selected, drafts: state.drafts, goes: state.goes,
+      selected: state.selected, drafts: state.drafts, branchDraftVersion: state.branchDraftVersion, goes: state.goes,
       closedQuestions: state.closedQuestions, schemeQuestions: state.schemeQuestions,
       reportQuestions: state.reportQuestions, contextQuestions: state.contextQuestions,
       referenceQuestions: state.referenceQuestions,

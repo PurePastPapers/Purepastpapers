@@ -140,15 +140,15 @@ export function observeQuestionLayouts(grids, fit) {
 export async function placeQuestion(grid, { body, card, available, answer = ANSWER_MIN, side = null }) {
   if (!grid || !body || !card) return;
   const images = [...body.querySelectorAll('img')].filter((img) => !img.closest('details'));
-  await Promise.all(images.map(loaded));
-  if (!grid.isConnected) return;
-  await Promise.all(images.map(trimBlankSpace));
-  if (!grid.isConnected) return;
   if (window.matchMedia(PHONE).matches) {
     images.forEach((img) => { img.style.width = ''; });
     grid.dataset.qlayout = 'below';
     return;
   }
+  await Promise.all(images.map(loaded));
+  if (!grid.isConnected) return;
+  await Promise.all(images.map(trimBlankSpace));
+  if (!grid.isConnected) return;
   let width = 0; // widest the question's images may be in the current layout
   const scale = (k) => {
     images.forEach((img) => { img.style.width = `${Math.round(Math.min(width, (img.naturalWidth || width / READ_MAX) * k))}px`; });

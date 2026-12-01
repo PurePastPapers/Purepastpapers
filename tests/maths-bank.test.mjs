@@ -74,3 +74,24 @@ test('every referenced source crop is packaged losslessly with its recorded chec
   }
   assert(assetsChecked > 2000);
 });
+
+test('June 2019 Mechanics Q5 full context excludes the appended blank source page', () => {
+  const id = 'EDX_9MA0_2019_JUNE_32';
+  const [first] = units.filter(unit => unit.parent_question_id === `${id}_Q05`);
+  const review = read('data/imports/maths/part-display-overrides.json')[first.question_id];
+  assert.deepEqual(review.full_question_regions.map(region => region.page), [14]);
+  assert.equal(review.source_sha256, first.provenance.question_source_sha256);
+  const asset = read(`data/maths-assets/${id}.json`).assets['Q05_full.webp'];
+  const bytes = Buffer.from(asset.base64, 'base64');
+  assert.equal(bytes.toString('ascii', 12, 16), 'VP8L');
+  const height = ((bytes.readUInt32LE(21) >>> 14) & 0x3fff) + 1;
+  assert.ok(height < 820, `unexpected continuation in ${id}: ${height}px`);
+});
+
+test('June 2025 AS question 2(c) suppresses the exact source lead-in only when its stem is already shown', () => {
+  const q = units.find(unit => unit.question_id === 'EDX_8MA0_2025_JUNE_21_Q02_U03');
+  assert.deepEqual(q.lead_in_overlap, {
+    lead: q.context.lead_in_image_url,
+    stems: [q.context.stem_image_url],
+  });
+});

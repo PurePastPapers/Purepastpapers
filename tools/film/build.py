@@ -4,6 +4,8 @@ import json,re,subprocess,hashlib,html
 from pathlib import Path
 from film_sources import set_film_pages, set_film_resource
 from scheme_pages import scheme_pdf_pages
+from reviewed_rebuild import prepare_reviewed_rebuild, retain_reviewed
+reviewed = prepare_reviewed_rebuild('exam')
 R=Path(__file__).resolve().parents[2]; S=Path('/tmp/film-src'); subject='EDUQAS_ALEVEL_FILM_A670QS'
 specpath=R/'data/specs'/f'{subject}.json'; spec=json.loads(specpath.read_text())
 # Core film study applies to every section, even where a question does not invoke a specialist approach.
@@ -59,6 +61,7 @@ for y in ['19','20','21','22','23','24','25']:
    qs.append({'question_id':qid,'source_type':'real_past_paper','is_sample':False,'paper_id':pid,'include_in_custom_pool':True,'subject_id':subject,'board':'WJEC Eduqas','level':'A-Level','subject':'Film Studies','spec_code':'A670QS','subject_category':'Humanities (Essay)','year':int('20'+y),'series':series,'question_number':qno,'marks':mark,'estimated_minutes':50 if c=='1' else (60 if section=='1' else 30),'difficulty':'hard','primary_spec_points':[tag]+extra,'crossover_spec_points':[],'choice_group':f'{pid}_SECTION_{section}','context':{'shared_stem_html':'<p>'+html.escape(context)+'</p>','full_question_pdf_url':qurl,'full_scheme_pdf_url':murl,'official_resources':[set_film_resource(qurl,int(section),film_pages[int(section)])]},'content':{'question_html':'<p>'+html.escape(prompt)+' <strong>['+str(mark)+']</strong></p>','question_image_url':None,'mark_scheme_html':f'<p><a href="{murl}" target="_blank" rel="noopener">Open the official mark scheme for question {qno}, including its assessment grids and indicative content.</a></p>','mark_scheme_image_url':None},'scheme_question_number':qno,'provenance':{'question_source_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'scheme_source_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'scheme_source_url':murl,'reviewer_type':'model','source_question_number':qno}})
   for index, question in enumerate(qs):
    question["scheme_pdf_pages"] = scheme_pdf_pages(pid, index)
+  qs=retain_reviewed(pid,qs,reviewed)
   paper={'paper_id':pid,'paper_type':'real_past_paper','subject_id':subject,'board':'WJEC Eduqas','level':'A-Level','subject':'Film Studies','spec_code':'A670QS','year':int('20'+y),'series':series,'paper_code':'C'+c,'tier':None,'title':f'{series} 20{y} Component {c}: '+('Varieties of film and filmmaking' if c=='1' else 'Global filmmaking perspectives'),'total_marks':120 if c=='1' else 100,'duration_minutes':150,'question_ids':[q['question_id'] for q in qs],'full_paper_pdf_url':qurl,'full_mark_scheme_pdf_url':murl,'official_source_url':qurl,'choice_note':'Answer one question from each section. Set-film lists differ by series; consult the original paper.','choice_groups':[[q['question_id'] for q in qs if q['question_number'].startswith(str(section)+'.')] for section in range(1,4 if c=='1' else 5)]}
   p=R/'data/packs/film'/f'{pid}.json'; p.write_text(json.dumps({'pack_id':pid.lower(),'papers':[paper],'questions':qs},ensure_ascii=False,indent=2)+'\n')
   inv.append({'paper_id':pid,'question_paper_url':qurl,'question_paper_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'mark_scheme_url':murl,'mark_scheme_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'printed_questions':len(qs),'maximum_marks':paper['total_marks']})

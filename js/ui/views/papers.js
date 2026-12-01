@@ -7,7 +7,7 @@ import { PAPER_TYPES } from '../../config/app.config.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { paperSummaries, ragFor } from '../../engine/analytics.js';
+import { isCompletePaper, paperSummaries, ragFor } from '../../engine/analytics.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
@@ -17,9 +17,10 @@ import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../u
 import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 
 const INTRO = {
-  real_past_paper: 'every exam series for your subjects, sit one against the clock',
+  real_past_paper: 'Find exam papers and official resources for your subjects',
   ai_past_paper: 'full practice papers written by AI, always kept apart from official papers',
   predicted_paper: 'predicted papers for the next exam series, built from past paper trends',
 };
@@ -109,13 +110,22 @@ export async function mount(element, context) {
     const summary = summaries.get(paper.paper_id);
     const status = statusOf(paper);
     const session = resumeFor.get(paper.paper_id);
-    const questionCount = new Set(paper.question_ids.map((id) => bundle.questionsById.get(id)?.linked_group?.id || id)).size;
+    const questions = paper.question_ids.map(id => bundle.questionsById.get(id)).filter(Boolean);
+    const questionCount = paperPracticeEntries(questions, bundle.questionsById).length;
+    const incomplete = !isCompletePaper(paper);
+    const canSit = canSitPaper(paper, {
+      hasQuestions: Boolean(questionCount),
+      hasPaperPdf: isSafeUrl(paper.full_paper_pdf_url),
+    });
+    const action = canSit ? paper.component_of ? 'Sit component' : 'Sit paper'
+      : questionCount ? 'View available questions'
+        : isSafeUrl(paper.official_source_url) ? 'Find official source' : 'View paper details';
     return html`<li class="card ruled paper-card tilt-${[3, 2, 4, 1][index % 4]}">
       <i class="tape tape--c" aria-hidden="true"></i>
       <p class="paper-card__code">${codeLine(paper)}</p>
       <h3><a href="${paperHref(paper)}">${shortTitle(paper)}</a></h3>
       <p class="paper-card__meta">
-        ${paper.total_marks} marks${paper.coverage_status === 'partial' || (Number.isFinite(paper.available_marks) && paper.available_marks < paper.total_marks) ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
+        ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       <div class="paper-card__foot">
@@ -129,7 +139,7 @@ export async function mount(element, context) {
                 <a class="btn btn--sm btn--primary" href="${session ? links.session(session.session_id) : paperHref(paper)}">Resume</a>`
             : paper.resources_only
               ? html`<span class="paper-card__status">${paper.catalogue_verified ? 'Source resources' : 'Source unavailable'}</span><a class="btn btn--sm" href="${paperHref(paper)}">View resources</a>`
-              : html`<span class="paper-card__status">Not started</span><a class="btn btn--sm" href="${paperHref(paper)}">${paper.component_of ? 'Sit component' : 'Sit paper'}</a>`}
+              : html`<span class="paper-card__status">Not started</span><a class="btn btn--sm" href="${paperHref(paper)}">${action}</a>`}
       </div>
     </li>`;
   }

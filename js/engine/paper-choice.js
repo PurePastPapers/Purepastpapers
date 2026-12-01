@@ -1,4 +1,10 @@
 import { isCompletePaper } from './analytics.js';
+import { collapseLinked } from './linked-parts.js';
+
+export function paperPracticeEntries(questions, questionsById) {
+  return collapseLinked(questions, questionsById)
+    .filter(entry => (entry.parts || [entry]).every(unit => !unit.context?.required_stimulus_unavailable));
+}
 
 export function canSitPaper(paper, { hasQuestions, hasPaperPdf }) {
   return !paper.resources_only && isCompletePaper(paper) && (hasQuestions || hasPaperPdf);

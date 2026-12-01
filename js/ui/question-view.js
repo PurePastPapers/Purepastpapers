@@ -4,7 +4,7 @@
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
-import { officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
+import { leadInStems, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
 import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
@@ -21,7 +21,7 @@ export function questionBody(question, { contextOpen = false } = {}) {
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
     ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
     ${resources(question)}
-    ${question.provenance?.source_lead_in_regions && !question.provenance.source_lead_in_in_stem ? partLeadIn(question) : ''}
+    ${question.provenance?.source_lead_in_regions && !leadInStems(question).includes(context.stem_image_url) ? partLeadIn(question) : ''}
     <div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
     ${fullQuestion ? html`<details class="question-context" data-question-context="${question.question_id}" ${contextOpen ? 'open' : ''}>
       <summary>Show full question for context</summary>
@@ -90,15 +90,15 @@ function resources(question) {
 export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const { mark_scheme_html: markup, mark_scheme_image_url: url } = question.content || {};
   const scopedLinks = questionSchemePdfLinks(question);
-  if (scopedLinks.length) {
-    return html`<div class="ms stack stack--sm">${scopedLinks.map(({ url, label }) =>
-      html`<a class="small" href="${url}" target="_blank" rel="noopener">${label}</a>`
-    )}</div>`;
-  }
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const transcript = officialResourceUrl(question.provenance?.transcript_source_url);
   const fullPdf = wholeQuestion && officialResourceUrl(question.context?.full_scheme_pdf_url);
-  const showSource = source && (question.context?.official_scheme_required || (!markup && !url));
+  const schemeResources = (question.context?.mark_scheme_resources || []).flatMap(resource => {
+    const url = officialResourceUrl(resource?.url);
+    return url && resource.label ? [{ url, label: resource.label }] : [];
+  });
+  const displayedLinks = [...scopedLinks, ...schemeResources.filter(resource => !scopedLinks.some(link => link.url === resource.url))];
+  const showSource = source && !displayedLinks.some(link => link.url === source) && (question.context?.official_scheme_required || (!markup && !url));
   const archived = question.provenance?.scheme_host_note || question.provenance?.source_host_note;
   const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
   if (!markup && !url && !source) return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
@@ -107,8 +107,9 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
     ${question.scheme_source_note ? html`<p class="small muted">${question.scheme_source_note}</p>` : ''}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
     ${full ? html`<details class="question-context" data-full-scheme="${question.question_id}"><summary>Show the mark scheme for the whole question</summary><div class="qcontent" style="margin-top:12px">${image(full, 'Mark scheme for the whole question, context only')}</div></details>` : ''}
+    ${displayedLinks.map(({ url, label }) => html`<p class="small"><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`)}
     ${showSource ? html`<p class="small"><a href="${source}" target="_blank" rel="noopener">${sourceLabel}</a></p>` : ''}
-    ${fullPdf && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}
+    ${fullPdf && !displayedLinks.some(link => link.url === fullPdf) && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}
     ${transcript ? html`<p class="small"><a href="${transcript}" target="_blank" rel="noopener">Open the official listening transcript (PDF)</a></p>` : ''}
   </div>`;
 }
@@ -256,10 +257,9 @@ export function linkedIntro(entry) {
 /** One part's own printed text: anything printed just before its label, then its crop. */
 export function linkedPartBody(part, entry) {
   const { question_html: markup, question_image_url: url } = part.content || {};
-  const stem = part.context?.stem_image_url;
   const first = entry.parts.find(item => linkedParent(item) === linkedParent(part));
-  const leadAlreadyShown = stem && isSafeUrl(stem) && first?.context?.stem_image_url === stem
-    && part.provenance?.source_lead_in_in_stem;
+  const stem = first?.context?.stem_image_url;
+  const leadAlreadyShown = isSafeUrl(stem) && leadInStems(part).includes(stem);
   return html`${leadAlreadyShown ? '' : partLeadIn(part)}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>`;
 }

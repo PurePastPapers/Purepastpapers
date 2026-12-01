@@ -1534,7 +1534,7 @@
   },
   "EDX_9MA0_2022_JUNE_32_Q04_U03": {
     "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
-    "review": "The bridge states the cosine value needed to apply the earlier tension result.",
+    "review": "The tension expression is printed in (b) on PDF page 12. It can be used to derive the reaction in (c) without attempting (b). Keep the printed cosine lead-in.",
     "context_regions": [
       {
         "page": 12,
@@ -1565,11 +1565,15 @@
           0.695
         ]
       }
+    ],
+    "shared_stem_html": "<p>The tension in the string is T = 2Mg cos θ.</p>",
+    "remove_dependencies": [
+      "EDX_9MA0_2022_JUNE_32_Q04_U02"
     ]
   },
   "EDX_9MA0_2022_JUNE_32_Q04_U04": {
     "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
-    "review": "The limiting equilibrium calculation uses results in (b) and (c); keep its condition separate and include the printed numerator.",
+    "review": "The tension, cosine and vertical reaction are supplied on PDF page 12. The coefficient calculation uses those given values without relying on either earlier proof. Keep the limiting-equilibrium lead-in and numerator.",
     "context_regions": [
       {
         "page": 12,
@@ -1612,7 +1616,8 @@
         ]
       }
     ],
-    "add_dependencies": [
+    "shared_stem_html": "<p>The string tension is T = 2Mg cos θ. Here cos θ = 3/5 and the vertical reaction at A is 57Mg/25.</p>",
+    "remove_dependencies": [
       "EDX_9MA0_2022_JUNE_32_Q04_U02",
       "EDX_9MA0_2022_JUNE_32_Q04_U03"
     ]
@@ -1670,5 +1675,20 @@
         ]
       }
     ]
+  },
+  "EDX_9MA0_2019_JUNE_32_Q05_U01": {
+    "source_sha256": "c802bf701889f98b22b9bcf5c343579a4dd1f71093a668e99381cbb171bef738",
+    "full_question_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.045135,
+          0.958006,
+          0.586803
+        ]
+      }
+    ],
+    "review": "The full selected question and all three printed tariffs are on PDF page 14. The appended page 20 says only BLANK PAGE."
   }
 }

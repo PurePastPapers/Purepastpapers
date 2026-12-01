@@ -27,3 +27,11 @@ export function questionSchemePdfLinks(question) {
     link(indicative, `Official indicative content for ${reference} (PDF ${indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`})`),
   ];
 }
+
+/** Stem URLs that already contain the complete lead-in. The crop build verifies identical pixels. */
+export function leadInStems(question) {
+  const { lead_in_image_url: lead, stem_image_url: stem } = question.context || {};
+  if (!lead) return [];
+  const verified = question.lead_in_overlap?.lead === lead ? question.lead_in_overlap.stems || [] : [];
+  return [lead, ...verified, ...(stem && question.provenance?.source_lead_in_in_stem ? [stem] : [])];
+}

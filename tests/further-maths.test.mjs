@@ -376,3 +376,14 @@ test('June 2023 Core Pure 2 Q7(b) explains the official subtotal error while pre
   });
   assert.equal(resolveTestSnapshot(snapshot, { papersById, questionsById }).get(part.question_id)?.question, part);
 });
+
+test('AS June 2025 Core Pure Q11 uses the scored prompt page without its answer-only continuation', () => {
+  const paperId = 'EDX_8FM0_2025_JUNE_01';
+  const questionId = `${paperId}_Q11_U01`;
+  const q = importedPacks.find(pack => pack.papers[0].paper_id === paperId).questions.find(unit => unit.question_id === questionId);
+  const review = read('data/imports/fmaths/part-display-overrides.json')[questionId];
+  assert.equal(q.marks, 7);
+  assert.deepEqual(q.provenance.source_regions.map(region => region.page), [34]);
+  assert.deepEqual(q.provenance.source_regions, review.source_regions);
+  assert.equal(q.provenance.question_source_sha256, review.source_sha256);
+});
