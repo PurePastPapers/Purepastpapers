@@ -263,8 +263,10 @@ def build_one(config, paper, sources, *, review=None):
             for earlier in figures.get(label, []):
                 if earlier in depends.get(label, []):
                     continue
+                figure_regions = review.get('figure_regions', {}).get(earlier)
                 add_intro(f'Source figure or table from {earlier}', 'question_paper',
-                          asset_name(earlier), by_label[earlier]['regions'])
+                          ('FIG_' if figure_regions else '') + asset_name(earlier),
+                          figure_regions or by_label[earlier]['regions'])
             if q in INSERT_PAGES.get(pid, {}) and 'insert' in pdfs:
                 for n in INSERT_PAGES[pid][q]:
                     add_intro(f'Official insert, page {n}', 'insert', f'INSERT_{n}', full_pages(pdfs['insert'], (n,)))
