@@ -2,10 +2,12 @@ import type { Evidence } from './evidence.ts';
 import type { OfficialQuestion } from './official.ts';
 
 export const MODEL = 'gpt-6-luna';
-export const PROMPT_VERSION = '2';
+export const PROMPT_VERSION = '3';
 export const ANSWER_LIMIT = 6000;
 export const HUMANITIES_ANSWER_LIMIT = 12000;
 export const UNCLEAR = '⟦?⟧';
+// Most feedback points of each kind (Good / Next time) shown for one humanities answer.
+export const FEEDBACK_ITEMS = 6;
 
 export function scoreReasoningEffort(evidence: Evidence | OfficialQuestion) {
   if ('humanitiesRubric' in evidence && evidence.humanitiesRubric) {
@@ -91,7 +93,7 @@ function comparable(value: string) {
   return value.normalize('NFKC').toLowerCase()
     .replace(/[\u2018\u2019\u201A\u201B\u2032`]/g, "'")
     .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
-    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s*[-\u2010-\u2015\u2212]\s*/g, ' - ')
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -159,7 +161,7 @@ export function validateOfficialMark(value: unknown, maxMarks: number, answer: s
   return { status: 'marked', marks: points.reduce((sum, point) => sum + point.awarded, 0), maxMarks, points };
 }
 
-// Humanities feedback is advisory, so tidy minor slips (a third strength, a
+// Humanities feedback is advisory, so tidy minor slips (too many points, a
 // misquoted line, a wordy level label) instead of refusing the whole mark.
 // A positive mark still needs at least one strength quoted from the answer.
 export function validateHumanitiesMark(value: unknown, evidence: OfficialQuestion, answer: string, withImage: boolean): Mark | typeof abstained {
@@ -170,8 +172,8 @@ export function validateHumanitiesMark(value: unknown, evidence: OfficialQuestio
       !Array.isArray(value.strengths) || !Array.isArray(value.improvements)) return abstained;
   const strengths = marks ? value.strengths.filter((strength): strength is { quote: string; feedback: string } =>
     isObject(strength) && shortText(strength.quote, 400) && shortText(strength.feedback, 320) &&
-    (withImage || quotedInAnswer(answer, strength.quote))).slice(0, 2) : [];
-  const improvements = value.improvements.filter((item): item is string => shortText(item, 320)).slice(0, 2);
+    (withImage || quotedInAnswer(answer, strength.quote))).slice(0, FEEDBACK_ITEMS) : [];
+  const improvements = value.improvements.filter((item): item is string => shortText(item, 320)).slice(0, FEEDBACK_ITEMS);
   if ((marks > 0 && !strengths.length) || (marks < maxMarks && !improvements.length)) return abstained;
 
   let checkedBand: Band | undefined;
@@ -234,7 +236,7 @@ const humanitiesInstructions = [
   'Use the exact question, exam option and scheme. Where sources, extracts, figures or cases feature in the task, check how the student uses them and what the relevant assessment objectives require.',
   'For a levels-based rubric, use the official best-fit method. Choose the level before the mark, then return the printed level and range. For a point-based rubric apply its actual marking rules and return null for band. Return no band for zero marks.',
   'Distinguish accurate knowledge, application, analysis and evaluation as the scheme requires. Credit alternative relevant arguments allowed by the scheme. Fluency, length and words such as therefore are insufficient evidence of analysis or judgement.',
-  'Return at most two strengths with short exact student quotes and up to two concrete improvements for this answer. Only describe visible student evidence instead of quoting when it is necessary and a student answer image was supplied. Always give a strength for a positive mark and an improvement if credit is missing.',
+  'Return every distinct strength that earned credit, each with a short exact student quote, and every concrete improvement that would earn more credit for this answer, up to six of each. Keep each one to a sentence or two and do not repeat a point. Only describe visible student evidence instead of quoting when it is necessary and a student answer image was supplied. Always give a strength for a positive mark and an improvement if credit is missing.',
   'Abstain if essential source or scheme text is missing or unreadable, if the printed question is ambiguous, or if the response requires unsafe content. Do not invent context, quotes, level boundaries or credit.',
 ].join(' ');
 

@@ -347,7 +347,7 @@ test('humanities marks survive minor slips in quotes, strength count and level l
   const strength = (quote, feedback = 'Accurate source with an example.') => ({ quote, feedback });
   const base = { status: 'marked', marks: 7, band: { label: 'Level 3', min: 7, max: 9 }, improvements: ['Analyse why each source matters more or less.'] };
   const edge = mockedEdge({ official: true, providerResponses: [
-    // Three strengths for a three-source question, curly apostrophe, changed case, ellipsis, wordy level label.
+    // Three strengths, curly apostrophe, changed case, ellipsis, wordy level label: all kept.
     { ...base, band: { label: 'Level 3: detailed knowledge with thorough explanations', min: 7, max: 9 }, strengths: [
       strength('statute law is the most significant source ... Human Rights Act 1998'),
       strength('they’re flexible'),
@@ -365,8 +365,8 @@ test('humanities marks survive minor slips in quotes, strength count and level l
   assert.equal(result.status, 'marked');
   assert.equal(result.marks, 7);
   assert.equal(result.band.label, 'Level 3');
-  assert.equal(result.points.filter(point => point.awarded).length, 2);
-  assert.equal(result.points.filter(point => !point.awarded).length, 2);
+  assert.equal(result.points.filter(point => point.awarded).length, 3);
+  assert.equal(result.points.filter(point => !point.awarded).length, 3);
   result = await send('one-invented');
   assert.equal(result.status, 'marked');
   assert.match(result.points[0].feedback, /Salisbury Convention/);
