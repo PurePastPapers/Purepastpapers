@@ -173,8 +173,17 @@ a {
 .topnav__tab--staff.is-active {
   border-color: var(--ink);
 }
-.menu__item--staff {
+.menu__item.menu__item--staff {
   justify-content: flex-start;
+}
+/* Six tabs need more room: shorten the label, then fold the tabs into the menu earlier. */
+@media (max-width: 1500px) {
+  .topnav__tab--staff .staff-tab__more { display: none; }
+}
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .app:has(.topnav__tab--staff) .topnav__tabs,
+  .app:has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+  .app:has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
 .topnav__links {
   display: flex;

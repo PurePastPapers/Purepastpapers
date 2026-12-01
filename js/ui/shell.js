@@ -37,7 +37,7 @@ function rememberStaff(staff) {
   } catch { /* storage can be blocked; the tab then appears once the check returns */ }
 }
 const teacherTab = (className) =>
-  html`<a class="${className} ${className}--staff" href="#${TEACHER_TAB.path}" data-nav="${TEACHER_TAB.path}" data-staff-tab>${icon('cap', { size: 16 })}<span>${TEACHER_TAB.label}</span></a>`;
+  html`<a class="${className} ${className}--staff" href="#${TEACHER_TAB.path}" data-nav="${TEACHER_TAB.path}" data-staff-tab>${icon('cap', { size: 16 })}<span>Teacher<span class="staff-tab__more"> terminal</span></span></a>`;
 
 const themeLabel = () => (activeTheme() === 'dark' ? 'Light mode' : 'Dark mode');
 
