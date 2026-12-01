@@ -239,11 +239,20 @@ def process(job):
                                           'not_recovered' if 'examiner_report' in group['documents'] else 'no_public_catalogue_entry')
     if blockers:
         return {**evidence, 'status':'source_gap', 'blockers':blockers}
+    review = reviews.get(pid, {})
+    tags = review.get('units', {})
+    revision_matches = (review.get('question_sha256') == documents['question_paper']['sha256']
+                        and review.get('scheme_sha256') == documents['mark_scheme']['sha256'])
+    scheme_layout = review.get('scheme_layout', {}) if revision_matches else {}
     try:
         check_identity(group,documents,config)
         questions = science_layout.extract(documents['question_paper']['local_path'])
         units = questions['units']
-        schemes, errors = science_schemes.extract(documents['mark_scheme']['local_path'],units)
+        schemes, errors = science_schemes.extract(
+            documents['mark_scheme']['local_path'], units,
+            aliases=scheme_layout.get('label_aliases'),
+            alternative_rows=scheme_layout.get('alternative_full_mark_rows', []),
+        )
     except (OSError, ValueError, RuntimeError) as error:
         return {**evidence, 'status':'source_alignment_gap', 'blockers':[str(error)]}
     paper_marks = component['marks']
@@ -264,8 +273,6 @@ def process(job):
     missing_prompt = [u['label'] for u in units if not u['text'] or not u['regions']]
     if missing_prompt:
         blockers.append('Scored prompts missing: ' + ', '.join(missing_prompt))
-    review = reviews.get(pid, {})
-    tags = review.get('units', {})
     if blockers or not tags:
         # Keep proven individual alignments even when a whole older layout fails
         # reconciliation. These coordinates are review evidence, never scored cards.
@@ -282,8 +289,7 @@ def process(job):
         return {**evidence, 'status':'source_alignment_gap', 'blockers':blockers}
     if not tags:
         return {**evidence, 'status':'topic_review_required'}
-    if (review.get('question_sha256') != documents['question_paper']['sha256']
-            or review.get('scheme_sha256') != documents['mark_scheme']['sha256']):
+    if not revision_matches:
         return {**evidence, 'status':'review_revision_mismatch'}
     unit_labels = {u['label'] for u in units}
     if set(tags)!=unit_labels or any(not value.get('topics') or not set(value['topics']+value.get('prerequisites',[])) <= leaves.keys()

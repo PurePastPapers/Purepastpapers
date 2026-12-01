@@ -297,8 +297,11 @@ def extract(path, *, context_refs=None):
             next_row = stream[limit] if limit<len(stream) else None
             label_row = stream[index]
             raw = stream[index:limit]
-            marks_rows = [(i,MARK.fullmatch(row.text)) for i,row in enumerate(raw)
-                          if row.box.x0 > specs[row.page][0].x1 - 125 and MARK.fullmatch(row.text)]
+            # Embedded leading spaces can widen a right-aligned tariff's box.
+            marks_rows = [(i, match) for i, row in enumerate(raw)
+                          if (match := MARK.fullmatch(row.text)) and
+                          (row.box.x0 > specs[row.page][0].x1 - 125 or
+                           row.box.x1 > specs[row.page][0].x1 - 20)]
             parent = label.partition('.')[0]
             if not marks_rows and '.' not in label and next_row is not None and label_positions[cursor+1][1].startswith(label+'.'):
                 stems[parent] = pending+raw

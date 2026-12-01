@@ -6,14 +6,17 @@ import re
 import fitz
 
 try:
+    from .science_biology_archive import reviewed_rows
     from .science_layout import canonical_label, lines, source_region
 except ImportError:
+    from science_biology_archive import reviewed_rows
     from science_layout import canonical_label, lines, source_region
 
 REF = re.compile(r'^\s*(\d{1,2}(?:\s*\.\s*\d{1,2})?)(?:\s*\(continued\))?\s*$', re.I)
 QUESTION = re.compile(r'^Question(?:\s+number|\s+Marking Guidance)?$',re.I)
 MARKS = re.compile(r'^Marks?(?:\s*/\s*AO|\s+Comments)?$',re.I)
 VALUE = re.compile(r'^(?:max\s+)?\[?(\d{1,2})(?:\s*(?:max\b|\(.*|marks?\b))?\]?$', re.I)
+NUMBERED_AWARD = re.compile(r'^M([1-9]\d?)$')
 AO = re.compile(r'\bAO[1-4]\b',re.I)
 OPTION = re.compile(r'^([A-D])(?:\s*\(AO[1-4]\))?$')
 OBJECTIVE_KEY = re.compile(r'Keys to Objective Test Questions.*each correct answer is worth 1 mark', re.I)
@@ -47,7 +50,7 @@ def horizontal_rules(page, width_ratio=.72, footer_margin=49):
             else:
                 joined.append([x0,x1])
         for x0,x1 in joined:
-            if x1-x0 > page.rect.width*width_ratio and 22 < x0 < page.rect.width*.17:
+            if x1-x0 > page.rect.width*width_ratio and 18 < x0 < page.rect.width*.17:
                 complete.append((y,x0,x1))
     return complete
 
@@ -70,6 +73,21 @@ def column_position(page, heading, value):
     left = max((x for x in borders if x < center_x-2), default=center_x-23)
     right = min((x for x in borders if x > center_x+2), default=center_x+29)
     return (left, right)
+
+
+def marks_before_ao(page, reference, rows_right):
+    borders = set()
+    for drawing in page.get_drawings():
+        box = drawing['rect']
+        if box.width < 1.5 and box.height > 11 and box.y0 < center(reference) < box.y1 and box.x0 <= rows_right + 2:
+            borders.add(round(box.x0, 1))
+    aligned = []
+    for edge in sorted(borders):
+        if not aligned or edge - aligned[-1] > 2:
+            aligned.append(edge)
+    if len(aligned) >= 5 and abs(aligned[-1] - rows_right) < 3:
+        return tuple(aligned[-3:-1])
+    return (-1, -1)
 
 
 def answer_key_rows(doc, page, rows, labels, columns):
@@ -102,6 +120,23 @@ def answer_key_rows(doc, page, rows, labels, columns):
             'html': f'<p>Official answer: {key}</p>', 'marks': 1, 'answer_key': key,
         }
     return data
+
+
+def unheaded_key_columns(rows, labels, width):
+    # The legacy key table puts the option and its assessment objective into
+    # one cell, with a separately printed one-mark tariff in the same row.
+    positions = []
+    for row in rows:
+        if (not row.text.isdecimal() or canonical_label(row.text) not in labels
+                or not 29 < row.box.x0 < width*.18):
+            continue
+        aligned = [r for r in rows if abs(center(r)-center(row)) < 2 and r.box.x0 > row.box.x1]
+        option = next((r for r in aligned if r.box.x0 < width*.4 and '(' in r.text and OPTION.fullmatch(r.text)),None)
+        if option and any(r.text == '1' and r.box.x0 > option.box.x1+12 for r in aligned):
+            positions.append(((row.box.x0+row.box.x1)/2, (option.box.x0+option.box.x1)/2))
+    if len(positions) < 3 or any(abs(value-first) > 3 for row in positions for value,first in zip(row,positions[0])):
+        return None
+    return positions[0]
 
 
 def grid_key_rows(doc,page,rows,labels,header):
@@ -148,9 +183,14 @@ def html_cells(rows, header, mark_column, rows_left, rows_right):
     return result,mark
 
 
-def extract(path, units):
+def extract(path, units, *, aliases=None, alternative_rows=()):
     labels = {u['label']: u['marks'] for u in units}
-    found = defaultdict(lambda: {'entries':[],'values':[],'html':[]})
+    objective = {u['label']:1 for u in units if u['marks']==1 and u['multiple_choice'] and '.' not in u['label']}
+    aliases = aliases or {}
+    if (set(aliases) & labels.keys() or not set(aliases.values()) <= labels.keys()
+            or not set(alternative_rows) <= labels.keys()):
+        raise ValueError('Scheme review does not match the question labels')
+    found = defaultdict(lambda: {'entries':[],'values':[],'numbered':[],'totals':[],'html':[]})
     previous_label = None
     previous_page = None
     essay_guidance = defaultdict(list)
@@ -158,12 +198,13 @@ def extract(path, units):
     keys = {}
     key_columns = None
     with fitz.open(path) as doc:
+        reviewed = reviewed_rows(path, doc, labels)
         mark_location = None
         for page in doc:
             page_lines = sorted(lines(page),key=lambda line: (line.box.y0,line.box.x0))
             width = page.rect.width
             headings = [r for r in page_lines if QUESTION.fullmatch(r.text) and
-                        33 < r.box.x0 < width*.18 and 53 < r.box.y0 < page.rect.height-55]
+                        26 < r.box.x0 < width*.18 and 53 < r.box.y0 < page.rect.height-55]
             if grid := next((r for r in page_lines if OBJECTIVE_KEY.search(r.text)),None):
                 keys.update(grid_key_rows(doc,page,page_lines,labels,grid))
             if heading := next((r for r in headings if any(v.text == 'Key' for v in column_headings(page_lines,r))),None):
@@ -171,6 +212,9 @@ def extract(path, units):
                 key_columns = tuple((r.box.x0+r.box.x1)/2 for r in (heading,key_header))
             if key_columns:
                 keys.update(answer_key_rows(doc,page,page_lines,labels,key_columns))
+                continue
+            if not headings and (columns := unheaded_key_columns(page_lines,objective,width)):
+                keys.update(answer_key_rows(doc,page,page_lines,objective,columns))
                 continue
             if guidance_heading := next((r for r in page_lines if re.fullmatch(r'Question \d{1,2} Level of response marking guidance',r.text,re.I)),None):
                 essay = canonical_label(re.search(r'\d+',guidance_heading.text)[0])
@@ -191,7 +235,7 @@ def extract(path, units):
             refs = [(r,canonical_label(REF.fullmatch(r.text)[1])) for r in page_lines
                     if rail-7 <= r.box.x0 < rail+28 and
                        55 < r.box.y0 < page.rect.height-49 and REF.fullmatch(r.text)]
-            refs = [(r,label) for r,label in refs if label in labels]
+            refs = [(r, aliases.get(label,label)) for r,label in refs if label in labels or label in aliases]
             if not refs and not headings:
                 continue
             if previous_label and previous_page == page.number-1 and refs:
@@ -214,13 +258,13 @@ def extract(path, units):
                     text,_=html_cells(continuation,None,mark_location or (-1,-1),x0,x1)
                     found[previous_label]['html'].append(text)
             for r,label in refs:
-                above_rules = [rule for rule in rules if rule[0] < center(r)]
+                above_rules = [rule for rule in rules if rule[0] < center(r) and rule[1] <= r.box.x0]
                 below_rules = [rule for rule in rules if rule[0] > center(r)]
                 if not above_rules:
                     continue
                 start, x0, x1 = above_rules[-1]
                 if below_rules:
-                    end = below_rules[0][0]
+                    end = next((rule[0] for rule in below_rules if abs(rule[1]-x0) < 4), below_rules[0][0])
                 elif headings and len(refs) == 1 and any(
                     y > center(r) and abs(left-x0) < 3 and abs(right-x1) < 3
                     for y,left,right in horizontal_rules(page, footer_margin=20)
@@ -267,6 +311,11 @@ def extract(path, units):
                 candidate_regions.append(source_region(doc,page.number,fitz.Rect(x0-2,start-1,x1+2,end+1)))
                 text, marks = html_cells(row_lines,header,mark_location,x0,right)
                 values = [int(m[1]) for val in marks if (m:=VALUE.fullmatch(val))]
+                if not values and header and any(v.text == 'AO' for v in same_heading):
+                    shifted = marks_before_ao(page,r,x1)
+                    fallback_text, shifted_marks = html_cells(row_lines,header,shifted,x0,right)
+                    if shifted_values := [int(m[1]) for val in shifted_marks if (m:=VALUE.fullmatch(val))]:
+                        text, marks, values = fallback_text, shifted_marks, shifted_values
                 if labels[label] == 25 and values == [25]:
                     # Keep the explanations below the indicative-content table.
                     tail = [v for v in page_lines if end < v.box.y0 < page.rect.height-49]
@@ -275,10 +324,15 @@ def extract(path, units):
                             x0-2,end+1,x1+2,max(v.box.y1 for v in tail)+4)))
                 found[label]['entries'].extend(candidate_regions)
                 found[label]['values'].extend(values)
+                found[label]['numbered'].extend(int(m[1]) for val in marks if (m:=NUMBERED_AWARD.fullmatch(val)))
+                found[label]['totals'].append(sum(values))
                 found[label]['html'].append(text)
                 previous_label,previous_page = label,page.number
     output, errors = {}, []
     for label,mark in labels.items():
+        if label in reviewed:
+            output[label] = reviewed[label]
+            continue
         if label in keys:
             output[label] = keys[label]
             continue
@@ -287,6 +341,12 @@ def extract(path, units):
             errors.append(f'{label}: marking row missing')
             continue
         actual = sum(entry['values'])
+        numbered = entry['numbered']
+        if (actual != mark and numbered and len(numbered)==len(set(numbered))
+                and all(1 <= number <= mark for number in numbered)):
+            actual += len(numbered)
+        if label in alternative_rows and len(entry['totals']) > 1 and set(entry['totals']) == {mark}:
+            actual = mark
         if actual != mark:
             errors.append(f'{label}: scheme marks {entry["values"]} differ from {mark} printed')
             continue

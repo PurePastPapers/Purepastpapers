@@ -87,6 +87,7 @@ def report_sections(path, report_source, paper, units, page_review=None):
         return {'format': 'examiner-report-text-v1', 'extractor_version': 'aqa-science-page-links-v1',
                 'paper_id': paper['paper_id'], 'subject_id': paper['subject_id'],
                 'source_url': report_source['url'], 'source_sha256': report_source['sha256'],
+                **({'source_host': report_source['source_host']} if report_source.get('source_host') else {}),
                 'source_pages': len(doc), 'review_status': 'unreviewed',
                 'coverage_status': 'page_only' if sections else 'pdf_only',
                 'general': {'pages': sorted(pages['general']), 'paras': []}, 'sections': sections}

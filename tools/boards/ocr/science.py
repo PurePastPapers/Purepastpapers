@@ -343,7 +343,10 @@ def build_one(config, paper, sources, *, review=None):
             report, unresolved = report_data(sources / source['file_name'], source, runtime, records,
                                              source['verified_at'], mcq)
             if review.get('report_scope_signature') == scope_signature(report):
-                report['scope_review'] = {'status': 'model_reviewed', 'basis': 'Checked published contents, printed headings, start pages and scored targets'}
+                report['scope_review'] = {
+                    'status': 'model_reviewed',
+                    'basis': review.get('report_scope_observation', 'Checked published contents, printed headings, start pages and scored targets'),
+                }
             write_json(ROOT / 'data/imports' / slug / 'reports' / f'{pid}.json', report)
             report_status = {'scopes': len(report['sections']), 'unmapped_headings': unresolved}
         except (OSError, ValueError) as error:
