@@ -341,3 +341,38 @@ test('OCR Level 3 Applied Business marks official case-study responses', async (
   assert.equal(call.body.reasoning.effort, 'high');
   assert.ok(call.body.input[0].content.filter(part => part.type === 'input_image').length >= 3);
 });
+
+test('humanities marks survive minor slips in quotes, strength count and level labels', async () => {
+  const answerText = "Statute law is the most significant source, for example the Human Rights Act 1998. Conventions such as the Salisbury Convention matter because they're flexible. Common law—like the Miller case—also shapes the constitution.";
+  const strength = (quote, feedback = 'Accurate source with an example.') => ({ quote, feedback });
+  const base = { status: 'marked', marks: 7, band: { label: 'Level 3', min: 7, max: 9 }, improvements: ['Analyse why each source matters more or less.'] };
+  const edge = mockedEdge({ official: true, providerResponses: [
+    // Three strengths for a three-source question, curly apostrophe, changed case, ellipsis, wordy level label.
+    { ...base, band: { label: 'Level 3: detailed knowledge with thorough explanations', min: 7, max: 9 }, strengths: [
+      strength('statute law is the most significant source ... Human Rights Act 1998'),
+      strength('they’re flexible'),
+      strength('Common law - like the Miller case'),
+    ], improvements: ['One.', 'Two.', 'Three.'] },
+    // One invented quote is dropped while a real one keeps the mark.
+    { ...base, strengths: [strength('Parliament is sovereign over everything'), strength('Salisbury Convention')] },
+    // A band on a zero mark is ignored.
+    { status: 'marked', marks: 0, band: { label: 'Level 0', min: 0, max: 0 }, strengths: [], improvements: ['Name three sources.'] },
+    // A positive mark with no genuine quote still abstains.
+    { ...base, strengths: [strength('Parliament is sovereign over everything')] },
+  ] });
+  const send = revision => edge.send({ ...snapshot, revision, action: 'score', questionId: 'AQA_7152_SAMPLE_01_Q01_U01', answerText });
+  let result = await send('slips');
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 7);
+  assert.equal(result.band.label, 'Level 3');
+  assert.equal(result.points.filter(point => point.awarded).length, 2);
+  assert.equal(result.points.filter(point => !point.awarded).length, 2);
+  result = await send('one-invented');
+  assert.equal(result.status, 'marked');
+  assert.match(result.points[0].feedback, /Salisbury Convention/);
+  result = await send('zero');
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 0);
+  assert.equal(result.band, undefined);
+  assert.equal((await send('no-evidence')).status, 'abstained');
+});
