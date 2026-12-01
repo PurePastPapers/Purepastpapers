@@ -148,3 +148,10 @@ Source evidence files use a `papers` object keyed by
 paper ID with `status` set to `verified_published`, `not_published`, `not_found` or
 `unverified`, plus its `source_url` and search or verification notes where available.
 Use `--evidence` to include evidence files from outside the checkout.
+
+
+The June 2019 AQA GCSE Psychology reports use archived copies linked at the
+printed question heading. To regenerate, supply both `WRE` reports and matching
+`QP` papers under their AQA filenames, run
+`python3 tools/reports/aqa_gcsepsych_archives.py --pdf-dir /path/to/pdfs`, and
+rebuild the report index with `python3 tools/reports/extract.py --index-only`.
