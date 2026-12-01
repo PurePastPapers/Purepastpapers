@@ -9,7 +9,7 @@ import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-2';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-handwriting-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -250,25 +250,22 @@ export async function mount(element, context) {
     const id = question.question_id;
     const available = state.capability === 'available';
     const hasAnswer = answerPresent(question) || inkPresent(question);
-    const busy = state.pending || ['requesting', 'transcribing', 'scoring'].includes(state.phase);
-    const buttonLabel = state.phase === 'requesting' ? 'Marking…'
-      : state.phase === 'transcribing' ? 'Reading handwriting…'
-        : state.phase === 'scoring' ? 'Scoring…'
-        : state.phase === 'error' ? 'Retry AI marking' : state.phase === 'checking' ? 'Checking availability…' : 'Mark with AI';
+    const busy = state.pending || ['requesting', 'scoring'].includes(state.phase);
+    const buttonLabel = busy ? 'Marking…'
+      : state.phase === 'error' ? 'Retry AI marking' : state.phase === 'checking' ? 'Checking availability…' : 'Mark with AI';
     const status = state.phase === 'error' || state.saveRetry ? state.message || 'AI marking is unavailable right now.'
       : state.capability === 'unavailable' ? 'AI marking is not available for this question or account.'
         : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
-          : state.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
-            : state.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
+          : state.phase === 'confirm-image' ? 'Check this is the handwriting you want to send for marking.'
             : ['accepted', 'result'].includes(state.phase) ? ''
               : state.phase === 'checking' ? 'Checking availability…'
                 : '';
-    const showButton = !['result', 'accepted'].includes(state.phase) || !state.suggestion;
+    const showButton = state.phase !== 'confirm-image' && (!['result', 'accepted'].includes(state.phase) || !state.suggestion);
     return html`<section class="ai-marking" data-ai-panel="${id}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
       ${showButton && state.phase === 'ready' && hasAnswer && !status ? aiMarkingIntro() : ''}
       ${showButton ? html`<div class="row row--tight ai-marking__action">
-        <button type="button" class="btn btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button>
+        <button type="button" class="btn btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button>
       </div>` : ''}
       ${answerPresent(question) && inkPresent(question) ? html`<fieldset class="ai-marking__sources">
         <legend class="small muted">Choose the answer to mark</legend>
@@ -276,15 +273,9 @@ export async function mount(element, context) {
         <label><input type="radio" name="ai-source-${id}" value="ink" data-ai-source="${id}" ${state.source === 'ink' ? 'checked' : ''}> Handwriting</label>
       </fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
-      ${state.phase === 'confirm-image' ? html`<div class="ai-marking__transcript">
+      ${state.phase === 'confirm-image' ? html`<div class="ai-marking__image-review">
         <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
-        <button type="button" class="btn btn--sm btn--primary" data-ai-transcribe="${id}">Transcribe handwriting</button>
-      </div>` : ''}
-      ${state.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript">
-        <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
-        ${state.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${state.transcription.uncertainties.join(', ')}</p>` : ''}
-        <label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-transcript="${id}" maxlength="${aiMarkingAnswerLimit(question)}">${state.transcript}</textarea></label>
-        <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Score this answer</button>
+        <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Mark handwriting</button>
       </div>` : ''}
       ${['result', 'accepted'].includes(state.phase) && state.suggestion ? aiSuggestionBlock({ suggestion: state.suggestion, phase: state.phase, key: id, attrs: { accept: 'data-ai-accept', dismiss: 'data-ai-dismiss' }, pending: state.pending, saveRetry: state.saveRetry }) : ''}
     </section>`;
@@ -297,8 +288,7 @@ export async function mount(element, context) {
     state.pending = false;
     state.suggestion = null;
     state.saveRetry = false;
-    state.transcription = null;
-    state.transcript = null;
+    state.capture = null;
     state.snapshot = null;
     state.phase = message ? 'error' : 'ready';
     if (message) state.message = message;
@@ -317,7 +307,7 @@ export async function mount(element, context) {
     const active = document.activeElement;
     const shouldFocusNext = follow && (panel.contains(active) || active === document.body);
     const focusAction = active?.closest('[data-ai-panel]') === panel
-      ? ['aiMark', 'aiTranscribe', 'aiScore', 'aiAccept'].find((key) => active.dataset?.[key] !== undefined)
+      ? ['aiMark', 'aiScore', 'aiAccept'].find((key) => active.dataset?.[key] !== undefined)
       : null;
     const focusValue = focusAction ? active.dataset[focusAction] : null;
     panel.replaceWith(replacement);
@@ -325,8 +315,7 @@ export async function mount(element, context) {
       accepted: '[data-ai-result]',
       result: '[data-ai-accept]',
       error: '[data-ai-mark]',
-      'confirm-image': '[data-ai-transcribe]',
-      'confirm-transcript': '[data-ai-score]',
+      'confirm-image': '[data-ai-score]',
     }[aiMarking.get(questionId)?.phase];
     const nextTarget = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
     if (nextTarget) { nextTarget.focus(); nextTarget.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
@@ -379,8 +368,8 @@ export async function mount(element, context) {
     const accepted = await confirmDialog({
       title: 'About AI marking',
       message: count
-        ? `AI will receive up to ${plural(count, 'typed answer')}, one at a time, with the corresponding questions and mark schemes. Remove personal information before continuing.`
-        : 'Your selected answer and the relevant exam question and mark scheme will be sent securely to create a suggested practice mark. Do not include personal information in your answer.',
+        ? `OpenAI will receive up to ${plural(count, 'typed answer')}, one at a time, with the corresponding questions and mark schemes. Remove personal information before continuing.`
+        : 'OpenAI will receive your selected answer as text or a handwriting image, along with the relevant exam question and mark scheme. Leave personal information out of your answer.',
       extra: link ? html`<p class="small">${link}</p>` : '',
       cancelLabel: 'Cancel',
       confirmLabel: count ? 'Mark typed answers' : 'Continue',
@@ -424,7 +413,7 @@ export async function mount(element, context) {
     if (aiBatch?.running && aiBatch !== batch) return toast('Wait for AI marking to finish.', { type: 'info' });
     const question = bundle.questionsById.get(questionId);
     const state = question && aiState(question);
-    if (!question || !state || state.capability !== 'available' || state.pending || ['confirm-image', 'confirm-transcript', 'result', 'accepted'].includes(state.phase)) return;
+    if (!question || !state || state.capability !== 'available' || state.pending || ['confirm-image', 'result', 'accepted'].includes(state.phase)) return;
     const source = answerSource(question);
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
     if (answerPresent(question) && inkPresent(question) && !state.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
@@ -466,8 +455,6 @@ export async function mount(element, context) {
           return invalidateAi(questionId, 'Your handwriting changed. Request a new suggestion.');
         }
         state.snapshot = snapshot;
-        state.attemptId = snapshot.attemptId;
-        state.revision = `${session.started_at}:${snapshot.revision}`;
         state.phase = 'confirm-image';
         state.pending = false;
         refreshAiPanel(questionId);
@@ -484,76 +471,34 @@ export async function mount(element, context) {
     return outcome;
   }
 
-  async function transcribeAiAnswer(questionId) {
+  async function scoreAiHandwriting(questionId) {
     const question = bundle.questionsById.get(questionId);
     const state = question && aiState(question);
     if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
-    state.pending = true;
-    if (!(await confirmAiPrivacy(state))) { state.pending = false; return; }
-    if (!sameAiState(questionId, state)) return;
-    const accountId = api.cloudAccountId();
-    const token = ++state.token;
     const snapshot = state.snapshot;
-    const snapshotCurrent = await ink.isCurrent(snapshot);
-    if (!sameAiState(questionId, state)) return;
-    if (state.accountId !== accountId || !snapshotCurrent) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
-    state.phase = 'transcribing';
-    refreshAiPanel(questionId);
-    try {
-      const result = await requestAiMarking({ action: 'transcribe', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision, image: snapshot.image });
-      if (!sameAiState(questionId, state)) return;
-      if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
-        return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
-      }
-      if (result?.status !== 'transcribed' || typeof result.transcript !== 'string' || !result.transcriptionId) {
-        state.phase = 'error';
-        state.message = aiFailureMessage(result?.status || 'failed');
-      } else {
-        state.transcription = result;
-        state.transcript = result.transcript;
-        state.phase = 'confirm-transcript';
-        delete state.message;
-      }
-    } catch (error) {
-      if (state.token !== token) return;
-      state.phase = 'error';
-      state.message = error?.message || aiFailureMessage('failed');
-    }
-    state.pending = false;
-    refreshAiPanel(questionId);
-  }
-
-  async function scoreAiTranscript(questionId) {
-    const question = bundle.questionsById.get(questionId);
-    const state = question && aiState(question);
-    if (!question || !state || state.phase !== 'confirm-transcript' || !state.snapshot || state.pending) return;
-    const answerText = String(state.transcript || '');
-    if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
-    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
-    const accountId = api.cloudAccountId();
-    const token = ++state.token;
+    const capture = { token: state.token, source: 'ink', accountId: state.accountId, sessionId: session.session_id, attemptId: snapshot.attemptId, snapshot };
+    const isActive = () => sameAiState(questionId, state) && state.token === capture.token;
     state.pending = true;
-    const snapshot = state.snapshot;
-    const snapshotCurrent = await ink.isCurrent(snapshot);
-    if (!sameAiState(questionId, state)) return;
-    if (!snapshotCurrent || accountId !== api.cloudAccountId()) return invalidateAi(questionId, 'Your handwriting changed. Request a new transcription.');
+    const confirmed = await confirmAiPrivacy(state);
+    if (!isActive()) return;
+    if (!confirmed) { state.pending = false; return; }
     state.phase = 'scoring';
     refreshAiPanel(questionId);
     try {
+      const ready = await aiStateIsCurrent(question, state, capture);
+      if (!isActive()) return;
+      if (!ready) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
       const result = await requestAiMarking({
-        action: 'score', questionId: aiPart(question), attemptId: state.attemptId, revision: state.revision,
-        answerText, transcriptionId: state.transcription.transcriptionId, image: snapshot.image,
+        action: 'score', questionId: aiPart(question), attemptId: capture.attemptId,
+        revision: `${session.started_at}:${snapshot.revision}`, image: snapshot.image,
       });
-      if (!sameAiState(questionId, state)) return;
-      if (state.token !== token || state.source !== 'ink' || api.cloudAccountId() !== accountId || session.session_id !== snapshot.sessionId || !await ink.isCurrent(snapshot)) {
-        return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
-      }
-      state.transcript = answerText;
-      state.transcriptRevision = await hashRevision(answerText);
-      state.capture = { token, source: 'ink', accountId, sessionId: session.session_id, attemptId: state.attemptId, snapshot, answerText, revision: String(state.revision) };
+      const current = await aiStateIsCurrent(question, state, capture);
+      if (!isActive()) return;
+      if (!current) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');
+      state.capture = capture;
       applyMarkingResult(question, state, result);
     } catch (error) {
-      if (state.token !== token) return;
+      if (!isActive()) return;
       state.phase = 'error';
       state.message = error?.message || aiFailureMessage('failed');
     }
@@ -600,7 +545,6 @@ export async function mount(element, context) {
     refreshAiPanel(questionId, { follow: !batch });
     const capture = state.capture;
     if (!capture) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
-    if (state.source === 'ink' && state.transcriptRevision !== await hashRevision(String(state.transcript || ''))) return invalidateAi(questionId, 'The transcription changed. Request a new suggestion.');
     const current = await aiStateIsCurrent(question, state, capture);
     if (!sameAiState(questionId, state)) return;
     if (!current) return invalidateAi(questionId, 'This suggestion is out of date. Request a new one for your current answer.');
@@ -684,7 +628,7 @@ export async function mount(element, context) {
         ${handwritten.length ? html`<button type="button" class="btn ${pending.length ? '' : 'btn--primary'}" data-ai-batch-ink="${handwritten[0].question_id}" ${running ? 'disabled' : ''}>Review handwriting · ${numberOf(handwritten[0])}</button>` : ''}
       </div>` : ''}
       <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : !scored.length && !handwritten.length ? 'No answers are ready for AI marking. You can enter your marks below.' : '')}</p>
-      ${handwritten.length ? html`<p class="small muted">${plural(handwritten.length, 'handwritten answer')} to review. Check each transcription before it is scored.</p>` : ''}
+      ${handwritten.length ? html`<p class="small muted">${plural(handwritten.length, 'handwritten answer')} to review. Check each image before sending it for marking.</p>` : ''}
       ${scored.length ? html`<div class="ai-marking__result">
         <p class="ai-marking__mark">Suggested total: ${awarded} out of ${scoredMax}<span class="ai-marking__band"> · ${plural(scored.length, 'answer')}</span></p>
         ${scoredMax < attemptMax ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
@@ -1699,19 +1643,13 @@ export async function mount(element, context) {
   on(element, 'click', '[data-ai-batch-ink]', (event, button) => {
     if (aiBatch?.running) return;
     const panel = element.querySelector(`[data-ai-panel="${CSS.escape(button.dataset.aiBatchInk)}"]`);
-    const target = panel?.querySelector('[data-ai-transcribe], [data-ai-transcript], [data-ai-mark]:enabled')
+    const target = panel?.querySelector('[data-ai-score], [data-ai-mark]:enabled')
       || panel?.querySelector('[data-ai-source][value="ink"]');
     target?.focus();
     target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
   on(element, 'click', '[data-ai-mark]', async (event, button) => { await submitAiMark(button.dataset.aiMark); refreshAiBatch(); });
-  on(element, 'click', '[data-ai-transcribe]', (event, button) => { if (!aiBatch?.running) void transcribeAiAnswer(button.dataset.aiTranscribe); });
-  on(element, 'input', '[data-ai-transcript]', (event, area) => {
-    const state = aiMarking.get(area.dataset.aiTranscript);
-    if (state?.phase === 'confirm-transcript') state.transcript = area.value;
-    else if (state?.phase === 'result') invalidateAi(area.dataset.aiTranscript, 'The transcription changed. Request a new suggestion.');
-  });
-  on(element, 'click', '[data-ai-score]', async (event, button) => { if (!aiBatch?.running) await scoreAiTranscript(button.dataset.aiScore); refreshAiBatch(); });
+  on(element, 'click', '[data-ai-score]', async (event, button) => { if (!aiBatch?.running) await scoreAiHandwriting(button.dataset.aiScore); refreshAiBatch(); });
   on(element, 'click', '[data-ai-accept]', async (event, button) => { if (!aiBatch?.running) await acceptAiMark(button.dataset.aiAccept); refreshAiBatch(); });
   on(element, 'click', '[data-ai-dismiss]', (event, button) => {
     const id = button.dataset.aiDismiss;
@@ -1720,7 +1658,7 @@ export async function mount(element, context) {
     state.token++;
     state.suggestion = null;
     state.snapshot = null;
-    state.transcription = null;
+    state.capture = null;
     state.saveRetry = false;
     state.phase = 'ready';
     state.message = '';
