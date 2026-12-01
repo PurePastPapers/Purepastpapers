@@ -506,6 +506,7 @@ const subjectLabels = {
   EDX_ALEVEL_ENGLIT_9ET0: 'English Literature',
   OCR_GCSE_HIST_J411: 'History',
   EDUQAS_GCSE_ENGLIT_C720QS: 'English Literature',
+  EDUQAS_GCSE_DRAMA_C690QS: 'Drama',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
@@ -521,6 +522,8 @@ const setVariants = {
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
   _CONTENT: ['Key content', 'Definitions, concepts, institutions and thinkers\' ideas from the specification.'],
   _EXAMPLES: ['Exam examples', 'Acts, cases, events and figures you can use as evidence. Updated every week.'],
+  _TERMS: ['Key terminology', 'One drama term per card: character, voice, movement, rehearsal, staging, design and structure.'],
+  _AIC: ['An Inspector Calls characters', 'Each character from a performer\'s, director\'s and designer\'s point of view.'],
   _BACKGROUND: ['Background knowledge', 'Useful context, such as election winners and book titles. No card is also in Key content or Exam examples.'],
 };
 const setVariant = (id) => Object.entries(setVariants).find(([suffix]) => String(id).endsWith(suffix))?.[1] || null;
