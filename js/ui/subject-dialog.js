@@ -13,6 +13,8 @@ import { patternMark } from './patterns.js';
 import { tierRequired } from '../engine/tiers.js';
 import { hasModuleRoutes } from '../engine/module-routes.js';
 import { readRouteFields, routeFields, savedModuleChoice, wireRouteFields } from './module-scope.js';
+import { hasSetTexts } from '../engine/set-texts.js';
+import { readTextFields, savedTextChoice, textFields, textQuestionCounts } from './set-text-scope.js';
 
 const preview = (subject, swatchHex, target, leaves, learningUnit, coveredCount, tier) =>
   html`<p class="hand subject-dialog__how">how it will look</p>
@@ -34,10 +36,12 @@ const preview = (subject, swatchHex, target, leaves, learningUnit, coveredCount,
  *   papers       the subject's papers, to list each tier's paper codes
  *   tierCounts   learning counts per tier ('' = every tier), so the counts follow the tier picked
  *   spec         the full specification, for subjects with module routes (live topic counts)
- * @returns {Promise<null | { swatch: string, tier: string|null|undefined, target: string|null, learned: 'tick'|'all'|'skip', modules?: object }>}
+ *   questions    the whole bank, for set-text subjects (question counts per text)
+ * @returns {Promise<null | { swatch: string, tier: string|null|undefined, target: string|null, learned: 'tick'|'all'|'skip', modules?: object, texts?: object }>}
  */
-export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec points', coveredCount = 0, initialTier = null, papers = null, tierCounts = null, spec = null }) {
+export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec points', coveredCount = 0, initialTier = null, papers = null, tierCounts = null, spec = null, questions = null }) {
   const routed = hasModuleRoutes(subject);
+  const texted = hasSetTexts(subject);
   const startModules = routed ? savedModuleChoice(subject) || { levels: [], routes: {}, extra: {} } : null;
   const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
   const startSwatch = subjectSwatchId(subject) || SUBJECT_SWATCHES[0].id;
@@ -103,6 +107,13 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
             ${routeFields(subject, startModules)}
           </fieldset>`
         : ''}
+      ${texted
+        ? html`<fieldset class="step">
+            <legend><i>${step++}</i>Choose your set texts</legend>
+            <p class="step__hint">Practice and tests only show questions on these texts. Ask your teacher if you are not sure, and change them any time.</p>
+            ${textFields(subject, savedTextChoice(subject), questions ? textQuestionCounts(subject, questions) : null)}
+          </fieldset>`
+        : ''}
       ${subject.grade_policy === 'raw_marks_only' ? '' : html`<fieldset class="step">
         <legend><i>${step++}</i>Set your target grade</legend>
         <p class="step__hint">${combined
@@ -147,6 +158,7 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
           target: dialog.querySelector('input[name="target"]:checked')?.value || null,
           learned: dialog.querySelector('input[name="learned"]:checked')?.value || 'skip',
           ...(routed ? { modules: readRouteFields(dialog, subject, startModules) } : {}),
+          ...(texted ? { texts: readTextFields(dialog, subject) } : {}),
         }),
       },
     ],

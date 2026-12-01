@@ -14,6 +14,7 @@ import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
 import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
+import { installSetTextHandlers } from './ui/set-text-scope.js';
 import { getBundle, getSubjects } from './data/content-repository.js';
 import { closeWelcome } from './ui/welcome.js';
 import { openPrivacyGate } from './ui/privacy-gate.js';
@@ -270,6 +271,10 @@ async function start() {
   installModuleScopeHandlers({
     getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
     getSpec: async (id) => (await getBundle(id)).spec,
+  });
+  installSetTextHandlers({
+    getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
+    getQuestions: async (id) => (await getBundle(id)).questions,
   });
   await api.init();
   shell.mountShell(document.getElementById('app'));
