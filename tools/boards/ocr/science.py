@@ -30,7 +30,7 @@ INSERT_PAGES = {
     'OCR_H420_2018_JUNE_01': {'23': (2,)},
     'OCR_H420_2018_JUNE_02': {'16': (2,)},
     'OCR_H420_2019_JUNE_01': {'17': (2,)},
-    'OCR_H420_2021_NOVEMBER_01': {'17': (2,), '18': (3,)},
+    'OCR_H420_2021_NOVEMBER_01': {'17(a)': (2,), '18(a)(i)': (3,), '18(a)(ii)': (3,)},
     'OCR_H420_2022_JUNE_01': {'16(c)': (2,)},
 }
 ERRATA = {
@@ -349,7 +349,7 @@ def build_one(config, paper, sources, *, review=None):
     if source := documents.get('examiner_report'):
         try:
             report, unresolved = report_data(sources / source['file_name'], source, runtime, records,
-                                             source['verified_at'], mcq)
+                                             source['verified_at'], mcq, review.get('report_pages'))
             if review.get('report_scope_signature') == scope_signature(report):
                 report['scope_review'] = {
                     'status': 'model_reviewed',

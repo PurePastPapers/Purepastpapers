@@ -106,7 +106,7 @@ def combined_2017(path, source, paper, scopes, checked):
                 'source_host': source.get('source_host', 'publisher'), 'review_status': 'needs_review', 'general': {'pages': [start], 'paras': []}, 'sections': sections}
 
 
-def report_data(path, source, paper, questions, checked, multiple_choice):
+def report_data(path, source, paper, questions, checked, multiple_choice, reviewed_pages=None):
     checksum = sha256(path.read_bytes()).hexdigest()
     if checksum != source['sha256']:
         raise ValueError(f"{paper['paper_id']}: examiner report checksum differs from inventory")
@@ -167,6 +167,21 @@ def report_data(path, source, paper, questions, checked, multiple_choice):
             else:
                 continue
             if targets:
+                sections.append({'heading': title, 'targets': targets, 'pages': pages, 'paras': []})
+        if reviewed_pages:
+            series_heading = reviewed_pages['overview']
+            by_label = defaultdict(list)
+            for page, labels in reviewed_pages['questions'].items():
+                page = int(page)
+                if not 1 <= page <= len(pdf):
+                    raise ValueError(f'{component}: report reference to missing page {page}')
+                for label in labels:
+                    by_label[label].append(page)
+            for label, pages in by_label.items():
+                title = f'Question {label}'
+                targets = targets_for(title, scopes)
+                if not targets:
+                    raise ValueError(f'{component}: unknown reviewed report question {label}')
                 sections.append({'heading': title, 'targets': targets, 'pages': pages, 'paras': []})
         return {'format': 'examiner-report-text-v1', 'paper_id': paper['paper_id'], 'subject_id': paper['subject_id'],
                 'coverage_status': 'page_only' if sections else 'document_only', 'source_url': source['url'],

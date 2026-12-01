@@ -51,7 +51,7 @@ class Line:
         return self.page, self.box.y0
 
 
-def lines(page, *, split_marking_labels=False):
+def lines(page, *, split_marking_labels=False, split_question_digits=False):
     """The AQA label and prompt are separate fragments. Keep their own geometry."""
     for block in page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
         for row in block['lines']:
@@ -65,6 +65,14 @@ def lines(page, *, split_marking_labels=False):
                     and re.fullmatch(r'\d{1,2}\.\d{1,2}', first['text'].strip())
                     and spans[1]['bbox'][0] - first['bbox'][2] > 4):
                 # A tightly set marking table can share the label's baseline with an equation.
+                yield Line(page.number, fitz.Rect(first['bbox']), first['text'].strip(), first['font'], first['size'])
+                spans = spans[1:]
+                first = spans[0]
+                box.x0 = first['bbox'][0]
+            if (split_question_digits and len(spans) > 1 and first['bbox'][0] < page.rect.width * .24
+                    and 'Bold' in first['font'] and 'Bold' not in spans[1]['font']
+                    and re.fullmatch(r'\d{1,2}', first['text'].strip())
+                    and spans[1]['bbox'][0] - first['bbox'][2] > 4):
                 yield Line(page.number, fitz.Rect(first['bbox']), first['text'].strip(), first['font'], first['size'])
                 spans = spans[1:]
                 first = spans[0]
@@ -151,18 +159,34 @@ def assemble_question_labels(rows, rail):
             continue
         compact = re.sub(r'\s+', '', row.text)
         if (row.box.x0 <= rail.x0+37 and row.size >= 8 and 'bold' in row.font.lower()
-                and re.fullmatch(r'\d{1,2}', compact)):
-            pattern = r'\d(?:\.\d{1,2})?' if len(compact) == 1 else r'\.\d{1,2}'
-            for j in range(max(0,i-6), min(len(rows),i+7)):
+                and re.fullmatch(r'\d{1,2}|\d{2}\.', compact)):
+            pattern = (r'\d(?:\.\d{1,2})?' if len(compact) == 1 else
+                       r'\d{1,2}' if compact.endswith('.') else r'\.\d{1,2}')
+            nearby = range(max(0,i-6), min(len(rows),i+7))
+            for j in nearby:
                 later = rows[j]
                 if (j == i or j in consumed or j in merged or abs(later.box.y0-row.box.y0)>2):
                     continue
                 if (later.box.x0 >= row.box.x1-1 and later.box.x1 <= rail.x0+85
-                        and abs(later.size-row.size) < .5 and 'bold' in later.font.lower()
-                        and re.fullmatch(pattern, re.sub(r'\s+', '', later.text))):
-                    merged[i] = Line(row.page, row.box | later.box, f'{row.text} {later.text}', row.font, row.size)
-                    consumed.add(j)
-                    break
+                        and abs(later.size-row.size) < .5 and 'bold' in later.font.lower()):
+                    if re.fullmatch(pattern, re.sub(r'\s+', '', later.text)):
+                        merged[i] = Line(row.page, row.box | later.box, f'{row.text} {later.text}', row.font, row.size)
+                        consumed.add(j)
+                        break
+                    if len(compact) == 2 and later.text == '.':
+                        next_digit = next((k for k in nearby if k not in consumed and k not in merged
+                                           and 0 <= rows[k].box.x0-later.box.x1 < 15
+                                           and rows[k].box.x1 <= rail.x0+84
+                                           and abs(rows[k].box.y0-row.box.y0) <= 2
+                                           and abs(rows[k].size-row.size) < .5
+                                           and 'bold' in rows[k].font.lower()
+                                           and re.fullmatch(r'\d{1,2}', rows[k].text)), None)
+                        if next_digit is not None:
+                            end = rows[next_digit]
+                            merged[i] = Line(row.page, row.box | later.box | end.box,
+                                             f'{row.text} . {end.text}', row.font, row.size)
+                            consumed.update((j, next_digit))
+                            break
     yield from sorted((merged.get(i,row) for i,row in enumerate(rows) if i not in consumed),
                       key=lambda row:(round(row.box.y0,1),row.box.x0))
 
@@ -284,7 +308,7 @@ def extract(path, *, context_refs=None):
             shapes = table_rectangles(page)
             rail = page_edges(page, shapes)
             specs[page.number] = rail, shapes
-            page_rows = sorted(lines(page), key=lambda r: (round(r.box.y0,1),r.box.x0))
+            page_rows = sorted(lines(page, split_question_digits=True), key=lambda r: (round(r.box.y0,1),r.box.x0))
             for row in page_rows:
                 if objective := OBJECTIVE_RANGE.search(row.text):
                     objective_numbers.update(f'{n:02}' for n in range(int(objective[1]),int(objective[2])+1))

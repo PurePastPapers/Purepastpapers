@@ -13,6 +13,7 @@ except ImportError:
 LABEL = re.compile(r'^(?:(?:A|G|Auto)\s+)?(\d{1,2}(?:\s*\.\s*\d{1,2})?)(?:\s+Can see\b.*)?$', re.I)
 PRINTED_MARK = re.compile(r'^(?:max\s+)?(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})(?:\s+(?:max|marks?)\b|\s*$)', re.I)
 PRINTED_CAP = re.compile(r'^\d{1,2}\s+max\s+(\d{1,2})\s*$', re.I)
+COMBINED_MARK = re.compile(r"^(\d{1,2})\s*\+\s*(\d{1,2})$")
 NUMBERED_MARK = re.compile(r'^M[1-9]\d?(?:\s|$)')
 FULL_CREDIT = re.compile(r'\ball (?:students|candidates) were awarded full marks for this question\b', re.I)
 
@@ -79,6 +80,8 @@ def award_at(page, rows, point):
             continue
         if match := PRINTED_CAP.fullmatch(row.text) or PRINTED_MARK.match(row.text):
             awards.append(int(match[1]))
+        elif match := COMBINED_MARK.fullmatch(row.text):
+            awards.append(int(match[1]) + int(match[2]))
         elif NUMBERED_MARK.match(row.text):
             awards.append(1)
     return awards

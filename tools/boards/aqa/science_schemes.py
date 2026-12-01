@@ -163,36 +163,98 @@ def grid_key_rows(doc,page,rows,labels,header):
     return result
 
 
-def unheaded_grid_key_rows(doc, page, rows, labels):
-    if not labels:
-        return {}
+def objective_number_bands(rows, labels):
     question_bands = defaultdict(list)
     for row in rows:
         if row.text.isdecimal() and canonical_label(row.text) in labels:
             question_bands[round(center(row))].append(row)
-    result = {}
     for band in question_bands.values():
-        band.sort(key=lambda row: row.box.x0)
-        xs = [(row.box.x0+row.box.x1)/2 for row in band]
         if len(band) < 5:
             continue
+        band.sort(key=lambda row: row.box.x0)
+        xs = [(row.box.x0 + row.box.x1) / 2 for row in band]
         spacing = (xs[-1] - xs[0]) / (len(xs) - 1)
-        if spacing < 20 or any(abs(x - (xs[0] + i*spacing)) > 2 for i, x in enumerate(xs)):
-            continue
-        top = center(band[0])
+        if spacing >= 20 and all(abs(x - (xs[0] + i * spacing)) <= 2 for i, x in enumerate(xs)):
+            yield band, xs
+
+
+def unheaded_grid_key_rows(doc, page, rows, labels):
+    if not labels:
+        return {}
+    candidates = []
+    split_grid = False
+    for band, xs in objective_number_bands(rows, labels):
+        y = center(band[0])
+        answers = [row for row in rows if 13 < center(row) - y < 28]
+        candidates.append((page.number, band, xs, answers))
+    if page.number:
+        previous = doc[page.number - 1]
+        prior_rows = list(lines(previous))
+        for band, xs in objective_number_bands(prior_rows, labels):
+            if not any(OBJECTIVE_KEY.search(row.text) and row.box.y0 < band[0].box.y0
+                       for row in prior_rows) or previous.rect.height - band[0].box.y1 >= 90:
+                continue
+            # The question-number row can sit at the foot of the preceding page.
+            answers = [row for row in rows if 53 < row.box.y0 < 81]
+            split_grid = True
+            candidates.append((previous.number, band, xs, answers))
+    result = {}
+    for question_page, band, xs, answers in candidates:
         for question, x in zip(band, xs):
-            matches = [row for row in rows if 13 < center(row) - top < 28
-                       and abs((row.box.x0+row.box.x1)/2 - x) < 3 and OPTION.fullmatch(row.text)
-                       and 'Bold' in row.font]
+            matches = [row for row in answers if abs((row.box.x0 + row.box.x1) / 2 - x) < 3
+                       and OPTION.fullmatch(row.text) and (split_grid or 'Bold' in row.font)]
             label = canonical_label(question.text)
             if len(matches) != 1 or label in result:
                 return {}
             answer = matches[0]
-            bounds = fitz.Rect(x-15, question.box.y0-3, x+15, answer.box.y1+3)
-            result[label] = {'regions': [source_region(doc, page.number, bounds)],
-                             'html': f'<p>Official answer: {answer.text}</p>',
-                             'marks': 1, 'answer_key': answer.text}
+            key = OPTION.fullmatch(answer.text)[1]
+            if question_page == page.number:
+                bounds = fitz.Rect(x-15, question.box.y0-3, x+15, answer.box.y1+3)
+                regions = [source_region(doc, page.number, bounds)]
+            else:
+                number_bounds = fitz.Rect(x-15, question.box.y0-3, x+15, question.box.y1+3)
+                answer_bounds = fitz.Rect(x-15, answer.box.y0-3, x+15, answer.box.y1+3)
+                regions = [source_region(doc, question_page, number_bounds),
+                           source_region(doc, page.number, answer_bounds)]
+            result[label] = {'regions': regions, 'html': f'<p>Official answer: {key}</p>',
+                             'marks': 1, 'answer_key': key}
     return result if result.keys() == labels.keys() else {}
+
+
+def terminal_answer_key_rows(doc, objective):
+    """Read a complete legacy answer key from the final two ruled pages."""
+    if len(objective) < 20:
+        return {}
+    result = {}
+    option_text = re.compile(r'^[A-D](?:\s*&\s*[A-D])?$')
+    for page in list(doc)[-2:]:
+        width = page.rect.width
+        rows = list(lines(page))
+        rules = [rule for rule in horizontal_rules(page, width_ratio=.4, footer_margin=35)
+                 if rule[2] - rule[1] < width*.58]
+        found = 0
+        for row in rows:
+            if not (row.text.isdecimal() and 48 < row.box.x0 < width*.13):
+                continue
+            label = canonical_label(row.text)
+            if label not in objective or label in result:
+                continue
+            options = [r for r in rows if row.box.x1+12 < r.box.x0 < width*.4
+                       and abs(center(r)-center(row)) < 2 and option_text.fullmatch(r.text)]
+            above = next((rule for rule in reversed(rules) if 0 < center(row)-rule[0] < 24), None)
+            below = next((rule for rule in rules if 0 < rule[0]-center(row) < 24), None)
+            if (len(options) != 1 or not above or not below or
+                    not above[1] < row.box.x0 < options[0].box.x1 <= above[2] or
+                    any(abs(x-y) > 2 for x,y in zip(above[1:],below[1:]))):
+                continue
+            key = options[0].text
+            box = fitz.Rect(above[1]-1, above[0]-1, above[2]+1, below[0]+1)
+            result[label] = {'regions': [source_region(doc,page.number,box)],
+                             'html': f'<p>Official answer: {key}</p>', 'marks': 1, 'answer_key': key}
+            found += 1
+        if found < 10:
+            return {}
+    return result if result.keys() == objective.keys() else {}
 
 
 def html_cells(rows, header, mark_column, rows_left, rows_right):
@@ -372,6 +434,8 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None,
                 found[label]['totals'].append(sum(values))
                 found[label]['html'].append(text)
                 previous_label,previous_page = label,page.number
+        if objective and not keys:
+            keys.update(terminal_answer_key_rows(doc, objective))
     output, errors = {}, []
     for label,mark in labels.items():
         if label in reviewed:
