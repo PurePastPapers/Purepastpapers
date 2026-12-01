@@ -13,8 +13,8 @@ import { patternMark } from './patterns.js';
 import { tierRequired } from '../engine/tiers.js';
 import { hasModuleRoutes } from '../engine/module-routes.js';
 import { readRouteFields, routeFields, savedModuleChoice, wireRouteFields } from './module-scope.js';
-import { hasSetTexts } from '../engine/set-texts.js';
-import { readTextFields, savedTextChoice, textFields, textQuestionCounts } from './set-text-scope.js';
+import { choiceNoun, hasSetTexts } from '../engine/set-texts.js';
+import { readTextFields, savedTextChoice, textFields, textQuestionCounts, wireTextFields } from './set-text-scope.js';
 
 const preview = (subject, swatchHex, target, leaves, learningUnit, coveredCount, tier) =>
   html`<p class="hand subject-dialog__how">how it will look</p>
@@ -109,8 +109,8 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
         : ''}
       ${texted
         ? html`<fieldset class="step">
-            <legend><i>${step++}</i>Choose your set texts</legend>
-            <p class="step__hint">Practice and tests only show questions on these texts. Ask your teacher if you are not sure, and change them any time.</p>
+            <legend><i>${step++}</i>Choose your ${choiceNoun(subject).plural}</legend>
+            <p class="step__hint">Practice and tests only show questions on these ${choiceNoun(subject).one === 'text' ? 'texts' : 'options'}. Ask your teacher if you are not sure, and change them any time.</p>
             ${textFields(subject, savedTextChoice(subject), questions ? textQuestionCounts(subject, questions) : null, SUBJECT_SWATCHES.find((s) => s.id === startSwatch).hex)}
           </fieldset>`
         : ''}
@@ -164,6 +164,7 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
     ],
     onOpen: (dialog) => {
       dialog.classList.add('modal--subject');
+      if (texted) wireTextFields(dialog);
       if (routed) wireRouteFields(dialog, subject, spec, (choice, scope, count) => {
         const counter = dialog.querySelector('[data-all-count]');
         if (counter && spec) counter.textContent = String(count);

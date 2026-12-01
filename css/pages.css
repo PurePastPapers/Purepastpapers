@@ -2560,3 +2560,15 @@ input[type='checkbox']:not([role='switch']):disabled {
 .text-picks + .text-slot__group {
   margin-top: 16px;
 }
+.text-pick--multi .text-pick__tick {
+  border-radius: 5px;
+}
+.text-pick.is-disabled .text-pick__card {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.text-slot__hint {
+  margin: 0 0 8px;
+}
