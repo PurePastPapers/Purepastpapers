@@ -7,10 +7,10 @@ import {
   APP, DEFAULT_TEST_MINUTES, DIFFICULTIES, LIMITS, MARK_BANDS, MIXED, PRACTICE_MODES, TEST_DURATIONS,
 } from '../../config/app.config.js';
 import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js';
-import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
+import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-handwriting-1';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -22,7 +22,7 @@ import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiSuggestionBlock } from '../ai-feedback.js';
+import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-controls-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -35,7 +35,7 @@ import { zoomButton } from '../zoom.js';
 import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
 import { placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
+import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
@@ -501,7 +501,6 @@ export async function mount(element, context) {
   const practiceAi = new Map();
   const practiceAiAccepted = new Map();
   let practiceCatalogue;
-  let practiceAiPrivacyAccount = null;
   let practiceAiApplyingPart = null;
   function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
     clearTimeout(inkSyncTimers.get(valueKey));
@@ -826,10 +825,13 @@ export async function mount(element, context) {
     if (!aiEligiblePractice(question)) return '';
     const key = practiceAiKey(cardId, partId);
     const value = practiceAiState(key, question, cardId, partId);
-    if (practiceCatalogue?.result) {
-      value.capability = aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
-      value.privacyUrl = practiceCatalogue.result.privacyUrl;
+    if (practiceCatalogue?.failed) {
+      return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
+        ${aiMarkingHeading()}${aiMarkingLookupError()}
+      </section>`;
     }
+    value.capability = !practiceCatalogue?.result ? 'checking'
+      : aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
     if (value.capability === 'unavailable') return '';
     const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
     const hasAnswer = typed || handwritten;
@@ -844,7 +846,7 @@ export async function mount(element, context) {
     const showButton = value.phase !== 'confirm-image' && (!['result', 'accepted'].includes(value.phase) || !value.suggestion);
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
-      ${showButton && value.phase === 'ready' && hasAnswer && !status ? aiMarkingIntro() : ''}
+      ${value.capability === 'available' && (showButton || value.phase === 'confirm-image') ? aiMarkingIntro(practiceCatalogue.result.privacyUrl) : ''}
       ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
@@ -894,15 +896,16 @@ export async function mount(element, context) {
     }
   }
 
-  async function refreshPracticeAiCapabilities() {
+  async function refreshPracticeAiCapabilities(retry = false) {
     const accountId = api.cloudAccountId();
-    if (!accountId || timed() || practiceCatalogue || !element.querySelector('[data-ai-practice]')) return;
+    if (!accountId || timed() || (practiceCatalogue && !(retry && practiceCatalogue.failed)) || !element.querySelector('[data-ai-practice]')) return;
     const catalogue = {};
     practiceCatalogue = catalogue;
+    if (retry) for (const panel of element.querySelectorAll('[data-ai-practice]')) refreshPracticeAi(panel.dataset.aiPractice);
     try {
       catalogue.result = await requestAiMarkingCatalogue();
     } catch {
-      catalogue.result = { questions: new Map() };
+      catalogue.failed = true;
     }
     if (!element.isConnected || api.cloudAccountId() !== accountId) return;
     for (const panel of element.querySelectorAll('[data-ai-practice]')) refreshPracticeAi(panel.dataset.aiPractice);
@@ -918,19 +921,6 @@ export async function mount(element, context) {
     busy: 'A request is already running. Try again in a moment.',
     failed: 'Could not create a suggestion. Your saved mark is unchanged. You can retry or self-mark.',
   })[status] || 'AI marking is unavailable right now. Your saved mark is unchanged. You can retry or self-mark.';
-  async function confirmPracticeAiPrivacy(value) {
-    const accountId = api.cloudAccountId();
-    if (practiceAiPrivacyAccount === accountId) return true;
-    const privacy = value.privacyUrl && isSafeUrl(value.privacyUrl) ? html`<a href="${value.privacyUrl}" target="_blank" rel="noopener">Privacy information</a>` : '';
-    const okay = await confirmDialog({
-      title: 'About AI marking',
-      message: 'OpenAI will receive your selected answer as text or a handwriting image, along with the relevant exam question and mark scheme. Leave personal information out of your answer.',
-      extra: privacy ? html`<p class="small">${privacy}</p>` : '',
-      cancelLabel: 'Cancel', confirmLabel: 'Continue',
-    });
-    if (okay && accountId === api.cloudAccountId()) practiceAiPrivacyAccount = accountId;
-    return okay && accountId === api.cloudAccountId();
-  }
   async function practiceAiCurrent(value, capture) {
     if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
       || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
@@ -955,7 +945,6 @@ export async function mount(element, context) {
     const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
     value.pending = true;
-    if (source === 'typed' && !(await confirmPracticeAiPrivacy(value))) { value.pending = false; return; }
     const accountId = api.cloudAccountId();
     const token = ++value.token;
     value.accountId = accountId;
@@ -970,6 +959,7 @@ export async function mount(element, context) {
         if (answerText.length > aiMarkingAnswerLimit(question)) throw new Error('This answer is too long to mark with AI.');
         const attemptId = aiAttemptId(value.cardId, value.partId);
         const revision = await aiTextRevision(answerText);
+        if (!element.isConnected || value.token !== token || api.cloudAccountId() !== accountId) return;
         const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
         const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
@@ -1013,9 +1003,6 @@ export async function mount(element, context) {
     };
     const isActive = () => element.isConnected && practiceAi.get(key) === value && value.token === capture.token;
     value.pending = true;
-    const confirmed = await confirmPracticeAiPrivacy(value);
-    if (!isActive()) return;
-    if (!confirmed) { value.pending = false; return; }
     value.phase = 'scoring';
     refreshPracticeAi(key);
     try {
@@ -2282,6 +2269,7 @@ export async function mount(element, context) {
     invalidatePracticeAi(input.dataset.answer, 'Your answer changed. Request a new suggestion for the current answer.');
     save();
   });
+  on(element, 'click', '[data-ai-catalogue-retry]', () => { void refreshPracticeAiCapabilities(true); });
   on(element, 'click', '[data-ai-practice-mark]', (event, button) => { void startPracticeAi(button.dataset.aiPracticeMark); });
   on(element, 'click', '[data-ai-practice-score]', (event, button) => { void scorePracticeHandwriting(button.dataset.aiPracticeScore); });
   on(element, 'click', '[data-ai-practice-accept]', (event, button) => { void acceptPracticeAi(button.dataset.aiPracticeAccept); });

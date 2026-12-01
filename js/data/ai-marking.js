@@ -39,6 +39,9 @@ export async function requestAiMarking(payload) {
   const { data, error } = await client.functions.invoke(FUNCTION_NAME, { body });
   // The server returns logical states as JSON, even when the HTTP status is an error.
   if (data && typeof data === 'object' && typeof data.status === 'string') return data;
+  if (body.action === 'catalogue' && error?.context?.status >= 500) {
+    throw new Error('Could not check AI marking availability.');
+  }
   if (typeof error?.context?.json === 'function') {
     const result = await error.context.json().catch(() => null);
     if (typeof result?.status === 'string') return result;
