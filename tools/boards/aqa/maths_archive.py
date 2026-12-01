@@ -8,6 +8,32 @@ ROW_START = re.compile(rf'^(?:(\d{{1,2}})([a-z])?|(?=\())({PART}*)(?=\s|$)', re.
 ROW_TOTAL = re.compile(r'^(?:Sub[- ]?total|(?:Question(?: \d{1,2})? )?Total)(?:\s+\d{1,3})?$', re.I)
 MARK_CODE = re.compile(r'[MBARDE](\d)[A-Z]{0,2}')
 
+# Physical PDF pages and the top edge of the source table row, in points.
+# These editions place some first instructions above the printed part label.
+REVIEWED_ROW_TOPS = {
+    # June 2018, Paper 1
+    '623e4e0d8d4dc22cd6ef57fdb522d8fcc0f41cd0aebc590309b4827057329655': {
+        '13': (16, 98), '15(a)': (18, 84),
+    },
+    # June 2019, Paper 1
+    'f4944ae20299b9c5b9cc206674dac617da9d1b506704de919e103bd9f9982c3a': {
+        '6(a)': (9, 97), '6(b)(i)': (9, 197), '6(b)(ii)': (9, 356),
+        '6(c)': (9, 400), '6(d)': (9, 413), '9': (12, 297), '11': (14, 87),
+        '12(b)': (15, 219), '13': (16, 87), '14(a)(ii)': (17, 164.9),
+        '15(b)': (18, 363.9), '16(a)': (19, 109),
+    },
+    # June 2019, Paper 2
+    '249ba6f263e889677addf1f640f763049cc71484febb9e70bd0367c098cf6d89': {
+        '13(a)': (14, 84), '17(b)': (20, 411.3),
+    },
+}
+# June 2018 Paper 3 prints a complete alternative method for 17(a).
+REVIEWED_ALTERNATIVES = {
+    '94b6218cae1228db7197414a01fe240b4c4b2fa97bc31812beca9c7bf5bc312a': {
+        '17(a)': 17,
+    },
+}
+
 
 def scheme_tables(page):
     lines = pdf_lines(page)
@@ -93,7 +119,7 @@ def archive_entries(doc, expected):
     return starts, totals, awards, tables
 
 
-def extract_archived_schemes(doc, units):
+def extract_archived_schemes(doc, units, *, source_sha256=None):
     """Reconcile exact unit marks with printed row totals or individual awards."""
     expected = {unit.label: unit.marks for unit in units}
     starts, totals, awards, tables = archive_entries(doc, expected)
@@ -103,6 +129,19 @@ def extract_archived_schemes(doc, units):
         repeated = sorted(label for label, count in Counter(labels).items() if count > 1)
         raise ValueError(f'Archived scheme labels missing {missing}, repeated {repeated}. '
                          'Source row sequence differs from the question booklet.')
+    row_tops = REVIEWED_ROW_TOPS.get(source_sha256, {})
+    alternatives = REVIEWED_ALTERNATIVES.get(source_sha256, {})
+    start_positions = {label: position for position, label, _ in starts}
+    if (row_tops.keys() | alternatives.keys()) - expected.keys():
+        raise ValueError('Reviewed scheme geometry names an absent unit')
+    for label, (page_number, top) in row_tops.items():
+        page, label_top = start_positions[label]
+        if page_number != page + 1 or not 64 < top < label_top:
+            raise ValueError(f'{label}: reviewed scheme row geometry differs')
+    award_starts = {
+        label: (row_tops[label][0] - 1, row_tops[label][1]) if label in row_tops else (page, y - 2)
+        for (page, y), label, _ in starts
+    }
     question_marks = Counter()
     for unit in units:
         question_marks[unit.number] += unit.marks
@@ -113,21 +152,37 @@ def extract_archived_schemes(doc, units):
         previous = starts[index-1][0] if index else (-1, 0)
         following = starts[index+1][0] if index + 1 < len(starts) else (len(doc), 0)
         number = re.match(r'\d+', label).group()
-        inside = [(pos, row, mark) for pos, row, mark in totals if position < pos < following]
+        next_label = labels[index + 1] if index + 1 < len(starts) else ''
+        award_start = award_starts[label]
+        award_end = award_starts.get(next_label, (len(doc), -2))
+        inside = [(pos, row, mark) for pos, row, mark in totals
+                  if position < pos < (award_end if next_label in row_tops else following)]
         printed = [mark for _, row, mark in inside if label == number or
                    (not row.text.lower().startswith('question') and
                     (not row.text.lower().startswith('total') or mark != question_marks[number]))]
-        points = [mark for pos, mark in awards if (pi, y-2) <= pos < (following[0], following[1]-2)]
-        if expected[label] not in printed and sum(points) != expected[label]:
-            raise ValueError(f'{label}: expected {expected[label]} marks, found row totals {printed} and awards {points}')
+        delimiters = [award_start]
+        if alt_page := alternatives.get(label):
+            alt_rows = [(alt_page-1, row.box[1]) for row in tables[alt_page-1][0]
+                        if 'ALTERNATIVE using critical region' in row.text and
+                        award_start < (alt_page-1, row.box[1]) < award_end]
+            if len(alt_rows) != 1:
+                raise ValueError(f'{label}: reviewed alternate marking route differs')
+            delimiters.extend(alt_rows)
+        delimiters.append(award_end)
+        marks = [sum(mark for pos, mark in awards if first <= pos < last)
+                 for first, last in zip(delimiters, delimiters[1:])]
+        if expected[label] not in printed and marks != [expected[label]] * len(marks):
+            raise ValueError(f'{label}: expected {expected[label]} marks, found row totals {printed} and awards {marks}')
 
         _, headings, rules = tables[pi]
         heading = next((h for h in reversed(headings) if previous < (pi, h.box[1]) and
                         0 < y - h.box[1] < 55), None)
-        top = nearest_rule(rules, (heading or line).box[1])
+        top = row_tops[label][1] if label in row_tops else nearest_rule(rules, (heading or line).box[1])
         if inside:
             (end_page, _), last, _ = inside[0]
             bottom = nearest_rule(tables[end_page][2], last.box[3], before=False)
+        elif next_label in row_tops:
+            end_page, bottom = award_end
         elif following[0] < len(doc):
             end_page, next_y = following
             next_heading = next((h for h in reversed(tables[end_page][1])
@@ -149,6 +204,8 @@ def extract_archived_schemes(doc, units):
             within = [rule for rule in page_rules if y0 - 1 <= rule[1] <= y1 + 1]
             x0 = min((rule[0] for rule in within), default=32) - .5
             x1 = max((rule[2] for rule in within), default=page.rect.width - 32) + .5
+            if page_index == pi and label in row_tops:
+                x0 = min(x0, line.box[0] - 2)
             if y1 > y0 + 4:
                 result[label].append(region(page, (max(28, x0), y0, min(page.rect.width - 25, x1), y1)))
     if result.keys() != expected.keys():

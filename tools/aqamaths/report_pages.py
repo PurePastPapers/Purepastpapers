@@ -5,13 +5,25 @@ import re
 from tools.boards.aqa.maths import pdf_lines
 
 HEADING = re.compile(r'^(?:Question\s+|Q)(\d{1,2})(?:\s*\(multiple[- ]choice\))?$', re.I)
-OVERVIEW = re.compile(r'^(?:General(?: comments| introduction to the (?:autumn|november) series)?|Overall)$', re.I)
+OVERVIEW = re.compile(r'^(?:General(?: comments| introduction to the (?:autumn|november) series)?|Overall|Overview)$', re.I)
 GRADE_BOUNDARIES = re.compile(r'^Mark Ranges and Award of Grades$', re.I)
 
 # Most discussion stays on the page with the printed question heading.
 # Overrides record the physical PDF pages for the parts that start later or
 # run across a page boundary. An empty tuple records a verified omission.
 PAGES = {
+    'AQA_7357_2018_JUNE_01': {
+        '6(d)(i)': (4, 5), '6(d)(ii)': (4, 5), '8(c)': (), '12(c)': (7,),
+    },
+    'AQA_7357_2018_JUNE_03': {},
+    'AQA_7357_2019_JUNE_01': {
+        '5(b)': (3, 4), '5(c)': (4,), '8(b)': (5,), '15(b)': (6, 7), '15(c)': (7,),
+    },
+    'AQA_7357_2019_JUNE_02': {
+        '6': (4, 5), '8(b)': (6,), '8(c)': (6,), '8(d)': (6,), '9(c)': (6, 7),
+        '9(d)': (7,), '14(a)': (7, 8), '14(b)': (8,), '14(c)': (8,),
+        '16(a)': (9,), '16(b)': (9,), '16(c)': (9,),
+    },
     'AQA_7357_2018_JUNE_02': {
         '8(a)': (4, 5), '8(b)(i)': (5,), '8(b)(ii)': (5,), '15(b)': (6, 7),
         '15(c)': (7,), '17(c)(i)': (7, 8), '17(c)(ii)': (8,),
@@ -98,10 +110,19 @@ PAGES = {
     },
 }
 
-# The June 2018 paper 2 PDF covers its heading text with image objects. The
+# The June 2018 PDFs replace the question headings with image objects. The
 # questions can be located from their commentary and the original booklet.
 IMAGE_HEADING_PAGES = {
-    'AQA_7357_2018_JUNE_02': {
+    '46f872f1a74298bcddbf758b338bfc565147635be8def17d1439a7412129fd4d': {
+        '1': 3, '2': 3, '3': 3, '4': 4, '5': 4, '6': 4, '7': 5, '8': 5,
+        '9': 5, '10': 6, '11': 6, '12': 6, '13': 7, '14': 7, '15': 7,
+    },
+    '8c7275f70d686763aa75ce7b4cd1a10cbbd3e733a68d9cddfb628f5188d29068': {
+        '1': 3, '2': 3, '3': 3, '4': 3, '5': 3, '6': 3, '7': 4, '8': 4,
+        '9': 4, '10': 4, '11': 4, '12': 4, '13': 5, '14': 5, '15': 5,
+        '16': 5, '17': 5, '18': 5,
+    },
+    'c84210b3fe41200915744a70b9869edf1be93fd4ed7c37597d2d131cf128d064': {
         '1': 3, '2': 3, '3': 3, '4': 4, '5': 4, '6': 4, '7': 4, '8': 4,
         '9': 5, '10': 5, '11': 5, '12': 6, '13': 6, '14': 6, '15': 6, '16': 7, '17': 7,
     },
@@ -149,7 +170,7 @@ def report_page_links(doc, paper, source, units, unit_ids):
                 overview.append(page.number + 1)
             elif GRADE_BOUNDARIES.fullmatch(line.text):
                 end = page.number + 1
-    if image_headings := IMAGE_HEADING_PAGES.get(paper['paper_id']):
+    if image_headings := IMAGE_HEADING_PAGES.get(source['sha256']):
         starts = image_headings.copy()
         overview = [3]
     numbers = list(dict.fromkeys(unit.number for unit in units))

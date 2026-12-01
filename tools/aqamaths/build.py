@@ -21,17 +21,6 @@ EXAM = re.compile(r'^AQA-7357([123])-(QP|(?:W-)?MS|WRE)-(JUN|NOV)(\d{2})\.PDF$',
 SERIES = {'JUN': 'June', 'NOV': 'November'}
 KIND = {'QP': 'question_paper', 'MS': 'mark_scheme', 'W-MS': 'mark_scheme', 'WRE': 'examiner_report'}
 
-ARCHIVE_SCHEME_NOTES = {
-    'AQA_7357_2018_JUNE_01': 'The next page places the first Question 13 award above its label. '
-                            'The automatic boundary assigns it to the preceding five-mark Question 12(c).',
-    'AQA_7357_2018_JUNE_03': 'Question 17(a) prints two seven-mark routes, one using a critical region. '
-                            'The automatic award count adds both alternatives together.',
-    'AQA_7357_2019_JUNE_01': 'Question 6(a) starts above the baseline of its printed label on the next page. '
-                            'The automatic boundary assigns its B1 to Question 5(c).',
-    'AQA_7357_2019_JUNE_02': 'Question 13(a) centres its label below the first marking instruction. '
-                            'The automatic boundary drops the M1 at the top of the two-mark row.',
-}
-
 
 def split(value):
     return [item for item in value.split(',') if item]
@@ -81,8 +70,8 @@ def build_paper(key, documents, repo, resource_urls=None):
         units = [s for s in segments if s.marks is not None]
         if set(reviews) != {s.label for s in units} or any(LOST.search(s.text) for s in segments):
             raise ValueError(f'{key}: review must match every available printed tariff')
-        scheme_extractor = extract_archived_schemes if int(year) < 2022 else extract_schemes
-        schemes = scheme_extractor(mdoc, units)
+        schemes = (extract_archived_schemes(mdoc, units, source_sha256=ms['sha256']) if int(year) < 2022
+                   else extract_schemes(mdoc, units))
         assets, questions, stem_regions, full_regions, unit_ids = {}, [], {}, {}, {}
         prior, sequence = None, Counter()
         for unit in segments:
@@ -207,14 +196,17 @@ def pending_review(key, documents):
         return result
     units = [unit for unit in segments if unit.marks is not None]
     result.update(printed_marks=maximum, printed_scored_units=len(units))
-    extractor = extract_archived_schemes if int(key.split('_')[2]) < 2022 else extract_schemes
+    source, path = documents['mark_scheme']
     try:
-        with fitz.open(documents['mark_scheme'][1]) as mdoc:
-            extractor(mdoc, units)
+        with fitz.open(path) as mdoc:
+            if int(key.split('_')[2]) < 2022:
+                extract_archived_schemes(mdoc, units, source_sha256=source['sha256'])
+            else:
+                extract_schemes(mdoc, units)
     except ValueError as error:
         result['scheme_review_blocker'] = str(error)
-        if note := ARCHIVE_SCHEME_NOTES.get(key):
-            result['scheme_review_note'] = note
+    else:
+        result['scheme_tariffs_reconciled'] = True
     return result
 
 
@@ -247,7 +239,7 @@ def main():
             result = build_paper(key, documents, args.repo, resource_urls)
             accepted.append(result)
             print(result, flush=True)
-    write_json(import_dir / 'coverage.json', {'subject_id': SUBJECT_ID, 'status': 'partial', 'indexed': False,
+    write_json(import_dir / 'coverage.json', {'subject_id': SUBJECT_ID, 'status': 'partial' if pending else 'complete', 'indexed': False,
                'accepted': accepted, 'pending': pending, 'reviewer_type': 'model',
                'notes': ['The assessment register includes sample and practice sets, historical ZIPs and alternative editions.',
                          'June 2026 releases are not included in the verified local cache.']})

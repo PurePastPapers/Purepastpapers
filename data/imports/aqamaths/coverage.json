@@ -1,8 +1,17 @@
 {
   "subject_id": "AQA_ALEVEL_MATH_7357",
-  "status": "partial",
+  "status": "complete",
   "indexed": false,
   "accepted": [
+    {
+      "paper_id": "AQA_7357_2018_JUNE_01",
+      "file": "aqamaths/AQA_7357_2018_JUNE_01.json",
+      "subject_id": "AQA_ALEVEL_MATH_7357",
+      "original_questions": 15,
+      "scored_units": 36,
+      "validated_marks": 100,
+      "scoped_report_sections": 17
+    },
     {
       "paper_id": "AQA_7357_2018_JUNE_02",
       "file": "aqamaths/AQA_7357_2018_JUNE_02.json",
@@ -11,6 +20,33 @@
       "scored_units": 33,
       "validated_marks": 100,
       "scoped_report_sections": 22
+    },
+    {
+      "paper_id": "AQA_7357_2018_JUNE_03",
+      "file": "aqamaths/AQA_7357_2018_JUNE_03.json",
+      "subject_id": "AQA_ALEVEL_MATH_7357",
+      "original_questions": 18,
+      "scored_units": 38,
+      "validated_marks": 100,
+      "scoped_report_sections": 18
+    },
+    {
+      "paper_id": "AQA_7357_2019_JUNE_01",
+      "file": "aqamaths/AQA_7357_2019_JUNE_01.json",
+      "subject_id": "AQA_ALEVEL_MATH_7357",
+      "original_questions": 16,
+      "scored_units": 39,
+      "validated_marks": 100,
+      "scoped_report_sections": 21
+    },
+    {
+      "paper_id": "AQA_7357_2019_JUNE_02",
+      "file": "aqamaths/AQA_7357_2019_JUNE_02.json",
+      "subject_id": "AQA_ALEVEL_MATH_7357",
+      "original_questions": 17,
+      "scored_units": 32,
+      "validated_marks": 100,
+      "scoped_report_sections": 21
     },
     {
       "paper_id": "AQA_7357_2019_JUNE_03",
@@ -184,40 +220,7 @@
       "scoped_report_sections": 26
     }
   ],
-  "pending": [
-    {
-      "paper_id": "AQA_7357_2018_JUNE_01",
-      "reason": "Unit-level review pending",
-      "printed_marks": 100,
-      "printed_scored_units": 36,
-      "scheme_review_blocker": "12(c): expected 5 marks, found row totals [] and awards [1, 1, 1, 1, 1, 1]",
-      "scheme_review_note": "The next page places the first Question 13 award above its label. The automatic boundary assigns it to the preceding five-mark Question 12(c)."
-    },
-    {
-      "paper_id": "AQA_7357_2018_JUNE_03",
-      "reason": "Unit-level review pending",
-      "printed_marks": 100,
-      "printed_scored_units": 38,
-      "scheme_review_blocker": "17(a): expected 7 marks, found row totals [] and awards [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
-      "scheme_review_note": "Question 17(a) prints two seven-mark routes, one using a critical region. The automatic award count adds both alternatives together."
-    },
-    {
-      "paper_id": "AQA_7357_2019_JUNE_01",
-      "reason": "Unit-level review pending",
-      "printed_marks": 100,
-      "printed_scored_units": 39,
-      "scheme_review_blocker": "5(c): expected 2 marks, found row totals [] and awards [1, 1, 1]",
-      "scheme_review_note": "Question 6(a) starts above the baseline of its printed label on the next page. The automatic boundary assigns its B1 to Question 5(c)."
-    },
-    {
-      "paper_id": "AQA_7357_2019_JUNE_02",
-      "reason": "Unit-level review pending",
-      "printed_marks": 100,
-      "printed_scored_units": 32,
-      "scheme_review_blocker": "13(a): expected 2 marks, found row totals [] and awards [1]",
-      "scheme_review_note": "Question 13(a) centres its label below the first marking instruction. The automatic boundary drops the M1 at the top of the two-mark row."
-    }
-  ],
+  "pending": [],
   "reviewer_type": "model",
   "notes": [
     "The assessment register includes sample and practice sets, historical ZIPs and alternative editions.",
