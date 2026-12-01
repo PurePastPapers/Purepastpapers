@@ -17,7 +17,7 @@ SECTION_B = re.compile(r'^Section B(?:\s*[:–—-]\s*Multiple.choice(?: questio
 SECTION_B_LABEL = re.compile(r'\bB(\d{1,2})\b')
 
 
-def report_sections(path, report_source, paper, units):
+def report_sections(path, report_source, paper, units, page_review=None):
     known = {u['label'] for u in units}
     parents = {label.partition('.')[0] for label in known}
     objective = {u['label'] for u in units if '.' not in u['label'] and u['multiple_choice']}
@@ -62,6 +62,14 @@ def report_sections(path, report_source, paper, units):
                     label = f'{current_parent}.{int(match[1])}'
                     if label in known:
                         pages[label].add(page.number+1)
+        if page_review:
+            if page_review['sha256'] != report_source['sha256']:
+                raise ValueError('Examiner report page review belongs to a different PDF revision')
+            for label, locations in page_review['parts'].items():
+                if label not in known or not locations or any(
+                        type(number) is not int or not 1 <= number <= len(doc) for number in locations):
+                    raise ValueError(f'Examiner report page review has an invalid scope for {label}')
+                pages[label].update(locations)
         sections = []
         for label, locations in pages.items():
             if label == 'general':

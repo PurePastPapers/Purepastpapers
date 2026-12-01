@@ -296,15 +296,15 @@ def process(job):
         seen = set()
         for unit in units:
             review_unit = tags[unit['label']]
-            for field, pdf, additional in (
-                ('regions', question_pdf, 'additional_question_regions'),
-                ('context_regions', question_pdf, 'additional_context'),
+            for field, replacement, additional in (
+                ('regions', 'replace_question_regions', 'additional_question_regions'),
+                ('context_regions', 'replace_context', 'additional_context'),
             ):
                 regions = unit[field]
-                if field == 'context_regions' and 'replace_context' in review_unit:
-                    regions = reviewed_regions(question_pdf, review_unit['replace_context'])
+                if replacement in review_unit:
+                    regions = reviewed_regions(question_pdf, review_unit[replacement])
                 if corrections := review_unit.get(additional):
-                    regions = science_layout.merge_regions(regions + reviewed_regions(pdf, corrections))
+                    regions = science_layout.merge_regions(regions + reviewed_regions(question_pdf, corrections))
                 unit[field] = regions
             if (review_unit.get('independent_of_removed_stimulus') is True
                     and review_unit.get('replace_context') and not science_layout.REMOVED.search(unit['text'])):
@@ -326,7 +326,7 @@ def process(job):
     pack = write_pack(config['slug'],paper,records,assets)
     if report := documents.get('examiner_report'):
         try:
-            summary = report_sections(report['local_path'],report,paper,units)
+            summary = report_sections(report['local_path'],report,paper,units,review.get('examiner_report'))
         except ValueError as error:
             evidence['examiner_report_status'] = str(error)
         else:
