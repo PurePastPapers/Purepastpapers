@@ -140,6 +140,8 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                         question['depends_on_question_ids'] = remaining
                     else:
                         question.pop('depends_on_question_ids', None)
+                    if 'reviewed_dependencies' in pv:
+                        pv['reviewed_dependencies'] = [dep for dep in pv['reviewed_dependencies'] if dep not in denied]
                     for key in ('context_named_parts', 'dependency_detected'):
                         existing = pv.get(key)
                         if existing:

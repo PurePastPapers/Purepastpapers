@@ -584,3 +584,28 @@ test('Practice saves ink locally during a slow account write and reopens it on a
     await Promise.all([first.close(), second.close()]);
   }
 });
+
+test('Next question opens the first card on the following results page and keeps the previous answer', { skip }, async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(`${BASE}#/practice?subject=EDUQAS_ALEVEL_FILM_A670QS&mode=picker`);
+    const pages = page.getByRole('navigation', { name: 'Question results pages' });
+    await pages.waitFor();
+    const cards = page.locator('article[data-card], article[data-group]');
+    const ref = (card) => card.evaluate(node => node.dataset.card || node.dataset.group);
+    // Visit page two first so its first card starts closed.
+    await pages.getByRole('button', { name: 'Next', exact: true }).click();
+    const nextId = await ref(cards.first());
+    await cards.first().locator('[data-open]').click();
+    await pages.getByRole('button', { name: 'Previous' }).click();
+    const previousId = await ref(cards.last());
+    await cards.last().locator('textarea').first().fill('Draft at the page boundary');
+    await cards.last().getByRole('button', { name: 'Next question' }).click();
+    assert.equal(await ref(cards.first()), nextId);
+    assert.equal(await cards.first().locator('[data-open]').getAttribute('aria-expanded'), 'true');
+    await pages.getByRole('button', { name: 'Previous' }).click();
+    assert.equal(await ref(cards.last()), previousId);
+    await cards.last().locator('[data-open]').click();
+    assert.equal(await cards.last().locator('textarea').first().inputValue(), 'Draft at the page boundary');
+  } finally { await page.close(); }
+});

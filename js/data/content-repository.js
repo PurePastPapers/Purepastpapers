@@ -179,18 +179,7 @@ async function loadBundle(subjectId) {
   // only once every part's topics are learned (engine/linked-parts.js).
   linkGroups(questionsById, papersById);
 
-  // Keep papers and questions consistent: a question that names a paper belongs to it.
-  for (const question of questionsById.values()) {
-    const paper = papersById.get(question.paper_id);
-    if (paper && !(paper.question_ids || []).includes(question.question_id)) {
-      paper.question_ids = [...(paper.question_ids || []), question.question_id];
-    }
-  }
-  for (const paper of papersById.values()) {
-    paper.question_ids = (paper.question_ids || [])
-      .filter((id) => questionsById.has(id))
-      .sort((a, b) => naturalCompare(questionsById.get(a).question_number, questionsById.get(b).question_number));
-  }
+  reconcilePaperQuestions(papersById, questionsById);
 
   // Crossover tags may point into other subjects: load those trees too, so the
   // learned-topics gate can expand them and the UI can name them.
@@ -214,6 +203,31 @@ async function loadBundle(subjectId) {
     !generatedIds.has(paper.paper_id) || paper.catalogue_verified === true || paper.resources_only || paper.question_ids.some(id =>
       questionsById.get(id)?.provenance?.review_status === 'model_reviewed')));
   return { subject, spec, papers, papersById, questions, questionsById, textbooks: textbooks?.index || null };
+}
+
+/** Preserve an imported paper's declared sequence, including section numbering resets. */
+export function reconcilePaperQuestions(papersById, questionsById) {
+  const listings = new Map();
+  for (const paper of papersById.values()) {
+    listings.set(paper.paper_id, new Set((paper.question_ids || [])
+      .filter(id => questionsById.get(id)?.paper_id === paper.paper_id)));
+  }
+  const augmented = new Set();
+  for (const question of questionsById.values()) {
+    const listing = listings.get(question.paper_id);
+    if (listing && !listing.has(question.question_id)) {
+      listing.add(question.question_id);
+      augmented.add(question.paper_id);
+    }
+  }
+  for (const paper of papersById.values()) {
+    const ids = [...listings.get(paper.paper_id)];
+    // A base/overlay record with an incomplete listing still gets the legacy
+    // numeric order, since it supplies no position for the added questions.
+    paper.question_ids = augmented.has(paper.paper_id)
+      ? ids.sort((a, b) => naturalCompare(questionsById.get(a).question_number, questionsById.get(b).question_number))
+      : ids;
+  }
 }
 
 /**

@@ -2999,9 +2999,7 @@
             "marks": 7
           }
         ],
-        "reviewed_dependencies": [
-          "EDX_9FM0_2023_JUNE_P4D_Q08_U02"
-        ],
+        "reviewed_dependencies": [],
         "part_display": "refined",
         "context_bridge_text": "Player A intends to make a random choice between options Q, R and S, choosing option Q with probability p , option R with probability p and option S with probability p 1 2 3 Player A wants to calculate the optimal values of p , p and p using the Simplex 1 2 3 algorithm.",
         "context_regions": [
@@ -3122,13 +3120,12 @@
             "page": 9
           }
         ],
-        "source_lead_in_in_stem": true
+        "source_lead_in_in_stem": true,
+        "part_display_review": "The part (c) lead-in on PDF page 9 specifies options Q, R and S, so its linear-programming formulation needs no proof from part (b) that player A should never select option T.",
+        "part_display_review_source": "9ca5fc414e66662e563db6ba840e47f7fcbe5c9213bd4f1127c7f2c32bb8e4a5"
       },
       "module_id": "D2",
       "official_paper_code": "9FM0/4D",
-      "depends_on_question_ids": [
-        "EDX_9FM0_2023_JUNE_P4D_Q08_U02"
-      ],
       "part_label": "(c)"
     },
     {

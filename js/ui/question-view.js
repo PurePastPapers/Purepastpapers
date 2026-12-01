@@ -4,7 +4,7 @@
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
-import { officialResourceUrl, questionResourceUrl } from '../engine/question-resources.js';
+import { officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
 import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
@@ -89,6 +89,12 @@ function resources(question) {
 
 export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const { mark_scheme_html: markup, mark_scheme_image_url: url } = question.content || {};
+  const scopedLinks = questionSchemePdfLinks(question);
+  if (scopedLinks.length) {
+    return html`<div class="ms stack stack--sm">${scopedLinks.map(({ url, label }) =>
+      html`<a class="small" href="${url}" target="_blank" rel="noopener">${label}</a>`
+    )}</div>`;
+  }
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const transcript = officialResourceUrl(question.provenance?.transcript_source_url);
   const fullPdf = wholeQuestion && officialResourceUrl(question.context?.full_scheme_pdf_url);
@@ -97,7 +103,9 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
   if (!markup && !url && !source) return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
   const full = wholeQuestion && question.scheme_scope === 'part' && question.context?.full_scheme_image_url && isSafeUrl(question.context.full_scheme_image_url) ? question.context.full_scheme_image_url : null;
-  return html`<div class="ms">${question.scheme_scope === 'full_question' && question.part_label ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}<div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
+  return html`<div class="ms">${question.scheme_scope === 'full_question' && question.part_label ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}
+    ${question.scheme_source_note ? html`<p class="small muted">${question.scheme_source_note}</p>` : ''}
+    <div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
     ${full ? html`<details class="question-context" data-full-scheme="${question.question_id}"><summary>Show the mark scheme for the whole question</summary><div class="qcontent" style="margin-top:12px">${image(full, 'Mark scheme for the whole question, context only')}</div></details>` : ''}
     ${showSource ? html`<p class="small"><a href="${source}" target="_blank" rel="noopener">${sourceLabel}</a></p>` : ''}
     ${fullPdf && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}

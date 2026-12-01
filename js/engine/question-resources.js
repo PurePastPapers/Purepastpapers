@@ -14,3 +14,16 @@ export function questionResourceUrl(resource) {
   playback.hash = `t=${resource.start_seconds}${end}`;
   return playback.href;
 }
+
+// Reviewed anchors for a question whose official grid lives in the publisher PDF.
+export function questionSchemePdfLinks(question) {
+  const source = officialResourceUrl(question.provenance?.scheme_source_url);
+  const { grid, indicative, end } = question.scheme_pdf_pages || {};
+  if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || grid > indicative || indicative > end) return [];
+  const link = (page, label) => ({ url: `${source.split('#')[0]}#page=${page}`, label });
+  const reference = `question ${question.scheme_question_number || question.question_number}`;
+  return [
+    link(grid, `Official assessment grid and levels for ${reference} (PDF page ${grid})`),
+    link(indicative, `Official indicative content for ${reference} (PDF ${indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`})`),
+  ];
+}

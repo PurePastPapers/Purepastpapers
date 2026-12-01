@@ -142,13 +142,16 @@ export function resolveTestSnapshot(snapshot, bundle) {
   return resolved;
 }
 
-function cropReferences(question) {
+function cropReferences(question, version) {
   const content = question?.content || {};
   const context = question?.context || {};
   const { question_html, question_image_url, mark_scheme_html, mark_scheme_image_url } = content;
   const { shared_stem_html, stem_image_url, lead_in_image_url, booklet_image_url, erratum_image_url,
     intros, figures, article, full_scheme_image_url } = context;
-  const paths = (fields) => [...new Set(JSON.stringify(fields).match(/assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_]+\.webp/g) || [])].sort();
+  // Existing snapshots fingerprinted only filenames without hyphens.
+  const pattern = version === 1 ? /assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_]+\.webp/g
+    : /assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_-]+\.webp/g;
+  const paths = (fields) => [...new Set(JSON.stringify(fields).match(pattern) || [])].sort();
   return {
     prompt: paths([question_html, question_image_url, shared_stem_html, stem_image_url, lead_in_image_url,
       booklet_image_url, erratum_image_url, intros, figures, article?.page_image_urls]),
@@ -156,8 +159,8 @@ function cropReferences(question) {
   };
 }
 
-async function fingerprintCrops(questions, checksums, signal) {
-  const references = new Map([...questions].map(([id, item]) => [id, cropReferences(item.question)]));
+async function fingerprintCrops(questions, checksums, signal, version) {
+  const references = new Map([...questions].map(([id, item]) => [id, cropReferences(item.question, version)]));
   const paths = [...new Set([...references.values()].flatMap(ref => [...ref.prompt, ...ref.scheme]))];
   const hashes = await checksums(paths, { signal });
   const fingerprint = (refs) => refs.length ? digest(refs.map(path => [path, hashes.get(path) ?? null])) : null;
@@ -169,19 +172,21 @@ async function fingerprintCrops(questions, checksums, signal) {
 /** Pin the exact crop revisions, even if a later import keeps their URLs unchanged. */
 export async function pinTestCrops(snapshot, questions, { checksums = sourceImageChecksums, signal } = {}) {
   if (snapshot.cropVersion) return snapshot;
-  const crops = await fingerprintCrops(questions, checksums, signal);
+  const version = 2;
+  const crops = await fingerprintCrops(questions, checksums, signal, version);
   const groups = snapshot.groups.map(group => ({ ...group, parts: group.parts.map(part => ({
     ...part, promptCrops: crops.get(part.id)?.prompt ?? null, schemeCrops: crops.get(part.id)?.scheme ?? null,
   })) }));
   const { id, ...data } = snapshot;
-  const pinned = { ...data, groups, cropVersion: 1 };
+  const pinned = { ...data, groups, cropVersion: version };
   return freeze({ ...pinned, id: `pdf_${digest(pinned).slice(0, 32)}` });
 }
 
 /** Keep question and scheme availability independent when a saved crop was replaced. */
 export async function verifyTestCrops(snapshot, questions, { checksums = sourceImageChecksums, signal } = {}) {
-  if (snapshot.cropVersion !== 1) return questions;
-  const crops = await fingerprintCrops(questions, checksums, signal);
+  const version = snapshot.cropVersion;
+  if (version !== 1 && version !== 2) return questions;
+  const crops = await fingerprintCrops(questions, checksums, signal, version);
   const verified = new Map();
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const current = questions.get(part.id);

@@ -1,5 +1,5 @@
 import { sanitizeHtml } from '../core/dom.js';
-import { questionResourceUrl } from './question-resources.js';
+import { questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
 import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261127-pdf3';
 import { displayedPartLabel } from './test-snapshot.js?v=20261127-pdf3';
 import { decodePdfImage } from './test-pdf-render.js?v=20261127-pdf3';
@@ -304,6 +304,11 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
     if (officialSchemeUrl) blocks.push({ type: 'link', text: 'Open the original full-paper mark scheme', url: officialSchemeUrl });
     return false;
   }
+  const scopedLinks = questionSchemePdfLinks(question);
+  if (scopedLinks.length) {
+    for (const { url, label } of scopedLinks) blocks.push({ type: 'link', text: label, url });
+    return true;
+  }
   if (!markup.trim() && !image) {
     missing.push({id: part.id, reference: part.reference, kind: 'scheme', reason: officialSchemeUrl ? 'No scheme extract is available in this bank. The official full-paper scheme is linked below.' : 'No mark scheme is available for this question.', ...(officialSchemeUrl ? {officialSourceUrl: officialSchemeUrl} : {})});
     if (officialSchemeUrl) {
@@ -327,6 +332,9 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
     if (officialSchemeUrl) blocks.push({type: 'link', text: 'Open the official mark scheme', url: officialSchemeUrl});
   } else if (scope === 'parent_part') {
     blocks.push({type: 'text', text: `Scheme scope: full part ${question.scheme_part || ''}.`, role: 'notice'});
+  }
+  if (question.scheme_source_note) {
+    blocks.push({ type: 'text', text: question.scheme_source_note, role: 'notice' });
   }
   const issueCount = missing.length;
   if (markup) await appendHtml(blocks, markup, `Mark scheme for ${part.reference}`, missing, assets, 'scheme');

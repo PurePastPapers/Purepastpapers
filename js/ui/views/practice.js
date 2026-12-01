@@ -13,11 +13,11 @@ import * as api from '../../data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
-import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
+import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
-import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -1692,14 +1692,12 @@ export async function mount(element, context) {
     const valid = Number.isInteger(min) && min >= 0 && (max === Infinity || Number.isInteger(max)) && max >= min;
     const bands = customMarks ? [{ min: valid ? min : Infinity, max: valid ? max : -Infinity }]
       : bandOptions.filter((band) => state.bands.includes(band.id));
-    const filtered = filterQuestions(
+    const { matches, locked } = filterQuestionCards(
       scopedPool(),
       criteria({ difficulties: state.difficulties, markBands: bands, markStatuses: state.markStatuses, search: searchIntent().search }),
       engineContext,
+      bundle.questionsById,
     );
-    // Linked parts are one question: one card, locked unless every part is learned.
-    const matches = collapseLinked(filtered.matches, bundle.questionsById);
-    const locked = collapseLocked(filtered.locked, bundle.questionsById);
     const sorted = matches;
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
@@ -1750,7 +1748,7 @@ export async function mount(element, context) {
             </p>`
           : ''}
       ${sorted.length
-        ? html`<div class="qlist">${visible.map((question) => questionCard(question))}</div>`
+        ? html`<div class="qlist" data-next-page-first="${sorted[state.page * PAGE_SIZE]?.question_id || ''}">${visible.map((question) => questionCard(question))}</div>`
         : questionBank.length ? emptyState({
             iconName: 'filter',
             title: 'No questions match',
@@ -1825,7 +1823,7 @@ export async function mount(element, context) {
         </div>`,
       );
     } else {
-      const base = filterQuestions(scopedPool(), criteria(), engineContext).matches;
+      const base = filterQuestionCards(scopedPool(), criteria(), engineContext, bundle.questionsById).matches;
       setHtml(
         $('[data-body]', element),
         html`<div class="browser">
@@ -1936,7 +1934,7 @@ export async function mount(element, context) {
       if (!timed()) {
         const order = $('[data-sort]', element);
         if (order) order.value = state.shuffled ? '' : state.sort;
-        const base = filterQuestions(scopedPool(), criteria(), engineContext).matches;
+        const base = filterQuestionCards(scopedPool(), criteria(), engineContext, bundle.questionsById).matches;
         for (const button of element.querySelectorAll('[data-multi="difficulties"], [data-multi="bands"]')) {
           const band = bandOptions.find((item) => item.id === button.dataset.value);
           const count = base.filter((question) => button.dataset.multi === 'difficulties'
@@ -2639,17 +2637,21 @@ export async function mount(element, context) {
   // Next question: close this card and open the one below it. Never asks anything, and a typed
   // answer stays in the draft (state.drafts) whether or not it was marked.
   on(element, 'click', '[data-next]', (event, button) => {
-    const cards = [...element.querySelectorAll('article[data-card], article[data-group]')];
     const here = button.closest('article');
-    const next = cards[cards.indexOf(here) + 1];
+    const next = here.nextElementSibling;
     const id = button.dataset.next;
-    const nextId = next?.dataset.card || next?.dataset.group;
+    const nextId = next?.dataset.card || next?.dataset.group || here.parentElement.dataset.nextPageFirst;
     change(() => {
+      if (!next && nextId) state.page += 1;
       if (!state.closedQuestions.includes(id)) state.closedQuestions.push(id);
       state.schemeQuestions = state.schemeQuestions.filter((item) => item !== id);
       if (nextId) state.closedQuestions = state.closedQuestions.filter((item) => item !== nextId);
     }, { keepControls: true, keepPage: true });
-    if (nextId) requestAnimationFrame(() => element.querySelector(`[data-card="${CSS.escape(nextId)}"], [data-group="${CSS.escape(nextId)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    if (nextId) requestAnimationFrame(() => {
+      const card = element.querySelector(cardSelector(nextId));
+      if (event.detail === 0) card?.querySelector('[data-open]')?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
     else toast('That was the last question in this list.', { type: 'info' });
   });
 

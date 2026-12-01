@@ -5,7 +5,7 @@
 // A crop path names its subject slug: assets/<slug>/<PAPER>/<NAME>.webp is served
 // from the catalogue data/<slug>-assets/<PAPER>.json (e.g. maths, biology).
 import { html, isSafeUrl } from '../core/dom.js';
-const PATH = /^assets\/([a-z]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_]+\.webp)$/;
+const PATH = /^assets\/([a-z]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_-]+\.webp)$/;
 const bundles = new Map();
 const urls = new Map();
 const bytes = new Map();

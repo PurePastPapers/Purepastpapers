@@ -1249,16 +1249,15 @@ def main():
                                                        unit['provenance']['original_parts'], unit['marks'], sdoc.size)
                     if manual_scheme:
                         regions, status = manual_scheme, 'verified'
-                # Pearson printed (1) for 2023 Core Pure 2 Q7(b) even though the
-                # QP and the two B1ft scoring rows allocate two marks.
+                # The June 2023 Core Pure 2 scheme has two B1ft rows for Q7(b).
+                # Keep the source note even when the matcher finds the part by reference.
                 if (slug == 'fmaths' and pid == 'EDX_9FM0_2023_JUNE_P2' and number == '7'
                         and p0['scheme_source_sha256'] == 'bb5554f543b907b00644b7901d78af9a9adcb83fe82e7e5a536d7b2cfe3457ba'
-                        and unit['provenance']['original_parts'] == ['(b)'] and status == 'marks 1 != 2'):
-                    regions, status = scheme_for_unit(sdoc, parsed, unit, 1)
-                    if regions:
-                        note = 'Pearson’s scheme lists two one-mark points. Its printed subtotal says (1), while the question allocates 2 marks.'
-                        unit['content']['mark_scheme_html'] = f'<p>{note}</p>'
-                        unit['provenance']['part_scheme_note'] = note
+                        and unit['provenance']['original_parts'] == ['(b)']):
+                    if status == 'marks 1 != 2':
+                        regions, status = scheme_for_unit(sdoc, parsed, unit, 1)
+                    note = 'The question paper allocates 2 marks. Pearson’s mark scheme shows two one-mark awards and prints a subtotal of 1. Use the two awards to score this part.'
+                    unit['scheme_source_note'] = note
                 full_scheme = f'assets/{slug}/{pid}/{qn}_scheme.webp'
                 if regions:
                     unit['content']['mark_scheme_image_url'] = put(f'{qn}_{tag}_scheme.webp', sdoc.render(regions))
