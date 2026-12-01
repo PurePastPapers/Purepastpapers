@@ -80,6 +80,7 @@ const ROUTES = [
   { path: '/teacher/class/:classId/personalised', load: personalisedView('mountTeacherPersonalisedHomework'), auth: true, staff: true },
   { path: '/teacher/personalised/:homeworkId', load: personalisedView('mountTeacherPersonalisedResults'), auth: true, staff: true },
   { path: '/homework/personalised/:homeworkId', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
+  { path: '/teacher/review/:homeworkId/:studentId', load: () => import('./ui/views/homework-review.js?v=teacher-4'), auth: true, staff: true },
   { path: '/classes', load: terminalView, auth: true, member: true },
   { path: '/join', load: terminalView, auth: true },
   { path: '/join/:code', load: terminalView, auth: true },
@@ -233,7 +234,14 @@ async function handleRoute() {
     }
     const module = await load();
     if (ticket !== navigation) return;
-    const dispose = await module.mount(view, context);
+    let viewContext = context;
+    if (path.startsWith('/teacher/results/') || path.startsWith('/teacher/personalised/') || path.startsWith('/homework/')) {
+      const { withReview } = await import('./teacher/review-adapter.js?v=teacher-4');
+      if (ticket !== navigation) return;
+      if (path.includes('/personalised/')) viewContext = { ...context, decorateHomeworkContext: withReview };
+      else viewContext = withReview(context, path.startsWith('/teacher/results/') ? api.teacherHomeworkResults : undefined);
+    }
+    const dispose = await module.mount(view, viewContext);
     if (ticket !== navigation) {
       if (typeof dispose === 'function') dispose();
       return;

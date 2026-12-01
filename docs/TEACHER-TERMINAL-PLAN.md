@@ -1,6 +1,6 @@
 # Teacher terminal plan and implementation
 
-**Phases 1 through 3 are implemented on the review branch.** The public launch flag is off.
+**All four phases are implemented on the review branch.** The public launch flag is off.
 Approved staff open `#/teacher`. Invited testers use `#/join/<code>` or enter a
 code at `#/join`. Their memberships and revocable sharing controls live at
 `#/classes`. Operator provisioning, revocation and rollback are in
@@ -14,6 +14,11 @@ from start to submission (including breaks), late status and topic/spec-point lo
 For topic practice and mistakes homework, teachers select specification points and a
 question count. The database pins each pupil's eligible questions against that pupil's
 own progress and the teacher's question pool. Reopening homework preserves the selection.
+
+Teacher review opens only submitted questions from the teacher's own class, including
+the locked typed answer and attached handwriting. A teacher can revise a mark and add
+short feedback. The pupil sees it on reopening the homework. Class results use the
+reviewed mark when available, preserving the original self mark.
 
 ## Who decides
 

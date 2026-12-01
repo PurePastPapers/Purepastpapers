@@ -1111,3 +1111,10 @@ export const studentListPersonalisedHomework = () => terminalRpc('student_list_p
 export const studentPinPersonalisedHomework = params => terminalRpc('student_pin_personalised_homework', params);
 export const studentRevealPersonalisedAnswer = params => terminalRpc('student_reveal_personalised_answer', params);
 export const studentSubmitPersonalisedHomework = params => terminalRpc('student_submit_personalised_homework', params);
+
+export const teacherReviewHomework = (id, student) => terminalRpc('teacher_review_homework', { p_homework_id: id, p_student_id: student });
+export const teacherSaveHomeworkReview = (id, student, question, mark, feedback) => terminalRpc('teacher_save_homework_review', {
+  p_homework_id: id, p_student_id: student, p_question_id: question, p_mark: mark, p_feedback: feedback,
+});
+export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
+export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);
