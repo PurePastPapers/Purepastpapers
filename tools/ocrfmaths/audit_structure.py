@@ -21,7 +21,7 @@ for paper in inventory['papers']:
     row={'paper_id':pid,'expected_marks':paper['max_marks'],'status':'unreviewed', 'sources':{}}
     results.append(row)
     required=('question_paper','mark_scheme','answer_booklet')
-    missing=[k for k in required if k not in docs or docs[k].get('availability')!='verified_public_pdf']
+    missing=[k for k in required if k not in docs or docs[k].get('availability') not in ('verified_public_pdf', 'verified_archive_identity')]
     if missing:
         row.update(status='missing_source',missing_sources=missing); continue
     try:

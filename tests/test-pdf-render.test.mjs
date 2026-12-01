@@ -409,6 +409,27 @@ test('9FM0/02 June 2023 Q4(b)–(c) exports its defining equation and tangent st
   assert.equal(skippedStem.question.groups[0].blocks.filter(block => block.alt?.startsWith('Printed lead-in')).length, 1);
 });
 
+test('H645 2024 Y420 Q14 exports the boundary conditions between the two scored prompts', async (t) => {
+  const paperId = 'OCR_H645_2024_JUNE_Y420';
+  const pack = JSON.parse(await readFile(new URL(`../data/packs/ocrfmaths/${paperId}.json`, import.meta.url)));
+  const catalogue = JSON.parse(await readFile(new URL(`../data/ocrfmaths-assets/${paperId}.json`, import.meta.url)));
+  t.mock.method(globalThis, 'fetch', async path => {
+    assert.equal(path, `data/ocrfmaths-assets/${paperId}.json`);
+    return Response.json(catalogue);
+  });
+  const parts = pack.questions.filter(q => q.question_number === '14').map(q => ({
+    id: q.question_id, maxMarks: q.marks, label: q.part_label, reference: `Q14${q.part_label}`,
+  }));
+  const snapshot = {version: 1, title: 'Q14', totalMarks: 12, groups: [{number: 1, reference: 'Q14', parts}]};
+  const questions = new Map(pack.questions.map(question => [question.question_id, {question, paper: pack.papers[0]}]));
+  const prepared = await prepareTestPdf(snapshot, questions);
+  assert.deepEqual(prepared.missing, []);
+  const blocks = prepared.question.groups[0].blocks;
+  assert.deepEqual(blocks.filter(b => b.type === 'image').map(b => Buffer.from(b.data).toString('base64')),
+    ['Q14_U01.webp', 'Q14_U02_context.webp', 'Q14_U02.webp'].map(name => catalogue.assets[name].base64));
+  assert.deepEqual(blocks.filter(b => b.type === 'answer').map(b => b.marks), [7, 5]);
+});
+
 test('duplicate lead-in metadata matches the exact stem and ignores a superseded lead crop', async () => {
   const paperId = 'EDX_9FM0_2022_JUNE_P3B';
   const { questions } = JSON.parse(await readFile(new URL(`../data/packs/fmaths/${paperId}.json`, import.meta.url)));

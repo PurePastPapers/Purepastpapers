@@ -81,11 +81,13 @@
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
-      "introduced_year": 13,
-      "primary_spec_points": [],
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "OCR_H556_3.2.1"
+      ],
       "crossover_spec_points": [],
-      "preview_text": "Question 1(a)(i)",
-      "include_in_custom_pool": false,
+      "preview_text": "Dynamics",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -108,7 +110,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -175,9 +178,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(a)(i) and the 1-mark tariff on question paper p. 2 against the answer on scheme p. 5. Shared material includes Question 1, Part 1(a)."
       }
     },
     {
@@ -203,11 +207,13 @@
       "marks": 2,
       "estimated_minutes": 3,
       "difficulty": "medium",
-      "introduced_year": 13,
-      "primary_spec_points": [],
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "OCR_H556_3.1.2"
+      ],
       "crossover_spec_points": [],
-      "preview_text": "Question 1(a)(ii)",
-      "include_in_custom_pool": false,
+      "preview_text": "Linear motion",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -230,7 +236,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -297,10 +304,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(a)(ii) and the 2-mark tariff on question paper p. 2 against the answer on scheme p. 5. Scored prerequisites include 1(a)(i). Shared material includes Question 1, Part 1(a)."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q01_a_i"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q01_a_iii_1",
@@ -325,11 +336,13 @@
       "marks": 3,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "introduced_year": 13,
-      "primary_spec_points": [],
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "OCR_H556_3.3.3"
+      ],
       "crossover_spec_points": [],
-      "preview_text": "Question 1(a)(iii)(1)",
-      "include_in_custom_pool": false,
+      "preview_text": "Power",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -356,7 +369,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -439,9 +453,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(a)(iii)(1) and the 3-mark tariff on question paper p. 3 against the answer on scheme p. 5. Shared material includes Question 1, Part 1(a), Part 1(a)(iii)."
       }
     },
     {
@@ -467,11 +482,15 @@
       "marks": 2,
       "estimated_minutes": 3,
       "difficulty": "medium",
-      "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 1(a)(iii)(2)",
-      "include_in_custom_pool": false,
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "OCR_H556_4.2.5"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_3.3.3"
+      ],
+      "preview_text": "Power",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -498,7 +517,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -581,10 +601,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(a)(iii)(2) and the 2-mark tariff on question paper p. 3 against the answer on scheme p. 5. Scored prerequisites include 1(a)(iii)(1). Shared material includes Question 1, Part 1(a), Part 1(a)(iii)."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q01_a_iii_1"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q01_b_i",
@@ -611,11 +635,11 @@
       "difficulty": "medium",
       "introduced_year": 12,
       "primary_spec_points": [
-        "OCR_H556_4.2.3"
+        "OCR_H556_4.2.4"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Resistance",
-      "include_in_custom_pool": false,
+      "preview_text": "Resistivity",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -638,7 +662,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -705,9 +730,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(b)(i) and the 2-mark tariff on question paper p. 4 against the answer on scheme p. 5. Shared material includes Question 1, Part 1(b)."
       }
     },
     {
@@ -733,11 +759,13 @@
       "marks": 3,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "introduced_year": 13,
-      "primary_spec_points": [],
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "OCR_H556_3.4.2"
+      ],
       "crossover_spec_points": [],
-      "preview_text": "Question 1(b)(ii)",
-      "include_in_custom_pool": false,
+      "preview_text": "Mechanical properties of matter",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -760,7 +788,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -827,9 +856,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 1(b)(ii) and the 3-mark tariff on question paper p. 4 against the answer on scheme p. 5. Shared material includes Question 1, Part 1(b)."
       }
     },
     {
@@ -861,7 +891,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Potential dividers",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -884,7 +914,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -951,9 +982,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 2(a)(i) and the 2-mark tariff on question paper p. 5 against the answer on scheme p. 6. Shared material includes Question 2, Part 2(a)."
       }
     },
     {
@@ -985,7 +1017,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Potential dividers",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1008,7 +1040,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1075,10 +1108,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 2(a)(ii) and the 1-mark tariff on question paper p. 5 against the answer on scheme p. 6. Scored prerequisites include 2(a)(i). Shared material includes Question 2, Part 2(a)."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q02_a_i"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q02_b",
@@ -1105,11 +1142,13 @@
       "difficulty": "hard",
       "introduced_year": 12,
       "primary_spec_points": [
-        "OCR_H556_4.3.3"
+        "OCR_H556_1.1.1"
       ],
-      "crossover_spec_points": [],
-      "preview_text": "Potential dividers",
-      "include_in_custom_pool": false,
+      "crossover_spec_points": [
+        "OCR_H556_4.2.3"
+      ],
+      "preview_text": "Planning",
+      "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -1128,7 +1167,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1188,9 +1228,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 2(b) and the 6-mark tariff on question paper p. 6 against the answer on scheme p. 6, 7. Shared material includes Question 2."
       }
     },
     {
@@ -1216,13 +1257,13 @@
       "marks": 1,
       "estimated_minutes": 1,
       "difficulty": "easy",
-      "introduced_year": 12,
+      "introduced_year": 13,
       "primary_spec_points": [
-        "OCR_H556_3.3.2"
+        "OCR_H556_5.4.4"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Kinetic and potential energies",
-      "include_in_custom_pool": false,
+      "preview_text": "Gravitational potential and energy",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1241,7 +1282,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1292,9 +1334,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(a) and the 1-mark tariff on question paper p. 8 against the answer on scheme p. 8. Shared material includes Question 3."
       }
     },
     {
@@ -1320,13 +1363,13 @@
       "marks": 2,
       "estimated_minutes": 3,
       "difficulty": "medium",
-      "introduced_year": 12,
+      "introduced_year": 13,
       "primary_spec_points": [
-        "OCR_H556_3.3.2"
+        "OCR_H556_5.4.4"
       ],
       "crossover_spec_points": [],
-      "preview_text": "Kinetic and potential energies",
-      "include_in_custom_pool": false,
+      "preview_text": "Gravitational potential and energy",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1349,7 +1392,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1416,9 +1460,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(b)(i) and the 2-mark tariff on question paper p. 8 against the answer on scheme p. 8. Shared material includes Question 3, Part 3(b)."
       }
     },
     {
@@ -1444,13 +1489,15 @@
       "marks": 3,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "introduced_year": 12,
+      "introduced_year": 13,
       "primary_spec_points": [
+        "OCR_H556_5.4.3"
+      ],
+      "crossover_spec_points": [
         "OCR_H556_3.3.2"
       ],
-      "crossover_spec_points": [],
-      "preview_text": "Kinetic and potential energies",
-      "include_in_custom_pool": false,
+      "preview_text": "Planetary motion",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1473,7 +1520,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1540,9 +1588,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(b)(ii) and the 3-mark tariff on question paper p. 8 against the answer on scheme p. 8. Scored prerequisites include 3(b)(i). Shared material includes Question 3, Part 3(b)."
       },
       "depends_on_question_ids": [
         "OCR_H556_2021_NOVEMBER_03_Q03_b_i"
@@ -1572,10 +1621,14 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 3(b)(iii)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_5.4.4"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_3.3.2"
+      ],
+      "preview_text": "Gravitational potential and energy",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1598,7 +1651,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1665,10 +1719,15 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(b)(iii) and the 1-mark tariff on question paper p. 8 against the answer on scheme p. 8. Scored prerequisites include 3(b)(i), 3(b)(ii). Shared material includes Question 3, Part 3(b)."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q03_b_i",
+        "OCR_H556_2021_NOVEMBER_03_Q03_b_ii"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q03_c_i",
@@ -1694,10 +1753,14 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 3(c)(i)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_6.4.3"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_3.3.3"
+      ],
+      "preview_text": "Radioactivity",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1720,7 +1783,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1787,9 +1851,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(c)(i) and the 3-mark tariff on question paper p. 9 against the answer on scheme p. 8. Shared material includes Question 3, Part 3(c)."
       }
     },
     {
@@ -1816,10 +1881,14 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 3(c)(ii)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_6.4.3"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_3.3.3"
+      ],
+      "preview_text": "Radioactivity",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -1842,7 +1911,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -1909,9 +1979,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 3(c)(ii) and the 3-mark tariff on question paper p. 9 against the answer on scheme p. 8. Shared material includes Question 3, Part 3(c)."
       }
     },
     {
@@ -1939,11 +2010,13 @@
       "difficulty": "hard",
       "introduced_year": 13,
       "primary_spec_points": [
+        "OCR_H556_5.1.4"
+      ],
+      "crossover_spec_points": [
         "OCR_H556_5.1.2"
       ],
-      "crossover_spec_points": [],
-      "preview_text": "Solid, liquid and gas",
-      "include_in_custom_pool": false,
+      "preview_text": "Ideal gases",
+      "include_in_custom_pool": true,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -1962,7 +2035,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2013,9 +2087,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 4(a) and the 6-mark tariff on question paper p. 10 against the answer on scheme p. 9. Shared material includes Question 4."
       }
     },
     {
@@ -2047,7 +2122,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Magnetic fields",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2070,7 +2145,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2137,9 +2213,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 4(b)(i) and the 2-mark tariff on question paper p. 12 against the answer on scheme p. 10. Shared material includes Question 4, Part 4(b)."
       }
     },
     {
@@ -2171,7 +2248,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Electromagnetism",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2194,7 +2271,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2261,9 +2339,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 4(b)(ii) and the 2-mark tariff on question paper p. 13 against the answer on scheme p. 10. Shared material includes Question 4, Part 4(b)."
       }
     },
     {
@@ -2290,10 +2369,14 @@
       "estimated_minutes": 3,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 4(b)(iii)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_6.3.3"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_4.2.3"
+      ],
+      "preview_text": "Electromagnetism",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2316,7 +2399,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2383,9 +2467,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 4(b)(iii) and the 2-mark tariff on question paper p. 13 against the answer on scheme p. 10. Shared material includes Question 4, Part 4(b)."
       }
     },
     {
@@ -2417,7 +2502,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Stationary waves",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2436,7 +2521,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2487,9 +2573,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 5(a) and the 4-mark tariff on question paper p. 14 against the answer on scheme p. 11. Shared material includes Question 5."
       }
     },
     {
@@ -2519,9 +2606,11 @@
       "primary_spec_points": [
         "OCR_H556_1.1.3"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H556_4.4.4"
+      ],
       "preview_text": "Analysis",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2544,7 +2633,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2552,9 +2642,9 @@
             "page": 15,
             "bbox": [
               0.0403174,
-              0.6654234,
-              0.9596826,
-              0.7668037
+              0.659231,
+              0.9592189,
+              0.7673211
             ]
           }
         ],
@@ -2595,9 +2685,9 @@
                 "page": 15,
                 "bbox": [
                   0.0403174,
-                  0.0785664,
-                  0.9596826,
-                  0.6666112
+                  0.0688926,
+                  0.9592189,
+                  0.6616066
                 ]
               }
             ]
@@ -2611,9 +2701,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 5(b)(i) and the 2-mark tariff on question paper p. 15 against the answer on scheme p. 11. Shared material includes Question 5, Part 5(b). Checked both the source graph and numerator of the gradient."
       }
     },
     {
@@ -2643,9 +2734,11 @@
       "primary_spec_points": [
         "OCR_H556_1.1.3"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H556_4.4.1"
+      ],
       "preview_text": "Analysis",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2668,7 +2761,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2719,9 +2813,9 @@
                 "page": 15,
                 "bbox": [
                   0.0403174,
-                  0.0785664,
-                  0.9596826,
-                  0.6666112
+                  0.0688926,
+                  0.9592189,
+                  0.6616066
                 ]
               }
             ]
@@ -2735,10 +2829,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 5(b)(ii) and the 3-mark tariff on question paper p. 15 against the answer on scheme p. 11. Scored prerequisites include 5(b)(i). Shared material includes Question 5, Part 5(b)."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q05_b_i"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q05_c_i",
@@ -2767,9 +2865,11 @@
       "primary_spec_points": [
         "OCR_H556_1.1.3"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H556_4.4.4"
+      ],
       "preview_text": "Analysis",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2782,6 +2882,10 @@
       "context": {
         "intros": [
           {
+            "label": "Part 5(b)",
+            "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q05_b.webp"
+          },
+          {
             "label": "Question 5",
             "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q05.webp"
           },
@@ -2792,7 +2896,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2818,6 +2923,22 @@
           }
         ],
         "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q05_b.webp",
+            "document": "question_paper",
+            "sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
+            "regions": [
+              {
+                "page": 15,
+                "bbox": [
+                  0.0403174,
+                  0.0688926,
+                  0.9592189,
+                  0.6616066
+                ]
+              }
+            ]
+          },
           {
             "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q05.webp",
             "document": "question_paper",
@@ -2859,9 +2980,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 5(c)(i) and the 2-mark tariff on question paper p. 16 against the answer on scheme p. 11. Shared material includes Part 5(b), Question 5, Part 5(c)."
       }
     },
     {
@@ -2891,9 +3013,11 @@
       "primary_spec_points": [
         "OCR_H556_2.2.1"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H556_4.4.4"
+      ],
       "preview_text": "Measurements and uncertainties",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -2912,11 +3036,16 @@
           {
             "label": "Part 5(c)",
             "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q05_c.webp"
+          },
+          {
+            "label": "Tube length and frequency relationship from 5(b)",
+            "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q5_frequency_equation.webp"
           }
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -2924,9 +3053,9 @@
             "page": 17,
             "bbox": [
               0.0403174,
-              0.0777191,
-              0.9596826,
-              0.3644001
+              0.0700804,
+              0.9592189,
+              0.3646557
             ]
           }
         ],
@@ -2973,6 +3102,22 @@
                 ]
               }
             ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2021_NOVEMBER_03/CTX_Q5_frequency_equation.webp",
+            "document": "question_paper",
+            "sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
+            "regions": [
+              {
+                "page": 15,
+                "bbox": [
+                  0.0403174,
+                  0.0688926,
+                  0.9592189,
+                  0.1140291
+                ]
+              }
+            ]
           }
         ],
         "original_parts": [
@@ -2983,9 +3128,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 5(c)(ii) and the 2-mark tariff on question paper p. 17 against the answer on scheme p. 11. Shared material includes Question 5, Part 5(c), Tube length and frequency relationship from 5(b). The coefficient of fractional uncertainty and the original tube equation are supplied."
       }
     },
     {
@@ -3017,7 +3163,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Centripetal force",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3036,7 +3182,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -3087,9 +3234,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 6(a) and the 1-mark tariff on question paper p. 18 against the answer on scheme p. 12. Shared material includes Question 6."
       }
     },
     {
@@ -3116,10 +3264,12 @@
       "estimated_minutes": 3,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
+      "primary_spec_points": [
+        "OCR_H556_5.2.2"
+      ],
       "crossover_spec_points": [],
-      "preview_text": "Question 6(b)(i)",
-      "include_in_custom_pool": false,
+      "preview_text": "Centripetal force",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3138,7 +3288,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -3189,9 +3340,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 6(b)(i) and the 2-mark tariff on question paper p. 19 against the answer on scheme p. 12. Shared material includes Question 6."
       }
     },
     {
@@ -3218,10 +3370,14 @@
       "estimated_minutes": 3,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 6(b)(ii)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_5.2.2"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_2.3.1"
+      ],
+      "preview_text": "Centripetal force",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3244,7 +3400,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -3311,9 +3468,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 6(b)(ii) and the 2-mark tariff on question paper p. 19 against the answer on scheme p. 12. Shared material includes Question 6, Source figure or table from 6(a)."
       }
     },
     {
@@ -3340,10 +3498,14 @@
       "estimated_minutes": 3,
       "difficulty": "medium",
       "introduced_year": 13,
-      "primary_spec_points": [],
-      "crossover_spec_points": [],
-      "preview_text": "Question 6(b)(iii)",
-      "include_in_custom_pool": false,
+      "primary_spec_points": [
+        "OCR_H556_5.2.2"
+      ],
+      "crossover_spec_points": [
+        "OCR_H556_2.3.1"
+      ],
+      "preview_text": "Centripetal force",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3362,7 +3524,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -3413,10 +3576,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 6(b)(iii) and the 2-mark tariff on question paper p. 19 against the answer on scheme p. 12. Scored prerequisites include 6(a). Shared material includes Question 6."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q06_a"
+      ]
     },
     {
       "question_id": "OCR_H556_2021_NOVEMBER_03_Q06_c",
@@ -3441,13 +3608,15 @@
       "marks": 3,
       "estimated_minutes": 4,
       "difficulty": "medium",
-      "introduced_year": 12,
+      "introduced_year": 13,
       "primary_spec_points": [
-        "OCR_H556_3.2.3"
+        "OCR_H556_5.2.2"
       ],
-      "crossover_spec_points": [],
-      "preview_text": "Equilibrium",
-      "include_in_custom_pool": false,
+      "crossover_spec_points": [
+        "OCR_H556_5.2.1"
+      ],
+      "preview_text": "Centripetal force",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "content": {
         "question_html": "",
@@ -3466,7 +3635,8 @@
         ]
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
         "question_source_sha256": "d48f3db5b49806349691387cc8c4b91fda9efa8d90249b46e937994b1bde9d04",
         "scheme_source_sha256": "19bc6b42a4a0f51904a73c5033f60781bb892f877eb8c92fede34cba5dcbe67a",
         "source_regions": [
@@ -3517,10 +3687,14 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "content_review_note": "Checked 6(c) and the 3-mark tariff on question paper p. 19 against the answer on scheme p. 12. Scored prerequisites include 6(a). Shared material includes Question 6."
+      },
+      "depends_on_question_ids": [
+        "OCR_H556_2021_NOVEMBER_03_Q06_a"
+      ]
     }
   ]
 }

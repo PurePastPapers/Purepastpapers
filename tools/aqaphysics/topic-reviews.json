@@ -1,4 +1,1715 @@
 {
+  "AQA_7408_2018_JUNE_01": {
+    "question_sha256": "ab847502305140b9e08184f4cfcf9debf946e768a87095ce81b03a809a8e40b2",
+    "scheme_sha256": "62103639ad3421e1b98e342e61cc33240bb4a4447f29bc653b069d70304735b4",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.4.1.3",
+          "3.4.1.5"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.4.1.3"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.4.1.8"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.4.1.8",
+          "3.4.1.1"
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.4.1.5",
+          "3.4.1.3"
+        ],
+        "additional_context": [
+          [
+            4,
+            [
+              110,
+              63,
+              538,
+              137
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.2.2.4"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.2.2.4"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.2.2.4",
+          "3.3.2.2"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.2.2.2",
+          "3.2.2.3"
+        ],
+        "replace_context": [
+          [
+            6,
+            [
+              110,
+              63,
+              538,
+              622
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.3.1.3"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.3.1.3"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.3.1.3",
+          "3.3.1.1"
+        ],
+        "additional_context": [
+          [
+            9,
+            [
+              110,
+              322,
+              538,
+              375
+            ]
+          ]
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.3.1.3",
+          "3.4.2.1"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.5.1.3"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.5.1.1",
+          "3.5.1.4"
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.5.1.5"
+        ],
+        "exclude_dependencies": [
+          "04.2"
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.5.1.5",
+          "3.5.1.3"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.6.1.1"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.6.1.1",
+          "3.4.1.1"
+        ],
+        "additional_context": [
+          [
+            16,
+            [
+              110,
+              425,
+              538,
+              447
+            ]
+          ]
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.6.1.1",
+          "3.4.1.5"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.4.1.6"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.4.1.6"
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.4.1.6"
+        ],
+        "additional_context": [
+          [
+            18,
+            [
+              110,
+              440,
+              479,
+              471
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "06.2"
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.4.1.6",
+          "3.4.1.8"
+        ]
+      },
+      "07": {
+        "topics": [
+          "3.4.1.6",
+          "3.1.1"
+        ]
+      },
+      "08": {
+        "topics": [
+          "3.5.1.3",
+          "8.3"
+        ]
+      },
+      "09": {
+        "topics": [
+          "3.2.1.1"
+        ]
+      },
+      "10": {
+        "topics": [
+          "3.2.1.3"
+        ]
+      },
+      "11": {
+        "topics": [
+          "3.2.1.6",
+          "3.2.1.7"
+        ]
+      },
+      "12": {
+        "topics": [
+          "3.2.1.4",
+          "3.8.1.2"
+        ]
+      },
+      "13": {
+        "topics": [
+          "3.2.2.2",
+          "3.2.2.3"
+        ]
+      },
+      "14": {
+        "topics": [
+          "3.2.2.1"
+        ]
+      },
+      "15": {
+        "topics": [
+          "3.3.1.1"
+        ]
+      },
+      "16": {
+        "topics": [
+          "3.3.2.1"
+        ]
+      },
+      "17": {
+        "topics": [
+          "3.3.2.2"
+        ]
+      },
+      "18": {
+        "topics": [
+          "3.3.2.3"
+        ]
+      },
+      "19": {
+        "topics": [
+          "3.3.2.3"
+        ]
+      },
+      "20": {
+        "topics": [
+          "3.4.1.1"
+        ]
+      },
+      "21": {
+        "topics": [
+          "3.4.1.2",
+          "3.4.2.1"
+        ]
+      },
+      "22": {
+        "topics": [
+          "3.4.1.5"
+        ]
+      },
+      "23": {
+        "topics": [
+          "3.4.1.4"
+        ]
+      },
+      "24": {
+        "topics": [
+          "3.4.2.2"
+        ]
+      },
+      "25": {
+        "topics": [
+          "3.5.1.1"
+        ]
+      },
+      "26": {
+        "topics": [
+          "3.5.1.1",
+          "3.4.1.7"
+        ]
+      },
+      "27": {
+        "topics": [
+          "3.5.1.3"
+        ]
+      },
+      "28": {
+        "topics": [
+          "3.5.1.4"
+        ]
+      },
+      "29": {
+        "topics": [
+          "3.6.1.2"
+        ]
+      },
+      "30": {
+        "topics": [
+          "3.6.1.2"
+        ]
+      },
+      "31": {
+        "topics": [
+          "3.6.1.2",
+          "3.6.1.3"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "scheme_layout": {
+      "reviewed_rows": {
+        "01.3": [
+          8,
+          [
+            35.52,
+            53.4,
+            778.06,
+            222.65
+          ],
+          [
+            731.4,
+            108.0
+          ]
+        ],
+        "02.3": [
+          12,
+          [
+            36.0,
+            61.94,
+            777.7,
+            267.29
+          ],
+          [
+            731.0,
+            66.9
+          ]
+        ],
+        "03.1": [
+          13,
+          [
+            36.36,
+            147.38,
+            777.94,
+            320.83
+          ],
+          [
+            731.3,
+            152.4
+          ]
+        ],
+        "05.3": [
+          19,
+          [
+            36.0,
+            78.62,
+            778.06,
+            375.91
+          ],
+          [
+            731.4,
+            89.6
+          ]
+        ],
+        "06.1": {
+          "page": 20,
+          "bounds": [
+            36.0,
+            78.62,
+            777.7,
+            112.7
+          ],
+          "references": [
+            "06."
+          ],
+          "award_groups": [
+            [
+              [
+                743.0,
+                87.6
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "AQA_7408_2018_JUNE_02": {
+    "question_sha256": "d714fef57f59fee5558a2d0de63f0ce7992829f5d6ceba5376e32a7fc29ce77f",
+    "scheme_sha256": "40768581afa95bbbe13ad75f2923852d2dadeea3e3d3ad6e2c4e7710ea9e6c62",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.6.2.1"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.6.2.1",
+          "3.4.1.7"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.6.2.1",
+          "3.4.1.8"
+        ],
+        "additional_context": [
+          [
+            2,
+            [
+              110,
+              283,
+              538,
+              645
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.7.3.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.7.3.2",
+          "3.7.3.1"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.7.3.3"
+        ],
+        "additional_context": [
+          [
+            4,
+            [
+              110,
+              223,
+              538,
+              426
+            ]
+          ]
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.7.3.2",
+          "3.4.1.1"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.7.4.1"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.7.4.4",
+          "3.7.4.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.7.4.4"
+        ],
+        "additional_context": [
+          [
+            7,
+            [
+              110,
+              225,
+              538,
+              502
+            ]
+          ]
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.7.4.4"
+        ],
+        "additional_context": [
+          [
+            7,
+            [
+              110,
+              225,
+              538,
+              502
+            ]
+          ]
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.7.4.4"
+        ],
+        "additional_context": [
+          [
+            7,
+            [
+              110,
+              225,
+              538,
+              502
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.7.5.4"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.7.5.4"
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.7.5.4"
+        ],
+        "additional_context": [
+          [
+            10,
+            [
+              110,
+              193,
+              538,
+              410
+            ]
+          ]
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.7.5.4",
+          "3.7.5.3"
+        ]
+      },
+      "04.5": {
+        "topics": [
+          "3.7.5.4",
+          "3.6.1.1"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.8.1.2",
+          "3.8.1.8"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.8.1.2",
+          "3.8.1.8"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.8.1.2",
+          "8.3"
+        ]
+      },
+      "05.4": {
+        "topics": [
+          "3.8.1.2",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            14,
+            [
+              110,
+              62,
+              538,
+              449
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            16,
+            [
+              34,
+              47,
+              782,
+              121
+            ]
+          ]
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.8.1.3",
+          "8.3"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.8.1.3",
+          "8.3"
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.8.1.3",
+          "8.3"
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.8.1.3"
+        ],
+        "replace_context": []
+      },
+      "06.5": {
+        "topics": [
+          "3.8.1.3"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              110,
+              443,
+              538,
+              497
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "06.4"
+        ]
+      },
+      "06.6": {
+        "topics": [
+          "3.8.1.3",
+          "3.1.1"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              110,
+              443,
+              538,
+              497
+            ]
+          ]
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.8.1.2",
+          "3.2.1.7"
+        ]
+      },
+      "07.2": {
+        "topics": [
+          "3.8.1.4",
+          "3.2.1.4"
+        ]
+      },
+      "07.3": {
+        "topics": [
+          "3.8.1.4",
+          "3.2.1.7"
+        ]
+      },
+      "07.4": {
+        "topics": [
+          "3.8.1.4",
+          "3.2.2.3"
+        ],
+        "additional_context": [
+          [
+            20,
+            [
+              110,
+              582,
+              538,
+              631
+            ]
+          ]
+        ]
+      },
+      "07.5": {
+        "topics": [
+          "3.8.1.4",
+          "3.8.1.2"
+        ]
+      },
+      "08": {
+        "topics": [
+          "3.6.2.2"
+        ]
+      },
+      "09": {
+        "topics": [
+          "3.6.2.2"
+        ]
+      },
+      "10": {
+        "topics": [
+          "3.6.2.3"
+        ]
+      },
+      "11": {
+        "topics": [
+          "3.6.2.3"
+        ]
+      },
+      "12": {
+        "topics": [
+          "3.6.2.3",
+          "3.4.1.6"
+        ]
+      },
+      "13": {
+        "topics": [
+          "3.7.2.1"
+        ]
+      },
+      "14": {
+        "topics": [
+          "3.7.2.3"
+        ]
+      },
+      "15": {
+        "topics": [
+          "3.7.2.3",
+          "3.7.2.2"
+        ]
+      },
+      "16": {
+        "topics": [
+          "3.7.2.3"
+        ]
+      },
+      "17": {
+        "topics": [
+          "3.7.2.4",
+          "3.7.2.3"
+        ]
+      },
+      "18": {
+        "topics": [
+          "3.7.2.4"
+        ]
+      },
+      "19": {
+        "topics": [
+          "3.7.2.2"
+        ]
+      },
+      "20": {
+        "topics": [
+          "3.7.3.2"
+        ]
+      },
+      "21": {
+        "topics": [
+          "3.7.3.3"
+        ]
+      },
+      "22": {
+        "topics": [
+          "3.7.3.3"
+        ]
+      },
+      "23": {
+        "topics": [
+          "3.7.4.2",
+          "3.7.3.2"
+        ]
+      },
+      "24": {
+        "topics": [
+          "3.7.4.2"
+        ]
+      },
+      "25": {
+        "topics": [
+          "3.7.4.3",
+          "3.7.4.1"
+        ]
+      },
+      "26": {
+        "topics": [
+          "3.7.5.2"
+        ]
+      },
+      "27": {
+        "topics": [
+          "3.7.5.1"
+        ]
+      },
+      "28": {
+        "topics": [
+          "3.7.5.6"
+        ]
+      },
+      "29": {
+        "topics": [
+          "3.8.1.5"
+        ]
+      },
+      "30": {
+        "topics": [
+          "3.8.1.5"
+        ]
+      },
+      "31": {
+        "topics": [
+          "3.8.1.6",
+          "3.8.1.7"
+        ]
+      },
+      "32": {
+        "topics": [
+          "3.8.1.7"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "scheme_layout": {
+      "reviewed_rows": {
+        "02.2": [
+          8,
+          [
+            35.52,
+            49.44,
+            779.26,
+            247.73
+          ],
+          [
+            684.3,
+            142.7
+          ]
+        ],
+        "04.2": [
+          12,
+          [
+            35.52,
+            49.44,
+            779.26,
+            102.5
+          ],
+          [
+            684.3,
+            70.1
+          ]
+        ]
+      }
+    }
+  },
+  "AQA_7408_2018_JUNE_3A": {
+    "question_sha256": "1cb6e21c47d6561fb2778d6dc58b8cb69b5390c0c3d16c554de5469ca3e10f3d",
+    "scheme_sha256": "61cd3817ff93db0e6b873d48c0a1c9cac15dd69939895d2ab33c565404404dcc",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.4.1.2",
+          "8.3"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.7.5.1",
+          "3.4.1.2"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.7.5.1",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            4,
+            [
+              110,
+              63,
+              538,
+              657
+            ]
+          ],
+          [
+            5,
+            [
+              42,
+              60,
+              538,
+              524
+            ]
+          ]
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.4.1.2",
+          "3.7.5.1"
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.7.5.1"
+        ]
+      },
+      "01.6": {
+        "topics": [
+          "3.7.5.1",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            8,
+            [
+              110,
+              63,
+              538,
+              177
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "8.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.1.2",
+          "8.3"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "8.3"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            12,
+            [
+              110,
+              63,
+              538,
+              125
+            ]
+          ]
+        ]
+      },
+      "02.5": {
+        "topics": [
+          "3.1.3",
+          "3.1.1",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            12,
+            [
+              110,
+              63,
+              538,
+              125
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "02.3"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.6.2.2"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.6.2.2"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "8.3",
+          "3.1.2"
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.6.2.2",
+          "8.3"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.6.2.2",
+          "8.3"
+        ],
+        "required_previous_parts": [
+          "03.4"
+        ]
+      },
+      "03.6": {
+        "topics": [
+          "3.6.2.2",
+          "8.3"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2018_JUNE_3BA": {
+    "question_sha256": "e7d3d453936fea375e1ea895ea13d57a5f6f8144f884ff8c6629e898d67ab92f",
+    "scheme_sha256": "20c62fcdd3fd498e525875234dba8f2b8ed094bf864bb667db959930de65c50a",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.9.1.4"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.9.1.1",
+          "3.9.1.4"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.9.1.4"
+        ],
+        "additional_context": [
+          [
+            2,
+            [
+              110,
+              397,
+              538,
+              494
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            7,
+            [
+              34,
+              61,
+              782,
+              117
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.9.2.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.9.2.3",
+          "3.1.1"
+        ],
+        "additional_context": [
+          [
+            5,
+            [
+              42,
+              101,
+              538,
+              397
+            ]
+          ]
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.9.2.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            10,
+            [
+              34,
+              49,
+              796,
+              527
+            ]
+          ],
+          [
+            11,
+            [
+              34,
+              62,
+              796,
+              516
+            ]
+          ]
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.9.2.4"
+        ],
+        "additional_context": [
+          [
+            6,
+            [
+              98,
+              63,
+              538,
+              243
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.9.3.3",
+          "3.9.2.6"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.9.3.2",
+          "3.9.3.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.9.3.3",
+          "3.9.2.1"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.9.3.2"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.9.3.2"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "scheme_layout": {
+      "reviewed_rows": {
+        "02.4": [
+          12,
+          [
+            35.52,
+            49.44,
+            779.26,
+            78.86
+          ],
+          [
+            687.9,
+            56.1
+          ]
+        ]
+      }
+    }
+  },
+  "AQA_7408_2018_JUNE_3BB": {
+    "question_sha256": "06c547287f9806fc590946e98b1c948133d491f4da102495097430a17885c0c8",
+    "scheme_sha256": "9ad6c614820e56e940f71a9e2268429b9c7c923c0d7c70c1be6bf2362d0b0454",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.10.4.2"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.10.4.2",
+          "3.3.2.3"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.10.1.1"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.10.1.1"
+        ]
+      },
+      "03": {
+        "topics": [
+          "3.10.5.4",
+          "3.10.5.1",
+          "3.10.6.6"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.10.2.2"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.10.2.2"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.10.6.4"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.10.5.3"
+        ],
+        "replace_question_regions": [
+          [
+            10,
+            [
+              42,
+              463,
+              538,
+              719
+            ]
+          ]
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.10.5.3",
+          "3.1.1"
+        ],
+        "replace_context": []
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2018_JUNE_3BC": {
+    "question_sha256": "95d693820f43235b1e5dd5e0e58dfd1a1bfba8d9c571aae44ba41161b8063852",
+    "scheme_sha256": "c922085dfba557b527cdc0611869af74d0ba72cbef1a9e9c80ffdc95720a75f2",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.11.1.5"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.11.1.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.11.1.5",
+          "3.11.1.1"
+        ],
+        "additional_context": [
+          [
+            3,
+            [
+              110,
+              62,
+              538,
+              473
+            ]
+          ]
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.11.1.5",
+          "3.11.1.1"
+        ],
+        "additional_context": [
+          [
+            3,
+            [
+              110,
+              62,
+              538,
+              473
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "01.2"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.11.1.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.11.1.4",
+          "3.4.1.2"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.11.1.4",
+          "3.11.1.3"
+        ],
+        "additional_context": [
+          [
+            6,
+            [
+              110,
+              62,
+              538,
+              452
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "02.2"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.11.2.3",
+          "3.11.2.2"
+        ],
+        "replace_question_regions": [
+          [
+            8,
+            [
+              42,
+              339,
+              538,
+              624
+            ]
+          ]
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.11.2.2",
+          "3.11.2.3"
+        ],
+        "replace_context": [
+          [
+            8,
+            [
+              42,
+              62,
+              538,
+              317
+            ]
+          ]
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.11.2.1"
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.11.2.1",
+          "3.11.2.3"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.11.2.2",
+          "3.6.2.2"
+        ],
+        "replace_context": [
+          [
+            8,
+            [
+              42,
+              62,
+              538,
+              317
+            ]
+          ]
+        ]
+      },
+      "04": {
+        "topics": [
+          "3.11.2.5",
+          "3.11.2.4",
+          "3.4.1.7"
+        ],
+        "additional_scheme_regions": [
+          [
+            12,
+            [
+              34,
+              73,
+              782,
+              456
+            ]
+          ],
+          [
+            13,
+            [
+              34,
+              87,
+              782,
+              279
+            ]
+          ]
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2018_JUNE_3BD": {
+    "question_sha256": "a0aaf4785b81f4a54e6834336d9bb14031cf8390ba31fe77f00d50b7658911c6",
+    "scheme_sha256": "eb9b22efb3a4e6e617bcf74b7712c14516eee4c2abc893f13c9c7e26bf5938d4",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.12.1.2"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.12.1.3"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.12.1.3",
+          "3.1.2"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.12.1.3"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.12.2.3",
+          "3.3.1.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.12.2.3"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.12.2.4",
+          "3.2.2.1"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.12.2.4",
+          "3.2.2.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.12.2.4",
+          "3.2.2.1"
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.12.2.4",
+          "3.2.2.1"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.12.3.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            13,
+            [
+              34,
+              73,
+              750,
+              480
+            ]
+          ]
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.12.3.1",
+          "3.12.3.2"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              61,
+              538,
+              446
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.12.3.2"
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.12.3.4"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2018_JUNE_3BE": {
+    "question_sha256": "4c80e9cc1720710495d76faac4e99acd0fc42b8a725f316885dd10f0fedf78b2",
+    "scheme_sha256": "85132c46727962b68ccf3dc6fa2791e1eb1b3ac77210c2c554815819b9a689dd",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.13.3.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.13.4.2"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.13.4.2"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.13.4.4"
+        ],
+        "additional_context": [
+          [
+            4,
+            [
+              110,
+              62,
+              538,
+              98
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.13.6.1",
+          "3.7.5.4"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.13.6.4",
+          "3.13.6.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.13.6.1",
+          "3.13.6.2"
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.13.6.4"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.13.6.4"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.13.5.3",
+          "3.13.5.1"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.13.5.3",
+          "3.7.4.4"
+        ],
+        "additional_context": [
+          [
+            10,
+            [
+              110,
+              62,
+              538,
+              310
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.13.5.3"
+        ],
+        "additional_context": [
+          [
+            10,
+            [
+              110,
+              317,
+              538,
+              377
+            ]
+          ]
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.13.5.3"
+        ]
+      },
+      "04.5": {
+        "topics": [
+          "3.13.5.3"
+        ]
+      },
+      "05": {
+        "topics": [
+          "3.13.2.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            15,
+            [
+              34,
+              98,
+              726,
+              526
+            ]
+          ],
+          [
+            16,
+            [
+              34,
+              74,
+              726,
+              500
+            ]
+          ]
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
   "AQA_7408_2019_JUNE_01": {
     "question_sha256": "404968c469852af627e6567e27ab694136f5518791006dbb42c674e8972e9c7e",
     "scheme_sha256": "b222cbc9a53b1f11181edabaa8a74c578c6bdb93682dc498bcf0bf8f0fae8185",
@@ -10644,6 +12355,2381 @@
       "05": {
         "topics": [
           "3.13.6.2"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2017_JUNE_01": {
+    "question_sha256": "d3d2adb1c0282ab90d400d32e130ba459a705ee9448eba3adcb541b18edf883b",
+    "scheme_sha256": "c5244049149926e2a4b4eb35b6a381508db7f25e1dc6293e8b83b7bbcdd96c63",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.2.1.4",
+          "3.2.1.7"
+        ],
+        "preview": "Complete the nuclear equation for electron capture.",
+        "prerequisites": [
+          "3.2.1.1"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              43,
+              124,
+              540,
+              163
+            ]
+          ]
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.2.1.4",
+          "3.2.1.6"
+        ],
+        "preview": "Explain which fundamental interaction causes electron capture.",
+        "replace_context": [
+          [
+            2,
+            [
+              43,
+              124,
+              540,
+              163
+            ]
+          ]
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.2.2.3",
+          "3.2.1.3"
+        ],
+        "preview": "Calculate the wavelength of the emitted gamma photon.",
+        "prerequisites": [
+          "3.1.1"
+        ],
+        "replace_context": []
+      },
+      "01.4": {
+        "topics": [
+          "3.2.1.4",
+          "3.2.1.7"
+        ],
+        "preview": "Explain how to distinguish the two decay processes from their emissions.",
+        "prerequisites": [
+          "3.8.1.2"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              43,
+              124,
+              540,
+              163
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            7,
+            [
+              50,
+              56,
+              795,
+              79
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.3.1.3",
+          "8.3"
+        ],
+        "preview": "Test the relationship between string tension and first-harmonic frequency."
+      },
+      "02.2": {
+        "topics": [
+          "3.3.1.3"
+        ],
+        "preview": "Calculate the length of the string from its dimensions and vibration data.",
+        "prerequisites": [
+          "3.4.2.1"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.3.1.3",
+          "3.4.2.1"
+        ],
+        "preview": "Explain how stretching the string alters the predicted frequencies."
+      },
+      "03.1": {
+        "topics": [
+          "3.3.2.3"
+        ],
+        "preview": "Calculate the angle of incidence when the refracted ray travels along the surface."
+      },
+      "03.2": {
+        "topics": [
+          "3.3.2.3"
+        ],
+        "preview": "Use the ray diagram and critical angle to calculate the liquid’s refractive index.",
+        "replace_context": [
+          [
+            6,
+            [
+              145,
+              280,
+              362,
+              303
+            ]
+          ]
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.3.2.3"
+        ],
+        "preview": "Explain how the red and blue rays behave at the boundary.",
+        "replace_context": [
+          [
+            7,
+            [
+              125,
+              63,
+              540,
+              273
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.5.1.6"
+        ],
+        "preview": "Use the graph to determine the solar cell’s EMF and internal resistance.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.5.1.6",
+          "3.5.1.4"
+        ],
+        "preview": "Use circuit calculations to decide which arrangement can power the lamp."
+      },
+      "04.3": {
+        "topics": [
+          "3.5.1.1",
+          "3.4.1.8"
+        ],
+        "preview": "Calculate the required sunlight intensity using the electrical power and efficiency.",
+        "replace_context": []
+      },
+      "05.1": {
+        "topics": [
+          "3.4.1.2",
+          "3.4.1.1"
+        ],
+        "preview": "Explain what the force diagram shows about friction at the wall."
+      },
+      "05.2": {
+        "topics": [
+          "3.4.1.2",
+          "3.4.1.1"
+        ],
+        "preview": "Add the direction of the resultant force from the ground to the ladder diagram.",
+        "replace_context": [],
+        "replace_question_regions": [
+          [
+            12,
+            [
+              43,
+              62,
+              540,
+              408
+            ]
+          ],
+          [
+            12,
+            [
+              43,
+              607,
+              540,
+              688
+            ]
+          ]
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.4.1.2"
+        ],
+        "preview": "Calculate the resultant force from the wall using moments."
+      },
+      "05.4": {
+        "topics": [
+          "3.4.1.2",
+          "3.4.1.1"
+        ],
+        "preview": "Explain how the forces change as someone climbs the ladder."
+      },
+      "06.1": {
+        "topics": [
+          "3.4.1.1",
+          "3.4.1.5"
+        ],
+        "preview": "Draw and label the forces parallel to the ramp.",
+        "replace_context": [
+          [
+            14,
+            [
+              43,
+              62,
+              540,
+              471
+            ]
+          ]
+        ],
+        "replace_question_regions": [
+          [
+            14,
+            [
+              125,
+              484,
+              540,
+              664
+            ]
+          ],
+          [
+            15,
+            [
+              43,
+              61,
+              540,
+              152
+            ]
+          ]
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.4.1.5",
+          "3.4.1.1"
+        ],
+        "preview": "Derive the expression for the acceleration of trolley B.",
+        "replace_context": [
+          [
+            14,
+            [
+              43,
+              62,
+              540,
+              471
+            ]
+          ]
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.4.1.6"
+        ],
+        "preview": "Compare the momenta of the two trolleys.",
+        "replace_context": [
+          [
+            14,
+            [
+              43,
+              62,
+              540,
+              471
+            ]
+          ]
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.4.1.3",
+          "3.4.1.5"
+        ],
+        "preview": "Calculate how long the braked trolley takes to descend.",
+        "replace_context": [
+          [
+            14,
+            [
+              43,
+              62,
+              540,
+              471
+            ]
+          ],
+          [
+            15,
+            [
+              246,
+              233,
+              324,
+              274
+            ]
+          ]
+        ]
+      },
+      "06.5": {
+        "topics": [
+          "3.4.1.3"
+        ],
+        "preview": "Calculate the number of blocks transferred in thirty minutes.",
+        "prerequisites": [
+          "3.1.1"
+        ],
+        "replace_context": [
+          [
+            14,
+            [
+              125,
+              405,
+              540,
+              471
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "06.4"
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.6.1.3",
+          "3.6.1.2"
+        ],
+        "preview": "Calculate the spring constant and the suspended mass."
+      },
+      "07.2": {
+        "topics": [
+          "3.6.1.3",
+          "3.6.1.4"
+        ],
+        "preview": "Calculate the frequency that produces maximum amplitude in spring B.",
+        "replace_context": [
+          [
+            18,
+            [
+              43,
+              62,
+              540,
+              125
+            ]
+          ],
+          [
+            18,
+            [
+              43,
+              351,
+              540,
+              414
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "07.1"
+        ]
+      },
+      "07.3": {
+        "topics": [
+          "3.6.1.4",
+          "3.6.1.3"
+        ],
+        "preview": "Explain how the resonance curve changes for spring B when the mass is immersed in oil.",
+        "replace_context": [
+          [
+            18,
+            [
+              43,
+              62,
+              540,
+              125
+            ]
+          ]
+        ]
+      },
+      "08": {
+        "topics": [
+          "3.2.1.1"
+        ],
+        "preview": "Calculate the specific charge of the nitrogen ion."
+      },
+      "09": {
+        "topics": [
+          "3.2.1.4",
+          "3.2.1.6"
+        ],
+        "preview": "Identify which particle diagram represents beta-plus decay."
+      },
+      "10": {
+        "topics": [
+          "3.2.2.1",
+          "3.2.1.3"
+        ],
+        "preview": "Predict how changing wavelength affects photoelectron energies and emission rate."
+      },
+      "11": {
+        "topics": [
+          "3.2.2.4",
+          "3.4.1.6"
+        ],
+        "preview": "Compare particle speeds using the de Broglie relation."
+      },
+      "12": {
+        "topics": [
+          "3.2.2.3",
+          "3.2.2.2"
+        ],
+        "preview": "Count the possible emitted wavelengths from the accessible energy levels."
+      },
+      "13": {
+        "topics": [
+          "3.3.1.1"
+        ],
+        "preview": "Use the wave profile and speed to determine the period."
+      },
+      "14": {
+        "topics": [
+          "3.3.1.2"
+        ],
+        "preview": "Compare which wave behaviours can occur for ultrasound and X-rays.",
+        "prerequisites": [
+          "3.3.2.2"
+        ]
+      },
+      "15": {
+        "topics": [
+          "3.3.1.3"
+        ],
+        "preview": "Compare string dimensions for the same first-harmonic frequency."
+      },
+      "16": {
+        "topics": [
+          "3.3.2.1",
+          "3.3.2.2"
+        ],
+        "preview": "Predict the pattern after one slit is covered."
+      },
+      "17": {
+        "topics": [
+          "3.3.2.2"
+        ],
+        "preview": "Calculate the number of diffraction grating lines per millimetre."
+      },
+      "18": {
+        "topics": [
+          "3.4.1.2",
+          "3.4.1.1"
+        ],
+        "preview": "Choose the force arrangement that keeps the pivoted bar in equilibrium."
+      },
+      "19": {
+        "topics": [
+          "3.4.1.3"
+        ],
+        "preview": "Match the information from gradients and areas on motion graphs."
+      },
+      "20": {
+        "topics": [
+          "3.4.1.5"
+        ],
+        "preview": "Calculate the thrust of a vertically accelerating rocket."
+      },
+      "21": {
+        "topics": [
+          "3.4.1.4"
+        ],
+        "preview": "Calculate the horizontal distance travelled by the projectile."
+      },
+      "22": {
+        "topics": [
+          "3.4.1.6"
+        ],
+        "preview": "Use momentum conservation to calculate the car’s initial speed."
+      },
+      "23": {
+        "topics": [
+          "3.4.1.3"
+        ],
+        "preview": "Identify the velocity–time graph for a bouncing ball."
+      },
+      "24": {
+        "topics": [
+          "3.4.2.2"
+        ],
+        "preview": "Compare the Young modulus of two samples of the same material."
+      },
+      "25": {
+        "topics": [
+          "3.5.1.4",
+          "3.5.1.1"
+        ],
+        "preview": "Calculate the resistor value in an LED circuit."
+      },
+      "26": {
+        "topics": [
+          "3.5.1.4"
+        ],
+        "preview": "Identify how resistance changes as more identical resistors are added in parallel."
+      },
+      "27": {
+        "topics": [
+          "3.5.1.3",
+          "3.5.1.4"
+        ],
+        "preview": "Use resistivity and wire dimensions to find the combined resistance."
+      },
+      "28": {
+        "topics": [
+          "3.5.1.5"
+        ],
+        "preview": "Identify how output voltage varies with slider position."
+      },
+      "29": {
+        "topics": [
+          "3.5.1.5",
+          "3.5.1.4"
+        ],
+        "preview": "Calculate the reading between two points in a resistor network."
+      },
+      "30": {
+        "topics": [
+          "3.6.1.1",
+          "3.4.1.5"
+        ],
+        "preview": "Calculate string tension at the bottom of a vertical circle."
+      },
+      "31": {
+        "topics": [
+          "3.6.1.3",
+          "3.6.1.2"
+        ],
+        "preview": "Identify the graph of kinetic energy against displacement for a pendulum."
+      },
+      "32": {
+        "topics": [
+          "3.6.1.2"
+        ],
+        "preview": "Interpret displacement, speed, acceleration and force during simple harmonic motion."
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "d2d44b70785c623a2a5a5d722252f92814efe6b9609c9d7f23d2381e94bb5d75",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "01.2": [
+          3
+        ],
+        "01.3": [
+          3
+        ],
+        "02.2": [
+          3
+        ],
+        "02.3": [
+          3
+        ],
+        "03.1": [
+          4
+        ],
+        "03.2": [
+          4
+        ],
+        "03.3": [
+          4
+        ],
+        "04.2": [
+          4
+        ],
+        "05.3": [
+          4
+        ],
+        "05.4": [
+          4
+        ],
+        "06.1": [
+          5
+        ],
+        "06.3": [
+          5
+        ],
+        "06.4": [
+          5
+        ],
+        "06.5": [
+          5
+        ],
+        "07.2": [
+          5
+        ]
+      }
+    },
+    "scheme_layout": {
+      "reviewed_rows": {
+        "01.4": [
+          6,
+          [
+            51,
+            420,
+            795,
+            535
+          ],
+          [
+            758.98,
+            426.55
+          ]
+        ]
+      }
+    }
+  },
+  "AQA_7408_2017_JUNE_3BA": {
+    "question_sha256": "ef2764de4b34135c9cd6353e6f896a4ac85237243eef42fa10705d2d43dd3f6c",
+    "scheme_sha256": "a7f8bc37a9a53ed1ac6991b61be64a6b53702d2c05597e65cd6ece32ba4289f8",
+    "units": {
+      "01": {
+        "topics": [
+          "3.9.1.2"
+        ],
+        "preview": "Draw and label the paths of two rays in a Cassegrain telescope."
+      },
+      "02.1": {
+        "topics": [
+          "3.9.1.4"
+        ],
+        "preview": "Compare the light-collecting power of the two telescopes."
+      },
+      "02.2": {
+        "topics": [
+          "3.9.1.4"
+        ],
+        "preview": "Explain the Rayleigh criterion for angular resolution.",
+        "prerequisites": [
+          "3.3.2.2"
+        ],
+        "replace_context": []
+      },
+      "02.3": {
+        "topics": [
+          "3.9.1.4"
+        ],
+        "preview": "Compare the angular resolution of two telescopes."
+      },
+      "03.1": {
+        "topics": [
+          "3.9.2.1"
+        ],
+        "preview": "Define the parsec.",
+        "replace_context": []
+      },
+      "03.2": {
+        "topics": [
+          "3.9.2.3",
+          "3.9.2.1"
+        ],
+        "preview": "Use the observations to compare the sizes of two stars.",
+        "prerequisites": [
+          "3.9.2.4"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.9.2.3"
+        ],
+        "preview": "Find a star’s temperature from its peak radiation wavelength.",
+        "prerequisites": [
+          "3.1.1"
+        ],
+        "replace_context": []
+      },
+      "03.4": {
+        "topics": [
+          "3.9.2.4",
+          "3.9.2.3"
+        ],
+        "preview": "Identify which star has the stated black-body spectrum.",
+        "required_previous_parts": [
+          "03.3"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.9.2.2",
+          "3.9.2.1"
+        ],
+        "preview": "Identify the star with the brightest absolute magnitude."
+      },
+      "03.6": {
+        "topics": [
+          "3.9.2.2"
+        ],
+        "preview": "Determine the absolute magnitude of Sarin."
+      },
+      "04.1": {
+        "topics": [
+          "3.9.2.6"
+        ],
+        "preview": "Sketch and label a typical type Ia supernova light curve."
+      },
+      "04.2": {
+        "topics": [
+          "3.9.2.6",
+          "3.9.2.2"
+        ],
+        "preview": "Explain what is meant by a standard candle."
+      },
+      "04.3": {
+        "topics": [
+          "3.9.3.2",
+          "3.9.2.6"
+        ],
+        "preview": "Explain the conclusion drawn from supernova measurements and why it was controversial."
+      },
+      "05": {
+        "topics": [
+          "3.9.3.4"
+        ],
+        "preview": "Compare ways to detect an Earth-like planet around a Sun-like star.",
+        "prerequisites": [
+          "3.9.3.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            14,
+            [
+              35,
+              56,
+              780,
+              499
+            ]
+          ],
+          [
+            15,
+            [
+              35,
+              56,
+              780,
+              319
+            ]
+          ]
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "4f79c92f7babe7b6f7eb765aa58358d72223b4e5b197f809c00e9741e5782dbd",
+      "parts": {
+        "02.3": [
+          3,
+          4
+        ],
+        "04.1": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "AQA_7408_2017_JUNE_3BB": {
+    "question_sha256": "30a67678537fced1434f4702c6f109bd1fe3a28774e55e5b0de6054386e94c8e",
+    "scheme_sha256": "98f5017c2017f61a1e42b1eea3cb730973a7cbe6a95c7d14cf46781d43ec64dd",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.10.1.2",
+          "3.10.1.1"
+        ],
+        "preview": "Explain why an unaided long-sighted eye cannot focus on the nearby object."
+      },
+      "01.2": {
+        "topics": [
+          "3.10.1.2"
+        ],
+        "preview": "Calculate the image distance for the spectacle lens.",
+        "exclude_dependencies": [
+          "01.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.10.1.2"
+        ],
+        "preview": "Identify the point at which the spectacle lens forms the image."
+      },
+      "01.4": {
+        "topics": [
+          "3.10.1.2"
+        ],
+        "preview": "Draw the ray diagram for the spectacle lens."
+      },
+      "02.1": {
+        "topics": [
+          "3.10.5.1",
+          "3.10.5.3"
+        ],
+        "preview": "Explain the risk of diagnostic X-rays and how the equipment limits exposure.",
+        "prerequisites": [
+          "3.8.1.8"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.10.6.6",
+          "3.10.4.1"
+        ],
+        "preview": "Compare ultrasound and X-ray imaging for the stated example.",
+        "prerequisites": [
+          "3.10.5.3"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.10.4.1"
+        ],
+        "preview": "Use ultrasound reflection data to calculate the tissue’s acoustic impedance."
+      },
+      "03.1": {
+        "topics": [
+          "3.10.6.1"
+        ],
+        "preview": "Define a radioisotope.",
+        "prerequisites": [
+          "3.2.1.2"
+        ],
+        "replace_context": []
+      },
+      "03.2": {
+        "topics": [
+          "3.10.6.2"
+        ],
+        "preview": "Calculate an effective half-life from physical and biological half-lives.",
+        "replace_context": []
+      },
+      "03.3": {
+        "topics": [
+          "3.10.6.1",
+          "3.10.6.2"
+        ],
+        "preview": "Relate the timing of the PET scan to isotope uptake and effective half-life.",
+        "replace_context": [
+          [
+            8,
+            [
+              43,
+              63,
+              540,
+              126
+            ]
+          ],
+          [
+            8,
+            [
+              125,
+              285,
+              540,
+              308
+            ]
+          ]
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "3.10.6.1"
+        ],
+        "preview": "Explain why two gamma photons result from positron annihilation.",
+        "prerequisites": [
+          "3.2.1.3",
+          "3.4.1.6"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.10.6.1"
+        ],
+        "preview": "Determine the range of arrival-time differences measured by the PET detectors.",
+        "prerequisites": [
+          "3.4.1.3"
+        ],
+        "replace_context": [],
+        "additional_scheme_regions": [
+          [
+            10,
+            [
+              51,
+              76,
+              794,
+              98
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.10.3.1"
+        ],
+        "preview": "Complete the scales on a healthy ECG trace."
+      },
+      "04.2": {
+        "topics": [
+          "3.10.3.1"
+        ],
+        "preview": "Explain possible causes of a faulty ECG trace."
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "a54314ea38e1278b668e6db5f7088cd4ad32000f2f88f7b7599de849c1861fde",
+      "parts": {
+        "01.2": [
+          3
+        ],
+        "01.3": [
+          3
+        ],
+        "01.4": [
+          3
+        ],
+        "02.1": [
+          3
+        ],
+        "02.2": [
+          3,
+          4
+        ],
+        "02.3": [
+          4
+        ],
+        "03.1": [
+          4
+        ],
+        "03.2": [
+          4
+        ],
+        "03.4": [
+          4
+        ],
+        "03.5": [
+          4
+        ],
+        "04.1": [
+          5
+        ],
+        "04.2": [
+          5
+        ]
+      }
+    },
+    "scheme_layout": {
+      "reviewed_rows": {
+        "03.4": [
+          9,
+          [
+            51,
+            342,
+            795,
+            456
+          ],
+          [
+            746.94,
+            348.36
+          ]
+        ],
+        "03.5": [
+          9,
+          [
+            51,
+            463,
+            795,
+            549
+          ],
+          [
+            758.88,
+            469.16
+          ]
+        ]
+      }
+    }
+  },
+  "AQA_7408_2017_JUNE_3BC": {
+    "question_sha256": "8858f5b8ba59ec7e9da8e30b7148030643d08d2ef2487cbd897241841248e9c3",
+    "scheme_sha256": "32f66424fedbb99897111762de8c1cca7cc86310f2c503787c9b59f7b15553d7",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.11.1.1",
+          "3.11.1.4"
+        ],
+        "preview": "Match two rotational quantities to their translational equivalents."
+      },
+      "01.2": {
+        "topics": [
+          "3.11.1.1"
+        ],
+        "preview": "Calculate the total moment of inertia of the crane and load."
+      },
+      "01.3": {
+        "topics": [
+          "3.11.1.3"
+        ],
+        "preview": "Determine the maximum angular speed from the motion graph."
+      },
+      "01.4": {
+        "topics": [
+          "3.11.1.4",
+          "3.11.1.1"
+        ],
+        "preview": "Explain how moving the load outward affects the time needed to stop the crane."
+      },
+      "02.1": {
+        "topics": [
+          "3.11.1.4"
+        ],
+        "preview": "Calculate the torque applied at the handle.",
+        "prerequisites": [
+          "3.4.1.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.11.1.6",
+          "3.11.1.4"
+        ],
+        "preview": "Relate the torque transferred between the gears to their rotation rates."
+      },
+      "02.3": {
+        "topics": [
+          "3.11.1.1",
+          "3.11.1.4"
+        ],
+        "preview": "Calculate the basket’s moment of inertia from its acceleration and torque.",
+        "replace_context": []
+      },
+      "02.4": {
+        "topics": [
+          "3.11.1.5",
+          "3.11.1.4"
+        ],
+        "preview": "Use angular impulse to explain the forces on the gears during rapid braking."
+      },
+      "03.1": {
+        "topics": [
+          "3.11.2.2"
+        ],
+        "preview": "Calculate the pressure and temperature after adiabatic compression.",
+        "prerequisites": [
+          "3.6.2.2"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.11.2.2",
+          "3.11.2.1"
+        ],
+        "preview": "Explain why the rapid compression can be treated as adiabatic."
+      },
+      "03.3": {
+        "topics": [
+          "3.11.2.2",
+          "3.11.2.3"
+        ],
+        "preview": "Compare the work done during isothermal and adiabatic compression."
+      },
+      "04": {
+        "topics": [
+          "3.11.2.4",
+          "3.11.2.3"
+        ],
+        "preview": "Compare ideal and real petrol engine cycles and explain their different work outputs.",
+        "prerequisites": [
+          "3.11.2.5"
+        ],
+        "additional_scheme_regions": [
+          [
+            10,
+            [
+              51,
+              56,
+              791,
+              287
+            ]
+          ]
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.11.2.6"
+        ],
+        "preview": "Compare the coefficients of performance of an ideal heat pump and refrigerator.",
+        "replace_question_regions": [
+          [
+            14,
+            [
+              43,
+              62,
+              540,
+              321
+            ]
+          ]
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.11.2.6"
+        ],
+        "preview": "Calculate the input power of the ideal refrigerator from the heat-transfer rate and temperatures.",
+        "replace_context": []
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "a2b59e9a49931b5903afc17546428b60e61e650b23915388b26cb1fe5fe9f6d9",
+      "parts": {
+        "02.2": [
+          3,
+          4
+        ]
+      }
+    },
+    "scheme_layout": {
+      "reviewed_rows": {
+        "02.4": [
+          7,
+          [
+            51,
+            417,
+            759,
+            514
+          ],
+          [
+            723.48,
+            459.74
+          ]
+        ],
+        "03.3": [
+          8,
+          [
+            51,
+            388,
+            759,
+            536
+          ],
+          [
+            723.48,
+            456.68
+          ]
+        ],
+        "04": [
+          9,
+          [
+            51,
+            103,
+            792,
+            538
+          ],
+          [
+            764.34,
+            315.18
+          ]
+        ]
+      }
+    }
+  },
+  "AQA_7408_2017_JUNE_02": {
+    "question_sha256": "e4d7501ed5549e33c06f7d014dc3980f2b74ecd19805ca658ffa76133c3f1ec3",
+    "scheme_sha256": "cceecc9bf7fe033f24bd02010b6dee2cc7e567ff223e1e761c0eee6f3dc9506d",
+    "scheme_layout": {
+      "reviewed_rows": {
+        "04.4": [
+          12,
+          [
+            50,
+            286,
+            795,
+            514
+          ],
+          [
+            752.94,
+            314.88
+          ]
+        ]
+      }
+    },
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.6.2.3"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.6.2.2",
+          "3.6.2.3"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              41,
+              306,
+              539,
+              744
+            ]
+          ]
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.6.2.2"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              41,
+              306,
+              539,
+              744
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "01.2"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.6.2.2"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              41,
+              306,
+              539,
+              744
+            ]
+          ]
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.6.2.2",
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              41,
+              306,
+              539,
+              744
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.7.5.1"
+        ],
+        "replace_question_regions": [
+          [
+            7,
+            [
+              41,
+              62,
+              539,
+              297
+            ]
+          ]
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.7.5.1"
+        ],
+        "replace_context": [
+          [
+            6,
+            [
+              41,
+              65,
+              539,
+              705
+            ]
+          ]
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.7.5.1"
+        ],
+        "replace_context": []
+      },
+      "02.4": {
+        "topics": [
+          "3.7.5.1",
+          "8.3"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.7.5.2"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.7.5.2",
+          "3.6.1.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.7.5.2",
+          "3.6.1.1"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.8.1.7"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.8.1.7"
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.8.1.7"
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.8.1.8",
+          "3.8.1.7"
+        ],
+        "additional_scheme_regions": [
+          [
+            13,
+            [
+              50,
+              78,
+              825,
+              530
+            ]
+          ],
+          [
+            14,
+            [
+              50,
+              53,
+              825,
+              529
+            ]
+          ]
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.8.1.6"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.8.1.2",
+          "3.8.1.4"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.8.1.2"
+        ],
+        "replace_context": [
+          [
+            14,
+            [
+              41,
+              194,
+              539,
+              450
+            ]
+          ]
+        ]
+      },
+      "05.4": {
+        "topics": [
+          "3.8.1.2"
+        ],
+        "replace_context": [
+          [
+            14,
+            [
+              41,
+              194,
+              539,
+              450
+            ]
+          ]
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.7.1"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.7.2.2"
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.7.2.3"
+        ],
+        "replace_context": [
+          [
+            16,
+            [
+              41,
+              209,
+              539,
+              348
+            ]
+          ]
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.7.1",
+          "3.7.3.2"
+        ]
+      },
+      "06.5": {
+        "topics": [
+          "3.7.3.2"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              41,
+              103,
+              539,
+              358
+            ]
+          ]
+        ]
+      },
+      "06.6": {
+        "topics": [
+          "3.7.3.3"
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.7.2.4",
+          "3.6.1.1"
+        ]
+      },
+      "07.2": {
+        "topics": [
+          "3.7.2.4"
+        ]
+      },
+      "07.3": {
+        "topics": [
+          "3.7.2.2"
+        ],
+        "exclude_dependencies": [
+          "07.2"
+        ]
+      },
+      "07.4": {
+        "topics": [
+          "3.7.2.3"
+        ]
+      },
+      "08": {
+        "topics": [
+          "3.6.2.1"
+        ]
+      },
+      "09": {
+        "topics": [
+          "3.6.2.1",
+          "8.3"
+        ]
+      },
+      "10": {
+        "topics": [
+          "3.6.2.2"
+        ]
+      },
+      "11": {
+        "topics": [
+          "3.6.2.3"
+        ]
+      },
+      "12": {
+        "topics": [
+          "3.7.2.2"
+        ],
+        "replace_context": []
+      },
+      "13": {
+        "topics": [
+          "3.7.2.1"
+        ]
+      },
+      "14": {
+        "topics": [
+          "3.7.2.4"
+        ]
+      },
+      "15": {
+        "topics": [
+          "3.7.3.2"
+        ]
+      },
+      "16": {
+        "topics": [
+          "3.7.3.2",
+          "3.7.3.3"
+        ]
+      },
+      "17": {
+        "topics": [
+          "3.7.3.2",
+          "3.7.3.3"
+        ]
+      },
+      "18": {
+        "topics": [
+          "3.7.4.2",
+          "3.7.4.3"
+        ]
+      },
+      "19": {
+        "topics": [
+          "3.7.4.3"
+        ]
+      },
+      "20": {
+        "topics": [
+          "3.7.4.2"
+        ]
+      },
+      "21": {
+        "topics": [
+          "3.7.4.4"
+        ]
+      },
+      "22": {
+        "topics": [
+          "3.7.5.3"
+        ]
+      },
+      "23": {
+        "topics": [
+          "3.7.5.5"
+        ]
+      },
+      "24": {
+        "topics": [
+          "3.7.5.6"
+        ]
+      },
+      "25": {
+        "topics": [
+          "3.7.5.6"
+        ]
+      },
+      "26": {
+        "topics": [
+          "3.8.1.1"
+        ]
+      },
+      "27": {
+        "topics": [
+          "3.8.1.2"
+        ]
+      },
+      "28": {
+        "topics": [
+          "3.8.1.3"
+        ]
+      },
+      "29": {
+        "topics": [
+          "3.8.1.3"
+        ]
+      },
+      "30": {
+        "topics": [
+          "3.8.1.3"
+        ]
+      },
+      "31": {
+        "topics": [
+          "3.8.1.5"
+        ]
+      },
+      "32": {
+        "topics": [
+          "3.8.1.6",
+          "3.8.1.7"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2017_JUNE_3A": {
+    "question_sha256": "4d700de42e96222708950761f3a5d8ca8536ec2e4003c6803fa975f75e7bceb3",
+    "scheme_sha256": "af7cb0a61a95f4269862efe980145683d9e7e98f01bc3dd7dcb9d7e6adef9837",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.3.1.3"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.3.1.3"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.3.1.3",
+          "8.3"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.3.1.3",
+          "3.1.2",
+          "8.3"
+        ],
+        "additional_question_regions": [
+          [
+            7,
+            [
+              42,
+              61,
+              538,
+              645
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            11,
+            [
+              65,
+              71,
+              766,
+              142
+            ]
+          ],
+          [
+            11,
+            [
+              65,
+              352,
+              766,
+              423
+            ]
+          ]
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.3.1.3",
+          "3.1.2",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            6,
+            [
+              126,
+              62,
+              538,
+              174
+            ]
+          ],
+          [
+            7,
+            [
+              42,
+              61,
+              538,
+              645
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            11,
+            [
+              65,
+              71,
+              766,
+              101
+            ]
+          ],
+          [
+            11,
+            [
+              65,
+              141,
+              766,
+              171
+            ]
+          ]
+        ]
+      },
+      "01.6": {
+        "topics": [
+          "3.1.2",
+          "8.3"
+        ],
+        "required_previous_parts": [
+          "01.4",
+          "01.5"
+        ],
+        "additional_scheme_regions": [
+          [
+            11,
+            [
+              65,
+              71,
+              766,
+              101
+            ]
+          ],
+          [
+            11,
+            [
+              65,
+              170,
+              766,
+              256
+            ]
+          ]
+        ]
+      },
+      "01.7": {
+        "topics": [
+          "3.3.1.3",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            6,
+            [
+              126,
+              62,
+              538,
+              174
+            ]
+          ]
+        ],
+        "additional_scheme_regions": [
+          [
+            11,
+            [
+              65,
+              71,
+              766,
+              101
+            ]
+          ],
+          [
+            11,
+            [
+              65,
+              254,
+              766,
+              324
+            ]
+          ]
+        ]
+      },
+      "01.8": {
+        "topics": [
+          "3.1.2",
+          "8.3"
+        ],
+        "additional_scheme_regions": [
+          [
+            11,
+            [
+              65,
+              71,
+              766,
+              101
+            ]
+          ],
+          [
+            11,
+            [
+              65,
+              322,
+              766,
+              353
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.7.5.5",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            11,
+            [
+              42,
+              412,
+              538,
+              725
+            ]
+          ]
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.7.5.5",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            11,
+            [
+              42,
+              412,
+              538,
+              725
+            ]
+          ]
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.7.4.4",
+          "8.3"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.7.4.4",
+          "3.1.2",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            12,
+            [
+              42,
+              411,
+              538,
+              726
+            ]
+          ]
+        ]
+      },
+      "02.5": {
+        "topics": [
+          "3.7.4.4",
+          "3.5.1.4"
+        ]
+      },
+      "02.6": {
+        "topics": [
+          "3.7.4.4",
+          "3.5.1.4"
+        ]
+      },
+      "02.7": {
+        "topics": [
+          "3.7.4.4",
+          "3.7.5.5",
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            15,
+            [
+              42,
+              167,
+              538,
+              730
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "02.6"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "8.3"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "8.3"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "8.3"
+        ],
+        "additional_question_regions": [
+          [
+            21,
+            [
+              42,
+              60,
+              538,
+              679
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "03.2"
+        ]
+      },
+      "03.4": {
+        "topics": [
+          "8.3"
+        ],
+        "additional_context": [
+          [
+            21,
+            [
+              42,
+              60,
+              538,
+              679
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "03.3"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "8.3"
+        ],
+        "exclude_dependencies": [
+          "03.4"
+        ],
+        "required_previous_parts": [
+          "03.3"
+        ]
+      },
+      "03.6": {
+        "topics": [
+          "3.1.2",
+          "8.3"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "scheme_layout": {
+      "inherited_question_rail_pages": [
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "AQA_7408_2017_JUNE_3BD": {
+    "question_sha256": "adf8594afda7ddee5421205c13b130e1e9cf025b1e110f589bdf4468bfcba92e",
+    "scheme_sha256": "9fe6dd4681ec5a5ba2973e1248994c64b8bd4b1e1406a115f73ddae9499de61c",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.12.1.1"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.12.1.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.12.1.1"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.12.2.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.12.2.3"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.12.2.3"
+        ],
+        "additional_context": [
+          [
+            5,
+            [
+              126,
+              63,
+              538,
+              218
+            ]
+          ]
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.12.2.3"
+        ],
+        "required_previous_parts": [
+          "02.2"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.12.1.2",
+          "3.12.2.6"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.12.2.6",
+          "3.12.2.5"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.12.2.6",
+          "3.12.2.5"
+        ],
+        "additional_scheme_regions": [
+          [
+            10,
+            [
+              50,
+              55,
+              794,
+              234
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.12.3.3"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.12.3.2"
+        ]
+      },
+      "05": {
+        "topics": [
+          "3.12.3.5"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7408_2017_JUNE_3BE": {
+    "question_sha256": "67dc952b2535553a725f45eea0b5900ea8ec45c3d985467ee413422bf014b866",
+    "scheme_sha256": "ca487a1bd388a9169a6a248e5baa7f251e79e36c36549c9ccb53668056dec67f",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.13.4.1",
+          "3.13.3.2"
+        ],
+        "replace_context": [
+          [
+            3,
+            [
+              42,
+              125,
+              538,
+              366
+            ]
+          ]
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.13.3.2"
+        ],
+        "replace_context": [
+          [
+            3,
+            [
+              42,
+              125,
+              538,
+              366
+            ]
+          ]
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.13.4.1"
+        ],
+        "replace_context": [
+          [
+            3,
+            [
+              42,
+              125,
+              538,
+              366
+            ]
+          ]
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.13.4.3"
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.13.4.3"
+        ],
+        "replace_context": [
+          [
+            4,
+            [
+              125,
+              63,
+              538,
+              347
+            ]
+          ]
+        ]
+      },
+      "01.6": {
+        "topics": [
+          "3.13.4.3"
+        ],
+        "replace_context": [
+          [
+            4,
+            [
+              125,
+              63,
+              538,
+              347
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.13.5.1"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.13.5.2",
+          "3.13.5.1"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.13.5.1"
+        ],
+        "additional_question_regions": [
+          [
+            9,
+            [
+              42,
+              165,
+              538,
+              550
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.13.3.1"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.13.3.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.13.3.1",
+          "3.13.6.4"
+        ],
+        "additional_context": [
+          [
+            11,
+            [
+              126,
+              63,
+              538,
+              96
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.13.1.3"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              63,
+              538,
+              272
+            ]
+          ]
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.13.3.2"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              63,
+              538,
+              272
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.13.1.3"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              63,
+              538,
+              272
+            ]
+          ]
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.13.1.3",
+          "3.5.1.1"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              63,
+              538,
+              272
+            ]
+          ]
+        ],
+        "additional_context": [
+          [
+            13,
+            [
+              126,
+              360,
+              538,
+              395
+            ]
+          ]
+        ]
+      },
+      "04.5": {
+        "topics": [
+          "3.13.3.2",
+          "3.13.1.3"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              42,
+              63,
+              538,
+              272
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "04.4"
+        ]
+      },
+      "05": {
+        "topics": [
+          "3.13.6.2",
+          "3.13.6.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            14,
+            [
+              50,
+              55,
+              796,
+              106
+            ]
+          ]
         ]
       }
     },

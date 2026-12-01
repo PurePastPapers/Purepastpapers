@@ -170,8 +170,23 @@ def assemble_question_labels(rows, rail):
                 if (later.box.x0 >= row.box.x1-1 and later.box.x1 <= rail.x0+85
                         and abs(later.size-row.size) < .5 and 'bold' in later.font.lower()):
                     if re.fullmatch(pattern, re.sub(r'\s+', '', later.text)):
-                        merged[i] = Line(row.page, row.box | later.box, f'{row.text} {later.text}', row.font, row.size)
+                        suffix = None
+                        if len(compact) == 1 and re.fullmatch(r'\d', later.text):
+                            suffix = next((k for k in nearby if k not in consumed and k not in merged
+                                           and 0 <= rows[k].box.x0-later.box.x1 < 15
+                                           and rows[k].box.x1 <= rail.x0+84
+                                           and abs(rows[k].box.y0-row.box.y0) <= 2
+                                           and abs(rows[k].size-row.size) < .5
+                                           and 'bold' in rows[k].font.lower()
+                                           and re.fullmatch(r'\.\s*\d{1,2}', rows[k].text)), None)
+                        box = row.box | later.box
+                        text = f'{row.text} {later.text}'
                         consumed.add(j)
+                        if suffix is not None:
+                            box |= rows[suffix].box
+                            text += f' {rows[suffix].text}'
+                            consumed.add(suffix)
+                        merged[i] = Line(row.page, box, text, row.font, row.size)
                         break
                     if len(compact) == 2 and later.text == '.':
                         next_digit = next((k for k in nearby if k not in consumed and k not in merged

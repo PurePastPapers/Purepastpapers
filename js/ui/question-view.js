@@ -4,7 +4,7 @@
 import { html, isSafeUrl, sanitizeHtml } from '../core/dom.js';
 import { sourceImage } from '../data/source-images.js';
 import { fmtMinutes } from '../core/utils.js';
-import { leadInStems, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
+import { leadInStems, linkedPartStem, officialResourceUrl, questionResourceUrl, questionSchemePdfLinks } from '../engine/question-resources.js';
 import { eligibleQualificationCodes, printedQuestionNumber } from '../engine/paper-identity.js';
 import { difficultyBadge, sourceBadge } from './ui.js';
 import { icon } from './icons.js';
@@ -233,6 +233,7 @@ export function linkedIntro(entry) {
   const parents = new Set();
   const assets = new Set();
   const articles = new Set();
+  const prompts = new Set(entry.parts.map(part => part.content?.question_image_url));
   const firstUse = (seen, key) => {
     if (!key || seen.has(key)) return false;
     seen.add(key);
@@ -243,7 +244,7 @@ export function linkedIntro(entry) {
     const showStem = firstUse(parents, linkedParent(part));
     const extra = {
       stem_image_url: showStem && firstUse(assets, context.stem_image_url) ? context.stem_image_url : null,
-      intros: Array.isArray(context.intros) ? context.intros.filter((intro) => firstUse(assets, intro?.image_url)) : [],
+      intros: Array.isArray(context.intros) ? context.intros.filter((intro) => !prompts.has(intro?.image_url) && firstUse(assets, intro?.image_url)) : [],
       figures: Array.isArray(context.figures) ? context.figures.filter((figure) => firstUse(assets, figure?.image_url)) : [],
       official_resources: (context.official_resources || []).filter(resource => firstUse(assets, questionResourceUrl(resource))),
     };
@@ -259,8 +260,11 @@ export function linkedPartBody(part, entry) {
   const { question_html: markup, question_image_url: url } = part.content || {};
   const first = entry.parts.find(item => linkedParent(item) === linkedParent(part));
   const stem = first?.context?.stem_image_url;
-  const leadAlreadyShown = isSafeUrl(stem) && leadInStems(part).includes(stem);
-  return html`${leadAlreadyShown ? '' : partLeadIn(part)}
+  const index = entry.parts.findIndex(other => other.question_id === part.question_id);
+  const partStem = linkedPartStem(part, entry.parts.slice(0, index));
+  const leadAlreadyShown = leadInStems(part).some(url => url === stem || url === partStem);
+  return html`${partStem ? resources({ ...part, context: { stem_image_url: partStem } }) : ''}
+    ${leadAlreadyShown ? '' : partLeadIn(part)}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>`;
 }
 

@@ -11750,5 +11750,2144 @@
       }
     },
     "evidence_reviewed": true
+  },
+  "AQA_7405_2017_JUNE_01": {
+    "question_sha256": "0333a42c7ac35aeabfdd877476089fb6cafaf98021a9279cb518fdb19a3fcd20",
+    "scheme_sha256": "0fcaf939e39ebcad7a334afb35ac128fcc3ca8df212eb5993d5f98c4ed741c6a",
+    "scheme_layout": {
+      "reviewed_rows": {
+        "03.4": {
+          "page": 18,
+          "bounds": [
+            35.52,
+            319.87,
+            772.3,
+            530.64
+          ],
+          "references": [
+            "03 4"
+          ],
+          "award_groups": [
+            [
+              [
+                416.57,
+                320.92
+              ],
+              [
+                416.57,
+                397.39
+              ],
+              [
+                416.57,
+                423.19
+              ]
+            ]
+          ]
+        },
+        "08.2": {
+          "page": 29,
+          "bounds": [
+            35.52,
+            261.65,
+            772.3,
+            422.5
+          ],
+          "references": [
+            "08.2"
+          ],
+          "award_groups": [
+            [
+              [
+                416.57,
+                262.36
+              ],
+              [
+                416.57,
+                291.3
+              ],
+              [
+                416.57,
+                319.14
+              ]
+            ],
+            [
+              [
+                416.57,
+                365.1
+              ],
+              [
+                416.57,
+                388.17
+              ],
+              [
+                416.57,
+                399.69
+              ]
+            ]
+          ]
+        }
+      },
+      "credit_from_examiner_report": {
+        "sha256": "3ebb9babdf05bdc550f49f7107caddb18a0aeaf687f4dad7fd457561ba79e43f",
+        "parts": {
+          "10.3": [
+            6,
+            [
+              54,
+              274,
+              549,
+              309
+            ]
+          ]
+        }
+      }
+    },
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.1.8.1"
+        ],
+        "preview": "Define enthalpy of lattice formation.",
+        "replace_context": []
+      },
+      "01.2": {
+        "topics": [
+          "3.1.8.1",
+          "3.1.4.3"
+        ],
+        "preview": "Calculate the lattice formation enthalpy using the supplied data.",
+        "replace_context": []
+      },
+      "01.3": {
+        "topics": [
+          "3.1.8.1"
+        ],
+        "preview": "Explain why the ionic model and experimental calculation differ.",
+        "prerequisites": [
+          "3.1.3.1",
+          "3.1.3.2"
+        ],
+        "replace_context": [],
+        "exclude_dependencies": [
+          "01.2"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.2.3.1",
+          "8.3"
+        ],
+        "preview": "Identify a reagent and the observation that indicates iodide ions.",
+        "replace_context": []
+      },
+      "02.1": {
+        "topics": [
+          "3.1.12.6",
+          "3.1.12.4"
+        ],
+        "preview": "Calculate the acid concentration in a buffer from its pH.",
+        "prerequisites": [
+          "3.1.12.2"
+        ],
+        "replace_context": []
+      },
+      "02.2": {
+        "topics": [
+          "3.1.12.6"
+        ],
+        "preview": "Calculate the buffer pH after strong base is added.",
+        "prerequisites": [
+          "3.1.12.4",
+          "3.1.12.2"
+        ],
+        "replace_context": [
+          [
+            4,
+            [
+              145,
+              105,
+              537,
+              211
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "02.1"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.1.12.3"
+        ],
+        "preview": "Identify the expression for the ionic product of water.",
+        "replace_context": []
+      },
+      "03.2": {
+        "topics": [
+          "3.1.12.3",
+          "3.1.12.2"
+        ],
+        "preview": "Calculate the pH of pure water at the given temperature.",
+        "exclude_dependencies": [
+          "03.1"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.1.12.3",
+          "3.1.12.1"
+        ],
+        "preview": "Explain why pure water remains neutral at the given temperature."
+      },
+      "03.4": {
+        "topics": [
+          "3.1.12.3",
+          "3.1.12.2"
+        ],
+        "preview": "Calculate the pH of the stated calcium hydroxide solution.",
+        "prerequisites": [
+          "3.2.2"
+        ],
+        "exclude_dependencies": [
+          "03.3"
+        ]
+      },
+      "03.5": {
+        "topics": [
+          "3.2.2",
+          "3.1.12.3"
+        ],
+        "preview": "Compare the pH of two saturated group 2 hydroxide solutions.",
+        "replace_context": []
+      },
+      "04.1": {
+        "topics": [
+          "3.1.1.2",
+          "3.1.2.1"
+        ],
+        "preview": "Calculate relative atomic mass from the isotope abundance data.",
+        "replace_context": [
+          [
+            8,
+            [
+              57,
+              62,
+              540,
+              194
+            ]
+          ]
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.1.1.2"
+        ],
+        "preview": "Write the ionisation equation and identify the first detected ion.",
+        "replace_context": [
+          [
+            8,
+            [
+              57,
+              62,
+              540,
+              194
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "3.1.2.2"
+        ],
+        "preview": "Calculate the mass of one titanium atom in kilograms.",
+        "prerequisites": [
+          "3.1.1.2"
+        ],
+        "replace_context": []
+      },
+      "04.4": {
+        "topics": [
+          "3.1.1.2"
+        ],
+        "preview": "Use the time-of-flight relationship to calculate an isotope’s flight time.",
+        "prerequisites": [
+          "3.1.2.2"
+        ],
+        "replace_context": [],
+        "exclude_dependencies": [
+          "04.3"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.1.8.2"
+        ],
+        "preview": "Calculate the Gibbs free-energy change at the stated temperature.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Write the equation for the reaction of phosphorus with oxygen.",
+        "prerequisites": [
+          "3.1.2.5"
+        ],
+        "replace_context": []
+      },
+      "06.2": {
+        "topics": [
+          "3.2.4",
+          "8.3"
+        ],
+        "preview": "Distinguish the two oxides with a test-tube reaction.",
+        "replace_context": [],
+        "required_previous_parts": [
+          "06.1"
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.2.4",
+          "3.1.3.4"
+        ],
+        "preview": "Identify the crystal structures of the two oxides.",
+        "replace_context": []
+      },
+      "06.4": {
+        "topics": [
+          "3.2.4",
+          "3.1.3.4"
+        ],
+        "preview": "Explain the difference in melting points of the two oxides.",
+        "prerequisites": [
+          "3.1.3.7"
+        ],
+        "replace_context": []
+      },
+      "06.5": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Write the equation for the reaction of the stated oxide with alkali.",
+        "prerequisites": [
+          "3.1.2.5"
+        ],
+        "replace_context": []
+      },
+      "06.6": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Write the equation for the stated oxide–acid reaction.",
+        "prerequisites": [
+          "3.1.2.5"
+        ],
+        "replace_context": []
+      },
+      "06.7": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Draw the displayed formula of the acid formed from sulfur dioxide and water.",
+        "prerequisites": [
+          "3.1.3.2"
+        ],
+        "replace_context": []
+      },
+      "07.1": {
+        "topics": [
+          "3.1.3.2"
+        ],
+        "preview": "Identify the bond between oxygen and hydrogen in the stated compound."
+      },
+      "07.2": {
+        "topics": [
+          "3.2.5.2"
+        ],
+        "preview": "Explain why the chloride ions are not ligands in this compound.",
+        "prerequisites": [
+          "3.1.3.2"
+        ]
+      },
+      "07.3": {
+        "topics": [
+          "3.2.5.2",
+          "3.2.5.4"
+        ],
+        "preview": "Write the substitution equation and identify the colour of the product."
+      },
+      "07.4": {
+        "topics": [
+          "3.2.6"
+        ],
+        "preview": "Identify the solid formed by adding carbonate to solution A."
+      },
+      "07.5": {
+        "topics": [
+          "3.2.5.2",
+          "3.2.5.4"
+        ],
+        "preview": "Identify reagent D and write the ionic equation for the colour change."
+      },
+      "07.6": {
+        "topics": [
+          "3.2.5.4",
+          "3.1.1.3"
+        ],
+        "preview": "Use electron configuration to explain the limitation of colorimetry.",
+        "replace_context": []
+      },
+      "08.1": {
+        "topics": [
+          "3.2.6",
+          "8.3"
+        ],
+        "preview": "Distinguish the two potassium salts with a single test-tube reaction.",
+        "replace_context": []
+      },
+      "08.2": {
+        "topics": [
+          "3.2.6",
+          "8.3"
+        ],
+        "preview": "Distinguish the two chloride solutions with a single test-tube reaction.",
+        "replace_context": []
+      },
+      "09.1": {
+        "topics": [
+          "3.1.6.1",
+          "8.3"
+        ],
+        "preview": "Use the graph and industrial considerations to choose operating conditions."
+      },
+      "09.2": {
+        "topics": [
+          "3.1.10"
+        ],
+        "preview": "Calculate the remaining amounts of reactants at equilibrium.",
+        "prerequisites": [
+          "3.1.2.5"
+        ],
+        "replace_context": []
+      },
+      "09.3": {
+        "topics": [
+          "3.1.10"
+        ],
+        "preview": "Calculate the equilibrium constant from the mixture data.",
+        "replace_context": [
+          [
+            19,
+            [
+              145,
+              62,
+              540,
+              111
+            ]
+          ]
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.1.7"
+        ],
+        "preview": "Deduce the two oxidation states of nitrogen."
+      },
+      "10.2": {
+        "topics": [
+          "3.1.11.1"
+        ],
+        "preview": "Use the table to identify the weakest reducing agent.",
+        "prerequisites": [
+          "3.1.7"
+        ]
+      },
+      "10.3": {
+        "topics": [
+          "3.1.11.1"
+        ],
+        "preview": "AQA awarded both marks automatically after a printing error.",
+        "replace_context": []
+      },
+      "10.4": {
+        "topics": [
+          "3.1.11.1",
+          "3.1.7"
+        ],
+        "preview": "Use electrode potentials to identify an oxidising acid and calculate the cell emf."
+      },
+      "11.1": {
+        "topics": [
+          "3.1.2.5",
+          "3.1.7",
+          "8.3"
+        ],
+        "preview": "Combine the two titration results to calculate the mass percentage.",
+        "replace_context": []
+      },
+      "11.2": {
+        "topics": [
+          "3.2.5.2"
+        ],
+        "preview": "Write the ligand substitution equation and explain its small enthalpy change.",
+        "prerequisites": [
+          "3.1.4.4"
+        ],
+        "replace_context": []
+      },
+      "11.3": {
+        "topics": [
+          "3.2.5.3"
+        ],
+        "preview": "Draw the complex and identify its bond angle and isomerism.",
+        "prerequisites": [
+          "3.2.5.2"
+        ],
+        "replace_context": [
+          [
+            25,
+            [
+              145,
+              62,
+              540,
+              98
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "11.2"
+        ]
+      },
+      "11.4": {
+        "topics": [
+          "3.2.5.2"
+        ],
+        "preview": "Explain why normal consumption of the stated foods does not cause poisoning.",
+        "replace_context": []
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "3ebb9babdf05bdc550f49f7107caddb18a0aeaf687f4dad7fd457561ba79e43f",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "01.2": [
+          3
+        ],
+        "01.3": [
+          3
+        ],
+        "01.4": [
+          3
+        ],
+        "02.1": [
+          3
+        ],
+        "02.2": [
+          3
+        ],
+        "03.1": [
+          3
+        ],
+        "03.2": [
+          3
+        ],
+        "03.3": [
+          4
+        ],
+        "03.4": [
+          4
+        ],
+        "03.5": [
+          4
+        ],
+        "04.1": [
+          4
+        ],
+        "04.2": [
+          4
+        ],
+        "04.3": [
+          4
+        ],
+        "04.4": [
+          4
+        ],
+        "05.1": [
+          4
+        ],
+        "06.1": [
+          4
+        ],
+        "06.2": [
+          4
+        ],
+        "06.3": [
+          4
+        ],
+        "06.4": [
+          4
+        ],
+        "06.5": [
+          4
+        ],
+        "06.6": [
+          5
+        ],
+        "06.7": [
+          5
+        ],
+        "07.1": [
+          5
+        ],
+        "07.2": [
+          5
+        ],
+        "07.3": [
+          5
+        ],
+        "07.4": [
+          5
+        ],
+        "07.5": [
+          5
+        ],
+        "07.6": [
+          5
+        ],
+        "08.1": [
+          5
+        ],
+        "08.2": [
+          5
+        ],
+        "09.1": [
+          5
+        ],
+        "09.2": [
+          5
+        ],
+        "09.3": [
+          6
+        ],
+        "10.1": [
+          6
+        ],
+        "10.2": [
+          6
+        ],
+        "10.3": [
+          6
+        ],
+        "10.4": [
+          6
+        ],
+        "11.1": [
+          6
+        ],
+        "11.2": [
+          6
+        ],
+        "11.3": [
+          6
+        ],
+        "11.4": [
+          6
+        ]
+      }
+    }
+  },
+  "AQA_7405_2017_JUNE_02": {
+    "question_sha256": "5e4573922df9afc7aab4172d4a00b4ddd7fd9ff27d074a87f7d597de011ad458",
+    "scheme_sha256": "51a2da0f760ae54088c029ede2a621c042743685cf08e3d251bb6cb4b7afcd40",
+    "scheme_layout": {
+      "reviewed_rows": {
+        "06.4": {
+          "page": 22,
+          "bounds": [
+            35.52,
+            184.01,
+            765.22,
+            454.06
+          ],
+          "references": [
+            "06.4"
+          ],
+          "award_groups": [
+            [
+              [
+                425.45,
+                187.48
+              ],
+              [
+                421.37,
+                308.1
+              ],
+              [
+                459.05,
+                259.22
+              ],
+              [
+                459.05,
+                322.6
+              ],
+              [
+                425.45,
+                319.5
+              ],
+              [
+                425.45,
+                440.01
+              ]
+            ]
+          ]
+        },
+        "07.1": {
+          "page": 23,
+          "bounds": [
+            35.52,
+            114.38,
+            758.26,
+            535.68
+          ],
+          "references": [
+            "07.1"
+          ],
+          "award_groups": [
+            [
+              [
+                100.34,
+                159.86
+              ]
+            ]
+          ]
+        },
+        "10.4": {
+          "page": 29,
+          "bounds": [
+            35.52,
+            324.19,
+            758.26,
+            496.54
+          ],
+          "references": [
+            "10.4"
+          ],
+          "award_groups": [
+            [
+              [
+                424.73,
+                324.88
+              ],
+              [
+                424.73,
+                350.2
+              ],
+              [
+                424.73,
+                476.71
+              ]
+            ],
+            [
+              [
+                424.73,
+                426.07
+              ],
+              [
+                424.73,
+                451.39
+              ],
+              [
+                424.73,
+                476.71
+              ]
+            ]
+          ]
+        },
+        "10.5": {
+          "page": 30,
+          "bounds": [
+            35.52,
+            126.98,
+            758.26,
+            304.63
+          ],
+          "references": [
+            "10.5"
+          ],
+          "award_groups": [
+            [
+              [
+                424.73,
+                127.67
+              ],
+              [
+                424.73,
+                140.39
+              ],
+              [
+                424.73,
+                279.52
+              ]
+            ],
+            [
+              [
+                424.73,
+                191.06
+              ],
+              [
+                424.73,
+                203.66
+              ],
+              [
+                424.73,
+                279.52
+              ]
+            ],
+            [
+              [
+                424.73,
+                241.58
+              ],
+              [
+                424.73,
+                254.3
+              ],
+              [
+                424.73,
+                279.52
+              ]
+            ]
+          ]
+        },
+        "10.7": {
+          "page": 31,
+          "bounds": [
+            35.52,
+            114.38,
+            758.26,
+            342.67
+          ],
+          "references": [
+            "10.7"
+          ],
+          "award_groups": [
+            [
+              [
+                424.73,
+                115.07
+              ],
+              [
+                424.73,
+                178.34
+              ],
+              [
+                424.73,
+                203.66
+              ]
+            ],
+            [
+              [
+                424.73,
+                115.07
+              ],
+              [
+                424.73,
+                241.58
+              ],
+              [
+                424.73,
+                266.9
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.3.3.1",
+          "3.3.1.1"
+        ],
+        "preview": "Use the reaction map to draw compound J."
+      },
+      "01.2": {
+        "topics": [
+          "3.3.11.1",
+          "3.3.3.1"
+        ],
+        "preview": "Identify the mechanism and selectivity condition for Reaction 2."
+      },
+      "01.3": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Calculate the product mass from the stated percentage yield.",
+        "prerequisites": [
+          "3.3.11.1"
+        ],
+        "replace_context": [],
+        "exclude_dependencies": [
+          "01.2"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.3.11.1",
+          "3.3.1.1"
+        ],
+        "preview": "Draw the structure and classify the functional group of the alternative product."
+      },
+      "01.5": {
+        "topics": [
+          "3.3.3.2"
+        ],
+        "preview": "Identify the reagents and conditions for Reaction 3.",
+        "replace_context": [
+          [
+            2,
+            [
+              59,
+              101,
+              540,
+              273
+            ]
+          ]
+        ]
+      },
+      "01.6": {
+        "topics": [
+          "3.3.3.2",
+          "3.3.1.2"
+        ],
+        "preview": "Identify and outline the mechanism for Reaction 3."
+      },
+      "02.1": {
+        "topics": [
+          "3.1.9.2",
+          "8.3"
+        ],
+        "preview": "Draw a tangent at the start of the reaction.",
+        "replace_context": [
+          [
+            4,
+            [
+              64,
+              62,
+              540,
+              567
+            ]
+          ]
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.1.9.2",
+          "8.3"
+        ],
+        "preview": "Use the tangent to determine the initial rate.",
+        "replace_context": [
+          [
+            4,
+            [
+              64,
+              62,
+              540,
+              567
+            ]
+          ]
+        ],
+        "required_previous_parts": [
+          "02.1"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.1.9.1"
+        ],
+        "preview": "Use the rate equation to find the changed initial concentration.",
+        "replace_context": [
+          [
+            4,
+            [
+              64,
+              62,
+              540,
+              104
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.1.9.1"
+        ],
+        "preview": "Calculate the rate constant and give its units."
+      },
+      "03.2": {
+        "topics": [
+          "3.1.9.2"
+        ],
+        "preview": "Use the supplied relationship to calculate activation energy.",
+        "prerequisites": [
+          "3.1.9.1"
+        ],
+        "replace_context": []
+      },
+      "04.1": {
+        "topics": [
+          "3.3.1.1"
+        ],
+        "preview": "Name the compound shown.",
+        "prerequisites": [
+          "3.3.8"
+        ],
+        "replace_context": []
+      },
+      "04.2": {
+        "topics": [
+          "3.3.7"
+        ],
+        "preview": "Explain how the two stereoisomers could be distinguished.",
+        "replace_context": []
+      },
+      "04.3": {
+        "topics": [
+          "3.3.7",
+          "3.3.8"
+        ],
+        "preview": "Explain why this reaction produces a racemic mixture."
+      },
+      "04.4": {
+        "topics": [
+          "3.3.8",
+          "3.3.7"
+        ],
+        "preview": "Draw the product and explain why it has no optical stereoisomers.",
+        "replace_context": []
+      },
+      "05.1": {
+        "topics": [
+          "3.3.9.1"
+        ],
+        "preview": "Draw the structural formula of the diester."
+      },
+      "05.2": {
+        "topics": [
+          "3.1.6.2"
+        ],
+        "preview": "Complete the equilibrium amounts in Table 1.",
+        "prerequisites": [
+          "3.1.2.5"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.1.6.2"
+        ],
+        "preview": "Write the equilibrium expression and explain why volume cancels."
+      },
+      "05.4": {
+        "topics": [
+          "3.1.6.2"
+        ],
+        "preview": "Calculate the amount of ethanoic acid in the second equilibrium mixture.",
+        "prerequisites": [
+          "3.1.2.5"
+        ],
+        "exclude_dependencies": [
+          "05.2"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.3.13.1"
+        ],
+        "preview": "Draw the zwitterion of phenylalanine."
+      },
+      "06.2": {
+        "topics": [
+          "3.3.13.1"
+        ],
+        "preview": "Draw the predominant form of serine at high pH."
+      },
+      "06.3": {
+        "topics": [
+          "3.3.13.1",
+          "3.3.13.2"
+        ],
+        "preview": "Draw both possible dipeptides with their amide links shown."
+      },
+      "06.4": {
+        "topics": [
+          "3.3.9.2",
+          "3.3.11.3"
+        ],
+        "preview": "Identify the mechanism and name the product of the stated acylation.",
+        "prerequisites": [
+          "3.3.1.1"
+        ],
+        "replace_context": []
+      },
+      "07.1": {
+        "topics": [
+          "3.3.6.1",
+          "8.3"
+        ],
+        "preview": "Design a sequence of tests to distinguish the four pictured compounds.",
+        "prerequisites": [
+          "3.3.5.2",
+          "3.3.8",
+          "3.3.9.1"
+        ],
+        "additional_scheme_regions": [
+          [
+            24,
+            [
+              49,
+              136,
+              704,
+              534
+            ]
+          ]
+        ]
+      },
+      "08.1": {
+        "topics": [
+          "3.3.10.2"
+        ],
+        "preview": "Write the equation that identifies the electrophile in the stated reaction.",
+        "replace_context": []
+      },
+      "08.2": {
+        "topics": [
+          "3.3.10.2"
+        ],
+        "preview": "Identify and outline the stated substitution mechanism.",
+        "replace_context": [],
+        "required_previous_parts": [
+          "08.1"
+        ]
+      },
+      "08.3": {
+        "topics": [
+          "3.3.16",
+          "8.3"
+        ],
+        "preview": "Use the chromatogram to determine the Rf value.",
+        "replace_context": []
+      },
+      "08.4": {
+        "topics": [
+          "3.3.16"
+        ],
+        "preview": "State what affects a spot’s travel distance.",
+        "replace_context": []
+      },
+      "08.5": {
+        "topics": [
+          "8.3",
+          "3.3.16"
+        ],
+        "preview": "Identify an appropriate practical precaution for developing the plate.",
+        "replace_context": []
+      },
+      "08.6": {
+        "topics": [
+          "3.3.16"
+        ],
+        "preview": "Explain what the different Rf values indicate about the isomers.",
+        "prerequisites": [
+          "3.1.3.7"
+        ],
+        "replace_context": [
+          [
+            16,
+            [
+              146,
+              94,
+              540,
+              225
+            ]
+          ]
+        ]
+      },
+      "08.7": {
+        "topics": [
+          "3.3.16"
+        ],
+        "preview": "Evaluate the predicted effect of changing the solvent.",
+        "prerequisites": [
+          "3.1.3.7"
+        ],
+        "replace_context": [
+          [
+            16,
+            [
+              146,
+              94,
+              540,
+              225
+            ]
+          ]
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "3.3.13.4"
+        ],
+        "preview": "Identify the groups attached to the labelled positions in DNA."
+      },
+      "09.2": {
+        "topics": [
+          "3.3.13.4"
+        ],
+        "preview": "Complete the diagram of base pairing and hydrogen bonding.",
+        "prerequisites": [
+          "3.1.3.7"
+        ],
+        "additional_question_regions": [
+          [
+            19,
+            [
+              84,
+              549,
+              279,
+              659
+            ]
+          ]
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.3.1.1"
+        ],
+        "preview": "Give the full IUPAC name of isomer P."
+      },
+      "10.2": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Write the combustion equation and calculate the mass of isomer P.",
+        "prerequisites": [
+          "3.1.2.3"
+        ]
+      },
+      "10.3": {
+        "topics": [
+          "3.3.6.3",
+          "3.3.15"
+        ],
+        "preview": "Identify a cyclic isomer from infrared and carbon NMR evidence.",
+        "prerequisites": [
+          "3.3.1.1"
+        ],
+        "replace_context": []
+      },
+      "10.4": {
+        "topics": [
+          "3.3.15"
+        ],
+        "preview": "Distinguish two isomers using their carbon NMR spectra.",
+        "replace_context": []
+      },
+      "10.5": {
+        "topics": [
+          "3.3.15"
+        ],
+        "preview": "Compare splitting patterns and count proton NMR signals.",
+        "replace_context": [
+          [
+            22,
+            [
+              133,
+              62,
+              505,
+              233
+            ]
+          ]
+        ]
+      },
+      "10.6": {
+        "topics": [
+          "3.3.9.1",
+          "3.3.12.1"
+        ],
+        "preview": "Draw a cyclic product and a polyester repeat unit.",
+        "replace_context": []
+      },
+      "10.7": {
+        "topics": [
+          "3.3.4.3",
+          "3.3.12.2"
+        ],
+        "preview": "Draw the repeat unit and explain the difference in hydrolysis behaviour.",
+        "prerequisites": [
+          "3.3.12.1",
+          "3.3.9.1"
+        ],
+        "replace_context": []
+      },
+      "11.1": {
+        "topics": [
+          "3.3.11.2"
+        ],
+        "preview": "Explain and rank the base strengths of the three pictured amines.",
+        "prerequisites": [
+          "3.3.10.1"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              65,
+              62,
+              540,
+              184
+            ]
+          ]
+        ]
+      },
+      "11.2": {
+        "topics": [
+          "3.3.14",
+          "3.3.11.1"
+        ],
+        "preview": "Complete the three-step synthesis of amine F.",
+        "prerequisites": [
+          "3.3.3.1"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              65,
+              62,
+              540,
+              184
+            ]
+          ]
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "a620e3ec24d56a263011bf574f3a2abf9d9fa416803ad63f3618871bcddad7b2",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "01.2": [
+          3
+        ],
+        "01.3": [
+          3
+        ],
+        "01.4": [
+          3
+        ],
+        "01.5": [
+          3
+        ],
+        "01.6": [
+          3
+        ],
+        "02.1": [
+          3
+        ],
+        "02.2": [
+          3
+        ],
+        "02.3": [
+          3
+        ],
+        "03.1": [
+          3
+        ],
+        "03.2": [
+          3
+        ],
+        "04.1": [
+          4
+        ],
+        "04.2": [
+          4
+        ],
+        "04.3": [
+          4
+        ],
+        "04.4": [
+          4
+        ],
+        "05.1": [
+          4
+        ],
+        "05.2": [
+          4
+        ],
+        "05.3": [
+          4
+        ],
+        "05.4": [
+          4
+        ],
+        "06.1": [
+          4
+        ],
+        "06.2": [
+          4
+        ],
+        "06.3": [
+          4
+        ],
+        "06.4": [
+          4
+        ],
+        "07.1": [
+          4,
+          5
+        ],
+        "08.1": [
+          5
+        ],
+        "08.2": [
+          5
+        ],
+        "08.3": [
+          5
+        ],
+        "08.4": [
+          5
+        ],
+        "08.5": [
+          5
+        ],
+        "08.6": [
+          5
+        ],
+        "08.7": [
+          5
+        ],
+        "09.1": [
+          5
+        ],
+        "09.2": [
+          5
+        ],
+        "10.1": [
+          5
+        ],
+        "10.2": [
+          5
+        ],
+        "10.3": [
+          6
+        ],
+        "10.4": [
+          6
+        ],
+        "10.5": [
+          6
+        ],
+        "10.6": [
+          6
+        ],
+        "10.7": [
+          6
+        ],
+        "11.1": [
+          6
+        ],
+        "11.2": [
+          6
+        ]
+      }
+    }
+  },
+  "AQA_7405_2017_JUNE_03": {
+    "question_sha256": "a089e9382014447a9449e3aab46df9c9230a5b28d6e317f4ab70715d5c1901c0",
+    "scheme_sha256": "033409c7e1ea18693bb8819473532dc478ed81671be0f4b802d8d05c104c42f8",
+    "scheme_layout": {
+      "reviewed_rows": {
+        "01.3": {
+          "page": 11,
+          "bounds": [
+            51.54,
+            56.7,
+            792.18,
+            527.28
+          ],
+          "references": [
+            "01.3"
+          ],
+          "award_groups": [
+            [
+              [
+                125.78,
+                123.34
+              ]
+            ]
+          ]
+        },
+        "01.4": {
+          "page": 12,
+          "bounds": [
+            51.54,
+            87.74,
+            792.18,
+            365.32
+          ],
+          "references": [
+            "01.4"
+          ],
+          "award_groups": [
+            [
+              [
+                472.3,
+                173.38
+              ],
+              [
+                472.3,
+                273.18
+              ],
+              [
+                466.06,
+                333.12
+              ]
+            ]
+          ]
+        },
+        "03.2": {
+          "page": 15,
+          "bounds": [
+            51.54,
+            140.72,
+            790.44,
+            388.24
+          ],
+          "references": [
+            "03.2"
+          ],
+          "award_groups": [
+            [
+              [
+                454.18,
+                167.86
+              ],
+              [
+                454.18,
+                193.84
+              ]
+            ],
+            [
+              [
+                454.18,
+                258.84
+              ],
+              [
+                454.18,
+                284.88
+              ]
+            ],
+            [
+              [
+                454.18,
+                336.84
+              ],
+              [
+                454.18,
+                362.88
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.1.4.2"
+        ],
+        "preview": "Explain why the stated enthalpy change cannot be measured directly."
+      },
+      "01.2": {
+        "topics": [
+          "3.1.4.3"
+        ],
+        "preview": "Calculate the enthalpy change using the two solution enthalpies.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.1.4.2",
+          "8.3"
+        ],
+        "preview": "Plan a calorimetry experiment and explain how to process the results.",
+        "prerequisites": [
+          "3.1.4.1"
+        ],
+        "replace_context": []
+      },
+      "01.4": {
+        "topics": [
+          "3.1.8.2",
+          "8.3"
+        ],
+        "preview": "Plot free energy against temperature and use the gradient to calculate entropy change.",
+        "replace_context": [],
+        "additional_question_regions": [
+          [
+            5,
+            [
+              58,
+              70,
+              538,
+              770
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.3.4.2",
+          "3.3.1.2"
+        ],
+        "preview": "Name the mechanism of the stated addition reaction.",
+        "replace_context": []
+      },
+      "02.2": {
+        "topics": [
+          "3.3.4.2"
+        ],
+        "preview": "Outline the mechanism that gives the major product.",
+        "replace_context": []
+      },
+      "02.3": {
+        "topics": [
+          "3.3.4.2"
+        ],
+        "preview": "Draw the minor product of the addition reaction.",
+        "replace_context": []
+      },
+      "02.4": {
+        "topics": [
+          "3.3.4.2"
+        ],
+        "preview": "Explain the relative formation of the two products.",
+        "replace_context": []
+      },
+      "02.5": {
+        "topics": [
+          "3.3.5.3",
+          "3.3.1.3",
+          "3.3.1.1"
+        ],
+        "preview": "Draw and name the three alkene isomers from the stated elimination.",
+        "replace_context": []
+      },
+      "02.6": {
+        "topics": [
+          "3.3.5.3",
+          "8.3"
+        ],
+        "preview": "Identify the by-product, the acid’s role and a separation method.",
+        "prerequisites": [
+          "3.3.1.1"
+        ],
+        "replace_context": []
+      },
+      "02.7": {
+        "topics": [
+          "3.2.3.1"
+        ],
+        "preview": "Predict the observation and identify the acid’s role.",
+        "prerequisites": [
+          "3.1.12.1"
+        ],
+        "replace_context": []
+      },
+      "02.8": {
+        "topics": [
+          "3.2.3.1"
+        ],
+        "preview": "Identify the products responsible for the observations.",
+        "prerequisites": [
+          "3.1.7"
+        ],
+        "replace_context": []
+      },
+      "03.1": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain the role of anti-bumping granules."
+      },
+      "03.2": {
+        "topics": [
+          "3.1.2.5",
+          "3.3.9.1"
+        ],
+        "preview": "Calculate whether the alkali is in excess."
+      },
+      "03.3": {
+        "topics": [
+          "3.3.9.1",
+          "8.3"
+        ],
+        "preview": "Explain why the hydrolysis uses excess alkali."
+      },
+      "03.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain the use of an electric heater."
+      },
+      "03.5": {
+        "topics": [
+          "8.3",
+          "3.3.9.1"
+        ],
+        "preview": "Explain the purpose of reflux."
+      },
+      "03.6": {
+        "topics": [
+          "3.3.9.1"
+        ],
+        "preview": "Write the equation for acidifying sodium benzoate.",
+        "prerequisites": [
+          "3.1.12.1"
+        ],
+        "replace_context": []
+      },
+      "03.7": {
+        "topics": [
+          "3.1.3.7",
+          "3.1.3.1"
+        ],
+        "preview": "Explain the difference in water solubility of the salt and acid.",
+        "prerequisites": [
+          "3.3.9.1"
+        ],
+        "replace_context": []
+      },
+      "03.8": {
+        "topics": [
+          "8.3",
+          "3.3.14"
+        ],
+        "preview": "Describe how to purify the isolated solid.",
+        "replace_context": []
+      },
+      "03.9": {
+        "topics": [
+          "3.1.2.5",
+          "8.3"
+        ],
+        "preview": "Calculate percentage yield and account for product loss.",
+        "replace_context": []
+      },
+      "04.1": {
+        "topics": [
+          "3.1.12.5"
+        ],
+        "preview": "Use the titration curve to select an indicator pH range."
+      },
+      "04.2": {
+        "topics": [
+          "3.1.12.4"
+        ],
+        "preview": "Write the acid dissociation expression.",
+        "replace_context": []
+      },
+      "04.3": {
+        "topics": [
+          "3.1.12.5"
+        ],
+        "preview": "Calculate the original concentration of the acid.",
+        "prerequisites": [
+          "3.1.2.5"
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.1.12.4"
+        ],
+        "preview": "Calculate the pH before adding alkali.",
+        "prerequisites": [
+          "3.1.12.2"
+        ],
+        "replace_context": [
+          [
+            13,
+            [
+              109,
+              180,
+              540,
+              207
+            ]
+          ]
+        ]
+      },
+      "04.5": {
+        "topics": [
+          "3.1.12.6"
+        ],
+        "preview": "Calculate the pH at half-equivalence.",
+        "prerequisites": [
+          "3.1.12.4"
+        ],
+        "replace_context": [
+          [
+            13,
+            [
+              109,
+              180,
+              540,
+              207
+            ]
+          ]
+        ]
+      },
+      "04.6": {
+        "topics": [
+          "3.1.12.5",
+          "8.3"
+        ],
+        "preview": "Plot the calculated points and complete the titration curve.",
+        "prerequisites": [
+          "3.1.12.6"
+        ],
+        "required_previous_parts": [
+          "04.4",
+          "04.5"
+        ],
+        "replace_context": [
+          [
+            13,
+            [
+              76,
+              209,
+              502,
+              582
+            ]
+          ]
+        ]
+      },
+      "05": {
+        "topics": [
+          "3.1.3.7"
+        ],
+        "preview": "Compare the boiling points of the four compounds."
+      },
+      "06": {
+        "topics": [
+          "3.2.1.2"
+        ],
+        "preview": "Order the stated Period 3 elements by melting point.",
+        "prerequisites": [
+          "3.1.3.4"
+        ]
+      },
+      "07": {
+        "topics": [
+          "3.2.5.1",
+          "3.2.5.2"
+        ],
+        "preview": "Identify the invalid statement about transition metal complexes."
+      },
+      "08": {
+        "topics": [
+          "3.3.2.2"
+        ],
+        "preview": "Match a cracking process with its conditions and products."
+      },
+      "09": {
+        "topics": [
+          "3.1.12.4"
+        ],
+        "preview": "Calculate hydrogen ion concentration from an acid dissociation constant."
+      },
+      "10": {
+        "topics": [
+          "3.1.12.3"
+        ],
+        "preview": "Calculate pH for a strong alkali.",
+        "prerequisites": [
+          "3.1.12.2"
+        ]
+      },
+      "11": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Calculate the carbon formed in the stated combustion reaction.",
+        "prerequisites": [
+          "3.3.2.3"
+        ]
+      },
+      "12": {
+        "topics": [
+          "3.3.6.3"
+        ],
+        "preview": "Identify the compound from its infrared spectrum."
+      },
+      "13": {
+        "topics": [
+          "3.3.7",
+          "3.3.8"
+        ],
+        "preview": "Identify the reaction that cannot produce a racemic mixture."
+      },
+      "14": {
+        "topics": [
+          "3.3.3.1"
+        ],
+        "preview": "Identify the substitution step in the reaction sequence.",
+        "prerequisites": [
+          "3.3.14"
+        ]
+      },
+      "15": {
+        "topics": [
+          "3.2.5.3",
+          "3.3.13.5"
+        ],
+        "preview": "Identify the stereoisomer of the complex shown."
+      },
+      "16": {
+        "topics": [
+          "3.1.5.2"
+        ],
+        "preview": "Find the most probable energy at the higher temperature."
+      },
+      "17": {
+        "topics": [
+          "3.2.5.5",
+          "3.2.5.6"
+        ],
+        "preview": "Identify the step in which vanadium is oxidised.",
+        "prerequisites": [
+          "3.1.7"
+        ]
+      },
+      "18": {
+        "topics": [
+          "3.3.4.3"
+        ],
+        "preview": "Infer the monomer pair from the polymer structure."
+      },
+      "19": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Calculate the mass needed for the stated reaction."
+      },
+      "20": {
+        "topics": [
+          "3.1.6.1",
+          "3.1.10"
+        ],
+        "preview": "Predict what increases as the equilibrium mixture cools."
+      },
+      "21": {
+        "topics": [
+          "3.3.1.2"
+        ],
+        "preview": "Identify the invalid curly arrow for the reaction shown.",
+        "prerequisites": [
+          "3.3.8",
+          "3.1.12.1"
+        ]
+      },
+      "22": {
+        "topics": [
+          "3.1.12.6",
+          "3.1.12.5"
+        ],
+        "preview": "Identify where the titration mixture acts as a buffer."
+      },
+      "23": {
+        "topics": [
+          "3.3.8"
+        ],
+        "preview": "Identify the alcohol that cannot form by reducing an aldehyde or ketone.",
+        "prerequisites": [
+          "3.3.5.2"
+        ]
+      },
+      "24": {
+        "topics": [
+          "3.3.1.3"
+        ],
+        "preview": "Identify the molecule that shows no stereoisomerism.",
+        "prerequisites": [
+          "3.3.7"
+        ]
+      },
+      "25": {
+        "topics": [
+          "3.3.12.1"
+        ],
+        "preview": "Identify the compound that can polymerise on its own.",
+        "prerequisites": [
+          "3.3.9.2"
+        ]
+      },
+      "26": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Calculate the chloride ion concentration in the solution."
+      },
+      "27": {
+        "topics": [
+          "3.1.9.1",
+          "3.1.12.2"
+        ],
+        "preview": "Use pH and the rate equation to compare the two rates."
+      },
+      "28": {
+        "topics": [
+          "3.1.2.3",
+          "3.1.10"
+        ],
+        "preview": "Calculate the mole fraction of a gas in the mixture."
+      },
+      "29": {
+        "topics": [
+          "3.3.15"
+        ],
+        "preview": "Count the carbon environments in the structure shown."
+      },
+      "30": {
+        "topics": [
+          "3.1.2.5",
+          "8.3"
+        ],
+        "preview": "Calculate the volume of water needed for the stated dilution."
+      },
+      "31": {
+        "topics": [
+          "3.2.5.4"
+        ],
+        "preview": "Infer the ion’s identity from its absorption of visible light."
+      },
+      "32": {
+        "topics": [
+          "3.1.8.2"
+        ],
+        "preview": "Use enthalpy and entropy signs to predict feasibility."
+      },
+      "33": {
+        "topics": [
+          "3.1.2.5"
+        ],
+        "preview": "Calculate the product mass from the given yield.",
+        "prerequisites": [
+          "3.3.10.2"
+        ]
+      },
+      "34": {
+        "topics": [
+          "3.1.2.3"
+        ],
+        "preview": "Calculate the final pressure of the gas mixture."
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "679cbf3bb1ee6817bc81966c1cc28a41c24532302049e25b64a4be888d839a7e",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "01.2": [
+          4
+        ],
+        "01.3": [
+          4
+        ],
+        "01.4": [
+          4
+        ],
+        "02.1": [
+          4
+        ],
+        "02.2": [
+          4
+        ],
+        "02.3": [
+          4
+        ],
+        "02.4": [
+          5
+        ],
+        "02.5": [
+          5
+        ],
+        "02.6": [
+          5
+        ],
+        "02.7": [
+          5
+        ],
+        "02.8": [
+          5
+        ],
+        "03.1": [
+          5
+        ],
+        "03.2": [
+          5
+        ],
+        "03.3": [
+          5
+        ],
+        "03.4": [
+          5
+        ],
+        "03.5": [
+          5
+        ],
+        "03.6": [
+          6
+        ],
+        "03.7": [
+          6
+        ],
+        "03.8": [
+          6
+        ],
+        "03.9": [
+          6
+        ],
+        "04.1": [
+          6
+        ],
+        "04.2": [
+          6
+        ],
+        "04.3": [
+          6
+        ],
+        "04.4": [
+          6
+        ],
+        "04.5": [
+          7
+        ],
+        "04.6": [
+          7
+        ]
+      }
+    }
   }
 }

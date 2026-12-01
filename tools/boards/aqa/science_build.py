@@ -7,6 +7,7 @@ subject, pack and report indexes are maintained independently of this importer.
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from hashlib import sha1, sha256
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ import fitz
 
 from . import science_layout, science_schemes
 from .science_render import render
-from .science_reports import report_sections
+from .science_reports import credits_from_report, report_sections
 from .science_spec import spec_tree
 from ..common.packs import ROOT, write_json, write_pack
 
@@ -170,7 +171,9 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
         return f'assets/{slug}/{pid}/{name}'
 
     records = []
-    with fitz.open(source['local_path']) as qdoc, fitz.open(scheme['local_path']) as mdoc:
+    from_report = any(row.get('document_kind') == 'examiner_report' for row in schemes.values())
+    report_doc = fitz.open(documents['examiner_report']['local_path']) if from_report else nullcontext()
+    with fitz.open(source['local_path']) as qdoc, fitz.open(scheme['local_path']) as mdoc, report_doc as rdoc:
         for unit in units:
             label, marks = unit['label'], unit['marks']
             primary = tags[label]['topics']
@@ -181,6 +184,9 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
             name = f'Q{label.replace(".", "_")}'
             mark_row = schemes[label]
             automatic_credit = mark_row.get('automatic_credit', False)
+            mark_kind = mark_row.get('document_kind', 'mark_scheme')
+            mark_source = documents[mark_kind]
+            mark_doc = rdoc if mark_kind == 'examiner_report' else mdoc
             eligible = evidence_reviewed and not unit['removed'] and not tags[label].get('review_blocker')
             ctx = {'full_question_pdf_url':source['url']+f"#page={unit['page']}",
                    'full_scheme_pdf_url':scheme['url'], 'official_scheme_required':True}
@@ -196,8 +202,9 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                 ctx['required_stimulus_unavailable'] = reason
             provenance = {'review_status':'model_reviewed' if eligible else 'source_aligned', 'qualification_code':config['spec_code'],
                           'question_source_url':source['url']+f"#page={unit['page']}",
-                          'scheme_source_url':scheme['url']+f"#page={mark_row['regions'][0]['page']}",
-                          'question_source_sha256':source['sha256'], 'scheme_source_sha256':scheme['sha256'],
+                          'scheme_source_url':mark_source['url']+f"#page={mark_row['regions'][0]['page']}",
+                          'question_source_sha256':source['sha256'], 'scheme_source_sha256':mark_source['sha256'],
+                          **({'scheme_document_kind':mark_kind} if mark_kind != 'mark_scheme' else {}),
                           'extraction_version':science_layout.VERSION, 'source_regions':unit['regions'],
                           'scheme_regions':mark_row['regions'], 'context_regions':unit['context_regions'],
                           'part_scheme_check':'printed_label_and_tariff_reconciled',
@@ -228,7 +235,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                                            f'<p>AQA awarded all {marks} marks for this question. Record full credit.</p>'
                                            if automatic_credit else ''), 'mark_scheme_html':'',
                                        'question_image_url':crop(qdoc,unit['regions'],f'{name}.webp'),
-                                       'mark_scheme_image_url':crop(mdoc,mark_row['regions'],f'{name}_scheme.webp')}})
+                                       'mark_scheme_image_url':crop(mark_doc,mark_row['regions'],f'{name}_scheme.webp')}})
     return paper, records, assets
 
 
@@ -259,7 +266,15 @@ def process(job):
             alternative_rows=scheme_layout.get('alternative_full_mark_rows', []),
             pinned_rows=scheme_layout.get('reviewed_rows'),
             automatic_credits=scheme_layout.get('automatic_credit_rows'),
+            inherited_question_rail_pages=scheme_layout.get('inherited_question_rail_pages', []),
         )
+        if report_review := scheme_layout.get('credit_from_examiner_report'):
+            awards = credits_from_report(documents.get('examiner_report'), report_review, units)
+            missing_rows = {f'{label}: marking row missing' for label in awards}
+            if not missing_rows <= set(errors):
+                raise ValueError('Examiner report credit conflicts with a printed mark-scheme row')
+            schemes.update(awards)
+            errors = [error for error in errors if error not in missing_rows]
     except (OSError, ValueError, RuntimeError) as error:
         return {**evidence, 'status':'source_alignment_gap', 'blockers':[str(error)]}
     paper_marks = component['marks']

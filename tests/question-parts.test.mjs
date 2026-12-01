@@ -4,6 +4,7 @@ import { validateBundle, validateQuestion } from '../js/data/schema.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { filterQuestions } from '../js/engine/filter-engine.js';
 import { linkedIntro, questionMeta, questionRef } from '../js/ui/question-view.js';
+import { linkedPartStem } from '../js/engine/question-resources.js';
 import { practicePool } from '../js/ui/student.js';
 
 const subjectId = 'PARTS_SUBJECT';
@@ -44,6 +45,22 @@ test('linked parts share one stem and keep figures needed by later parts', () =>
   assert.match(markup, /\/later\.webp/);
   assert.doesNotMatch(markup, /\/combined\.webp/);
   assert.doesNotMatch(String(linkedIntro({parts: [{...first, context: {}}, second]})), /\/combined\.webp/);
+});
+
+test('linked source context appears beside the first part that needs the printed region', () => {
+  const crop = (id, top) => part(id, {
+    context: {stem_image_url: `assets/maths/PAPER/${id}_stem.webp`},
+    provenance: {question_source_sha256: 'same-paper', context_regions: [{page: 2, bbox: [0, top, 1, top + 0.1]}]},
+    content: {question_image_url: `assets/maths/PAPER/${id}.webp`},
+  });
+  const first = crop('A', 0.1), alias = crop('B', 0.1), distinct = crop('C', 0.5), repeated = crop('D', 0.5);
+  distinct.context.intros = [{image_url: first.content.question_image_url, label: 'Earlier part (a)'}];
+  const entry = {parts: [first, alias, distinct, repeated]};
+  const urls = value => [...String(value).matchAll(/data-math-image="assets\/maths\/PAPER\/([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(urls(linkedIntro(entry)), ['A_stem.webp']);
+  assert.deepEqual(entry.parts.map((q, i) => linkedPartStem(q, entry.parts.slice(0, i))), [
+    null, null, distinct.context.stem_image_url, null,
+  ]);
 });
 
 test('legacy questions stay valid and a part parent can be a non-assessable grouping id', () => {

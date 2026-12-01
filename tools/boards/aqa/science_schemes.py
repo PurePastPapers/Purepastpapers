@@ -277,7 +277,7 @@ def html_cells(rows, header, mark_column, rows_left, rows_right):
     return result,mark
 
 
-def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None, automatic_credits=None):
+def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None, automatic_credits=None, inherited_question_rail_pages=()):
     labels = {u['label']: u['marks'] for u in units}
     objective = {u['label']:1 for u in units if u['marks']==1 and u['multiple_choice'] and '.' not in u['label']}
     aliases = aliases or {}
@@ -294,6 +294,7 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None,
     with fitz.open(path) as doc:
         reviewed = reviewed_rows(path, doc, labels, pinned_rows, automatic_credits)
         mark_location = None
+        last_question_rail = None
         for page in doc:
             page_lines = sorted(lines(page, split_marking_labels=True),key=lambda line: (line.box.y0,line.box.x0))
             width = page.rect.width
@@ -307,8 +308,9 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None,
             if key_columns:
                 keys.update(answer_key_rows(doc,page,page_lines,labels,key_columns))
                 continue
-            if not headings and page.number == len(doc)-1 and not keys:
-                if grid_keys := unheaded_grid_key_rows(doc,page,page_lines,objective):
+            if not headings and page.number == len(doc)-1:
+                missing_keys = {label: tariff for label, tariff in objective.items() if label not in keys}
+                if grid_keys := unheaded_grid_key_rows(doc,page,page_lines,missing_keys):
                     keys.update(grid_keys)
                     continue
             if not headings and (columns := unheaded_key_columns(page_lines,objective,width)):
@@ -331,7 +333,11 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None,
                 continue
             # The leftmost table-column title fixes the question rail. Numbers in
             # equations and numbered descriptors can equal real question labels.
-            rail = headings[0].box.x0 if headings else 46
+            if headings:
+                last_question_rail = headings[0].box.x0
+            rail = last_question_rail if headings or page.number + 1 in inherited_question_rail_pages else 46
+            if rail is None:
+                raise ValueError(f'Page {page.number+1}: continuation has no preceding question rail')
             refs = [(r,canonical_label(REF.fullmatch(r.text)[1])) for r in page_lines
                     if rail-7 <= r.box.x0 < rail+28 and
                        55 < r.box.y0 < page.rect.height-49 and REF.fullmatch(r.text)]

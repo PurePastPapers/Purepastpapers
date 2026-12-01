@@ -387,6 +387,9 @@ def audit_pack(path, slug, pdfs, args):
                 sha = prov[kind + '_source_sha256']
                 doc_kind = 'question_paper' if kind == 'question' else 'mark_scheme'
                 url_key = 'full_paper_pdf_url' if kind == 'question' else 'full_mark_scheme_pdf_url'
+                if kind == 'scheme' and prov.get('scheme_document_kind') == 'examiner_report':
+                    check(unit.get('response_type') == 'automatic_credit', f'{key}: report used as a scoring rubric')
+                    doc_kind, url_key = 'examiner_report', 'examiner_report_url'
                 check(any(r['url'] == paper[url_key] and r.get('sha256') == sha
                           for r in register.get(doc_kind, [])), f'{key}: {kind} differs from publisher register')
                 check(sha in pdfs, f'{key}: {kind} PDF hash absent from source cache: {sha}')

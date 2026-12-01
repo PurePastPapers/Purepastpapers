@@ -4,7 +4,7 @@ import re
 
 import fitz
 
-from .science_layout import canonical_label, lines
+from .science_layout import canonical_label, lines, source_region
 
 HEADING = re.compile(r'^Questions?\s+(\d{1,2}(?:\.\d{1,2})?)(?:\s*[–—:.-]\s*)?(?:\s+Calculation)?$', re.I)
 PART = re.compile(r'^\s*(?:Q(?:uestion)?\s*)?(\d{1,2}\.\d{1,2})(?:\s|[:–—-]|$)', re.I)
@@ -15,6 +15,31 @@ END = re.compile(r'^Mark ranges and award of grades|^Grade boundaries', re.I)
 SECTION_B = re.compile(r'^Section B(?:\s*[:–—-]\s*Multiple.choice(?: questions)?)?$'
                        r'|^Multiple.choice questions?\s+\d{1,2}\s*[-–—]\s*\d{1,2}$', re.I)
 SECTION_B_LABEL = re.compile(r'\bB(\d{1,2})\b')
+AUTOMATIC_AWARD = re.compile(r'\ball (?:students|candidates) were awarded (\d+|one|two|three|four|five|six) marks?\b', re.I)
+AWARD_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
+
+
+def credits_from_report(report_source, review, units):
+    if not report_source or review['sha256'] != report_source['sha256']:
+        raise ValueError('Automatic award review belongs to a different examiner-report revision')
+    marks = {unit['label']: unit['marks'] for unit in units}
+    awards = {}
+    with fitz.open(report_source['local_path']) as doc:
+        for label, (page_number, bounds) in review['parts'].items():
+            if not 1 <= page_number <= len(doc) or label not in marks:
+                raise ValueError(f'{label}: invalid automatic award scope')
+            page = doc[page_number-1]
+            box = fitz.Rect(bounds)
+            printed = ' '.join(page.get_text(clip=box, sort=True).split())
+            match = AUTOMATIC_AWARD.search(printed)
+            if not printed.startswith(label + ' ') or not match:
+                raise ValueError(f'{label}: examiner report does not identify the automatic award')
+            tariff = match[1].lower()
+            if (int(tariff) if tariff.isdecimal() else AWARD_WORDS[tariff]) != marks[label]:
+                raise ValueError(f'{label}: examiner report award does not match the printed tariff')
+            awards[label] = {'regions': [source_region(doc, page.number, box)], 'marks': marks[label],
+                             'automatic_credit': True, 'document_kind': 'examiner_report'}
+    return awards
 
 
 def report_sections(path, report_source, paper, units, page_review=None):
