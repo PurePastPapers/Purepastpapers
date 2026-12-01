@@ -263,7 +263,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
         image,
       };
     },
-    /** Used before transcription confirmation and before scoring to reject stale results. */
+    /** Checks that the image still matches the saved answer when scoring or accepting a mark. */
     async isCurrent(snapshot) {
       if (!snapshot || snapshot.ownerId !== api.inkRepository().ownerId || snapshot.sessionId !== session.session_id) return false;
       const { responseId, partId } = snapshot;
