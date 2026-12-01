@@ -27,9 +27,9 @@ export const PHASES = [
   },
   {
     id: 4,
-    status: 'coming_soon',
-    title: 'AI marking engine',
-    summary: 'Automatic marking of typed answers against the mark scheme, with handwriting upload and a maths canvas to follow.',
+    status: 'pilot',
+    title: 'AI marking',
+    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to verified Reach Free School accounts and approved developer accounts.',
   },
 ];
 
@@ -76,12 +76,12 @@ export const FEATURES = {
     enabled: false,
     title: 'AI marking',
     route: '/ai-marking',
-    lead: 'Type your answer and have it marked against the mark scheme automatically.',
+    lead: 'Get suggested marks for typed answers and saved handwriting on supported questions.',
     points: [
-      'Typed answers first: working for STEM, essays for humanities.',
+      'Type your answer or write it using the on-screen handwriting tools.',
       'Method and working marks for STEM; level-of-response and assessment objective marks for essays.',
-      'Shows where marks were gained and lost, and logs the result to your Data Hub.',
-      'Later additions: photo upload of handwritten work, and an on-screen drawing and maths canvas.',
+      'Review your feedback and choose whether to save the suggested mark to your progress.',
+      'Preview handwritten answers before sending the image for marking.',
     ],
   },
 };
@@ -102,13 +102,13 @@ export function enabledSourceTypes() {
 const PHASED_NAV = [
   { path: '/ai-papers', label: 'AI past papers', icon: 'sparkle', feature: 'aiPastPapers' },
   { path: '/predicted', label: 'AI predicted papers', icon: 'target', feature: 'predictedPapers' },
-  { path: '/ai-marking', label: 'AI marking', icon: 'checkCircle', feature: 'aiMarking', page: false },
+  { path: '/ai-marking', label: 'AI marking pilot', icon: 'checkCircle', feature: 'aiMarking', page: false, pilot: true },
 ];
 
 /**
  * Top navigation, built from the feature flags. `main` is the row of tabs across the top
  * in the header. `more` sits in the account menu: My subjects, plus each AI section,
- * which shows a "Soon" badge until its feature is enabled.
+ * which shows a "Soon" badge for features still in development.
  */
 export function navGroups() {
   const live = PHASED_NAV.filter((item) => isEnabled(item.feature) && item.page !== false);

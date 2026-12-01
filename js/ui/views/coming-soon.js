@@ -5,7 +5,7 @@
 // The route, navigation entry and data model already exist; flipping the feature flag in
 // js/config/phases.js replaces this page with the real section.
 
-import { FEATURES, isEnabled, PHASES, phaseOf } from '../../config/phases.js';
+import { FEATURES, isEnabled, PHASES, phaseOf } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { html, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { icon } from '../icons.js';
@@ -13,7 +13,7 @@ import { pageHead } from '../ui.js';
 import { links } from '../../core/links.js';
 
 const ICONS = { aiPastPapers: 'sparkle', predictedPapers: 'target', aiMarking: 'check' };
-const STATUS = { live: ['Live', 'live'], coming_soon: ['Coming later', 'soon'] };
+const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], coming_soon: ['Coming later', 'soon'] };
 
 export async function mount(element, context) {
   const key = context.options.feature;
@@ -21,7 +21,22 @@ export async function mount(element, context) {
   const phase = phaseOf(key);
   context.setTitle(feature.title);
   const signedIn = api.isSignedIn();
-  const live = isEnabled(key); // a capability with no page of its own (AI marking) still lands here once live
+  if (key === 'aiMarking') {
+    setHtml(element, html`${pageHead({
+      crumbs: [{ label: 'Home', href: links.home() }, { label: 'AI marking' }],
+      title: 'AI marking',
+      badge: html`<span class="badge badge--live">School pilot</span>`,
+      sub: 'Available to verified Reach Free School accounts and approved developer accounts.',
+    })}
+    <section class="card ruled stack">
+      <h2 class="card__title">Get a suggested mark</h2>
+      <p>Open a supported question in Practice, type your answer or save your handwriting, then choose <strong>Mark with AI</strong>. For handwriting, check the image and choose <strong>Mark handwriting</strong>.</p>
+      <p>For a custom test or digital past paper, choose <strong>Finish and mark</strong> to review your answers. Check the feedback before saving the marks to your progress.</p>
+      <div class="row"><a class="btn btn--primary" href="${links.practice()}">Open Practice</a><a class="btn" href="${links.papers()}">Past papers</a></div>
+    </section>`);
+    return;
+  }
+  const live = isEnabled(key);
   const before = PHASES.find((entry) => entry.id === phase.id - 1);
 
   setHtml(
@@ -50,7 +65,7 @@ export async function mount(element, context) {
           <section class="card ruled tilt-3">
             <i class="tape tape--r" aria-hidden="true"></i>
             <h2 class="card__title">Available now</h2>
-            <p class="muted">${key === 'aiMarking' ? 'Mark your own answers against the mark scheme in Practice and Past papers.' : 'Official past papers and customisable practice are live.'}</p>
+            <p class="muted">Official past papers and customisable practice are live.</p>
             <div class="row" style="margin-top:16px">
               ${signedIn
                 ? html`<a class="btn btn--primary" href="${links.practice()}">Practice</a><a class="btn" href="${links.papers()}">Past papers</a>`
@@ -59,8 +74,8 @@ export async function mount(element, context) {
           </section>
           <section class="card ruled tilt-1">
             <i class="tape tape--l" aria-hidden="true"></i>
-            <h2 class="card__title">When it’s coming</h2>
-            <p class="muted small">Each phase opens once the one before it is running.</p>
+            <h2 class="card__title">Site roadmap</h2>
+            <p class="muted small">Explore what’s live, in a pilot or planned.</p>
             <ol class="phases">
               ${PHASES.map(
                 (entry) =>
@@ -70,7 +85,7 @@ export async function mount(element, context) {
                       <p class="phases__title">${entry.title} ${entry.id === phase.id ? html`<span class="hand">this page</span>` : ''}</p>
                       <p class="small muted">${entry.summary}</p>
                     </div>
-                    <span class="badge ${entry.status === 'live' ? 'badge--live' : 'badge--soon'}">${STATUS[entry.status]?.[0] || ''}</span>
+                    <span class="badge ${entry.status !== 'coming_soon' ? 'badge--live' : 'badge--soon'}">${STATUS[entry.status]?.[0] || ''}</span>
                   </li>`,
               )}
             </ol>
