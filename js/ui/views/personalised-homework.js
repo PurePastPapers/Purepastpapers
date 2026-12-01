@@ -3,7 +3,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { getSubjects, getBundle, specIndex } from '../../data/content-repository.js';
 import { personalisedCandidates } from '../../engine/homework-personalised.js';
-import { homeworkSnapshot, mountHomeworkSession, mountHomeworkResults } from './homework.js';
+import { homeworkSnapshot, mountHomeworkSession, mountHomeworkResults } from './homework.js?v=teacher-2-status';
 
 const list = value => Array.isArray(value) ? value : [];
 const message = error => error?.message || 'Please try again.';
