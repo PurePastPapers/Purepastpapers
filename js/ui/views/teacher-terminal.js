@@ -22,7 +22,7 @@ function roster(c) {
   return card('Class members', c.members.length ? c.members.map(m => html`<div class="stack stack--sm">
     <div class="row"><strong>${m.display_name}</strong><span class="small muted">${m.sharing ? 'Data Hub shared' : 'Data Hub private'}</span></div>
     <div class="row">
-      ${m.sharing ? html`<button type="button" class="btn btn--sm" data-summary="${m.student_id}">View shared activity</button>` : ''}
+      <a class="btn btn--sm" href="${classUrl(c.id)}/pupil/${encodeURIComponent(m.student_id)}">Progress</a>
       <button type="button" class="btn btn--sm btn--ghost" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class">Remove from class</button>
     </div></div>`) : html`<p>Students appear here after they join with your code.</p>`);
 }
