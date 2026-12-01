@@ -1,6 +1,6 @@
 import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
-import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
+import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, isLongEssay, LONG_ESSAY_OUTPUT_TOKENS, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
 const pilotNotice = 'https://purepastpapers.com/privacy/ai-marking/';
@@ -140,8 +140,12 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       const scoreKey = image ? [...snapshot, 'score-image-v1', image.dataUrl] : [...snapshot, 'score', answer, ''];
       const effort = scoreReasoningEffort(evidence, Boolean(image));
       if (effort !== 'low') scoreKey.push(effort);
+      const extendedBudget = isLongEssay(evidence);
+      if (extendedBudget) scoreKey.push('output-limit', LONG_ESSAY_OUTPUT_TOKENS);
       const key = await crypt.key(scoreKey);
-      const reservation = await rpc<Reservation>('ai_marking_reserve', { ...identity, p_key: key });
+      const reservation = await rpc<Reservation>('ai_marking_reserve', {
+        ...identity, p_key: key, ...(extendedBudget ? { p_output_token_limit: LONG_ESSAY_OUTPUT_TOKENS } : {}),
+      });
       if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
         return reply(await crypt.decrypt<Result>(key, reservation.payload));
       }
