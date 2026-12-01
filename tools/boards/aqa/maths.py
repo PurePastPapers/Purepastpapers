@@ -117,7 +117,9 @@ def question_pages(doc):
                 break
             if RUBRIC.match(line.text):
                 continue
-            label = LABEL.match(line.text) if left <= x <= left + 31 else None
+            # Graph and multiple-choice option labels may share the left margin.
+            label = LABEL.match(line.text) if (left <= x <= left + 31 and
+                                              (line.bold or line.font.endswith('-b'))) else None
             if label:
                 # MuPDF may combine a separate (iii) label with the first sentence.
                 number, part = str(int(label.group(1))), re.sub(r'\s+', '', label.group(2))
@@ -185,12 +187,12 @@ def extract_questions(doc):
             tail = [line for line in lines if line not in own]
             # Some printed answer grids/plots sit after the tariff. Include a real
             # graphic there when the question instructs students to use that area.
-            if tariffs and not found_mc and re.search(r'\b(?:sketch|plot|complete|draw|shade)\b',
+            if tariffs and not found_mc and re.search(r'\b(?:sketch(?:ing)?|plot(?:ting)?|complet(?:e|ing)|draw(?:ing)?|shad(?:e|ing)|labell?(?:ing)?)\b',
                                                        ' '.join(item.text for item in own), re.I):
-                after_graphics = [box for box in images if limit < box[1] < limit + 48
+                after_graphics = [box for box in images if limit - 4 < box[1] < limit + 72
                                   and box[3] - box[1] > 14]
                 if after_graphics:
-                    limit = max(box[3] for box in after_graphics) + 1
+                    limit = max(box[3] for box in after_graphics) + 18
                     own += [item for item in tail if item.box[1] <= limit]
                     tail = [item for item in tail if item not in own]
             own_boxes = [item.box for item in own] + [box for box in images if box[1] <= limit and limit > low]
@@ -260,15 +262,23 @@ def extract_schemes(doc, units):
                 subtotals.append((page.number, line, exact_mark(lines, line)))
             elif PAPER_TOTAL.match(line.text):
                 paper_totals.append(exact_mark(lines, line))
-            elif x < 90 and x1 < 105 and (match := SCHEME_LABEL.fullmatch(line.text)):
-                label = str(int(match.group(1))) + re.sub(r'\s+', '', match.group(2))
-                # Some schemes place equation coefficients inside the left margin
-                # of the marking instructions. Use the current table's printed Q
-                # heading to distinguish its question column from those coefficients.
+            elif x < 90:
+                # Use the printed question column to exclude coefficients in the
+                # marking instructions. MuPDF can join a part label and its first
+                # instruction when they share a line immediately below the heading.
                 header = next((h for h in reversed(headings) if h.box[1] < y), None)
-                same_column = not header or abs((x + x1 - header.box[0] - header.box[2]) / 2) < 18
-                if label in expected and same_column:
-                    locations[label].append((page.number, y, line))
+                match = SCHEME_LABEL.fullmatch(line.text) if x1 < 105 else None
+                if match:
+                    if header and abs((x + x1 - header.box[0] - header.box[2]) / 2) >= 18:
+                        continue
+                elif header and line.bold and y - header.box[1] < 48 and abs(x - header.box[0]) < 18:
+                    match = LABEL.match(line.text)
+                    if not match or not match.group(2):
+                        continue
+                if match:
+                    label = str(int(match.group(1))) + re.sub(r'\s+', '', match.group(2))
+                    if label in expected:
+                        locations[label].append((page.number, y, line))
     if set(locations) != set(expected):
         raise ValueError(f'Scheme labels absent: {set(expected) - set(locations)}')
     by_question = Counter()

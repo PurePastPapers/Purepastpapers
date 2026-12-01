@@ -9,6 +9,7 @@ import re
 
 import fitz
 
+from tools.aqamaths.report_pages import report_page_links
 from tools.aqamaths.reports import extract_report
 from tools.aqamaths.spec import COMPONENTS, POINT_YEARS, SLUG, SUBJECT, SUBJECT_ID, build_spec, spec_id
 from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render
@@ -161,7 +162,12 @@ def build_paper(key, documents, repo, resource_urls=None):
         source, path = documents['examiner_report']
         paper['examiner_report_url'] = source['url']
         with fitz.open(path) as doc:
-            report, crops = extract_report(doc, paper, source, units)
+            if key == 'AQA_7357_2023_JUNE_01':
+                report, crops = extract_report(doc, paper, source, units)
+                report['review_status'] = 'model_reviewed'
+            else:
+                report = report_page_links(doc, paper, source, units, unit_ids)
+                crops = {}
         report_sections = len(report['sections'])
         report_dir = repo / 'data/imports' / SLUG / 'reports'
         for name, raw in crops.items():

@@ -27,7 +27,6 @@ def reviewed_pack(pack):
     """Filter once before the app loads content, including direct paper routes."""
     questions = {q["question_id"]: q for q in pack["questions"]
                  if q.get("provenance", {}).get("review_status") == "model_reviewed"
-                 and q.get("include_in_custom_pool") is not False
                  and not q.get("context", {}).get("required_stimulus_unavailable")}
     while True:
         blocked = [key for key, q in questions.items()
@@ -57,6 +56,55 @@ def reviewed_pack(pack):
     return {**pack, "papers": papers, "questions": list(questions.values())}
 
 
+def source_papers(slug, subject, indexed):
+    """Show official downloads while an individual question bank is under review."""
+    folder = DATA / "imports" / slug
+    if slug.startswith("aqa"):
+        register = read(folder / "assessment-sources.json")
+        config_path = ROOT / "tools" / slug / "config.json"
+        components = read(config_path).get("components", {}) if config_path.exists() else {}
+        papers = register["papers"]
+    else:
+        register = read(folder / "inventory.json")
+        components = {}
+        papers = register["papers"]
+
+    def source(row, kind):
+        found = row["documents"].get(kind)
+        if slug.startswith("aqa"):
+            options = [register["resources"][key] for key in found or []]
+            found = options[0] if len(options) == 1 else None
+        return found if found and found.get("sha256") and found["url"].startswith("https://") else None
+
+    for row in papers:
+        pid = row["paper_id"]
+        question, scheme = source(row, "question_paper"), source(row, "mark_scheme")
+        if pid in indexed or not question or not scheme:
+            continue
+        component = row["component"]
+        settings = components.get(component, {})
+        code = subject["spec_code"]
+        title = settings.get("name") or row.get("component_title") or f"Paper {component}"
+        maximum = row.get("max_marks") or settings.get("marks") or 100
+        duration = row.get("duration_minutes") or settings.get("duration") or (150 if code == "7517" else 120)
+        paper = {key: subject[key] for key in ("subject_id", "subject", "level", "board", "spec_code")}
+        paper.update(paper_id=pid, paper_type="real_past_paper", qualification_code=code,
+                     resources_only=True, catalogue_verified=True, is_sample=bool(row.get("is_sample")),
+                     year=row["year"], series=row["series"], paper_code=component,
+                     official_paper_code=f"{component}/01" if code == "H645" else f"{code}/{component}",
+                     title=f"{row['series']} {row['year'] or ''} · {title}", total_marks=maximum,
+                     duration_minutes=duration, question_ids=[], official_source_url=question["url"],
+                     full_paper_pdf_url=question["url"], full_mark_scheme_pdf_url=scheme["url"])
+        if code == "H645":
+            paper["module_ids"] = [component]
+        if report := source(row, "examiner_report"):
+            paper["examiner_report_url"] = report["url"]
+        if insert := source(row, "insert") or row.get("data_sheet"):
+            if insert.get("sha256"):
+                paper["data_sheet_url"] = insert["url"]
+        yield paper
+
+
 def preview_catalogues(slugs):
     subjects = read(DATA / "subjects.json")
     packs = read(DATA / "packs/index.json")
@@ -75,6 +123,7 @@ def preview_catalogues(slugs):
         files = sorted((DATA / "packs" / slug).glob("*.json"))
         if not files:
             raise ValueError(f"{slug} has no staged packs")
+        indexed = set()
         for path in files:
             name = f"{slug}/{path.name}"
             pack = read(path)
@@ -88,6 +137,7 @@ def preview_catalogues(slugs):
                 overlays[f"/data/packs/{name}"] = visible
             for paper in pack["papers"]:
                 pid = paper["paper_id"]
+                indexed.add(pid)
                 report_path = DATA / "imports" / slug / "reports" / f"{pid}.json"
                 if not report_path.is_file():
                     continue
@@ -99,10 +149,13 @@ def preview_catalogues(slugs):
                                           "source_url": report["source_url"]}
         subjects.append(subject)
         subject_ids.add(sid)
-        for base in ("papers", "questions"):
-            relative = f"data/{base}/{sid}.json"
-            if not (ROOT / relative).exists():
-                overlays[f"/{relative}"] = []
+        paper_path = f"data/papers/{sid}.json"
+        base_papers = read(ROOT / paper_path) if (ROOT / paper_path).exists() else []
+        archived = list(source_papers(slug, subject, indexed | {row["paper_id"] for row in base_papers}))
+        overlays[f"/{paper_path}"] = [*base_papers, *archived]
+        question_path = f"data/questions/{sid}.json"
+        if not (ROOT / question_path).exists():
+            overlays[f"/{question_path}"] = []
     return {path: json.dumps(value, ensure_ascii=False).encode() for path, value in overlays.items()}
 
 

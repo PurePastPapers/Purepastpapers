@@ -8,13 +8,15 @@ import re
 import fitz
 
 from tools.aqacs.layout import questions, scheme_regions
+from tools.aqacs.paper_one import REVIEWED_PAPER_ONE, paper_resources, scheme_examples, verified_archive
 from tools.aqacs.reports import extract_report
 from tools.aqacs.spec import CODE, SLUG, SUBJECT, SUBJECT_ID, build_spec, spec_id
 from tools.aqamaths.build import KIND, SERIES, read_review, source_records
 from tools.boards.aqa.maths import render
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
-EXAM = re.compile(r'^AQA-7517([12])-(QP|(?:W-)?MS|WRE)-(JUN|NOV)(\d{2})(?:-CR)?\.PDF$', re.I)
+EXAM = re.compile(r'^AQA-7517([12])(?:AE)?-(QP|(?:W-)?MS|WRE|PM|INS|SUPPLEMENTARY-FILES)-(JUN|NOV)(\d{2})(?:-CR)?\.(?:PDF|ZIP)$', re.I)
+DOCUMENT_KIND = {**KIND, 'PM': 'preliminary_material', 'INS': 'preliminary_material', 'SUPPLEMENTARY-FILES': 'supplementary_archive'}
 REVIEWS = Path(__file__).with_name('reviews')
 
 
@@ -22,6 +24,9 @@ def build_paper(key, documents, years, repo):
     _, _, year, series, component = key.split('_')
     qp, qp_path = documents['question_paper']
     ms, ms_path = documents['mark_scheme']
+    paper_one = component == '01'
+    sources = paper_resources(documents) if paper_one else []
+    archive = verified_archive(documents) if paper_one else None
     reviews = read_review(REVIEWS / f'{key}.tsv')
     extraction = questions(qp_path, key)
     units = extraction['units']
@@ -38,14 +43,16 @@ def build_paper(key, documents, years, repo):
         return f'assets/{SLUG}/{key}/{filename}'
 
     with fitz.open(qp_path) as qdoc, fitz.open(ms_path) as mdoc:
-        schemes = scheme_regions(mdoc, marks)
+        schemes = scheme_regions(mdoc, marks, paper_one=paper_one, early_written=series == 'NOVEMBER' and not paper_one)
+        source_code_labels = {unit['label'] for unit in units if unit.get('response_type') == 'source_code'}
+        examples = scheme_examples(mdoc, source_code_labels, ms['url']) if source_code_labels else {}
         for unit in units:
             label, question = unit['label'], unit['parent']
             index = sequence[question]
             sequence[question] += 1
             name = f'Q{question}_U{index + 1:02}'
             review = reviews[label]
-            dependencies = [unit_ids[part] for part in review['dependencies']]
+            dependencies = [unit_ids[part] for part in dict.fromkeys(review['dependencies'] + unit.get('evidence_dependencies', []))]
             unit_ids[label] = f'{key}_{name}'
             all_tags = review['primary'] + review['crossover']
             record = {'question_id': unit_ids[label], 'parent_question_id': f'{key}_Q{question}',
@@ -79,6 +86,24 @@ def build_paper(key, documents, years, repo):
                 else:
                     context_name = name + '_context'
                 record['context'] = {'stem_image_url': asset(context_name, qdoc, context)}
+            if paper_one:
+                record['section'] = unit['section']
+                if response_type := unit.get('response_type'):
+                    record['response_type'] = response_type
+                    if response_type == 'external_execution_evidence':
+                        record['include_in_custom_pool'] = False
+                        record['content']['question_html'] = ('<p>Run the specified test in your local programming environment. '
+                                                               'Keep the screen capture and self-mark it using the official scheme.</p>')
+                if unit.get('requires_skeleton_program'):
+                    context = record.setdefault('context', {})
+                    context['official_resources'] = sources
+                    if not archive:
+                        context['required_stimulus_unavailable'] = 'The official skeleton program and data files are unavailable.'
+                        record['include_in_custom_pool'] = False
+                if label in examples:
+                    record.setdefault('context', {})['mark_scheme_resources'] = [
+                        {'url': example['url'], 'label': f'{example["language"]} example (PDF page {example["page"]})'}
+                        for example in examples[label]]
             records.append(record)
     title = f'{series.title()} {year} · Paper {int(component)}'
     paper = {'paper_id': key, 'paper_type': 'real_past_paper', 'subject_id': SUBJECT_ID, 'board': 'AQA',
@@ -87,6 +112,12 @@ def build_paper(key, documents, years, repo):
              'paper_code': component, 'title': title, 'total_marks': extraction['expected_marks'],
              'duration_minutes': extraction['duration_minutes'], 'full_paper_pdf_url': qp['url'],
              'full_mark_scheme_pdf_url': ms['url'], 'official_source_url': qp['url']}
+    if paper_one:
+        paper['assessment_resources'] = sources
+        paper['choice_note'] = ('Use one of the paper’s programming languages. Run the programming tasks in a local environment and '
+                                'use the official mark scheme to assess the required screenshots.')
+        if archive:
+            paper['programming_materials'] = archive
     report_sections = 0
     if documents.get('examiner_report', (None, None))[1]:
         source, path = documents['examiner_report']
@@ -96,9 +127,14 @@ def build_paper(key, documents, years, repo):
         report_sections = len(report['sections'])
         write_json(repo / 'data/imports' / SLUG / 'reports' / f'{key}.json', report)
     write_pack(SLUG, paper, records, assets, repo=repo)
-    return {'paper_id': key, 'file': f'{SLUG}/{key}.json', 'subject_id': SUBJECT_ID,
+    summary = {'paper_id': key, 'file': f'{SLUG}/{key}.json', 'subject_id': SUBJECT_ID,
             'original_questions': len(sequence), 'scored_units': len(records),
             'validated_marks': extraction['expected_marks'], 'scoped_report_sections': report_sections}
+    if paper_one:
+        summary['source_code_units'] = len(source_code_labels)
+        summary['external_execution_units'] = sum(record.get('response_type') == 'external_execution_evidence' for record in records)
+        summary['missing_stimulus_units'] = sum(bool(record.get('context', {}).get('required_stimulus_unavailable')) for record in records)
+    return summary
 
 
 def main():
@@ -112,19 +148,20 @@ def main():
         if match := EXAM.fullmatch(source['file_name']):
             component, kind, month, year = match.groups()
             key = f'AQA_{CODE}_{2000+int(year)}_{SERIES[month].upper()}_{int(component):02}'
-            groups.setdefault(key, {})[KIND[kind]] = source, path
+            groups.setdefault(key, {})[DOCUMENT_KIND[kind]] = source, path
     spec, years = build_spec(args.spec)
     import_dir = args.repo / 'data/imports' / SLUG
     write_json(args.repo / 'data/specs' / f'{SUBJECT_ID}.json', spec)
     write_json(import_dir / 'subject.json', SUBJECT)
     accepted, pending = [], []
     for key, documents in sorted(groups.items()):
-        if key.endswith('_01'):
-            pending.append({'paper_id': key, 'reason': 'On-screen assessment requires the matching programming materials and language coverage.'})
-            continue
         missing = [kind for kind in ('question_paper', 'mark_scheme') if not documents.get(kind, (None, None))[1]]
         if missing:
             pending.append({'paper_id': key, 'reason': 'Publisher source pending', 'documents': missing})
+        elif key.endswith('_01') and key not in REVIEWED_PAPER_ONE:
+            pending.append({'paper_id': key, 'reason': 'On-screen question and programming materials need unit-level review.',
+                            'available_materials': [kind for kind in ('preliminary_material', 'insert', 'supplementary_archive')
+                                                    if documents.get(kind, (None, None))[1]]})
         elif not (REVIEWS / f'{key}.tsv').is_file():
             pending.append({'paper_id': key, 'reason': 'Unit-level review pending'})
         else:
@@ -132,7 +169,8 @@ def main():
     write_json(import_dir / 'coverage.json', {'subject_id': SUBJECT_ID, 'status': 'partial', 'indexed': False,
                'accepted': accepted, 'pending': pending, 'reviewer_type': 'model',
                'notes': ['Official specimen assessment components remain pending.',
-                         'Program language variants are not separate scored identities for Paper 2.',
+                         'Paper 1 language variants share the same printed questions and tariffs.',
+                         'Paper 1 screen-capture parts require external execution and self-marking.',
                          'The non-exam assessment is excluded from past-paper practice.']})
     for booklet in accepted:
         print(booklet)

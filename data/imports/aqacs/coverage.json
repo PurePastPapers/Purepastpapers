@@ -4,13 +4,61 @@
   "indexed": false,
   "accepted": [
     {
+      "paper_id": "AQA_7517_2020_NOVEMBER_02",
+      "file": "aqacs/AQA_7517_2020_NOVEMBER_02.json",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "original_questions": 11,
+      "scored_units": 41,
+      "validated_marks": 100,
+      "scoped_report_sections": 41
+    },
+    {
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "file": "aqacs/AQA_7517_2021_NOVEMBER_02.json",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "original_questions": 14,
+      "scored_units": 37,
+      "validated_marks": 100,
+      "scoped_report_sections": 0
+    },
+    {
+      "paper_id": "AQA_7517_2022_JUNE_01",
+      "file": "aqacs/AQA_7517_2022_JUNE_01.json",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "original_questions": 14,
+      "scored_units": 41,
+      "validated_marks": 100,
+      "scoped_report_sections": 15,
+      "source_code_units": 5,
+      "external_execution_units": 5,
+      "missing_stimulus_units": 0
+    },
+    {
+      "paper_id": "AQA_7517_2022_JUNE_02",
+      "file": "aqacs/AQA_7517_2022_JUNE_02.json",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "original_questions": 13,
+      "scored_units": 43,
+      "validated_marks": 100,
+      "scoped_report_sections": 25
+    },
+    {
+      "paper_id": "AQA_7517_2023_JUNE_02",
+      "file": "aqacs/AQA_7517_2023_JUNE_02.json",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "original_questions": 12,
+      "scored_units": 42,
+      "validated_marks": 100,
+      "scoped_report_sections": 36
+    },
+    {
       "paper_id": "AQA_7517_2024_JUNE_02",
       "file": "aqacs/AQA_7517_2024_JUNE_02.json",
       "subject_id": "AQA_ALEVEL_CS_7517",
       "original_questions": 11,
       "scored_units": 42,
       "validated_marks": 100,
-      "scoped_report_sections": 42
+      "scoped_report_sections": 46
     },
     {
       "paper_id": "AQA_7517_2025_JUNE_02",
@@ -25,49 +73,45 @@
   "pending": [
     {
       "paper_id": "AQA_7517_2020_NOVEMBER_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
-    },
-    {
-      "paper_id": "AQA_7517_2020_NOVEMBER_02",
-      "reason": "Unit-level review pending"
+      "reason": "On-screen question and programming materials need unit-level review.",
+      "available_materials": [
+        "preliminary_material",
+        "supplementary_archive"
+      ]
     },
     {
       "paper_id": "AQA_7517_2021_NOVEMBER_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
-    },
-    {
-      "paper_id": "AQA_7517_2021_NOVEMBER_02",
-      "reason": "Unit-level review pending"
-    },
-    {
-      "paper_id": "AQA_7517_2022_JUNE_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
-    },
-    {
-      "paper_id": "AQA_7517_2022_JUNE_02",
-      "reason": "Unit-level review pending"
+      "reason": "On-screen question and programming materials need unit-level review.",
+      "available_materials": [
+        "insert",
+        "supplementary_archive"
+      ]
     },
     {
       "paper_id": "AQA_7517_2023_JUNE_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
-    },
-    {
-      "paper_id": "AQA_7517_2023_JUNE_02",
-      "reason": "Unit-level review pending"
+      "reason": "On-screen question and programming materials need unit-level review.",
+      "available_materials": []
     },
     {
       "paper_id": "AQA_7517_2024_JUNE_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
+      "reason": "On-screen question and programming materials need unit-level review.",
+      "available_materials": [
+        "preliminary_material"
+      ]
     },
     {
       "paper_id": "AQA_7517_2025_JUNE_01",
-      "reason": "On-screen assessment requires the matching programming materials and language coverage."
+      "reason": "On-screen question and programming materials need unit-level review.",
+      "available_materials": [
+        "preliminary_material"
+      ]
     }
   ],
   "reviewer_type": "model",
   "notes": [
     "Official specimen assessment components remain pending.",
-    "Program language variants are not separate scored identities for Paper 2.",
+    "Paper 1 language variants share the same printed questions and tariffs.",
+    "Paper 1 screen-capture parts require external execution and self-marking.",
     "The non-exam assessment is excluded from past-paper practice."
   ]
 }

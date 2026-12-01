@@ -25,12 +25,25 @@ JUNE_2024_P2 = {
     'For question part 10.1 students had to trace': ('1', '2'),
 }
 REVIEWED_PARAGRAPHS = {'AQA_7517_2024_JUNE_02': JUNE_2024_P2, 'AQA_7517_2025_JUNE_02': JUNE_2025_P2}
+NOVEMBER_2020_P2 = {
+    'This question was about the von Neumann and Harvard architectures.': ('3', '3'),
+    'Just over half of the students were able to name all three': ('3', '4'),
+    'Interrupts have not been asked about before': ('3', '5'),
+    'The majority of students correctly worked out that with 10 bits': ('9', '1'),
+    'Fewer than half of students were able to explain that immediate addressing': ('9', '2'),
+    'Most students achieved some marks for writing the assembly language code': ('9', '3'),
+    'Most students recognised that the problem with the pseudo-code for the Caesar Cipher': ('9', '4'),
+    # The publisher repeats the 11.3 heading. This paragraph describes 11.2.
+    'Good responses to this question part recognised that the function was recursive': ('11', '2'),
+}
+REVIEWED_TARGETS = {'AQA_7517_2020_NOVEMBER_02': NOVEMBER_2020_P2}
 
 
 def extract_report(doc, paper, source, labels):
     targets = {}
     active, active_parts = None, ()
     paragraph_overrides = REVIEWED_PARAGRAPHS.get(paper['paper_id'], {})
+    target_overrides = REVIEWED_TARGETS.get(paper['paper_id'], {})
     for page in list(doc)[2:]:
         paragraphs = []
         for line in pdf_lines(page):
@@ -51,6 +64,10 @@ def extract_report(doc, paper, source, labels):
             if (match := PART.match(paragraph)) and str(int(match[1])) == active:
                 active_parts = (str(int(match[2])),)
             active_parts = next((parts for prefix, parts in paragraph_overrides.items() if paragraph.startswith(prefix)), active_parts)
+            for prefix, (question, part) in target_overrides.items():
+                if paragraph.startswith(prefix):
+                    active, active_parts = question, (part,)
+                    break
             active_parts = tuple(part for part in active_parts if f'{int(active):02}.{part}' in labels)
             target = (active, active_parts)
             if target not in targets:

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { describeScope, scopeOf } from '../js/engine/module-routes.js';
 import * as api from '../js/data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage } from '../js/data/ai-marking.js';
 import { subjectChoiceLabel } from '../js/ui/ui.js';
@@ -29,6 +31,18 @@ test('staged qualification specs, packs, questions and evidence are excluded fro
     '-c', 'core.excludesFile=.assetsignore', 'check-ignore', '--no-index', '--stdin',
   ], { cwd: fileURLToPath(new URL('..', import.meta.url)), input: paths.join('\n'), encoding: 'utf8' });
   assert.deepEqual(new Set(excluded.trim().split('\n')), new Set(paths));
+});
+
+test('the OCR Further Maths module picker names each allowed route and its applicable rules', () => {
+  const subject = JSON.parse(readFileSync(new URL('../data/imports/ocrfmaths/subject.json', import.meta.url)));
+  const code = subject.spec_code;
+  assert.match(subject.module_routes.rules[code], /minor/i);
+  for (const route of subject.module_routes.routes[code]) {
+    assert.ok(route.label, route.code);
+    const scope = scopeOf(subject, { levels: [code], routes: { [code]: route.code } });
+    assert.ok(describeScope(subject, scope).includes(route.label));
+    assert.deepEqual(scope.modules.get(code), new Set(['Y420', ...route.modules]));
+  }
 });
 
 test('new board qualifications resolve the same scored unit and marking evidence in browser and edge', async () => {
@@ -59,7 +73,7 @@ test('new board qualifications resolve the same scored unit and marking evidence
     assert.deepEqual(resolved.references.map(({name}) => name), ['Q03_b.webp', 'MS03_b.webp']);
     assert.equal(resolved.bundleUrl, `https://purepastpapers.com/data/${slug}-assets/${paper}.json`);
     assert.equal(await resolveOfficialQuestion(id, '(a)', fetchPack, staged), null);
-    for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }]) {
+    for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }, { response_type: 'external_execution_evidence' }]) {
       assert.equal(aiMarkingCandidate({ ...unit, ...patch }), false);
       assert.equal(await resolveOfficialQuestion(id, '(b)', async () => Response.json({ questions: [{ ...unit, ...patch }] }), staged), null);
     }

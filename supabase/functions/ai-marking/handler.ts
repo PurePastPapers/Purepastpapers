@@ -38,7 +38,9 @@ function configuredPrivacyURL(value?: string) {
   return null;
 }
 
-export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch, qualifications: readonly string[] = officialQualifications) {
+export function createMarkingHandler(
+  env: Env, fetcher: typeof fetch = fetch, qualifications: readonly string[] = officialQualifications,
+) {
   return async (request: Request) => {
     const origin = request.headers.get('Origin') || '';
     const headers = new Headers({

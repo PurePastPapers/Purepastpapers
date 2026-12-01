@@ -566,7 +566,8 @@
           "3.8.1.6"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3A": {
     "question_sha256": "d9fcf65428b35b0cb3faaeb7b1d497a27c7511d73a404409b31d53c9cfe81a8f",
@@ -735,7 +736,8 @@
           "3.1.2"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3BA": {
     "question_sha256": "e94e5a8a3b783001237458aa368099c8e505a522a567bb139f657f3b6e2358dd",
@@ -826,7 +828,8 @@
           "3.9.2.2"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3BB": {
     "question_sha256": "8afa647d64d8ad79c2af08ac4d66db403babf1bad4c0128236b0a8f7fd3ff2e1",
@@ -904,7 +907,8 @@
           "3.10.5.3"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3BC": {
     "question_sha256": "0f30046103b2a6334857238cf7d57589fc5b80c6397c15daecad4be2b2957369",
@@ -958,6 +962,17 @@
       "03.3": {
         "topics": [
           "3.11.2.3"
+        ],
+        "additional_context": [
+          [
+            8,
+            [
+              101,
+              192,
+              537,
+              588
+            ]
+          ]
         ]
       },
       "03.4": {
@@ -966,6 +981,9 @@
         ],
         "prerequisites": [
           "3.11.2.4"
+        ],
+        "required_previous_parts": [
+          "03.3"
         ]
       },
       "03.5": {
@@ -982,6 +1000,9 @@
         ],
         "prerequisites": [
           "3.11.2.4"
+        ],
+        "required_previous_parts": [
+          "03.4"
         ]
       },
       "04.1": {
@@ -999,7 +1020,8 @@
           "3.11.2.6"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3BD": {
     "question_sha256": "709d8cdead4f093eff86019f149b3382b88d32601cf0e4cad33f5217d40afa52",
@@ -1071,7 +1093,8 @@
           "3.12.3.2"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   },
   "AQA_7408_2025_JUNE_3BE": {
     "question_sha256": "8c759dca4150eca089c029b38260ee31ebc568ad90dbd91c9543925870b8f876",
@@ -1157,6 +1180,7 @@
           "3.13.6.2"
         ]
       }
-    }
+    },
+    "evidence_reviewed": true
   }
 }

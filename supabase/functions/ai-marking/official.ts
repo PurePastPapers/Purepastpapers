@@ -56,6 +56,7 @@ type Question = {
   level: string;
   qualification_code: string;
   source_type: string;
+  response_type?: string;
   marks: number;
   question_number: string;
   part_label?: string;
@@ -95,7 +96,10 @@ export type OfficialQuestion = {
 const site = 'https://purepastpapers.com';
 const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
 
-export async function resolveOfficialQuestion(id: string, partId: string | null, fetcher: typeof fetch, qualifications: readonly string[] = officialQualifications): Promise<OfficialQuestion | null> {
+export async function resolveOfficialQuestion(
+  id: string, partId: string | null, fetcher: typeof fetch,
+  qualifications: readonly string[] = officialQualifications,
+): Promise<OfficialQuestion | null> {
   const match = canonicalId.exec(id);
   if (!match) return null;
   const [, paper, key] = match;
@@ -106,7 +110,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
-      q.context?.required_stimulus_unavailable ||
+      q.response_type === 'external_execution_evidence' || q.context?.required_stimulus_unavailable ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
   const prefix = `assets/${slug}/${paper}/`;

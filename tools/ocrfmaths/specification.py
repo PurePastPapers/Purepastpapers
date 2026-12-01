@@ -160,7 +160,7 @@ def registry_subject():
         *(('C', trio) for trio in combinations(minors, 3)),
     ]
     routes = [{
-        'code': '+'.join(codes), 'title': ' + '.join(COMPONENTS[code]['title'] for code in codes),
+        'code': '+'.join(codes), 'label': f"Route {route}: {' + '.join(codes)}",
         'official_route': route, 'modules': list(codes),
     } for route, codes in options]
     return {
@@ -175,7 +175,7 @@ def registry_subject():
         'module_routes': {
             'source': CONFIG['specification_url'], 'modules': modules,
             'routes': {QUALIFICATION: routes},
-            'rules': 'All candidates take Core Pure. Choose a major plus a compatible minor, or three minors. Further Pure with Technology ends after June 2028.',
+            'rules': {QUALIFICATION: 'Choose a major plus a compatible minor, or three minors. Further Pure with Technology ends after June 2028.'},
         },
     }
 

@@ -54,6 +54,15 @@ def common(regions):
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
 # Reviewed against the printed numerical methods questions and scheme.
+# Later parts reuse source statements and tables introduced after earlier parts.
+# Keep those shared statements with each affected unit.
+for number, source_part, targets in [
+    ('5','(e)',['(f)']), ('7','(b)',['(c)']),
+    ('7','(d)',['(e)(i)','(e)(ii)','(f)']),
+    ('8','(c)',['(d)','(e)','(f)'])]:
+    extra=next(u for u in byq[number] if u['part']==source_part)['context_regions']
+    for target in targets:
+        next(u for u in byq[number] if u['part']==target)['context_regions'].extend(extra)
 for u in units:
     kept=[]
     for r in u['context_regions']:

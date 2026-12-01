@@ -4,18 +4,22 @@ import re
 
 import fitz
 
+from tools.aqacs.paper_one import REVIEWED_PAPER_ONE
 from tools.boards.aqa.maths import pdf_lines, region
 from tools.boards.aqa.science_layout import extract
 
 NUMBER = re.compile(r'\d{1,2}')
 QUESTION_COLUMN = re.compile(r'\d{2}')
+MERGED_SCHEME_ROW = re.compile(r'(\d{2}) (\d{1,2}) (?:All marks|Mark is) for AO\d\b.*')
 
 
-def scheme_regions(doc, expected):
+def scheme_regions(doc, expected, *, paper_one=False, early_written=False):
     """Find each part in the repeated Qu/Pt/Guidance/Total marks tables."""
     rules, rows, starts = {}, {}, []
     for page in doc:
         rows[page.number] = body = [line for line in pdf_lines(page) if 72 < line.box[1] < 785]
+        if paper_one and any(line.text.casefold() == 'vb.net' and line.box[1] < 110 for line in body):
+            break
         rules[page.number] = borders = sorted({round(shape['rect'].y0, 2) for shape in page.get_drawings()
                                                if 42 < shape['rect'].x0 < 47 and
                                                20 < shape['rect'].width < 34 and shape['rect'].height < 1.25})
@@ -23,16 +27,26 @@ def scheme_regions(doc, expected):
             continue
         for line in body:
             x, y, _, _ = line.box
-            if not 45 < x < 58 or not QUESTION_COLUMN.fullmatch(line.text):
+            if not 45 < x < 58:
                 continue
-            same_row = [item for item in body if abs(item.box[1] - y) < 3]
-            part = [item.text for item in same_row if 76 < item.box[0] < 96 and NUMBER.fullmatch(item.text)]
-            label = line.text + (f'.{int(part[0])}' if len(part) == 1 else '')
-            if label not in expected or not any(100 <= item.box[0] < 119 for item in same_row):
+            if paper_one and (merged := MERGED_SCHEME_ROW.fullmatch(line.text)):
+                label = f'{merged[1]}.{merged[2]}'
+            elif QUESTION_COLUMN.fullmatch(line.text):
+                same_row = [item for item in body if abs(item.box[1] - y) < 3]
+                part = [item.text for item in same_row if 76 < item.box[0] < 96 and NUMBER.fullmatch(item.text)]
+                label = line.text + (f'.{int(part[0])}' if len(part) == 1 else '')
+                guidance_left = 95 if early_written else 100
+                if not any(guidance_left <= item.box[0] < 119 for item in same_row):
+                    continue
+            else:
                 continue
-            top = max((y0 for y0 in borders if y0 < y), default=0)
-            bottom = min((y1 for y1 in borders if y1 > y), default=785)
-            marks = [int(item.text) for item in body if 525 < item.box[0] < 545
+            if label not in expected:
+                continue
+            # Word's table lines can lie just below the top of a text span.
+            boundary_slack = 3 if early_written or paper_one else 0
+            top = max((y0 for y0 in borders if y0 < y + boundary_slack), default=0)
+            bottom = min((y1 for y1 in borders if y1 > y + boundary_slack), default=785)
+            marks = [int(item.text) for item in body if 525 < item.box[0] < (552 if early_written or paper_one else 545)
                      and y - 3 <= item.box[1] < min(y + 37, bottom) and NUMBER.fullmatch(item.text)]
             if marks != [expected[label]]:
                 raise ValueError(f'{label}: publisher scheme marks {marks} differ from printed tariff {expected[label]}')
@@ -45,15 +59,17 @@ def scheme_regions(doc, expected):
         raise ValueError(f'Scheme label mismatch: found {[row[2] for row in starts]}, expected {list(expected)}')
 
     result = defaultdict(list)
+    last_page = max(rules)
     for i, (start, top, label) in enumerate(starts):
-        end, stop, _ = starts[i+1] if i+1 < len(starts) else (len(doc)-1, 785, '')
+        end, stop, _ = starts[i+1] if i+1 < len(starts) else (last_page, 785, '')
         for j in range(start, end + 1):
             borders = [y for y in rules[j] if (j != start or y >= top) and (j != end or y <= stop)]
             if len(borders) < 2:
                 continue
             low, high = borders[0], borders[-1]
-            if any(100 < line.box[0] < 520 and low < line.box[1] < high for line in rows[j]):
-                result[label].append(region(doc[j], (42.5, low-.2, 559.4, high+.5)))
+            if any((83 if paper_one else 94 if early_written else 100) < line.box[0] < 520
+                   and low-1 < line.box[1] < high for line in rows[j]):
+                result[label].append(region(doc[j], (42.5, low-.2, 565 if paper_one or early_written else 559.4, high+.5)))
     if result.keys() != expected.keys():
         raise ValueError(f'Scheme rows missing for {expected.keys()-result.keys()}')
     return dict(result)
@@ -62,6 +78,19 @@ def scheme_regions(doc, expected):
 def questions(path, key):
     result = extract(path)
     by_label = {unit['label']: unit for unit in result['units']}
+    if review := REVIEWED_PAPER_ONE.get(key):
+        with fitz.open(path) as doc:
+            section_starts = review(doc, by_label)
+        section = 'A'
+        result['units'] = sorted(by_label.values(), key=lambda unit: (int(unit['parent']),
+                                 int(unit['label'].split('.')[-1]) if '.' in unit['label'] else 0))
+        for unit in result['units']:
+            section = section_starts.get(unit['parent'], section)
+            unit['section'] = section
+        # A reviewed repair may replace a split label with a verified part.
+        result['issues'] = [issue for issue in result['issues'] if not any(
+            issue.split(':')[0] in {label, label.split('.')[0]} and unit.get('recovered_part')
+            for label, unit in by_label.items())]
     if sum(unit['marks'] for unit in by_label.values()) != result['expected_marks']:
         raise ValueError(f'{key}: printed tariff total could not be reconciled: {result["issues"]}')
     if result['issues']:
@@ -78,6 +107,12 @@ def questions(path, key):
     elif key == 'AQA_7517_2022_JUNE_02':
         with fitz.open(path) as doc:
             fix_2022_written(doc, by_label)
+    elif key == 'AQA_7517_2021_NOVEMBER_02':
+        with fitz.open(path) as doc:
+            fix_2021_written(doc, by_label)
+    elif key == 'AQA_7517_2020_NOVEMBER_02':
+        with fitz.open(path) as doc:
+            fix_2020_written(doc, by_label)
     return result
 
 
@@ -170,3 +205,37 @@ def fix_2022_written(doc, units):
         units[label]['context_regions'] = []
     for label in ('09.2', '09.3'):
         units[label]['context_regions'] = [band(20, 76, 742), band(21, 60, 372)]
+
+
+def fix_2021_written(doc, units):
+    def band(page, top, bottom):
+        return region(doc[page-1], (42, top, 539, bottom))
+
+    # Use the copies provided by AQA next to these parts.
+    units['04.4']['context_regions'] = [band(8, 60, 686)]
+    units['05.4']['context_regions'] = [band(12, 61, 208)]
+    # The blank rows continue well past the last textual entry in the table.
+    units['06.1']['regions'] = [band(17, 62, 603)]
+    # Figure 7's caption and decimal value are a shared printed lead-in.
+    for label in ('10.3', '10.4'):
+        units[label]['context_regions'] = [band(25, 402, 560)]
+    for label in ('03.3', '10.5', '11.3', '11.5'):
+        units[label]['context_regions'] = []
+    # Figure 8 is an image separated from its label by white space.
+    for label in ('11.1', '11.2', '11.4'):
+        units[label]['context_regions'] = [band(27, 62, 459)]
+
+
+def fix_2020_written(doc, units):
+    def band(page, top, bottom):
+        return region(doc[page-1], (42, top, 539, bottom))
+
+    for label in ('02.1', '04.1', '04.3', '04.4', '09.2', '09.4', '11.3'):
+        units[label]['context_regions'] = []
+    for label in ('02.2', '02.3', '02.4', '02.5'):
+        page = units[label]['page']
+        units[label]['context_regions'] = [band(page, 61, 101)]
+    units['04.2']['context_regions'] = [band(11, 60, 425)]
+    units['04.4']['regions'] = [band(12, 63, 148)]
+    units['04.5']['context_regions'] = [band(12, 242, 429)]
+    units['09.3']['context_regions'] = [band(28, 60, 748)]
