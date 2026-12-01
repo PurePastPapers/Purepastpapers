@@ -2,7 +2,7 @@
 // when signed in; Log in / Sign up when signed out) and the outlet that views render into.
 // Layouts: 'app' | 'public' | 'focus' (distraction-free runner: no top bar).
 
-import { isEnabled, navGroups } from '../config/phases.js';
+import { isEnabled, navGroups } from '../config/phases.js?v=ai-marking-pilot-1';
 import { $, $$, focusSection, html, on, setHtml } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { icon } from './icons.js';
@@ -17,7 +17,7 @@ export const brand = () =>
   html`<a class="brand" href="${links.home()}" aria-label="Pure Past Papers home"><span class="brand__mark" aria-hidden="true">${pppMark()}</span><span class="brand__name">Pure Past Papers</span></a>`;
 
 const navLink = (item, className) =>
-  html`<a class="${className}" href="#${item.path}" aria-label="${item.label}" data-nav="${item.path}" data-match="${(item.match || []).join(' ')}">${item.label}${item.feature && !isEnabled(item.feature) ? html`<span class="badge badge--soon">Soon</span>` : ''}</a>`;
+  html`<a class="${className}" href="#${item.path}" aria-label="${item.label}" data-nav="${item.path}" data-match="${(item.match || []).join(' ')}">${item.label}${item.feature && !item.pilot && !isEnabled(item.feature) ? html`<span class="badge badge--soon">Soon</span>` : ''}</a>`;
 
 const themeLabel = () => (activeTheme() === 'dark' ? 'Light mode' : 'Dark mode');
 

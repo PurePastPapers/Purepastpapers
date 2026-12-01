@@ -5,10 +5,10 @@
 import { observeSourceImages } from './data/source-images.js';
 import { observeExaminerReports } from './data/examiner-reports.js';
 import { APP } from './config/app.config.js';
-import { isEnabled } from './config/phases.js';
+import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js';
+import * as shell from './ui/shell.js?v=ai-marking-pilot-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -24,7 +24,7 @@ import { links } from './core/links.js';
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const papersView = () => import('./ui/views/papers.js');
-const comingSoonView = () => import('./ui/views/coming-soon.js');
+const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
 function flashcardsView() {
   flashcardsStyles ??= new Promise((resolve, reject) => {
@@ -49,7 +49,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=no-add-later-1') : import('./ui/views/landing.js?v=audit-fixes-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=ai-marking-pilot-1') : import('./ui/views/landing.js?v=ai-marking-pilot-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
@@ -58,17 +58,17 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=ai-marking-controls-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=ai-marking-pilot-1') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ai-marking-controls-1'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ai-marking-pilot-1'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
-  { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-wrong-test-1'), auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=ai-marking-pilot-1'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
-  { path: '/account', load: () => import('./ui/views/account.js'), auth: true },
+  { path: '/account', load: () => import('./ui/views/account.js?v=ai-marking-pilot-1'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];

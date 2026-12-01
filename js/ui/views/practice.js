@@ -41,8 +41,8 @@ import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-6';
-import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
+import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
 const SOURCE_CHOICES = [

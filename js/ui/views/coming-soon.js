@@ -5,7 +5,7 @@
 // The route, navigation entry and data model already exist; flipping the feature flag in
 // js/config/phases.js replaces this page with the real section.
 
-import { FEATURES, isEnabled, PHASES, phaseOf } from '../../config/phases.js';
+import { FEATURES, isEnabled, PHASES, phaseOf } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { html, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { icon } from '../icons.js';
@@ -13,7 +13,7 @@ import { pageHead } from '../ui.js';
 import { links } from '../../core/links.js';
 
 const ICONS = { aiPastPapers: 'sparkle', predictedPapers: 'target', aiMarking: 'check' };
-const STATUS = { live: ['Live', 'live'], coming_soon: ['Coming later', 'soon'] };
+const STATUS = { live: ['Live', 'live'], pilot: ['School pilot', 'live'], coming_soon: ['Coming later', 'soon'] };
 
 export async function mount(element, context) {
   const key = context.options.feature;
@@ -74,8 +74,8 @@ export async function mount(element, context) {
           </section>
           <section class="card ruled tilt-1">
             <i class="tape tape--l" aria-hidden="true"></i>
-            <h2 class="card__title">When it’s coming</h2>
-            <p class="muted small">Each phase opens once the one before it is running.</p>
+            <h2 class="card__title">Site roadmap</h2>
+            <p class="muted small">Explore what’s live, in a pilot or planned.</p>
             <ol class="phases">
               ${PHASES.map(
                 (entry) =>
@@ -85,7 +85,7 @@ export async function mount(element, context) {
                       <p class="phases__title">${entry.title} ${entry.id === phase.id ? html`<span class="hand">this page</span>` : ''}</p>
                       <p class="small muted">${entry.summary}</p>
                     </div>
-                    <span class="badge ${entry.status === 'live' ? 'badge--live' : 'badge--soon'}">${STATUS[entry.status]?.[0] || ''}</span>
+                    <span class="badge ${entry.status !== 'coming_soon' ? 'badge--live' : 'badge--soon'}">${STATUS[entry.status]?.[0] || ''}</span>
                   </li>`,
               )}
             </ol>
