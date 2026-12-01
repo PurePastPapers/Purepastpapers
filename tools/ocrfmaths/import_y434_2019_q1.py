@@ -132,6 +132,7 @@ def convert(value):
         return target
     return value
 questions=convert(questions)
+paper['assessment_resources']=[{'label':'Official printed answer booklet (PDF)','url':entry['documents']['answer_booklet']['url'],'kind':'answer_booklet'}]
 write_pack('ocrfmaths',paper,questions,asset_bytes,repo=ROOT)
 shutil.rmtree(assets)
 

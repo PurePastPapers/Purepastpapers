@@ -35,6 +35,13 @@ def render(regions,name,kind='question_paper'):
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
 def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def normalized(regions, kind):
+    result=[]
+    for r in regions:
+        page=docs[kind][r['page']-1]
+        w,h=page.rect.width,page.rect.height
+        result.append({'page':r['page'],'bbox':[r['bbox'][0]/w,r['bbox'][1]/h,r['bbox'][2]/w,r['bbox'][3]/h]})
+    return result
 def common(regions):
     # Merge overlapping slices, including the parser's nested-parent/bridge duplicate.
     out=[]
@@ -54,7 +61,7 @@ next(u for u in byq['15'] if u['part']=='(c)')['context_regions']=[region(7,336,
 for u in units:
     kept=[]
     for r in u['context_regions']:
-        pix=docs['question_paper'][r['page']-1].get_pixmap(clip=fitz.Rect(r['bbox']),alpha=False)
+        pix=docs['question_paper'][r['page']-1].get_pixmap(matrix=fitz.Matrix(2,2),clip=fitz.Rect(r['bbox']),alpha=False)
         im=Image.open(io.BytesIO(pix.tobytes('png'))).convert('L')
         if im.getextrema()[0] <= 225: kept.append(r)
     u['context_regions']=kept
@@ -116,8 +123,8 @@ for u in units:
           'scheme_source_sha256':entry['documents']['mark_scheme']['sha256'],
           'question_source_url':entry['documents']['question_paper']['url'],
           'scheme_source_url':entry['documents']['mark_scheme']['url'],
-          'source_regions':u['question_regions'],'context_regions':common(u['context_regions']),
-          'part_scheme_regions':u['scheme_regions'],'original_parts':[label] if label else []}}
+          'source_regions':normalized(u['question_regions'],'question_paper'),'context_regions':normalized(common(u['context_regions']),'question_paper'),
+          'part_scheme_regions':normalized(u['scheme_regions'],'mark_scheme'),'original_parts':[label] if label else []}}
     if label: q.update(parent_question_id=f'{PID}_Q{int(n):02}',part_label=label)
     if u['context_regions']:
       q['context']['stem_image_url']=render(common(u['context_regions']),f'Q{int(n):02}_U{idx:02}_context')
@@ -136,5 +143,7 @@ paper={'paper_id':PID,'paper_type':'real_past_paper','subject_id':SID,'board':'O
  'official_source_url':entry['documents']['question_paper']['url'],
  'examiner_report_url':entry['documents']['examiner_report']['url']}
 assert len(questions)==39 and paper['available_marks']==144
+paper['assessment_resources']=[{'label':'Official printed answer booklet (PDF)','url':entry['documents']['answer_booklet']['url'],'kind':'answer_booklet'}]
+paper['data_sheet_url']=entry['data_sheet']['url']
 write_pack('ocrfmaths',paper,questions,assets,repo=ROOT)
 for doc in docs.values():doc.close()

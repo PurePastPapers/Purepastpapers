@@ -95,6 +95,15 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
   }));
 }
 
+async function previewAqaMaths(page) {
+  const registry = JSON.parse(readFileSync(new URL('../data/subjects.json', import.meta.url)));
+  const board = JSON.parse(readFileSync(new URL('../data/imports/aqamaths/subject.json', import.meta.url)));
+  await page.route('**/data/subjects.json', route => route.fulfill({ json: [...registry, board] }));
+  for (const directory of ['questions', 'papers']) {
+    await page.route('**/data/' + directory + '/' + board.subject_id + '.json', route => route.fulfill({ json: [] }));
+  }
+}
+
 async function writeWithPen(container) {
   const canvas = container.locator('.ink-editor__canvas');
   await canvas.evaluate(element => {
@@ -348,17 +357,7 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
     const page = await browser.newPage();
     await page.route('https://**', route => route.abort());
-    const registry = JSON.parse(readFileSync(new URL('../data/subjects.json', import.meta.url)));
-    // The staged specification is available only to this browser, before public catalogue activation.
-    const board = {
-      subject_id: alternative, subject: 'Mathematics', level: 'A-Level', board: 'AQA', spec_code: '7357',
-      sp_prefix: 'AQA_MATH', category_group: 'stem', subject_category: 'STEM', grade_scheme: 'alevel',
-      practice_modes: ['timed_test', 'individual'], has_written_exam: true, qualifications: [{ code: '7357', label: 'A-Level' }],
-    };
-    await page.route('**/data/subjects.json', route => route.fulfill({ json: [...registry.filter(item => item.subject_id !== alternative), board] }));
-    for (const directory of ['questions', 'papers']) {
-      await page.route('**/data/' + directory + '/' + alternative + '.json', route => route.fulfill({ json: [] }));
-    }
+    await previewAqaMaths(page);
     await mockAccount(page, aqaPaper, alternative, 'aqamaths', {
       initialProgress, otherPacks: [{ subject_id: subject, file: 'maths/' + paper + '.json' }],
     });
@@ -425,4 +424,53 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     await browser?.close();
     server.kill();
   }
+});
+
+test('a staged AQA Maths timed paper preserves typed and written answers for marking after the clock stops', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 90_000,
+}, async (t) => {
+  const subjectId = 'AQA_ALEVEL_MATH_7357';
+  const paperId = 'AQA_7357_2023_JUNE_01';
+  const typed = paperId + '_Q01_U01', written = paperId + '_Q02_U01';
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('https://**', route => route.abort());
+  await previewAqaMaths(page);
+  await mockAccount(page, paperId, subjectId, 'aqamaths');
+  await page.goto(base + '/#/paper/' + subjectId + '/' + paperId);
+  await page.getByRole('button', { name: /Sit timed/ }).click();
+  const clock = page.getByLabel('Time remaining');
+  await clock.waitFor();
+  await page.getByRole('button', { name: 'Pause the clock' }).click();
+  await page.getByRole('button', { name: 'Resume the clock' }).first().click();
+  const areas = page.locator('.runner textarea[data-answer]');
+  assert.equal(await areas.count(), 41);
+  assert.equal(await page.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
+  await page.locator('textarea[data-answer="' + typed + '"]').fill('Synthetic timed answer');
+  const ink = page.locator('[data-session-ink="' + written + '"]');
+  await ink.getByRole('button', { name: 'Write with Pencil' }).click();
+  await writeWithPen(ink);
+  await ink.getByText('Saved on this device', { exact: true }).waitFor();
+  await page.locator('.runner__bar [data-finish]').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+  const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+  await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+  await batch.getByText(/Suggested total: 1 out of 1/).waitFor();
+  const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score'));
+  assert.deepEqual((await calls()).map(call => [call.questionId, call.answerText]), [[typed, 'Synthetic timed answer']]);
+  await batch.getByRole('button', { name: /Review handwriting/ }).click();
+  const panel = page.locator('[data-ai-panel="' + written + '"]');
+  await panel.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+  await panel.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
+  assert.equal((await calls()).length, 1);
+  await panel.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
+  await panel.getByText(/Suggested mark: 1 out of 1/).waitFor();
+  const scores = await calls();
+  assert.deepEqual(scores.map(call => call.questionId), [typed, written]);
+  assert.match(scores[1].image.dataUrl, /^data:image\/jpeg;base64,/);
+  assert.equal(Object.hasOwn(scores[1], 'answerText'), false);
 });

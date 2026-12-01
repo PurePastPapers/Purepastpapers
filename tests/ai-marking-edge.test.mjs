@@ -107,7 +107,7 @@ function mockedEdge(options = {}) {
       output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(next) }] }],
       usage: { input_tokens: 182, output_tokens: 54 },
     });
-  });
+  }, options.qualifications);
   async function send(body, headers = { Authorization: authorization }) {
     const response = await handler(new Request('https://db.example.test/functions/v1/ai-marking', {
       method: 'POST', headers, body: JSON.stringify(body),
@@ -253,7 +253,6 @@ test('official A-level scope includes June 2023 Statistics Q2(d) and loads the s
   const catalogue = await edge.send({ action: 'catalogue' });
   assert.deepEqual(new Set(catalogue.qualifications), new Set([
     '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
-    '7357', '7402', '7405', '7408', '7517', 'H420', 'H556', 'H645',
     '9HI0', '7182', '7181', '7192', '7191', '7152', '7037', '7036', 'Cambridge Technical',
   ]));
   const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
@@ -426,12 +425,17 @@ test('school marking sends the selected AQA and OCR Maths part and its exact pub
     ['aqamaths', 'AQA_7357_2023_JUNE_01', 'Q05_U02', 5, 1],
     ['ocrfmaths', 'OCR_H645_2019_JUNE_Y434', 'Q01_U02', 1, 2],
   ]) {
+    const qualifications = [paperId.split('_')[1]];
     const edge = mockedEdge({
+      qualifications,
       official: { label: `Question ${number}, part (b)`, maxMarks },
       providerResponses: [mark(...Array.from({ length: maxMarks }, (_, i) => point(String(i + 1), 0)))],
     });
     const questionId = paperId + '_' + unitId;
     const request = { ...snapshot, action: 'score', questionId, answerText: 'Synthetic unanswered computation' };
+    const published = mockedEdge({ official: true });
+    assert.equal((await published.send({ ...request, partId: '(b)', qualifications })).status, 'unavailable');
+    assert.deepEqual(published.calls.map(call => call.endpoint), ['user', 'ai_marking_can_access']);
     assert.equal((await edge.send({ ...request, partId: '(a)' })).status, 'unavailable');
     const result = await edge.send({ ...request, partId: '(b)' });
     assert.equal(result.status, 'marked');
@@ -445,7 +449,7 @@ test('school marking sends the selected AQA and OCR Maths part and its exact pub
     assert.equal(content[selected + 1].image_url, 'data:image/webp;base64,' + bundle.assets[unitId + '.webp'].base64);
     const sibling = bundle.assets[unitId.replace('U02', 'U01') + '_scheme.webp'];
     assert.ok(content.every(item => item.image_url !== 'data:image/webp;base64,' + sibling.base64));
-    const absent = mockedEdge({ official: { label: 'unused', maxMarks }, omitAsset: unitId + '_scheme.webp' });
+    const absent = mockedEdge({ qualifications, official: { label: 'unused', maxMarks }, omitAsset: unitId + '_scheme.webp' });
     assert.equal(Object.hasOwn(await absent.send({ ...request, partId: '(b)' }), 'marks'), false);
     assert.ok(absent.calls.every(call => call.endpoint !== 'responses'));
   }

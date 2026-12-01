@@ -117,7 +117,7 @@ def unit_id(paper_id, label):
     return f'{paper_id}_Q{label.replace(".", "_")}' + ('_W' if '.' not in label else '')
 
 
-def assemble_pack(group, config, component, documents, units, schemes, tags, leaves):
+def assemble_pack(group, config, component, documents, units, schemes, tags, leaves, evidence_reviewed):
     pid, slug = group['paper_id'], config['slug']
     source, scheme = documents['question_paper'], documents['mark_scheme']
     assets, series, year = {}, group['series'], group['year']
@@ -133,6 +133,9 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
              'official_source_url':source['url'], 'full_paper_pdf_url':source['url'],
              'full_mark_scheme_pdf_url':scheme['url'],
              'question_source_sha256':source['sha256'], 'scheme_source_sha256':scheme['sha256']}
+    if config['spec_code'] == '7408' and group['component'].startswith('3'):
+        paper.update(component_of='7408/3',
+                     duration_note='Paper 3 is two hours in total: about 70 minutes for Section A and 50 minutes for one Section B option.')
     if report := documents.get('examiner_report'):
         paper['examiner_report_url'] = report['url']
     if insert := documents.get('insert'):
@@ -157,6 +160,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
             parent, _, part = label.partition('.')
             name = f'Q{label.replace(".", "_")}'
             mark_row = schemes[label]
+            eligible = evidence_reviewed and not unit['removed'] and not tags[label].get('review_blocker')
             ctx = {'full_question_pdf_url':source['url']+f"#page={unit['page']}",
                    'full_scheme_pdf_url':scheme['url'], 'official_scheme_required':True}
             if unit['context_regions']:
@@ -167,7 +171,9 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                                               'url':insert['url']}]
             if unit['removed']:
                 ctx['required_stimulus_unavailable'] = 'The AQA public question paper omits required source material.'
-            provenance = {'review_status':'source_aligned', 'qualification_code':config['spec_code'],
+            elif reason := tags[label].get('review_blocker'):
+                ctx['required_stimulus_unavailable'] = reason
+            provenance = {'review_status':'model_reviewed' if eligible else 'source_aligned', 'qualification_code':config['spec_code'],
                           'question_source_url':source['url']+f"#page={unit['page']}",
                           'scheme_source_url':scheme['url']+f"#page={mark_row['regions'][0]['page']}",
                           'question_source_sha256':source['sha256'], 'scheme_source_sha256':scheme['sha256'],
@@ -179,6 +185,8 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                           'content_year_basis':'AS co-teaching content' if level==12 else 'A-level content',
                           'difficulty_basis':'Printed tariff estimate',
                           'context_basis':'Official question-paper crop with supporting source regions'}
+            if eligible:
+                provenance.update(reviewer_type='model', source_review='Source question and scheme crop audit with reviewed topic associations')
             records.append({**refs, **route, 'paper_id':pid, 'question_id':unit_id(pid,label),
                             'parent_question_id':f'{pid}_Q{parent}', 'question_number':str(int(parent)),
                             **({'part_label':label} if part else {}), 'marks':marks,
@@ -190,7 +198,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                             'primary_spec_points':point_ids,
                             'crossover_spec_points':[leaves[code]['id'] for code in crossover if code not in primary],
                             'preview_text':tags[label].get('preview',leaves[primary[0]]['title']),
-                            'include_in_custom_pool':False, 'scheme_scope':'part' if part else 'full_question',
+                            'include_in_custom_pool':eligible, 'scheme_scope':'part' if part else 'full_question',
                             'scheme_question_number':label, 'context':ctx, 'provenance':provenance,
                             'depends_on_question_ids':[unit_id(pid,other) for other in unit['dependencies']],
                             'content':{'question_html':'', 'mark_scheme_html':'',
@@ -241,7 +249,11 @@ def process(job):
     review = reviews.get(pid, {})
     tags = review.get('units', {})
     if not tags:
-        return {**evidence, 'status':'topic_review_required'}
+        alignment = [{'label': u['label'], 'marks': u['marks'], 'page': u['page'],
+                      'source_regions': u['regions'], 'context_regions': u['context_regions'],
+                      'scheme_regions': schemes[u['label']]['regions'], 'dependencies': u['dependencies'],
+                      'required_stimulus_unavailable': u['removed']} for u in units]
+        return {**evidence, 'status':'topic_review_required', 'aligned_units':alignment}
     if (review.get('question_sha256') != documents['question_paper']['sha256']
             or review.get('scheme_sha256') != documents['mark_scheme']['sha256']):
         return {**evidence, 'status':'review_revision_mismatch'}
@@ -249,7 +261,22 @@ def process(job):
     if set(tags)!=unit_labels or any(not value.get('topics') or not set(value['topics']+value.get('prerequisites',[])) <= leaves.keys()
                                      for value in tags.values()):
         return {**evidence, 'status':'topic_review_incomplete', 'unreviewed_labels':sorted(unit_labels-tags.keys())}
-    paper, records, assets = assemble_pack(group,config,component,documents,units,schemes,tags,leaves)
+    # Coordinates below are supplemental evidence from the exact publisher revision
+    # pinned by the source hashes above.
+    with fitz.open(documents['question_paper']['local_path']) as question_pdf:
+        seen = set()
+        for unit in units:
+            review_unit = tags[unit['label']]
+            context = [science_layout.source_region(question_pdf, page-1, fitz.Rect(bounds))
+                       for page, bounds in review_unit.get('additional_context', [])]
+            unit['context_regions'] = science_layout.merge_regions(unit['context_regions'] + context)
+            dependencies = list(dict.fromkeys(unit['dependencies'] + review_unit.get('required_previous_parts', [])))
+            if not set(dependencies) <= seen:
+                raise ValueError(f"{pid} {unit['label']}: dependency does not name a previous scored part")
+            unit['dependencies'] = dependencies
+            seen.add(unit['label'])
+    paper, records, assets = assemble_pack(group,config,component,documents,units,schemes,tags,leaves,
+                                           review.get('evidence_reviewed') is True)
     pack = write_pack(config['slug'],paper,records,assets)
     if report := documents.get('examiner_report'):
         try:
@@ -261,7 +288,8 @@ def process(job):
             write_json(ROOT / 'data/imports' / config['slug'] / 'reports' / path.name,summary)
             evidence['examiner_report_sections'] = len(summary['sections'])
             evidence['examiner_report_file'] = str(path)
-    return {**evidence,'status':'staged_source_aligned','pack':pack['file']}
+    return {**evidence, 'status':'staged_source_aligned', 'pack':pack['file'],
+            'reviewed_units':sum(q['include_in_custom_pool'] for q in records)}
 
 
 def main():

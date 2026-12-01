@@ -38,7 +38,7 @@ function configuredPrivacyURL(value?: string) {
   return null;
 }
 
-export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
+export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch, qualifications: readonly string[] = officialQualifications) {
   return async (request: Request) => {
     const origin = request.headers.get('Origin') || '';
     const headers = new Headers({
@@ -108,14 +108,14 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
       const { action, questionId, partId = null, attemptId, revision } = input;
       if (action === 'catalogue') return reply({
-        status: 'available', privacyUrl, qualifications: officialQualifications,
+        status: 'available', privacyUrl, qualifications,
         questions: evidenceFixtures.map(({ questionId: id, requiresAnswerImage }) => ({ id, requiresAnswerImage })),
       });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||
           (partId !== null && (typeof partId !== 'string' || !identifier.test(partId))) ||
           (action !== 'capability' && action !== 'score')) return reply(unavailable, 400);
       const reviewed = resolveEvidence(questionId, null);
-      const evidence = reviewed ? resolveEvidence(questionId, partId) : await resolveOfficialQuestion(questionId, partId, fetcher);
+      const evidence = reviewed ? resolveEvidence(questionId, partId) : await resolveOfficialQuestion(questionId, partId, fetcher, qualifications);
       if (!evidence) return reply(unavailable);
       if (action === 'capability') return reply({ status: 'available', privacyUrl });
       if (typeof attemptId !== 'string' || !identifier.test(attemptId) ||

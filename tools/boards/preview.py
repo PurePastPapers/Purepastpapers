@@ -2,7 +2,8 @@
 """Preview staged exam boards through the normal PPP app on localhost.
 
 python tools/boards/preview.py aqamaths ocrfmaths
-Only this server's three catalogue responses include the selected candidates.
+This server lists the selected candidates and limits scored sessions to reviewed,
+source-complete questions.
 The source checkout and live catalogue are never rewritten.
 """
 import argparse
@@ -20,6 +21,40 @@ CANDIDATES = ("aqamaths", "aqabiology", "aqachem", "aqaphysics", "aqacs",
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def reviewed_pack(pack):
+    """Filter once before the app loads content, including direct paper routes."""
+    questions = {q["question_id"]: q for q in pack["questions"]
+                 if q.get("provenance", {}).get("review_status") == "model_reviewed"
+                 and q.get("include_in_custom_pool") is not False
+                 and not q.get("context", {}).get("required_stimulus_unavailable")}
+    while True:
+        blocked = [key for key, q in questions.items()
+                   if any(dep not in questions for dep in q.get("depends_on_question_ids", []))]
+        if not blocked:
+            break
+        for key in blocked:
+            del questions[key]
+    if len(questions) == len(pack["questions"]):
+        return pack
+    papers = []
+    for paper in pack["papers"]:
+        ids = [key for key in paper["question_ids"] if key in questions]
+        if ids == paper["question_ids"]:
+            papers.append(paper)
+            continue
+        partial = {**paper, "question_ids": ids, "coverage_status": "partial"}
+        if not paper.get("choice_groups"):
+            partial["available_marks"] = sum(questions[key]["marks"] for key in ids)
+        else:
+            partial.pop("available_marks", None)
+            for field in ("choice_groups", "choice_choose", "choice_rule"):
+                partial.pop(field, None)
+        if not ids:
+            partial.update(resources_only=True, catalogue_verified=True, available_marks=0)
+        papers.append(partial)
+    return {**pack, "papers": papers, "questions": list(questions.values())}
 
 
 def preview_catalogues(slugs):
@@ -48,6 +83,9 @@ def preview_catalogues(slugs):
                 raise ValueError(f"{name} is duplicated, empty or belongs to another qualification")
             packs["packs"].append({"file": name, "subject_id": sid})
             pack_names.add(name)
+            visible = reviewed_pack(pack)
+            if visible is not pack:
+                overlays[f"/data/packs/{name}"] = visible
             for paper in pack["papers"]:
                 pid = paper["paper_id"]
                 report_path = DATA / "imports" / slug / "reports" / f"{pid}.json"

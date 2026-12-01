@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import * as api from '../js/data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage } from '../js/data/ai-marking.js';
 import { subjectChoiceLabel } from '../js/ui/ui.js';
@@ -12,8 +14,27 @@ const banks = [
   ['OCR_ALEVEL_PHYS_H556', 'ocrphysics'], ['OCR_ALEVEL_FMATH_H645', 'ocrfmaths'],
 ];
 
+test('staged qualification specs, packs, questions and evidence are excluded from deployment', () => {
+  const paths = banks.flatMap(([subject, slug]) => {
+    const [board, , , code] = subject.split('_');
+    const paper = board + '_' + code + '_2024_JUNE_01.json';
+    return [
+      'data/imports/' + slug + '/subject.json', 'data/specs/' + subject + '.json',
+      'data/papers/' + subject + '.json', 'data/questions/' + subject + '.json',
+      'data/packs/' + slug + '/' + paper, 'data/' + slug + '-assets/' + paper,
+      'data/reports/' + slug + '/' + paper,
+    ];
+  });
+  const excluded = execFileSync('git', [
+    '-c', 'core.excludesFile=.assetsignore', 'check-ignore', '--no-index', '--stdin',
+  ], { cwd: fileURLToPath(new URL('..', import.meta.url)), input: paths.join('\n'), encoding: 'utf8' });
+  assert.deepEqual(new Set(excluded.trim().split('\n')), new Set(paths));
+});
+
 test('new board qualifications resolve the same scored unit and marking evidence in browser and edge', async () => {
-  const catalogue = { qualifications: new Set(officialQualifications), questions: new Map() };
+  const staged = banks.map(([subject]) => subject.split('_').at(-1));
+  assert.ok(staged.every(code => !officialQualifications.includes(code)));
+  const catalogue = { qualifications: new Set(staged), questions: new Map() };
   for (const [subject_id, slug] of banks) {
     const [board, , , code] = subject_id.split('_');
     const paper = `${board}_${code}_2023_JUNE_01`;
@@ -31,15 +52,16 @@ test('new board qualifications resolve the same scored unit and marking evidence
     };
     assert.deepEqual(aiMarkingCoverage(catalogue, unit), { requiresAnswerImage: false });
     assert.equal(aiMarkingAnswerLimit(unit), 6000);
-    const resolved = await resolveOfficialQuestion(id, '(b)', fetchPack);
+    assert.equal(await resolveOfficialQuestion(id, '(b)', fetchPack), null);
+    const resolved = await resolveOfficialQuestion(id, '(b)', fetchPack, staged);
     assert.equal(resolved.partId, '(b)');
     assert.equal(resolved.maxMarks, unit.marks);
     assert.deepEqual(resolved.references.map(({name}) => name), ['Q03_b.webp', 'MS03_b.webp']);
     assert.equal(resolved.bundleUrl, `https://purepastpapers.com/data/${slug}-assets/${paper}.json`);
-    assert.equal(await resolveOfficialQuestion(id, '(a)', fetchPack), null);
+    assert.equal(await resolveOfficialQuestion(id, '(a)', fetchPack, staged), null);
     for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }]) {
       assert.equal(aiMarkingCandidate({ ...unit, ...patch }), false);
-      assert.equal(await resolveOfficialQuestion(id, '(b)', async () => Response.json({ questions: [{ ...unit, ...patch }] })), null);
+      assert.equal(await resolveOfficialQuestion(id, '(b)', async () => Response.json({ questions: [{ ...unit, ...patch }] }), staged), null);
     }
   }
 });
