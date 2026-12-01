@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=ai-marking-pilot-1';
+import * as shell from './ui/shell.js?v=teacher-pilot-dec1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -23,6 +23,9 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-3');
+const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2-status'))[name] });
+const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=teacher-3'))[name] });
 const papersView = () => import('./ui/views/papers.js');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
@@ -69,6 +72,19 @@ const ROUTES = [
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
   { path: '/account', load: () => import('./ui/views/account.js?v=ai-marking-pilot-1'), auth: true },
+  { path: '/teacher', load: terminalView, auth: true, staff: true },
+  { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
+  { path: '/teacher/class/:classId/homework', load: homeworkView('mountTeacherHomework'), auth: true, staff: true },
+  { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },
+  { path: '/homework', load: homeworkView('mountStudentHomework'), auth: true, member: true },
+  { path: '/homework/:homeworkId', load: homeworkView('mountHomeworkSession'), auth: true, member: true },
+  { path: '/teacher/class/:classId/personalised', load: personalisedView('mountTeacherPersonalisedHomework'), auth: true, staff: true },
+  { path: '/teacher/personalised/:homeworkId', load: personalisedView('mountTeacherPersonalisedResults'), auth: true, staff: true },
+  { path: '/homework/personalised/:homeworkId', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
+  { path: '/teacher/review/:homeworkId/:studentId', load: () => import('./ui/views/homework-review.js?v=teacher-4'), auth: true, staff: true },
+  { path: '/classes', load: terminalView, auth: true, member: true },
+  { path: '/join', load: terminalView, auth: true },
+  { path: '/join/:code', load: terminalView, auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];
@@ -199,7 +215,13 @@ async function handleRoute() {
   };
 
   try {
-    if (!route) {
+    let permitted = Boolean(route);
+    if (route?.staff) permitted = await api.isTeacher();
+    if (route?.member && !isEnabled('teacherTerminal')) {
+      permitted = Boolean(api.cloudAccountId() && (await api.myClasses()).length);
+    }
+    if (ticket !== navigation) return;
+    if (!permitted) {
       context.setTitle('Page not found');
       setHtml(
         view,
@@ -213,7 +235,14 @@ async function handleRoute() {
     }
     const module = await load();
     if (ticket !== navigation) return;
-    const dispose = await module.mount(view, context);
+    let viewContext = context;
+    if (path.startsWith('/teacher/results/') || path.startsWith('/teacher/personalised/') || path.startsWith('/homework/')) {
+      const { withReview } = await import('./teacher/review-adapter.js?v=teacher-4');
+      if (ticket !== navigation) return;
+      if (path.includes('/personalised/')) viewContext = { ...context, decorateHomeworkContext: withReview };
+      else viewContext = withReview(context, path.startsWith('/teacher/results/') ? api.teacherHomeworkResults : undefined);
+    }
+    const dispose = await module.mount(view, viewContext);
     if (ticket !== navigation) {
       if (typeof dispose === 'function') dispose();
       return;

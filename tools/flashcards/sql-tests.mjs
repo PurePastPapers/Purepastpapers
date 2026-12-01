@@ -6,7 +6,7 @@
 // migration are applied in order, and the database is dropped afterwards. Never
 // point this at a hosted project: it creates and drops databases.
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,7 +30,14 @@ for (const test of tests) {
   psql('postgres', ['-c', `create database ${database}`]);
   try {
     psql(database, ['-f', join(root, 'supabase/tests/local/supabase-shim.sql')]);
-    for (const migration of migrations) psql(database, ['-f', migration]);
+    for (const migration of migrations) {
+      // pg_net exists on hosted Supabase but not ordinary local PostgreSQL.
+      // Run the rest of the migration, including the real triggers, unchanged.
+      if (basename(migration) === '20261130123000_feedback_email_alerts.sql') {
+        const sql = readFileSync(migration, 'utf8').replace('create extension if not exists pg_net with schema extensions;', '-- pg_net is unavailable in the local QA shim');
+        psql(database, ['-f', '-'], { input: sql, stdio: ['pipe', 'pipe', 'pipe'] });
+      } else psql(database, ['-f', migration]);
+    }
     psql(database, ['-f', test]);
     console.log(`ok - ${basename(test)}`);
   } catch (error) {

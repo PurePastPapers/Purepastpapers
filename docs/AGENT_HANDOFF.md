@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-28 (Europe/London)
 
+## Teacher terminal pilot
+
+The teacher terminal is on a founder-review branch. The launch switch is
+`FEATURES.teacherTerminal.enabled` in `js/config/phases.js`. Staff still need a
+database grant. Class membership and voluntary Data Hub sharing are separate.
+See [the implementation plan](TEACHER-TERMINAL-PLAN.md) and
+[the private staff provisioning procedure](teacher-phase1-admin.md).
+Use synthetic accounts for testing until the founders clear real pupil use.
+
 ## Current release state (28 November 2026)
 
 This section supersedes historical implementation/deployment claims below. Production
