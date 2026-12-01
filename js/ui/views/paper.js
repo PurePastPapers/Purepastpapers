@@ -7,7 +7,7 @@ import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
-import { loadReportIndex, reportSourceUrl } from '../../data/examiner-reports.js';
+import { loadReportIndex, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
 import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
@@ -176,7 +176,7 @@ export async function mount(element, context) {
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
-                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official examiner’s report (PDF)</a>` : ''}
+                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}
                 </div>`
               : questions.length

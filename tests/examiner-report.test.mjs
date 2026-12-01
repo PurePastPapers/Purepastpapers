@@ -142,19 +142,34 @@ test('extracted report files are well formed and indexed', () => {
   const files = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
     .flatMap((entry) => readdirSync(path.join(dir, entry.name)).filter((name) => name.endsWith('.json')).map((name) => `${entry.name}/${name}`));
   assert.equal(Object.keys(index.papers).length, files.length, 'index.json lists every report file');
+  const printedLabel = /^\d+(?:\.\d+|(?:\([a-z]+\))+)?(?:–\d+(?:\.\d+|(?:\([a-z]+\))+)?)*$/;
   for (const file of files) {
     const data = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
     assert.equal(data.format, 'examiner-report-text-v1', file);
-    assert.equal(index.papers[data.paper_id]?.file, file);
-    assert.match(data.source_url, /^https:\/\//);
-    assert.match(data.source_sha256, /^[0-9a-f]{64}$/);
+    const indexed = index.papers[data.paper_id];
+    assert.equal(indexed?.file, file);
+    assert.equal(indexed.sections, data.sections.length, file);
+    if (indexed.source_url) assert.equal(indexed.source_url, data.source_url, file);
+    assert.equal(indexed.source_kind, data.source_kind, file);
+    assert.ok(!index.unavailable?.[data.paper_id], file);
+    const sources = new Map();
+    for (const source of [data, ...(data.sources || [])]) {
+      assert.match(source.source_url, /^https:\/\//, file);
+      assert.match(source.source_sha256, /^[0-9a-f]{64}$/, file);
+      assert.ok(Number.isInteger(source.source_pages) && source.source_pages > 0, file);
+      assert.ok(!sources.has(source.source_url), file);
+      sources.set(source.source_url, source.source_pages);
+    }
     assert.ok(Array.isArray(data.sections));
     for (const entry of data.sections) {
       assert.ok(entry.targets.length && entry.targets.every((target) =>
-        (target.q ? /^\d+$/.test(target.q) : /^[A-Z]$/.test(target.section)) &&
+        (target.q ? printedLabel.test(target.q) : /^[A-Z]$/.test(target.section)) &&
         (!target.part || normPart(target.part))), `${file} ${entry.heading}`);
-      assert.ok(entry.pages.every((page) => Number.isInteger(page) && page >= 1 && page <= data.source_pages), `${file} ${entry.heading}`);
+      const lastPage = sources.get(entry.source_url || data.source_url);
+      assert.ok(lastPage, `${file} ${entry.heading} has a declared source`);
+      assert.ok(entry.pages.length && entry.pages.every((page) => Number.isInteger(page) && page >= 1 && page <= lastPage), `${file} ${entry.heading}`);
       assert.ok(entry.paras.every((para) => ['p', 'li', 'h', 'ex', 'tip'].includes(para.k) && typeof para.t === 'string'));
+      if (data.coverage_status === 'page_only') assert.ok(!entry.paras.length && !entry.img?.length, `${file} contains a reproduced excerpt`);
     }
   }
 });

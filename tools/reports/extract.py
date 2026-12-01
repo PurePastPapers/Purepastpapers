@@ -578,16 +578,59 @@ def build_paper(paper, pdf, slug):
 
 def write_index():
     index = {'format': 'examiner-report-index-v1', 'papers': {}}
-    for path in sorted((REPO / 'data/reports').glob('*/*.json')):
+    reports_root = REPO / 'data/reports'
+    reports = {}
+    for path in sorted(reports_root.glob('*/*.json')):
         report = json.loads(path.read_text())
-        index['papers'][report['paper_id']] = {
-            'file': str(path.relative_to(REPO / 'data/reports')),
+        paper_id = report['paper_id']
+        if paper_id in reports:
+            raise ValueError(f'More than one report entry for {paper_id}')
+        reports[paper_id] = report
+        index['papers'][paper_id] = {
+            'file': str(path.relative_to(reports_root)),
             'sections': len(report['sections']),
         }
-    availability = REPO / 'data/imports/reports/availability.json'
-    if availability.is_file():
-        index['unavailable'] = json.loads(availability.read_text())['unavailable']
-    target = REPO / 'data/reports/index.json'
+
+    # Match the runtime merge order: a pack can add or replace a catalogue link.
+    pack_root = REPO / 'data/packs'
+    pack_index = json.loads((pack_root / 'index.json').read_text())
+    source_urls = {}
+    for path in sorted((REPO / 'data/papers').glob('*.json')):
+        for paper in json.loads(path.read_text()):
+            if paper['paper_id'] in reports and 'examiner_report_url' in paper:
+                source_urls[paper['paper_id']] = paper['examiner_report_url']
+    for entry in pack_index['packs']:
+        if entry.get('enabled') is False:
+            continue
+        for paper in json.loads((pack_root / entry['file']).read_text())['papers']:
+            if paper['paper_id'] in reports and 'examiner_report_url' in paper:
+                source_urls[paper['paper_id']] = paper['examiner_report_url']
+    for paper_id, report in reports.items():
+        if source_urls.get(paper_id) != report['source_url']:
+            index['papers'][paper_id]['source_url'] = report['source_url']
+        if report.get('source_kind'):
+            index['papers'][paper_id]['source_kind'] = report['source_kind']
+
+    evidence_root = REPO / 'data/imports/reports'
+    availability = evidence_root / 'availability.json'
+    notices = json.loads(availability.read_text())['unavailable'] if availability.is_file() else {}
+    for path in sorted(evidence_root.glob('*-source-audit.json')):
+        for paper_id, evidence in json.loads(path.read_text()).get('papers', {}).items():
+            if evidence.get('status') != 'not_published' or paper_id in notices:
+                continue
+            url = evidence.get('source_url')
+            digest = evidence.get('source_sha256')
+            pages = evidence.get('source_pages', 0)
+            if not (url and url.startswith('https://') and re.fullmatch(r'[a-f0-9]{64}', digest or '') and pages > 0):
+                raise ValueError(f'Missing source provenance for no-report notice {paper_id}')
+            notices[paper_id] = {'status': 'absent', 'reason': evidence['reason'], 'source_url': url,
+                                 'source_sha256': digest, 'source_pages': pages, 'pages': [1]}
+    if notices:
+        conflicts = reports.keys() & notices.keys()
+        if conflicts:
+            raise ValueError(f'Conflicting report and no-report notice: {sorted(conflicts)}')
+        index['unavailable'] = notices
+    target = reports_root / 'index.json'
     target.write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n')
     return index
 

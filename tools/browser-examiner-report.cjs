@@ -17,6 +17,7 @@ const base = process.env.AUDIT_URL || 'http://localhost:5173';
 const SUBJECT = 'EDX_ALEVEL_PHYS_9PH0';
 const PAPER = 'EDX_9PH0_2020_OCTOBER_02';
 const PDF = 'https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/9PH0_02_pef_20201217.pdf';
+const SECOND_PDF = 'https://example.test/component-feedback.pdf';
 const PACK_FILE = `physics/${PAPER}.json`;
 const REPORT_PATH = `/data/reports/physics/${PAPER}.json`;
 const PACK = require('../data/packs/index.json').packs.find((entry) => entry.file === PACK_FILE && entry.enabled !== false);
@@ -57,15 +58,59 @@ async function installFixture(page, mode = 'valid') {
     ...PACK_DATA,
     questions: PACK_DATA.questions.filter((question) => TEST_QUESTIONS.has(question.question_id)),
   }}));
-  const papers = mode === 'pdf-only' ? {} : {[PAPER]: {file: `physics/${PAPER}.json`, sections: REPORT.sections.length}};
-  await page.route('**/data/reports/index.json', (route) => route.fulfill({json: {format: 'examiner-report-index-v1', papers}}));
+  const linked = mode === 'page-only';
+  const papers = ['pdf-only', 'not-published'].includes(mode) ? {} : {[PAPER]: {
+    file: `physics/${PAPER}.json`, sections: linked ? 1 : REPORT.sections.length,
+    ...(linked ? {source_kind: 'sample_commentary'} : {}),
+  }};
+  const unavailable = mode === 'not-published' ? {[PAPER]: {status: 'absent', source_url: PDF}} : {};
+  await page.route('**/data/reports/index.json', (route) => route.fulfill({json: {format: 'examiner-report-index-v1', papers, unavailable}}));
   await page.route(`**${REPORT_PATH}`, (route) => {
     requests++;
     if (mode === 'missing') return route.fulfill({status: 404});
     if (mode === 'wrong-paper') return route.fulfill({json: {...REPORT, paper_id: 'EDX_9PH0_2020_OCTOBER_01', source_url: 'https://example.invalid/wrong-paper.pdf'}});
+    if (linked) return route.fulfill({json: {
+      ...REPORT, coverage_status: 'page_only', source_kind: 'sample_commentary',
+      general: {pages: [2], paras: []},
+      sources: [{source_url: SECOND_PDF, source_pages: 15, source_sha256: '1'.repeat(64)}],
+      sections: [{...REPORT.sections[0], source_url: SECOND_PDF, pages: [11, 12], paras: [], figures: [{page: 13}]}],
+    }});
     return route.fulfill({json: REPORT});
   });
   return () => requests;
+}
+
+async function checkTargetedPageLinks(browser) {
+  const page = await browser.newPage({viewport: {width: 768, height: 900}, reducedMotion: 'reduce'});
+  try {
+    const requests = await installFixture(page, 'page-only');
+    await openPractice(page);
+    const card = await goTo(page, `[data-card="${id(12, 1)}"]`);
+    await card.getByRole('button', {name: 'Sample-answer commentary', exact: true}).click();
+    const panel = card.getByRole('region', {name: /Sample-answer commentary for/});
+    const links = panel.locator('.er-sec a');
+    await links.first().waitFor();
+    const urls = () => links.evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+    const pages = [11, 12, 13].map((number) => `${SECOND_PDF}#page=${number}`);
+    assert.deepEqual(await urls(), pages, 'secondary PDF links include scoped pages and candidate response');
+    assert.equal(await panel.getByRole('link', {name: 'Open page 11'}).getAttribute('href'), pages[0]);
+    assert.doesNotMatch(await panel.innerText(), /reproduced as printed/);
+    await card.locator('[data-scheme]').click();
+    assert.deepEqual(await urls(), pages);
+    await card.locator('[data-scheme]').click();
+    await panel.locator('.erpanel__close').click();
+    assert.equal(await panel.count(), 0);
+
+    const unmatched = await goTo(page, `[data-card="${id(12, 2)}"]`);
+    await unmatched.getByRole('button', {name: 'Sample-answer commentary', exact: true}).click();
+    const fallback = unmatched.locator('.erpanel');
+    assert.equal(await fallback.getByRole('link', {name: 'General feedback on this paper · Page 2'}).getAttribute('href'), `${PDF}#page=2`);
+    assert.equal(await fallback.getByRole('link', {name: 'Open the full report'}).getAttribute('href'), PDF);
+    assert.equal(await fallback.locator('.er-sec').count(), 0);
+    assert.equal(requests(), 1, 'both cards reuse the same paper data');
+  } finally {
+    await page.close();
+  }
 }
 
 async function enterDemo(page) {
@@ -160,6 +205,12 @@ async function checkPdfFallback(browser, mode) {
     const requests = await installFixture(page, mode);
     await openPractice(page);
     const card = await goTo(page, `[data-card="${id(12, 1)}"]`);
+    if (mode === 'not-published') {
+      assert.equal(await card.locator('[data-report]').count(), 0, 'publisher notice suppresses the old catalogue link');
+      assert.ok(await card.locator('[data-scheme]').isVisible());
+      assert.equal(requests(), 0);
+      return;
+    }
     await card.getByRole('button', {name: 'Examiner’s report', exact: true}).click();
     const report = card.locator('.erpanel');
     const source = report.getByRole('link', {name: /Open (?:the full report|page \d+)/});
@@ -305,7 +356,8 @@ async function checkQuestionSet(browser) {
     ['Practice and zoom', checkPracticeReport],
     ['question set', checkQuestionSet],
     ['timed marking and review', checkTimedReport],
-    ...['pdf-only', 'wrong-paper', 'missing'].map((mode) => [mode, (browser) => checkPdfFallback(browser, mode)]),
+    ['targeted secondary source and sample commentary', checkTargetedPageLinks],
+    ...['pdf-only', 'wrong-paper', 'missing', 'not-published'].map((mode) => [mode, (browser) => checkPdfFallback(browser, mode)]),
   ];
   for (const [name, check] of checks) {
     const browser = await chromium.launch({headless: true, ...(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {})});

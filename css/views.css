@@ -1162,6 +1162,7 @@
    Opens under whichever is showing, question or mark scheme, so a student can read the
    scheme and the examiners' comments together. Text, not crops (docs/EXAMINER-REPORTS.md). */
 .btn.is-on { background: var(--accent-wash); }
+.qcard button.btn[data-report] { min-width: 0; max-width: 100%; white-space: normal; text-align: center; }
 .erpanel {
   margin-top: 14px;
   padding: 12px 14px 10px;

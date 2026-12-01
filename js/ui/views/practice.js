@@ -32,7 +32,7 @@ import { saveSubjectSettings, scStyle, tintPage } from '../subject-colours.js';
 import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validScience } from '../../engine/sciences.js';
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
-import { hasExaminerReport, loadReportIndex, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
+import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
 import { placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
@@ -1531,7 +1531,8 @@ export async function mount(element, context) {
   function reportButton(id, paper) {
     if (!hasExaminerReport(paper)) return '';
     const open = state.reportQuestions.includes(id);
-    return html`<button type="button" class="btn btn--sm ${open ? 'is-on' : ''}" data-report="${id}" aria-expanded="${open}">${icon('book', { size: 15 })} ${open ? 'Hide examiner’s report' : 'Examiner’s report'}</button>`;
+    const title = reportLabel(paper);
+    return html`<button type="button" class="btn btn--sm ${open ? 'is-on' : ''}" data-report="${id}" aria-expanded="${open}">${icon('book', { size: 15 })} ${open ? `Hide ${title.toLowerCase()}` : title}</button>`;
   }
 
   function questionCard(question, { locked = null, partsMissing = null } = {}) {
