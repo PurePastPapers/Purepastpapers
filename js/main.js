@@ -60,7 +60,7 @@ const ROUTES = [
   { path: '/practice', load: () => import('./ui/views/practice.js?v=ink-history-2') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ink-history-2'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ai-marking-test-1'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
   { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-wrong-test-1'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },

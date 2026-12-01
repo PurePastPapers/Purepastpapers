@@ -364,7 +364,7 @@ export async function mount(element, context) {
     return ({
       abstained: 'The answer or mark scheme needs review. Use the mark scheme to self-mark.',
       unavailable: 'AI marking is not available for this question or account. Use the mark scheme to self-mark.',
-      quota: 'AI marking is unavailable right now. Use the mark scheme to self-mark.',
+      quota: 'The daily AI marking limit has been reached. Try again tomorrow or use the mark scheme.',
       busy: 'A request is already running. Try again in a moment.',
       failed: 'Could not create a suggestion. Your saved mark is unchanged. You can retry or self-mark.',
     })[status] || 'AI marking is unavailable right now. Your saved mark is unchanged. You can retry or self-mark.';
@@ -647,13 +647,17 @@ export async function mount(element, context) {
 
   const aiBatchEligible = !wholePaper && ['custom_test', 'full_paper'].includes(session.kind);
   const aiBatchSupported = () => questions.filter(question => aiEligible(question) && aiMarkingCoverage(aiCatalogue?.result, question));
-  const aiBatchPending = () => aiBatchSupported().filter(question => {
-    const id = question.question_id;
+  const aiBatchUnmarked = () => aiBatchSupported().filter(question => {
     const state = aiState(question);
-    return session.marks[id] == null && !state.pending && ['ready', 'error'].includes(state.phase)
+    return session.marks[question.question_id] == null && !state.pending && !['result', 'accepted'].includes(state.phase);
+  });
+  const aiBatchPending = () => aiBatchUnmarked().filter(question => {
+    const id = question.question_id;
+    return ['ready', 'error'].includes(aiState(question).phase)
       && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingAnswerLimit(question)
       && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
   });
+  const aiBatchHandwritten = () => aiBatchUnmarked().filter(question => inkPresent(question) && answerSource(question) !== 'typed');
   const aiBatchResults = () => questions.filter(question => {
     const state = aiMarking.get(question.question_id);
     return state?.suggestion && ['result', 'accepted'].includes(state.phase);
@@ -664,22 +668,23 @@ export async function mount(element, context) {
   });
 
   function aiBatchContents() {
-    const supported = aiBatchSupported();
-    if (!supported.length) return '';
+    if (!aiBatchSupported().length) return '';
     const pending = aiBatchPending();
+    const handwritten = aiBatchHandwritten();
     const scored = aiBatchResults();
     const unapplied = aiBatchUnapplied();
     const awarded = scored.reduce((total, question) => total + aiMarking.get(question.question_id).suggestion.marks, 0);
     const scoredMax = scored.reduce((total, question) => total + question.marks, 0);
     const attemptMax = sum(questions, question => question.marks);
     const running = Boolean(aiBatch?.running);
-    const short = question => `${aiMarking.get(question.question_id).suggestion.marks}/${question.marks}`;
     return html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>
-      ${scored.length ? '' : html`<p class="small ai-marking__intro">AI can read your typed answers and suggest a mark for each from the real mark scheme. Use the question controls below for handwriting.</p>`}
-      ${pending.length || running && aiBatch?.stage === 'marking' ? html`<div class="row row--tight">
-        <button type="button" class="btn btn--primary" data-ai-batch-start ${running || !pending.length ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>
+      ${!scored.length && (pending.length || handwritten.length) ? html`<p class="small ai-marking__intro">Get suggested marks for your answers using the official mark schemes.</p>` : ''}
+      ${pending.length || handwritten.length || running && aiBatch?.stage === 'marking' ? html`<div class="row row--tight">
+        ${pending.length || running && aiBatch?.stage === 'marking' ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>` : ''}
+        ${handwritten.length ? html`<button type="button" class="btn ${pending.length ? '' : 'btn--primary'}" data-ai-batch-ink="${handwritten[0].question_id}" ${running ? 'disabled' : ''}>Review handwriting · ${numberOf(handwritten[0])}</button>` : ''}
       </div>` : ''}
-      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : scored.length ? '' : 'No other typed answers are ready for AI marking.')}</p>
+      <p class="small muted" role="status" tabindex="-1">${aiBatch?.message || (pending.length ? `${plural(pending.length, 'typed answer')} ready for AI marking.` : !scored.length && !handwritten.length ? 'No answers are ready for AI marking. You can enter your marks below.' : '')}</p>
+      ${handwritten.length ? html`<p class="small muted">${plural(handwritten.length, 'handwritten answer')} to review. Check each transcription before it is scored.</p>` : ''}
       ${scored.length ? html`<div class="ai-marking__result">
         <p class="ai-marking__mark">Suggested total: ${awarded} out of ${scoredMax}<span class="ai-marking__band"> · ${plural(scored.length, 'answer')}</span></p>
         ${scoredMax < attemptMax ? html`<p class="small muted">AI covered ${scoredMax} of ${attemptMax} possible marks. Enter any remaining marks below.</p>` : ''}
@@ -720,18 +725,25 @@ export async function mount(element, context) {
     refreshAiBatch();
     try {
       if (!(await confirmAiPrivacy(aiState(candidates[0]), candidates.length))) return;
+      let needsReview = 0;
       for (const [index, question] of candidates.entries()) {
         if (!currentAiBatch(batch)) return;
         batch.message = `Checking answer ${index + 1} of ${candidates.length} · ${numberOf(question)}`;
         refreshAiBatch();
         const outcome = await submitAiMark(question.question_id, batch);
-        if (outcome === 'abstained' || outcome === 'marked' || !outcome) continue;
+        if (outcome === 'marked' || !outcome) continue;
+        if (outcome === 'abstained' || outcome === 'unavailable') {
+          needsReview++;
+          continue;
+        }
         batch.message = outcome === 'quota'
           ? 'You reached the AI marking limit. Review the suggestions below and use the mark schemes for the remaining answers.'
           : 'AI marking paused. Review any suggestions below or try the remaining answers again.';
         return;
       }
-      batch.message = 'AI marking finished. Review the suggested marks and any answers that still need a mark.';
+      batch.message = needsReview
+        ? `AI finished. ${plural(needsReview, 'answer')} still need${needsReview === 1 ? 's' : ''} a mark. Check the details below.`
+        : 'AI marking finished. Review the suggested marks below.';
     } finally {
       batch.running = false;
       if (currentAiBatch(batch)) refreshAiBatch();
@@ -1684,6 +1696,14 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-ai-batch-start]', runAiBatch);
   on(element, 'click', '[data-ai-batch-apply]', applyAiBatch);
+  on(element, 'click', '[data-ai-batch-ink]', (event, button) => {
+    if (aiBatch?.running) return;
+    const panel = element.querySelector(`[data-ai-panel="${CSS.escape(button.dataset.aiBatchInk)}"]`);
+    const target = panel?.querySelector('[data-ai-transcribe], [data-ai-transcript], [data-ai-mark]:enabled')
+      || panel?.querySelector('[data-ai-source][value="ink"]');
+    target?.focus();
+    target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
   on(element, 'click', '[data-ai-mark]', async (event, button) => { await submitAiMark(button.dataset.aiMark); refreshAiBatch(); });
   on(element, 'click', '[data-ai-transcribe]', (event, button) => { if (!aiBatch?.running) void transcribeAiAnswer(button.dataset.aiTranscribe); });
   on(element, 'input', '[data-ai-transcript]', (event, area) => {
