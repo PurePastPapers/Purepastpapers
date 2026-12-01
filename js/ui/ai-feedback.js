@@ -8,7 +8,6 @@ export const aiMarkingHeading = () => html`<div class="ai-marking__head"><h3 cla
 export const aiMarkingIntro = (privacyUrl, { batch = false } = {}) => html`<p class="small ai-marking__intro">${batch
   ? 'OpenAI receives the typed answers you choose to mark, one at a time, with the relevant questions and mark schemes.'
   : 'OpenAI receives your selected typed answer or handwriting image with the question and mark scheme.'}
-  Leave personal information out of your answers.
   <a href="${isSafeUrl(privacyUrl) ? privacyUrl : '/privacy/ai-marking/'}" target="_blank" rel="noopener">AI marking privacy notice</a></p>`;
 
 export const aiMarkingLookupError = () => html`

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { aiMarkingCandidate } from '../js/data/ai-marking.js';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
@@ -408,4 +409,22 @@ test('a temporary official image outage is a retryable failure with no cached ve
   assert.equal(completion.body.p_outcome, 'failed');
   assert.equal(completion.body.p_payload, null);
   assert.equal((await edge.send(input)).marks, 2);
+});
+
+test('questions with a missing required stimulus are ineligible for AI marking', async () => {
+  const { questions } = JSON.parse(await readFile(
+    new URL('../data/packs/chem/OCR_H032_2017_JUNE_02.json', import.meta.url), 'utf8',
+  ));
+  const affected = questions.filter(question => question.context?.required_stimulus_unavailable);
+  assert.deepEqual(affected.map(question => question.question_id), [
+    'OCR_H032_2017_JUNE_02_Q04_b_ii',
+    'OCR_H032_2017_JUNE_02_Q05_c',
+  ]);
+  const edge = mockedEdge({ official: true });
+  for (const question of affected) {
+    assert.equal(aiMarkingCandidate(question), false);
+    assert.deepEqual(await edge.send({ action: 'capability', questionId: question.question_id }), {
+      code: 200, status: 'unavailable',
+    });
+  }
 });
