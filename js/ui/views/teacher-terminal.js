@@ -141,6 +141,7 @@ export function classSettings(c, subject, subjects, homeworkCount) {
   </div><div class="account-col">
     ${card('Marking and homework', html`
       ${toggle('ai_enabled', 'AI marking for homework', 'AI suggests a mark for each written answer. You can change any mark.', c.ai_enabled)}
+      ${toggle('mark_by_question', 'Mark one question across the class', 'Adds a marking view that shows every pupil\'s answer to the same question, one after another.', !!c.mark_by_question)}
       ${toggle('accept_late', 'Accept late hand-ins', 'Late work is still handed in and labelled late. Turn off to close homework at its due time.', c.accept_late !== false)}
       ${toggle('show_class_average', 'Show pupils the class average', 'After the due date, pupils see the class average next to their own score.', !!c.show_class_average)}`)}
     ${card('Archive or delete', html`
