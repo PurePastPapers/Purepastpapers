@@ -24,7 +24,7 @@ import { links } from './core/links.js';
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-2');
-const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2'))[name] });
+const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2-status'))[name] });
 const papersView = () => import('./ui/views/papers.js');
 const comingSoonView = () => import('./ui/views/coming-soon.js');
 let flashcardsStyles;

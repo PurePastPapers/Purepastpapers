@@ -3,6 +3,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { getSubjects, getBundle, specIndex } from '../../data/content-repository.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js';
+import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
 import { buildTest } from '../../engine/test-builder.js';
 import { collapseLinked } from '../../engine/linked-parts.js';
 import { paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
@@ -14,7 +15,6 @@ import { toast } from '../ui.js';
 const href = (path) => `#${path}`;
 const errorText = (error) => error?.message || 'Please try again.';
 const dateText = (date) => date ? new Date(date).toLocaleString() : 'No due date';
-const dueStatus = (row) => row.empty ? 'No matching questions' : row.submitted_at ? (row.due_at && new Date(row.submitted_at) > new Date(row.due_at) ? 'Submitted late' : 'Submitted') : row.due_at && Date.now() > new Date(row.due_at).getTime() ? 'Overdue' : row.started_at ? 'In progress' : 'Not started';
 const partsOf = (snapshot) => (snapshot?.groups || []).flatMap(group => group.parts || []);
 const listOf = (value) => Array.isArray(value) ? value : [];
 
@@ -132,7 +132,7 @@ export async function mountStudentHomework(element, context) {
   context.setTitle('Homework');
   try {
     const rows = listOf(await api.studentListHomework());
-    setHtml(element, html`<main class="stack"><a href="#/classes">Back to classes</a><h1>Homework</h1>${rows.length ? html`<div class="stack">${rows.map(row => html`<article class="card"><h2>${row.title}</h2><p>Due ${dateText(row.due_at)}</p><p>${dueStatus(row)}</p><a class="btn" href="${href(`${row.kind === 'topic' || row.kind === 'mistakes' ? '/homework/personalised/' : '/homework/'}${encodeURIComponent(row.homework_id)}`)}">${row.submitted_at ? 'View homework' : 'Open homework'}</a></article>`)}</div>` : html`<p>No homework assigned yet.</p>`}</main>`);
+    setHtml(element, html`<main class="stack"><a href="#/classes">Back to classes</a><h1>Homework</h1>${rows.length ? html`<div class="stack">${rows.map(row => html`<article class="card"><h2>${row.title}</h2><p>Due ${dateText(row.due_at)}</p><p>${homeworkStatus(row)}</p><a class="btn" href="${href(`${row.kind === 'topic' || row.kind === 'mistakes' ? '/homework/personalised/' : '/homework/'}${encodeURIComponent(row.homework_id)}`)}">${row.submitted_at ? 'View homework' : 'Open homework'}</a></article>`)}</div>` : html`<p>No homework assigned yet.</p>`}</main>`);
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
 
@@ -259,7 +259,9 @@ export async function mountHomeworkResults(element, context) {
     const result = await (context.homeworkAdapter?.results || api.teacherHomeworkResults)({ p_homework_id: context.params.homeworkId });
     const klass = await api.teacherClass({ class_id: result.class_id });
     const names = new Map(listOf(klass.members).map(member => [member.student_id, member.display_name]));
-    const rows = listOf(result.students);
+    const rows = listOf(result.students).map(row => ({
+      ...row, elapsed_seconds: row.elapsed_seconds ?? homeworkElapsedSeconds(row),
+    }));
     const partLabel = (row, id) => partsOf(row.snapshot || result.snapshot).find(part => part.id === id)?.reference || id;
     const lost = new Map();
     for (const row of rows.filter(row => row.submitted_at)) for (const answer of listOf(row.answers)) {
@@ -273,6 +275,6 @@ export async function mountHomeworkResults(element, context) {
     const losses = [...lost.values()].filter(item => item.marks > 0).sort((a, b) => b.marks - a.marks);
     setHtml(element, html`<main class="stack"><h1>${result.title}</h1><p>Due ${dateText(result.due_at)}. ${context.homeworkAdapter?.effectiveScores ? 'Scores show teacher marks where reviewed and self marks otherwise.' : 'Scores are self-marked by pupils.'}</p>
       <h2>Lost marks across submitted work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
-      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${dueStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dateText(row.submitted_at)}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}<p>${context.homeworkAdapter?.effectiveScores ? (listOf(row.answers).every(a => a.source === 'teacher_marked') ? 'Teacher marked total' : listOf(row.answers).every(a => a.source !== 'teacher_marked') ? 'Self-marked total' : 'Total (teacher and self marks)') : 'Self-marked'}: ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.mark) || 0), 0)} / ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0)}</p><ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${context.homeworkAdapter?.effectiveScores && a.source === 'teacher_marked' ? 'Teacher marked' : 'Self-marked'} ${a.mark} / ${a.max_marks}, ${a.lost_marks} lost</li>`)}</ul>${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">Review answers</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
+      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dateText(row.submitted_at)}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}<p>${context.homeworkAdapter?.effectiveScores ? (listOf(row.answers).every(a => a.source === 'teacher_marked') ? 'Teacher marked total' : listOf(row.answers).every(a => a.source !== 'teacher_marked') ? 'Self-marked total' : 'Total (teacher and self marks)') : 'Self-marked'}: ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.mark) || 0), 0)} / ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0)}</p><ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${context.homeworkAdapter?.effectiveScores && a.source === 'teacher_marked' ? 'Teacher marked' : 'Self-marked'} ${a.mark} / ${a.max_marks}, ${a.lost_marks} lost</li>`)}</ul>${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">Review answers</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
