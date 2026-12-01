@@ -323,7 +323,18 @@ export async function mount(element, context) {
   if (!state.inkSaved || typeof state.inkSaved !== 'object') state.inkSaved = {};
   // Which go is open on each question is chosen fresh on each visit (the "done this before?" popup).
   state.goes = {};
-  if (user) for (const id of Object.keys(state.drafts)) if (api.attemptsFor(id).length) delete state.drafts[id];
+  // A draft already saved into an attempt is dropped, so the box starts empty for a new go. A draft
+  // typed after the newest attempt (not saved yet) is kept: leaving the page and coming back, for
+  // example after opening the mark scheme PDF, must not lose it.
+  if (user) for (const [id, draft] of Object.entries(state.drafts)) {
+    const attempts = api.attemptsFor(id.includes(':') ? id.slice(id.lastIndexOf(':') + 1) : id);
+    if (!attempts.length) continue;
+    const newest = attempts.reduce((latest, attempt) => {
+      const times = [attempt.edited_at, attempt.updated_at, attempt.answered_at, attempt.timestamp].filter(Boolean);
+      return times.reduce((most, time) => (time > most ? time : most), latest);
+    }, '');
+    if (!draft?.typed_at || draft.typed_at <= newest) delete state.drafts[id];
+  }
   if (!Array.isArray(state.schemeQuestions)) state.schemeQuestions = state.showScheme && state.openQuestion ? [state.openQuestion] : [];
   if (!Array.isArray(state.closedQuestions)) state.closedQuestions = [];
   if (!Array.isArray(state.reportQuestions)) state.reportQuestions = [];
@@ -2201,7 +2212,9 @@ export async function mount(element, context) {
     state.seed = Math.floor(Math.random() * 1e9);
   }, { keepControls: true }));
   on(element, 'input', '[data-answer]', (event, input) => {
-    (state.drafts[partStateKey(cardOf(input), input.dataset.answer)] ||= {}).answer = input.value;
+    const draft = (state.drafts[partStateKey(cardOf(input), input.dataset.answer)] ||= {});
+    draft.answer = input.value;
+    draft.typed_at = new Date().toISOString();
     invalidatePracticeAi(input.dataset.answer, 'Your answer changed. Request a new suggestion for the current answer.');
     save();
   });
