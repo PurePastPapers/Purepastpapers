@@ -111,7 +111,7 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
         ? html`<fieldset class="step">
             <legend><i>${step++}</i>Choose your set texts</legend>
             <p class="step__hint">Practice and tests only show questions on these texts. Ask your teacher if you are not sure, and change them any time.</p>
-            ${textFields(subject, savedTextChoice(subject), questions ? textQuestionCounts(subject, questions) : null)}
+            ${textFields(subject, savedTextChoice(subject), questions ? textQuestionCounts(subject, questions) : null, SUBJECT_SWATCHES.find((s) => s.id === startSwatch).hex)}
           </fieldset>`
         : ''}
       ${subject.grade_policy === 'raw_marks_only' ? '' : html`<fieldset class="step">
@@ -172,6 +172,7 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
         const input = event.target;
         if (input.name === 'swatch') {
           dialog.querySelector('[data-preview]').style.setProperty('--sc', SUBJECT_SWATCHES.find((s) => s.id === input.value).hex);
+          dialog.querySelector('[data-text-fields]')?.style.setProperty('--sc', SUBJECT_SWATCHES.find((s) => s.id === input.value).hex);
         }
         if (input.name === 'tier') {
           const counts = countsFor(input.value);

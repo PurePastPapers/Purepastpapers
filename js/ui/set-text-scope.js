@@ -6,6 +6,7 @@ import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { OTHER_TEXT, chosenTitles, hasSetTexts, normaliseTexts, questionOptions, setTextConfig, textsConfigured } from '../engine/set-texts.js';
 import { banner, openModal } from './ui.js';
+import { subjectColour } from './subject-colours.js';
 
 const PREF = 'setTexts';
 
@@ -41,22 +42,22 @@ export function textQuestionCounts(subject, questions = []) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** The picker: one group of cards per slot. Values are read back with readTextFields. */
-export function textFields(subject, choice, counts = null) {
+export function textFields(subject, choice, counts = null, colour = null) {
   const clean = normaliseTexts(subject, choice);
-  const card = (slot, value, title, line) =>
-    html`<label class="tier-pick text-pick"><input type="radio" name="text-${slot.id}" value="${value}" ${(clean[slot.id] || '') === value ? 'checked' : ''} /><span class="tier-pick__card"><b>${title}</b>${line ? html`<small>${line}</small>` : ''}</span></label>`;
-  return html`<div class="text-fields" data-text-fields>
+  const card = (slot, value, title, line, kind = 'text') =>
+    html`<label class="text-pick text-pick--${kind}"><input type="radio" name="text-${slot.id}" value="${value}" ${(clean[slot.id] || '') === value ? 'checked' : ''} /><span class="text-pick__card">${kind === 'text' ? html`<span class="text-pick__spine" aria-hidden="true"></span>` : ''}<span class="text-pick__body"><b>${title}</b>${line ? html`<small>${line}</small>` : ''}</span><span class="text-pick__tick" aria-hidden="true"></span></span></label>`;
+  return html`<div class="text-fields" data-text-fields ${colour ? `style="--sc:${colour}"` : ''}>
     ${setTextConfig(subject).slots.map((slot) => {
       const groups = [...new Set(slot.options.map((option) => option.group || ''))];
       return html`<fieldset class="text-slot">
         <legend class="field__label">${slot.label}</legend>
         ${groups.map((group) => html`${group ? html`<p class="text-slot__group small">${group}</p>` : ''}
-          <div class="tier-picks text-picks" role="radiogroup" aria-label="${slot.label}${group ? `, ${group}` : ''}">
+          <div class="text-picks" role="radiogroup" aria-label="${slot.label}${group ? `, ${group}` : ''}">
             ${slot.options.filter((option) => (option.group || '') === group).map((option) => card(slot, option.id, option.title, counts ? (counts.get(option.id) ? plural(counts.get(option.id), 'question') : 'No questions yet') : ''))}
           </div>`)}
-        <div class="tier-picks text-picks text-picks--other" role="radiogroup" aria-label="${slot.label}: other answers">
-          ${card(slot, OTHER_TEXT, 'A different text', 'We have no questions on it yet')}
-          ${card(slot, '', 'Not decided yet', 'Shows every text here')}
+        <div class="text-picks text-picks--other" role="radiogroup" aria-label="${slot.label}: other answers">
+          ${card(slot, OTHER_TEXT, 'A different text', 'We have no questions on it yet', 'other')}
+          ${card(slot, '', 'Not decided yet', 'Shows every text here', 'other')}
         </div>
         ${slot.elsewhere ? html`<p class="small muted text-slot__elsewhere">Not in our questions yet: ${slot.elsewhere}.</p>` : ''}
       </fieldset>`;
@@ -76,7 +77,7 @@ export function setTextDialog({ subject, choice, counts }) {
   return openModal({
     title: `${subject.subject}: your set texts`,
     wide: true,
-    body: html`<p class="muted">Practice, tests and your topic list only show questions on the texts you choose. Questions that are not about one text, such as unseen poetry, always stay.</p>${textFields(subject, choice, counts)}`,
+    body: html`<p class="muted">Practice, tests and your topic list only show questions on the texts you choose. Questions that are not about one text, such as unseen poetry, always stay.</p>${textFields(subject, choice, counts, subjectColour(subject))}`,
     actions: [
       { label: 'Cancel', cancel: true },
       { label: 'Save texts', variant: 'primary', collect: (dialog) => readTextFields(dialog, subject) },
