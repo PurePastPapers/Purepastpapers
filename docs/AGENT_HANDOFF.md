@@ -1,12 +1,16 @@
 # Agent handoff: Supabase accounts and progress sync
 
-Last updated: 2026-11-28 (Europe/London)
+Last updated: 2026-12-01 (Europe/London)
 
 ## Question banks and scored parts (1 December 2026)
 
 [PR #155](https://github.com/PurePastPapers/Purepastpapers/pull/155) covers the Question Picker, Build a Test and full-paper runner. The reference cases are Edexcel 9MA0/01 October 2020 Q11(a) and Q11(b), which have separate examiner commentary, and 9FM0/02 June 2023 Q7(b), whose two-mark tariff agrees with the question paper. OCR GCSE PE uses 290 printed parts in place of 101 grouped entries across 18 papers. Existing saved tests can still resolve both published shapes of the 101 original records.
 
 The integrated catalogue has 40 subjects, 52 qualification/board rows and 1,659 paper records. Local Chromium scoring and saved-review checks covered all 50 populated rows and all 48 rows offering full sittings. OCR Applied Science H051/H151 has partial specimen practice. The two Art and Design rows have no written exam. The PR links the code and CI. The separate audit evidence records verification against the production domain.
+
+[PR #162](https://github.com/PurePastPapers/Purepastpapers/pull/162) restores the six archived OCR PE reports for June 2018, June 2019 and Autumn 2020. The June sources provide targets for 121 scored units and verified omissions for eleven. The Autumn reports provide paper-wide feedback for 72 units. Rebuild with `tools/reports/ocr_pe_archives.py` using its checksum-pinned PDFs. The source panel identifies archived hosting and shows the appropriate general or question scope.
+
+The [release check](https://github.com/PurePastPapers/Purepastpapers/actions/runs/46757301679) passed 823 of 825 tests with two optional skips and zero failures. Validation returned zero errors and 83 partial-extraction warnings. Updated qualification coverage, source limitations and production evidence are recorded in [the audit delivery](audits/2026-12-01/README.md).
 
 ## Teacher terminal pilot
 
