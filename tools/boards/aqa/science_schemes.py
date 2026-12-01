@@ -19,7 +19,7 @@ OPTION = re.compile(r'^([A-D])(?:\s*\(AO[1-4]\))?$')
 OBJECTIVE_KEY = re.compile(r'Keys to Objective Test Questions.*each correct answer is worth 1 mark', re.I)
 
 
-def horizontal_rules(page, width_ratio=.72):
+def horizontal_rules(page, width_ratio=.72, footer_margin=49):
     pieces = []
     for path in page.get_drawings():
         for item in path['items']:
@@ -30,7 +30,7 @@ def horizontal_rules(page, width_ratio=.72):
                 rect = item[1]
             else:
                 continue
-            if rect.width >= 8 and rect.height <= .8 and 52 < rect.y0 < page.rect.height-49:
+            if rect.width >= 8 and rect.height <= .8 and 52 < rect.y0 < page.rect.height-footer_margin:
                 pieces.append((rect.y0,rect.x0,rect.x1))
     ruled = []
     for y,x0,x1 in sorted(pieces):
@@ -216,10 +216,20 @@ def extract(path, units):
             for r,label in refs:
                 above_rules = [rule for rule in rules if rule[0] < center(r)]
                 below_rules = [rule for rule in rules if rule[0] > center(r)]
-                if not above_rules or not below_rules:
+                if not above_rules:
                     continue
                 start, x0, x1 = above_rules[-1]
-                end = below_rules[0][0]
+                if below_rules:
+                    end = below_rules[0][0]
+                elif headings and len(refs) == 1 and any(
+                    y > center(r) and abs(left-x0) < 3 and abs(right-x1) < 3
+                    for y,left,right in horizontal_rules(page, footer_margin=20)
+                ):
+                    # An overlong table may close below the running footer.
+                    # The matching borders establish the row; keep the footer outside the crop.
+                    end = page.rect.height-51
+                else:
+                    continue
                 if end-start < 13:
                     continue
                 header = next((head for head in reversed(headings) if center(head) < center(r)),None)
