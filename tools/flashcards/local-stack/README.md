@@ -21,9 +21,19 @@ node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-a
 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-card-editing.mjs
 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-fsrs.mjs
 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-catalogue.mjs
+PPP_TEACHER_QA=1 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-teacher-phase1.mjs
 ```
 
 Each run recreates the `ppp_fc_browser` database (or a fresh `ppp_fc_*` database per
 SQL file), creates `main`, `school` and `lookalike` accounts, and drops the database
 afterwards. Set `PPP_FLASHCARD_QA_APKG` to choose the Anki package (default: the
 modern Anki fixture).
+
+The local shim supplies empty stand-ins for production-only import staging tables,
+Vault secrets and Supabase authentication helpers. The hosted `pg_net` extension
+is omitted locally; the email trigger still runs with no secret and sends no HTTP.
+The teacher browser check grants staff access only to its synthetic `main` user.
+For a checkout containing only homework phase 2 or phase 3, set
+`PPP_TEACHER_PHASE=2` or `PPP_TEACHER_PHASE=3` with the homework check above;
+the default is phase 4. Phase 2 checks fixed assignments, phase 3 also checks
+personalised selection, and phase 4 adds teacher review and pupil feedback.

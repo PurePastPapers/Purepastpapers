@@ -34,6 +34,7 @@ export const PHASES = [
 ];
 
 export const FEATURES = {
+  teacherTerminal: { phase: 1, enabled: false },
   officialPastPapers: { phase: 1, enabled: true },
   customPractice: { phase: 1, enabled: true },
   dataHub: { phase: 1, enabled: true },

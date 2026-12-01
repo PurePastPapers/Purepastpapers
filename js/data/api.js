@@ -7,7 +7,7 @@ import { createBus } from '../core/bus.js';
 import { uid } from '../core/utils.js';
 import { latestByQuestion } from '../engine/analytics.js';
 import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
-import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
+import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
@@ -1047,3 +1047,30 @@ export async function importData(data) {
 export async function resetProgress() {
   await replaceProgress(emptyProgress(user.user_id));
 }
+
+// Homework uses the current cloud identity. Discard responses if the account
+// changed while a request was in flight, including responses containing pupil data.
+async function terminalRpc(name, params = {}) {
+  const owner = cloudAccountId();
+  if (!owner) throw new Error('Sign in with a cloud account to open this page.');
+  const client = await getClient();
+  if (cloudAccountId() !== owner) throw new Error('Your account changed.');
+  const { data, error } = await client.rpc(name, params);
+  if (cloudAccountId() !== owner) throw new Error('Your account changed.');
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
+export const teacherClasses = () => terminalRpc('teacher_classes');
+export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
+export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
+export const myClasses = () => terminalRpc('teacher_my_classes');
+export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
+export const setClassSharing = (id, enabled) => terminalRpc('teacher_set_sharing', { p_class_id: id, p_enabled: enabled });
+export const leaveClass = id => terminalRpc('teacher_leave_class', { p_class_id: id });
+export const removeClassMember = (id, student) => terminalRpc('teacher_remove_member', { p_class_id: id, p_student_id: student });
+export const createClassGroup = (id, name) => terminalRpc('teacher_create_group', { p_class_id: id, p_name: name });
+export const setGroupMember = (id, student, enabled) => terminalRpc('teacher_set_group_member', { p_group_id: id, p_student_id: student, p_enabled: enabled });
+export const deleteClassGroup = id => terminalRpc('teacher_delete_group', { p_group_id: id });
+export const sharedStudySummary = (id, student) => terminalRpc('teacher_student_summary', { p_class_id: id, p_student_id: student });

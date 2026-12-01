@@ -57,6 +57,7 @@ function frame() {
                   <nav class="menu__links" aria-label="More">
                     <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
+                    ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
                     <a class="menu__item" href="${links.account()}" data-nav="/account">Account and settings</a>
                   </nav>
                   <div class="menu__foot">
@@ -133,6 +134,18 @@ export function mountShell(container) {
 /** Redraws the frame (call when the signed-in user changes). */
 export function render() {
   setHtml(root, frame());
+  const menu = $('.menu__links', root);
+  if (menu && api.cloudAccountId()) {
+    api.isTeacher().then(staff => {
+      if (staff && menu.isConnected) {
+        const link = document.createElement('a');
+        link.className = 'menu__item';
+        link.href = '#/teacher';
+        link.textContent = 'Teacher terminal';
+        menu.append(link);
+      }
+    }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+  }
 }
 
 export const outlet = () => $('#outlet', root);

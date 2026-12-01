@@ -15,7 +15,7 @@ const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const database = 'ppp_fc_browser';
 execFileSync(process.execPath, [join(root, 'tools/flashcards/local-stack/setup-db.mjs'), database], { stdio: 'inherit' });
 process.env.PGDATABASE = database;
-const { startLocalStack, createUser } = await import('./server.mjs');
+const { startLocalStack, createUser, sql, literal } = await import('./server.mjs');
 const { server, origin } = await startLocalStack();
 const directory = await mkdtemp(join(tmpdir(), 'ppp-flashcards-qa-'));
 let code = 1;
@@ -26,7 +26,12 @@ try {
     { role: 'school', email: `qa-school-${stamp}@reachfree.co.uk`, password: `school-${stamp}` },
     { role: 'lookalike', email: `qa-lookalike-${stamp}@reachfree.co.uk.example`, password: `lookalike-${stamp}` },
   ];
-  for (const account of accounts) await createUser(account);
+  for (const account of accounts) {
+    const id = await createUser(account);
+    if (process.env.PPP_TEACHER_QA && account.role === 'main') {
+      await sql(`insert into ppp_teacher_private.staff(user_id) values (${literal(id)})`);
+    }
+  }
   const accountsFile = join(directory, 'accounts.json');
   await writeFile(accountsFile, JSON.stringify(accounts));
   const script = resolve(process.argv[2] || join(root, 'tools/flashcards/check-browser.mjs'));
