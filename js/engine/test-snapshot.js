@@ -2,10 +2,12 @@ import { sha256, toHex } from '../core/sha256.js';
 import { sourceImageChecksums } from '../data/source-images.js?v=20261127-pdf3';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
 import { printedQuestionNumber } from './paper-identity.js';
+import { testSnapshotRevisions } from './test-snapshot-revisions.js';
 
 const digest = (value) => toHex(sha256(JSON.stringify(value)));
 const sorted = (value) => Array.isArray(value) ? value.map(sorted) : value && typeof value === 'object'
   ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value;
+const isApprovedCrop = (pair, before, after) => Boolean(pair && pair[0] === before && pair[1] === after);
 
 export const displayedPartLabel = (groupNumber, label) => `Question ${groupNumber}${label ? ` ${label}` : ''}`;
 
@@ -119,7 +121,7 @@ export function createTestSnapshot({ bundle, ids, title, choices = [] }) {
   return freeze({ ...snapshot, id: `pdf_${digest(snapshot).slice(0, 32)}` });
 }
 
-export function resolveTestSnapshot(snapshot, bundle) {
+export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } = {}) {
   const { questionsById, papersById } = bundle;
   const resolved = new Map();
   const taken = new Set();
@@ -130,25 +132,40 @@ export function resolveTestSnapshot(snapshot, bundle) {
   }
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const original = questionsById.get(part.id);
-    const matches = (question) => question && !taken.has(question.question_id)
-      && question.paper_id === part.paperId && question.marks === part.maxMarks
-      && contentFingerprint(question, papersById.get(question.paper_id)) === part.fingerprint;
-    const question = matches(original) ? original : legacy.get(part.id)?.find(matches);
-    if (question) {
-      taken.add(question.question_id);
-      resolved.set(part.id, { question, paper: papersById.get(question.paper_id) });
+    const match = (question) => {
+      if (!question || taken.has(question.question_id)
+        || question.paper_id !== part.paperId || question.marks !== part.maxMarks) return null;
+      const paper = papersById.get(question.paper_id);
+      const current = contentFingerprint(question, paper);
+      if (current === part.fingerprint) return { question, paper };
+      const reviews = [testSnapshotRevisions[question.question_id], ...(sourceRevisions[question.question_id] || [])];
+      const review = reviews.find((entry) => entry && entry.before === part.fingerprint && entry.after === current);
+      if (!review) return null;
+      return {
+        question, paper, compatibleRevision: true,
+        promptRevised: Boolean(review.promptRevised), compatibleCrops: review.compatibleCrops,
+        compatibleSchemeCrops: review.compatibleSchemeCrops,
+      };
+    };
+    const item = match(original) || legacy.get(part.id)?.map(match).find(Boolean);
+    if (item) {
+      taken.add(item.question.question_id);
+      resolved.set(part.id, item);
     }
   }
   return resolved;
 }
 
-function cropReferences(question) {
+function cropReferences(question, version) {
   const content = question?.content || {};
   const context = question?.context || {};
   const { question_html, question_image_url, mark_scheme_html, mark_scheme_image_url } = content;
   const { shared_stem_html, stem_image_url, lead_in_image_url, booklet_image_url, erratum_image_url,
     intros, figures, article, full_scheme_image_url } = context;
-  const paths = (fields) => [...new Set(JSON.stringify(fields).match(/assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_]+\.webp/g) || [])].sort();
+  // Existing snapshots fingerprinted only filenames without hyphens.
+  const pattern = version === 1 ? /assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_]+\.webp/g
+    : /assets\/[a-z]+\/[A-Z0-9_]+\/[A-Za-z0-9_-]+\.webp/g;
+  const paths = (fields) => [...new Set(JSON.stringify(fields).match(pattern) || [])].sort();
   return {
     prompt: paths([question_html, question_image_url, shared_stem_html, stem_image_url, lead_in_image_url,
       booklet_image_url, erratum_image_url, intros, figures, article?.page_image_urls]),
@@ -156,8 +173,8 @@ function cropReferences(question) {
   };
 }
 
-async function fingerprintCrops(questions, checksums, signal) {
-  const references = new Map([...questions].map(([id, item]) => [id, cropReferences(item.question)]));
+async function fingerprintCrops(questions, checksums, signal, version) {
+  const references = new Map([...questions].map(([id, item]) => [id, cropReferences(item.question, version)]));
   const paths = [...new Set([...references.values()].flatMap(ref => [...ref.prompt, ...ref.scheme]))];
   const hashes = await checksums(paths, { signal });
   const fingerprint = (refs) => refs.length ? digest(refs.map(path => [path, hashes.get(path) ?? null])) : null;
@@ -169,26 +186,31 @@ async function fingerprintCrops(questions, checksums, signal) {
 /** Pin the exact crop revisions, even if a later import keeps their URLs unchanged. */
 export async function pinTestCrops(snapshot, questions, { checksums = sourceImageChecksums, signal } = {}) {
   if (snapshot.cropVersion) return snapshot;
-  const crops = await fingerprintCrops(questions, checksums, signal);
+  const version = 2;
+  const crops = await fingerprintCrops(questions, checksums, signal, version);
   const groups = snapshot.groups.map(group => ({ ...group, parts: group.parts.map(part => ({
     ...part, promptCrops: crops.get(part.id)?.prompt ?? null, schemeCrops: crops.get(part.id)?.scheme ?? null,
   })) }));
   const { id, ...data } = snapshot;
-  const pinned = { ...data, groups, cropVersion: 1 };
+  const pinned = { ...data, groups, cropVersion: version };
   return freeze({ ...pinned, id: `pdf_${digest(pinned).slice(0, 32)}` });
 }
 
 /** Keep question and scheme availability independent when a saved crop was replaced. */
 export async function verifyTestCrops(snapshot, questions, { checksums = sourceImageChecksums, signal } = {}) {
-  if (snapshot.cropVersion !== 1) return questions;
-  const crops = await fingerprintCrops(questions, checksums, signal);
+  const version = snapshot.cropVersion;
+  if (version !== 1 && version !== 2) return questions;
+  const crops = await fingerprintCrops(questions, checksums, signal, version);
   const verified = new Map();
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const current = questions.get(part.id);
     if (!current) continue;
     const { prompt, scheme } = crops.get(part.id);
     verified.set(part.id, {
-      ...current, promptRevised: part.promptCrops !== prompt, schemeRevised: part.schemeCrops !== scheme,
+      ...current,
+      promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt
+        && !isApprovedCrop(current.compatibleCrops, part.promptCrops, prompt))),
+      schemeRevised: part.schemeCrops !== scheme && !isApprovedCrop(current.compatibleSchemeCrops, part.schemeCrops, scheme),
     });
   }
   return verified;

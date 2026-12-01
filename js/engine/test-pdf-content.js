@@ -1,5 +1,5 @@
 import { sanitizeHtml } from '../core/dom.js';
-import { questionResourceUrl } from './question-resources.js';
+import { leadInStems, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
 import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261127-pdf3';
 import { displayedPartLabel } from './test-snapshot.js?v=20261127-pdf3';
 import { decodePdfImage } from './test-pdf-render.js?v=20261127-pdf3';
@@ -91,7 +91,8 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         seenParents.add(parent);
         if (showSharedStem) await appendSharedStem(questionBlocks, context, part.reference, missing, assetOptions, seenContext);
         await appendContextAsset(questionBlocks, context.booklet_image_url, `Source booklet extract for ${part.reference}`, missing, assetOptions, seenContext);
-        if (!showSharedStem || !question.provenance?.source_lead_in_in_stem) {
+        const leadAlreadyShown = leadInStems(question).some(url => seenContext.has(url));
+        if (!leadAlreadyShown) {
           await appendContextAsset(questionBlocks, context.lead_in_image_url, `Printed lead-in for ${part.reference}`, missing, assetOptions, seenContext);
         }
         if (!context.shared_stem_html?.includes(context.erratum_image_url)) {
@@ -304,6 +305,11 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
     if (officialSchemeUrl) blocks.push({ type: 'link', text: 'Open the original full-paper mark scheme', url: officialSchemeUrl });
     return false;
   }
+  const scopedLinks = questionSchemePdfLinks(question);
+  if (scopedLinks.length && !markup.trim() && !image) {
+    for (const { url, label } of scopedLinks) blocks.push({ type: 'link', text: label, url });
+    return true;
+  }
   if (!markup.trim() && !image) {
     missing.push({id: part.id, reference: part.reference, kind: 'scheme', reason: officialSchemeUrl ? 'No scheme extract is available in this bank. The official full-paper scheme is linked below.' : 'No mark scheme is available for this question.', ...(officialSchemeUrl ? {officialSourceUrl: officialSchemeUrl} : {})});
     if (officialSchemeUrl) {
@@ -328,10 +334,14 @@ async function appendScheme(blocks, question, paper, part, localReference, missi
   } else if (scope === 'parent_part') {
     blocks.push({type: 'text', text: `Scheme scope: full part ${question.scheme_part || ''}.`, role: 'notice'});
   }
+  if (question.scheme_source_note) {
+    blocks.push({ type: 'text', text: question.scheme_source_note, role: 'notice' });
+  }
   const issueCount = missing.length;
   if (markup) await appendHtml(blocks, markup, `Mark scheme for ${part.reference}`, missing, assets, 'scheme');
   if (image) await appendImage(blocks, image, `Mark scheme for ${part.reference}`, missing, assets, 'scheme');
-  if (question.context?.official_scheme_required && officialSchemeUrl) {
+  for (const { url, label } of scopedLinks) blocks.push({ type: 'link', text: label, url });
+  if (question.context?.official_scheme_required && officialSchemeUrl && !scopedLinks.some(link => link.url === officialSchemeUrl)) {
     blocks.push({ type: 'link', text: `Open the official mark scheme at ${part.reference}`, url: officialSchemeUrl });
   }
   const schemeIssue = missing.slice(issueCount).find(entry => entry.kind === 'scheme');

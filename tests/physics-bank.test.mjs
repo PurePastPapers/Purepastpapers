@@ -80,3 +80,21 @@ test('every referenced Physics crop is packaged losslessly with its recorded che
   }
   assert.equal(assetsChecked, coverage.totals.image_assets);
 });
+
+test('June 2019 Physics contexts retain the required givens without the unrelated scored prompts', () => {
+  const reviews = read('data/imports/physics/context-reviews.json');
+  const expectedPages = {
+    EDX_9PH0_2019_JUNE_01_Q13_U05: [12],
+    EDX_9PH0_2019_JUNE_01_Q14_U03: [15, 15],
+    EDX_8PH0_2019_JUNE_01_Q16_U04: [26, 26],
+  };
+  for (const [id, pages] of Object.entries(expectedPages)) {
+    const paper = id.split('_Q')[0];
+    const q = read(`data/packs/physics/${paper}.json`).questions.find(unit => unit.question_id === id);
+    const context = q.provenance.context_regions;
+    assert.deepEqual(context.map(region => region.page), pages, id);
+    assert.deepEqual(context, reviews[paper].questions[id].context_regions, id);
+    assert.equal(q.depends_on_question_ids, undefined, id);
+    if (id.endsWith('Q14_U03')) assert.match(q.context.shared_stem_html, /about 2 m s<sup>−1<\/sup>/);
+  }
+});

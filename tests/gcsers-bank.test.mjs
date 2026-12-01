@@ -90,6 +90,15 @@ test('all RS parts contain full visible prompts with printed choices and evaluat
   assert.equal(count, 450);
 });
 
+test('religion booklet choices preserve the tick instruction and omit the far-right mark box', () => {
+  const { questions } = read('../data/packs/gcsers/AQA_8062_2025_JUNE_13.json');
+  const prompt = questions[0].content.question_html;
+  assert.match(prompt, /<p>Put a tick \(✓\) in the box next to the correct answer\.<\/p>/);
+  assert.match(prompt, /<li>D\. Resurrection<\/li>/);
+  const themes = read('../data/packs/gcsers/AQA_8062_2025_JUNE_2A.json');
+  assert.doesNotMatch(themes.questions[0].content.question_html, /Put a tick/);
+});
+
 test('multiple-choice options do not include the printed mark-box number', () => {
   for (const file of readdirSync(new URL('../data/packs/gcsers/', import.meta.url)).filter(f => f.endsWith('.json'))) {
     const pack = JSON.parse(readFileSync(new URL('../data/packs/gcsers/' + file, import.meta.url), 'utf8'));

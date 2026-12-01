@@ -6,7 +6,7 @@ Changed figures show before → after.
 
 40 registered subjects cover 945 administered Practice papers and 22,965 scored units. The official sample inventory covers 110 papers and 2,204 scored units.
 
-Exact inline feedback covers 3,279 units, broader inline feedback covers 2,036, page-specific links cover 14,165 → 14,485, and 1,453 → 126 units have a full-PDF link as their strongest available feedback.
+Exact inline feedback covers 3,279 units, broader inline feedback covers 2,036, page-specific links cover 14,165 → 14,743, and 1,453 → 4 units have a full-PDF link as their strongest available feedback.
 
 Papers are unique administered Practice paper IDs. Units are individual scored question IDs. Linked parts can appear on one card and each scored part counts once.
 Sample papers and scored units are included in the separate specimen columns. Catalogue-only entries have no eligible scored units.
@@ -28,7 +28,7 @@ Unresolved scope counts units without a scoped match on incomplete reports. It c
 | Edexcel A-Level History (9HI0) | 27 | 117 | 99 | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 | Edexcel A-Level Mathematics (9MA0) | 55 | 991 | 85 | 906 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 119 | 0 |
 | Edexcel A-Level Physics (9PH0) | 47 | 1630 | 1000 | 551 | 0 | 0 | 18 | 0 | 61 | 0 | 0 | 5 | 164 | 0 |
-| OCR A-Level Chemistry (H432) | 47 | 1817 | 0 | 0 | 1411 → 1412 | 184 → 123 | 0 → 60 | 0 | 0 | 222 | 184 → 123 | 5 | 198 | 0 |
+| OCR A-Level Chemistry (H432) | 47 | 1817 | 0 | 0 | 1411 → 1670 | 184 → 1 | 0 → 71 | 0 | 0 | 222 → 75 | 184 → 1 | 5 | 198 | 0 |
 | OCR A-Level Computer Science (H446) | 18 | 594 | 489 | 105 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 130 | 0 |
 | WJEC Eduqas A-Level Drama and Theatre (A690QS) | 8 | 128 | 0 | 0 | 96 | 0 | 0 | 0 | 0 | 32 | 0 | 2 | 35 | 0 |
 | WJEC Eduqas A-Level Film Studies (A670QS) | 14 | 98 | 0 | 0 | 84 | 0 | 0 | 0 | 0 | 14 | 0 | 4 | 28 | 0 |
@@ -86,7 +86,7 @@ Units without scoped commentary counts units from reports marked complete, inclu
 | Edexcel A-Level History (9HI0) | 23 | 4 | 0 | 0 | 0 | 0 |
 | Edexcel A-Level Mathematics (9MA0) | 55 | 0 | 0 | 0 | 0 | 0 |
 | Edexcel A-Level Physics (9PH0) | 45 | 2 | 0 | 0 | 0 | 271 |
-| OCR A-Level Chemistry (H432) | 41 | 0 | 6 | 0 | 0 | 0 → 60 |
+| OCR A-Level Chemistry (H432) | 41 → 45 | 0 | 6 → 2 | 0 | 0 | 0 → 71 |
 | OCR A-Level Computer Science (H446) | 18 | 0 | 0 | 0 | 0 | 65 |
 | WJEC Eduqas A-Level Drama and Theatre (A690QS) | 6 | 0 | 2 | 0 | 0 | 0 |
 | WJEC Eduqas A-Level Film Studies (A670QS) | 12 | 0 | 2 | 0 | 0 | 0 |
@@ -147,7 +147,7 @@ Sample papers can appear here without scored Practice units. Publisher answer co
 
 ## Source and matching gaps
 
-The 126 paper-level links cover 122 questions from OCR’s June 2017 A-level Chemistry papers and four individual questions with ambiguous references. The three 2017 papers share a qualification-wide summary. Its comments do not identify components or questions.
+The four full-PDF fallbacks have ambiguous question references. The archived OCR Chemistry A reports provide question-specific or shared page links for 182 scored units across five June 2017 papers and 76 units across two June 2016 AS papers. OCR did not discuss 11 additional scored units in the archived reports. The June 2017 A-level papers also retain the publisher’s qualification-summary link.
 
 | Individual question | Why the full PDF is shown |
 | --- | --- |
@@ -158,7 +158,7 @@ The 126 paper-level links cover 122 questions from OCR’s June 2017 A-level Che
 
 ### Papers without a verified publisher source
 
-Of the 945 administered Practice papers, 862 have verified public sources, 34 carry a publisher notice confirming no report, and 47 searches found no public report. Two June 2019 GCSE Psychology reports survive in third-party archives. Their public AQA URLs could not be verified.
+Of the 945 administered Practice papers, 866 have verified public sources, 34 carry a publisher notice confirming no report, and 43 searches found no public report. Two June 2019 GCSE Psychology reports survive in third-party archives. Their public AQA URLs could not be verified.
 
 | Bank | Publisher source gaps |
 | --- | --- |
@@ -172,7 +172,7 @@ Of the 945 administered Practice papers, 862 have verified public sources, 34 ca
 | Edexcel Further Mathematics (9FM0) | 12 papers confirmed unpublished (8FM0 Autumn 2020, 22/24/26/28 · 9FM0 Autumn 2020, P4A/P4B/P4C/P4D · 9FM0 Autumn 2021, P4A/P4B/P4C/P4D) |
 | Edexcel History (9HI0) | 4 papers confirmed unpublished (9HI0 October 2020, 33 · 9HI0 October 2021, 1H/2H/33) |
 | Edexcel Physics (9PH0) | 2 papers confirmed unpublished (8PH0 October 2021, 01/02) |
-| OCR Chemistry (H432) | 6 papers searched without finding an official source (H032 June 2016, 01/02 · H032 June 2017, 01/02 · H032 November 2021, 01/02) |
+| OCR Chemistry (H432) | 2 papers searched without finding a report (H032 November 2021, 01/02) |
 | WJEC Eduqas Drama and Theatre (A690QS) | 2 papers searched without finding an official source (A690QS Autumn 2020, C3 · A690QS Autumn 2021, C3) |
 | WJEC Eduqas Film Studies (A670QS) | 2 papers searched without finding an official source (A670QS Autumn 2021, C1/C2) |
 | AQA Psychology (8182) | 2 papers pending availability verification (8182 June 2019, P1/P2) |

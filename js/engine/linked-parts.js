@@ -4,10 +4,33 @@
 // Each part keeps its own record, attempts and mark scheme; only the display is grouped.
 // Pure functions: no DOM, no storage.
 
-// The two source-reviewed graph questions have independent follow-ups. Keep their
-// original component IDs for existing sessions, but offer each target separately.
-const BRANCH_PARENTS = new Set(['EDX_1MA1_2024_JUNE_2H_Q11', 'EDX_1MA1_2022_JUNE_1H_Q10']);
 const BRANCH_PREFIX = 'LINKED_BRANCH_';
+
+// These published groups were retired after checking the printed context.
+// Preserve their selected parts in drafts saved before the dependency correction.
+const retiredGroups = new Map([
+  ['LINKED_EDX_9MA0_2020_OCTOBER_01_Q11_U01', ['EDX_9MA0_2020_OCTOBER_01_Q11_U01', 'EDX_9MA0_2020_OCTOBER_01_Q11_U02']],
+  ['LINKED_EDX_9MA0_2022_JUNE_32_Q04_U02', [
+    'EDX_9MA0_2022_JUNE_32_Q04_U02', 'EDX_9MA0_2022_JUNE_32_Q04_U03', 'EDX_9MA0_2022_JUNE_32_Q04_U04',
+  ]],
+  ['LINKED_EDX_9FM0_2022_JUNE_P3D_Q03_U02', ['EDX_9FM0_2022_JUNE_P3D_Q03_U02', 'EDX_9FM0_2022_JUNE_P3D_Q03_U03']],
+  ['LINKED_EDX_9FM0_2023_JUNE_P4D_Q08_U02', ['EDX_9FM0_2023_JUNE_P4D_Q08_U02', 'EDX_9FM0_2023_JUNE_P4D_Q08_U03']],
+]);
+
+export function retiredLinkedMembers(id, questionsById) {
+  const parts = retiredGroups.get(id);
+  return parts?.every((part) => questionsById.has(part)) ? parts : null;
+}
+
+/** Seed new branch drafts from the work originally saved against its individual parts. */
+export function restoreBranchDrafts(drafts, questionsById) {
+  for (const [partId, draft] of Object.entries(drafts)) {
+    const branches = questionsById.get(partId)?.linked_group?.branches || [];
+    for (const branch of branches) {
+      if (branch.question_ids.includes(partId)) drafts[`${branch.id}:${partId}`] ??= { ...draft };
+    }
+  }
+}
 
 /**
  * Finds the linked groups in a subject's questions and marks every member.
@@ -87,6 +110,7 @@ export function linkGroups(questionsById, papersById = new Map(), { includeSibli
     groups.get(root).push(id);
   }
   const result = new Map();
+  const prerequisitesOfOtherParts = new Set([...dependencies.values()].flat());
   for (const members of groups.values()) {
     if (members.length < 2) continue;
     members.sort((a, b) => order.get(a) - order.get(b));
@@ -94,7 +118,9 @@ export function linkGroups(questionsById, papersById = new Map(), { includeSibli
     const contiguous = order.get(members.at(-1)) - order.get(members[0]) === members.length - 1;
     result.set(groupId, members);
     if (includeSiblingParts) continue;
-    const split = members.every((id) => BRANCH_PARENTS.has(questionsById.get(id).parent_question_id));
+    // Multiple terminal parts have independent follow-ups. Offer each with its own
+    // prerequisite chain, preserving the component ID for saved and full-paper sessions.
+    const split = members.filter((id) => !prerequisitesOfOtherParts.has(id)).length > 1;
     const choices = [];
     const closures = new Map();
     if (split) {

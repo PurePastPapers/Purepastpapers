@@ -36,6 +36,31 @@ REVIEWS = {
             ('Q10_U04', None, [], 'The speciation explanation uses no calculation from part (a).'),
         ],
     },
+    'EDX_9BN0_2017_JUNE_02': {
+        'sha': 'a274cd34eeb1154c3965dd3051a350c3daad10aacaf1d46d87970d8d5d272657',
+        # Retain the complete marked task and trim the trailing empty rule lines.
+        'own_crop_bottom': {
+            'Q01_U03': 150,
+            'Q02_U03': 164,
+            'Q05_U04': 226,
+            'Q08_U03': 140,
+            'Q08_U04': 140,
+            'Q09_U06': 126,
+            'Q10_U05': 310,
+        },
+        'parts': [],
+    },
+    'EDX_9BN0_2018_JUNE_01': {
+        'sha': 'c71578723ef9a4a67b6ca60afd2c1a70533e2f07be7657383c7bba32eb5fc8ea',
+        # Retain the complete marked task and trim the trailing empty rule lines.
+        'own_crop_bottom': {
+            'Q04_U03': 126,
+            'Q04_U04': 216,
+            'Q05_U03': 140,
+            'Q09_U05': 361,
+        },
+        'parts': [],
+    },
     'EDX_9BN0_2018_JUNE_03': {
         'sha': '19984bb747b4b8e107e4fd4244e4c88a6b7701c850f6b2f29c2bab44c7c9a02a',
         'parts': [
@@ -73,6 +98,9 @@ REVIEWS = {
         'sha': '73446dfc2b07ab9445968b2ff782c111eff278440975c134bf4126d49ee8d085',
         'collation_sha': 'f5e4c6cdcefdc93de82238fc7c82e24bd2029fb249c4c559049bd35d8d7849f3',
         'page_offset': 10,
+        # Part (b)(iii) needs the answer to part (b)(ii), which already appears as a scored
+        # part. Use only the shared investigation and table from the prerequisite's stem.
+        'share_stem_with': {'Q12_U05': 'Q12_U04'},
         'parts': [
             ('Q10_U02', None, [(22, 35.35, 551.2)], 'Preserve the method and results from the first experiment.'),
             ('Q10_U03', None, [(22, 35.35, 551.2)], 'Preserve the first experiment and omit its marked part (a)(i).'),
@@ -166,6 +194,19 @@ def review(paper_id, source, reviewed, renderer_class):
             name = f'{suffix}_context.webp'
             context['stem_image_url'] = f'assets/biology/{paper_id}/{name}'
             put_image(name, regions)
+        for suffix, prerequisite_suffix in reviewed.get('share_stem_with', {}).items():
+            unit = units[f'{paper_id}_{suffix}']
+            predecessor = units[f'{paper_id}_{prerequisite_suffix}']
+            provenance = unit['provenance']
+            if provenance['question_source_sha256'] != reviewed['sha'] or (
+                predecessor['question_id'] not in unit.get('depends_on_question_ids', [])
+            ):
+                raise ValueError(f'Unexpected linked source for {unit["question_id"]}')
+            unit['context']['stem_image_url'] = predecessor['context']['stem_image_url']
+            provenance['context_regions'] = predecessor['provenance']['context_regions']
+            provenance.pop('context_includes_stem_image', None)
+            provenance['context_review'] = 'Shared investigation and table, with the prerequisite prompt shown separately.'
+
     text = json.dumps(pack, ensure_ascii=False, indent=2) + '\n'
     catalogue['assets'] = {name: asset for name, asset in catalogue['assets'].items()
                            if f'assets/biology/{paper_id}/{name}' in text}

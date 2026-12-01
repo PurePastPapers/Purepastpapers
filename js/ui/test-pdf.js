@@ -63,12 +63,14 @@ export async function offerTestPdf({ snapshot, questions, existing = false }) {
   const assertOwner = () => {
     if ((api.currentUser()?.user_id ?? null) !== owner) throw new Error('Your account changed. Open the test again.');
   };
+  const hasCorrectedSource = existing && [...questions.values()].some((item) => item.compatibleRevision && !item.promptRevised);
   let options = { kind: 'question', compact: false };
   for (;;) {
     const selected = await openModal({
       title: 'Export PDF',
       body: html`<div class="stack">
         <p>${snapshot.title} · ${snapshot.totalMarks} marks</p>
+        ${hasCorrectedSource ? html`<p class="small muted">Re-export uses verified corrections to the layout or source links for some questions. Their original numbers and marks still apply.</p>` : ''}
         <label class="field"><span class="field__label">File</span><select class="select" name="kind">${Object.entries(labels).map(([kind, label]) => html`<option value="${kind}" ${options.kind === kind ? 'selected' : ''}>${label}</option>`)}</select></label>
         <label class="check"><input type="checkbox" name="compact" ${options.compact ? 'checked' : ''}><span>Compact layout</span></label>
       </div>`,

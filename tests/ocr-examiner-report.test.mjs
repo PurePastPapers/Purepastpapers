@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { sectionsFor } from '../js/engine/examiner-report.js';
+import { reportScopeReviewedFor, sectionsFor } from '../js/engine/examiner-report.js';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../data/${file}.json`, import.meta.url), 'utf8'));
 const load = (bank, paperId) => ({
@@ -69,7 +69,7 @@ test('OCR reviewed omissions identify active units without a scoped match', () =
     ['ctecbus', 'OCR_CTECBUS_2025_JANUARY_U2', 1],
     ['gcsehist', 'OCR_J411_SAMPLE_14', 1],
     ['gcsehist', 'OCR_J411_SAMPLE_33', 5],
-    ['jpe', 'OCR_J587_2025_JUNE_P2', 6],
+    ['jpe', 'OCR_J587_2025_JUNE_P2', 9],
     ['chem', 'OCR_H032_2020_NOVEMBER_02', 1],
     ['chem', 'OCR_H432_2020_NOVEMBER_01', 11],
     ['chem', 'OCR_H432_2020_NOVEMBER_02', 19],
@@ -78,8 +78,10 @@ test('OCR reviewed omissions identify active units without a scoped match', () =
   ]) {
     const { report, questions } = load(bank, paperId);
     assert.equal(report.verified_undiscussed_question_ids.length, expectedCount);
+    const scoredChildren = bank === 'jpe' ? read('packs/jpe-scored-parts').questions.filter(q => q.paper_id === paperId) : [];
+    const units = [...questions, ...scoredChildren];
     for (const id of report.verified_undiscussed_question_ids) {
-      const question = questions.find((q) => q.question_id === id);
+      const question = units.find((q) => q.question_id === id);
       assert.ok(question);
       assert.equal(sectionsFor(question, report).scope, 'none');
     }
@@ -106,4 +108,20 @@ test('OCR Chemistry distinguishes confirmed omissions from a contradictory refer
   const { matches } = sectionsFor(find('Q20_b'), report);
   assert.deepEqual(matches.find(({ section }) => section.heading === 'Question 20(b)' && section.pages.includes(5)).section.pages,
     [5, 6]);
+});
+
+test('OCR PE split parts without published commentary stay separate from adjacent feedback', () => {
+  const paperId = 'OCR_J587_2025_JUNE_P2';
+  const { report } = load('jpe', paperId);
+  const pack = read('packs/jpe-scored-parts');
+  const unit = (suffix) => pack.questions.find((q) => q.question_id === `${paperId}_${suffix}`);
+  for (const suffix of ['Q07_a', 'Q21_a', 'Q22_b']) {
+    const question = unit(suffix);
+    assert.ok(question);
+    assert.equal(sectionsFor(question, report).scope, 'none');
+    assert.equal(reportScopeReviewedFor(question, report), true);
+  }
+  assert.ok(hasPage(sectionsFor(unit('Q07_b'), report).matches, 6, 'Question 7 (b)'));
+  assert.ok(hasPage(sectionsFor(unit('Q21_b'), report).matches, 10, 'Question 21 (b)'));
+  assert.ok(hasPage(sectionsFor(unit('Q22_a_i'), report).matches, 12, 'Question 22 (a) (i) and (ii)'));
 });

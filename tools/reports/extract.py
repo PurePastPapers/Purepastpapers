@@ -608,8 +608,9 @@ def write_index():
     for paper_id, report in reports.items():
         if source_urls.get(paper_id) != report['source_url']:
             index['papers'][paper_id]['source_url'] = report['source_url']
-        if report.get('source_kind'):
-            index['papers'][paper_id]['source_kind'] = report['source_kind']
+        for key in ('source_kind', 'source_host', 'publisher_summary_url'):
+            if report.get(key):
+                index['papers'][paper_id][key] = report[key]
 
     evidence_root = REPO / 'data/imports/reports'
     availability = evidence_root / 'availability.json'

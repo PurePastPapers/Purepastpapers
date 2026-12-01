@@ -71,8 +71,15 @@ def include_verified_omissions(report, questions):
         return
     source_hashes = [source['source_sha256'] for source in report.get('sources', [])]
     audited_hashes = [source['source_sha256'] for source in evidence.get('additional_sources', [])]
+    known = {q['question_id'] for q in questions}
+    if report['paper_id'].startswith('OCR_J587_') and set(ids) - known:
+        # Reviewed scored children are activated in a separate pack over the numbered records.
+        packs = read_json(ROOT / 'data/packs/index.json')['packs']
+        if any(entry['file'] == 'jpe-scored-parts.json' and entry.get('enabled') is not False for entry in packs):
+            children = read_json(ROOT / 'data/packs/jpe-scored-parts.json')['questions']
+            known.update(q['question_id'] for q in children if q['paper_id'] == report['paper_id'])
     if (report['source_sha256'] != evidence['source_sha256'] or source_hashes != audited_hashes
-            or set(ids) - {q['question_id'] for q in questions}):
+            or set(ids) - known):
         raise ValueError(f'{report["paper_id"]}: verified omissions require a new source review')
     report['verified_undiscussed_question_ids'] = ids
 

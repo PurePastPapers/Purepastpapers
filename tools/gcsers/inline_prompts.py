@@ -24,7 +24,7 @@ def inline_prompt(raw, options):
             flush(); bullets.append([line[1:].strip()]); continue
         if bullets:
             bullets[-1].append(line); continue
-        if line.startswith(('Evaluate this statement.', 'In your answer', 'Refer to sacred writings')):
+        if line.startswith(('Evaluate this statement.', 'In your answer', 'Refer to sacred writings', 'Put a tick')):
             flush()
         current.append(line)
     flush();flush_bullets()
@@ -49,10 +49,17 @@ for path in sorted((ROOT/'data/packs/gcsers').glob('*.json')):
         assert int(mark.group(1))==expected,(series,comp,group,part,mark.group(1),expected)
         raw=section[:mark.start()].strip(); options=[]
         if part==1:
-            choices=re.search(r'(?ms)^\s*A\s+(.*?)\n\s*B\s+(.*?)\n\s*C\s+(.*?)\n\s*D\s+([^\n]+)',section[mark.end():]); assert choices,(series,comp,group,part)
-            options=list(choices.groups()); assert len(options)==4 and all(x.strip() for x in options)
-            # The right-hand mark box can share the last option's PDF text line.
-            options[3]=re.sub(r'\s{2,}1\s*$', '', options[3])
+            after_mark = section[mark.end():]
+            choices=re.search(r'(?ms)^\s*A\s+(.*?)\n\s*B\s+(.*?)\n\s*C\s+(.*?)\n\s*D\s+([^\n]+)',after_mark); assert choices,(series,comp,group,part)
+            instruction = ' '.join(after_mark[:choices.start()].split()).replace('\uf0fc', '✓')
+            if instruction:
+                assert instruction == 'Put a tick (✓) in the box next to the correct answer.', (series, comp, group, instruction)
+                raw += '\n' + instruction
+            # On the answer booklet the printed mark box is far to the right of D.
+            # Keep numbers inside an option and remove only the separate margin column.
+            options = list(choices.groups())
+            options[-1] = re.sub(r' {4,}1\s*$', '', options[-1])
+            assert all(x.strip() for x in options)
         rendered=inline_prompt(raw,options)
         assert rendered and 'box</p>' not in rendered and '\uf0b7' not in rendered
         if part==5: assert 'Evaluate this statement.' in rendered and rendered.count('<li>')>=4,(series,comp,group)

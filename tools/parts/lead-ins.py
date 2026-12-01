@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import pathlib
+from functools import lru_cache
 
 from PIL import Image
 
@@ -143,6 +144,83 @@ def trim_blank(image):
     return image.crop((0, max(0, rows[0] - 8), width, min(image.height, rows[-1] + 9)))
 
 
+def contains_lead_pixels(stem, lead):
+    """The entire visible lead-in is a row-aligned crop of the other image."""
+    if stem.width != lead.width or stem.height < lead.height:
+        return False
+    bounds = Image.eval(lead, lambda value: 255 - value).getbbox()
+    if not bounds or bounds[3] - bounds[1] < 8:
+        return False
+    pixels = lead.crop((0, bounds[1], lead.width, bounds[3])).tobytes()
+    rows = stem.tobytes()
+    offset = rows.find(pixels)
+    while offset != -1:
+        if offset % lead.width == 0:
+            return True
+        offset = rows.find(pixels, offset + 1)
+    return False
+
+
+@lru_cache(maxsize=3)
+def read_catalogue(slug, paper_id):
+    return json.loads((ROOT / 'data' / f'{slug}-assets' / f'{paper_id}.json').read_text())['assets']
+
+
+def source_pixels(url):
+    parts = url.split('/')
+    if len(parts) != 4 or parts[0] != 'assets':
+        return None
+    _, slug, paper_id, name = parts
+    try:
+        return decode(read_catalogue(slug, paper_id)[name]).convert('L')
+    except (FileNotFoundError, KeyError):
+        return None
+
+
+def record_stems_with_lead_ins(pack):
+    questions = pack.get('questions', [])
+    source_stems = {}
+    for question in questions:
+        parent = question.get('parent_question_id')
+        stem = question.get('context', {}).get('stem_image_url')
+        if parent and stem:
+            source_stems.setdefault(parent, set()).add(stem)
+    changed = 0
+    for question in questions:
+        lead = question.get('context', {}).get('lead_in_image_url')
+        stems = source_stems.get(question.get('parent_question_id'), set())
+        matches = []
+        if lead and stems:
+            lead_pixels = source_pixels(lead)
+            if lead_pixels is not None:
+                for stem in sorted(stems):
+                    stem_pixels = source_pixels(stem)
+                    if stem_pixels is not None and contains_lead_pixels(stem_pixels, lead_pixels):
+                        matches.append(stem)
+        verified = {'lead': lead, 'stems': matches} if matches else None
+        if verified == question.get('lead_in_overlap'):
+            continue
+        if verified:
+            question['lead_in_overlap'] = verified
+        else:
+            question.pop('lead_in_overlap', None)
+        changed += 1
+    return changed
+
+
+def update_lead_in_overlaps(slugs, paper_ids):
+    changed = 0
+    for slug in slugs:
+        for path in sorted((ROOT / 'data/packs' / slug).glob('*.json')):
+            if paper_ids and path.stem not in paper_ids:
+                continue
+            pack = json.loads(path.read_text())
+            count = record_stems_with_lead_ins(pack)
+            if count:
+                path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')
+                changed += count
+    print(f'{changed} lead-in overlap records updated')
+
 def main(slugs, paper_ids=()):
     made = 0
     for slug in slugs:
@@ -202,5 +280,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slugs', nargs='*')
     parser.add_argument('--paper', action='append')
+    parser.add_argument('--overlaps-only', action='store_true', help='Record verified duplicate pixels without recutting crops.')
     args = parser.parse_args()
-    main(args.slugs or ['maths', 'gcsemaths', 'physics', 'gcsephys', 'biology', 'gcsebio', 'gcsechem'], args.paper)
+    slugs = args.slugs or ['maths', 'gcsemaths', 'physics', 'gcsephys', 'biology', 'gcsebio', 'gcsechem']
+    if not args.overlaps_only:
+        main(slugs, args.paper)
+    update_lead_in_overlaps(slugs, args.paper)

@@ -34,7 +34,7 @@ from resolve import resolve  # noqa: E402
 from reviews import ROUTES, TOPIC, leaf_id  # noqa: E402
 
 SUBJECT = 'AQA_ALEVEL_GEOG_7037'
-SIGNATURE = b'geography-build-v1'
+SIGNATURE = b'geography-build-v2'
 REPO = HERE.parents[1]
 FIGURE_REVIEW = REPO / 'data/imports/geography/figure-crops.json'
 

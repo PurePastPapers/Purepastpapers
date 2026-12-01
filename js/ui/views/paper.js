@@ -7,13 +7,13 @@ import { links, routeOf } from '../../core/links.js';
 import { fmtDate, fmtMinutes, localDayKey, percent, plural, round1 } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
-import { loadReportIndex, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
+import { loadReportIndex, reportArchiveDetails, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
 import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
-import { collapseLinked, expandLinkedIds } from '../../engine/linked-parts.js';
+import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
-import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { paperDisplayTitle } from '../paper-title.js';
@@ -36,11 +36,13 @@ export async function mount(element, context) {
   const learned = api.learnedSet();
   const latest = latestByQuestion(progress.question_attempts);
   const questions = paper.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
-  const practiceQuestions = collapseLinked(questions, bundle.questionsById);
+  const practiceQuestions = paperPracticeEntries(questions, bundle.questionsById);
+  const hasUnavailableQuestions = questions.some(question => question.context?.required_stimulus_unavailable);
   const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
   const examinerReport = reportSourceUrl(paper);
+  const reportArchive = reportArchiveDetails(paper);
   const markScheme = isSafeUrl(paper.full_mark_scheme_pdf_url) ? paper.full_mark_scheme_pdf_url : null;
   const sourceLinks = assessmentResourceLinks(paper, { className: 'btn btn--block btn--left' });
 
@@ -116,6 +118,10 @@ export async function mount(element, context) {
   const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
   const incomplete = !isCompletePaper(paper);
+  const canSit = canSitPaper(paper, {
+    hasQuestions: Boolean(practiceQuestions.length),
+    hasPaperPdf: Boolean(pdf),
+  });
   const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
@@ -133,8 +139,8 @@ export async function mount(element, context) {
         actions: openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
-          : paper.resources_only ? '' : html`${incomplete ? '' : html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${time})</button>
-              <button type="button" class="btn" data-start="untimed">Sit untimed</button>`}
+          : paper.resources_only ? '' : html`${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${time})</button>
+              <button type="button" class="btn" data-start="untimed">Sit untimed</button>` : ''}
               <button type="button" class="btn" data-log>Log a score</button>`,
       })}
       <p class="row row--tight paper-facts">
@@ -151,10 +157,11 @@ export async function mount(element, context) {
             <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
             ${practiceQuestions.length ? html`<span class="hand">choose a question to practise</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
           </div>
-          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source; a timed sitting is unavailable.`, { type: 'warn' }) : ''}
+          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source.`, { type: 'warn' }) : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
           ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
-          ${questions.length
+          ${hasUnavailableQuestions ? banner('Some questions are unavailable for interactive practice because the original materials could not be included.', { type: 'warn' }) : ''}
+          ${practiceQuestions.length
             ? html`${locked.length
                   ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
                   : ''}
@@ -163,8 +170,10 @@ export async function mount(element, context) {
                 <h3 class="empty__title">Practise this component from the PDF</h3>
                 <p class="empty__text">Open the question paper, then log your score for this component. Individual questions will appear here once they are available in Practice.</p>
               </div>` : html`<div class="empty paper-qs__whole">
-                <h3 class="empty__title">Sat as a whole paper</h3>
-                <p class="empty__text">This paper’s questions have not been split out yet, so you sit it from the PDF and score it as one total. Once its questions are added they appear here with topic tags and feed Practice.</p>
+                <h3 class="empty__title">${pdf ? 'Sit from the PDF' : 'Find this paper in the official collection'}</h3>
+                <p class="empty__text">${pdf
+                  ? 'Open the question paper and enter one total after you mark it.'
+                  : 'Use the exam board’s collection to find this paper. If you have completed it, log your score here.'}</p>
               </div>`}
         </section>
         <aside class="stack">
@@ -176,7 +185,8 @@ export async function mount(element, context) {
               ? html`<div class="stack stack--sm">
                   ${pdf ? html`<a class="btn btn--block btn--left" href="${pdf}" target="_blank" rel="noopener">${icon('file')} Question paper (PDF)</a>` : ''}
                   ${sourceLinks}
-                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">Official ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
+                  ${examinerReport ? html`<a class="btn btn--block btn--left" href="${examinerReport}" target="_blank" rel="noopener">${reportArchive ? 'Archived' : 'Official'} ${reportLabel(paper).toLowerCase()} (PDF)</a>` : ''}
+                  ${reportArchive?.publisherSummaryUrl ? html`<a class="btn btn--block btn--left" href="${reportArchive.publisherSummaryUrl}" target="_blank" rel="noopener">OCR qualification summary (PDF)</a>` : ''}
                   ${markScheme ? html`<a class="btn btn--block btn--left" href="${markScheme}" target="_blank" rel="noopener">${icon('check')} Mark scheme (PDF)</a>` : ''}
                 </div>`
               : questions.length
@@ -223,8 +233,10 @@ export async function mount(element, context) {
         ${groups.map(({ options, count }, index) => {
           const units = options.map(ids => ids.map(id => bundle.questionsById.get(id)).filter(Boolean));
           const numbers = units.map(option => [...new Set(option.map(question => question.question_number))].join(', '));
+          const sections = [...new Set(units.flat().map(question => question.section))];
+          const section = sections.length === 1 ? sections[0] : null;
           return html`<fieldset class="stack stack--sm">
-            <legend>${workChoices ? 'Choose two essay questions' : `Choice ${index + 1} · Choose ${count}`}</legend>
+            <legend>${workChoices ? 'Choose two essay questions' : `${section || `Choice ${index + 1}`} · Choose ${count}`}</legend>
             ${units.map((option, optionIndex) => {
               const number = numbers[optionIndex];
               const ambiguous = numbers.some((other, otherIndex) => otherIndex !== optionIndex && other === number);
@@ -260,10 +272,14 @@ export async function mount(element, context) {
   }
 
   async function start(timed) {
-    if (!isCompletePaper(paper)) return;
+    if (!canSit) return;
     const selection = await chooseQuestions();
     if (!selection) return;
     const questionIds = paperSessionQuestionIds(paper, selection, bundle.questionsById);
+    if (selection.length && !questionIds.length && !pdf) {
+      toast('This selection needs materials that are missing from the interactive paper. Use the official source to find the complete paper and log your score.', { type: 'info' });
+      return;
+    }
     if (selection.length && !questionIds.length && !(await confirmDialog({
       title: 'Sit the complete paper from its source',
       message: `Some questions needed for this sitting are missing here. Use the full source paper and enter your score out of ${paper.total_marks}.`,

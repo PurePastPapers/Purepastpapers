@@ -127,3 +127,18 @@ test('NEA and annotated specimens are retained as reference links outside the sc
     assert(!parts.some(part => part.provenance.question_source_url === ref.url || part.provenance.scheme_source_url === ref.url));
   }
 });
+
+test('printed tariffs separated from their prompts survive without restoring answer lines', () => {
+  const detached = parts.filter(question => question.provenance.source_regions.length === 2);
+  assert.deepEqual(ids.map(id => detached.filter(question => question.paper_id === id).length), [20, 22]);
+  for (const question of detached) {
+    const [prompt, tariff] = question.provenance.source_regions;
+    assert.equal(tariff.page, prompt.page, question.question_id);
+    assert.ok(tariff.bbox[0] > 0.86 && tariff.bbox[2] <= prompt.bbox[2], question.question_id);
+    assert.ok(tariff.bbox[1] >= prompt.bbox[3], question.question_id);
+    assert.ok(tariff.bbox[3] - tariff.bbox[1] < 0.03, question.question_id);
+  }
+  const essay = detached.find(question => question.question_id === 'OCR_F201_SAMPLE_Q06_c');
+  assert.equal(essay.marks, 9);
+  assert.equal(essay.provenance.source_regions[1].page, 10);
+});

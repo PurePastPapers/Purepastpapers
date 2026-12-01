@@ -39,6 +39,11 @@ export function reportSourceUrl(paper) {
   return pageLink(indexed?.papers?.[paper.paper_id]?.source_url || paper.examiner_report_url);
 }
 
+export function reportArchiveDetails(paper) {
+  const entry = indexed?.papers?.[paper?.paper_id];
+  return entry?.source_host === 'public_archive' ? { publisherSummaryUrl: pageLink(entry.publisher_summary_url) } : null;
+}
+
 export async function loadReport(paper) {
   const id = paper.paper_id;
   if (!reports.has(id)) {
@@ -161,13 +166,14 @@ function sectionBlock(section, report, { relation = 'own', showSource = false } 
   const shared = section.targets?.length > 1;
   const page = section.pages?.[0];
   const pageOnly = !paras.length && !section.img?.length && page;
+  const sourceAdjective = report.source_host === 'public_archive' ? 'archived' : 'official';
   const exemplars = (section.exemplar_links || []).map((entry) => ({...entry, url: pageLink(entry.source_url, entry.page)})).filter((entry) => entry.url);
   return html`<article class="er-sec">
     <p class="er-sec__head">${section.heading}${badge ? html`<span class="er-sec__badge">${badge}</span>` : ''}${shared ? html`<span class="er-sec__badge">Shared feedback</span>` : ''}</p>
     ${section.img?.length
       ? crops(section.img, paras.filter((para) => para.k !== 'tip' && para.k !== 'ex').map((para) => para.t).join(' '), `Examiner’s report · ${section.heading}`)
       : paragraphs(paras.filter((para) => para.k !== 'tip' && para.k !== 'ex'))}
-    ${pageOnly && source ? html`<p class="small">Read in the official ${reportLabel(null, report).toLowerCase()} · ${links(section.pages)}</p>` : ''}
+    ${pageOnly && source ? html`<p class="small">Read in the ${sourceAdjective} ${reportLabel(null, report).toLowerCase()} · ${links(section.pages)}</p>` : ''}
     ${tips.map((tip) => tip.img?.length
       ? html`<div class="er-tip"><strong>Examiner tips</strong>${crops(tip.img, tip.t)}</div>`
       : html`<p class="er-tip"><strong>Examiner tip</strong> ${tip.t}</p>`)}
@@ -191,8 +197,11 @@ function sourceLine(report, paper, section) {
   const who = [board, label].filter(Boolean).join(' ');
   const fullLabel = reportLabel(paper, report) === 'Sample-answer commentary' ? 'Open the full commentary' : 'Open the full report';
   const reproduced = report && !['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
-  return html`<p class="erpanel__src small muted">From the official ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
-    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : fullLabel} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
+  const archived = report?.source_host === 'public_archive';
+  const publisherSummary = pageLink(report?.publisher_summary_url);
+  return html`<p class="erpanel__src small muted">From the ${archived ? 'archived' : 'official'} ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
+    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : fullLabel} ${icon('external', { size: 12 })}</a>` : ''}
+    ${publisherSummary ? html` · <a href="${publisherSummary}" target="_blank" rel="noopener">Open OCR’s qualification summary</a>` : ''}</p>`;
 }
 
 function noComment(report, paper, units) {

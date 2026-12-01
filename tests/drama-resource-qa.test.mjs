@@ -14,7 +14,7 @@ for (const slug of ['drama', 'gcsedrama']) {
         assert.ok(asset, url);
         assert.equal(createHash('sha256').update(Buffer.from(asset.base64, 'base64')).digest('hex'), asset.sha256, url);
         const resources = q.context?.official_resources || [];
-        const keys = resources.map(r => `${r.kind}|${r.url}`);
+        const keys = resources.map(r => r.url);
         assert.equal(keys.length, new Set(keys).size, q.question_id);
       }
     }

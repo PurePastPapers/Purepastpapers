@@ -90,6 +90,11 @@ def apply_reviews(root, sources):
                     for field in ('context_includes_stem_image', 'context_regions_refined', 'context_siblings_removed',
                                   'context_siblings_cut_by_pixels', 'context_recut_from_full', 'context_bridge_text'):
                         provenance.pop(field, None)
+                if 'shared_stem_html' in correction:
+                    if correction['shared_stem_html'] is None:
+                        context.pop('shared_stem_html', None)
+                    else:
+                        context['shared_stem_html'] = correction['shared_stem_html']
                 if 'source_regions' in correction:
                     name = question['content']['question_image_url'].rsplit('/', 1)[-1]
                     render(name, correction['source_regions'])

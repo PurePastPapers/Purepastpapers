@@ -86,6 +86,12 @@ those units from questions whose scope still needs checking in the full PDF.
 Maths comments with equations use crops. Physics and Biology use crops for equations. The three June 2024 reports with unreadable text layers use crops for the printed examiner prose too. OCR Computer Science retains one crop for code
 indentation. Report crops count towards [the site-size check](SITE-SIZE.md).
 
+The archived OCR Chemistry A reports cover the two June 2016 H032 components
+and all five June 2017 H032 and H432 components. The page links use the component headings in the report body. The
+H432 report’s contents page lists different starting pages. The archived
+reports show page links and identify their hosting. The H432 report panel also
+keeps OCR’s published qualification summary available.
+
 ## Regenerate and verify
 
 Supply original PDFs under their paper IDs or publisher file names. The different
@@ -111,6 +117,12 @@ npm test
 node tools/browser-examiner-report.cjs
 node --test tests/site-size.test.mjs
 ```
+
+For OCR Chemistry A, apply the archived 2016 and 2017 links after running
+`tools/reports/chemistry_links.py`. Save the checksum-matched report files as
+`H032_2016_PAPA.pdf`, `AS_PAPA.pdf` and `OCR_2017_REPORT_TO_CENTRES.pdf` in the PDF directory, then run
+`python3 tools/reports/ocr_chemistry_archives.py --pdf-dir /path/to/pdfs` and
+`python3 tools/reports/extract.py --index-only`.
 
 Compare first and last headings, grouped parts, candidate-response captions, page
 breaks and section boundaries with the source PDF and relevant card. Review exact

@@ -446,9 +446,9 @@ test('Enlarge on a phone: opens zoomed in, and the magnifying glasses zoom in an
 
 test('Marks: a coloured slider for questions over 1 mark', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
-  const small = page.locator('.qcard').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
+  const small = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
   await small.locator('[data-scheme]').click();
-  const picker = page.locator('.qcard [data-markpick]').first();
+  const picker = small.locator('[data-markpick]');
   await picker.waitFor();
   assert.equal(await picker.locator('[data-pick]').count(), 0, 'no buttons above 1 mark');
   const range = picker.locator('[data-pick-range]');
@@ -465,9 +465,9 @@ test('Marks: a coloured slider for questions over 1 mark', { skip }, async () =>
   await page.locator('[data-filter="markMin"]').fill('7');
   await page.locator('[data-filter="markMin"]').press('Tab');
   await page.keyboard.press('Escape');
-  const big = page.locator('.qcard:not(.is-locked)').filter({ has: page.locator('.marks-pill', { hasText: /^(\d{2}|[7-9]) marks$/ }) }).first();
+  const big = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^(\d{2}|[7-9]) marks$/ }) }).first();
   await big.locator('[data-scheme]').click();
-  const slider = page.locator('.qcard .markpick--slider').first();
+  const slider = big.locator('.markpick--slider');
   await slider.waitFor();
   const max = Number(await slider.getAttribute('data-max'));
   assert.ok(max >= 7);
@@ -583,4 +583,42 @@ test('Practice saves ink locally during a slow account write and reopens it on a
     finishProgress();
     await Promise.all([first.close(), second.close()]);
   }
+});
+
+test('Next question opens the first card on the following results page and keeps the previous answer', { skip }, async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(`${BASE}#/practice?subject=EDUQAS_ALEVEL_FILM_A670QS&mode=picker`);
+    const pages = page.getByRole('navigation', { name: 'Question results pages' });
+    await pages.waitFor();
+    const cards = page.locator('article[data-card], article[data-group]');
+    const ref = (card) => card.evaluate(node => node.dataset.card || node.dataset.group);
+    // Visit page two first so its first card starts closed.
+    await pages.getByRole('button', { name: 'Next', exact: true }).click();
+    const nextId = await ref(cards.first());
+    await cards.first().locator('[data-open]').click();
+    await pages.getByRole('button', { name: 'Previous' }).click();
+    const previousId = await ref(cards.last());
+    await cards.last().locator('textarea').first().fill('Draft at the page boundary');
+    await cards.last().getByRole('button', { name: 'Next question' }).click();
+    assert.equal(await ref(cards.first()), nextId);
+    assert.equal(await cards.first().locator('[data-open]').getAttribute('aria-expanded'), 'true');
+    await pages.getByRole('button', { name: 'Previous' }).click();
+    assert.equal(await ref(cards.last()), previousId);
+    await cards.last().locator('[data-open]').click();
+    assert.equal(await cards.last().locator('textarea').first().inputValue(), 'Draft at the page boundary');
+  } finally { await page.close(); }
+});
+
+test('long question lists lay out the next card when the pupil scrolls to it', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  try {
+    await page.goto(`${BASE}#/practice?subject=EDUQAS_ALEVEL_FILM_A670QS&mode=picker`);
+    const grids = page.locator('.qsplit[data-qfit]');
+    await grids.first().scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.qsplit[data-qfit]')?.dataset.qlayout);
+    assert.equal(await grids.last().getAttribute('data-qlayout'), null);
+    await grids.last().scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.qsplit[data-qfit]')].at(-1)?.dataset.qlayout);
+  } finally { await page.close(); }
 });

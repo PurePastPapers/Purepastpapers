@@ -23,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-VERSION = 'aqa-geography-layout-v3'
+VERSION = 'aqa-geography-layout-v4'
 TARIFF = re.compile(r'\[(\d{1,2}) marks?\]')
 LABEL = re.compile(r'^(\d) (\d)(?:(?: \.)? (\d))?(?=\s|$)')
 OPTION = re.compile(r'^[A-D]\s+\S')
@@ -33,6 +33,7 @@ RUBRIC = re.compile(r'^(Section [A-D]$|Section [A-D]\b.*|Answer (all|either|one|
                     r'Do not write.*|outside the.*|box$|Turn over.*|Specimen material.*|Only one answer per question.*|'
                     r'For the multiple-choice.*|CORRECT METHOD.*|If you want to change.*|If you wish to return.*|'
                     r'select as shown\.?|End of (Question \d+|Section [A-D])\.?|Shade the circle.*|\.$|optional question you have.*|_{5,}.*|\.{5,}.*|\(?\d{2}\)?$|\* \*$|\*$)')
+BLANK_PAGE_NOTICE = re.compile(r'^(DO NOT WRITE ON THIS PAGE|ANSWER IN THE SPACES PROVIDED)$', re.I)
 FOOTER = re.compile(r'^(IB/[A-Z]/|G/[A-Z/]*|[A-Z]{1,3}/[A-Za-z]{2,}/|[a-z]{3}\d{2}7\d{4,}|\(?[A-Z]{3}\d{2}703\d+\)?|703[67]/\d$)')
 STOP = re.compile(r'^(END OF QUESTIONS|There are no questions printed|Copyright information|Additional page|Question number|'
                   r'Additional pages?\b)', re.I)
@@ -143,7 +144,7 @@ def extract(path):
                 if STOP.match(row['text']):
                     stopped = 'END OF QUESTIONS' in row['text'].upper()
                     break
-                if not FOOTER.match(row['text']):
+                if not FOOTER.match(row['text']) and not BLANK_PAGE_NOTICE.fullmatch(row['text']):
                     rows.append(row)
             bands = figure_bands(page, rows)
             for b in bands:   # a figure never extends over the next part's label

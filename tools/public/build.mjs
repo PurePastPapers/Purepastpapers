@@ -2,7 +2,7 @@
 // Run after content changes: node tools/public/build.mjs (or --check in CI).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { getSubjects, getBundle } from '../../js/data/content-repository.js';
+import { getSubjects, getBundle, invalidateContent } from '../../js/data/content-repository.js';
 import { PPP_PATH, PPP_VIEWBOX } from '../../js/core/brand-mark.js';
 import { esc } from '../../js/core/dom.js';
 const ROOT = new URL('../../', import.meta.url);
@@ -11,7 +11,7 @@ const check = process.argv.includes('--check');
 // Read only the checked-in content; never include a browser's local content pack.
 globalThis.fetch = async url => {
   if (url.protocol !== 'file:' || !url.pathname.startsWith(new URL('data/', ROOT).pathname)) throw new Error('Public build only reads repository data');
-  return Response.json(JSON.parse(await readFile(url, 'utf8')));
+  return new Response(await readFile(url));
 };
 const subjects = await getSubjects();
 const rows = [];
@@ -21,6 +21,7 @@ for (const subject of subjects) {
   const ids = new Set(questions.map(q => q.question_id));
   const indexed = bundle.papers.filter(p => p.paper_type === 'real_past_paper' && p.question_ids.some(id => ids.has(id)));
   rows.push({ subject, questions: questions.length, indexed: indexed.length, papers: bundle.papers.length });
+  invalidateContent();
 }
 const brand = `<span class="public-mark" aria-hidden="true"><svg viewBox="${PPP_VIEWBOX}"><path fill="currentColor" fill-rule="evenodd" d="${PPP_PATH}"/></svg></span>Pure Past Papers`;
 const nav = `<header class="public-header"><a class="brand" href="/">${brand}</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/papers/">Past papers</a><a href="/#/practice">Practice</a><a href="/subjects/">Subjects</a><a href="/#/flashcards">Flashcards</a><a href="/#/hub">Data Hub</a><a href="/#/login">Log in</a><a href="/#/signup">Sign up</a></nav></header>`;

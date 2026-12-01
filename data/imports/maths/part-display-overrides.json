@@ -1,4 +1,52 @@
 {
+  "EDX_8MA0_2025_JUNE_01_Q01_U01": {
+    "source_sha256": "43481824a118bcbc6939f6dc74024e1e82b746d6944861a2f5a830092944e1b6",
+    "review": "The closing instruction on PDF page 2 applies to both sketches: each must show the transformed points A and B and give the asymptote equation.",
+    "context_regions": [
+      {
+        "page": 2,
+        "bbox": [
+          0.038345,
+          0.04250871080139373,
+          0.961655,
+          0.5219512195121951
+        ]
+      },
+      {
+        "page": 2,
+        "bbox": [
+          0.038345,
+          0.6099,
+          0.961655,
+          0.647
+        ]
+      }
+    ]
+  },
+  "EDX_8MA0_2025_JUNE_01_Q01_U02": {
+    "source_sha256": "43481824a118bcbc6939f6dc74024e1e82b746d6944861a2f5a830092944e1b6",
+    "review": "The closing instruction on PDF page 2 applies to both sketches: each must show the transformed points A and B and give the asymptote equation.",
+    "context_regions": [
+      {
+        "page": 2,
+        "bbox": [
+          0.038345,
+          0.04250871080139373,
+          0.961655,
+          0.5219512195121951
+        ]
+      },
+      {
+        "page": 2,
+        "bbox": [
+          0.038345,
+          0.6099,
+          0.961655,
+          0.647
+        ]
+      }
+    ]
+  },
   "EDX_8MA0_2018_JUNE_01_Q02_U02": {
     "source_sha256": "54b996a0d4f4fb269b3bc924650141bd9797c33b24ecbc7e42744544139a698c",
     "review": "The comparison in part (ii) is independent of the expression in part (i).",
@@ -1021,6 +1069,34 @@
       }
     ]
   },
+  "EDX_9MA0_2020_OCTOBER_01_Q11_U02": {
+    "source_sha256": "c78b9b49c89b653e44307aceb010d1020f45ed304379b67179ebe7d1c2910e2d",
+    "review": "The question gives the angle in part (a), and the Pearson examiner report (PDF page 7) confirms part (b) can be answered without attempting part (a). Show the given angle with Figure 3 and the part (b) lead-in.",
+    "context_regions": [
+      {
+        "page": 30,
+        "bbox": [
+          0.038345,
+          0.04250871080139373,
+          0.961655,
+          0.467595818815331
+        ]
+      },
+      {
+        "page": 30,
+        "bbox": [
+          0.038345,
+          0.5094076655052264,
+          0.961655,
+          0.5358885017421603
+        ]
+      }
+    ],
+    "shared_stem_html": "<p>Given angle AOB = 0.635 radians to 3 significant figures, where O is the origin.</p>",
+    "remove_dependencies": [
+      "EDX_9MA0_2020_OCTOBER_01_Q11_U01"
+    ]
+  },
   "EDX_9MA0_2020_OCTOBER_02_Q03_U02": {
     "source_sha256": "740fb2631fbc3fac4c67ee260382f96e9b510238376d287ee65edca7f84ff3ee",
     "review": "Part (b) repeats both equations and prints two prompts with one tariff.",
@@ -1458,7 +1534,7 @@
   },
   "EDX_9MA0_2022_JUNE_32_Q04_U03": {
     "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
-    "review": "The bridge states the cosine value needed to apply the earlier tension result.",
+    "review": "The tension expression is printed in (b) on PDF page 12. It can be used to derive the reaction in (c) without attempting (b). Keep the printed cosine lead-in.",
     "context_regions": [
       {
         "page": 12,
@@ -1489,11 +1565,15 @@
           0.695
         ]
       }
+    ],
+    "shared_stem_html": "<p>The tension in the string is T = 2Mg cos θ.</p>",
+    "remove_dependencies": [
+      "EDX_9MA0_2022_JUNE_32_Q04_U02"
     ]
   },
   "EDX_9MA0_2022_JUNE_32_Q04_U04": {
     "source_sha256": "76df109bf787c4dcb53745335d5149dd2403df3cdfd18f135f2e04f66b0c8deb",
-    "review": "The limiting equilibrium calculation uses results in (b) and (c); keep its condition separate and include the printed numerator.",
+    "review": "The tension, cosine and vertical reaction are supplied on PDF page 12. The coefficient calculation uses those given values without relying on either earlier proof. Keep the limiting-equilibrium lead-in and numerator.",
     "context_regions": [
       {
         "page": 12,
@@ -1536,7 +1616,8 @@
         ]
       }
     ],
-    "add_dependencies": [
+    "shared_stem_html": "<p>The string tension is T = 2Mg cos θ. Here cos θ = 3/5 and the vertical reaction at A is 57Mg/25.</p>",
+    "remove_dependencies": [
       "EDX_9MA0_2022_JUNE_32_Q04_U02",
       "EDX_9MA0_2022_JUNE_32_Q04_U03"
     ]
@@ -1594,5 +1675,20 @@
         ]
       }
     ]
+  },
+  "EDX_9MA0_2019_JUNE_32_Q05_U01": {
+    "source_sha256": "c802bf701889f98b22b9bcf5c343579a4dd1f71093a668e99381cbb171bef738",
+    "full_question_regions": [
+      {
+        "page": 14,
+        "bbox": [
+          0.041994,
+          0.045135,
+          0.958006,
+          0.586803
+        ]
+      }
+    ],
+    "review": "The full selected question and all three printed tariffs are on PDF page 14. The appended page 20 says only BLANK PAGE."
   }
 }
