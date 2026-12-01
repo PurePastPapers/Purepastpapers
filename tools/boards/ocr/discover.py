@@ -183,6 +183,37 @@ def verify_document(doc, sources, checked):
             'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'last_modified': modified}
 
 
+def cache_supplemental_report(doc, sources):
+    """Fetch a configured archival copy only if its published-source fingerprint matches."""
+    path = sources / doc['file_name']
+    if path.name != doc['file_name']:
+        raise ValueError('Unexpected supplemental report filename')
+    if path.is_file():
+        data = path.read_bytes()
+    elif doc['source_host'] == 'publisher':
+        data, _ = retrieve(doc['url'], pdf=True)
+    else:
+        url = doc['url']
+        link = urlparse(url)
+        if (link.scheme != 'https' or link.netloc != 'pastpapers.papacambridge.com'
+                or link.path != '/directories/OCR/OCR-pastpapers/upload/' + path.name):
+            raise ValueError(f'Unexpected supplemental report URL: {url}')
+        # These exact, fingerprinted archive URLs serve the PDF directly.
+        # Deny redirects rather than expanding the publisher discovery allowlist.
+        request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.build_opener(NoArchiveRedirect()).open(request, timeout=45) as response:
+            data = response.read()
+    if not data.startswith(b'%PDF-') or hashlib.sha256(data).hexdigest() != doc['sha256']:
+        raise ValueError(f'{path.name}: supplemental report differs from its source fingerprint')
+    if not path.exists():
+        atomic_write(path, data)
+
+
+class NoArchiveRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def documents_in(paper):
     for doc in list(paper['documents'].values()) + ([paper['data_sheet']] if paper.get('data_sheet') else []):
         yield doc
@@ -220,14 +251,16 @@ def main():
     # Some OCR-authored reports are absent from the current qualification listing.
     # Add only digest-pinned exceptions, keeping the hosting service visible.
     for extra in config.get('supplemental_reports', []):
-        for paper in papers:
-            if paper['paper_id'] in extra['paper_ids'] and 'examiner_report' not in paper['documents']:
-                paper['documents']['examiner_report'] = dict(extra['document'])
-                missing = [kind for kind in paper.get('unavailable', []) if kind != 'examiner_report']
-                if missing:
-                    paper['unavailable'] = missing
-                else:
-                    paper.pop('unavailable', None)
+        applicable = [p for p in papers if p['paper_id'] in extra['paper_ids'] and 'examiner_report' not in p['documents']]
+        if applicable and not args.list_only:
+            cache_supplemental_report(extra['document'], args.sources)
+        for paper in applicable:
+            paper['documents']['examiner_report'] = dict(extra['document'])
+            missing = [kind for kind in paper.get('unavailable', []) if kind != 'examiner_report']
+            if missing:
+                paper['unavailable'] = missing
+            else:
+                paper.pop('unavailable', None)
     write_json(args.output, {'qualification': config['qualification_code'], 'checked_at': checked,
                              'assessment_url': config['assessment_url'], 'papers': papers})
     print(f"{config['qualification_code']}: {len(papers)} booklets, "

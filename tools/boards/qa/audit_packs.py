@@ -202,6 +202,30 @@ def verify_question_graphics(pid, unit, pieces):
                       for p, rect in pieces), f'{label}: scored diagram or answer grid cut off')
 
 
+def verify_ocr_stimuli(pid, unit, qdoc, evidence):
+    # Required figure extents taken from the original printed pages, independently
+    # of the extraction bounds. Figures can appear after a tariff or on another page.
+    figures = {
+        ('OCR_H420_2025_JUNE_03', '3(a)'): (8, (72.3, 529.1, 316.3, 712.1)),
+        ('OCR_H420_2025_JUNE_03', '6(a)(i)'): (19, (72, 65, 512, 505)),
+        ('OCR_H420_2025_JUNE_03', '6(a)(ii)'): (19, (72, 65, 512, 505)),
+        ('OCR_H556_2025_JUNE_01', '18(c)'): (21, (73, 230, 544, 381)),
+        ('OCR_H556_2025_JUNE_01', '20(b)'): (26, (79, 280, 515, 654)),
+        ('OCR_H556_2025_JUNE_02', '23(b)(ii)'): (27, (57, 155, 538, 559)),
+        ('OCR_H556_2025_JUNE_02', '23(b)(iii)'): (27, (57, 155, 538, 559)),
+    }
+    label = unit['scheme_question_number']
+    if found := figures.get((pid, label)):
+        page, bounds = found
+        regions = list(unit['provenance']['source_regions'])
+        regions.extend(band for stem in evidence if stem['document'] == 'question_paper' for band in stem['regions'])
+        check(any(pg.number + 1 == page and rect.contains(fitz.Rect(bounds))
+                  for pg, rect in region_boxes(qdoc, regions)), f'{label}: printed stimulus is incomplete')
+    if (pid == 'OCR_H420_2025_JUNE_01' and label == '9') or (pid == 'OCR_H420_2019_JUNE_01' and label in ('4', '5')):
+        check(unit['context'].get('required_stimulus_unavailable') and not unit['include_in_custom_pool'],
+              f'{label}: missing publisher graphic must stay outside Practice')
+
+
 def report_examples(report):
     pid = report['paper_id']
     sections = report['sections']
@@ -394,6 +418,7 @@ def audit_pack(path, slug, pdfs, args):
                       f'{key}: MCQ scheme shows answer rows {answers}')
             if slug in ('ocrbiology', 'ocrphysics'):
                 evidence = prov.get('context_evidence', [])
+                verify_ocr_stimuli(pid, unit, docs[prov['question_source_sha256']], evidence)
                 check([x['image_url'] for x in evidence] == [x['image_url'] for x in unit['context'].get('intros', [])],
                       f'{key}: context sources differ from visible context')
                 for stem in evidence:
@@ -466,7 +491,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('banks', nargs='+', choices=BANKS)
     parser.add_argument('--sources', type=Path, action='append', required=True)
-    parser.add_argument('--paper', help='Audit a single paper ID in the named bank')
+    parser.add_argument('--paper', action='append', help='Audit only this paper ID (repeatable)')
     parser.add_argument('--require-complete', action='store_true')
     parser.add_argument('--registered', action='store_true')
     parser.add_argument('--require-reviewed', action='store_true')
@@ -476,7 +501,7 @@ def main():
     for slug in args.banks:
         files = sorted((ROOT/'data/packs'/slug).glob('*.json'))
         if args.paper:
-            files = [path for path in files if path.stem == args.paper]
+            files = [path for path in files if path.stem in args.paper]
         if not files:
             print(f'FAIL {slug}: no generated packs')
             failed += 1

@@ -73,7 +73,7 @@ test('new board qualifications resolve the same scored unit and marking evidence
     assert.deepEqual(resolved.references.map(({name}) => name), ['Q03_b.webp', 'MS03_b.webp']);
     assert.equal(resolved.bundleUrl, `https://purepastpapers.com/data/${slug}-assets/${paper}.json`);
     assert.equal(await resolveOfficialQuestion(id, '(a)', fetchPack, staged), null);
-    for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }, { response_type: 'external_execution_evidence' }]) {
+    for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }, { response_type: 'external_execution_evidence' }, { response_type: 'automatic_credit' }]) {
       assert.equal(aiMarkingCandidate({ ...unit, ...patch }), false);
       assert.equal(await resolveOfficialQuestion(id, '(b)', async () => Response.json({ questions: [{ ...unit, ...patch }] }), staged), null);
     }

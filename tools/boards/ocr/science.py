@@ -15,7 +15,7 @@ from PIL import Image
 from tools.boards.common.packs import write_json, write_pack
 from tools.boards.ocr.science_context import dependencies, earlier_figures
 from tools.boards.ocr.science_layout import question_layout, digest, region
-from tools.boards.ocr.science_reports import report_data
+from tools.boards.ocr.science_reports import report_data, scope_signature
 from tools.boards.ocr.science_schemes import align_rows, multiple_choice_rows, scheme_rows
 from tools.boards.ocr.science_topics import sections_for
 from tools.chem.extract import extract as legacy_question_layout
@@ -320,6 +320,13 @@ def build_one(config, paper, sources, *, review=None):
                                 'difficulty_basis': 'Printed mark tariff and extended-response designation',
                                 'scheme_locator': scheme.get('locator', 'ruled_table_label')},
                  **({'depends_on_question_ids': [ids[l] for l in depends[label]]} if label in depends else {})}
+            if page := review.get('print_scale_pages', {}).get(label):
+                if not 1 <= page <= len(pdfs['question_paper']):
+                    raise ValueError(f'{pid} {label}: invalid ruler measurement page {page}')
+                r['context']['official_resources'] = [{
+                    'kind': 'question_pdf', 'label': f'For the ruler measurement, print PDF page {page} at actual size (100%)',
+                    'url': f"{documents['question_paper']['url']}#page={page}",
+                }]
             if public_stimulus_missing:
                 r['context']['required_stimulus_unavailable'] = 'OCR removed required material from the published question PDF.'
             if checked and reviewed:
@@ -334,6 +341,8 @@ def build_one(config, paper, sources, *, review=None):
         try:
             report, unresolved = report_data(sources / source['file_name'], source, runtime, records,
                                              source['verified_at'], mcq)
+            if review.get('report_scope_signature') == scope_signature(report):
+                report['scope_review'] = {'status': 'model_reviewed', 'basis': 'Checked published contents, printed headings, start pages and scored targets'}
             write_json(ROOT / 'data/imports' / slug / 'reports' / f'{pid}.json', report)
             report_status = {'scopes': len(report['sections']), 'unmapped_headings': unresolved}
         except (OSError, ValueError) as error:

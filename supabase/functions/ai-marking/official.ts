@@ -110,7 +110,8 @@ export async function resolveOfficialQuestion(
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
-      q.response_type === 'external_execution_evidence' || q.context?.required_stimulus_unavailable ||
+      q.response_type === 'external_execution_evidence' || q.response_type === 'automatic_credit' ||
+      q.context?.required_stimulus_unavailable ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
   const prefix = `assets/${slug}/${paper}/`;

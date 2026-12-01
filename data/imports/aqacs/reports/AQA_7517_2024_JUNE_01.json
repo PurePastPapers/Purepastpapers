@@ -38,24 +38,35 @@
       {
         "k": "p",
         "t": "Some students took screen captures of code rather than copying the code out of the program editor and pasting as text into the EAD. Whilst this is allowed, it must be discouraged as it makes the code difficult to read, particularly if a dark background colour has been used. Screen captures of code also sometimes resulted in long lines of code only being partially visible when they went beyond the right-hand side of the screen which prevented some students from gaining marks."
-      },
-      {
-        "k": "p",
-        "t": "Question1"
-      },
-      {
-        "k": "p",
-        "t": "Question 1 was about subroutines."
-      },
-      {
-        "k": "p",
-        "t": "Most students were able to state some advantages of using subroutines, but fewer went on to explain how an advantage was achieved, which was necessary for marks to be awarded."
       }
     ]
   },
   "sections": [
     {
       "id": "s1",
+      "heading": "Question 1",
+      "targets": [
+        {
+          "q": "1",
+          "part": ""
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 1 was about subroutines."
+        },
+        {
+          "k": "p",
+          "t": "Most students were able to state some advantages of using subroutines, but fewer went on to explain how an advantage was achieved, which was necessary for marks to be awarded."
+        }
+      ]
+    },
+    {
+      "id": "s2",
       "heading": "Question 2",
       "targets": [
         {
@@ -70,11 +81,41 @@
         {
           "k": "p",
           "t": "Question 2 was about queue data structures."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "heading": "Question 2.1",
+      "targets": [
+        {
+          "q": "2",
+          "part": "2.1"
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Question 2.1 asked students to explain why a circular queue is normally a better choice of data structure than a linear queue. Some students gave answers about no need to shuffle items up when an item is deleted, others gave answers about there being no unused, but inaccessible, locations in the array after items had been deleted from the queue. Both of these approaches were acceptable."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "heading": "Question 2.2",
+      "targets": [
+        {
+          "q": "2",
+          "part": "2.2"
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Question 2.2 asked students to describe how an item would be removed from a circular queue. Most students were able to demonstrate some understanding of the process. A common mistake was to omit checking if the queue was empty before deleting an item."
@@ -82,7 +123,7 @@
       ]
     },
     {
-      "id": "s2",
+      "id": "s5",
       "heading": "Question 3",
       "targets": [
         {
@@ -101,7 +142,7 @@
       ]
     },
     {
-      "id": "s3",
+      "id": "s6",
       "heading": "Question 3.1",
       "targets": [
         {
@@ -120,7 +161,7 @@
       ]
     },
     {
-      "id": "s4",
+      "id": "s7",
       "heading": "Question 3.2",
       "targets": [
         {
@@ -139,7 +180,7 @@
       ]
     },
     {
-      "id": "s5",
+      "id": "s8",
       "heading": "Question 4",
       "targets": [
         {
@@ -158,7 +199,7 @@
       ]
     },
     {
-      "id": "s6",
+      "id": "s9",
       "heading": "Question 4.1",
       "targets": [
         {
@@ -177,7 +218,7 @@
       ]
     },
     {
-      "id": "s7",
+      "id": "s10",
       "heading": "Question 4.2",
       "targets": [
         {
@@ -192,11 +233,49 @@
         {
           "k": "p",
           "t": "Question part 4.2 had the lowest percentage mean mark on the paper with very few students identifying that the empty set would also be a subset. The most common wrong answers were that {b, a} would also be a subset (with students forgetting that there is no order to items in a set) or to say that {b, a} was not a subset (confusing subset with proper subset)."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "heading": "Question 4.3, 4.4",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.3"
         },
+        {
+          "q": "4",
+          "part": "4.4"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Question parts 4.3 and 4.4 were generally well-answered, with most students getting both parts correct. A common error was to state that the | symbol meant “such that” in a regular expression."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "heading": "Question 4.5, 4.6",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.5"
         },
+        {
+          "q": "4",
+          "part": "4.6"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Questions 4.4 and 4.5 asked students to write regular expressions. A common misconception was that the brackets in (bb)* could be omitted with many students writing bb* assuming it would match with the same strings."
@@ -204,7 +283,7 @@
       ]
     },
     {
-      "id": "s8",
+      "id": "s13",
       "heading": "Question 5",
       "targets": [
         {
@@ -223,7 +302,7 @@
       ]
     },
     {
-      "id": "s9",
+      "id": "s14",
       "heading": "Question 5.1",
       "targets": [
         {
@@ -238,7 +317,22 @@
         {
           "k": "p",
           "t": "For question part 5.1 almost all students were able to state that the expression in Figure 2 was using Reverse Polish Notation (postfix notation was also a commonly seen correct answer). The most common incorrect answer was Polish Notation."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "heading": "Question 5.2",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "About two-thirds of students got at least one mark when representing the infix expression in Figure 2 using RPN. Students who only got one mark usually did so by writing the * after the 2 and 3. A number of students had little idea about how to do this and changed the order of the operands in the expression."
@@ -246,7 +340,7 @@
       ]
     },
     {
-      "id": "s10",
+      "id": "s16",
       "heading": "Question 6",
       "targets": [
         {
@@ -261,19 +355,83 @@
         {
           "k": "p",
           "t": "Question 6 was about binary trees and in-order traversals."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "heading": "Question 6.1",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.1"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "For question 6.1 students had to state two properties of the graph in Figure 3 that made it a tree. Most students were able to give one property, but fewer were able to give both. Common incorrect answers were to state that there were no cycles (though this had been given in the question) or to give answers related to binary trees instead of trees."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "heading": "Question 6.2",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.2"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Question 6.2 asked students to complete a trace table. This was generally done well with 95% of students getting at least one mark and over a third all seven marks."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "heading": "Question 6.3",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.3"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Students found question 6.3 more challenging with two-thirds not getting any marks. Students who got one mark normally identified it would be a tree where every branch was in the same direction but did not state that this would be to the left."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "heading": "Question 6.4, 6.5",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.4"
         },
+        {
+          "q": "6",
+          "part": "6.5"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "About a third of students correctly identified that the algorithm used a stack data structure in their answer for question 6.4. Fewer students were able to describe the changes needed to the algorithm so that the order of the data values output would be reversed (question 6.5); the most commonly seen incorrect answer was to change the starting value of the Pos variable."
@@ -281,12 +439,12 @@
       ]
     },
     {
-      "id": "s11",
-      "heading": "Question 7",
+      "id": "s21",
+      "heading": "Question 7.1",
       "targets": [
         {
           "q": "7",
-          "part": ""
+          "part": "7.1"
         }
       ],
       "pages": [
@@ -316,7 +474,7 @@
       ]
     },
     {
-      "id": "s12",
+      "id": "s22",
       "heading": "Question 8",
       "targets": [
         {
@@ -340,7 +498,7 @@
       ]
     },
     {
-      "id": "s13",
+      "id": "s23",
       "heading": "Question 9",
       "targets": [
         {
@@ -359,7 +517,7 @@
       ]
     },
     {
-      "id": "s14",
+      "id": "s24",
       "heading": "Question 10",
       "targets": [
         {
@@ -378,7 +536,7 @@
       ]
     },
     {
-      "id": "s15",
+      "id": "s25",
       "heading": "Question 10.1",
       "targets": [
         {
@@ -397,11 +555,45 @@
         {
           "k": "p",
           "t": "Students found the remaining parts of question 10 harder than question 10.1."
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "heading": "Question 10.2, 10.3",
+      "targets": [
+        {
+          "q": "10",
+          "part": "10.2"
         },
+        {
+          "q": "10",
+          "part": "10.3"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Most students were only able to give answers that showed a fairly superficial understanding of how exception handling worked in questions 10.2 and 10.3."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "heading": "Question 10.4",
+      "targets": [
+        {
+          "q": "10",
+          "part": "10.4"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Explanations for question 10.4 were often poorly written with some students just stating that this was caused by an error in the program."
@@ -409,12 +601,12 @@
       ]
     },
     {
-      "id": "s16",
-      "heading": "Question 11",
+      "id": "s28",
+      "heading": "Question 11.1",
       "targets": [
         {
           "q": "11",
-          "part": ""
+          "part": "11.1"
         }
       ],
       "pages": [
@@ -428,7 +620,22 @@
         {
           "k": "p",
           "t": "Almost all students got some marks for this question with many getting full marks. The most common mistakes were to incorrectly combine the two conditions, to omit the check for the lower bound completely or to allow a lower value of zero."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "heading": "Question 11.2",
+      "targets": [
+        {
+          "q": "11",
+          "part": "11.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "There were some students who included screen captures not produced by their code. These are never given marks, and their time would have been better spent trying to get their program code to work correctly."
@@ -436,12 +643,12 @@
       ]
     },
     {
-      "id": "s17",
-      "heading": "Question 12",
+      "id": "s30",
+      "heading": "Question 12.1",
       "targets": [
         {
           "q": "12",
-          "part": ""
+          "part": "12.1"
         }
       ],
       "pages": [
@@ -472,12 +679,12 @@
       ]
     },
     {
-      "id": "s18",
-      "heading": "Question 13",
+      "id": "s31",
+      "heading": "Question 13.1",
       "targets": [
         {
           "q": "13",
-          "part": ""
+          "part": "13.1"
         }
       ],
       "pages": [
@@ -503,12 +710,12 @@
       ]
     },
     {
-      "id": "s19",
-      "heading": "Question 14",
+      "id": "s32",
+      "heading": "Question 14.1",
       "targets": [
         {
           "q": "14",
-          "part": ""
+          "part": "14.1"
         }
       ],
       "pages": [

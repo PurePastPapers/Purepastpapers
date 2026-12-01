@@ -121,7 +121,8 @@ def extract_report(doc, paper, source, labels):
         for line in pdf_lines(page):
             if not 55 < line.box[1] < page.rect.height - 62:
                 continue
-            if not paragraphs or line.box[1] - paragraphs[-1][-1].box[3] > 8 or HEADING.fullmatch(line.text):
+            source_part_start = paper_one and any(line.text.startswith(prefix) for prefix in paragraph_overrides)
+            if not paragraphs or line.box[1] - paragraphs[-1][-1].box[3] > 8 or HEADING.fullmatch(line.text) or source_part_start:
                 paragraphs.append([line])
             else:
                 paragraphs[-1].append(line)

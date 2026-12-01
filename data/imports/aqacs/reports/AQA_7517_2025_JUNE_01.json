@@ -90,22 +90,78 @@
         }
       ],
       "pages": [
-        3,
-        4
+        3
       ],
       "paras": [
         {
           "k": "p",
           "t": "Question part 1.2 asked students to describe the steps involved in adding a new record to a hash table. This question part was well answered and 80% of students were able to get some marks, but relatively few obtained full marks. The most common omission was to fail to state what the hash function was applied to."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "heading": "Question 1.3",
+      "targets": [
+        {
+          "q": "1",
+          "part": "1.3"
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Most students gave answers to question part 1.3 that showed some understanding of the reason why the time taken to access a record might increase when more records are stored in a hash table but many answer were too vague for the mark to be awarded, frequently stating simply that more collisions occur."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "heading": "Question 1.4, 1.5, 1.6, 1.7",
+      "targets": [
+        {
+          "q": "1",
+          "part": "1.4"
         },
+        {
+          "q": "1",
+          "part": "1.5"
+        },
+        {
+          "q": "1",
+          "part": "1.6"
+        },
+        {
+          "q": "1",
+          "part": "1.7"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "More students were able to explain the reason for the time complexity of the binary search (question part 1.5) than the reason for the time complexity of the linear search (question part 1.4). Students often did not make it clear that the worst case for a linear search would be n comparisons and instead stated that n comparisons were needed. Over half of students were able to state an advantage of a linear search over a binary search (question part 1.6). A similar proportion of students answered question part 1.7 correctly, where the most frequently seen correct answer was that both algorithms had less than exponential time complexity."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "heading": "Question 1.8",
+      "targets": [
+        {
+          "q": "1",
+          "part": "1.8"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Less than 20% of students gave the correct answer of 99 for question part 1.8. The most frequently seen incorrect answer was 10000 (i.e. 1002), suggesting that students recognised that the algorithm was quadratic time complexity but had not answered the question that was asked."
@@ -113,7 +169,7 @@
       ]
     },
     {
-      "id": "s4",
+      "id": "s7",
       "heading": "Question 2",
       "targets": [
         {
@@ -136,7 +192,7 @@
       ]
     },
     {
-      "id": "s5",
+      "id": "s8",
       "heading": "Question 3",
       "targets": [
         {
@@ -151,11 +207,41 @@
         {
           "k": "p",
           "t": "Question 3 was about the graph data structure."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "heading": "Question 3.1",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.1"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "About three quarters of students could state the purpose of Dijkstra’s algorithm (question part 3.1). Some students did not get the mark as they stated it found the shortest path in a graph, rather than the shortest path between two nodes in a graph."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "heading": "Question 3.2",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Most students were able to give two correct answers for question part 3.2, with almost all giving at least one correct answer. Some students believed that all trees had to have a root node, and the most common incorrect answer was to state that there was not a root node."
@@ -163,7 +249,7 @@
       ]
     },
     {
-      "id": "s6",
+      "id": "s11",
       "heading": "Question 3.3",
       "targets": [
         {
@@ -178,7 +264,22 @@
         {
           "k": "p",
           "t": "Question part 3.3 asked students to complete an adjacency matrix. This question was also answered well by most students. The most commonly seen errors were to store a count of how many nodes a node was connected to instead of an indication if there was an edge between two nodes and to indicate that there was an edge from a node to itself for each of the nodes in the given graph."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "heading": "Question 3.4",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.4"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Almost all students who got the mark for question part 3.4 gave the answer that the start and end nodes were the same. The other possible correct answer was more difficult to describe and was rarely seen."
@@ -186,7 +287,7 @@
       ]
     },
     {
-      "id": "s7",
+      "id": "s13",
       "heading": "Question 3.5",
       "targets": [
         {
@@ -205,12 +306,12 @@
       ]
     },
     {
-      "id": "s8",
-      "heading": "Question 4",
+      "id": "s14",
+      "heading": "Question 4.1",
       "targets": [
         {
           "q": "4",
-          "part": ""
+          "part": "4.1"
         }
       ],
       "pages": [
@@ -256,7 +357,7 @@
       ]
     },
     {
-      "id": "s9",
+      "id": "s15",
       "heading": "Question 5",
       "targets": [
         {
@@ -271,11 +372,45 @@
         {
           "k": "p",
           "t": "This question was about the ConvertToRPN subroutine."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "heading": "Question 5.1, 5.2",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.1"
         },
+        {
+          "q": "5",
+          "part": "5.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Most students were able to give at least one advantage of using RPN to represent expressions (question part 5.1). The most frequently given correct answer was that the expressions are simpler for a computer to evaluate. For question part 5.2, most students stated that a dictionary consisted of key-value pairs but only about a third could give the full explanation."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "heading": "Question 5.3",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.3"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "About half of students gave a correct answer for question part 5.3. The most common incorrect answer was list."
@@ -283,7 +418,7 @@
       ]
     },
     {
-      "id": "s10",
+      "id": "s18",
       "heading": "Question 6",
       "targets": [
         {
@@ -298,11 +433,41 @@
         {
           "k": "p",
           "t": "This question was about the CheckIfUserInputValid subroutine."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "heading": "Question 6.1",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.1"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Almost all students obtained full marks for question part 6.1."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "heading": "Question 6.2",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Students found question part 6.2 more challenging. Some students recognised that the FSM would not match with some strings that contained operands with an even number of digits but did not state that this was only for operands other than the first."
@@ -310,7 +475,7 @@
       ]
     },
     {
-      "id": "s11",
+      "id": "s21",
       "heading": "Question 6.3",
       "targets": [
         {
@@ -329,7 +494,7 @@
       ]
     },
     {
-      "id": "s12",
+      "id": "s22",
       "heading": "Question 6.4",
       "targets": [
         {
@@ -348,7 +513,7 @@
       ]
     },
     {
-      "id": "s13",
+      "id": "s23",
       "heading": "Question 6.5",
       "targets": [
         {
@@ -367,7 +532,7 @@
       ]
     },
     {
-      "id": "s14",
+      "id": "s24",
       "heading": "Question 6.6",
       "targets": [
         {
@@ -382,7 +547,22 @@
         {
           "k": "p",
           "t": "Question part 6.6 asked students to give two properties of a set that are not true for a list. More students recognised that lists were unordered than that they have no duplicate values."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "heading": "Question 6.7",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.7"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Less than 20% of students were able to explain why a regular expression could not check an infix expression was valid if it was allowed to contain brackets for question part 6.7. A common incorrect answer was that this was because brackets are used in regular expressions, implying that it would not be possible to tell if the bracket was part of the infix expression or not."
@@ -390,7 +570,7 @@
       ]
     },
     {
-      "id": "s15",
+      "id": "s26",
       "heading": "Question 6.8",
       "targets": [
         {
@@ -409,7 +589,7 @@
       ]
     },
     {
-      "id": "s16",
+      "id": "s27",
       "heading": "Question 7",
       "targets": [
         {
@@ -428,7 +608,7 @@
       ]
     },
     {
-      "id": "s17",
+      "id": "s28",
       "heading": "Question 7.1",
       "targets": [
         {
@@ -443,7 +623,22 @@
         {
           "k": "p",
           "t": "For question part 7.1 most students incorrectly described an expression that would not be accepted by CheckIfUserInputValid. The most frequently seen correct answer was an expression that contained division by zero."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "heading": "Question 7.2",
+      "targets": [
+        {
+          "q": "7",
+          "part": "7.2"
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Over half of students got a mark for question 7.2 but explanations were rarely detailed enough for both marks to be awarded."
@@ -451,7 +646,7 @@
       ]
     },
     {
-      "id": "s18",
+      "id": "s30",
       "heading": "Question 8",
       "targets": [
         {
@@ -474,12 +669,12 @@
       ]
     },
     {
-      "id": "s19",
-      "heading": "Question 9",
+      "id": "s31",
+      "heading": "Question 9.1",
       "targets": [
         {
           "q": "9",
-          "part": ""
+          "part": "9.1"
         }
       ],
       "pages": [
@@ -497,17 +692,16 @@
       ]
     },
     {
-      "id": "s20",
-      "heading": "Question 10",
+      "id": "s32",
+      "heading": "Question 10.1",
       "targets": [
         {
           "q": "10",
-          "part": ""
+          "part": "10.1"
         }
       ],
       "pages": [
-        7,
-        8
+        7
       ],
       "paras": [
         {
@@ -521,7 +715,27 @@
         {
           "k": "p",
           "t": "Most students adapted the Skeleton Program so that exponentiation could be used but did not attempt to write code to make exponentiation be right-associative. These students normally got 5 marks for question part 10.1 but were unable to get the mark for question part 10.2."
+        }
+      ]
+    },
+    {
+      "id": "s33",
+      "heading": "Question 10.1, 10.2",
+      "targets": [
+        {
+          "q": "10",
+          "part": "10.1"
         },
+        {
+          "q": "10",
+          "part": "10.2"
+        }
+      ],
+      "pages": [
+        7,
+        8
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "There were a significant number of students whose attempt at right-associativity was to calculate the second operand to the power of the first operand instead of the first operand to"
@@ -533,12 +747,12 @@
       ]
     },
     {
-      "id": "s21",
-      "heading": "Question 11",
+      "id": "s34",
+      "heading": "Question 11.1",
       "targets": [
         {
           "q": "11",
-          "part": ""
+          "part": "11.1"
         }
       ],
       "pages": [
@@ -556,12 +770,12 @@
       ]
     },
     {
-      "id": "s22",
-      "heading": "Question 12",
+      "id": "s35",
+      "heading": "Question 12.1",
       "targets": [
         {
           "q": "12",
-          "part": ""
+          "part": "12.1"
         }
       ],
       "pages": [

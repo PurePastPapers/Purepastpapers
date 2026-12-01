@@ -1,4 +1,5 @@
 """Match published OCR examiner-report headings to active question scopes."""
+import json
 import re
 from collections import defaultdict
 from hashlib import sha256
@@ -13,12 +14,20 @@ OVERVIEW = re.compile(r'^(?:Paper\s+(?:H\d+[/])?\d+\s+series|Section(?:\s+[AB])?
 ENTRY = re.compile(r'(.+?)\s*\.{5,}\s*(\d+)$')
 
 
+def scope_signature(report):
+    payload = [report['source_sha256'], report['general']['pages'],
+               [[s['heading'], s['targets'], s['pages']] for s in report['sections']]]
+    return sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
 def targets_for(heading, scopes):
     heading = re.sub(r'^Questions?\s*', '', heading, flags=re.I)
     heading = re.sub(r'^\((\d+)\)', r'\1', heading).replace('*', '')
     # OCR sometimes encloses an entire roman-numeral range in one pair of parentheses.
     roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
     def expand(match):
+        if match[2] not in roman or match[3] not in roman:
+            return match.group()
         first, last = roman.index(match[2]), roman.index(match[3])
         return ' and '.join(match[1] + '(' + n + ')' for n in roman[first:last+1])
     heading = re.sub(r'(\([a-z]\))\s*\(([ivx]+)\s*[–-]\s*([ivx]+)\)', expand, heading)
@@ -110,7 +119,8 @@ def report_data(path, source, paper, questions, checked, multiple_choice):
     with fitz.open(path) as pdf:
         cover = ' '.join(pdf[0].get_text().split())
         season = 'Summer|June' if paper['series'] == 'June' else 'Autumn|November|October'
-        if (paper['spec_code'] not in cover or paper['subject'].lower() not in cover.lower()
+        component = paper['spec_code'] + '/' + paper['paper_code']
+        if (component not in cover or paper['subject'].lower() not in cover.lower()
                 or not re.search(rf'(?:{season})\s+{paper["year"]}', cover, re.I)):
             raise ValueError(f'{path.name}: report cover does not match the paper')
         series_heading = None

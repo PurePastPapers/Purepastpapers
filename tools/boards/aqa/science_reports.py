@@ -6,13 +6,14 @@ import fitz
 
 from .science_layout import canonical_label, lines
 
-HEADING = re.compile(r'^Questions?\s+(\d{1,2}(?:\.\d{1,2})?)(?:\s*[–—:.-]\s*)?$', re.I)
+HEADING = re.compile(r'^Questions?\s+(\d{1,2}(?:\.\d{1,2})?)(?:\s*[–—:.-]\s*)?(?:\s+Calculation)?$', re.I)
 PART = re.compile(r'^\s*(?:Q(?:uestion)?\s*)?(\d{1,2}\.\d{1,2})(?:\s|[:–—-]|$)', re.I)
 PART_OF = re.compile(r'^\s*Part\s+(\d{1,2})(?:\s*[–—:.-]|\s|$)', re.I)
 OPENING = re.compile(r'^(?:In|For|On|Answers? to|Responses? to)\s+(?:Question\s*)?(\d{1,2}\.\d{1,2})(?:\s|[,:–—-]|$)', re.I)
 GENERAL = re.compile(r'^(?:General(?: comments)?|Overview|Introduction)$', re.I)
 END = re.compile(r'^Mark ranges and award of grades|^Grade boundaries', re.I)
-SECTION_B = re.compile(r'^Section B(?:\s*[:–—-]\s*Multiple.choice questions)?$', re.I)
+SECTION_B = re.compile(r'^Section B(?:\s*[:–—-]\s*Multiple.choice(?: questions)?)?$'
+                       r'|^Multiple.choice questions?\s+\d{1,2}\s*[-–—]\s*\d{1,2}$', re.I)
 SECTION_B_LABEL = re.compile(r'\bB(\d{1,2})\b')
 
 

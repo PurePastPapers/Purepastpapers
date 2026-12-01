@@ -21,6 +21,17 @@ EXAM = re.compile(r'^AQA-7357([123])-(QP|(?:W-)?MS|WRE)-(JUN|NOV)(\d{2})\.PDF$',
 SERIES = {'JUN': 'June', 'NOV': 'November'}
 KIND = {'QP': 'question_paper', 'MS': 'mark_scheme', 'W-MS': 'mark_scheme', 'WRE': 'examiner_report'}
 
+ARCHIVE_SCHEME_NOTES = {
+    'AQA_7357_2018_JUNE_01': 'The next page places the first Question 13 award above its label. '
+                            'The automatic boundary assigns it to the preceding five-mark Question 12(c).',
+    'AQA_7357_2018_JUNE_03': 'Question 17(a) prints two seven-mark routes, one using a critical region. '
+                            'The automatic award count adds both alternatives together.',
+    'AQA_7357_2019_JUNE_01': 'Question 6(a) starts above the baseline of its printed label on the next page. '
+                            'The automatic boundary assigns its B1 to Question 5(c).',
+    'AQA_7357_2019_JUNE_02': 'Question 13(a) centres its label below the first marking instruction. '
+                            'The automatic boundary drops the M1 at the top of the two-mark row.',
+}
+
 
 def split(value):
     return [item for item in value.split(',') if item]
@@ -188,8 +199,12 @@ def build_paper(key, documents, repo, resource_urls=None):
 
 def pending_review(key, documents):
     result = {'paper_id': key, 'reason': 'Unit-level review pending'}
-    with fitz.open(documents['question_paper'][1]) as qdoc:
-        segments, maximum = extract_questions(qdoc)
+    try:
+        with fitz.open(documents['question_paper'][1]) as qdoc:
+            segments, maximum = extract_questions(qdoc)
+    except ValueError as error:
+        result['question_review_blocker'] = str(error)
+        return result
     units = [unit for unit in segments if unit.marks is not None]
     result.update(printed_marks=maximum, printed_scored_units=len(units))
     extractor = extract_archived_schemes if int(key.split('_')[2]) < 2022 else extract_schemes
@@ -198,6 +213,8 @@ def pending_review(key, documents):
             extractor(mdoc, units)
     except ValueError as error:
         result['scheme_review_blocker'] = str(error)
+        if note := ARCHIVE_SCHEME_NOTES.get(key):
+            result['scheme_review_note'] = note
     return result
 
 
