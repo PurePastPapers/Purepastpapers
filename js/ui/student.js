@@ -9,6 +9,7 @@ import { createSession } from '../data/sessions.js';
 import { TARGET_BANDS, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../engine/analytics.js';
 import { filterQuestions } from '../engine/filter-engine.js';
 import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '../engine/module-routes.js';
+import { hasSetTexts, hiddenTextPoints, normaliseTexts, questionForTexts, textScopeSpec } from '../engine/set-texts.js';
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
 import { textbookMasteryByNode } from '../engine/textbook-index.js';
 import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from '../engine/tiers.js';
@@ -42,6 +43,7 @@ export function scopeBundle(bundle, progress = null) {
   } catch {
     preferences = null;
   }
+  if (hasSetTexts(bundle.subject)) return textScopeBundle(bundle, preferences?.setTexts?.[bundle.subject.subject_id]);
   const scope = scopeOf(bundle.subject, preferences?.moduleRoutes?.[bundle.subject.subject_id]);
   if (!scope) return bundle;
   const leaves = scopeLeaves(bundle.spec, scope);
@@ -54,6 +56,24 @@ export function scopeBundle(bundle, progress = null) {
     spec: scopeSpec(bundle.spec, scope),
     papers: bundle.papers.filter((paper) => paperInScope(paper, scope)),
     questions: bundle.questions.filter((question) => questionInScope(question, bundle.papersById.get(question.paper_id), scope, visible)),
+  };
+}
+
+/**
+ * Drama and English Literature: only the questions and spec points of the set texts the
+ * student chose (questions on no particular text stay). Undecided slots show every text.
+ */
+function textScopeBundle(bundle, raw) {
+  const choice = normaliseTexts(bundle.subject, raw);
+  if (!Object.keys(choice).length) return bundle;
+  const spec = textScopeSpec(bundle.spec, hiddenTextPoints(bundle.subject, choice));
+  return {
+    ...bundle,
+    textScope: choice,
+    unscopedQuestions: bundle.questions,
+    scopeLeaves: (spec?.sections || []).flatMap((section) => section.topics.flatMap((topic) => (topic.points?.length ? topic.points.map((point) => point.id) : [topic.id]))),
+    spec,
+    questions: bundle.questions.filter((question) => questionForTexts(bundle.subject, question, choice)),
   };
 }
 

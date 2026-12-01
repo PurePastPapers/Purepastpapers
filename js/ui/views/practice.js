@@ -39,6 +39,7 @@ import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-6';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
@@ -413,7 +414,7 @@ export async function mount(element, context) {
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
-  const visibleQuestionIds = bundle.scope ? new Set(bundle.questions.map((question) => question.question_id)) : null;
+  const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
   // Older selections stored groups that also included independent siblings. Keep all
   // of those selected questions under the current groups and individual question ids.
@@ -2027,7 +2028,7 @@ export async function mount(element, context) {
         ${subjectPills(subjects, subjectId, switchSubject)}
         ${tiered ? tierBar() : ''}
         ${sciences.length ? scienceBar() : ''}
-        ${moduleScopeBanner(bundle)}
+        ${moduleScopeBanner(bundle)}${setTextBanner(bundle)}
         <div class="row" data-practice-modes>
           ${modes.length > 1
             ? html`<div class="seg mode-switch" role="tablist" aria-label="Practice mode">
