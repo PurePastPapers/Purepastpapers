@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
@@ -16,6 +17,8 @@ const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U02';
 
 async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths') {
+  const pack = JSON.parse(readFileSync(new URL(`../data/packs/${slug}/${paperId}.json`, import.meta.url)));
+  const questionMarks = Object.fromEntries(pack.questions.map(question => [question.question_id, question.marks]));
   await page.addInitScript(() => {
     localStorage.setItem('ppp:welcome-seen', '1');
     window.aiFixtureCalls = [];
@@ -68,6 +71,7 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
               paying = true;
               await new Promise(resolve => setTimeout(resolve, 150));
               paying = false;
+              if (body.answerText === 'Synthetic answer with an unavailable mark scheme') return { data: { status: 'unavailable' } };
               if (body.action === 'transcribe') return { data: {
                 status: 'transcribed', transcript: 'Daily mean wind speed; light.', uncertainties: [], transcriptionId: 'qa-transcript',
               } };
@@ -76,13 +80,29 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
                 points: [{ id: 'strength-0', awarded: 1, feedback: 'Relevant comparison of the sources.' },
                          { id: 'improvement-0', awarded: 0, feedback: 'Evaluate the second interpretation more directly.' }],
               } };
-              const maxMarks = ['${speed}', '${asQuestion}'].includes(body.questionId) ? 2 : 3;
+              const maxMarks = ${JSON.stringify(questionMarks)}[body.questionId];
               return { data: { status: 'marked', marks: maxMarks, maxMarks, points: [] } };
             },
           },
         };
       }`,
   }));
+}
+
+async function writeWithPen(container) {
+  const canvas = container.locator('.ink-editor__canvas');
+  await canvas.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    // Synthetic pen events do not have native pointer capture.
+    element.setPointerCapture = () => {};
+    for (const [type, offset] of [['pointerdown', 0], ['pointermove', 35], ['pointerup', 55]]) {
+      element.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, pointerType: 'pen', pointerId: 10, button: 0,
+        buttons: type === 'pointerup' ? 0 : 1, pressure: 0.7,
+        clientX: bounds.left + 30 + offset, clientY: bounds.top + 25,
+      }));
+    }
+  });
 }
 
 test('AI marking is available before the scheme in Practice and reviews test answers in order', {
@@ -159,6 +179,74 @@ test('AI marking is available before the scheme in Practice and reviews test ans
   }
 });
 
+test('Build a Test marks more than five typed answers in order and reviews handwriting', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 90_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true, isMobile: true });
+    await mockAccount(page);
+    await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
+    await page.getByRole('tab', { name: 'Build a test' }).click();
+    await page.locator('[data-minutes="90"]').click();
+    await page.getByRole('button', { name: 'Start test', exact: true }).click();
+    await page.locator('.runner__bar [data-finish]').waitFor();
+    const id = new URL(page.url()).hash.split('/').at(-1);
+    const areas = page.locator('.runner textarea[data-answer]');
+    const ids = await areas.evaluateAll(elements => elements.map(area => area.dataset.answer));
+    assert.ok(ids.length >= 8, 'the test can exercise a queue longer than the old quota');
+    const inkId = ids.at(-1);
+    const typedIds = ids.slice(0, -1);
+    for (const [index, questionId] of typedIds.entries()) {
+      await page.locator(`textarea[data-answer="${questionId}"]`).fill(
+        index ? `Synthetic test answer ${index}` : 'Synthetic answer with an unavailable mark scheme',
+      );
+    }
+    const ink = page.locator(`[data-session-ink="${inkId}"]`);
+    await ink.getByRole('button', { name: 'Write with Pencil' }).click();
+    await writeWithPen(ink);
+    await ink.getByText('Saved on this device', { exact: true }).waitFor();
+    await page.locator('.runner__bar [data-finish]').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+    await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+    await page.getByRole('button', { name: 'Mark typed answers', exact: true }).click();
+    await batch.getByText(/1 answer still needs a mark/).waitFor();
+    const calls = () => page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
+    assert.deepEqual((await calls()).map(call => [call.action, call.questionId]), typedIds.map(questionId => ['score', questionId]));
+
+    const inkPanel = page.locator(`[data-ai-panel="${inkId}"]`);
+    const mark = inkPanel.getByRole('button', { name: 'Mark with AI', exact: true });
+    await batch.getByRole('button', { name: /Review handwriting/ }).click();
+    assert.equal(await mark.evaluate(button => button === document.activeElement), true);
+    await mark.click();
+    await inkPanel.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
+    assert.equal((await calls()).length, typedIds.length);
+    await inkPanel.getByRole('button', { name: 'Transcribe handwriting', exact: true }).click();
+    await inkPanel.getByRole('button', { name: 'Score this answer', exact: true }).click();
+    await inkPanel.getByText(/Suggested mark:/).waitFor();
+    assert.deepEqual((await calls()).slice(-2).map(call => [call.action, call.questionId]), [['transcribe', inkId], ['score', inkId]]);
+    assert.equal(await batch.locator('[data-ai-batch-item]').count(), typedIds.length);
+    await batch.getByRole('button', { name: 'Use these marks' }).click();
+    await batch.getByText(`Added ${typedIds.length} suggested marks to this attempt.`).waitFor();
+    const selfMark = page.locator(`[data-markbox="${typedIds[0]}"] [data-pick="0"]`);
+    await selfMark.click();
+    await page.getByRole('button', { name: 'Save results' }).click();
+    await page.waitForFunction(async id => (await import('/js/data/api.js')).getSession(id)?.status === 'completed', id);
+    const saved = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id), id);
+    assert.equal(saved.kind, 'custom_test');
+    assert.equal(saved.marks[typedIds[0]], 0);
+    assert.equal(Object.keys(saved.mark_provenance).length, typedIds.length);
+    assert.equal(saved.result.marks_awarded, Object.values(saved.marks).reduce((a, b) => a + b, 0));
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
 
 test('AS Statistics shows AI marking and enables it immediately after saving handwriting', {
   skip: chromium ? false : 'Playwright is not installed',
@@ -176,19 +264,7 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     await mark.waitFor();
     assert.equal(await mark.isDisabled(), true);
     await question.getByRole('button', { name: 'Write with Pencil' }).click();
-    const canvas = question.locator('.ink-editor__canvas');
-    await canvas.evaluate(element => {
-      const bounds = element.getBoundingClientRect();
-      // A synthetic pen is not registered with native pointer capture.
-      element.setPointerCapture = () => {};
-      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 35], ['pointerup', 55]]) {
-        element.dispatchEvent(new PointerEvent(type, {
-          bubbles: true, pointerType: 'pen', pointerId: 10, button: 0,
-          buttons: type === 'pointerup' ? 0 : 1, pressure: 0.7,
-          clientX: bounds.left + 30 + offset, clientY: bounds.top + 25,
-        }));
-      }
-    });
+    await writeWithPen(question);
     await question.getByRole('button', { name: 'Save handwritten answer', exact: true }).click();
     await question.getByRole('button', { name: 'Answer saved', exact: true }).waitFor();
     assert.equal(await mark.isEnabled(), true);
