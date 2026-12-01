@@ -89,3 +89,52 @@ test('all RS parts contain full visible prompts with printed choices and evaluat
   }
   assert.equal(count, 450);
 });
+
+test('multiple-choice options do not include the printed mark-box number', () => {
+  for (const file of readdirSync(new URL('../data/packs/gcsers/', import.meta.url)).filter(f => f.endsWith('.json'))) {
+    const pack = JSON.parse(readFileSync(new URL('../data/packs/gcsers/' + file, import.meta.url), 'utf8'));
+    for (const q of pack.questions.filter(q => q.multiple_choice)) {
+      assert.doesNotMatch(q.content.question_html, /<li>D\. [^<]* 1<\/li>/, q.question_id);
+    }
+  }
+});
+
+test('inline multiple-choice schemes match the displayed answer and retain the official source', () => {
+  let count = 0;
+  const norm = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const file of readdirSync(new URL('../data/packs/gcsers/', import.meta.url)).filter(f => f.endsWith('.json'))) {
+    const pack = JSON.parse(readFileSync(new URL('../data/packs/gcsers/' + file, import.meta.url), 'utf8'));
+    for (const q of pack.questions.filter(q => q.multiple_choice)) {
+      const scheme = q.content.mark_scheme_html;
+      if (q.question_id === 'AQA_8062_SAM2_15_Q01_P01') { assert.match(scheme, /Award the mark for B \(Justice\)/); assert.match(q.content.question_html, /B\. Justice/); continue; }
+      const answer = scheme.match(/^<p>Answer: ([A-D]) (.+)<\/p>$/);
+      assert.ok(answer, q.question_id);
+      const choice = q.content.question_html.match(new RegExp(`<li>${answer[1]}\\. ([^<]+)</li>`));
+      assert.ok(choice, q.question_id);
+      assert.equal(norm(answer[2]), norm(choice[1]), q.question_id);
+      assert.equal(q.marks, 1);
+      assert.match(q.provenance.inline_scheme_source_sha256, /^[0-9a-f]{64}$/);
+      assert.ok(q.provenance.scheme_source_url);
+      count++;
+    }
+  }
+  assert.equal(count, 89);
+});
+
+test('written schemes cover every part, evaluation levels and included SPaG', () => {
+  let count = 0;
+  for (const file of readdirSync(new URL('../data/packs/gcsers/', import.meta.url)).filter(f => f.endsWith('.json'))) {
+    const pack = JSON.parse(readFileSync(new URL('../data/packs/gcsers/' + file, import.meta.url), 'utf8'));
+    for (const q of pack.questions.filter(q => !q.multiple_choice)) {
+      const scheme = q.content.mark_scheme_html;
+      assert.ok(scheme.length > 100, q.question_id);
+      assert.match(scheme, /Target:\s*AO/i, q.question_id);
+      if (q.part_label.endsWith('.5')) assert.match(scheme, /Level/i, q.question_id);
+      if (q.provenance.spag_marks_included) assert.match(scheme, /Spelling, punctuation and grammar \(3 marks\)/i, q.question_id);
+      assert.match(q.provenance.inline_scheme_source_sha256, /^[0-9a-f]{64}$/);
+      assert.ok(q.provenance.scheme_source_url);
+      count++;
+    }
+  }
+  assert.equal(count, 360);
+});

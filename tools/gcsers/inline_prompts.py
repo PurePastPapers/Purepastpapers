@@ -51,6 +51,8 @@ for path in sorted((ROOT/'data/packs/gcsers').glob('*.json')):
         if part==1:
             choices=re.search(r'(?ms)^\s*A\s+(.*?)\n\s*B\s+(.*?)\n\s*C\s+(.*?)\n\s*D\s+([^\n]+)',section[mark.end():]); assert choices,(series,comp,group,part)
             options=list(choices.groups()); assert len(options)==4 and all(x.strip() for x in options)
+            # The right-hand mark box can share the last option's PDF text line.
+            options[3]=re.sub(r'\s{2,}1\s*$', '', options[3])
         rendered=inline_prompt(raw,options)
         assert rendered and 'box</p>' not in rendered and '\uf0b7' not in rendered
         if part==5: assert 'Evaluate this statement.' in rendered and rendered.count('<li>')>=4,(series,comp,group)

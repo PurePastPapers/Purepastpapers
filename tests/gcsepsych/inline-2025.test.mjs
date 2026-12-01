@@ -5,12 +5,13 @@ test('all June 2025 Psychology questions resolve to verified inline crops',()=>{
   const pack=JSON.parse(fs.readFileSync(`data/packs/gcsepsych/${pid}.json`));
   const bundle=JSON.parse(fs.readFileSync(`data/gcsepsych-assets/${pid}.json`));
   for(const q of pack.questions){
-   const path=q.content.question_image_url;
-   assert.ok(path,`${q.question_id} missing inline prompt`);
+   for(const path of [q.content.question_image_url, q.content.mark_scheme_image_url]) {
+   assert.ok(path,`${q.question_id} missing inline prompt or mark scheme`);
    const name=path.split('/').at(-1),asset=bundle.assets[name];
    assert.ok(asset,`${q.question_id} missing image catalogue entry`);
    const bytes=Buffer.from(asset.base64,'base64');
    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),asset.sha256);
+   }
   }
  }
 });

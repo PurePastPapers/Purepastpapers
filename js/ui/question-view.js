@@ -92,6 +92,10 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const source = officialResourceUrl(question.provenance?.scheme_source_url);
   const transcript = officialResourceUrl(question.provenance?.transcript_source_url);
   const fullPdf = wholeQuestion && officialResourceUrl(question.context?.full_scheme_pdf_url);
+  const schemeResources = (question.context?.mark_scheme_resources || []).flatMap(resource => {
+    const url = officialResourceUrl(resource?.url);
+    return url && resource.label ? [{ url, label: resource.label }] : [];
+  });
   const showSource = source && (question.context?.official_scheme_required || (!markup && !url));
   const archived = question.provenance?.scheme_host_note || question.provenance?.source_host_note;
   const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
@@ -99,6 +103,7 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const full = wholeQuestion && question.scheme_scope === 'part' && question.context?.full_scheme_image_url && isSafeUrl(question.context.full_scheme_image_url) ? question.context.full_scheme_image_url : null;
   return html`<div class="ms">${question.scheme_scope === 'full_question' && question.part_label ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}<div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
     ${full ? html`<details class="question-context" data-full-scheme="${question.question_id}"><summary>Show the mark scheme for the whole question</summary><div class="qcontent" style="margin-top:12px">${image(full, 'Mark scheme for the whole question, context only')}</div></details>` : ''}
+    ${schemeResources.map(({ url, label }) => html`<p class="small"><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`)}
     ${showSource ? html`<p class="small"><a href="${source}" target="_blank" rel="noopener">${sourceLabel}</a></p>` : ''}
     ${fullPdf && (!showSource || fullPdf !== source) ? html`<p class="small"><a href="${fullPdf}" target="_blank" rel="noopener">Open the official full-question mark scheme (PDF)</a></p>` : ''}
     ${transcript ? html`<p class="small"><a href="${transcript}" target="_blank" rel="noopener">Open the official listening transcript (PDF)</a></p>` : ''}
