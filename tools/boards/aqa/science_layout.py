@@ -51,14 +51,28 @@ class Line:
         return self.page, self.box.y0
 
 
-def lines(page):
+def lines(page, *, split_marking_labels=False):
     """The AQA label and prompt are separate fragments. Keep their own geometry."""
     for block in page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
         for row in block['lines']:
-            text = ' '.join(''.join(s['text'] for s in row['spans']).split())
+            spans = row['spans']
+            first = spans[0]
+            if not split_marking_labels and not first['text'].strip():
+                first = next((span for span in spans if span['text'].strip()), first)
+            box = fitz.Rect(row['bbox'])
+            if (split_marking_labels and len(spans) > 1
+                    and first['bbox'][0] < page.rect.width * .18 and 'Bold' in first['font']
+                    and re.fullmatch(r'\d{1,2}\.\d{1,2}', first['text'].strip())
+                    and spans[1]['bbox'][0] - first['bbox'][2] > 4):
+                # A tightly set marking table can share the label's baseline with an equation.
+                yield Line(page.number, fitz.Rect(first['bbox']), first['text'].strip(), first['font'], first['size'])
+                spans = spans[1:]
+                first = spans[0]
+                box.x0 = first['bbox'][0]
+            text = ' '.join(''.join(span['text'] for span in spans).split())
             text = re.sub(r'[\ue000-\uf8ff]', '', text).strip()
             if text:
-                yield Line(page.number, fitz.Rect(row['bbox']), text, row['spans'][0]['font'], row['spans'][0]['size'])
+                yield Line(page.number, box, text, first['font'], first['size'])
 
 
 def table_rectangles(page):

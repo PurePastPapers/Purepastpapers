@@ -252,6 +252,7 @@ def process(job):
             documents['mark_scheme']['local_path'], units,
             aliases=scheme_layout.get('label_aliases'),
             alternative_rows=scheme_layout.get('alternative_full_mark_rows', []),
+            pinned_rows=scheme_layout.get('reviewed_rows'),
         )
     except (OSError, ValueError, RuntimeError) as error:
         return {**evidence, 'status':'source_alignment_gap', 'blockers':[str(error)]}

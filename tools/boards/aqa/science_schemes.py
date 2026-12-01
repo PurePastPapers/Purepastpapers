@@ -123,15 +123,15 @@ def answer_key_rows(doc, page, rows, labels, columns):
 
 
 def unheaded_key_columns(rows, labels, width):
-    # The legacy key table puts the option and its assessment objective into
-    # one cell, with a separately printed one-mark tariff in the same row.
+    # Legacy key tables pair an option with a separately printed tariff. Some
+    # options also name the assessment objective in their cell.
     positions = []
     for row in rows:
         if (not row.text.isdecimal() or canonical_label(row.text) not in labels
                 or not 29 < row.box.x0 < width*.18):
             continue
         aligned = [r for r in rows if abs(center(r)-center(row)) < 2 and r.box.x0 > row.box.x1]
-        option = next((r for r in aligned if r.box.x0 < width*.4 and '(' in r.text and OPTION.fullmatch(r.text)),None)
+        option = next((r for r in aligned if r.box.x0 < width*.4 and OPTION.fullmatch(r.text)),None)
         if option and any(r.text == '1' and r.box.x0 > option.box.x1+12 for r in aligned):
             positions.append(((row.box.x0+row.box.x1)/2, (option.box.x0+option.box.x1)/2))
     if len(positions) < 3 or any(abs(value-first) > 3 for row in positions for value,first in zip(row,positions[0])):
@@ -183,14 +183,14 @@ def html_cells(rows, header, mark_column, rows_left, rows_right):
     return result,mark
 
 
-def extract(path, units, *, aliases=None, alternative_rows=()):
+def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None):
     labels = {u['label']: u['marks'] for u in units}
     objective = {u['label']:1 for u in units if u['marks']==1 and u['multiple_choice'] and '.' not in u['label']}
     aliases = aliases or {}
     if (set(aliases) & labels.keys() or not set(aliases.values()) <= labels.keys()
-            or not set(alternative_rows) <= labels.keys()):
+            or not set(alternative_rows) <= labels.keys() or not set(pinned_rows or {}) <= labels.keys()):
         raise ValueError('Scheme review does not match the question labels')
-    found = defaultdict(lambda: {'entries':[],'values':[],'numbered':[],'totals':[],'html':[]})
+    found = defaultdict(lambda: {'entries':[],'values':[],'continuation_values':[],'numbered':[],'totals':[],'html':[]})
     previous_label = None
     previous_page = None
     essay_guidance = defaultdict(list)
@@ -198,10 +198,10 @@ def extract(path, units, *, aliases=None, alternative_rows=()):
     keys = {}
     key_columns = None
     with fitz.open(path) as doc:
-        reviewed = reviewed_rows(path, doc, labels)
+        reviewed = reviewed_rows(path, doc, labels, pinned_rows)
         mark_location = None
         for page in doc:
-            page_lines = sorted(lines(page),key=lambda line: (line.box.y0,line.box.x0))
+            page_lines = sorted(lines(page, split_marking_labels=True),key=lambda line: (line.box.y0,line.box.x0))
             width = page.rect.width
             headings = [r for r in page_lines if QUESTION.fullmatch(r.text) and
                         26 < r.box.x0 < width*.18 and 53 < r.box.y0 < page.rect.height-55]
@@ -257,7 +257,13 @@ def extract(path, units, *, aliases=None, alternative_rows=()):
                         continue
                     crops = found[previous_label]['entries']
                     crops.append(source_region(doc,page.number,fitz.Rect(x0-2,start-1,x1+2,end+1)))
-                    text,_=html_cells(continuation,None,mark_location or (-1,-1),x0,x1)
+                    text, marks = html_cells(continuation,None,mark_location or (-1,-1),x0,x1)
+                    # A section total can share the mark column with a continued row.
+                    if not any(start < center(r) < end and x0 <= r.box.x0 < x0+48
+                               and r.text.casefold() == 'total' for r in page_lines):
+                        found[previous_label]['continuation_values'].extend(
+                            int(m[1]) for val in marks if (m:=VALUE.fullmatch(val))
+                        )
                     found[previous_label]['html'].append(text)
             for r,label in refs:
                 above_rules = [rule for rule in rules if rule[0] < center(r) and rule[1] <= r.box.x0]
@@ -348,6 +354,9 @@ def extract(path, units, *, aliases=None, alternative_rows=()):
                 and all(1 <= number <= mark for number in numbered)):
             actual += len(numbered)
         if label in alternative_rows and len(entry['totals']) > 1 and set(entry['totals']) == {mark}:
+            actual = mark
+        # Some older schemes divide a part's numerical awards across two pages.
+        if actual != mark and actual + sum(entry['continuation_values']) == mark:
             actual = mark
         if actual != mark:
             errors.append(f'{label}: scheme marks {entry["values"]} differ from {mark} printed')

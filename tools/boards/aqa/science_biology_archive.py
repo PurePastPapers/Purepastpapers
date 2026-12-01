@@ -64,11 +64,11 @@ ROWS = {
 }
 
 
-def reviewed_rows(path, doc, labels):
+def reviewed_rows(path, doc, labels, supplied=None):
     """Return only verified complete row crops for the exact known PDF."""
-    reviewed = ROWS.get(sha256(Path(path).read_bytes()).hexdigest(), {})
+    archived = ROWS.get(sha256(Path(path).read_bytes()).hexdigest(), {})
     result = {}
-    for label, (number, bounds, (mark_x, mark_y)) in reviewed.items():
+    for label, (number, bounds, *mark_positions) in {**archived, **(supplied or {})}.items():
         if label not in labels:
             continue
         page = doc[number - 1]
@@ -76,11 +76,12 @@ def reviewed_rows(path, doc, labels):
         rows = [row for row in lines(page) if rect.contains((row.box.tl + row.box.br) / 2)]
         identifiers = [canonical_label(row.text) for row in rows
                        if row.box.x0 < rect.x0 + 44 and LABEL.fullmatch(row.text)]
-        awards = [int(match[1]) for row in rows if abs(row.box.x0 - mark_x) < 1.25
+        awards = [[int(match[1]) for row in rows if abs(row.box.x0 - mark_x) < 1.25
                   and abs(row.box.y0 - mark_y) < 1.25 and (match := PRINTED_MARK.match(row.text))]
-        if identifiers != [label] or awards != [labels[label]]:
+                  for mark_x, mark_y in mark_positions]
+        if identifiers != [label] or any(len(cell) != 1 for cell in awards) or sum(map(sum, awards)) != labels[label]:
             raise ValueError(f'{label}: reviewed archived row differs, labels {identifiers}, awards {awards}')
         crop = fitz.Rect(rect.x0 - 1, rect.y0 - 1, rect.x1 + 1, rect.y1 + 1)
         result[label] = {'regions': [source_region(doc, page.number, crop)],
-                         'html': '', 'marks': awards[0]}
+                         'html': '', 'marks': labels[label]}
     return result
