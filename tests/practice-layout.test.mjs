@@ -408,7 +408,7 @@ test('Enlarge: question, mark scheme and answer box open large over the page', {
 
   await card.locator('[data-scheme]').click();
   const opened = page.locator('.qcard').filter({ has: page.locator('.qsplit__main.is-scheme') }).first();
-  await opened.locator('.qsplit__main [data-zoom]').click();
+  await opened.locator('.qcompare__scheme [data-zoom]').click();
   assert.match(await dialog.locator('.zoom__title').textContent(), /^Mark scheme/);
   assert.equal(await dialog.locator('.qsplit__label, button:not([data-zoom-close]):not([data-zoom-step]):not([data-zoom-reset])').count(), 0);
   await page.keyboard.press('Escape');

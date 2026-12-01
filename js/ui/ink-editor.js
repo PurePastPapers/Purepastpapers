@@ -6,11 +6,29 @@ const MAX_WRITING_HEIGHT = ADDED_HEIGHT * 12;
 // resolution of the ink above it on high-density displays.
 const MAX_CANVAS_EDGE = 3072;
 const MAX_CANVAS_AREA = 4_000_000;
-const PEN_THICKNESS_KEY = 'ppp:practice:pen-thickness';
-let penThickness;
-try { penThickness = localStorage.getItem(PEN_THICKNESS_KEY); } catch { /* private storage may be unavailable */ }
-if (!Number.isInteger(Number(penThickness)) || Number(penThickness) < 1 || Number(penThickness) > 12) penThickness = '3';
+// Pen and eraser each keep their own size, remembered on this device. The eraser starts
+// much thicker than the pen, so rubbing out is not a fiddly job.
+const SIZES = {
+  pen: { key: 'ppp:practice:pen-thickness', min: 1, max: 12, start: 3, label: 'Pen size' },
+  eraser: { key: 'ppp:practice:eraser-thickness', min: 10, max: 150, start: 50, label: 'Eraser size' },
+};
+const thickness = {};
+for (const [tool, size] of Object.entries(SIZES)) {
+  let saved;
+  try { saved = localStorage.getItem(size.key); } catch { /* private storage may be unavailable */ }
+  thickness[tool] = Number.isInteger(Number(saved)) && Number(saved) >= size.min && Number(saved) <= size.max ? String(Number(saved)) : String(size.start);
+}
+// The line a stroke draws at a given pen pressure (mouse and finger count as 0.5).
+const lineWidth = (width, pressure = 0.5) => width * (0.45 + pressure * 0.55);
 const MAX_POINTS_PER_STROKE = 5000;
+// Undo history outlives a single editor: Practice and the test runner redraw the page when the
+// mark scheme opens, which used to create a fresh editor with an empty history. Editors given the
+// same `historyKey` pick the history back up if it still matches the ink they open with.
+const savedHistories = new Map();
+const MAX_SAVED_HISTORIES = 40;
+// Keyboard shortcuts go to the editor the student last wrote in or pointed at.
+let shortcutTarget = null;
+let shortcutKey = null;
 
 function newSection() {
   return { id: crypto.randomUUID(), width: LOGICAL_WIDTH, height: STARTING_HEIGHT, strokes: [] };
@@ -61,7 +79,7 @@ function drawStroke(tiles, stroke, start = 0, finished = true) {
     context.fillStyle = stroke.color;
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    const widthAt = point => stroke.width * (0.45 + point.pressure * 0.55);
+    const widthAt = point => lineWidth(stroke.width, point.pressure);
     if (start === 0 && inTile(points[0])) {
       context.beginPath();
       context.arc(points[0].x, points[0].y, widthAt(points[0]) / 2, 0, Math.PI * 2);
@@ -141,16 +159,28 @@ function addControl(parent, label, control) {
 }
 
 /** Mounts a compact vector handwriting editor. `onChange` receives a full immutable snapshot. */
-export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false } = {}) {
+export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null } = {}) {
   let ink = normalizeInk(value, readOnly);
   let active = null;
   let saveState = 'Ready to write';
   let drawingMode = 'pen';
   let allowTouchDrawing = false;
   let colorInput;
-  let widthInput;
-  const history = [structuredClone(ink)];
+  const sizeInputs = {};
+  let setMode = () => {};
+  let history = [structuredClone(ink)];
   let historyIndex = 0;
+  const kept = historyKey && !readOnly ? savedHistories.get(historyKey) : null;
+  if (kept && JSON.stringify(kept.history[kept.index]?.sections) === JSON.stringify(ink.sections)) {
+    history = kept.history;
+    historyIndex = kept.index;
+  }
+  const keepHistory = () => {
+    if (!historyKey || readOnly) return;
+    savedHistories.delete(historyKey);
+    savedHistories.set(historyKey, { history, index: historyIndex });
+    if (savedHistories.size > MAX_SAVED_HISTORIES) savedHistories.delete(savedHistories.keys().next().value);
+  };
 
   container.replaceChildren();
   const root = document.createElement('section');
@@ -165,6 +195,24 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   status.className = 'ink-editor__status';
   status.setAttribute('role', 'status');
   const surfaces = [];
+  // A ring that follows the pen or mouse, as wide as the line the current tool will make.
+  const cursor = document.createElement('div');
+  cursor.className = 'ink-editor__cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.hidden = true;
+  let pointer = null;
+  const updateCursor = () => {
+    if (!pointer || readOnly) { cursor.hidden = true; return; }
+    // On the page itself, so tilted cards cannot skew or shift it.
+    if (!cursor.isConnected) document.body.append(cursor);
+    const { surface, x, y } = pointer;
+    const rect = surface.area.getBoundingClientRect();
+    const size = Math.max(4, lineWidth(Number(thickness[drawingMode])) * rect.width / surface.section.width);
+    cursor.hidden = false;
+    cursor.dataset.tool = drawingMode;
+    cursor.style.width = cursor.style.height = `${size}px`;
+    cursor.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
+  };
 
   const emit = () => {
     const snapshot = structuredClone(ink);
@@ -173,6 +221,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     history.push(snapshot);
     if (history.length > 60) history.shift();
     historyIndex = history.length - 1;
+    keepHistory();
     updateHistoryControls();
   };
 
@@ -210,7 +259,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
         ? Math.max(0.1, Math.min(1, Math.round(event.pressure * 100) / 100)) : 0.5,
     };
   };
-  const startStroke = ({ area, section, tiles }, event) => {
+  const startStroke = (surface, event) => {
+    const { area, section, tiles } = surface;
     if (active) return null;
     const rect = area.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
@@ -218,14 +268,14 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       id: crypto.randomUUID(),
       tool: drawingMode,
       color: drawingMode === 'eraser' ? '#ffffff' : colorInput.value,
-      width: Number(penThickness),
+      width: Number(thickness[drawingMode]),
       points: [pointFromEvent(event, rect, section)],
     };
     const current = { pointerId: event.pointerId, area, stroke };
     active = current;
     section.strokes.push(stroke);
     drawStroke(tiles, stroke, 0, false);
-    current.move = (samples) => {
+    current.move = (samples, predicted = []) => {
       if (active !== current) return;
       const start = stroke.points.length;
       for (const sample of samples) {
@@ -235,15 +285,20 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
         if (last.x !== point.x || last.y !== point.y) stroke.points.push(point);
       }
       drawStroke(tiles, stroke, start, false);
+      // The smoothed line stops halfway along the newest segment. Draw the rest, plus where the
+      // browser predicts the pen is heading, on a small throwaway layer so the ink keeps up.
+      if (stroke.tool === 'pen') drawLiveTail(surface, stroke, predicted.slice(0, 2).map(sample => pointFromEvent(sample, rect, section)));
     };
     current.finish = (cancelled) => {
       if (active !== current) return;
       active = null;
       if (cancelled && stroke.points.length === 1) {
+        clearLiveTail(surface);
         section.strokes.pop();
         drawSection({ area, section, tiles });
         return;
       }
+      clearLiveTail(surface);
       drawStroke(tiles, stroke, stroke.points.length);
       emit();
     };
@@ -259,7 +314,26 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     };
     area.addEventListener('touchstart', preventCanvasPan, { passive: false });
     area.addEventListener('touchmove', preventCanvasPan, { passive: false });
+    const track = (event) => {
+      if (event.pointerType === 'touch') { pointer = null; updateCursor(); return; }
+      pointer = { surface, x: event.clientX, y: event.clientY };
+      updateCursor();
+    };
+    area.addEventListener('pointerover', track);
+    area.addEventListener('pointermove', track);
+    area.addEventListener('pointerleave', (event) => {
+      if (active?.pointerId === event.pointerId) return;
+      pointer = null;
+      updateCursor();
+    });
+    area.addEventListener('lostpointercapture', (event) => {
+      const rect = area.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) { pointer = null; updateCursor(); }
+    });
     area.addEventListener('pointerdown', (event) => {
+      claimShortcuts();
+      track(event);
       if (active || (event.pointerType === 'touch' && !allowTouchDrawing) || event.button !== 0) return;
       event.preventDefault();
       try { area.setPointerCapture(event.pointerId); } catch { /* synthetic events have no native capture */ }
@@ -268,7 +342,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     area.addEventListener('pointermove', (event) => {
       if (active?.pointerId !== event.pointerId || active.area !== area) return;
       event.preventDefault();
-      active.move(pencilSamples(event));
+      active.move(pencilSamples(event), event.getPredictedEvents?.() || []);
     });
     const finish = (event, cancelled = false) => {
       if (active?.pointerId !== event.pointerId || active.area !== area) return;
@@ -283,22 +357,18 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     area.addEventListener('lostpointercapture', (event) => finish(event, true));
   };
 
-  const undo = () => {
-    if (active || historyIndex <= 0) return;
-    historyIndex -= 1;
+  const moveInHistory = (step) => {
+    const next = historyIndex + step;
+    if (active || next < 0 || next >= history.length) return;
+    historyIndex = next;
     ink = structuredClone(history[historyIndex]);
     renderSections();
     onChange(structuredClone(ink));
+    keepHistory();
     updateHistoryControls();
   };
-  const redo = () => {
-    if (active || historyIndex >= history.length - 1) return;
-    historyIndex += 1;
-    ink = structuredClone(history[historyIndex]);
-    renderSections();
-    onChange(structuredClone(ink));
-    updateHistoryControls();
-  };
+  const undo = () => moveInHistory(-1);
+  const redo = () => moveInHistory(1);
 
   if (!readOnly) {
     colorInput = document.createElement('input');
@@ -306,19 +376,24 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     colorInput.value = '#172554';
     colorInput.setAttribute('aria-label', 'Pen colour');
     addControl(toolbar, 'Colour', colorInput);
-    widthInput = document.createElement('input');
-    widthInput.type = 'range';
-    widthInput.min = '1';
-    widthInput.max = '12';
-    widthInput.value = penThickness;
-    widthInput.addEventListener('input', () => {
-      penThickness = widthInput.value;
-      for (const control of document.querySelectorAll('.ink-editor__thickness')) control.value = penThickness;
-      try { localStorage.setItem(PEN_THICKNESS_KEY, penThickness); } catch { /* remember until reload */ }
-    });
-    widthInput.className = 'ink-editor__thickness';
-    widthInput.setAttribute('aria-label', 'Pen thickness');
-    addControl(toolbar, 'Thickness', widthInput);
+    for (const [tool, size] of Object.entries(SIZES)) {
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = String(size.min);
+      input.max = String(size.max);
+      input.value = thickness[tool];
+      input.addEventListener('input', () => {
+        thickness[tool] = input.value;
+        for (const control of document.querySelectorAll(`.ink-editor__thickness[data-tool="${tool}"]`)) control.value = input.value;
+        try { localStorage.setItem(size.key, input.value); } catch { /* remember until reload */ }
+        updateCursor();
+      });
+      input.className = 'ink-editor__thickness';
+      input.dataset.tool = tool;
+      input.setAttribute('aria-label', size.label);
+      sizeInputs[tool] = input;
+      addControl(toolbar, size.label, input).parentElement.classList.add(`ink-editor__control--${tool}`);
+    }
     const button = (label, action, parent = toolbar) => {
       const element = document.createElement('button');
       element.type = 'button';
@@ -328,11 +403,15 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       parent.append(element);
       return element;
     };
-    const modeButton = button('Eraser', () => {
-      drawingMode = drawingMode === 'eraser' ? 'pen' : 'eraser';
+    const modeButton = button('Eraser', () => setMode(drawingMode === 'eraser' ? 'pen' : 'eraser'));
+    setMode = (mode) => {
+      drawingMode = mode;
+      root.dataset.tool = mode;
+      updateCursor();
       modeButton.textContent = drawingMode === 'eraser' ? 'Pen' : 'Eraser';
       modeButton.setAttribute('aria-pressed', String(drawingMode === 'eraser'));
-    });
+    };
+    modeButton.title = 'Switch between pen and eraser (E)';
     modeButton.setAttribute('aria-pressed', 'false');
     const touchButton = button('Touch drawing off', () => {
       allowTouchDrawing = !allowTouchDrawing;
@@ -341,7 +420,9 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     });
     touchButton.setAttribute('aria-pressed', 'false');
     undoButton = button('Undo', undo);
+    undoButton.title = 'Undo (Ctrl+Z)';
     redoButton = button('Redo', redo);
+    redoButton.title = 'Redo (Ctrl+Y or Ctrl+Shift+Z)';
     button('Clear answer', () => {
       if (active) return;
       ink = { ...ink, schemaVersion: 1, sections: [newSection()] };
@@ -363,7 +444,33 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     addSpaceButton.className = 'btn btn--sm ink-editor__add-space';
   }
 
+  const shortcuts = {
+    undo, redo,
+    toggleEraser: () => setMode(drawingMode === 'eraser' ? 'pen' : 'eraser'),
+    pen: () => setMode('pen'),
+    eraser: () => setMode('eraser'),
+    thicker: (step) => {
+      const input = sizeInputs[drawingMode];
+      if (!input) return;
+      input.value = String(Number(input.value) + step * (drawingMode === 'eraser' ? 10 : 1));
+      input.dispatchEvent(new Event('input'));
+    },
+  };
+  const claimShortcuts = () => {
+    if (readOnly) return;
+    shortcutTarget = shortcuts;
+    shortcutKey = historyKey;
+    installShortcuts();
+  };
+  if (!readOnly) {
+    root.addEventListener('pointerenter', claimShortcuts);
+    if (historyKey && shortcutKey === historyKey) claimShortcuts();
+  }
+
   toolbar.append(status);
+  root.dataset.tool = drawingMode;
+  const hideCursor = () => { if (!active) { pointer = null; updateCursor(); } };
+  window.addEventListener('scroll', hideCursor, { passive: true });
   container.append(root);
   status.textContent = readOnly ? 'Handwritten answer' : saveState;
   renderSections();
@@ -391,11 +498,81 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     setSaveState(state) { saveState = state; status.textContent = state; },
     destroy() {
       active?.finish(true);
+      if (shortcutTarget === shortcuts) shortcutTarget = null;
+      cursor.remove();
+      window.removeEventListener('scroll', hideCursor);
       resizeObserver.disconnect();
       window.removeEventListener('resize', onResize);
       container.replaceChildren();
     },
   };
+}
+
+function clearLiveTail(surface) {
+  if (surface.live) surface.live.hidden = true;
+}
+
+function drawLiveTail(surface, stroke, predicted) {
+  const { area, section } = surface;
+  const points = stroke.points;
+  const ahead = predicted.filter(point => Math.hypot(point.x - points.at(-1).x, point.y - points.at(-1).y) < stroke.width * 8 + 40);
+  if (points.length < 2 && !ahead.length) return clearLiveTail(surface);
+  const tail = [points.length > 1 ? midpoint(points.at(-2), points.at(-1)) : points[0], points.at(-1), ...ahead];
+  let live = surface.live;
+  if (!live) {
+    live = surface.live = document.createElement('canvas');
+    live.className = 'ink-editor__live';
+    live.setAttribute('aria-hidden', 'true');
+    area.append(live);
+  }
+  const rect = area.getBoundingClientRect();
+  const scale = rect.width / section.width;
+  const pad = stroke.width;
+  const left = Math.min(...tail.map(point => point.x)) - pad;
+  const top = Math.min(...tail.map(point => point.y)) - pad;
+  const width = Math.max(...tail.map(point => point.x)) + pad - left;
+  const height = Math.max(...tail.map(point => point.y)) + pad - top;
+  const dpr = window.devicePixelRatio || 1;
+  live.hidden = false;
+  live.style.left = `${left * scale}px`;
+  live.style.top = `${top * scale}px`;
+  live.style.width = `${width * scale}px`;
+  live.style.height = `${height * scale}px`;
+  live.width = Math.max(1, Math.ceil(width * scale * dpr));
+  live.height = Math.max(1, Math.ceil(height * scale * dpr));
+  const context = live.getContext('2d');
+  if (!context) return;
+  context.setTransform(live.width / width, 0, 0, live.height / height, -left * live.width / width, -top * live.height / height);
+  context.strokeStyle = stroke.color;
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  context.lineWidth = stroke.width * (0.45 + points.at(-1).pressure * 0.55);
+  context.beginPath();
+  context.moveTo(tail[0].x, tail[0].y);
+  for (const point of tail.slice(1)) context.lineTo(point.x, point.y);
+  context.stroke();
+}
+
+const isTyping = (target) => target instanceof Element && Boolean(target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]'));
+let shortcutsInstalled = false;
+function installShortcuts() {
+  if (shortcutsInstalled) return;
+  shortcutsInstalled = true;
+  document.addEventListener('keydown', (event) => {
+    const target = shortcutTarget;
+    if (!target || event.defaultPrevented || event.altKey || isTyping(event.target)) return;
+    const key = event.key.toLowerCase();
+    const command = event.ctrlKey || event.metaKey;
+    let action = null;
+    if (command && key === 'z') action = event.shiftKey ? target.redo : target.undo;
+    else if (command && key === 'y' && !event.shiftKey) action = target.redo;
+    else if (!command && !event.shiftKey && key === 'e') action = target.toggleEraser;
+    else if (!command && !event.shiftKey && (key === 'p' || key === 'b')) action = target.pen;
+    else if (!command && (event.key === '[' || event.key === ']')) action = () => target.thicker(event.key === ']' ? 1 : -1);
+    if (!action) return;
+    event.preventDefault();
+    action();
+  });
 }
 
 function pencilSamples(event) {

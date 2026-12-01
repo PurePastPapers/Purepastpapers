@@ -137,6 +137,41 @@
   pointer-events: none;
 }
 
+.ink-editor__live {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ink-editor__live[hidden] {
+  display: none;
+}
+
+/* The ring that shows where, and how wide, the pen or eraser will mark. */
+.ink-editor:not(.ink-editor--readonly) .ink-editor__canvas {
+  cursor: none;
+}
+
+.ink-editor__cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(23, 37, 84, .9);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .85);
+  pointer-events: none;
+}
+
+.ink-editor__cursor[data-tool="eraser"] {
+  border: 1.5px dashed #475569;
+  background: rgba(148, 163, 184, .16);
+}
+
+.ink-editor__cursor[hidden] {
+  display: none;
+}
+
 .ink-editor--readonly .ink-editor__toolbar {
   min-height: 1rem;
 }
