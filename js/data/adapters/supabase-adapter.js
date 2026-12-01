@@ -626,3 +626,36 @@ export async function listInkDraftsForPart(userId, partId) {
   if (error) throw new Error(`Could not find synced handwriting drafts: ${error.message}`);
   return (data || []).map(row => ({ responseId: row.response_id, updatedAt: row.updated_at }));
 }
+
+/** Account-saved unfinished answers whose key starts with the prefix. */
+export async function loadAnswerDrafts(userId, prefix) {
+  const client = await getClient();
+  await requireInkOwner(client, userId);
+  const { data, error } = await client.from('answer_drafts')
+    .select('draft_key,payload,saved_at')
+    .eq('user_id', userId)
+    .like('draft_key', `${prefix.replace(/[\\%_]/g, (c) => `\\${c}`)}%`)
+    .limit(2000);
+  if (error) throw new Error(`Could not load your unfinished answers: ${error.message}`);
+  return (data || []).map(row => ({ key: row.draft_key, payload: row.payload, savedAt: row.saved_at }));
+}
+
+/** Saves one draft unless the account already holds a newer one. Returns false when a newer one won. */
+export async function saveAnswerDraft(userId, key, payload, savedAt) {
+  const client = await getClient();
+  await requireInkOwner(client, userId);
+  const { data, error } = await client.rpc('save_answer_draft', { p_draft_key: key, p_payload: payload, p_saved_at: savedAt });
+  if (error) throw new Error(`Could not save your unfinished answer: ${error.message}`);
+  return data === true;
+}
+
+/** Removes drafts that have become attempts (or were finished) on any device. */
+export async function deleteAnswerDrafts(userId, keys, { olderThan = null } = {}) {
+  if (!keys.length) return;
+  const client = await getClient();
+  await requireInkOwner(client, userId);
+  let query = client.from('answer_drafts').delete().eq('user_id', userId).in('draft_key', keys);
+  if (olderThan) query = query.lte('saved_at', olderThan);
+  const { error } = await query;
+  if (error) throw new Error(`Could not tidy your unfinished answers: ${error.message}`);
+}

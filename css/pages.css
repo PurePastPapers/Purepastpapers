@@ -2572,3 +2572,9 @@ input[type='checkbox']:not([role='switch']):disabled {
 .text-slot__hint {
   margin: 0 0 8px;
 }
+
+/* Unfinished answers saved to the account (practice + homework). */
+.draft-status { margin: -2px 0 0; color: var(--ink-2); font-size: .8rem; line-height: 1.35; }
+.draft-status::before { content: "✓ "; color: var(--good-ink); font-weight: 700; }
+.draft-status--local::before { content: "● "; color: var(--warn-ink); }
+.draft-status[hidden] { display: none; }
