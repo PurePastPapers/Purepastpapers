@@ -180,6 +180,7 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
             parent, _, part = label.partition('.')
             name = f'Q{label.replace(".", "_")}'
             mark_row = schemes[label]
+            automatic_credit = mark_row.get('automatic_credit', False)
             eligible = evidence_reviewed and not unit['removed'] and not tags[label].get('review_blocker')
             ctx = {'full_question_pdf_url':source['url']+f"#page={unit['page']}",
                    'full_scheme_pdf_url':scheme['url'], 'official_scheme_required':True}
@@ -218,10 +219,14 @@ def assemble_pack(group, config, component, documents, units, schemes, tags, lea
                             'primary_spec_points':point_ids,
                             'crossover_spec_points':[leaves[code]['id'] for code in crossover if code not in primary],
                             'preview_text':tags[label].get('preview',leaves[primary[0]]['title']),
-                            'include_in_custom_pool':eligible, 'scheme_scope':'part' if part else 'full_question',
+                            'include_in_custom_pool':eligible and not automatic_credit,
+                            'scheme_scope':'part' if part else 'full_question',
+                            **({'response_type':'automatic_credit'} if automatic_credit else {}),
                             'scheme_question_number':label, 'context':ctx, 'provenance':provenance,
                             'depends_on_question_ids':[unit_id(pid,other) for other in unit['dependencies']],
-                            'content':{'question_html':'', 'mark_scheme_html':'',
+                            'content':{'question_html':(
+                                           f'<p>AQA awarded all {marks} marks for this question. Record full credit.</p>'
+                                           if automatic_credit else ''), 'mark_scheme_html':'',
                                        'question_image_url':crop(qdoc,unit['regions'],f'{name}.webp'),
                                        'mark_scheme_image_url':crop(mdoc,mark_row['regions'],f'{name}_scheme.webp')}})
     return paper, records, assets
@@ -253,6 +258,7 @@ def process(job):
             aliases=scheme_layout.get('label_aliases'),
             alternative_rows=scheme_layout.get('alternative_full_mark_rows', []),
             pinned_rows=scheme_layout.get('reviewed_rows'),
+            automatic_credits=scheme_layout.get('automatic_credit_rows'),
         )
     except (OSError, ValueError, RuntimeError) as error:
         return {**evidence, 'status':'source_alignment_gap', 'blockers':[str(error)]}

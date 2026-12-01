@@ -373,7 +373,7 @@ def audit_pack(path, slug, pdfs, args):
             check(unit.get('qualification_code') == sid.split('_')[-1] and not unit.get('is_as') and
                   unit['level'] == 'A-Level', f'{key}: wrong qualification')
             if args.require_reviewed:
-                check(unit.get('include_in_custom_pool') is True and
+                check((unit.get('include_in_custom_pool') is True or unit.get('response_type') == 'automatic_credit') and
                       unit.get('provenance', {}).get('review_status') == 'model_reviewed' and
                       bool(unit.get('primary_spec_points')),
                       f'{key}: lacks reviewed Practice eligibility')

@@ -10,9 +10,11 @@ try:
 except ImportError:
     from science_layout import canonical_label, lines, source_region
 
-LABEL = re.compile(r'^\d{1,2}\s*\.\s*\d{1,2}$')
-PRINTED_MARK = re.compile(r'^(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})(?:\s+(?:max|marks?)\b|\s*$)', re.I)
+LABEL = re.compile(r'^(?:(?:A|G|Auto)\s+)?(\d{1,2}(?:\s*\.\s*\d{1,2})?)(?:\s+Can see\b.*)?$', re.I)
+PRINTED_MARK = re.compile(r'^(?:max\s+)?(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})(?:\s+(?:max|marks?)\b|\s*$)', re.I)
 PRINTED_CAP = re.compile(r'^\d{1,2}\s+max\s+(\d{1,2})\s*$', re.I)
+NUMBERED_MARK = re.compile(r'^M[1-9]\d?(?:\s|$)')
+FULL_CREDIT = re.compile(r'\ball (?:students|candidates) were awarded full marks for this question\b', re.I)
 
 # Each tuple gives the physical PDF page, the four printed table edges in PDF
 # points, and the upper-left position of the printed award. Some PDF text
@@ -65,25 +67,63 @@ ROWS = {
 }
 
 
-def reviewed_rows(path, doc, labels, supplied=None):
+def award_at(page, rows, point):
+    x, y, *glyph = point
+    if glyph:
+        blocks = page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']
+        return [1 for block in blocks for line in block['lines'] for span in line['spans']
+                if span['text'].strip() == glyph[0] and abs(span['bbox'][0]-x) < 1.25 and abs(span['bbox'][1]-y) < 1.25]
+    awards = []
+    for row in rows:
+        if abs(row.box.x0-x) >= 1.25 or abs(row.box.y0-y) >= 1.25:
+            continue
+        if match := PRINTED_CAP.fullmatch(row.text) or PRINTED_MARK.match(row.text):
+            awards.append(int(match[1]))
+        elif NUMBERED_MARK.match(row.text):
+            awards.append(1)
+    return awards
+
+
+def reviewed_rows(path, doc, labels, supplied=None, automatic_credits=None):
     """Return only verified complete row crops for the exact known PDF."""
     archived = ROWS.get(sha256(Path(path).read_bytes()).hexdigest(), {})
+    credits = automatic_credits or {}
     result = {}
-    for label, (number, bounds, *mark_positions) in {**archived, **(supplied or {})}.items():
+    for label, review in {**archived, **(supplied or {}), **credits}.items():
         if label not in labels:
             continue
+        if isinstance(review, dict):
+            number, bounds = review['page'], review['bounds']
+            expected_references = review['references']
+            methods = review['award_groups']
+        else:
+            number, bounds, *mark_positions = review
+            expected_references = [label]
+            methods = [mark_positions]
         page = doc[number - 1]
         rect = fitz.Rect(bounds)
         rows = [row for row in lines(page) if rect.contains((row.box.tl + row.box.br) / 2)]
-        identifiers = [canonical_label(row.text) for row in rows
-                       if row.box.x0 < rect.x0 + 44 and LABEL.fullmatch(row.text)]
-        awards = [[int(match[1]) for row in rows if abs(row.box.x0 - mark_x) < 1.25
-                  and abs(row.box.y0 - mark_y) < 1.25
-                  and (match := PRINTED_CAP.fullmatch(row.text) or PRINTED_MARK.match(row.text))]
-                  for mark_x, mark_y in mark_positions]
-        if identifiers != [label] or any(len(cell) != 1 for cell in awards) or sum(map(sum, awards)) != labels[label]:
-            raise ValueError(f'{label}: reviewed archived row differs, labels {identifiers}, awards {awards}')
+        references = []
+        for row in rows:
+            if row.box.x0 >= rect.x0 + 44:
+                continue
+            if row.text in expected_references:
+                references.append(row.text)
+            elif match := LABEL.fullmatch(row.text):
+                references.append(canonical_label(match[1]))
+        if sorted(references) != sorted(expected_references):
+            raise ValueError(f'{label}: reviewed scheme row has unexpected labels {references}')
         crop = fitz.Rect(rect.x0 - 1, rect.y0 - 1, rect.x1 + 1, rect.y1 + 1)
+        if label in credits:
+            if not FULL_CREDIT.search(' '.join(page.get_text(clip=rect).split())):
+                raise ValueError(f'{label}: scheme does not confirm automatic full credit')
+        else:
+            for method in methods:
+                awards = [award_at(page, rows, point) for point in method]
+                if any(len(cell) != 1 for cell in awards) or sum(map(sum, awards)) != labels[label]:
+                    raise ValueError(f'{label}: reviewed scheme row has unexpected awards {awards}')
         result[label] = {'regions': [source_region(doc, page.number, crop)],
                          'html': '', 'marks': labels[label]}
+        if label in credits:
+            result[label]['automatic_credit'] = True
     return result

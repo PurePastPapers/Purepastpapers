@@ -215,12 +215,12 @@ def html_cells(rows, header, mark_column, rows_left, rows_right):
     return result,mark
 
 
-def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None):
+def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None, automatic_credits=None):
     labels = {u['label']: u['marks'] for u in units}
     objective = {u['label']:1 for u in units if u['marks']==1 and u['multiple_choice'] and '.' not in u['label']}
     aliases = aliases or {}
-    if (set(aliases) & labels.keys() or not set(aliases.values()) <= labels.keys()
-            or not set(alternative_rows) <= labels.keys() or not set(pinned_rows or {}) <= labels.keys()):
+    reviewed_labels = set(alternative_rows) | set(pinned_rows or {}) | set(automatic_credits or {})
+    if set(aliases) & labels.keys() or not (set(aliases.values()) | reviewed_labels) <= labels.keys():
         raise ValueError('Scheme review does not match the question labels')
     found = defaultdict(lambda: {'entries':[],'values':[],'continuation_values':[],'numbered':[],'totals':[],'html':[]})
     previous_label = None
@@ -230,7 +230,7 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None)
     keys = {}
     key_columns = None
     with fitz.open(path) as doc:
-        reviewed = reviewed_rows(path, doc, labels, pinned_rows)
+        reviewed = reviewed_rows(path, doc, labels, pinned_rows, automatic_credits)
         mark_location = None
         for page in doc:
             page_lines = sorted(lines(page, split_marking_labels=True),key=lambda line: (line.box.y0,line.box.x0))
