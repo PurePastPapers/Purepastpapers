@@ -10,7 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=humanities-marking-2';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-handwriting-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
@@ -39,6 +39,7 @@ import { banner, confirmDialog, difficultyBadge, emptyState, openModal, pageHead
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-6';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
@@ -413,7 +414,7 @@ export async function mount(element, context) {
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
-  const visibleQuestionIds = bundle.scope ? new Set(bundle.questions.map((question) => question.question_id)) : null;
+  const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
   // Older selections stored groups that also included independent siblings. Keep all
   // of those selected questions under the current groups and individual question ids.
@@ -832,27 +833,22 @@ export async function mount(element, context) {
     if (value.capability === 'unavailable') return '';
     const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
     const hasAnswer = typed || handwritten;
-    const busy = value.pending || ['requesting', 'transcribing', 'scoring'].includes(value.phase);
+    const busy = value.pending || ['requesting', 'scoring'].includes(value.phase);
     const status = value.phase === 'error' || value.saveRetry ? value.message || 'AI marking is unavailable right now.'
       : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
-        : value.phase === 'confirm-image' ? 'Check this preview before sending your handwriting for transcription.'
-          : value.phase === 'confirm-transcript' ? 'Check the transcription against your handwriting, then choose what to score.'
-            : ['accepted', 'result'].includes(value.phase) ? ''
+        : value.phase === 'confirm-image' ? 'Check this is the handwriting you want to send for marking.'
+          : ['accepted', 'result'].includes(value.phase) ? ''
               : value.capability === 'checking' ? 'Checking availability…' : '';
-    const labelText = value.phase === 'requesting' ? 'Preparing answer…'
-      : value.phase === 'transcribing' ? 'Reading handwriting…'
-        : value.phase === 'scoring' ? 'Scoring…'
-          : value.phase === 'error' ? 'Retry AI marking'
-            : value.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
-    const showButton = !['result', 'accepted'].includes(value.phase) || !value.suggestion;
+    const labelText = busy ? 'Marking…' : value.phase === 'error' ? 'Retry AI marking'
+      : value.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
+    const showButton = value.phase !== 'confirm-image' && (!['result', 'accepted'].includes(value.phase) || !value.suggestion);
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
       ${showButton && value.phase === 'ready' && hasAnswer && !status ? aiMarkingIntro() : ''}
-      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
-      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-transcribe="${key}">Transcribe handwriting</button></div>` : ''}
-      ${value.phase === 'confirm-transcript' ? html`<div class="ai-marking__transcript"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">${value.transcription?.uncertainties?.length ? html`<p class="small" role="note">Check uncertain notation: ${value.transcription.uncertainties.join(', ')}</p>` : ''}<label class="field"><span class="field__label">Check the handwriting transcription</span><textarea class="textarea" data-ai-practice-transcript="${key}" maxlength="${aiMarkingAnswerLimit(question)}">${value.transcript}</textarea></label><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Score this answer</button></div>` : ''}
+      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Mark handwriting</button></div>` : ''}
       ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry }) : ''}
     </section>`;
   }
@@ -875,8 +871,7 @@ export async function mount(element, context) {
       accepted: '[data-ai-result]',
       result: '[data-ai-practice-accept]',
       error: '[data-ai-practice-mark]',
-      'confirm-image': '[data-ai-practice-transcribe]',
-      'confirm-transcript': '[data-ai-practice-score]',
+      'confirm-image': '[data-ai-practice-score]',
     }[value.phase];
     const target = shouldFocusNext && nextAction ? replacement.querySelector(nextAction) : null;
     if (target) { target.focus(); target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
@@ -891,7 +886,7 @@ export async function mount(element, context) {
       value.pending = false;
       value.suggestion = null;
       value.snapshot = null;
-      value.transcription = null;
+      value.capture = null;
       value.saveRetry = false;
       value.phase = message && wasMarking ? 'error' : 'ready';
       value.message = message && wasMarking ? message : '';
@@ -929,7 +924,7 @@ export async function mount(element, context) {
     const privacy = value.privacyUrl && isSafeUrl(value.privacyUrl) ? html`<a href="${value.privacyUrl}" target="_blank" rel="noopener">Privacy information</a>` : '';
     const okay = await confirmDialog({
       title: 'About AI marking',
-      message: 'Your selected answer and the relevant exam question and mark scheme will be sent securely to create a suggested practice mark. Do not include personal information in your answer.',
+      message: 'OpenAI will receive your selected answer as text or a handwriting image, along with the relevant exam question and mark scheme. Leave personal information out of your answer.',
       extra: privacy ? html`<p class="small">${privacy}</p>` : '',
       cancelLabel: 'Cancel', confirmLabel: 'Continue',
     });
@@ -954,7 +949,7 @@ export async function mount(element, context) {
   async function startPracticeAi(key) {
     const value = practiceAi.get(key);
     const question = value && bundle.questionsById.get(value.questionId);
-    if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image','confirm-transcript','result','accepted'].includes(value.phase)) return;
+    if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image', 'result', 'accepted'].includes(value.phase)) return;
     const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId);
     if (typed && handwritten && !value.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
     const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
@@ -978,19 +973,11 @@ export async function mount(element, context) {
         const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
         const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
-        if (result?.status !== 'marked') { value.phase = 'error'; value.message = aiPracticeFailure(result?.status); }
-        else {
-          value.suggestion = practiceAiSuggestion(result, question);
-          value.phase = value.suggestion ? 'result' : 'error';
-          value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
-          value.capture = capture;
-        }
+        applyPracticeAiResult(value, question, result, capture);
       } else {
         const snapshot = await practiceInkSnapshot.snapshot({ cardId: value.cardId, partId: value.partId });
         if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
         value.snapshot = snapshot;
-        value.attemptId = snapshot.attemptId;
-        value.revision = String(snapshot.revision);
         value.phase = 'confirm-image';
         value.pending = false;
         refreshPracticeAi(key);
@@ -1004,51 +991,50 @@ export async function mount(element, context) {
     value.pending = false;
     refreshPracticeAi(key);
   }
-  async function transcribePracticeAi(key) {
+  function applyPracticeAiResult(value, question, result, capture) {
+    if (result?.status !== 'marked') {
+      value.phase = 'error';
+      value.message = aiPracticeFailure(result?.status);
+      return;
+    }
+    value.suggestion = practiceAiSuggestion(result, question);
+    value.phase = value.suggestion ? 'result' : 'error';
+    value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
+    value.capture = capture;
+  }
+  async function scorePracticeHandwriting(key) {
     const value = practiceAi.get(key);
     const question = value && bundle.questionsById.get(value.questionId);
     if (!value || !question || value.pending || value.phase !== 'confirm-image' || !value.snapshot) return;
+    const snapshot = value.snapshot;
+    const capture = {
+      token: value.token, source: 'ink', accountId: value.accountId, cardId: value.cardId,
+      partId: value.partId, attemptId: snapshot.attemptId, snapshot,
+    };
+    const isActive = () => element.isConnected && practiceAi.get(key) === value && value.token === capture.token;
     value.pending = true;
-    if (!(await confirmPracticeAiPrivacy(value))) { value.pending = false; return; }
-    const accountId = api.cloudAccountId();
-    const token = ++value.token;
-    if (value.accountId !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
-    value.phase = 'transcribing';
-    refreshPracticeAi(key);
-    try {
-      const result = await requestAiMarking({ action: 'transcribe', questionId: question.question_id, attemptId: value.attemptId, revision: value.revision, image: value.snapshot.image });
-      if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
-      if (result?.status !== 'transcribed' || typeof result.transcript !== 'string' || !result.transcriptionId) {
-        value.phase = 'error'; value.message = aiPracticeFailure(result?.status || 'failed');
-      } else { value.transcription = result; value.transcript = result.transcript; value.phase = 'confirm-transcript'; value.message = ''; }
-    } catch (error) { if (value.token === token) { value.phase = 'error'; value.message = error?.message || aiPracticeFailure('failed'); } }
-    value.pending = false;
-    refreshPracticeAi(key);
-  }
-  async function scorePracticeAi(key) {
-    const value = practiceAi.get(key);
-    const question = value && bundle.questionsById.get(value.questionId);
-    if (!value || !question || value.pending || value.phase !== 'confirm-transcript' || !value.snapshot) return;
-    const answerText = String(value.transcript || '');
-    if (!answerText.trim()) return toast('Check or correct the transcription before scoring.', { type: 'error' });
-    if (answerText.length > aiMarkingAnswerLimit(question)) return toast('This transcription is too long to score.', { type: 'error' });
-    value.pending = true;
-    const accountId = api.cloudAccountId();
-    const token = ++value.token;
-    if (value.accountId !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+    const confirmed = await confirmPracticeAiPrivacy(value);
+    if (!isActive()) return;
+    if (!confirmed) { value.pending = false; return; }
     value.phase = 'scoring';
     refreshPracticeAi(key);
     try {
-      const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId: value.attemptId, revision: value.revision, answerText, transcriptionId: value.transcription.transcriptionId, image: value.snapshot.image });
-      if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(value.snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new suggestion.');
-      if (result?.status !== 'marked') { value.phase = 'error'; value.message = aiPracticeFailure(result?.status); }
-      else {
-        value.suggestion = practiceAiSuggestion(result, question);
-        value.phase = value.suggestion ? 'result' : 'error';
-        value.message = value.suggestion ? '' : 'The suggestion could not be checked. Your saved mark is unchanged.';
-        value.capture = { token, source: 'ink', accountId, cardId: value.cardId, partId: value.partId, attemptId: value.attemptId, snapshot: value.snapshot, transcript: answerText, transcriptRevision: await aiTextRevision(answerText) };
-      }
-    } catch (error) { if (value.token === token) { value.phase = 'error'; value.message = error?.message || aiPracticeFailure('failed'); } }
+      const ready = await practiceAiCurrent(value, capture);
+      if (!isActive()) return;
+      if (!ready) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+      const result = await requestAiMarking({
+        action: 'score', questionId: question.question_id, attemptId: capture.attemptId,
+        revision: String(snapshot.revision), image: snapshot.image,
+      });
+      const current = await practiceAiCurrent(value, capture);
+      if (!isActive()) return;
+      if (!current) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new suggestion.');
+      applyPracticeAiResult(value, question, result, capture);
+    } catch (error) {
+      if (!isActive()) return;
+      value.phase = 'error';
+      value.message = error?.message || aiPracticeFailure('failed');
+    }
     value.pending = false;
     refreshPracticeAi(key);
   }
@@ -1067,7 +1053,6 @@ export async function mount(element, context) {
     value.pending = true;
     refreshPracticeAi(key);
     const capture = value.capture;
-    if (capture.source === 'ink' && value.transcript !== capture.transcript) return invalidatePracticeAi(value.partId, 'The confirmed transcription changed. Request a new suggestion.');
     if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'This suggestion is out of date. Request a new one for your current answer.');
     const previous = markOfPart(value.cardId, value.partId);
     const accepted = value.suggestion.marks;
@@ -2027,7 +2012,7 @@ export async function mount(element, context) {
         ${subjectPills(subjects, subjectId, switchSubject)}
         ${tiered ? tierBar() : ''}
         ${sciences.length ? scienceBar() : ''}
-        ${moduleScopeBanner(bundle)}
+        ${moduleScopeBanner(bundle)}${setTextBanner(bundle)}
         <div class="row" data-practice-modes>
           ${modes.length > 1
             ? html`<div class="seg mode-switch" role="tablist" aria-label="Practice mode">
@@ -2298,8 +2283,7 @@ export async function mount(element, context) {
     save();
   });
   on(element, 'click', '[data-ai-practice-mark]', (event, button) => { void startPracticeAi(button.dataset.aiPracticeMark); });
-  on(element, 'click', '[data-ai-practice-transcribe]', (event, button) => { void transcribePracticeAi(button.dataset.aiPracticeTranscribe); });
-  on(element, 'click', '[data-ai-practice-score]', (event, button) => { void scorePracticeAi(button.dataset.aiPracticeScore); });
+  on(element, 'click', '[data-ai-practice-score]', (event, button) => { void scorePracticeHandwriting(button.dataset.aiPracticeScore); });
   on(element, 'click', '[data-ai-practice-accept]', (event, button) => { void acceptPracticeAi(button.dataset.aiPracticeAccept); });
   on(element, 'click', '[data-ai-practice-dismiss]', (event, button) => {
     const key = button.dataset.aiPracticeDismiss;
@@ -2308,17 +2292,11 @@ export async function mount(element, context) {
     value.token++;
     value.suggestion = null;
     value.snapshot = null;
-    value.transcription = null;
+    value.capture = null;
     value.saveRetry = false;
     value.phase = 'ready';
     value.message = '';
     refreshPracticeAi(key);
-  });
-  on(element, 'input', '[data-ai-practice-transcript]', (event, area) => {
-    const value = practiceAi.get(area.dataset.aiPracticeTranscript);
-    if (!value) return;
-    value.transcript = area.value;
-    if (value.phase === 'result') invalidatePracticeAi(value.partId, 'The transcription changed. Request a new suggestion.');
   });
   on(element, 'change', '[data-ai-practice-source]', (event, input) => {
     const value = practiceAi.get(input.dataset.aiPracticeSource);

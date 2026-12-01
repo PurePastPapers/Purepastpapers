@@ -161,30 +161,36 @@ test('one paid typed score uses the exact rubric, retains zero, and caches encry
   assert.equal(mock.calls.find(call => call.endpoint === 'ai_marking_complete').body.p_input_tokens, 182);
 });
 
-test('ink is bound to an authorized transcription, exact revision, image and attempt', async () => {
-  assert.ok(answerImage(image));
+test('handwriting and diagrams use one image-only scoring request with the official rubric', async () => {
+  const cleaned = answerImage(image);
+  assert.ok(cleaned);
   assert.equal(answerImage({ ...image, width: 17 }), null);
   const mock = mockedEdge({ providerResponses: [
-    { status: 'transcribed', transcript: 'x=4 and y=−4', uncertainties: [] },
     mark(point('B1', 1, 'x=4 and y=−4')),
-    { status: 'transcribed', transcript: '[drawing present]', uncertainties: [] },
     mark(point('P1', 1, 'The reverse branch is on the axis.'), point('P2', 0)),
   ] });
-  const action = { action: 'transcribe', ...snapshot, image };
-  const transcript = await mock.send(action);
-  assert.equal(transcript.status, 'transcribed');
-  assert.deepEqual(await mock.send(action), transcript);
-  const input = { ...action, action: 'score', answerText: transcript.transcript, transcriptionId: transcript.transcriptionId };
-  assert.equal((await mock.send({ ...input, revision: 'changed' })).status, 'abstained');
-  assert.equal((await mock.send({ ...input, attemptId: 'another' })).status, 'abstained');
-  assert.equal((await mock.send({ ...input, answerText: 'x=⟦?⟧' })).status, 'abstained');
-  assert.equal((await mock.send(input)).marks, 1);
-  const drawing = await mock.send({ ...action, questionId: physics });
-  assert.equal((await mock.send({ ...input, questionId: physics, answerText: drawing.transcript, transcriptionId: drawing.transcriptionId })).marks, 1);
-  const contentTypes = mock.calls.filter(call => call.endpoint === 'responses').map(call => (
-    call.body.input[0].content.map(part => part.type)
-  ));
-  assert.deepEqual(contentTypes, [['input_image'], ['input_text'], ['input_image'], ['input_text', 'input_image']]);
+  const input = { ...snapshot, action: 'score', image };
+  assert.equal((await mock.send({ ...input, image: { ...image, width: 17 } })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, answerText: 'a second answer' })).status, 'abstained');
+  assert.equal((await mock.send({ ...input, image: undefined })).status, 'abstained');
+  const result = await mock.send(input);
+  assert.equal(result.marks, 1);
+  assert.deepEqual(await mock.send(input), result);
+  assert.equal((await mock.send({ ...input, questionId: physics })).marks, 1);
+
+  const modelCalls = mock.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(modelCalls.length, 2);
+  for (const { body } of modelCalls) {
+    assert.equal(body.model, 'gpt-6-luna');
+    assert.equal(body.reasoning.effort, 'medium');
+    assert.equal(body.text.format.name, 'practice_mark');
+    assert.match(body.instructions, /Do not guess signs/);
+    const [rubric, label, ink] = body.input[0].content;
+    assert.equal(label.text, 'Student answer image');
+    assert.deepEqual(ink, { type: 'input_image', image_url: cleaned.dataUrl, detail: 'high' });
+    assert.ok(JSON.parse(rubric.text).points.length);
+    assert.equal(Object.hasOwn(JSON.parse(rubric.text), 'studentAnswer'), false);
+  }
 });
 
 test('concurrent duplicate requests share one reservation and provider failure can be retried', async () => {
@@ -248,22 +254,23 @@ test('the reported AS Statistics part marks typed and handwritten answers agains
   const scored = mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'));
   const edge = mockedEdge({
     official: { label: 'Question 3, part (b)', maxMarks: 2 },
-    providerResponses: [scored, { status: 'transcribed', transcript: answerText, uncertainties: [] }, scored],
+    providerResponses: [scored, scored],
   });
   const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)' };
   assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 2);
-  const transcript = await edge.send({ ...stats, action: 'transcribe', image });
-  assert.equal(transcript.status, 'transcribed');
-  assert.equal((await edge.send({ ...stats, action: 'score', answerText, image, transcriptionId: transcript.transcriptionId })).marks, 2);
+  assert.equal((await edge.send({ ...stats, action: 'score', image })).marks, 2);
   const modelCalls = edge.calls.filter(call => call.endpoint === 'responses');
-  assert.equal(modelCalls.length, 3);
-  assert.equal(modelCalls[1].body.input[0].content.length, 1);
-  assert.equal(modelCalls[2].body.input[0].content.at(-2).text, 'Student answer image');
-  assert.match(modelCalls[2].body.input[0].content.at(-1).image_url, /^data:image\/jpeg;base64,/);
+  assert.equal(modelCalls.length, 2);
+  const content = modelCalls[1].body.input[0].content;
+  assert.equal(content.at(-2).text, 'Student answer image');
+  assert.equal(content.at(-1).image_url, answerImage(image).dataUrl);
+  assert.equal(content.at(-4).text, 'Official marking scheme');
+  assert.equal(content.at(-3).type, 'input_image');
+  assert.equal(Object.hasOwn(JSON.parse(content[0].text), 'studentAnswer'), false);
 });
 
 
-test('scoring uses medium reasoning from six marks while handwriting transcription uses low', async () => {
+test('typed STEM scoring uses low below six marks and medium from six', async () => {
   const paper = 'EDX_9MA0_2025_JUNE_32';
   const answerText = 'I substituted the time into the velocity equation.';
   const five = mockedEdge({
@@ -277,18 +284,15 @@ test('scoring uses medium reasoning from six marks while handwriting transcripti
   const sixMarkResponse = mark(...Array.from({ length: 6 }, (_, i) => point(String(i + 1), 0)));
   const six = mockedEdge({
     official: { label: 'Question 4, part (c)–(d)', maxMarks: 6 },
-    providerResponses: [sixMarkResponse, { status: 'transcribed', transcript: answerText, uncertainties: [] }, sixMarkResponse],
+    providerResponses: [sixMarkResponse],
   });
   const sixRequest = { ...snapshot, questionId: paper + '_Q04_U02', action: 'score', answerText };
   const typed = await six.send(sixRequest);
   assert.equal(typed.maxMarks, 6);
   assert.deepEqual(await six.send(sixRequest), typed);
-  const transcript = await six.send({ ...sixRequest, action: 'transcribe', image });
-  assert.equal(transcript.status, 'transcribed');
-  const handwritten = await six.send({ ...sixRequest, image, transcriptionId: transcript.transcriptionId });
-  assert.equal(handwritten.maxMarks, 6);
-  const efforts = six.calls.filter(({ endpoint }) => endpoint === 'responses').map(({ body }) => body.reasoning.effort);
-  assert.deepEqual(efforts, ['medium', 'low', 'medium']);
+  const calls = six.calls.filter(({ endpoint }) => endpoint === 'responses');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].body.reasoning.effort, 'medium');
 });
 
 
@@ -307,6 +311,7 @@ test('humanities marks apply medium to short answers and high to best-fit and ex
     { ...historyMark, strengths: [{ ...historyMark.strengths[0], quote: 'A sentence never written' }] },
     { ...historyMark, band: null },
     { status: 'marked', marks: 4, band: { label: 'Level 2', min: 4, max: 6 }, strengths: [{ quote: 'Evaporation increased', feedback: 'Identifies a geographic pattern.' }], improvements: ['Compare two regions using percentage ranges.'] },
+    historyMark,
   ] });
   let result = await edge.send({ ...snapshot, action: 'score', questionId: 'AQA_7181_2020_NOVEMBER_01_Q01_P00', answerText: shortAnswer });
   assert.equal(result.marks, 3);
@@ -321,10 +326,14 @@ test('humanities marks apply medium to short answers and high to best-fit and ex
     assert.equal((await edge.send({ ...essay, revision })).status, 'abstained');
   }
   assert.equal((await edge.send({ ...snapshot, action: 'score', questionId: 'AQA_7036_2020_NOVEMBER_01_Q01_P04', answerText: 'Evaporation increased in the northern regions.' })).marks, 4);
+  const handwritten = await edge.send({ ...snapshot, action: 'score', questionId: essay.questionId, image });
+  assert.equal(handwritten.marks, 12);
+  assert.deepEqual(handwritten.band, historyMark.band);
   const calls = edge.calls.filter(({ endpoint }) => endpoint === 'responses');
-  assert.deepEqual(calls.map(({ body }) => body.reasoning.effort), ['medium', 'high', 'high', 'high', 'high', 'high']);
+  assert.deepEqual(calls.map(({ body }) => body.reasoning.effort), ['medium', 'high', 'high', 'high', 'high', 'high', 'high']);
   assert.ok(calls.every(({ body }) => body.text.format.name === 'humanities_mark'));
   assert.equal(calls[1].body.input[0].content.filter(part => part.type === 'input_image').length, 3);
+  assert.equal(calls.at(-1).body.input[0].content.at(-1).image_url, answerImage(image).dataUrl);
 });
 
 test('OCR Level 3 Applied Business marks official case-study responses', async () => {
