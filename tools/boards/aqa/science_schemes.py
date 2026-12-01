@@ -219,7 +219,9 @@ def extract(path, units, *, aliases=None, alternative_rows=()):
             if guidance_heading := next((r for r in page_lines if re.fullmatch(r'Question \d{1,2} Level of response marking guidance',r.text,re.I)),None):
                 essay = canonical_label(re.search(r'\d+',guidance_heading.text)[0])
             if essay and not headings:
-                body = [r for r in page_lines if 53 < r.box.y0 < page.rect.height-45]
+                # A written marking row can precede the essay guidance on its opening page.
+                top = guidance_heading.box.y0 if guidance_heading else 53
+                body = [r for r in page_lines if top <= r.box.y0 < page.rect.height-45]
                 if body:
                     box = fitz.Rect(30,body[0].box.y0-4,width-25,max(r.box.y1 for r in body)+4)
                     essay_guidance[essay].append(source_region(doc,page.number,box))

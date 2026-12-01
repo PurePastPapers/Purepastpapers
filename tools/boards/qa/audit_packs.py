@@ -307,9 +307,14 @@ def source_register(slug, paper_id):
     if slug.startswith('aqa'):
         inventory = load(directory/'assessment-sources.json')
         by_paper = next((p for p in inventory['papers'] if p['paper_id'] == paper_id), None)
-        check(by_paper, 'paper absent from AQA publisher register')
-        return {kind: [inventory['resources'][key] for key in hashes]
-                for kind, hashes in by_paper['documents'].items()}
+        register = {kind: [inventory['resources'][key] for key in hashes]
+                    for kind, hashes in (by_paper or {}).get('documents', {}).items()}
+        if (archive := directory/'archive-sources.json').is_file():
+            archived = next((p for p in load(archive)['papers'] if p['paper_id'] == paper_id), None)
+            for kind, record in (archived or {}).get('documents', {}).items():
+                register.setdefault(kind, [record])
+        check(register, 'paper absent from the publisher and verified archive registers')
+        return register
     inventory = load(directory/'inventory.json')
     by_paper = next((p for p in inventory['papers'] if p['paper_id'] == paper_id), None)
     check(by_paper, 'paper absent from OCR publisher register')
