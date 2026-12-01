@@ -4,7 +4,7 @@
 // Views render a placeholder with reportPanel(); observeExaminerReports() fills it in, the
 // same way source images are hydrated, so opening a report never redraws the page.
 import { html, setHtml } from '../core/dom.js';
-import { groupSections, pageLink, sectionsFor } from '../engine/examiner-report.js';
+import { groupSections, pageLink, reportScopeReviewedFor, sectionsFor } from '../engine/examiner-report.js';
 import { icon } from '../ui/icons.js';
 import { zoomButton } from '../ui/zoom.js';
 
@@ -50,7 +50,8 @@ export async function loadReport(paper) {
       const report = await getJson(`data/reports/${entry.file}`);
       if (report.format !== 'examiner-report-text-v1' || report.paper_id !== id ||
           report.subject_id !== paper.subject_id || report.source_url !== reportSourceUrl(paper) ||
-          !Array.isArray(report.sections)) {
+          !Array.isArray(report.sections) || (report.verified_undiscussed_question_ids !== undefined &&
+            !Array.isArray(report.verified_undiscussed_question_ids))) {
         throw new Error('Examiner report does not match this paper');
       }
       return report;
@@ -139,7 +140,7 @@ function sourceForSection(report, section) {
   return report.source_url;
 }
 
-function sectionBlock(section, report, { relation = 'own' } = {}) {
+function sectionBlock(section, report, { relation = 'own', showSource = false } = {}) {
   const paras = section.paras || [];
   const unique = (kind) => [...new Map(paras.filter((para) => para.k === kind).map((para) => [para.t, para])).values()];
   const tips = unique('tip');
@@ -178,7 +179,7 @@ function sectionBlock(section, report, { relation = 'own' } = {}) {
       : figurePages.length ? html`<p class="small er-sec__fig">${icon('file', { size: 13 })} ${responseLabel} in the official PDF · ${responseLinks}</p>` : ''}
     ${diagramLinks.length ? html`<p class="small er-sec__fig">Examiner diagram in the official PDF · ${diagramLinks}</p>` : ''}
     ${exemplars.length ? html`<p class="small muted">Sample-answer commentary · ${exemplars.map((entry, i) => html`${i ? ' · ' : ''}<a href="${entry.url}" target="_blank" rel="noopener">Page ${entry.page}</a>`)}</p>` : ''}
-    ${page && source && !pageOnly && relation === 'section' ? html`<p class="small"><a href="${pageLink(source, page)}" target="_blank" rel="noopener">Open section feedback on page ${page}</a></p>` : ''}
+    ${page && source && !pageOnly && (relation === 'section' || showSource) ? html`<p class="small muted">Official source · ${links(section.pages)}</p>` : ''}
   </article>`;
 }
 
@@ -188,23 +189,26 @@ function sourceLine(report, paper, section) {
   const board = paper.board === 'Edexcel' ? 'Pearson Edexcel' : paper.board;
   const label = report?.source_kind === 'qualification_summary' ? 'qualification-wide examiner summary' : reportLabel(paper, report).toLowerCase();
   const who = [board, label].filter(Boolean).join(' ');
+  const fullLabel = reportLabel(paper, report) === 'Sample-answer commentary' ? 'Open the full commentary' : 'Open the full report';
   const reproduced = report && !['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
   return html`<p class="erpanel__src small muted">From the official ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
-    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : 'Open the full report'} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
+    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : fullLabel} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
 }
 
-function noComment(report, paper) {
+function noComment(report, paper, units) {
   const overviewPage = report.general?.pages?.[0];
   const overviewUrl = report.coverage_status === 'page_only' && overviewPage
     ? pageLink(sourceForSection(report, report.general), overviewPage) : null;
   const general = report.general?.paras?.length ? html`<details class="er-general"><summary>The examiners’ general comments on this paper</summary>${paragraphs(report.general.paras)}</details>`
     : overviewUrl ? html`<p class="small"><a href="${overviewUrl}" target="_blank" rel="noopener">General feedback on this paper · Page ${overviewPage}</a></p>` : '';
   const paperOnly = ['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
+  const omission = report.source_kind === 'sample_commentary' ? 'The published sample-answer commentary does not cover this question.'
+    : 'The examiners didn’t comment on this question in their report.';
   const message = report.source_kind === 'qualification_summary' ? 'The board published a summary for the whole qualification.'
     : report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
     : report.coverage_status === 'pdf_only' ? 'The report is available as a full PDF.'
-    : paperOnly || report.coverage_status === 'partial' ? 'Open the official PDF for any further feedback on this question.'
-    : 'The examiners didn’t comment on this question in their report.';
+    : units.every((unit) => reportScopeReviewedFor(unit, report)) ? omission
+    : 'Open the official PDF for any further feedback on this question.';
   return html`<p>${message}</p>${general}${sourceLine(report, paper, paperOnly ? null : report.general)}`;
 }
 
@@ -215,32 +219,41 @@ function render(panel, report) {
   }
   if (group) {
     const { whole, sectionWide, perPart } = groupSections(units, report);
-    if (!whole.length && !sectionWide.length && ![...perPart.values()].some((entry) => entry.matches.length)) return noComment(report, paper);
+    const partSections = [...perPart.values()].flatMap((entry) => entry.matches.map((match) => match.section));
+    const sourceSection = partSections[0] || whole[0] || sectionWide[0];
+    if (!sourceSection) return noComment(report, paper, units);
+    const sourceUrl = pageLink(report.source_url);
     const blocks = [];
     for (const section of sectionWide) blocks.push(sectionBlock(section, report, { relation: 'section' }));
-    for (const section of whole) blocks.push(sectionBlock(section, report, { relation: 'whole' }));
+    for (const section of whole) blocks.push(sectionBlock(section, report, { relation: 'whole', showSource: section !== sourceSection }));
     for (const part of units) {
       const entry = perPart.get(part.question_id);
       blocks.push(html`<p class="er-part">Part ${partName(part)}</p>`);
-      if (!entry.matches.length) blocks.push(html`<p class="small muted">No separate feedback for this part.</p>`);
+      if (!entry.matches.length) {
+        blocks.push(html`<p class="small muted">${sourceUrl && !reportScopeReviewedFor(part, report)
+          ? html`<a href="${sourceUrl}" target="_blank" rel="noopener">Check the full PDF for this part</a>`
+          : 'No separate feedback for this part.'}</p>`);
+      }
       for (const match of entry.matches) {
         const first = match.firstShownWith && units.find((unit) => unit.question_id === match.firstShownWith);
         blocks.push(first
           ? html`<p class="small muted er-sec">The comment on ${match.section.heading} is shown with part ${partName(first)} above.</p>`
-          : sectionBlock(match.section, report, { relation: match.relation }));
+          : sectionBlock(match.section, report, { relation: match.relation, showSource: match.section !== sourceSection }));
       }
     }
-    const partSections = [...perPart.values()].flatMap((entry) => entry.matches.map((match) => match.section));
-    return html`${blocks}${sourceLine(report, paper, [...partSections, ...whole, ...sectionWide][0])}`;
+    return html`${blocks}${sourceLine(report, paper, sourceSection)}`;
   }
   const [unit] = units;
   const { scope, matches, parts } = sectionsFor(unit, report);
-  if (scope === 'none') return noComment(report, paper);
+  if (scope === 'none') return noComment(report, paper, units);
   const note = parts.length && scope === 'full_question' ? 'The report comments on the whole question, not this part on its own.'
     : scope === 'parent_part' ? 'The report comments on this part as a whole.' : '';
   const sourceMatch = matches.find((match) => match.relation === 'own') || matches.find((match) => match.relation !== 'section') || matches[0];
   return html`${note ? html`<p class="small muted">${note}</p>` : ''}
-    ${matches.map((match) => sectionBlock(match.section, report, { relation: !parts.length && match.relation === 'whole' ? 'own' : match.relation }))}
+    ${matches.map((match) => sectionBlock(match.section, report, {
+      relation: !parts.length && match.relation === 'whole' ? 'own' : match.relation,
+      showSource: match !== sourceMatch,
+    }))}
     ${sourceLine(report, paper, sourceMatch?.section)}`;
 }
 

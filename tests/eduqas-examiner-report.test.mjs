@@ -84,3 +84,28 @@ test('Food linked letter parts retain their own nested report pages', () => {
   assert.deepEqual(matches.perPart.get(first.question_id).matches.map(({ section }) => section.pages[0]), [3]);
   assert.deepEqual(matches.perPart.get(second.question_id).matches.map(({ section }) => section.pages[0]), [3, 3, 4]);
 });
+
+test('2025 Film component 2 keeps question continuations with their own option', () => {
+  const { report, questions } = reportAndPack('EDUQAS_A670QS_2025_JUNE_C2');
+  for (const [label, pages] of [
+    ['2.1', [19, 20, 21]], ['2.2', [21, 22]], ['3.1', [22, 23]], ['3.2', [23, 24]],
+    ['4.1', [24, 25]], ['4.2', [26]],
+  ]) {
+    const result = sectionsFor(find(questions, label), report);
+    assert.deepEqual(result.matches.map(({ section }) => section.pages), [pages], label);
+  }
+});
+
+test('2025 Literature keeps the unseen comparison continuation on its own question', () => {
+  const { report, questions } = reportAndPack('EDUQAS_C720QS_2025_SUMMER_C2');
+  assert.deepEqual(sectionsFor(find(questions, '3.1'), report).matches[0].section.pages, [30]);
+  assert.deepEqual(sectionsFor(find(questions, '3.2'), report).matches[0].section.pages, [30, 31]);
+});
+
+test('2024 Food preserves individually discussed Roman-numeral tasks within the linked card', () => {
+  const { report, questions } = reportAndPack('EDUQAS_C560P1_2024_JUNE_C1');
+  const { matches } = sectionsFor(find(questions, '6', '(a)'), report);
+  assert.deepEqual(matches.map(({ section }) => section.heading), [
+    'Question 6(a)(i)', 'Question 6(a)(ii)(I)', 'Question 6(a)(ii)(II)', 'Question 6(a)(iii)', 'Question 6(a)(iv)',
+  ]);
+});

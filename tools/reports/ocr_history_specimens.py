@@ -11,7 +11,7 @@ from pathlib import Path
 
 import fitz
 
-from ocr_pages import ROOT, checksum, read_json, source_path, check_pack_sources
+from ocr_pages import ROOT, checksum, read_json, source_path, check_pack_sources, include_verified_omissions
 
 
 # Title, route, pinned publisher source and tuples of printed label, commentary
@@ -125,6 +125,7 @@ def main():
             report['sections'].extend(sections)
         for number, section in enumerate(report['sections'], start=1):
             section['id'] = f's{number}'
+        include_verified_omissions(report, questions)
         path = ROOT / f'data/reports/gcsehist/{paper_id}.json'
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
         print(f"{paper_id}: {len(report['sections'])} scoped sections")
