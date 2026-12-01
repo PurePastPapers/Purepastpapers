@@ -137,6 +137,15 @@
   pointer-events: none;
 }
 
+.ink-editor__live {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ink-editor__live[hidden] {
+  display: none;
+}
+
 .ink-editor--readonly .ink-editor__toolbar {
   min-height: 1rem;
 }

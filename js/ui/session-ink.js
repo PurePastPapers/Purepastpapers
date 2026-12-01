@@ -10,7 +10,7 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=practice-ink-3';
+import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=practice-ink-4';
 
 export function createSessionInk(element, session, { onChange = () => {} } = {}) {
   const editors = new Map();
@@ -118,6 +118,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     editor = createInkEditor(target, {
       value,
       controlsBelow: true,
+      historyKey: key,
       onChange: (changed) => persistRecord(id, changed.sections, editor),
     });
     editors.set(id, editor);

@@ -40,7 +40,7 @@ import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-3';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-4';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
@@ -590,6 +590,7 @@ export async function mount(element, context) {
       const editor = createInkEditor(target, {
         value,
         controlsBelow: true,
+        historyKey: valueKey,
         onChange: (changed) => {
           invalidatePracticeAi(partId, 'Your handwriting changed. Request a new suggestion for the current answer.');
           clearTimeout(inkSyncTimers.get(valueKey));
@@ -1853,12 +1854,65 @@ export async function mount(element, context) {
     void refreshPracticeAiCapabilities();
   }
 
+  const cardSelector = (id) => `[data-card="${CSS.escape(id)}"], [data-group="${CSS.escape(id)}"]`;
+  let stopHolding = null;
+  /**
+   * Keeps one question card where it was on screen while a redraw settles. Redrawing rebuilds
+   * every card, and their pictures and handwriting load back in over the next moments, so going
+   * back to the old scroll position alone left the page about two questions further down. With
+   * `pan`, once the card has settled the page glides to its question or mark scheme.
+   */
+  function holdCard(id, top, { pan = false } = {}) {
+    stopHolding?.();
+    const card = () => element.querySelector(cardSelector(id));
+    const pin = () => {
+      const node = card();
+      if (!node) return;
+      const shift = node.getBoundingClientRect().top - top;
+      if (Math.abs(shift) >= 1) window.scrollBy(0, shift);
+    };
+    let settle;
+    const observer = new ResizeObserver(() => {
+      pin();
+      clearTimeout(settle);
+      settle = setTimeout(finish, 250);
+    });
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(settle);
+      clearTimeout(limit);
+      inputs.forEach((type) => removeEventListener(type, stop, true));
+      if (stopHolding === stop) stopHolding = null;
+    };
+    function finish() {
+      stop();
+      if (!pan) return;
+      const view = card()?.querySelector('.qsplit__main');
+      if (!view) return;
+      const box = view.getBoundingClientRect();
+      const header = document.querySelector('.topnav');
+      const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      const wanted = headerBottom + 16;
+      if (box.top < wanted || box.top > window.innerHeight * 0.4) {
+        window.scrollBy({ top: box.top - wanted, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+    const limit = setTimeout(finish, 2500);
+    stopHolding = stop;
+    inputs.forEach((type) => addEventListener(type, stop, { capture: true, passive: true }));
+    observer.observe(element);
+    pin();
+  }
+
   /** Re-renders after a filter change. The topic tree keeps its own state, so only the rest redraws. */
-  function update({ keepControls = false, resetControls = false } = {}) {
+  function update({ keepControls = false, resetControls = false, anchor = null, pan = false } = {}) {
     disposeInkEditors();
     const controls = resetControls ? null : controlSnapshot();
     const scroll = window.scrollY;
     const active = document.activeElement;
+    const anchorCard = anchor ? element.querySelector(cardSelector(anchor)) : null;
+    const anchorTop = anchorCard?.getBoundingClientRect().top;
     const focusKeys = ['open', 'scheme', 'report', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
     const key = focusKeys.find((name) => active?.dataset?.[name] !== undefined);
     const value = key ? active.dataset[key] : null;
@@ -1868,6 +1922,7 @@ export async function mount(element, context) {
         element.querySelector(`[data-${attribute}="${CSS.escape(value)}"]${key === 'multi' ? `[data-value="${CSS.escape(active.dataset.value)}"]` : ''}`)?.focus({ preventScroll: true });
       }
       window.scrollTo(0, scroll);
+      if (anchorCard) holdCard(anchor, anchorTop, { pan });
     };
     if (keepControls) {
       if (timed()) {
@@ -2190,7 +2245,7 @@ export async function mount(element, context) {
   on(element, 'click', '[data-open]', (event, button) => change(() => {
     state.closedQuestions = toggle(state.closedQuestions, button.dataset.open);
   }, { keepControls: true, keepPage: true }));
-  on(element, 'click', '[data-scheme]', (event, button) => change(() => (state.schemeQuestions = toggle(state.schemeQuestions, button.dataset.scheme)), { keepControls: true, keepPage: true }));
+  on(element, 'click', '[data-scheme]', (event, button) => change(() => (state.schemeQuestions = toggle(state.schemeQuestions, button.dataset.scheme)), { keepControls: true, keepPage: true, anchor: button.dataset.scheme, pan: true }));
   // The report is independent of the mark scheme: it stays open under whichever is showing.
   on(element, 'click', '[data-report]', (event, button) => {
     const id = button.dataset.report;
