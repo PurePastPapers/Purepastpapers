@@ -3,11 +3,13 @@
 
 import { enabledSourceTypes } from '../config/phases.js';
 import { html, on, setHtml } from '../core/dom.js';
+import { plural } from '../core/utils.js';
 import * as api from '../data/api.js';
 import { getBundles, specIndex } from '../data/content-repository.js';
 import { createSession } from '../data/sessions.js';
 import { TARGET_BANDS, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../engine/analytics.js';
 import { filterQuestions } from '../engine/filter-engine.js';
+import { runnerItems } from '../engine/linked-parts.js';
 import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '../engine/module-routes.js';
 import { hasSetTexts, hiddenTextPoints, normaliseTexts, questionForTexts, textScopeSpec } from '../engine/set-texts.js';
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
@@ -368,7 +370,7 @@ export async function startQuestionSet({ subject, questions, title, stopwatch = 
   const session = createSession({
     kind: 'question_set',
     subject_id: subject.subject_id,
-    title: title || `${subject.subject}: ${questions.length} chosen questions`,
+    title: title || `${subject.subject}: ${plural(runnerItems(questions).length, 'chosen question')}`,
     question_ids: questions.map((question) => question.question_id),
     paper_type: 'user_custom_test',
     timer: stopwatch ? 'stopwatch' : 'off',

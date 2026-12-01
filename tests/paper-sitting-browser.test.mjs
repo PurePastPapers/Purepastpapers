@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { startTestServer } from './helpers/server.mjs';
+
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
+
+const subject = 'EDX_ALEVEL_HIST_9HI0';
+const paper = 'EDX_9HI0_2024_JUNE_1H';
+
+test('a History sitting keeps its chosen questions, section instructions and saved 60-mark score', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 45_000,
+}, async (t) => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('**/data/packs/index.json', route => route.fulfill({
+    json: { packs: [{ file: `history/${paper}.json`, subject_id: subject }] },
+  }));
+
+  await page.goto(`${base}/#/paper/${subject}/${paper}`);
+  await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
+  const choice = page.getByRole('dialog');
+  await choice.getByText('Section A · Choose 1', { exact: true }).waitFor();
+  await choice.getByText('Section B · Choose 1', { exact: true }).waitFor();
+  await choice.getByLabel('Question 2', { exact: true }).check();
+  await choice.getByLabel('Question 3', { exact: true }).check();
+  await choice.getByRole('button', { name: 'Continue', exact: true }).click();
+  const response = page.locator('textarea[data-answer]');
+  await response.first().waitFor();
+  assert.deepEqual(await response.evaluateAll(fields => fields.map(field => field.dataset.answer)),
+    ['02', '03', '05'].map(number => `${paper}_Q${number}_U01`));
+  assert.deepEqual(await page.locator('.runner__paper-section').allTextContents(), ['Section A', 'Section B', 'Section C']);
+  const instructions = page.locator('.runner__paper-instructions');
+  assert.match(await instructions.textContent(), /Answer one question from each choice group/);
+  assert.match(await instructions.getByRole('link').getAttribute('href'), /9hi0-1h-que-20240524\.pdf$/);
+  await response.last().fill('My answer to the extracts question');
+  await page.getByRole('link', { name: 'Save and exit' }).click();
+  await page.getByRole('link', { name: 'Resume paper' }).click();
+  assert.equal(await response.last().inputValue(), 'My answer to the extracts question');
+
+  await page.locator('[data-finish]').first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+  const picks = page.locator('[data-nudge="1"]');
+  await picks.first().waitFor();
+  for (const pick of await picks.all()) await pick.click();
+  assert.match(await page.locator('[data-markbar]').textContent(), /3 of 3 marked · 3\/60 so far/);
+  await page.locator('[data-save-results]').click();
+  await page.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+  await page.evaluate(path => { location.hash = path; }, `/paper/${subject}/${paper}`);
+  await page.getByRole('link', { name: 'Review', exact: true }).click();
+  await page.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+  assert.equal(await page.locator('.result-hero__value').textContent(), '3');
+  assert.match(await page.locator('.result-hero__max').textContent(), /\/ 60/);
+});
+
+test('the catalogue offers a PDF sitting only with a paper-specific source', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 45_000,
+}, async (t) => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const subjectId = 'AQA_GCSE_ENGLANG_8700';
+  const partial = 'AQA_8700_2022_JUNE_P1';
+  const chemistrySubject = 'OCR_ALEVEL_CHEM_H432';
+  const chemistryPaper = 'OCR_H032_2017_JUNE_02';
+  await page.route('**/data/packs/index.json', route => route.fulfill({
+    json: { packs: [
+      { file: `gcseenglang/${partial}.json`, subject_id: subjectId },
+      { file: `chem/${chemistryPaper}.json`, subject_id: chemistrySubject },
+    ] },
+  }));
+
+  await page.goto(`${base}/#/paper/${subjectId}/AQA_8700_2019_JUNE_P1`);
+  await page.getByRole('heading', { name: 'Find this paper in the official collection' }).waitFor();
+  assert.equal(await page.locator('[data-start]').count(), 0);
+  assert.match(await page.getByRole('link', { name: 'Open AQA past papers' }).getAttribute('href'), /assessment-resources/);
+  await page.getByRole('button', { name: 'Log a score' }).waitFor();
+
+  await page.evaluate(path => { location.hash = path; }, `/paper/${subjectId}/${partial}`);
+  await page.getByText(/only partly available here/).waitFor();
+  assert.equal(await page.locator('[data-start]').count(), 0);
+
+  await page.evaluate(path => { location.hash = path; }, `/paper/${chemistrySubject}/${chemistryPaper}`);
+  await page.getByText(/Some questions are unavailable for interactive practice/).waitFor();
+  await page.locator('[data-more]').click();
+  const offered = await page.locator('[data-open]').evaluateAll(buttons => buttons.map(button => button.dataset.open));
+  assert.ok(offered.includes(`${chemistryPaper}_Q01_a_i`));
+  assert.ok(!offered.some(id => id.endsWith('Q04_b_ii') || id.endsWith('Q05_c')));
+  await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Sit from source' }).click();
+  await page.getByRole('heading', { name: 'Sit the paper' }).waitFor();
+  assert.equal(await page.locator('textarea[data-answer]').count(), 0);
+  assert.match(await page.getByRole('link', { name: 'Open the question paper' }).getAttribute('href'), /\.pdf$/i);
+  assert.match(await page.locator('.runner').textContent(), /out of 70/);
+});

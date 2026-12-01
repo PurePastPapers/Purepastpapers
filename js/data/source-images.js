@@ -146,20 +146,59 @@ export async function sourceImageChecksums(paths, { signal } = {}) {
 }
 
 export function observeSourceImages(root = document) {
-  const hydrate = () => {
-    for (const image of root.querySelectorAll('img[data-math-image]')) {
-      if (image.dataset.mathBound) continue;
-      image.dataset.mathBound = 'true';
-      resolve(image.dataset.mathImage).then(url => {
-        image.src = url;
-        if (image.parentElement?.tagName === 'A') image.parentElement.href = url;
-      }).catch(() => {
-        image.alt = `${image.alt}. Image unavailable; open the official source paper.`;
-      });
+  const selector = 'img[data-math-image]:not([data-math-bound])';
+  const cardSelector = 'article[data-card], article[data-group], .runner__item[data-item]';
+  const visited = new WeakSet();
+  const waiting = new Set();
+
+  function loadImage(image) {
+    image.dataset.mathBound = 'true';
+    resolve(image.dataset.mathImage).then(url => {
+      image.src = url;
+      if (image.parentElement?.tagName === 'A') image.parentElement.href = url;
+    }).catch(() => {
+      image.alt = `${image.alt}. Image unavailable; open the official source paper.`;
+    });
+  }
+
+  // Cards have layout before their crops do. Observing the card avoids an image
+  // of unknown size getting stuck below its own loading threshold.
+  const viewport = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !root.contains(target)) continue;
+      visited.add(target);
+      viewport.unobserve(target);
+      waiting.delete(target);
+      for (const image of target.querySelectorAll(selector)) {
+        if (!image.closest('details:not([open])')) loadImage(image);
+      }
     }
-  };
+  }, { rootMargin: '600px 0px' });
+
+  function hydrate() {
+    for (const card of waiting) {
+      if (root.contains(card)) continue;
+      viewport.unobserve(card);
+      waiting.delete(card);
+    }
+    for (const image of root.querySelectorAll(selector)) {
+      if (image.closest('details:not([open])')) continue;
+      const card = image.closest(cardSelector);
+      if (!viewport || !card || visited.has(card)) loadImage(image);
+      else if (!waiting.has(card)) {
+        waiting.add(card);
+        viewport.observe(card);
+      }
+    }
+  }
+  const onToggle = event => { if (event.target.open) hydrate(); };
   const observer = new MutationObserver(hydrate);
-  observer.observe(root, {childList: true, subtree: true});
+  observer.observe(root, { childList: true, subtree: true });
+  root.addEventListener('toggle', onToggle, true);
   hydrate();
-  return () => observer.disconnect();
+  return () => {
+    observer.disconnect();
+    viewport?.disconnect();
+    root.removeEventListener('toggle', onToggle, true);
+  };
 }

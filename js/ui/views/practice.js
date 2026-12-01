@@ -33,7 +33,7 @@ import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validSc
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
 import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
-import { placeQuestion } from '../question-fit.js';
+import { observeQuestionLayouts, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
@@ -1642,7 +1642,7 @@ export async function mount(element, context) {
                   ? html`<div class="qsplit__main is-scheme is-compare">
                     <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
                       <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span></span>${zoomButton('question')}</div>
-                      ${linkedPartBody(part)}
+                      ${linkedPartBody(part, entry)}
                     </div>
                     <div class="qcompare__scheme" data-zoom-src="Mark scheme ${label(part)} · ${ref}">
                       <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${icon('eye', { size: 14 })} Mark scheme ${label(part)}</b></span>${zoomButton('mark scheme')}</div>
@@ -1651,7 +1651,7 @@ export async function mount(element, context) {
                   </div>`
                   : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
                     <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
-                    ${linkedPartBody(part)}
+                    ${linkedPartBody(part, entry)}
                   </div>`}
                 <div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
@@ -1799,16 +1799,17 @@ export async function mount(element, context) {
 
   // Answer box below short questions and beside long ones, each question sized to fit the
   // screen (js/ui/question-fit.js).
+  let layoutObserver;
   function fitOpenQuestions() {
+    layoutObserver?.disconnect();
     if (window.matchMedia('(any-pointer: coarse)').matches) return;
-    for (const grid of element.querySelectorAll('.qsplit[data-qfit]')) {
+    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qsplit[data-qfit]'), grid =>
       placeQuestion(grid, {
         body: grid.querySelector('.qsplit__main'),
         card: grid.querySelector('.qsplit__main'),
         side: grid.querySelector('.qsplit__side'),
         available: () => window.innerHeight - 110,
-      });
-    }
+      }));
   }
 
   function draw() {
@@ -2045,7 +2046,7 @@ export async function mount(element, context) {
       if (question && !body.hasChildNodes()) {
         setHtml(body, html`<p class="small muted">${question.is_linked_group ? linkedRef(question, bundle.papersById) : questionRef(question, bundle.papersById)}</p>
           ${question.is_linked_group
-            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part))}`
+            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part, question))}`
             : questionBody(question)}`);
       }
     }
@@ -2746,4 +2747,11 @@ export async function mount(element, context) {
     save();
     context.navigate(routeOf(links.session(session.session_id)));
   });
+
+  return () => {
+    window.removeEventListener('resize', onResize);
+    layoutObserver?.disconnect();
+    stopHolding?.();
+    disposeInkEditors();
+  };
 }

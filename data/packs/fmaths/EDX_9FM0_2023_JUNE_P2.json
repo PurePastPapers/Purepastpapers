@@ -1145,9 +1145,9 @@
       "scheme_question_number": "4(b)",
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_full.webp",
-        "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_context.webp",
+        "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_reviewed_stem.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_scheme.webp",
-        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_leadin.webp"
+        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_source_lead.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1213,16 +1213,15 @@
         "context_bridge_text": "π < < The tangent to C at the point A, where 0 θ , is parallel to the initial line. 2",
         "context_regions": [
           {
-            "page": 10,
             "bbox": [
-              0.038345,
-              0.219999,
-              0.961655,
-              0.24668
-            ]
+              0.13,
+              0.127,
+              0.87,
+              0.151
+            ],
+            "page": 10
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
           "text printed just before this part"
         ],
@@ -1255,7 +1254,18 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_lead_in_regions": [
+          {
+            "bbox": [
+              0.128,
+              0.213,
+              0.758,
+              0.246
+            ],
+            "page": 10
+          }
+        ]
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",

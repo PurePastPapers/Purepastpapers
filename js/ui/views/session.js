@@ -11,11 +11,11 @@ import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, p
 import * as api from '../../data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
-import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
+import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
-import { ANSWER_MIN, placeQuestion } from '../question-fit.js';
+import { ANSWER_MIN, observeQuestionLayouts, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
@@ -109,7 +109,18 @@ export async function mount(element, context) {
     return `Question ${(itemIndexOf.get(question.question_id) ?? 0) + 1}${part ? ` ${part}` : ''}`;
   };
 
+  const paperPdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
+  const paperResources = assessmentResourceLinks(paper);
   const paperReport = reportSourceUrl(paper);
+  const paperInstructions = () => fullPaper && (paper?.choice_note || paperPdf || paperResources.length)
+    ? html`<details class="card fold runner__paper-instructions" open>
+        <summary>Paper instructions and resources</summary>
+        ${paper?.choice_note ? html`<p>${paper.choice_note}</p>` : ''}
+        <div class="row row--tight">
+          ${paperPdf ? html`<a class="btn btn--sm" href="${paperPdf}" target="_blank" rel="noopener">Original question paper (PDF)</a>` : ''}
+          ${paperResources}
+        </div>
+      </details>` : '';
   const paperReportLink = () => paperReport ? html`<a class="btn" href="${paperReport}" target="_blank" rel="noopener">${icon('book')} Official ${reportLabel(paper).toLowerCase()} (PDF)</a>` : '';
 
   function markingReport(question) {
@@ -844,7 +855,7 @@ export async function mount(element, context) {
           const uses = linkedUses(part, entry);
           return html`<section class="runner__part qgroup__part" aria-label="Part ${label}">
             <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${scheme ? 'Mark scheme ' : 'Part '}${label}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length && !scheme ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span></div>
-            ${scheme ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
+            ${scheme ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part, entry)}
             ${scheme ? answerBlock(part) : ''}
             ${scheme
               ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
@@ -949,17 +960,25 @@ export async function mount(element, context) {
         ${paused()
           ? pausedPanel()
           : html`<div class="runner__list">
+              ${fullPaper ? html`<header class="stack stack--sm">
+                <h1 class="h2" tabindex="-1">${session.title}</h1>
+                <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
+              </header>` : ''}
+              ${paperInstructions()}
               ${items.map((item, position) => {
                 const question = item.questions[0];
                 const id = question.question_id;
                 const label = fullPaper ? `Question ${paperItemNumber(item)}` : `Question ${many ? position + 1 : question.question_number}`;
                 const title = !fullPaper && many ? html`${label}<span class="muted"> of ${items.length}</span>` : label;
+                const section = fullPaper && question.section && question.section !== items[position - 1]?.questions[0].section
+                  ? html`<p class="field__label runner__paper-section">${question.section}</p>` : '';
                 if (item.group) {
                   return html`<section class="runner__item" data-item="${position}" id="runner-q${position + 1}" aria-label="${label}">
+                    ${section}
                     <article class="card ruled qview qgroup" data-zoom-src="${label}">
                       <i class="tape tape--c" aria-hidden="true"></i>
                       <header class="qview__head">
-                        ${position === 0 ? html`<h1 class="sr-only" tabindex="-1">${session.title}</h1>` : ''}
+                        ${position === 0 && !fullPaper ? html`<h1 class="sr-only" tabindex="-1">${session.title}</h1>` : ''}
                         <h2 class="qview__num">${title}${!fullPaper ? html`<span class="muted"> · ${linkedRef(item.entry, bundle.papersById)}</span>` : ''}</h2>
                         <div class="row row--tight">${marksPill(sum(item.questions, (part) => part.marks))} ${zoomButton('question')}</div>
                       </header>
@@ -970,11 +989,12 @@ export async function mount(element, context) {
                   </section>`;
                 }
                 return html`<section class="runner__item" data-item="${position}" id="runner-q${position + 1}" aria-label="${label}">
+                  ${section}
                   <div class="runner__grid">
                     <article class="card ruled qview" data-zoom-src="${label}">
                       <i class="tape tape--c" aria-hidden="true"></i>
                       <header class="qview__head">
-                        ${position === 0 ? html`<h1 class="sr-only" tabindex="-1">${session.title}</h1>` : ''}
+                        ${position === 0 && !fullPaper ? html`<h1 class="sr-only" tabindex="-1">${session.title}</h1>` : ''}
                         <h2 class="qview__num">
                           ${title}${!fullPaper && question.part_label ? html`<span class="muted"> · Part ${question.part_label}</span>` : ''}
                         </h2>
@@ -1022,14 +1042,17 @@ export async function mount(element, context) {
   // Answer box below short questions and beside long ones, each question sized to fit one
   // screen (js/ui/question-fit.js). Scrolling papers fit every item; one-at-a-time runners
   // fit the current question above the pinned footer.
+  let layoutObserver;
   function fitQuestions() {
+    layoutObserver?.disconnect();
     if (scrollMode) {
-      return Promise.all($$('.runner__grid', element).map((grid) => placeQuestion(grid, {
+      layoutObserver = observeQuestionLayouts($$('.runner__grid', element), grid => placeQuestion(grid, {
         body: $('[data-fit]', grid),
         card: $('.qview', grid),
         available: () => window.innerHeight - topOffset() - 16,
         answer: ANSWER_MIN + 22 + 46, // gap, then the flag button under the answer card
-      })));
+      }));
+      return;
     }
     const grid = $('.runner__grid[data-qfit]', element);
     if (!grid) return Promise.resolve();
@@ -1155,7 +1178,7 @@ export async function mount(element, context) {
                     ${linkedIntro(entry)}
                     ${item.questions.map((part) => html`<section class="stack stack--sm qgroup__part">
                       <h3 class="field__label">Part ${linkedPartLabel(part, entry)}</h3>
-                      ${linkedPartBody(part)}
+                      ${linkedPartBody(part, entry)}
                     </section>`)}
                   </details>
                   ${item.questions.map((part) => {
@@ -1344,7 +1367,7 @@ export async function mount(element, context) {
                       ${linkedIntro(item.entry)}
                       ${item.questions.map((part, index) => html`<section class="stack stack--sm qgroup__part">
                         <h3 class="field__label">Part ${linkedPartLabel(part, item.entry)} · ${marks[index] ?? 'Unmarked'}/${part.marks}</h3>
-                        ${linkedPartBody(part)} ${answerBlock(part)}
+                        ${linkedPartBody(part, item.entry)} ${answerBlock(part)}
                         <div><p class="label">Mark scheme</p>${markSchemeBody(part, {wholeQuestion: false})}</div>
                       </section>`)}
                       ${reportFold({key, units: item.questions, paper: bundle.papersById.get(item.entry.paper_id), group: true})}
@@ -1738,6 +1761,7 @@ export async function mount(element, context) {
 
   return () => {
     clearInterval(interval);
+    layoutObserver?.disconnect();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);
     if (scrollFrame) cancelAnimationFrame(scrollFrame);

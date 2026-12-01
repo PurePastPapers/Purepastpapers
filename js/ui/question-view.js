@@ -225,6 +225,8 @@ export function linkedNote(entry) {
     Each part has its own answer box and its own marks.</span></p>`;
 }
 
+const linkedParent = (part) => part.parent_question_id || part.question_number;
+
 /** The question's introduction and printed resources, shown once above the parts. */
 export function linkedIntro(entry) {
   const parents = new Set();
@@ -237,7 +239,7 @@ export function linkedIntro(entry) {
   };
   return html`${entry.parts.map((part) => {
     const context = part.context || {};
-    const showStem = firstUse(parents, part.parent_question_id || part.question_number);
+    const showStem = firstUse(parents, linkedParent(part));
     const extra = {
       stem_image_url: showStem && firstUse(assets, context.stem_image_url) ? context.stem_image_url : null,
       intros: Array.isArray(context.intros) ? context.intros.filter((intro) => firstUse(assets, intro?.image_url)) : [],
@@ -252,9 +254,13 @@ export function linkedIntro(entry) {
 }
 
 /** One part's own printed text: anything printed just before its label, then its crop. */
-export function linkedPartBody(part) {
+export function linkedPartBody(part, entry) {
   const { question_html: markup, question_image_url: url } = part.content || {};
-  return html`${partLeadIn(part)}
+  const stem = part.context?.stem_image_url;
+  const first = entry.parts.find(item => linkedParent(item) === linkedParent(part));
+  const leadAlreadyShown = stem && isSafeUrl(stem) && first?.context?.stem_image_url === stem
+    && part.provenance?.source_lead_in_in_stem;
+  return html`${leadAlreadyShown ? '' : partLeadIn(part)}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>`;
 }
 

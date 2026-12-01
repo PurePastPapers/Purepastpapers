@@ -1,3 +1,9 @@
+import { isCompletePaper } from './analytics.js';
+
+export function canSitPaper(paper, { hasQuestions, hasPaperPdf }) {
+  return !paper.resources_only && isCompletePaper(paper) && (hasQuestions || hasPaperPdf);
+}
+
 // A paper option may be one essay or several scored parts of a numbered question.
 export const DISTINCT_WORKS = 'two_distinct_works';
 
@@ -42,7 +48,8 @@ export function paperQuestionSelection(paper, groups, selections, questionsById)
 /** An incomplete extraction can be sat from the original source for its official total. */
 export function paperSessionQuestionIds(paper, questionIds, questionsById) {
   if (paper.choice_rule === DISTINCT_WORKS && !paperWorkChoicesValid(questionIds, questionsById)) return [];
-  if (questionIds.some(id => questionsById.get(id)?.context?.required_stimulus_unavailable)) return [];
-  const marks = questionIds.reduce((sum, id) => sum + (questionsById.get(id)?.marks || 0), 0);
+  const questions = questionIds.map(id => questionsById.get(id));
+  if (questions.some(question => !question || question.context?.required_stimulus_unavailable)) return [];
+  const marks = questions.reduce((sum, question) => sum + question.marks, 0);
   return marks === paper.total_marks ? questionIds : [];
 }

@@ -91,7 +91,9 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         seenParents.add(parent);
         if (showSharedStem) await appendSharedStem(questionBlocks, context, part.reference, missing, assetOptions, seenContext);
         await appendContextAsset(questionBlocks, context.booklet_image_url, `Source booklet extract for ${part.reference}`, missing, assetOptions, seenContext);
-        if (!showSharedStem || !question.provenance?.source_lead_in_in_stem) {
+        const leadAlreadyShown = question.provenance?.source_lead_in_in_stem
+          && seenContext.has(context.stem_image_url);
+        if (!leadAlreadyShown) {
           await appendContextAsset(questionBlocks, context.lead_in_image_url, `Printed lead-in for ${part.reference}`, missing, assetOptions, seenContext);
         }
         if (!context.shared_stem_html?.includes(context.erratum_image_url)) {

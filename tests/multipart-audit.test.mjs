@@ -34,6 +34,20 @@ test('October 2020 Maths Q11(b) shows the given angle and its own report without
   }
 });
 
+test('both June 2025 AS Maths transformations show the closing instruction as shared context', () => {
+  const paperId = 'EDX_8MA0_2025_JUNE_01';
+  const { questionsById } = bank('maths', paperId);
+  for (const part of ['U01', 'U02']) {
+    const question = questionsById.get(`${paperId}_Q01_${part}`);
+    assert.equal(question.marks, 3);
+    assert.equal(question.linked_group, undefined);
+    assert.deepEqual(question.provenance.context_regions[1], {
+      page: 2,
+      bbox: [0.038345, 0.6099, 0.961655, 0.647],
+    });
+  }
+});
+
 test('June 2022 Further Maths Decision 1 Q3(c) uses the printed final distance matrix', () => {
   const paperId = 'EDX_9FM0_2022_JUNE_P3D';
   const { questionsById } = bank('fmaths', paperId);

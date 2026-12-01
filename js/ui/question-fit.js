@@ -110,6 +110,23 @@ async function trimBlankSpace(img) {
   await (img.decode ? img.decode().catch(() => null) : null);
 }
 
+/** Measure long lists as pupils approach each card, before its answer box comes into view. */
+export function observeQuestionLayouts(grids, fit) {
+  if (!('IntersectionObserver' in window)) {
+    grids.forEach(fit);
+    return null;
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (entry.target.isConnected) fit(entry.target);
+    }
+  }, { rootMargin: '400px 0px' });
+  grids.forEach(grid => observer.observe(grid));
+  return observer;
+}
+
 /**
  * Lays out one question and its answer box.
  * @param {HTMLElement} grid    the element holding both; gets data-qlayout="below" | "beside" | "long"
@@ -124,6 +141,7 @@ export async function placeQuestion(grid, { body, card, available, answer = ANSW
   if (!grid || !body || !card) return;
   const images = [...body.querySelectorAll('img')].filter((img) => !img.closest('details'));
   await Promise.all(images.map(loaded));
+  if (!grid.isConnected) return;
   await Promise.all(images.map(trimBlankSpace));
   if (!grid.isConnected) return;
   if (window.matchMedia(PHONE).matches) {

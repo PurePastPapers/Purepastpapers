@@ -446,9 +446,9 @@ test('Enlarge on a phone: opens zoomed in, and the magnifying glasses zoom in an
 
 test('Marks: a coloured slider for questions over 1 mark', { skip }, async () => {
   const { page, errors } = await demoPage({ width: 1366, height: 900 });
-  const small = page.locator('.qcard').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
+  const small = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^3 marks$/ }) }).first();
   await small.locator('[data-scheme]').click();
-  const picker = page.locator('.qcard [data-markpick]').first();
+  const picker = small.locator('[data-markpick]');
   await picker.waitFor();
   assert.equal(await picker.locator('[data-pick]').count(), 0, 'no buttons above 1 mark');
   const range = picker.locator('[data-pick-range]');
@@ -465,9 +465,9 @@ test('Marks: a coloured slider for questions over 1 mark', { skip }, async () =>
   await page.locator('[data-filter="markMin"]').fill('7');
   await page.locator('[data-filter="markMin"]').press('Tab');
   await page.keyboard.press('Escape');
-  const big = page.locator('.qcard:not(.is-locked)').filter({ has: page.locator('.marks-pill', { hasText: /^(\d{2}|[7-9]) marks$/ }) }).first();
+  const big = page.locator('article[data-card]').filter({ has: page.locator('.marks-pill', { hasText: /^(\d{2}|[7-9]) marks$/ }) }).first();
   await big.locator('[data-scheme]').click();
-  const slider = page.locator('.qcard .markpick--slider').first();
+  const slider = big.locator('.markpick--slider');
   await slider.waitFor();
   const max = Number(await slider.getAttribute('data-max'));
   assert.ok(max >= 7);
@@ -607,5 +607,18 @@ test('Next question opens the first card on the following results page and keeps
     assert.equal(await ref(cards.last()), previousId);
     await cards.last().locator('[data-open]').click();
     assert.equal(await cards.last().locator('textarea').first().inputValue(), 'Draft at the page boundary');
+  } finally { await page.close(); }
+});
+
+test('long question lists lay out the next card when the pupil scrolls to it', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  try {
+    await page.goto(`${BASE}#/practice?subject=EDUQAS_ALEVEL_FILM_A670QS&mode=picker`);
+    const grids = page.locator('.qsplit[data-qfit]');
+    await grids.first().scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.qsplit[data-qfit]')?.dataset.qlayout);
+    assert.equal(await grids.last().getAttribute('data-qlayout'), null);
+    await grids.last().scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.qsplit[data-qfit]')].at(-1)?.dataset.qlayout);
   } finally { await page.close(); }
 });
