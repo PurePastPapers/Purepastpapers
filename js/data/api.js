@@ -1118,3 +1118,4 @@ export const teacherSaveHomeworkReview = (id, student, question, mark, feedback)
 });
 export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
 export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);
+export const teacherClassHub = classId => terminalRpc('teacher_class_hub', { p_class_id: classId });
