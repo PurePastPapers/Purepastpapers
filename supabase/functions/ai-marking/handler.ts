@@ -1,7 +1,7 @@
 import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
-import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, UNCLEAR, type Result } from './openai.ts';
-import { answerImage, cacheCrypto, identifier, readBoundedJSON, requestKey, sessionIdFromVerifiedToken, uuid } from './security.ts';
+import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
+import { answerImage, cacheCrypto, identifier, readBoundedJSON, sessionIdFromVerifiedToken, uuid } from './security.ts';
 
 const pilotNotice = 'https://purepastpapers.com/privacy/ai-marking/';
 
@@ -113,7 +113,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||
           (partId !== null && (typeof partId !== 'string' || !identifier.test(partId))) ||
-          (action !== 'capability' && action !== 'score' && action !== 'transcribe')) return reply(unavailable, 400);
+          (action !== 'capability' && action !== 'score')) return reply(unavailable, 400);
       const reviewed = resolveEvidence(questionId, null);
       const evidence = reviewed ? resolveEvidence(questionId, partId) : await resolveOfficialQuestion(questionId, partId, fetcher);
       if (!evidence) return reply(unavailable);
@@ -124,11 +124,9 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       const image = input.image === undefined ? null : answerImage(input.image);
       if (input.image !== undefined && !image) return reply({ status: 'abstained' }, 400);
       const answer = typeof input.answerText === 'string' ? input.answerText.trim() : '';
-      if (action === 'transcribe' && !image) return reply({ status: 'abstained' });
       const official = 'references' in evidence ? evidence : null;
       const answerLimit = official?.humanitiesRubric ? HUMANITIES_ANSWER_LIMIT : ANSWER_LIMIT;
-      if (action === 'score' && (!answer || answer.length > answerLimit ||
-          (evidence.requiresAnswerImage && !image) || (image && answer.includes(UNCLEAR)))) {
+      if (image ? Boolean(answer) : !answer || answer.length > answerLimit || evidence.requiresAnswerImage) {
         return reply({ status: 'abstained' });
       }
 
@@ -138,24 +136,11 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
         : [evidence]);
 
       const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, official ? PROMPT_VERSION : '1'];
-      const transcriptionId = image ? await crypt.key([...snapshot, 'transcribe', image.dataUrl]) : '';
-      if (action === 'score' && image) {
-        if (typeof input.transcriptionId !== 'string' || !requestKey.test(input.transcriptionId) ||
-            input.transcriptionId !== transcriptionId) return reply({ status: 'abstained' });
-        const previous = await rpc<string | null>('ai_marking_cached', { p_user_id: user.id, p_key: transcriptionId });
-        if (!previous || (await crypt.decrypt<Result>(transcriptionId, previous)).status !== 'transcribed') {
-          return reply({ status: 'abstained' });
-        }
-      } else if (action === 'score' && input.transcriptionId !== undefined) {
-        return reply({ status: 'abstained' });
-      }
-
-      // Keep existing low-effort cache entries and in-progress transcriptions usable.
-      // Medium-effort scores must be recomputed if a low-effort score was already cached.
-      const scoreKey = [...snapshot, 'score', answer, transcriptionId];
-      const effort = scoreReasoningEffort(evidence);
+      // Version the new image-based scoring separately so cached typed marks can still be reused.
+      const scoreKey = image ? [...snapshot, 'score-image-v1', image.dataUrl] : [...snapshot, 'score', answer, ''];
+      const effort = scoreReasoningEffort(evidence, Boolean(image));
       if (effort !== 'low') scoreKey.push(effort);
-      const key = action === 'transcribe' ? transcriptionId : await crypt.key(scoreKey);
+      const key = await crypt.key(scoreKey);
       const reservation = await rpc<Reservation>('ai_marking_reserve', { ...identity, p_key: key });
       if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
         return reply(await crypt.decrypt<Result>(key, reservation.payload));
@@ -164,10 +149,9 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (reservation.status !== 'ready' || !reservation.claim || !uuid.test(reservation.claim)) return reply(unavailable, 503);
 
       const start = performance.now();
-      const officialImages = official && action === 'score' ? await loadOfficialImages(official, fetcher).catch(() => null) : undefined;
+      const officialImages = official ? await loadOfficialImages(official, fetcher).catch(() => null) : undefined;
       const { result, usage } = await askLuna({
-        apiKey, action, evidence, answer, transcriptionId, fetcher, officialImages: officialImages || undefined,
-        image: (action === 'transcribe' || evidence.requiresAnswerImage || official) ? image?.dataUrl : undefined,
+        apiKey, evidence, answer, image: image?.dataUrl, fetcher, officialImages: officialImages || undefined,
       });
       const elapsedMs = Math.round(performance.now() - start);
       const recorded = await rpc<boolean>('ai_marking_complete', {

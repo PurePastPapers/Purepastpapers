@@ -1378,13 +1378,12 @@
 }
 
 .ai-marking__status,
-.ai-marking__result p,
-.ai-marking__transcript p {
+.ai-marking__result p {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.ai-marking__transcript {
+.ai-marking__image-review {
   display: grid;
   gap: 8px;
   min-width: 0;
@@ -1400,16 +1399,6 @@
 }
 .ai-marking__result:focus { outline: none; }
 
-.ai-marking__transcript .field {
-  min-width: 0;
-  margin: 0;
-}
-
-.ai-marking__transcript .textarea {
-  min-height: 5rem;
-  line-height: 1.5;
-}
-
 .ai-marking__preview {
   display: block;
   width: auto;
@@ -1422,7 +1411,7 @@
   object-fit: contain;
 }
 
-.ai-marking__transcript > .btn,
+.ai-marking__image-review > .btn,
 .ai-marking__result > .btn {
   justify-self: start;
 }

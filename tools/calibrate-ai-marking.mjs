@@ -9,15 +9,14 @@ if (!process.argv.includes('--live') || !apiKey) {
 }
 
 const rows = [];
-const record = async (caseId, expected, evidence, action, answer, image) => {
+const record = async (caseId, expected, evidence, answer, image) => {
   const start = performance.now();
   const { result, usage } = await askLuna({
-    apiKey, evidence, action, answer, image, transcriptionId: 'synthetic-calibration',
+    apiKey, evidence, answer, image,
   });
   rows.push({
     qualification: evidence.qualification,
     case: caseId,
-    action,
     expected,
     inputMode: image ? 'ink' : 'typed',
     status: result?.status || 'failed',
@@ -25,7 +24,6 @@ const record = async (caseId, expected, evidence, action, answer, image) => {
     elapsedMs: Math.round(performance.now() - start),
     ...usage,
   });
-  return result;
 };
 
 const { chromium } = await import('playwright');
@@ -38,7 +36,7 @@ try {
     const evidence = resolveEvidence(fixture.questionId, null);
     for (const example of fixture.cases) {
       if ('answer' in example) {
-        await record(example.id, example.expectedMarks, evidence, 'score', example.answer);
+        await record(example.id, example.expectedMarks, evidence, example.answer);
       }
     }
   }
@@ -82,21 +80,12 @@ try {
       ctx.stroke();
       return canvas.toDataURL('image/jpeg', 0.9);
     }, example.id);
-    const transcript = await record(example.id, null, evidence, 'transcribe', '', image);
-    if (transcript?.status === 'transcribed' && !transcript.uncertainties.length) {
-      await record(example.id, example.expectedMarks, evidence, 'score', transcript.transcript, image);
-    } else {
-      rows.push({
-        qualification: evidence.qualification, case: example.id, action: 'score', inputMode: 'ink',
-        expected: example.expectedMarks, status: 'abstained', mark: null, elapsedMs: 0, inputTokens: 0, outputTokens: 0,
-      });
-    }
+    await record(example.id, example.expectedMarks, evidence, '', image);
   }
 } finally {
   await browser.close();
 }
 
-const scores = rows.filter(row => row.action === 'score');
 const inputTokens = rows.reduce((total, row) => total + row.inputTokens, 0);
 const outputTokens = rows.reduce((total, row) => total + row.outputTokens, 0);
 const medianDuration = (cases) => {
@@ -105,13 +94,12 @@ const medianDuration = (cases) => {
 };
 console.log(JSON.stringify({
   rows,
-  medianTypedScoreMs: medianDuration(scores.filter(row => row.inputMode === 'typed')),
-  medianInkTranscriptionMs: medianDuration(rows.filter(row => row.action === 'transcribe')),
-  medianInkScoreMs: medianDuration(scores.filter(row => row.inputMode === 'ink')),
-  exactMarks: scores.filter(row => row.status === 'marked' && row.mark === row.expected).length,
-  scoreCases: scores.length,
-  overAwards: scores.filter(row => row.status === 'marked' && row.mark > row.expected).length,
-  abstentions: scores.filter(row => row.status === 'abstained').length,
+  medianTypedScoreMs: medianDuration(rows.filter(row => row.inputMode === 'typed')),
+  medianInkScoreMs: medianDuration(rows.filter(row => row.inputMode === 'ink')),
+  exactMarks: rows.filter(row => row.status === 'marked' && row.mark === row.expected).length,
+  scoreCases: rows.length,
+  overAwards: rows.filter(row => row.status === 'marked' && row.mark > row.expected).length,
+  abstentions: rows.filter(row => row.status === 'abstained').length,
   failures: rows.filter(row => row.status === 'failed').length,
   inputTokens,
   outputTokens,

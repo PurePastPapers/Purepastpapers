@@ -11,7 +11,7 @@ const MAX_IMAGE_PIXELS = 4_000_000;
 function validateRequest(payload) {
   if (!payload || typeof payload !== 'object') throw new TypeError('Invalid marking request.');
   if (payload.action === 'catalogue') return { action: 'catalogue' };
-  if (!['capability', 'transcribe', 'score'].includes(payload.action)) throw new TypeError('Invalid marking action.');
+  if (!['capability', 'score'].includes(payload.action)) throw new TypeError('Invalid marking action.');
   if (typeof payload.questionId !== 'string' || !payload.questionId) throw new TypeError('Question is unavailable.');
   if (payload.action !== 'capability') {
     if (typeof payload.attemptId !== 'string' || !payload.attemptId || typeof payload.revision !== 'string'

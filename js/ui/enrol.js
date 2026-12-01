@@ -9,6 +9,8 @@ import { getBundle, specIndex } from '../data/content-repository.js';
 import { isTiered, tierLeaves } from '../engine/tiers.js';
 import { coverageDialog } from './coverage-dialog.js';
 import { saveModuleChoice } from './module-scope.js';
+import { hasSetTexts } from '../engine/set-texts.js';
+import { saveTextChoice } from './set-text-scope.js';
 import { scopeBundle, tierLearningCounts } from './student.js';
 import { saveSubjectSettings } from './subject-colours.js';
 import { subjectDialog } from './subject-dialog.js';
@@ -35,12 +37,14 @@ export async function addSubject(subject, { initialTier = null } = {}) {
     papers: bundle?.papers || null,
     tierCounts: bundle && !textbookMode ? tierLearningCounts(subject, learned) : null,
     spec: bundle?.spec || null,
+    questions: bundle?.questions || null,
   });
   if (!choice) return false;
   await api.setEnrolled(subject.subject_id, true);
-  // Save the route first, so "covered everything" and the topic list use the chosen modules.
+  // Save the route or set texts first, so "covered everything" and the topic list use them.
   if (choice.modules) await saveModuleChoice(subject.subject_id, choice.modules);
-  const routed = choice.modules && bundle ? scopeBundle(bundle) : null;
+  if (choice.texts) await saveTextChoice(subject.subject_id, choice.texts);
+  const routed = (choice.modules || choice.texts) && bundle ? scopeBundle(bundle) : null;
   await saveSubjectSettings(subject.subject_id, { swatch: choice.swatch, target: choice.target, tier: choice.tier });
   const tier = isTiered(subject) ? choice.tier || null : null;
   if (choice.learned === 'all') {
@@ -77,8 +81,10 @@ export async function editSubject(subject) {
     papers = bundle?.papers || null;
     if (bundle && !bundle.textbooks) tierCounts = tierLearningCounts(subject);
   }
-  const choice = await subjectDialog({ subject, mode: 'edit', papers, tierCounts, spec });
+  const questions = hasSetTexts(subject) && subject.has_written_exam ? (await getBundle(subject.subject_id).catch(() => null))?.questions || null : null;
+  const choice = await subjectDialog({ subject, mode: 'edit', papers, tierCounts, spec, questions });
   if (!choice) return false;
+  if (choice.texts) await saveTextChoice(subject.subject_id, choice.texts);
   await saveSubjectSettings(subject.subject_id, { swatch: choice.swatch, target: choice.target, tier: choice.tier });
   // Changing route never touches learned ticks: other modules' ticks are only hidden.
   if (choice.modules) await saveModuleChoice(subject.subject_id, choice.modules);

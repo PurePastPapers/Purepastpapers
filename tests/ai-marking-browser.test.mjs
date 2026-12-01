@@ -72,9 +72,6 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
               await new Promise(resolve => setTimeout(resolve, 150));
               paying = false;
               if (body.answerText === 'Synthetic answer with an unavailable mark scheme') return { data: { status: 'unavailable' } };
-              if (body.action === 'transcribe') return { data: {
-                status: 'transcribed', transcript: 'Daily mean wind speed; light.', uncertainties: [], transcriptionId: 'qa-transcript',
-              } };
               if (body.questionId.startsWith('EDX_9HI0_')) return { data: {
                 status: 'marked', marks: 12, maxMarks: 20, band: { label: 'Level 3', min: 9, max: 12 },
                 points: [{ id: 'strength-0', awarded: 1, feedback: 'Relevant comparison of the sources.' },
@@ -225,10 +222,14 @@ test('Build a Test marks more than five typed answers in order and reviews handw
     await mark.click();
     await inkPanel.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
     assert.equal((await calls()).length, typedIds.length);
-    await inkPanel.getByRole('button', { name: 'Transcribe handwriting', exact: true }).click();
-    await inkPanel.getByRole('button', { name: 'Score this answer', exact: true }).click();
+    await inkPanel.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
     await inkPanel.getByText(/Suggested mark:/).waitFor();
-    assert.deepEqual((await calls()).slice(-2).map(call => [call.action, call.questionId]), [['transcribe', inkId], ['score', inkId]]);
+    const [handwritten] = (await calls()).slice(typedIds.length);
+    assert.equal((await calls()).length, typedIds.length + 1);
+    assert.equal(handwritten.questionId, inkId);
+    assert.equal(handwritten.action, 'score');
+    assert.match(handwritten.image.dataUrl, /^data:image\/jpeg;base64,/);
+    assert.equal(Object.hasOwn(handwritten, 'answerText'), false);
     assert.equal(await batch.locator('[data-ai-batch-item]').count(), typedIds.length);
     await batch.getByRole('button', { name: 'Use these marks' }).click();
     await batch.getByText(`Added ${typedIds.length} suggested marks to this attempt.`).waitFor();
@@ -270,16 +271,17 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     assert.equal(await mark.isEnabled(), true);
     await mark.click();
     await question.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
-    await question.getByRole('button', { name: 'Transcribe handwriting', exact: true }).click();
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
+    await question.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await question.getByRole('button', { name: 'Score this answer', exact: true }).click();
     await question.getByText(/Suggested mark: 2 out of 2/).waitFor();
     await question.getByRole('button', { name: 'Mark it myself', exact: true }).click();
     await mark.waitFor();
     assert.equal(await question.getByText(/Suggested mark:/).count(), 0);
     const calls = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));
-    assert.deepEqual(calls.map(call => [call.action, call.questionId]), [['transcribe', asQuestion], ['score', asQuestion]]);
-    assert.equal(calls[1].transcriptionId, 'qa-transcript');
+    assert.deepEqual(calls.map(call => [call.action, call.questionId]), [['score', asQuestion]]);
+    assert.match(calls[0].image.dataUrl, /^data:image\/jpeg;base64,/);
+    assert.equal(Object.hasOwn(calls[0], 'answerText'), false);
   } finally {
     await browser?.close();
     server.kill();
