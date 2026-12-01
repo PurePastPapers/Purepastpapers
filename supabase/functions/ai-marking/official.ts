@@ -50,6 +50,7 @@ type Question = {
   extended_response?: boolean;
   content?: { question_image_url?: string; mark_scheme_image_url?: string };
   context?: {
+    required_stimulus_unavailable?: string;
     full_question_image_url?: string;
     stem_image_url?: string;
     lead_in_image_url?: string;
@@ -91,6 +92,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
+      q.context?.required_stimulus_unavailable ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
   const prefix = `assets/${slug}/${paper}/`;
