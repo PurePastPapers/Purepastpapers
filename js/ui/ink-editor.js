@@ -6,10 +6,20 @@ const MAX_WRITING_HEIGHT = ADDED_HEIGHT * 12;
 // resolution of the ink above it on high-density displays.
 const MAX_CANVAS_EDGE = 3072;
 const MAX_CANVAS_AREA = 4_000_000;
-const PEN_THICKNESS_KEY = 'ppp:practice:pen-thickness';
-let penThickness;
-try { penThickness = localStorage.getItem(PEN_THICKNESS_KEY); } catch { /* private storage may be unavailable */ }
-if (!Number.isInteger(Number(penThickness)) || Number(penThickness) < 1 || Number(penThickness) > 12) penThickness = '3';
+// Pen and eraser each keep their own size, remembered on this device. The eraser starts
+// much thicker than the pen, so rubbing out is not a fiddly job.
+const SIZES = {
+  pen: { key: 'ppp:practice:pen-thickness', min: 1, max: 12, start: 3, label: 'Pen size' },
+  eraser: { key: 'ppp:practice:eraser-thickness', min: 10, max: 150, start: 50, label: 'Eraser size' },
+};
+const thickness = {};
+for (const [tool, size] of Object.entries(SIZES)) {
+  let saved;
+  try { saved = localStorage.getItem(size.key); } catch { /* private storage may be unavailable */ }
+  thickness[tool] = Number.isInteger(Number(saved)) && Number(saved) >= size.min && Number(saved) <= size.max ? String(Number(saved)) : String(size.start);
+}
+// The line a stroke draws at a given pen pressure (mouse and finger count as 0.5).
+const lineWidth = (width, pressure = 0.5) => width * (0.45 + pressure * 0.55);
 const MAX_POINTS_PER_STROKE = 5000;
 // Undo history outlives a single editor: Practice and the test runner redraw the page when the
 // mark scheme opens, which used to create a fresh editor with an empty history. Editors given the
@@ -69,7 +79,7 @@ function drawStroke(tiles, stroke, start = 0, finished = true) {
     context.fillStyle = stroke.color;
     context.lineCap = 'round';
     context.lineJoin = 'round';
-    const widthAt = point => stroke.width * (0.45 + point.pressure * 0.55);
+    const widthAt = point => lineWidth(stroke.width, point.pressure);
     if (start === 0 && inTile(points[0])) {
       context.beginPath();
       context.arc(points[0].x, points[0].y, widthAt(points[0]) / 2, 0, Math.PI * 2);
@@ -156,7 +166,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   let drawingMode = 'pen';
   let allowTouchDrawing = false;
   let colorInput;
-  let widthInput;
+  const sizeInputs = {};
   let setMode = () => {};
   let history = [structuredClone(ink)];
   let historyIndex = 0;
@@ -185,6 +195,24 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   status.className = 'ink-editor__status';
   status.setAttribute('role', 'status');
   const surfaces = [];
+  // A ring that follows the pen or mouse, as wide as the line the current tool will make.
+  const cursor = document.createElement('div');
+  cursor.className = 'ink-editor__cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.hidden = true;
+  let pointer = null;
+  const updateCursor = () => {
+    if (!pointer || readOnly) { cursor.hidden = true; return; }
+    // On the page itself, so tilted cards cannot skew or shift it.
+    if (!cursor.isConnected) document.body.append(cursor);
+    const { surface, x, y } = pointer;
+    const rect = surface.area.getBoundingClientRect();
+    const size = Math.max(4, lineWidth(Number(thickness[drawingMode])) * rect.width / surface.section.width);
+    cursor.hidden = false;
+    cursor.dataset.tool = drawingMode;
+    cursor.style.width = cursor.style.height = `${size}px`;
+    cursor.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
+  };
 
   const emit = () => {
     const snapshot = structuredClone(ink);
@@ -240,7 +268,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       id: crypto.randomUUID(),
       tool: drawingMode,
       color: drawingMode === 'eraser' ? '#ffffff' : colorInput.value,
-      width: Number(penThickness),
+      width: Number(thickness[drawingMode]),
       points: [pointFromEvent(event, rect, section)],
     };
     const current = { pointerId: event.pointerId, area, stroke };
@@ -286,8 +314,26 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     };
     area.addEventListener('touchstart', preventCanvasPan, { passive: false });
     area.addEventListener('touchmove', preventCanvasPan, { passive: false });
+    const track = (event) => {
+      if (event.pointerType === 'touch') { pointer = null; updateCursor(); return; }
+      pointer = { surface, x: event.clientX, y: event.clientY };
+      updateCursor();
+    };
+    area.addEventListener('pointerover', track);
+    area.addEventListener('pointermove', track);
+    area.addEventListener('pointerleave', (event) => {
+      if (active?.pointerId === event.pointerId) return;
+      pointer = null;
+      updateCursor();
+    });
+    area.addEventListener('lostpointercapture', (event) => {
+      const rect = area.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) { pointer = null; updateCursor(); }
+    });
     area.addEventListener('pointerdown', (event) => {
       claimShortcuts();
+      track(event);
       if (active || (event.pointerType === 'touch' && !allowTouchDrawing) || event.button !== 0) return;
       event.preventDefault();
       try { area.setPointerCapture(event.pointerId); } catch { /* synthetic events have no native capture */ }
@@ -330,19 +376,24 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     colorInput.value = '#172554';
     colorInput.setAttribute('aria-label', 'Pen colour');
     addControl(toolbar, 'Colour', colorInput);
-    widthInput = document.createElement('input');
-    widthInput.type = 'range';
-    widthInput.min = '1';
-    widthInput.max = '12';
-    widthInput.value = penThickness;
-    widthInput.addEventListener('input', () => {
-      penThickness = widthInput.value;
-      for (const control of document.querySelectorAll('.ink-editor__thickness')) control.value = penThickness;
-      try { localStorage.setItem(PEN_THICKNESS_KEY, penThickness); } catch { /* remember until reload */ }
-    });
-    widthInput.className = 'ink-editor__thickness';
-    widthInput.setAttribute('aria-label', 'Pen thickness');
-    addControl(toolbar, 'Thickness', widthInput);
+    for (const [tool, size] of Object.entries(SIZES)) {
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = String(size.min);
+      input.max = String(size.max);
+      input.value = thickness[tool];
+      input.addEventListener('input', () => {
+        thickness[tool] = input.value;
+        for (const control of document.querySelectorAll(`.ink-editor__thickness[data-tool="${tool}"]`)) control.value = input.value;
+        try { localStorage.setItem(size.key, input.value); } catch { /* remember until reload */ }
+        updateCursor();
+      });
+      input.className = 'ink-editor__thickness';
+      input.dataset.tool = tool;
+      input.setAttribute('aria-label', size.label);
+      sizeInputs[tool] = input;
+      addControl(toolbar, size.label, input).parentElement.classList.add(`ink-editor__control--${tool}`);
+    }
     const button = (label, action, parent = toolbar) => {
       const element = document.createElement('button');
       element.type = 'button';
@@ -355,6 +406,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     const modeButton = button('Eraser', () => setMode(drawingMode === 'eraser' ? 'pen' : 'eraser'));
     setMode = (mode) => {
       drawingMode = mode;
+      root.dataset.tool = mode;
+      updateCursor();
       modeButton.textContent = drawingMode === 'eraser' ? 'Pen' : 'Eraser';
       modeButton.setAttribute('aria-pressed', String(drawingMode === 'eraser'));
     };
@@ -397,9 +450,10 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     pen: () => setMode('pen'),
     eraser: () => setMode('eraser'),
     thicker: (step) => {
-      if (!widthInput) return;
-      widthInput.value = String(Number(widthInput.value) + step);
-      widthInput.dispatchEvent(new Event('input'));
+      const input = sizeInputs[drawingMode];
+      if (!input) return;
+      input.value = String(Number(input.value) + step * (drawingMode === 'eraser' ? 10 : 1));
+      input.dispatchEvent(new Event('input'));
     },
   };
   const claimShortcuts = () => {
@@ -414,6 +468,9 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   }
 
   toolbar.append(status);
+  root.dataset.tool = drawingMode;
+  const hideCursor = () => { if (!active) { pointer = null; updateCursor(); } };
+  window.addEventListener('scroll', hideCursor, { passive: true });
   container.append(root);
   status.textContent = readOnly ? 'Handwritten answer' : saveState;
   renderSections();
@@ -442,6 +499,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     destroy() {
       active?.finish(true);
       if (shortcutTarget === shortcuts) shortcutTarget = null;
+      cursor.remove();
+      window.removeEventListener('scroll', hideCursor);
       resizeObserver.disconnect();
       window.removeEventListener('resize', onResize);
       container.replaceChildren();

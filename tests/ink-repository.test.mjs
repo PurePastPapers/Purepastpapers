@@ -255,7 +255,7 @@ test('an interrupted Pencil stroke survives reopening and tall answers retain hi
       host.style.width = '800px';
       let value;
       const editor = createInkEditor(host, { onChange: changed => { value = changed; } });
-      const thickness = host.querySelector('[aria-label="Pen thickness"]');
+      const thickness = host.querySelector('[aria-label="Pen size"]');
       thickness.value = '7';
       thickness.dispatchEvent(new Event('input'));
       for (let index = 0; index < 4; index += 1) host.querySelector('.ink-editor__add-space').click();
@@ -286,7 +286,7 @@ test('an interrupted Pencil stroke survives reopening and tall answers retain hi
       const newQuestion = document.body.appendChild(document.createElement('div'));
       createInkEditor(newQuestion);
       return {
-        thickness: newQuestion.querySelector('[aria-label="Pen thickness"]').value,
+        thickness: newQuestion.querySelector('[aria-label="Pen size"]').value,
         stroke: editor.getValue().sections[0].strokes[0],
       };
     });

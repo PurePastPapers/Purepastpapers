@@ -40,7 +40,7 @@ import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-4';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-5';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
@@ -1568,11 +1568,20 @@ export async function mount(element, context) {
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
         ${open ? html`<div class="qsplit" data-qfit>
-          <div class="qsplit__main ${schemeOpen ? 'is-scheme' : ''}" data-zoom-src="${schemeOpen ? 'Mark scheme' : 'Question'} · ${questionRef(question, bundle.papersById)}">
-            <div class="qsplit__head"><span class="field__label">${schemeOpen ? html`${icon('eye', { size: 14 })} Mark scheme` : 'Question'}</span>${zoomButton(schemeOpen ? 'mark scheme' : 'question')}</div>
-            ${schemeOpen
-              ? markSchemeBody(question)
-              : questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
+          ${schemeOpen
+            // With the mark scheme open, the question stays above it so the two can be compared.
+            ? html`<div class="qsplit__main is-scheme is-compare">
+              <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
+                <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
+                ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
+              </div>
+              <div class="qcompare__scheme" data-zoom-src="Mark scheme · ${questionRef(question, bundle.papersById)}">
+                <div class="qsplit__head"><span class="field__label">${icon('eye', { size: 14 })} Mark scheme</span>${zoomButton('mark scheme')}</div>
+                ${markSchemeBody(question)}
+              </div>`
+            : html`<div class="qsplit__main" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
+              <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
+              ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}`}
             ${reportOpen ? reportPanel({ key: qid, units: [question], paper, view: schemeOpen ? 'scheme' : 'question', label: reportQuestionLabel(question), closeAttr: html`data-report="${qid}"` }) : ''}
           </div>
           <div class="qsplit__side stack stack--sm">
@@ -1656,10 +1665,21 @@ export async function mount(element, context) {
             const key = partStateKey(id, partId);
             return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
               <div class="qsplit">
-                <div class="qsplit__main ${schemeOpen ? 'is-scheme' : ''}" data-zoom-src="${schemeOpen ? 'Mark scheme' : 'Part'} ${label(part)} · ${ref}">
-                  <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${schemeOpen ? html`${icon('eye', { size: 14 })} Mark scheme ${label(part)}` : html`Part ${label(part)}`}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length && !schemeOpen ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton(schemeOpen ? 'mark scheme' : 'question')}</div>
-                  ${schemeOpen ? markSchemeBody(part, { wholeQuestion: false }) : linkedPartBody(part)}
-                </div>
+                ${schemeOpen
+                  ? html`<div class="qsplit__main is-scheme is-compare">
+                    <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
+                      <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span></span>${zoomButton('question')}</div>
+                      ${linkedPartBody(part)}
+                    </div>
+                    <div class="qcompare__scheme" data-zoom-src="Mark scheme ${label(part)} · ${ref}">
+                      <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${icon('eye', { size: 14 })} Mark scheme ${label(part)}</b></span>${zoomButton('mark scheme')}</div>
+                      ${markSchemeBody(part, { wholeQuestion: false })}
+                    </div>
+                  </div>`
+                  : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
+                    <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
+                    ${linkedPartBody(part)}
+                  </div>`}
                 <div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
@@ -1888,8 +1908,11 @@ export async function mount(element, context) {
     function finish() {
       stop();
       if (!pan) return;
-      const view = card()?.querySelector('.qsplit__main');
-      if (!view) return;
+      const main = card()?.querySelector('.qsplit__main');
+      if (!main) return;
+      // Question and mark scheme together: show both if they fit, else start at the mark scheme.
+      const scheme = main.querySelector('.qcompare__scheme');
+      const view = scheme && main.getBoundingClientRect().height > window.innerHeight * 0.85 ? scheme : main;
       const box = view.getBoundingClientRect();
       const header = document.querySelector('.topnav');
       const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;

@@ -1,5 +1,5 @@
 import * as api from '../data/api.js';
-import { renderInkImage } from './ink-editor.js?v=practice-ink-4';
+import { renderInkImage } from './ink-editor.js?v=practice-ink-5';
 
 async function fingerprintText(value) {
   const bytes = new TextEncoder().encode(String(value || ''));

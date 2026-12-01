@@ -88,8 +88,9 @@ test('handwriting keeps its undo history and the page stays put when the mark sc
     await page.waitForTimeout(300);
     await show.click();
     await page.waitForTimeout(2800);
-    const top = await card.locator('.qsplit__main').evaluate(node => node.getBoundingClientRect().top);
-    assert.ok(top >= 0 && top < 900 * 0.45, `mark scheme in view (top ${top})`);
+    const top = await card.locator('.qcompare__scheme').evaluate(node => node.getBoundingClientRect().top);
+    assert.ok(top >= 0 && top < 900 * 0.6, `mark scheme in view (top ${top})`);
+    assert.equal(await card.locator('.qcompare__question').isVisible(), true, 'the question stays on screen above the mark scheme');
 
     // The undo history survives the redraw, and the usual shortcuts work.
     const undo = card.getByRole('button', { name: 'Undo' });
@@ -106,8 +107,23 @@ test('handwriting keeps its undo history and the page stays put when the mark sc
     await page.keyboard.press('Control+Shift+Z');
     await page.keyboard.press('Meta+z');
     assert.equal(await card.getByRole('button', { name: 'Undo' }).isEnabled(), true);
+    // Separate pen and eraser sizes, and a ring cursor as wide as the line, kept while erasing.
+    assert.equal(await card.locator('[aria-label="Pen size"]').inputValue(), '3');
+    assert.equal(await card.locator('[aria-label="Eraser size"]').inputValue(), '50');
+    const area = await card.locator('.ink-editor__canvas').first().boundingBox();
+    await page.mouse.move(area.x + 100, area.y + 100);
+    const ring = page.locator('.ink-editor__cursor');
+    const penRing = await ring.evaluate(node => [node.hidden, node.getBoundingClientRect().width]);
     await page.keyboard.press('e');
     assert.equal(await card.locator('.ink-editor__toolbar [aria-pressed]').first().getAttribute('aria-pressed'), 'true', 'E switches to the eraser');
+    await page.mouse.move(area.x + 102, area.y + 100);
+    const eraserRing = await ring.evaluate(node => [node.hidden, node.getBoundingClientRect().width, node.dataset.tool]);
+    assert.equal(penRing[0], false, 'ring shown for the pen');
+    assert.equal(eraserRing[0], false, 'ring still shown while erasing');
+    assert.equal(eraserRing[2], 'eraser');
+    assert.ok(eraserRing[1] > penRing[1] * 4, `eraser ring wider than the pen ring (${eraserRing[1]} vs ${penRing[1]})`);
+    await page.keyboard.press(']');
+    assert.equal(await card.locator('[aria-label="Eraser size"]').inputValue(), '60', '] makes the eraser bigger');
     await page.keyboard.press('e');
 
     // Typing in an answer box keeps the browser's own Ctrl+Z.
