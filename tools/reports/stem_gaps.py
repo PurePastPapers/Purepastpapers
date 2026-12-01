@@ -176,12 +176,43 @@ PHYSICS_TARGET_FIXES = {
     'EDX_8PH0_2017_JUNE_01': {
         's13': ('11', '(a)', '(b)'), 's20': ('14', '(a)', '(b)'), 's21': ('14', '(a)', '(b)'),
     },
+    'EDX_8PH0_2017_JUNE_02': {'s14': ('14', '(b)(ii)', '(b)(iii)', '(b)(iv)')},
     'EDX_8PH0_2020_OCTOBER_02': {'s21': ('17', '(c)(ii)')},
     'EDX_8PH0_2022_JUNE_01': {'s18': ('17', '(b)(iii)')},
+    'EDX_9PH0_2017_JUNE_02': {'s17': ('19', '(b)(i)', '(b)(ii)', '(b)(iii)')},
+    'EDX_9PH0_2018_JUNE_01': {'s24': ('18', '(b)(ii)', '(b)(iii)', '(b)(iv)')},
     'EDX_9PH0_2021_OCTOBER_02': {'s16': ('19', '(a)(i)', '(a)(ii)'), 's20': ('20', '(a)(i)', '(a)(ii)')},
+    'EDX_9PH0_2024_JUNE_02': {
+        's2': ('12', '(a)(i)', '(a)(ii)', '(b)'), 's4': ('14', '(a)', '(b)', '(c)', '(d)'),
+    },
     'EDX_9PH0_2025_JUNE_01': {'s11': ('15', '(a)', '(b)')},
     'EDX_9PH0_2025_JUNE_03': {'s27': ('12', '(a)(i)', '(a)(ii)'), 's29': ('12', '(b)(i)', '(b)(ii)')},
 }
+# A compact range or short heading was absorbed by the preceding question.
+# Each replacement keeps the existing ID for the preceding section and gives
+# the recovered section its own ID. Q13(b) is mislabelled 13aiii in the report.
+PHYSICS_LAYOUT_FIXES = {
+    'EDX_8PH0_2023_JUNE_01': (
+        (('s9', 'Q12b'), ('s9a', 'Question 13(a)(i)', 13, '13ai'),
+         ('s9b', 'Question 13(a)(ii)', 13, '13aii'), ('s9c', 'Question 13(b)', 14, '13aiii')),
+    ),
+    'EDX_9PH0_2017_JUNE_01': (
+        (('s2', 'Question 11 (b)'), ('s2a', 'Question 12(a) and (b)', 9, 'Question 12 (a–b)')),
+        (('s16', 'Question 17 (a)'), ('s16a', 'Question 17(b) and (c)', 28, 'Question 17 (b–c)')),
+    ),
+    'EDX_9PH0_2022_JUNE_02': (
+        (('s7', 'Question 15'), ('s7a', 'Question 16(a) and (b)', 24, 'Question 16 (a-b)')),
+        (('s11', 'Question 17 (b)(ii)'), ('s11a', 'Question 18(a)(i) and (ii)', 36, 'Question 18 (a)(i-ii)')),
+        (('s16', 'Question 20 (b)'), ('s16a', 'Question 20(c)(i) and (ii)', 57, 'Question 20 (c)(i-ii)')),
+    ),
+    'EDX_9PH0_2022_JUNE_03': ((('s22', 'Question 11 (b)(i)'),),),
+    'EDX_9PH0_2023_JUNE_01': (
+        (('s11', 'Question 15 (a)(i)'), ('s11a', 'Question 15(a)(ii) and (iii)', 39, 'Question 15 (a)(ii-iii)')),
+        (('s19', 'Question 17 (a)'), ('s19a', 'Question 17(b)(i) and (ii)', 72, 'Question 17 (b)(i-ii)')),
+    ),
+}
+
+
 MATHS_SECTION_FIXES = {
     'EDX_8MA0_2019_JUNE_01': {
         'q': '7', 'page': 6, 'prefix': '(a) There were many well drawn sketches',
@@ -289,6 +320,67 @@ def repair_physics(extract, repo, pdf_dir, output, paper_id, fixes):
     write_json(output / path, report)
 
 
+def repair_physics_layout(extract, repo, pdf_dir, output, paper_id, fixes):
+    path, report, pdf = verified_existing_source(repo, pdf_dir, 'physics', paper_id)
+    pages = extract.read_layout(pdf)
+    for _, *new_sections in fixes:
+        for _, normalized, page, printed in new_sections:
+            matches = [line for line in pages[page - 1]['lines'] if line['text'] == printed]
+            if len(matches) != 1:
+                raise ValueError(f'{paper_id}: missing unique printed heading {printed} on page {page}')
+            matches[0].update(text=normalized, bold=True, math=False)
+    if paper_id == 'EDX_9PH0_2022_JUNE_03':
+        # Separate (b)(ii) and (iii) subheadings already follow this range title.
+        lines = pages[45]['lines']
+        pages[45]['lines'] = [line for line in lines if line['text'] != 'Question 11 (b)(ii-iii)']
+    parsed = extract.split_report(pages)['sections']
+    replacements = {}
+    for existing, *new_sections in fixes:
+        replacement = []
+        for section_id, heading, *source in (existing, *new_sections):
+            matches = [section for section in parsed if section['heading'] == heading]
+            if len(matches) != 1:
+                raise ValueError(f'{paper_id}: corrected heading {heading} does not have a unique section')
+            section = matches[0]
+            section['id'] = section_id
+            if source:
+                page, printed = source
+                if section['pages'][0] < page or section['pages'][0] > page + 1:
+                    raise ValueError(f'{paper_id}: unexpected start page for {printed}')
+                section['pages'] = sorted({page, *section['pages']})
+                section['source_heading'] = printed
+            if paper_id == 'EDX_8PH0_2023_JUNE_01' and section_id in ('s9b', 's9c'):
+                for paragraph in section['paras']:
+                    if paragraph['t'].startswith(('This candidate has', 'This second candidate has')):
+                        paragraph['k'] = 'ex'
+                if section_id == 's9c':
+                    # Its example is above Q14 on page 15. It shares the position
+                    # and width of other response images and is missed as a logo.
+                    section['pages'].append(15)
+                    section['figures'].append({'page': 15, 'count': 1})
+            replacement.append(section)
+        replacements[existing[0]] = replacement
+    extract.PAGE_WIDTHS.clear()
+    extract.PAGE_WIDTHS.update({page['number']: page['width'] for page in pages})
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        extract.REPO = root
+        extract.crop_maths({'sections': [section for group in replacements.values() for section in group]},
+                           pdf, 'physics', paper_id)
+        for crop in root.glob('data/reports/physics/img/*.webp'):
+            target = output / crop.relative_to(root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(crop, target)
+    extract.REPO = output
+    recovered_ids = {section['id'] for group in replacements.values() for section in group} - replacements.keys()
+    report['sections'] = [entry for section in report['sections'] if section['id'] not in recovered_ids
+                          for entry in replacements.get(section['id'], [section])]
+    pack = json.loads((repo / 'data/packs/physics' / f'{paper_id}.json').read_text())
+    validate_targets(extract, paper_id, report, pack['questions'])
+    write_json(output / path, report)
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pdf_dir', type=Path, help='directory of original PDFs named <paper_id>.pdf')
@@ -306,6 +398,7 @@ def main():
     if args.existing_fixes:
         selected.extend(MATHS_SECTION_FIXES)
         selected.extend(PHYSICS_TARGET_FIXES)
+        selected.extend(PHYSICS_LAYOUT_FIXES)
     for paper_id in args.paper or selected:
         if paper_id not in selected:
             parser.error(f'no enabled correction for {paper_id}')
@@ -314,6 +407,8 @@ def main():
             build_report(extract, repo, args.pdf_dir, output, paper_id)
         elif paper_id in MATHS_SECTION_FIXES:
             repair_maths(extract, repo, args.pdf_dir, output, paper_id, MATHS_SECTION_FIXES[paper_id])
+        elif paper_id in PHYSICS_LAYOUT_FIXES:
+            repair_physics_layout(extract, repo, args.pdf_dir, output, paper_id, PHYSICS_LAYOUT_FIXES[paper_id])
         else:
             repair_physics(extract, repo, args.pdf_dir, output, paper_id, PHYSICS_TARGET_FIXES[paper_id])
 

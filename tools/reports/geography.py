@@ -85,6 +85,45 @@ CANDIDATE_PAGES = {
     },
 }
 
+# Printed question types and their part numbers are stable across these six
+# source reports. The part's mark tariff distinguishes the two kinds of .4.
+TYPE_HEADINGS = (
+    (re.compile(r'^4[ -]mark AO1 questions$'), 1, {4}),
+    (re.compile(r'^6[ -]mark AO3 (?:skills )?questions$'), 2, {6}),
+    (re.compile(r'^6-? & 9[ -]mark AO1/AO2 questions with stimulus$'), 3, {6, 9}),
+    (re.compile(r'^9[ -]mark AO1/AO2 questions(?: \(no stimulus\))?$'), 4, {9}),
+    (re.compile(r'^20[ -]mark questions$'), None, {20}),
+)
+SYNOPTIC_PARTS = {
+    (2023, '2'): {'1.4'},
+    (2024, '1'): {'5.4', '6.4'},
+    (2025, '2'): {'3.5', '4.5', '5.5'},
+}
+# Verbatim paragraph fragments checked against the printed paper. These include
+# cross-page paragraphs and named parts in mixed paragraphs that cannot be
+# handled safely by the general numbered-reference rule.
+ADDITIONAL_PASSAGES = {
+    (2023, '1'): [
+        ('02.2 / 03.2 / 04.2', (8,),
+         'Students needed to evaluate the usefulness of the standard deviation', 'as well as its potential limitations.'),
+    ],
+    (2023, '2'): [
+        ('01.2', (5,), 'Some had difficulty with Q1.2.', 'without the need to comment on every aspect of the data shown'),
+        ('03.1', (5, 6), 'Q.3.1 required students to outline', 'not create a longer more discursive and wider ranging response.'),
+    ],
+    (2024, '1'): [
+        ('05.3 / 06.3', (3,), 'Q5.3 and Q6.3 were particularly effectively attempted.',
+         'been provided in helping to answer the question.'),
+    ],
+    (2024, '2'): [
+        ('04.1', (4,), 'In the options, 4.1 also proved more difficult', 'the same as a carbon footprint.'),
+    ],
+    (2025, '2'): [
+        ('03.3 / 04.3 / 05.3', (4,), 'Students linked the resources',
+         'rather than describing the information presented.'),
+    ],
+}
+
 FOOTER = re.compile(r'^(?:©|\d+ of \d+$|REPORT ON THE (?:EXAM|EXAMINATION)|AQA Education\b)', re.I)
 
 
@@ -140,7 +179,7 @@ def add_paragraph(block, text, page_numbers, kind='p'):
 
 def finish(sections, general, summary=None):
     result = {'sections': [{**section, 'id': f's{number}'} for number, section in enumerate(
-        (section for section in sections if section['paras'] or section['figures']), 1)]}
+        (section for section in sections if section['pages']), 1)]}
     for name, item in [('general', general), ('summary', summary)]:
         if item and item['paras']:
             result[name] = {key: item[key] for key in ('pages', 'paras')}
@@ -282,7 +321,44 @@ def candidate_image(page):
     return any(fitz.Rect(image['bbox']).get_area() > 18_000 for image in page.get_image_info())
 
 
-def modern_report(document, year, component):
+def choice_type_sections(document, year, component, units):
+    """Link assessment-objective feedback to only the matching question type."""
+    for page in document:
+        if page.number < 2:
+            continue
+        for line in lines_on(page):
+            if line.size < 15 or line.x > 75:
+                continue
+            matched = next(((part, marks) for heading, part, marks in TYPE_HEADINGS if heading.fullmatch(line.text)), None)
+            if matched:
+                part, marks = matched
+                labels = [unit['part_label'] for unit in units if unit['marks'] in marks
+                          and (part is None or unit['part_label'].endswith(f'.{part}'))]
+            elif line.text.startswith('Synoptic question'):
+                applicable = SYNOPTIC_PARTS.get((year, component), set())
+                labels = [unit['part_label'] for unit in units if unit['part_label'] in applicable]
+            else:
+                continue
+            if not labels:
+                continue
+            section = section_data(line.text, [{'q': label.split('.')[0], 'part': label} for label in labels])
+            section['pages'] = [line.page]
+            section['feedback_scope'] = 'question_type'
+            yield section
+
+
+def additional_passages(document, year, component):
+    for label, pages, start, end in ADDITIONAL_PASSAGES.get((year, component), []):
+        text = ' '.join(line.text for page in pages for line in sorted(lines_on(document[page - 1]), key=lambda line: (line.y, line.x)))
+        match = re.search(re.escape(start) + r'.*?' + re.escape(end), text)
+        if not match:
+            raise ValueError(f'{year} Paper {component}: missing verified paragraph for {label}')
+        section = section_data(label, answer_targets(label))
+        add_paragraph(section, match[0], pages)
+        yield section
+
+
+def modern_report(document, year, component, units):
     """Use explicit printed references in reports arranged by assessment objective.
 
     Exact prose stays with its sole named part; group prose requires an explicit
@@ -328,10 +404,12 @@ def modern_report(document, year, component):
         section['pages'] = list(pages)
         section['figures'] = [{'page': page, 'count': 1} for page in pages]
         sections.append(section)
+    sections.extend(additional_passages(document, year, component))
+    sections.extend(choice_type_sections(document, year, component, units))
     return finish(sections, general)
 
 
-def verify_report(path, source, paper):
+def verify_report(path, source, paper, units):
     data = path.read_bytes()
     sha256 = hashlib.sha256(data).hexdigest()
     if sha256 != source['sha256'] or hashlib.sha1(data).hexdigest() != source['publisher_sha1']:
@@ -345,7 +423,7 @@ def verify_report(path, source, paper):
             if not re.search(expected, cover, re.I):
                 raise ValueError(f'{path.name}: cover does not identify {paper["paper_id"]}: {expected}')
         is_modern = paper['qualification_code'] == '7037' and paper['year'] >= 2023
-        report = modern_report(document, paper['year'], paper['assessment_paper']) if is_modern else legacy_report(document, legacy_options=paper['year'] == 2020)
+        report = modern_report(document, paper['year'], paper['assessment_paper'], units) if is_modern else legacy_report(document, legacy_options=paper['year'] == 2020)
         return {'format': FORMAT, 'subject_id': SUBJECT_ID, 'paper_id': paper['paper_id'],
                 'source_url': source['url'], 'source_sha256': sha256, 'source_pages': len(document),
                 'extracted_on': date.today().isoformat(), 'review_status': 'unreviewed',
@@ -369,7 +447,7 @@ def main():
             pack = json.loads((REPO / 'data/packs/geography' / f'{paper_id}.json').read_text())
             if pack['papers'][0]['examiner_report_url'] != source['url']:
                 raise ValueError(f'{paper_id}: active pack report URL differs from publisher inventory')
-            report = verify_report(args.pdf_dir / source['file_name'], source, paper)
+            report = verify_report(args.pdf_dir / source['file_name'], source, paper, pack['questions'])
             question_numbers = {question['question_number'] for question in pack['questions']}
             printed_parts = {question['part_label'] for question in pack['questions']}
             printed_parts.update(item['question_number'] for item in pack['papers'][0].get('excluded_questions', []))

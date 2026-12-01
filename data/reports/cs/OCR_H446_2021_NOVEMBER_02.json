@@ -1,10 +1,12 @@
 {
   "format": "examiner-report-text-v1",
   "paper_id": "OCR_H446_2021_NOVEMBER_02",
+  "subject_id": "OCR_ALEVEL_CS_H446",
+  "coverage_status": "integrated",
   "source_url": "https://www.ocr.org.uk/Images/670980-examiners-report.pdf",
   "source_sha256": "681009e7c5bfb2bdb528884082697a9d51fde046603238816604b73acef4ad51",
   "source_pages": 7,
-  "extracted_on": "2026-11-22",
+  "extracted_on": "2026-12-01",
   "review_status": "model_reviewed",
   "general": {
     "pages": [
@@ -106,7 +108,90 @@
       }
     ]
   },
-  "sections": [],
-  "subject_id": "OCR_ALEVEL_CS_H446",
-  "coverage_status": "general_only"
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Question 2 (a) (i)",
+      "pages": [
+        4
+      ],
+      "targets": [
+        {
+          "q": "2",
+          "part": "(a)(i)"
+        }
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Many candidates did not appreciate the midpoint of a binary search is calculated using integer division by 2."
+        }
+      ],
+      "figures": []
+    },
+    {
+      "id": "s2",
+      "heading": "Question 2 (a) (ii)",
+      "pages": [
+        4
+      ],
+      "targets": [
+        {
+          "q": "2",
+          "part": "(a)(ii)"
+        }
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Many candidates were unfamiliar with the concept of a Repeat…Until post condition loop or equivalent. This is potentially because of only having experience of programming using Python."
+        }
+      ],
+      "figures": []
+    },
+    {
+      "id": "s3",
+      "heading": "Question 2 (b)",
+      "pages": [
+        4
+      ],
+      "targets": [
+        {
+          "q": "2",
+          "part": "(b)"
+        }
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "It was clear that many candidates did not understand the difference between Big O space complexity and time complexity."
+        }
+      ],
+      "figures": []
+    },
+    {
+      "id": "s4",
+      "heading": "Questions 5 and 8 · Mock-exam guidance",
+      "pages": [
+        4
+      ],
+      "targets": [
+        {
+          "q": "5",
+          "part": ""
+        },
+        {
+          "q": "8",
+          "part": ""
+        }
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "If the paper is used as a mock, it would be worthwhile following up with a review and subsequent implementation of the coding-based questions. Suitable exercises include modelling both the OOP scenario in Question 5 and the generic Nonogram problem in Question 8."
+        }
+      ],
+      "figures": []
+    }
+  ]
 }

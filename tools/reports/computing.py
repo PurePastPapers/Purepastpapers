@@ -47,6 +47,23 @@ INCOMPLETE_HEADINGS = {
 }
 TOC_QUIRKS = {('OCR_H446_2023_JUNE_01', 'Question 5 (a)'): 'Question 5 (a), (b)'}
 
+# OCR's autumn 2021 reports use prose rather than question headings. These
+# passages identify the printed task unambiguously or name its question number.
+AUTUMN_PASSAGES = {
+    'OCR_H446_2021_NOVEMBER_01': (
+        ('Question 1 (b)', '1(b)', 3, 'Misconception: Some candidates confused pipelining'),
+        ('Question 3 (e) (i)', '3(e)(i)', 3, 'Misconception: Candidates were asked to describe how a website is indexed'),
+        ('Question 6 (d)', '6(d)', 3, 'In the level of response questions'),
+        ('Question 7 (c) (ii) · OCR correction notice', '7(c)(ii)', 4, 'Because there was an error in Question 7(c)'),
+    ),
+    'OCR_H446_2021_NOVEMBER_02': (
+        ('Question 2 (a) (i)', '2(a)(i)', 4, 'Many candidates did not appreciate the midpoint of a binary search'),
+        ('Question 2 (a) (ii)', '2(a)(ii)', 4, 'Many candidates were unfamiliar with the concept of a Repeat'),
+        ('Question 2 (b)', '2(b)', 4, 'It was clear that many candidates did not understand the difference between Big O'),
+        ('Questions 5 and 8 · Mock-exam guidance', '5, 8', 4, 'If the paper is used as a mock'),
+    ),
+}
+
 
 @dataclass
 class Line:
@@ -205,6 +222,18 @@ def validate_targets(paper_id, sections, pack):
             if not any(q == n and (not part or not unit or unit.startswith(part) or part.startswith(unit))
                        for n, unit in candidates):
                 raise ValueError(f'{paper_id}: heading {section["heading"]} has no printed unit for {q}{part}')
+
+
+def autumn_sections(paper_id, general):
+    sections = []
+    for heading, labels, page, prefix in AUTUMN_PASSAGES.get(paper_id, ()):
+        matches = [paragraph for paragraph in general['paras'] if paragraph['t'].startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError(f'{paper_id}: missing verified passage for {heading}')
+        sections.append({'id': f's{len(sections) + 1}', 'heading': heading, 'pages': [page],
+                         'targets': question_targets(paper_id, f'Question {labels}'),
+                         'paras': [matches[0]], 'figures': []})
+    return sections
 
 
 def section_targets(paper_id, letter, pack):
@@ -385,6 +414,7 @@ def extract(paper, pack, pdf, extracted_on, image_dir, review_status):
     if not sections and paper['series'] != 'November':
         raise ValueError(f'{paper_id}: unexpected general-only report')
     sections = scope_grouped_exemplar(regroup_acid(sections, paper_id), paper_id)
+    sections.extend(autumn_sections(paper_id, general))
     for section in sections:
         if not section['paras']:
             raise ValueError(f'{paper_id}: {section["heading"]} has no commentary')

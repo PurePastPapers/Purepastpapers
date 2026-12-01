@@ -46,7 +46,7 @@ export async function loadReport(paper) {
       if (index.failed) throw new Error('The examiner report catalogue could not load');
       const entry = index.papers?.[id];
       if (!entry) return null;
-      if (!/^[a-z]+\/[A-Z0-9_]+\.json$/.test(entry.file)) throw new Error('Invalid examiner report path');
+      if (!/^[a-z][a-z0-9]*\/[A-Z0-9_]+\.json$/.test(entry.file)) throw new Error('Invalid examiner report path');
       const report = await getJson(`data/reports/${entry.file}`);
       if (report.format !== 'examiner-report-text-v1' || report.paper_id !== id ||
           report.subject_id !== paper.subject_id || report.source_url !== reportSourceUrl(paper) ||
@@ -68,6 +68,11 @@ export async function loadReport(paper) {
 
 export const hasExaminerReport = (paper) => Boolean(reportSourceUrl(paper));
 
+export function reportLabel(paper, report) {
+  const kind = report?.source_kind || indexed?.papers?.[paper?.paper_id]?.source_kind;
+  return kind === 'sample_commentary' ? 'Sample-answer commentary' : 'Examiner’s report';
+}
+
 /**
  * Placeholder for a question's (or a linked group's) report comments.
  * view: 'question' when the question is showing (adds a "contains answers" note),
@@ -79,10 +84,11 @@ export function reportPanel({ key, units, paper, view = 'question', label = '', 
   const panel = { units, paper, view, label, group };
   panels.set(key, panel);
   const ready = !lazy && (verifiedReport || resolved.has(paper.paper_id));
-  return html`<section class="erpanel" data-er-panel="${key}" ${ready ? html`data-er-bound="true"` : ''} aria-label="Examiner’s report${label ? ` for ${label}` : ''}" tabindex="-1">
+  const title = reportLabel(paper, verifiedReport);
+  return html`<section class="erpanel" data-er-panel="${key}" ${ready ? html`data-er-bound="true"` : ''} aria-label="${title}${label ? ` for ${label}` : ''}" tabindex="-1">
     <header class="erpanel__head">
-      <span class="erpanel__title">${icon('book', { size: 15 })} Examiner’s report${label ? html`<span class="muted"> · ${label}</span>` : ''}</span>
-      ${closeAttr ? html`<button type="button" class="erpanel__close" ${closeAttr} aria-label="Close the examiner’s report">${icon('x', { size: 16 })}</button>` : ''}
+      <span class="erpanel__title">${icon('book', { size: 15 })} ${title}${label ? html`<span class="muted"> · ${label}</span>` : ''}</span>
+      ${closeAttr ? html`<button type="button" class="erpanel__close" ${closeAttr} aria-label="Close the ${title.toLowerCase()}">${icon('x', { size: 16 })}</button>` : ''}
     </header>
     ${view === 'question' ? html`<p class="erpanel__warn small">${icon('info', { size: 13 })} Examiners discuss the answers here. Try the question first.</p>` : ''}
     <div class="erpanel__body" data-er-body aria-live="polite">${ready ? render(panel, verifiedReport || resolved.get(paper.paper_id)) : html`<p class="small muted">Loading the examiners’ comments…</p>`}</div>
@@ -96,7 +102,7 @@ export function reportQuestionLabel(question) {
 }
 const partName = (part) => part.part_label || `Question ${part.question_number}`;
 
-const SAFE_IMG = /^[a-z]+\/img\/[A-Za-z0-9_]+\.webp$/;
+const SAFE_IMG = /^[a-z][a-z0-9]*\/img\/[A-Za-z0-9_]+\.webp$/;
 
 /** Crops of the printed report, used where equations would not survive as text. Tap or
  *  "Enlarge" opens them in the site's zoom viewer (js/ui/zoom.js), which phones need. */
@@ -126,6 +132,13 @@ function paragraphs(paras) {
   return out;
 }
 
+function sourceForSection(report, section) {
+  if (section?.source_url && section.source_url !== report.source_url) {
+    return report.sources?.find((source) => source.source_url === section.source_url)?.source_url;
+  }
+  return report.source_url;
+}
+
 function sectionBlock(section, report, { relation = 'own' } = {}) {
   const paras = section.paras || [];
   const unique = (kind) => [...new Map(paras.filter((para) => para.k === kind).map((para) => [para.t, para])).values()];
@@ -134,9 +147,11 @@ function sectionBlock(section, report, { relation = 'own' } = {}) {
   const figures = section.figures || [];
   const pagesFor = (type) => [...new Set(figures.filter((figure) => (figure.kind || 'candidate_response') === type)
     .flatMap((figure) => figure.pages || [figure.page]))];
-  const links = (pages) => pages.map((page, i) => html`${i ? ' · ' : ''}<a href="${pageLink(report.source_url, page)}" target="_blank" rel="noopener">Page ${page}</a>`);
+  const source = sourceForSection(report, section);
+  const links = (pages) => source ? pages.map((page, i) => html`${i ? ' · ' : ''}<a href="${pageLink(source, page)}" target="_blank" rel="noopener">Page ${page}</a>`) : [];
   const figurePages = pagesFor('candidate_response');
   const responseLinks = links(figurePages.length ? figurePages : section.pages?.slice(0, 1) || []);
+  const responseLabel = report.source_kind === 'sample_commentary' ? 'Example responses' : 'Candidate responses';
   const diagramLinks = links(pagesFor('examiner_diagram'));
   const sectionNames = [...new Set((section.targets || []).map((target) => target.section).filter(Boolean))];
   const sectionScope = sectionNames.length === 1 ? `Section ${sectionNames[0]}` : `Sections ${sectionNames.join(' and ')}`;
@@ -144,48 +159,59 @@ function sectionBlock(section, report, { relation = 'own' } = {}) {
     : relation === 'section' ? `On ${sectionScope} as a whole` : '';
   const shared = section.targets?.length > 1;
   const page = section.pages?.[0];
-  const pageOnly = !paras.length && !section.img?.length && !figures.length && page;
+  const pageOnly = !paras.length && !section.img?.length && page;
   const exemplars = (section.exemplar_links || []).map((entry) => ({...entry, url: pageLink(entry.source_url, entry.page)})).filter((entry) => entry.url);
   return html`<article class="er-sec">
     <p class="er-sec__head">${section.heading}${badge ? html`<span class="er-sec__badge">${badge}</span>` : ''}${shared ? html`<span class="er-sec__badge">Shared feedback</span>` : ''}</p>
     ${section.img?.length
       ? crops(section.img, paras.filter((para) => para.k !== 'tip' && para.k !== 'ex').map((para) => para.t).join(' '), `Examiner’s report · ${section.heading}`)
       : paragraphs(paras.filter((para) => para.k !== 'tip' && para.k !== 'ex'))}
-    ${pageOnly ? html`<p class="small"><a href="${pageLink(report.source_url, pageOnly)}" target="_blank" rel="noopener">Read on page ${pageOnly} of the official report</a></p>` : ''}
+    ${pageOnly && source ? html`<p class="small">Read in the official ${reportLabel(null, report).toLowerCase()} · ${links(section.pages)}</p>` : ''}
     ${tips.map((tip) => tip.img?.length
       ? html`<div class="er-tip"><strong>Examiner tips</strong>${crops(tip.img, tip.t)}</div>`
       : html`<p class="er-tip"><strong>Examiner tip</strong> ${tip.t}</p>`)}
     ${examples.length
       ? html`<details class="er-ex"><summary>Comments on example responses</summary>
           <ul>${examples.map((example) => html`<li>${example.img?.length ? crops(example.img, example.t) : example.t}</li>`)}</ul>
-          ${responseLinks.length ? html`<p class="small muted">Candidate responses in the official PDF · ${responseLinks}</p>` : ''}
+          ${responseLinks.length ? html`<p class="small muted">${responseLabel} in the official PDF · ${responseLinks}</p>` : ''}
         </details>`
-      : figurePages.length ? html`<p class="small er-sec__fig">${icon('file', { size: 13 })} Candidate responses in the official PDF · ${responseLinks}</p>` : ''}
+      : figurePages.length ? html`<p class="small er-sec__fig">${icon('file', { size: 13 })} ${responseLabel} in the official PDF · ${responseLinks}</p>` : ''}
     ${diagramLinks.length ? html`<p class="small er-sec__fig">Examiner diagram in the official PDF · ${diagramLinks}</p>` : ''}
     ${exemplars.length ? html`<p class="small muted">Sample-answer commentary · ${exemplars.map((entry, i) => html`${i ? ' · ' : ''}<a href="${entry.url}" target="_blank" rel="noopener">Page ${entry.page}</a>`)}</p>` : ''}
-    ${page && !pageOnly && relation === 'section' ? html`<p class="small"><a href="${pageLink(report.source_url, page)}" target="_blank" rel="noopener">Open section feedback on page ${page}</a></p>` : ''}
+    ${page && source && !pageOnly && relation === 'section' ? html`<p class="small"><a href="${pageLink(source, page)}" target="_blank" rel="noopener">Open section feedback on page ${page}</a></p>` : ''}
   </article>`;
 }
 
-function sourceLine(report, paper, page) {
-  const link = pageLink(report?.source_url || reportSourceUrl(paper), page);
-  const who = paper.board ? `${paper.board === 'Edexcel' ? 'Pearson Edexcel' : paper.board} examiner’s report` : 'examiner’s report';
-  return html`<p class="erpanel__src small muted">From the official ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${report && report.coverage_status !== 'unreadable' && report.coverage_status !== 'pdf_only' ? ', reproduced as printed' : ''}.
+function sourceLine(report, paper, section) {
+  const page = section?.pages?.[0];
+  const link = pageLink(report ? sourceForSection(report, section) : reportSourceUrl(paper), page);
+  const board = paper.board === 'Edexcel' ? 'Pearson Edexcel' : paper.board;
+  const label = report?.source_kind === 'qualification_summary' ? 'qualification-wide examiner summary' : reportLabel(paper, report).toLowerCase();
+  const who = [board, label].filter(Boolean).join(' ');
+  const reproduced = report && !['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
+  return html`<p class="erpanel__src small muted">From the official ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
     ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : 'Open the full report'} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
 }
 
 function noComment(report, paper) {
-  const general = report?.general?.paras?.length ? html`<details class="er-general"><summary>The examiners’ general comments on this paper</summary>${paragraphs(report.general.paras)}</details>` : '';
-  const message = report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
-    : ['partial', 'pdf_only', 'unreadable'].includes(report.coverage_status) ? 'Open the official report for any further feedback on this question.'
+  const overviewPage = report.general?.pages?.[0];
+  const overviewUrl = report.coverage_status === 'page_only' && overviewPage
+    ? pageLink(sourceForSection(report, report.general), overviewPage) : null;
+  const general = report.general?.paras?.length ? html`<details class="er-general"><summary>The examiners’ general comments on this paper</summary>${paragraphs(report.general.paras)}</details>`
+    : overviewUrl ? html`<p class="small"><a href="${overviewUrl}" target="_blank" rel="noopener">General feedback on this paper · Page ${overviewPage}</a></p>` : '';
+  const paperOnly = ['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
+  const message = report.source_kind === 'qualification_summary' ? 'The board published a summary for the whole qualification.'
+    : report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
+    : report.coverage_status === 'pdf_only' ? 'The report is available as a full PDF.'
+    : paperOnly || report.coverage_status === 'partial' ? 'Open the official PDF for any further feedback on this question.'
     : 'The examiners didn’t comment on this question in their report.';
-  return html`<p>${message}</p>${general}${sourceLine(report, paper, report.general?.pages?.[0])}`;
+  return html`<p>${message}</p>${general}${sourceLine(report, paper, paperOnly ? null : report.general)}`;
 }
 
 function render(panel, report) {
   const { units, paper, group } = panel;
   if (!report) {
-    return html`<p>This report hasn’t been split into questions on the site yet.</p>${sourceLine(null, paper)}`;
+    return html`<p>The report is available as a full PDF.</p>${sourceLine(null, paper)}`;
   }
   if (group) {
     const { whole, sectionWide, perPart } = groupSections(units, report);
@@ -205,8 +231,7 @@ function render(panel, report) {
       }
     }
     const partSections = [...perPart.values()].flatMap((entry) => entry.matches.map((match) => match.section));
-    const firstPage = [...partSections, ...whole, ...sectionWide][0]?.pages?.[0];
-    return html`${blocks}${sourceLine(report, paper, firstPage)}`;
+    return html`${blocks}${sourceLine(report, paper, [...partSections, ...whole, ...sectionWide][0])}`;
   }
   const [unit] = units;
   const { scope, matches, parts } = sectionsFor(unit, report);
@@ -216,7 +241,7 @@ function render(panel, report) {
   const sourceMatch = matches.find((match) => match.relation === 'own') || matches.find((match) => match.relation !== 'section') || matches[0];
   return html`${note ? html`<p class="small muted">${note}</p>` : ''}
     ${matches.map((match) => sectionBlock(match.section, report, { relation: !parts.length && match.relation === 'whole' ? 'own' : match.relation }))}
-    ${sourceLine(report, paper, sourceMatch?.section.pages?.[0])}`;
+    ${sourceLine(report, paper, sourceMatch?.section)}`;
 }
 
 async function hydrate(element) {
@@ -267,7 +292,7 @@ export function revealPanel(root, key) {
 export function reportFold({ key, units, paper, group = false }) {
   if (!hasExaminerReport(paper)) return '';
   return html`<details class="erfold" data-er-fold="${key}">
-    <summary>${icon('book', { size: 15 })} Examiner’s report${group ? ` for all ${units.length} parts` : ''}</summary>
+    <summary>${icon('book', { size: 15 })} ${reportLabel(paper)}${group ? ` for all ${units.length} parts` : ''}</summary>
     ${reportPanel({ key: `fold:${key}`, units, paper, view: 'scheme', group, lazy: true })}
   </details>`;
 }

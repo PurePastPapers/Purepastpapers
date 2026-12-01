@@ -13,7 +13,7 @@ import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiM
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf } from '../../engine/paper-identity.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
-import { loadReportIndex, reportFold, reportSourceUrl } from '../../data/examiner-reports.js';
+import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
 import { ANSWER_MIN, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -110,7 +110,7 @@ export async function mount(element, context) {
   };
 
   const paperReport = reportSourceUrl(paper);
-  const paperReportLink = () => paperReport ? html`<a class="btn" href="${paperReport}" target="_blank" rel="noopener">${icon('book')} Official examiner’s report (PDF)</a>` : '';
+  const paperReportLink = () => paperReport ? html`<a class="btn" href="${paperReport}" target="_blank" rel="noopener">${icon('book')} Official ${reportLabel(paper).toLowerCase()} (PDF)</a>` : '';
 
   function markingReport(question) {
     const item = items[itemIndexOf.get(question.question_id)];

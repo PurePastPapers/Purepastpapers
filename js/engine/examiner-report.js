@@ -38,6 +38,14 @@ const isRoman = (token) => ROMAN.test(token.slice(1, -1));
  */
 export function unitParts(question) {
   const original = question?.provenance?.original_parts;
+  const printed = normPart(question?.part_label);
+  const tariff = Array.isArray(original) && original.length === 1 ? normPart(original[0]) : '';
+  // Some visually reviewed science cards correct an extracted tariff label without
+  // changing the underlying source identity. Match those cards by their printed label.
+  if (question?.provenance?.context_reviewed && printed && tariff && printed !== tariff &&
+      !printed.startsWith(tariff + '(') && !tariff.startsWith(printed + '(')) {
+    return [printed];
+  }
   let raw = Array.isArray(original) && original.some((part) => normPart(part)) ? original.map(String)
     : question?.part_label ? String(question.part_label).split(/\s*(?:–|—|\+|,)\s*/) : [];
   raw = raw.map((part) => part.trim()).filter(Boolean);

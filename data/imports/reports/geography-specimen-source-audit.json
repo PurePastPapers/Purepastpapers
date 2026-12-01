@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-01",
+  "papers": {
+    "AQA_7036_SAMPLE_01": {
+      "status": "not_found",
+      "search_url": "https://www.aqa.org.uk/subjects/geography/as-level/geography-7036/assessment-resources",
+      "archive_attempts": ["https://filestore.aqa.org.uk/resources/geography/AQA-70361-EX.PDF"],
+      "reason": "A search of AQA's public specimen resources found no matching AS Paper 1 answers and commentary. The candidate legacy endpoint could not be accessed."
+    },
+    "AQA_7036_SAMPLE_02": {
+      "status": "unverified",
+      "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70362-EX.PDF",
+      "source_pages": 22,
+      "source_kind": "sample_commentary",
+      "archive_publication_observed": true,
+      "reason": "Indexed publisher PDF is marked 7036/2 Sample Set 1 and includes the same studied-place, historical map and factory closure questions shown in Practice. Direct requests for the publisher PDF and modern URL failed during this audit, leaving its current student access and the source checksum unverified."
+    },
+    "AQA_7037_SAMPLE_01": {
+      "status": "unverified",
+      "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70371-EX-HAZARDS.PDF",
+      "source_pages": 10,
+      "source_kind": "sample_commentary",
+      "archive_publication_observed": true,
+      "reason": "Indexed publisher commentary is labelled 7037 Paper 1 Hazards Q05.8. The Park Model prompt resembles Practice part 5.5, and the numbering needs independent resolution against the original booklet. Direct retrieval of the publisher PDF also failed."
+    },
+    "AQA_7037_SAMPLE_02": {
+      "status": "unverified",
+      "source_url": "https://filestore.aqa.org.uk/resources/geography/AQA-70372-EX-S1-2.PDF",
+      "source_pages": 26,
+      "source_kind": "sample_commentary",
+      "archive_publication_observed": true,
+      "reason": "Indexed publisher PDF is marked 7037 Paper 2 Sample Set 1 and its Antarctica question 1.4 matches the Practice prompt. Direct requests for the publisher PDF and modern URL failed during this audit, leaving its current student access and the source checksum unverified."
+    }
+  }
+}
