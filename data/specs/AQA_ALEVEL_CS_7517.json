@@ -1,0 +1,3942 @@
+{
+  "subject_id": "AQA_ALEVEL_CS_7517",
+  "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf",
+  "source_sha256": "9d5c9066ab090bb66a43e61e9637c2b51b29b15b69e95f430c15a86352f92dd2",
+  "spec_version": "1.6 (31 July 2023)",
+  "sections": [
+    {
+      "id": "AQA_CS_SEC_4.1",
+      "code": "4.1",
+      "title": "Fundamentals of programming",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.1.1",
+          "code": "4.1.1",
+          "kind": "topic",
+          "title": "Programming",
+          "points": [
+            {
+              "id": "AQA_CS_4.1.1.1",
+              "code": "4.1.1.1",
+              "title": "Data types",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.1",
+                "code": "4.1.1.1",
+                "source_pages": [
+                  41
+                ],
+                "printed_pages": [
+                  41
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.2",
+              "code": "4.1.1.2",
+              "title": "Programming concepts",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.2",
+                "code": "4.1.1.2",
+                "source_pages": [
+                  42
+                ],
+                "printed_pages": [
+                  42
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.3",
+              "code": "4.1.1.3",
+              "title": "Arithmetic operations in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.3",
+                "code": "4.1.1.3",
+                "source_pages": [
+                  42
+                ],
+                "printed_pages": [
+                  42
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.4",
+              "code": "4.1.1.4",
+              "title": "Relational operations in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.4",
+                "code": "4.1.1.4",
+                "source_pages": [
+                  43
+                ],
+                "printed_pages": [
+                  43
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.5",
+              "code": "4.1.1.5",
+              "title": "Boolean operations in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.5",
+                "code": "4.1.1.5",
+                "source_pages": [
+                  43
+                ],
+                "printed_pages": [
+                  43
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.6",
+              "code": "4.1.1.6",
+              "title": "Constants and variables in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.6",
+                "code": "4.1.1.6",
+                "source_pages": [
+                  43
+                ],
+                "printed_pages": [
+                  43
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.7",
+              "code": "4.1.1.7",
+              "title": "String-handling operations in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.7",
+                "code": "4.1.1.7",
+                "source_pages": [
+                  43
+                ],
+                "printed_pages": [
+                  43
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.8",
+              "code": "4.1.1.8",
+              "title": "Random number generation in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.8",
+                "code": "4.1.1.8",
+                "source_pages": [
+                  44
+                ],
+                "printed_pages": [
+                  44
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.9",
+              "code": "4.1.1.9",
+              "title": "Exception handling",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.9",
+                "code": "4.1.1.9",
+                "source_pages": [
+                  44
+                ],
+                "printed_pages": [
+                  44
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.10",
+              "code": "4.1.1.10",
+              "title": "Subroutines (procedures/functions)",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.10",
+                "code": "4.1.1.10",
+                "source_pages": [
+                  44
+                ],
+                "printed_pages": [
+                  44
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.11",
+              "code": "4.1.1.11",
+              "title": "Parameters of subroutines",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.11",
+                "code": "4.1.1.11",
+                "source_pages": [
+                  44
+                ],
+                "printed_pages": [
+                  44
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.12",
+              "code": "4.1.1.12",
+              "title": "Returning a value/values from a subroutine",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.12",
+                "code": "4.1.1.12",
+                "source_pages": [
+                  44
+                ],
+                "printed_pages": [
+                  44
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.13",
+              "code": "4.1.1.13",
+              "title": "Local variables in subroutines",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.13",
+                "code": "4.1.1.13",
+                "source_pages": [
+                  45
+                ],
+                "printed_pages": [
+                  45
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.14",
+              "code": "4.1.1.14",
+              "title": "Global variables in a programming language",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.14",
+                "code": "4.1.1.14",
+                "source_pages": [
+                  45
+                ],
+                "printed_pages": [
+                  45
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.15",
+              "code": "4.1.1.15",
+              "title": "Role of stack frames in subroutine calls",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.15",
+                "code": "4.1.1.15",
+                "source_pages": [
+                  45
+                ],
+                "printed_pages": [
+                  45
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.1.16",
+              "code": "4.1.1.16",
+              "title": "Recursive techniques",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.1.16",
+                "code": "4.1.1.16",
+                "source_pages": [
+                  45
+                ],
+                "printed_pages": [
+                  45
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.1.2",
+          "code": "4.1.2",
+          "kind": "topic",
+          "title": "Programming paradigms",
+          "points": [
+            {
+              "id": "AQA_CS_4.1.2.1",
+              "code": "4.1.2.1",
+              "title": "Programming paradigms",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.2.1",
+                "code": "4.1.2.1",
+                "source_pages": [
+                  46
+                ],
+                "printed_pages": [
+                  46
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.2.2",
+              "code": "4.1.2.2",
+              "title": "Procedural-oriented programming",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.2.2",
+                "code": "4.1.2.2",
+                "source_pages": [
+                  46
+                ],
+                "printed_pages": [
+                  46
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.1.2.3",
+              "code": "4.1.2.3",
+              "title": "Object-oriented programming",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.1.2.3",
+                "code": "4.1.2.3",
+                "source_pages": [
+                  46
+                ],
+                "printed_pages": [
+                  46
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.2",
+      "code": "4.2",
+      "title": "Fundamentals of data structures",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.2.1",
+          "code": "4.2.1",
+          "kind": "topic",
+          "title": "Data structures and abstract data types",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.1.1",
+              "code": "4.2.1.1",
+              "title": "Data structures",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.1.1",
+                "code": "4.2.1.1",
+                "source_pages": [
+                  47
+                ],
+                "printed_pages": [
+                  47
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.2.1.2",
+              "code": "4.2.1.2",
+              "title": "Single- and multi-dimensional arrays (or equivalent)",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.1.2",
+                "code": "4.2.1.2",
+                "source_pages": [
+                  47
+                ],
+                "printed_pages": [
+                  47
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.2.1.3",
+              "code": "4.2.1.3",
+              "title": "Fields, records and files",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.1.3",
+                "code": "4.2.1.3",
+                "source_pages": [
+                  47
+                ],
+                "printed_pages": [
+                  47
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.2.1.4",
+              "code": "4.2.1.4",
+              "title": "Abstract data types/data structures",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.1.4",
+                "code": "4.2.1.4",
+                "source_pages": [
+                  48
+                ],
+                "printed_pages": [
+                  48
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.2",
+          "code": "4.2.2",
+          "kind": "topic",
+          "title": "Queues",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.2.1",
+              "code": "4.2.2.1",
+              "title": "Queues",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.2.1",
+                "code": "4.2.2.1",
+                "source_pages": [
+                  48
+                ],
+                "printed_pages": [
+                  48
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.3",
+          "code": "4.2.3",
+          "kind": "topic",
+          "title": "Stacks",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.3.1",
+              "code": "4.2.3.1",
+              "title": "Stacks",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.3.1",
+                "code": "4.2.3.1",
+                "source_pages": [
+                  49
+                ],
+                "printed_pages": [
+                  49
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.4",
+          "code": "4.2.4",
+          "kind": "topic",
+          "title": "Graphs",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.4.1",
+              "code": "4.2.4.1",
+              "title": "Graphs",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.4.1",
+                "code": "4.2.4.1",
+                "source_pages": [
+                  49
+                ],
+                "printed_pages": [
+                  49
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.5",
+          "code": "4.2.5",
+          "kind": "topic",
+          "title": "Trees",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.5.1",
+              "code": "4.2.5.1",
+              "title": "Trees (including binary trees)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.5.1",
+                "code": "4.2.5.1",
+                "source_pages": [
+                  49
+                ],
+                "printed_pages": [
+                  49
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.6",
+          "code": "4.2.6",
+          "kind": "topic",
+          "title": "Hash tables",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.6.1",
+              "code": "4.2.6.1",
+              "title": "Hash tables",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.6.1",
+                "code": "4.2.6.1",
+                "source_pages": [
+                  50
+                ],
+                "printed_pages": [
+                  50
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.7",
+          "code": "4.2.7",
+          "kind": "topic",
+          "title": "Dictionaries",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.7.1",
+              "code": "4.2.7.1",
+              "title": "Dictionaries",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.7.1",
+                "code": "4.2.7.1",
+                "source_pages": [
+                  50
+                ],
+                "printed_pages": [
+                  50
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.2.8",
+          "code": "4.2.8",
+          "kind": "topic",
+          "title": "Vectors",
+          "points": [
+            {
+              "id": "AQA_CS_4.2.8.1",
+              "code": "4.2.8.1",
+              "title": "Vectors",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.2.8.1",
+                "code": "4.2.8.1",
+                "source_pages": [
+                  51
+                ],
+                "printed_pages": [
+                  51
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.3",
+      "code": "4.3",
+      "title": "Fundamentals of algorithms",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.3.1",
+          "code": "4.3.1",
+          "kind": "topic",
+          "title": "Graph-traversal",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.1.1",
+              "code": "4.3.1.1",
+              "title": "Simple graph-traversal algorithms",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.1.1",
+                "code": "4.3.1.1",
+                "source_pages": [
+                  52
+                ],
+                "printed_pages": [
+                  52
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.3.2",
+          "code": "4.3.2",
+          "kind": "topic",
+          "title": "Tree-traversal",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.2.1",
+              "code": "4.3.2.1",
+              "title": "Simple tree-traversal algorithms",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.2.1",
+                "code": "4.3.2.1",
+                "source_pages": [
+                  52
+                ],
+                "printed_pages": [
+                  52
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.3.3",
+          "code": "4.3.3",
+          "kind": "topic",
+          "title": "Reverse Polish",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.3.1",
+              "code": "4.3.3.1",
+              "title": "Reverse Polish – infix transformations",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.3.1",
+                "code": "4.3.3.1",
+                "source_pages": [
+                  52
+                ],
+                "printed_pages": [
+                  52
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.3.4",
+          "code": "4.3.4",
+          "kind": "topic",
+          "title": "Searching algorithms",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.4.1",
+              "code": "4.3.4.1",
+              "title": "Linear search",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.4.1",
+                "code": "4.3.4.1",
+                "source_pages": [
+                  53
+                ],
+                "printed_pages": [
+                  53
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.3.4.2",
+              "code": "4.3.4.2",
+              "title": "Binary search",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.4.2",
+                "code": "4.3.4.2",
+                "source_pages": [
+                  53
+                ],
+                "printed_pages": [
+                  53
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.3.4.3",
+              "code": "4.3.4.3",
+              "title": "Binary tree search",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.4.3",
+                "code": "4.3.4.3",
+                "source_pages": [
+                  53
+                ],
+                "printed_pages": [
+                  53
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.3.5",
+          "code": "4.3.5",
+          "kind": "topic",
+          "title": "Sorting algorithms",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.5.1",
+              "code": "4.3.5.1",
+              "title": "Bubble sort",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.5.1",
+                "code": "4.3.5.1",
+                "source_pages": [
+                  53
+                ],
+                "printed_pages": [
+                  53
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.3.5.2",
+              "code": "4.3.5.2",
+              "title": "Merge sort",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.5.2",
+                "code": "4.3.5.2",
+                "source_pages": [
+                  53
+                ],
+                "printed_pages": [
+                  53
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.3.6",
+          "code": "4.3.6",
+          "kind": "topic",
+          "title": "Optimisation algorithms",
+          "points": [
+            {
+              "id": "AQA_CS_4.3.6.1",
+              "code": "4.3.6.1",
+              "title": "Dijkstra’s shortest path algorithm",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.3.6.1",
+                "code": "4.3.6.1",
+                "source_pages": [
+                  54
+                ],
+                "printed_pages": [
+                  54
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.4",
+      "code": "4.4",
+      "title": "Theory of computation",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.4.1",
+          "code": "4.4.1",
+          "kind": "topic",
+          "title": "Abstraction and automation",
+          "points": [
+            {
+              "id": "AQA_CS_4.4.1.1",
+              "code": "4.4.1.1",
+              "title": "Problem-solving",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.1",
+                "code": "4.4.1.1",
+                "source_pages": [
+                  54
+                ],
+                "printed_pages": [
+                  54
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.2",
+              "code": "4.4.1.2",
+              "title": "Following and writing algorithms",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.2",
+                "code": "4.4.1.2",
+                "source_pages": [
+                  54
+                ],
+                "printed_pages": [
+                  54
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.3",
+              "code": "4.4.1.3",
+              "title": "Abstraction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.3",
+                "code": "4.4.1.3",
+                "source_pages": [
+                  55
+                ],
+                "printed_pages": [
+                  55
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.4",
+              "code": "4.4.1.4",
+              "title": "Information hiding",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.4",
+                "code": "4.4.1.4",
+                "source_pages": [
+                  55
+                ],
+                "printed_pages": [
+                  55
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.5",
+              "code": "4.4.1.5",
+              "title": "Procedural abstraction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.5",
+                "code": "4.4.1.5",
+                "source_pages": [
+                  55
+                ],
+                "printed_pages": [
+                  55
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.6",
+              "code": "4.4.1.6",
+              "title": "Functional abstraction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.6",
+                "code": "4.4.1.6",
+                "source_pages": [
+                  55
+                ],
+                "printed_pages": [
+                  55
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.7",
+              "code": "4.4.1.7",
+              "title": "Data abstraction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.7",
+                "code": "4.4.1.7",
+                "source_pages": [
+                  56
+                ],
+                "printed_pages": [
+                  56
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.8",
+              "code": "4.4.1.8",
+              "title": "Problem abstraction/reduction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.8",
+                "code": "4.4.1.8",
+                "source_pages": [
+                  56
+                ],
+                "printed_pages": [
+                  56
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.9",
+              "code": "4.4.1.9",
+              "title": "Decomposition",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.9",
+                "code": "4.4.1.9",
+                "source_pages": [
+                  56
+                ],
+                "printed_pages": [
+                  56
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.10",
+              "code": "4.4.1.10",
+              "title": "Composition",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.10",
+                "code": "4.4.1.10",
+                "source_pages": [
+                  56
+                ],
+                "printed_pages": [
+                  56
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.1.11",
+              "code": "4.4.1.11",
+              "title": "Automation",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.1.11",
+                "code": "4.4.1.11",
+                "source_pages": [
+                  57
+                ],
+                "printed_pages": [
+                  57
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.4.2",
+          "code": "4.4.2",
+          "kind": "topic",
+          "title": "Regular languages",
+          "points": [
+            {
+              "id": "AQA_CS_4.4.2.1",
+              "code": "4.4.2.1",
+              "title": "Finite state machines (FSMs) with and without output",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.2.1",
+                "code": "4.4.2.1",
+                "source_pages": [
+                  57
+                ],
+                "printed_pages": [
+                  57
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.2.2",
+              "code": "4.4.2.2",
+              "title": "Maths for regular expressions",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.2.2",
+                "code": "4.4.2.2",
+                "source_pages": [
+                  58
+                ],
+                "printed_pages": [
+                  58
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.2.3",
+              "code": "4.4.2.3",
+              "title": "Regular expressions",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.2.3",
+                "code": "4.4.2.3",
+                "source_pages": [
+                  59
+                ],
+                "printed_pages": [
+                  59
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.2.4",
+              "code": "4.4.2.4",
+              "title": "Regular language",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.2.4",
+                "code": "4.4.2.4",
+                "source_pages": [
+                  60
+                ],
+                "printed_pages": [
+                  60
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.4.3",
+          "code": "4.4.3",
+          "kind": "topic",
+          "title": "Context-free languages",
+          "points": [
+            {
+              "id": "AQA_CS_4.4.3.1",
+              "code": "4.4.3.1",
+              "title": "Backus-Naur Form (BNF)/syntax diagrams",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.3.1",
+                "code": "4.4.3.1",
+                "source_pages": [
+                  60
+                ],
+                "printed_pages": [
+                  60
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.4.4",
+          "code": "4.4.4",
+          "kind": "topic",
+          "title": "Classification of algorithms",
+          "points": [
+            {
+              "id": "AQA_CS_4.4.4.1",
+              "code": "4.4.4.1",
+              "title": "Comparing algorithms",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.1",
+                "code": "4.4.4.1",
+                "source_pages": [
+                  60
+                ],
+                "printed_pages": [
+                  60
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.2",
+              "code": "4.4.4.2",
+              "title": "Maths for understanding Big-0 notation",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.2",
+                "code": "4.4.4.2",
+                "source_pages": [
+                  60
+                ],
+                "printed_pages": [
+                  60
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.3",
+              "code": "4.4.4.3",
+              "title": "Order of complexity",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.3",
+                "code": "4.4.4.3",
+                "source_pages": [
+                  61
+                ],
+                "printed_pages": [
+                  61
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.4",
+              "code": "4.4.4.4",
+              "title": "Limits of computation",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.4",
+                "code": "4.4.4.4",
+                "source_pages": [
+                  61
+                ],
+                "printed_pages": [
+                  61
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.5",
+              "code": "4.4.4.5",
+              "title": "Classification of algorithmic problems",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.5",
+                "code": "4.4.4.5",
+                "source_pages": [
+                  62
+                ],
+                "printed_pages": [
+                  62
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.6",
+              "code": "4.4.4.6",
+              "title": "Computable and non-computable problems",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.6",
+                "code": "4.4.4.6",
+                "source_pages": [
+                  62
+                ],
+                "printed_pages": [
+                  62
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.4.4.7",
+              "code": "4.4.4.7",
+              "title": "Halting problem",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.4.7",
+                "code": "4.4.4.7",
+                "source_pages": [
+                  62
+                ],
+                "printed_pages": [
+                  62
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.4.5",
+          "code": "4.4.5",
+          "kind": "topic",
+          "title": "A model of computation",
+          "points": [
+            {
+              "id": "AQA_CS_4.4.5.1",
+              "code": "4.4.5.1",
+              "title": "Turing machine",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.4.5.1",
+                "code": "4.4.5.1",
+                "source_pages": [
+                  62
+                ],
+                "printed_pages": [
+                  62
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.5",
+      "code": "4.5",
+      "title": "Fundamentals of data representation",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.5.1",
+          "code": "4.5.1",
+          "kind": "topic",
+          "title": "Number systems",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.1.1",
+              "code": "4.5.1.1",
+              "title": "Natural numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.1",
+                "code": "4.5.1.1",
+                "source_pages": [
+                  63
+                ],
+                "printed_pages": [
+                  63
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.2",
+              "code": "4.5.1.2",
+              "title": "Integer numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.2",
+                "code": "4.5.1.2",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.3",
+              "code": "4.5.1.3",
+              "title": "Rational numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.3",
+                "code": "4.5.1.3",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.4",
+              "code": "4.5.1.4",
+              "title": "Irrational numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.4",
+                "code": "4.5.1.4",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.5",
+              "code": "4.5.1.5",
+              "title": "Real numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.5",
+                "code": "4.5.1.5",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.6",
+              "code": "4.5.1.6",
+              "title": "Ordinal numbers",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.6",
+                "code": "4.5.1.6",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.1.7",
+              "code": "4.5.1.7",
+              "title": "Counting and measurement",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.1.7",
+                "code": "4.5.1.7",
+                "source_pages": [
+                  64
+                ],
+                "printed_pages": [
+                  64
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.5.2",
+          "code": "4.5.2",
+          "kind": "topic",
+          "title": "Number bases",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.2.1",
+              "code": "4.5.2.1",
+              "title": "Number base",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.2.1",
+                "code": "4.5.2.1",
+                "source_pages": [
+                  65
+                ],
+                "printed_pages": [
+                  65
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.5.3",
+          "code": "4.5.3",
+          "kind": "topic",
+          "title": "Units of information",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.3.1",
+              "code": "4.5.3.1",
+              "title": "Bits and bytes",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.3.1",
+                "code": "4.5.3.1",
+                "source_pages": [
+                  65
+                ],
+                "printed_pages": [
+                  65
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.3.2",
+              "code": "4.5.3.2",
+              "title": "Units",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.3.2",
+                "code": "4.5.3.2",
+                "source_pages": [
+                  66
+                ],
+                "printed_pages": [
+                  66
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.5.4",
+          "code": "4.5.4",
+          "kind": "topic",
+          "title": "Binary number system",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.4.1",
+              "code": "4.5.4.1",
+              "title": "Unsigned binary",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.1",
+                "code": "4.5.4.1",
+                "source_pages": [
+                  66
+                ],
+                "printed_pages": [
+                  66
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.2",
+              "code": "4.5.4.2",
+              "title": "Unsigned binary arithmetic",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.2",
+                "code": "4.5.4.2",
+                "source_pages": [
+                  66
+                ],
+                "printed_pages": [
+                  66
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.3",
+              "code": "4.5.4.3",
+              "title": "Signed binary using two’s complement",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.3",
+                "code": "4.5.4.3",
+                "source_pages": [
+                  67
+                ],
+                "printed_pages": [
+                  67
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.4",
+              "code": "4.5.4.4",
+              "title": "Numbers with a fractional part",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.4",
+                "code": "4.5.4.4",
+                "source_pages": [
+                  67
+                ],
+                "printed_pages": [
+                  67
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.5",
+              "code": "4.5.4.5",
+              "title": "Rounding errors",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.5",
+                "code": "4.5.4.5",
+                "source_pages": [
+                  67
+                ],
+                "printed_pages": [
+                  67
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.6",
+              "code": "4.5.4.6",
+              "title": "Absolute and relative errors",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.6",
+                "code": "4.5.4.6",
+                "source_pages": [
+                  68
+                ],
+                "printed_pages": [
+                  68
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.7",
+              "code": "4.5.4.7",
+              "title": "Range and precision",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.7",
+                "code": "4.5.4.7",
+                "source_pages": [
+                  68
+                ],
+                "printed_pages": [
+                  68
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.8",
+              "code": "4.5.4.8",
+              "title": "Normalisation of floating point form",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.8",
+                "code": "4.5.4.8",
+                "source_pages": [
+                  68
+                ],
+                "printed_pages": [
+                  68
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.4.9",
+              "code": "4.5.4.9",
+              "title": "Underflow and overflow",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.4.9",
+                "code": "4.5.4.9",
+                "source_pages": [
+                  68
+                ],
+                "printed_pages": [
+                  68
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.5.5",
+          "code": "4.5.5",
+          "kind": "topic",
+          "title": "Information coding systems",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.5.1",
+              "code": "4.5.5.1",
+              "title": "Character form of a decimal digit",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.5.1",
+                "code": "4.5.5.1",
+                "source_pages": [
+                  68
+                ],
+                "printed_pages": [
+                  68
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.5.2",
+              "code": "4.5.5.2",
+              "title": "ASCII and Unicode",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.5.2",
+                "code": "4.5.5.2",
+                "source_pages": [
+                  69
+                ],
+                "printed_pages": [
+                  69
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.5.3",
+              "code": "4.5.5.3",
+              "title": "Error checking and correction",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.5.3",
+                "code": "4.5.5.3",
+                "source_pages": [
+                  69
+                ],
+                "printed_pages": [
+                  69
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.5.6",
+          "code": "4.5.6",
+          "kind": "topic",
+          "title": "Representing images, sound and other data",
+          "points": [
+            {
+              "id": "AQA_CS_4.5.6.1",
+              "code": "4.5.6.1",
+              "title": "Bit patterns, images, sound and other data",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.1",
+                "code": "4.5.6.1",
+                "source_pages": [
+                  69
+                ],
+                "printed_pages": [
+                  69
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.2",
+              "code": "4.5.6.2",
+              "title": "Analogue and digital",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.2",
+                "code": "4.5.6.2",
+                "source_pages": [
+                  69
+                ],
+                "printed_pages": [
+                  69
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.3",
+              "code": "4.5.6.3",
+              "title": "Analogue/digital conversion",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.3",
+                "code": "4.5.6.3",
+                "source_pages": [
+                  69
+                ],
+                "printed_pages": [
+                  69
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.4",
+              "code": "4.5.6.4",
+              "title": "Bitmapped graphics",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.4",
+                "code": "4.5.6.4",
+                "source_pages": [
+                  70
+                ],
+                "printed_pages": [
+                  70
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.5",
+              "code": "4.5.6.5",
+              "title": "Vector graphics",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.5",
+                "code": "4.5.6.5",
+                "source_pages": [
+                  70
+                ],
+                "printed_pages": [
+                  70
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.6",
+              "code": "4.5.6.6",
+              "title": "Vector graphics versus bitmapped graphics",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.6",
+                "code": "4.5.6.6",
+                "source_pages": [
+                  71
+                ],
+                "printed_pages": [
+                  71
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.7",
+              "code": "4.5.6.7",
+              "title": "Digital representation of sound",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.7",
+                "code": "4.5.6.7",
+                "source_pages": [
+                  71
+                ],
+                "printed_pages": [
+                  71
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.8",
+              "code": "4.5.6.8",
+              "title": "Musical Instrument Digital Interface (MIDI)",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.8",
+                "code": "4.5.6.8",
+                "source_pages": [
+                  71
+                ],
+                "printed_pages": [
+                  71
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.9",
+              "code": "4.5.6.9",
+              "title": "Data compression",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.9",
+                "code": "4.5.6.9",
+                "source_pages": [
+                  71
+                ],
+                "printed_pages": [
+                  71
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.5.6.10",
+              "code": "4.5.6.10",
+              "title": "Encryption",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.5.6.10",
+                "code": "4.5.6.10",
+                "source_pages": [
+                  72
+                ],
+                "printed_pages": [
+                  72
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.6",
+      "code": "4.6",
+      "title": "Fundamentals of computer systems",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.6.1",
+          "code": "4.6.1",
+          "kind": "topic",
+          "title": "Hardware and software",
+          "points": [
+            {
+              "id": "AQA_CS_4.6.1.1",
+              "code": "4.6.1.1",
+              "title": "Relationship between hardware and software",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.1.1",
+                "code": "4.6.1.1",
+                "source_pages": [
+                  72
+                ],
+                "printed_pages": [
+                  72
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.6.1.2",
+              "code": "4.6.1.2",
+              "title": "Classification of software",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.1.2",
+                "code": "4.6.1.2",
+                "source_pages": [
+                  73
+                ],
+                "printed_pages": [
+                  73
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.6.1.3",
+              "code": "4.6.1.3",
+              "title": "System software",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.1.3",
+                "code": "4.6.1.3",
+                "source_pages": [
+                  73
+                ],
+                "printed_pages": [
+                  73
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.6.1.4",
+              "code": "4.6.1.4",
+              "title": "Role of an operating system (OS)",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.1.4",
+                "code": "4.6.1.4",
+                "source_pages": [
+                  73
+                ],
+                "printed_pages": [
+                  73
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.6.2",
+          "code": "4.6.2",
+          "kind": "topic",
+          "title": "Classification of programming languages",
+          "points": [
+            {
+              "id": "AQA_CS_4.6.2.1",
+              "code": "4.6.2.1",
+              "title": "Classification of programming languages",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.2.1",
+                "code": "4.6.2.1",
+                "source_pages": [
+                  73
+                ],
+                "printed_pages": [
+                  73
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.6.3",
+          "code": "4.6.3",
+          "kind": "topic",
+          "title": "Types of program translator",
+          "points": [
+            {
+              "id": "AQA_CS_4.6.3.1",
+              "code": "4.6.3.1",
+              "title": "Types of program translator",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.3.1",
+                "code": "4.6.3.1",
+                "source_pages": [
+                  74
+                ],
+                "printed_pages": [
+                  74
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.6.4",
+          "code": "4.6.4",
+          "kind": "topic",
+          "title": "Logic gates",
+          "points": [
+            {
+              "id": "AQA_CS_4.6.4.1",
+              "code": "4.6.4.1",
+              "title": "Logic gates",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.4.1",
+                "code": "4.6.4.1",
+                "source_pages": [
+                  75
+                ],
+                "printed_pages": [
+                  75
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.6.5",
+          "code": "4.6.5",
+          "kind": "topic",
+          "title": "Boolean algebra",
+          "points": [
+            {
+              "id": "AQA_CS_4.6.5.1",
+              "code": "4.6.5.1",
+              "title": "Using Boolean algebra",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.6.5.1",
+                "code": "4.6.5.1",
+                "source_pages": [
+                  75
+                ],
+                "printed_pages": [
+                  75
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.7",
+      "code": "4.7",
+      "title": "Fundamentals of computer organisation and architecture",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.7.1",
+          "code": "4.7.1",
+          "kind": "topic",
+          "title": "Internal hardware components of a computer",
+          "points": [
+            {
+              "id": "AQA_CS_4.7.1.1",
+              "code": "4.7.1.1",
+              "title": "Internal hardware components of a computer",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.1.1",
+                "code": "4.7.1.1",
+                "source_pages": [
+                  76
+                ],
+                "printed_pages": [
+                  76
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.7.2",
+          "code": "4.7.2",
+          "kind": "topic",
+          "title": "The stored program concept",
+          "points": [
+            {
+              "id": "AQA_CS_4.7.2.1",
+              "code": "4.7.2.1",
+              "title": "The meaning of the stored program concept",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.2.1",
+                "code": "4.7.2.1",
+                "source_pages": [
+                  77
+                ],
+                "printed_pages": [
+                  77
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.7.3",
+          "code": "4.7.3",
+          "kind": "topic",
+          "title": "Structure and role of the processor and its components",
+          "points": [
+            {
+              "id": "AQA_CS_4.7.3.1",
+              "code": "4.7.3.1",
+              "title": "The processor and its components",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.1",
+                "code": "4.7.3.1",
+                "source_pages": [
+                  77
+                ],
+                "printed_pages": [
+                  77
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.2",
+              "code": "4.7.3.2",
+              "title": "The Fetch-Execute cycle and the role of registers within it",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.2",
+                "code": "4.7.3.2",
+                "source_pages": [
+                  77
+                ],
+                "printed_pages": [
+                  77
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.3",
+              "code": "4.7.3.3",
+              "title": "The processor instruction set",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.3",
+                "code": "4.7.3.3",
+                "source_pages": [
+                  77
+                ],
+                "printed_pages": [
+                  77
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.4",
+              "code": "4.7.3.4",
+              "title": "Addressing modes",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.4",
+                "code": "4.7.3.4",
+                "source_pages": [
+                  78
+                ],
+                "printed_pages": [
+                  78
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.5",
+              "code": "4.7.3.5",
+              "title": "Machine-code/assembly language operations",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.5",
+                "code": "4.7.3.5",
+                "source_pages": [
+                  79
+                ],
+                "printed_pages": [
+                  79
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.6",
+              "code": "4.7.3.6",
+              "title": "Interrupts",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.6",
+                "code": "4.7.3.6",
+                "source_pages": [
+                  79
+                ],
+                "printed_pages": [
+                  79
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.3.7",
+              "code": "4.7.3.7",
+              "title": "Factors affecting processor performance",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.3.7",
+                "code": "4.7.3.7",
+                "source_pages": [
+                  79
+                ],
+                "printed_pages": [
+                  79
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.7.4",
+          "code": "4.7.4",
+          "kind": "topic",
+          "title": "External hardware devices",
+          "points": [
+            {
+              "id": "AQA_CS_4.7.4.1",
+              "code": "4.7.4.1",
+              "title": "Input and output devices",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.4.1",
+                "code": "4.7.4.1",
+                "source_pages": [
+                  80
+                ],
+                "printed_pages": [
+                  80
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.7.4.2",
+              "code": "4.7.4.2",
+              "title": "Secondary storage devices",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.7.4.2",
+                "code": "4.7.4.2",
+                "source_pages": [
+                  80
+                ],
+                "printed_pages": [
+                  80
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.8",
+      "code": "4.8",
+      "title": "Consequences of uses of computing",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.8.1",
+          "code": "4.8.1",
+          "kind": "topic",
+          "title": "Individual (moral), social (ethical), legal and cultural issues and opportunities",
+          "points": [
+            {
+              "id": "AQA_CS_4.8.1",
+              "code": "4.8.1",
+              "title": "Individual (moral), social (ethical), legal and cultural issues and opportunities",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.8.1",
+                "code": "4.8.1",
+                "source_pages": [
+                  81
+                ],
+                "printed_pages": [
+                  81
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.9",
+      "code": "4.9",
+      "title": "Fundamentals of communication and networking",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.9.1",
+          "code": "4.9.1",
+          "kind": "topic",
+          "title": "Communication",
+          "points": [
+            {
+              "id": "AQA_CS_4.9.1.1",
+              "code": "4.9.1.1",
+              "title": "Communication methods",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.1.1",
+                "code": "4.9.1.1",
+                "source_pages": [
+                  82
+                ],
+                "printed_pages": [
+                  82
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.1.2",
+              "code": "4.9.1.2",
+              "title": "Communication basics",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.1.2",
+                "code": "4.9.1.2",
+                "source_pages": [
+                  82
+                ],
+                "printed_pages": [
+                  82
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.9.2",
+          "code": "4.9.2",
+          "kind": "topic",
+          "title": "Networking",
+          "points": [
+            {
+              "id": "AQA_CS_4.9.2.1",
+              "code": "4.9.2.1",
+              "title": "Network topology",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.2.1",
+                "code": "4.9.2.1",
+                "source_pages": [
+                  83
+                ],
+                "printed_pages": [
+                  83
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.2.2",
+              "code": "4.9.2.2",
+              "title": "Types of networking between hosts",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.2.2",
+                "code": "4.9.2.2",
+                "source_pages": [
+                  83
+                ],
+                "printed_pages": [
+                  83
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.2.3",
+              "code": "4.9.2.3",
+              "title": "Wireless networking",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.2.3",
+                "code": "4.9.2.3",
+                "source_pages": [
+                  83
+                ],
+                "printed_pages": [
+                  83
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.9.3",
+          "code": "4.9.3",
+          "kind": "topic",
+          "title": "The Internet",
+          "points": [
+            {
+              "id": "AQA_CS_4.9.3.1",
+              "code": "4.9.3.1",
+              "title": "The Internet and how it works",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.3.1",
+                "code": "4.9.3.1",
+                "source_pages": [
+                  84
+                ],
+                "printed_pages": [
+                  84
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.3.2",
+              "code": "4.9.3.2",
+              "title": "Internet security",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.3.2",
+                "code": "4.9.3.2",
+                "source_pages": [
+                  84
+                ],
+                "printed_pages": [
+                  84
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.9.4",
+          "code": "4.9.4",
+          "kind": "topic",
+          "title": "The Transmission Control Protocol/Internet Protocol (TCP/IP)",
+          "points": [
+            {
+              "id": "AQA_CS_4.9.4.1",
+              "code": "4.9.4.1",
+              "title": "TCP/IP",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.1",
+                "code": "4.9.4.1",
+                "source_pages": [
+                  85
+                ],
+                "printed_pages": [
+                  85
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.2",
+              "code": "4.9.4.2",
+              "title": "Standard application layer protocols",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.2",
+                "code": "4.9.4.2",
+                "source_pages": [
+                  85
+                ],
+                "printed_pages": [
+                  85
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.3",
+              "code": "4.9.4.3",
+              "title": "IP address structure",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.3",
+                "code": "4.9.4.3",
+                "source_pages": [
+                  86
+                ],
+                "printed_pages": [
+                  86
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.4",
+              "code": "4.9.4.4",
+              "title": "Subnet masking",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.4",
+                "code": "4.9.4.4",
+                "source_pages": [
+                  86
+                ],
+                "printed_pages": [
+                  86
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.5",
+              "code": "4.9.4.5",
+              "title": "IP standards",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.5",
+                "code": "4.9.4.5",
+                "source_pages": [
+                  86
+                ],
+                "printed_pages": [
+                  86
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.6",
+              "code": "4.9.4.6",
+              "title": "Public and private IP addresses",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.6",
+                "code": "4.9.4.6",
+                "source_pages": [
+                  87
+                ],
+                "printed_pages": [
+                  87
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.7",
+              "code": "4.9.4.7",
+              "title": "Dynamic Host Configuration Protocol (DHCP)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.7",
+                "code": "4.9.4.7",
+                "source_pages": [
+                  87
+                ],
+                "printed_pages": [
+                  87
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.8",
+              "code": "4.9.4.8",
+              "title": "Network Address Translation (NAT)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.8",
+                "code": "4.9.4.8",
+                "source_pages": [
+                  87
+                ],
+                "printed_pages": [
+                  87
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.9",
+              "code": "4.9.4.9",
+              "title": "Port forwarding",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.9",
+                "code": "4.9.4.9",
+                "source_pages": [
+                  87
+                ],
+                "printed_pages": [
+                  87
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.10",
+              "code": "4.9.4.10",
+              "title": "Client server model",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.10",
+                "code": "4.9.4.10",
+                "source_pages": [
+                  87
+                ],
+                "printed_pages": [
+                  87
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.9.4.11",
+              "code": "4.9.4.11",
+              "title": "Thin- versus thick-client computing",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.9.4.11",
+                "code": "4.9.4.11",
+                "source_pages": [
+                  88
+                ],
+                "printed_pages": [
+                  88
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.10",
+      "code": "4.10",
+      "title": "Fundamentals of databases",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.10.1",
+          "code": "4.10.1",
+          "kind": "topic",
+          "title": "Conceptual data models and entity relationship modelling",
+          "points": [
+            {
+              "id": "AQA_CS_4.10.1",
+              "code": "4.10.1",
+              "title": "Conceptual data models and entity relationship modelling",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.10.1",
+                "code": "4.10.1",
+                "source_pages": [
+                  88
+                ],
+                "printed_pages": [
+                  88
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.10.2",
+          "code": "4.10.2",
+          "kind": "topic",
+          "title": "Relational databases",
+          "points": [
+            {
+              "id": "AQA_CS_4.10.2",
+              "code": "4.10.2",
+              "title": "Relational databases",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.10.2",
+                "code": "4.10.2",
+                "source_pages": [
+                  89
+                ],
+                "printed_pages": [
+                  89
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.10.3",
+          "code": "4.10.3",
+          "kind": "topic",
+          "title": "Database design and normalisation techniques",
+          "points": [
+            {
+              "id": "AQA_CS_4.10.3",
+              "code": "4.10.3",
+              "title": "Database design and normalisation techniques",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.10.3",
+                "code": "4.10.3",
+                "source_pages": [
+                  89
+                ],
+                "printed_pages": [
+                  89
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.10.4",
+          "code": "4.10.4",
+          "kind": "topic",
+          "title": "Structured Query Language (SQL)",
+          "points": [
+            {
+              "id": "AQA_CS_4.10.4",
+              "code": "4.10.4",
+              "title": "Structured Query Language (SQL)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.10.4",
+                "code": "4.10.4",
+                "source_pages": [
+                  89
+                ],
+                "printed_pages": [
+                  89
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.10.5",
+          "code": "4.10.5",
+          "kind": "topic",
+          "title": "Client server databases",
+          "points": [
+            {
+              "id": "AQA_CS_4.10.5",
+              "code": "4.10.5",
+              "title": "Client server databases",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.10.5",
+                "code": "4.10.5",
+                "source_pages": [
+                  89
+                ],
+                "printed_pages": [
+                  89
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.11",
+      "code": "4.11",
+      "title": "Big Data",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.11.1",
+          "code": "4.11.1",
+          "kind": "topic",
+          "title": "Big Data",
+          "points": [
+            {
+              "id": "AQA_CS_4.11.1",
+              "code": "4.11.1",
+              "title": "Big Data",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.11.1",
+                "code": "4.11.1",
+                "source_pages": [
+                  90
+                ],
+                "printed_pages": [
+                  90
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.12",
+      "code": "4.12",
+      "title": "Fundamentals of functional programming",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.12.1",
+          "code": "4.12.1",
+          "kind": "topic",
+          "title": "Functional programming paradigm",
+          "points": [
+            {
+              "id": "AQA_CS_4.12.1.1",
+              "code": "4.12.1.1",
+              "title": "Function type",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.1.1",
+                "code": "4.12.1.1",
+                "source_pages": [
+                  91
+                ],
+                "printed_pages": [
+                  91
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.12.1.2",
+              "code": "4.12.1.2",
+              "title": "First-class object",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.1.2",
+                "code": "4.12.1.2",
+                "source_pages": [
+                  91
+                ],
+                "printed_pages": [
+                  91
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.12.1.3",
+              "code": "4.12.1.3",
+              "title": "Function application",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.1.3",
+                "code": "4.12.1.3",
+                "source_pages": [
+                  92
+                ],
+                "printed_pages": [
+                  92
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.12.1.4",
+              "code": "4.12.1.4",
+              "title": "Partial function application",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.1.4",
+                "code": "4.12.1.4",
+                "source_pages": [
+                  92
+                ],
+                "printed_pages": [
+                  92
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.12.1.5",
+              "code": "4.12.1.5",
+              "title": "Composition of functions",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.1.5",
+                "code": "4.12.1.5",
+                "source_pages": [
+                  93
+                ],
+                "printed_pages": [
+                  93
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.12.2",
+          "code": "4.12.2",
+          "kind": "topic",
+          "title": "Writing functional programs",
+          "points": [
+            {
+              "id": "AQA_CS_4.12.2.1",
+              "code": "4.12.2.1",
+              "title": "Functional language programs",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.2.1",
+                "code": "4.12.2.1",
+                "source_pages": [
+                  93
+                ],
+                "printed_pages": [
+                  93
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.12.3",
+          "code": "4.12.3",
+          "kind": "topic",
+          "title": "Lists in functional programming",
+          "points": [
+            {
+              "id": "AQA_CS_4.12.3.1",
+              "code": "4.12.3.1",
+              "title": "List processing",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.12.3.1",
+                "code": "4.12.3.1",
+                "source_pages": [
+                  94
+                ],
+                "printed_pages": [
+                  94
+                ],
+                "component_codes": [
+                  "7517/2"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.13",
+      "code": "4.13",
+      "title": "Systematic approach to problem solving",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.13.1",
+          "code": "4.13.1",
+          "kind": "topic",
+          "title": "Aspects of software development",
+          "points": [
+            {
+              "id": "AQA_CS_4.13.1.1",
+              "code": "4.13.1.1",
+              "title": "Analysis",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.13.1.1",
+                "code": "4.13.1.1",
+                "source_pages": [
+                  95
+                ],
+                "printed_pages": [
+                  95
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.13.1.2",
+              "code": "4.13.1.2",
+              "title": "Design",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.13.1.2",
+                "code": "4.13.1.2",
+                "source_pages": [
+                  95
+                ],
+                "printed_pages": [
+                  95
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.13.1.3",
+              "code": "4.13.1.3",
+              "title": "Implementation",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.13.1.3",
+                "code": "4.13.1.3",
+                "source_pages": [
+                  95
+                ],
+                "printed_pages": [
+                  95
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.13.1.4",
+              "code": "4.13.1.4",
+              "title": "Testing",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.13.1.4",
+                "code": "4.13.1.4",
+                "source_pages": [
+                  96
+                ],
+                "printed_pages": [
+                  96
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.13.1.5",
+              "code": "4.13.1.5",
+              "title": "Evaluation",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.13.1.5",
+                "code": "4.13.1.5",
+                "source_pages": [
+                  96
+                ],
+                "printed_pages": [
+                  96
+                ],
+                "component_codes": [
+                  "7517/1"
+                ],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_CS_SEC_4.14",
+      "code": "4.14",
+      "title": "Non-exam assessment – the computing practical project",
+      "topics": [
+        {
+          "id": "AQA_CS_TOP_4.14.1",
+          "code": "4.14.1",
+          "kind": "topic",
+          "title": "Overview",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.1.1",
+              "code": "4.14.1.1",
+              "title": "Purpose of the project",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.1.1",
+                "code": "4.14.1.1",
+                "source_pages": [
+                  96
+                ],
+                "printed_pages": [
+                  96
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.1.2",
+              "code": "4.14.1.2",
+              "title": "Types of problem/investigation",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.1.2",
+                "code": "4.14.1.2",
+                "source_pages": [
+                  96
+                ],
+                "printed_pages": [
+                  96
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.1.3",
+              "code": "4.14.1.3",
+              "title": "Project documentation structure",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.1.3",
+                "code": "4.14.1.3",
+                "source_pages": [
+                  97
+                ],
+                "printed_pages": [
+                  97
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.14.2",
+          "code": "4.14.2",
+          "kind": "topic",
+          "title": "Using a level of response mark scheme",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.2.1",
+              "code": "4.14.2.1",
+              "title": "Step 1 Determine a level",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.2.1",
+                "code": "4.14.2.1",
+                "source_pages": [
+                  98
+                ],
+                "printed_pages": [
+                  98
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.2.2",
+              "code": "4.14.2.2",
+              "title": "Step 2 Determine a mark",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.2.2",
+                "code": "4.14.2.2",
+                "source_pages": [
+                  98
+                ],
+                "printed_pages": [
+                  98
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.14.3",
+          "code": "4.14.3",
+          "kind": "topic",
+          "title": "Marking criteria",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.3.1",
+              "code": "4.14.3.1",
+              "title": "Analysis (9 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.1",
+                "code": "4.14.3.1",
+                "source_pages": [
+                  99
+                ],
+                "printed_pages": [
+                  99
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.2",
+              "code": "4.14.3.2",
+              "title": "Documented design (12 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.2",
+                "code": "4.14.3.2",
+                "source_pages": [
+                  100
+                ],
+                "printed_pages": [
+                  100
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.3.1",
+              "code": "4.14.3.3.1",
+              "title": "Completeness of solution (15 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.3.1",
+                "code": "4.14.3.3.1",
+                "source_pages": [
+                  100
+                ],
+                "printed_pages": [
+                  100
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.3.2",
+              "code": "4.14.3.3.2",
+              "title": "Techniques used (27 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.3.2",
+                "code": "4.14.3.3.2",
+                "source_pages": [
+                  101
+                ],
+                "printed_pages": [
+                  101
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.4.1",
+              "code": "4.14.3.4.1",
+              "title": "Table 1: Example technical skills",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.4.1",
+                "code": "4.14.3.4.1",
+                "source_pages": [
+                  103
+                ],
+                "printed_pages": [
+                  103
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.4.2",
+              "code": "4.14.3.4.2",
+              "title": "Table 2: Coding styles",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.4.2",
+                "code": "4.14.3.4.2",
+                "source_pages": [
+                  105
+                ],
+                "printed_pages": [
+                  105
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.5",
+              "code": "4.14.3.5",
+              "title": "Testing (8 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.5",
+                "code": "4.14.3.5",
+                "source_pages": [
+                  105
+                ],
+                "printed_pages": [
+                  105
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.3.6",
+              "code": "4.14.3.6",
+              "title": "Evaluation (4 marks)",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.3.6",
+                "code": "4.14.3.6",
+                "source_pages": [
+                  106
+                ],
+                "printed_pages": [
+                  106
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.14.4",
+          "code": "4.14.4",
+          "kind": "topic",
+          "title": "Project tasks that are not of A-level standard",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.4",
+              "code": "4.14.4",
+              "title": "Project tasks that are not of A-level standard",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.4",
+                "code": "4.14.4",
+                "source_pages": [
+                  107
+                ],
+                "printed_pages": [
+                  107
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.14.5",
+          "code": "4.14.5",
+          "kind": "topic",
+          "title": "Guide to non-exam assessment documentation",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.5.1",
+              "code": "4.14.5.1",
+              "title": "Analysis",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.5.1",
+                "code": "4.14.5.1",
+                "source_pages": [
+                  107
+                ],
+                "printed_pages": [
+                  107
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.5.2",
+              "code": "4.14.5.2",
+              "title": "Design",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.5.2",
+                "code": "4.14.5.2",
+                "source_pages": [
+                  108
+                ],
+                "printed_pages": [
+                  108
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.5.3",
+              "code": "4.14.5.3",
+              "title": "Technical solution",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.5.3",
+                "code": "4.14.5.3",
+                "source_pages": [
+                  108
+                ],
+                "printed_pages": [
+                  108
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.5.4",
+              "code": "4.14.5.4",
+              "title": "Testing",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.5.4",
+                "code": "4.14.5.4",
+                "source_pages": [
+                  108
+                ],
+                "printed_pages": [
+                  108
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            },
+            {
+              "id": "AQA_CS_4.14.5.5",
+              "code": "4.14.5.5",
+              "title": "Evaluation",
+              "introduced_year": 12,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.5.5",
+                "code": "4.14.5.5",
+                "source_pages": [
+                  109
+                ],
+                "printed_pages": [
+                  109
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        },
+        {
+          "id": "AQA_CS_TOP_4.14.6",
+          "code": "4.14.6",
+          "kind": "topic",
+          "title": "Assessment objective breakdown for non-exam assessment",
+          "points": [
+            {
+              "id": "AQA_CS_4.14.6",
+              "code": "4.14.6",
+              "title": "Assessment objective breakdown for non-exam assessment",
+              "introduced_year": 13,
+              "official_reference": {
+                "reference_id": "7517-V1.6-4.14.6",
+                "code": "4.14.6",
+                "source_pages": [
+                  109
+                ],
+                "printed_pages": [
+                  109
+                ],
+                "component_codes": [],
+                "source_url": "https://cdn.sanity.io/files/p28bar15/green/f166bc32cf15f0544176053d76db4544891e8399.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

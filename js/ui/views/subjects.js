@@ -33,7 +33,8 @@ function suggestionsFor(subjects, enrolled) {
     const partners = enrolled.filter((other) => other.category_group === subject.category_group && other.level === subject.level);
     if (!partners.length) continue;
     if (picks.some((pick) => shortName(pick.subject.subject) === shortName(subject.subject))) continue;
-    picks.push({ subject, partners });
+    const boards = subjects.filter(other => other.level === subject.level && shortName(other.subject) === shortName(subject.subject));
+    picks.push({ subject, partners, boards });
   }
   return picks.sort((a, b) => b.partners.length - a.partners.length).slice(0, 3);
 }
@@ -49,8 +50,15 @@ export async function mount(element, context) {
   const startLevel = subjects.find((subject) => subject.subject_id === (context.query.subject || enrolledAtStart[0]))?.level;
   let level = LEVELS.find((option) => option.id === context.query.level)?.id || LEVELS.find((option) => option.level === startLevel)?.id || 'alevel';
   let group = 'all';
+  let board = '';
   let search = '';
   let stopPicker = null;
+
+  const boardOptions = () => {
+    const wanted = LEVELS.find(option => option.id === level).level;
+    const boards = [...new Set(subjects.filter(subject => subject.level === wanted).map(subject => subject.board))].sort();
+    return html`<option value="">All exam boards</option>${boards.map(name => html`<option value="${name}" ${name === board ? 'selected' : ''}>${name}</option>`)}`;
+  };
 
   const catalogue = (enrolledIds) => {
     const wanted = LEVELS.find((option) => option.id === level).level;
@@ -59,6 +67,7 @@ export async function mount(element, context) {
       (subject) =>
         subject.level === wanted &&
         (group === 'all' || subject.category_group === group) &&
+        (!board || subject.board === board) &&
         (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
     for (const subject of list) {
@@ -71,7 +80,7 @@ export async function mount(element, context) {
         if (!disposed && element.isConnected && $('[data-catalogue]', element)) redrawCatalogue();
       });
     }
-    if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
+    if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, exam board, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
     return html`<div class="catalogue">
       ${list.map(
         (subject, index) =>
@@ -139,10 +148,12 @@ export async function mount(element, context) {
             ? html`<div class="section-title" style="margin-top:6px"><h3 class="h3">Suggested for you</h3><span class="hand">based on ${listNames(enrolled.map((bundle) => shortName(bundle.subject.subject)))}</span></div>
                 <div class="suggestions">
                   ${suggestions.map(
-                    ({ subject, partners }, index) =>
+                    ({ subject, partners, boards }, index) =>
                       html`<article class="card suggestion tilt-${[2, 3, 1][index]}">
-                        <div><h3>${shortName(subject.subject)}</h3><p class="muted small">${subject.level} · ${subject.board} · ${subject.spec_code}</p></div>
-                        <button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add</button>
+                        <div><h3>${shortName(subject.subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? boards.map(item => item.board).join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
+                        ${boards.length > 1
+                          ? html`<button type="button" class="btn btn--sm btn--primary" data-choose-board="${subject.subject_id}">Choose exam board</button>`
+                          : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add</button>`}
                         <p class="hand">fits with ${listNames(partners.map((partner) => shortName(partner.subject)))}</p>
                       </article>`,
                   )}
@@ -153,6 +164,7 @@ export async function mount(element, context) {
               ${LEVELS.map((option) => html`<button type="button" role="tab" class="seg__opt" id="catalogue-level-${option.id}" aria-controls="catalogue-results" aria-selected="${option.id === level}" tabindex="${option.id === level ? 0 : -1}" data-level="${option.id}">${option.label}</button>`)}
             </div>
             <label class="searchbox catalogue-bar__search">${icon('search', { size: 16 })}<input class="input" type="search" placeholder="Search subjects or spec codes" value="${search}" data-search aria-label="Search subjects" /></label>
+            <select class="select" aria-label="Filter by exam board" data-board>${boardOptions()}</select>
             <div class="chips" role="radiogroup" aria-label="Subject group">
               ${[['all', 'All'], ...Object.entries(CATEGORY_GROUPS).map(([id, entry]) => [id, entry.label])].map(
                 ([id, label]) => html`<button type="button" class="chip chip--sm" role="radio" aria-checked="${group === id}" tabindex="${group === id ? 0 : -1}" data-group="${id}">${label}</button>`,
@@ -196,10 +208,16 @@ export async function mount(element, context) {
 
   wireCatalogueChoice('[data-level]', 'aria-selected', (button) => {
     level = button.dataset.level;
+    board = '';
+    setHtml($('[data-board]', element), boardOptions());
     $('[data-catalogue]', element).setAttribute('aria-labelledby', button.id);
   });
   wireCatalogueChoice('[data-group]', 'aria-checked', (button) => {
     group = button.dataset.group;
+  });
+  on(element, 'change', '[data-board]', (event, select) => {
+    board = select.value;
+    redrawCatalogue();
   });
   on(element, 'input', '[data-search]', (event, input) => {
     search = input.value;
@@ -209,6 +227,16 @@ export async function mount(element, context) {
     $('#add-title', element)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('[data-search]', element)?.focus({ preventScroll: true });
   };
+  on(element, 'click', '[data-choose-board]', (event, button) => {
+    const suggested = subjects.find(subject => subject.subject_id === button.dataset.chooseBoard);
+    const tab = LEVELS.find(option => option.level === suggested.level);
+    element.querySelector(`[data-level="${tab.id}"]`).click();
+    element.querySelector('[data-group="all"]').click();
+    const input = $('[data-search]', element);
+    search = input.value = shortName(suggested.subject);
+    redrawCatalogue();
+    goToAdd();
+  });
   on(element, 'click', '[data-add-another], [data-add-subject]', (event) => {
     event.preventDefault();
     goToAdd();

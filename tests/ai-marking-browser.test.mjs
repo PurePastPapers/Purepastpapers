@@ -16,7 +16,9 @@ const selfMarked = paper + '_Q02_U01';
 const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U02';
 
-async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', { failFirstCatalogue = false } = {}) {
+async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', {
+  failFirstCatalogue = false, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
+} = {}) {
   const pack = JSON.parse(readFileSync(new URL(`../data/packs/${slug}/${paperId}.json`, import.meta.url)));
   const questionMarks = Object.fromEntries(pack.questions.map(question => [question.question_id, question.marks]));
   await page.addInitScript(() => {
@@ -24,13 +26,13 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
     window.aiFixtureCalls = [];
   });
   await page.route('**/data/packs/index.json', route => route.fulfill({
-    json: { packs: [{ file: slug + '/' + paperId + '.json', subject_id: subjectId }] },
+    json: { packs: [{ file: slug + '/' + paperId + '.json', subject_id: subjectId }, ...otherPacks] },
   }));
   await page.route('**/js/vendor/supabase/supabase-js-*.mjs', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
-      const user = { id: 'ai-qa', email: 'ai-qa@example.test', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
-      let progress = { enrolled_subjects: ['${subjectId}'] };
+      const user = { id: 'ai-qa', email: 'synthetic@reachfree.co.uk', email_confirmed_at: '2026-11-30', user_metadata: { privacy_version: '${PRIVACY_POLICY_VERSION}' } };
+      let progress = JSON.parse(sessionStorage.getItem('fixture-cloud-progress')) || ${JSON.stringify(initialProgress)};
       let stamp = '2026-11-30T10:00:00Z';
       let paying = false;
       let failNextCatalogue = ${failFirstCatalogue};
@@ -49,10 +51,11 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
               order() { return query; },
               limit() { return query; },
               abortSignal() { return query; },
+              upsert() { return query; },
               update(value) { update = value; return query; },
               async maybeSingle() { return { data: { progress, updated_at: stamp } }; },
               then(resolve) {
-                if (update) { progress = update.progress; stamp = update.updated_at; }
+                if (update) { progress = update.progress; stamp = update.updated_at; sessionStorage.setItem('fixture-cloud-progress', JSON.stringify(progress)); }
                 return Promise.resolve({ data: update ? [{ user_id: user.id }] : [] }).then(resolve);
               },
             };
@@ -70,7 +73,7 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
               }
               if (body.action === 'catalogue') return { data: {
                 status: 'available', privacyUrl: '/privacy/',
-                qualifications: ['9MA0', '8MA0', '9HI0'],
+                qualifications: ${JSON.stringify([...new Set(pack.questions.map(question => question.qualification_code))])},
                 questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
               if (paying) throw Error('AI requests overlapped');
@@ -318,6 +321,106 @@ test('History question picker shows the suggested best-fit band and lets pupils 
     await card.getByText('Next time:').waitFor();
     await card.getByRole('button', { name: 'Use 12/20', exact: true }).click();
     await card.getByText(/Saved 12 out of 20/).waitFor();
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+test('returning school pupil explicitly adds AQA Maths and marks its questions and test separately from Edexcel', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 90_000,
+}, async () => {
+  const alternative = 'AQA_ALEVEL_MATH_7357';
+  const aqaPaper = 'AQA_7357_2023_JUNE_01';
+  const questionId = aqaPaper + '_Q01_U01';
+  const oldAttempt = {
+    attempt_id: 'edexcel-attempt', subject_id: subject, question_id: speed,
+    timestamp: '2026-10-01T13:00:00Z', marks_awarded: 1, max_marks: 2,
+  };
+  const initialProgress = {
+    enrolled_subjects: [subject], question_attempts: [oldAttempt],
+    learned_spec_points: ['EDX_MATH_PURE_PROOF_1.1'], preferences: { targetGrades: { [subject]: 'A' } },
+  };
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage();
+    await page.route('https://**', route => route.abort());
+    const registry = JSON.parse(readFileSync(new URL('../data/subjects.json', import.meta.url)));
+    // The staged specification is available only to this browser, before public catalogue activation.
+    const board = {
+      subject_id: alternative, subject: 'Mathematics', level: 'A-Level', board: 'AQA', spec_code: '7357',
+      sp_prefix: 'AQA_MATH', category_group: 'stem', subject_category: 'STEM', grade_scheme: 'alevel',
+      practice_modes: ['timed_test', 'individual'], has_written_exam: true, qualifications: [{ code: '7357', label: 'A-Level' }],
+    };
+    await page.route('**/data/subjects.json', route => route.fulfill({ json: [...registry.filter(item => item.subject_id !== alternative), board] }));
+    for (const directory of ['questions', 'papers']) {
+      await page.route('**/data/' + directory + '/' + alternative + '.json', route => route.fulfill({ json: [] }));
+    }
+    await mockAccount(page, aqaPaper, alternative, 'aqamaths', {
+      initialProgress, otherPacks: [{ subject_id: subject, file: 'maths/' + paper + '.json' }],
+    });
+    // Limit this flow to three scored units, preserving the pack's IDs, tags and evidence.
+    const aqaPack = JSON.parse(readFileSync(new URL('../data/packs/aqamaths/' + aqaPaper + '.json', import.meta.url)));
+    aqaPack.questions = aqaPack.questions.slice(0, 3);
+    aqaPack.papers[0].question_ids = aqaPack.questions.map(q => q.question_id);
+    await page.route('**/data/packs/aqamaths/' + aqaPaper + '.json', route => route.fulfill({ json: aqaPack }));
+    const progress = () => page.evaluate(async () => (await import('/js/data/api.js')).getProgress());
+    await page.goto(base + '/#/subjects');
+    await page.locator('[data-unenrol="' + subject + '"]').waitFor();
+    await page.getByRole('searchbox', { name: 'Search subjects' }).fill('Mathematics');
+    await page.getByRole('combobox', { name: 'Filter by exam board', exact: true }).selectOption('AQA');
+    const result = page.locator('[data-catalogue] article');
+    assert.equal(await result.count(), 1);
+    assert.match(await result.textContent(), /AQA · 7357/);
+    await result.getByRole('button', { name: 'Add subject' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+    assert.deepEqual((await progress()).enrolled_subjects, [subject]);
+    await result.getByRole('button', { name: 'Add subject' }).click();
+    await page.getByRole('dialog').getByText('Skip for now').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Add Mathematics' }).click();
+    await page.locator('[data-unenrol="' + alternative + '"]').waitFor();
+    await page.reload();
+    await page.locator('[data-unenrol="' + alternative + '"]').waitFor();
+    assert.deepEqual((await progress()).enrolled_subjects, [subject, alternative]);
+    await page.goto(base + '/#/practice?subject=' + alternative + '&mode=individual');
+    const card = page.locator('[data-card="' + questionId + '"]');
+    await card.waitFor();
+    const nav = page.getByRole('navigation', { name: 'Subject', exact: true });
+    await nav.getByRole('link', { name: 'Mathematics · Edexcel 9MA0' }).waitFor();
+    assert.equal(await nav.getByRole('link', { name: 'Mathematics · AQA 7357' }).getAttribute('aria-current'), 'true');
+    const answer = card.locator('textarea[data-answer]');
+    if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+    await answer.fill('Synthetic coefficient answer');
+    await card.getByRole('button', { name: 'Mark with AI' }).click();
+    await card.getByRole('button', { name: 'Use 1/1', exact: true }).click();
+    await card.getByText(/Saved 1 out of 1/).waitFor();
+    const after = await progress();
+    assert.deepEqual(after.question_attempts.find(item => item.subject_id === subject), oldAttempt);
+    assert.equal(after.question_attempts.find(item => item.question_id === questionId)?.subject_id, alternative);
+    assert.deepEqual(after.learned_spec_points, initialProgress.learned_spec_points);
+    assert.equal(after.preferences.targetGrades[subject], 'A');
+    await page.getByRole('tab', { name: 'Build a test' }).click();
+    await page.getByRole('button', { name: 'Start test', exact: true }).click();
+    const runner = page.locator('.runner');
+    const answers = runner.locator('textarea[data-answer]');
+    await answers.first().waitFor();
+    const ids = await answers.evaluateAll(items => items.map(item => item.dataset.answer));
+    assert.ok(ids.length > 1 && ids.every(id => id.startsWith(aqaPaper + '_Q')));
+    for (const area of await answers.all()) await area.fill('Synthetic test answer');
+    await runner.locator('.runner__bar [data-finish]').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+    await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+    await batch.getByRole('button', { name: 'Use these marks' }).click();
+    await page.getByRole('button', { name: 'Save results' }).click();
+    await page.waitForFunction(async () => (await import('/js/data/api.js')).getProgress().paper_attempts.length > 0);
+    const saved = await progress();
+    assert.equal(saved.paper_attempts.at(-1).subject_id, alternative);
+    assert.deepEqual(saved.question_attempts.filter(item => item.subject_id === subject), [oldAttempt]);
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [questionId, ...ids]);
   } finally {
     await browser?.close();
     server.kill();

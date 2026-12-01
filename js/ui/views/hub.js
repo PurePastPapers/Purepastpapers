@@ -19,7 +19,7 @@ import { icon } from '../icons.js';
 import { questionRef, questionSnippet } from '../question-view.js';
 import { attemptInSubject, loadStudent, startQuestionSet, startSingle } from '../student.js';
 import { tintPage } from '../subject-colours.js';
-import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectName, toast } from '../ui.js';
+import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectChoiceLabel, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
@@ -51,6 +51,8 @@ export async function mount(element, context) {
   const strays = uniq([...progress.question_attempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
   for (const [id, bundle] of await getBundles(strays)) bundles.set(id, bundle);
   const subjectOrder = [...bundles.keys()];
+  const choices = [...bundles.values()].map(bundle => bundle.subject);
+  const choiceLabel = (bundle, name) => subjectChoiceLabel(bundle.subject, choices, name);
 
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
   const subjectId = bundles.has(context.query.subject) ? context.query.subject : 'all';
@@ -100,7 +102,7 @@ export async function mount(element, context) {
     const subjects = [...wrongBySubject.values()];
     if (!subjects.length) return;
     const limitFor = (entry) => Math.min(entry.questions.length, LIMITS.questionSetMax);
-    const nameOf = (entry) => `${entry.bundle.subject.level} ${entry.bundle.subject.subject}`;
+    const nameOf = (entry) => choiceLabel(entry.bundle, subjectName(entry.bundle.subject));
     const first = subjects[0];
     const hint = (entry) => `You lost marks on ${plural(entry.questions.length, 'question')} in ${nameOf(entry)}. `
       + `The test starts with the ones you dropped most marks on${entry.questions.length > LIMITS.questionSetMax ? `, up to ${LIMITS.questionSetMax} at a time` : ''}.`;
@@ -203,7 +205,7 @@ export async function mount(element, context) {
                     const mine = latestList.filter((attempt) => attemptInSubject(attempt, bundle));
                     const result = totals(mine);
                     return html`<tr>
-                      <td>${groupDot(bundle.subject)} <a href="${href({ subject: bundle.subject.subject_id })}">${subjectName(bundle.subject)}</a></td>
+                      <td>${groupDot(bundle.subject)} <a href="${href({ subject: bundle.subject.subject_id })}">${choiceLabel(bundle, subjectName(bundle.subject))}</a></td>
                       <td class="num">${mine.length}</td>
                       <td>${mine.length ? ragBadge(ragFor(result.percentage), result.percentage) : html`<span class="muted small">No attempts</span>`}</td>
                       <td class="num">${progress.paper_attempts.filter((attempt) => attempt.subject_id === bundle.subject.subject_id).length}</td>
@@ -224,7 +226,7 @@ export async function mount(element, context) {
             return html`<li>
               <span class="small muted nowrap">${fmtRelative(attempt.timestamp)}</span>
               <span class="activity__what">
-                ${found ? html`${found.bundle.subject.subject} · ${questionRef(found.question, found.bundle.papersById)}` : 'Question no longer in the bank'}
+                ${found ? html`${choiceLabel(found.bundle)} · ${questionRef(found.question, found.bundle.papersById)}` : 'Question no longer in the bank'}
               </span>
               ${attempt.waiting
                 ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
@@ -287,7 +289,7 @@ export async function mount(element, context) {
               return html`<tr>
                 <td class="qcell">
                   ${found
-                    ? html`<span class="small muted">${subjectId === 'all' ? `${found.bundle.subject.subject} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
+                    ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
                         <span class="qcell__text">${questionSnippet(found.question, 90)}</span>`
                     : html`<span class="muted">Question no longer in the bank</span>`}
                 </td>
@@ -411,7 +413,7 @@ export async function mount(element, context) {
         return html`<section class="card ruled tilt-1">
           <i class="tape tape--r" aria-hidden="true"></i>
           <div class="card__head">
-            <h2 class="card__title">${subjectName(bundle.subject)}</h2>
+            <h2 class="card__title">${choiceLabel(bundle, subjectName(bundle.subject))}</h2>
             <a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id })}">All topics</a>
           </div>
           ${rated.length
@@ -452,7 +454,7 @@ export async function mount(element, context) {
                 ${isPaper
                   ? html`<a href="${links.paper(attempt.subject_id, attempt.paper_id)}">${attempt.title}</a>`
                   : attempt.title || 'Practice'}
-                ${bundle ? html`<br /><span class="small muted">${subjectName(bundle.subject)}</span>` : ''}
+                ${bundle ? html`<br /><span class="small muted">${choiceLabel(bundle, subjectName(bundle.subject))}</span>` : ''}
               </td>
               <td><span class="badge ${attempt.paper_type === 'real_past_paper' ? 'badge--official' : ''}">${PAPER_TYPES[attempt.paper_type]?.label || attempt.paper_type}</span></td>
               <td class="num">${attempt.marks_awarded}/${attempt.max_marks}</td>
@@ -508,7 +510,7 @@ export async function mount(element, context) {
         .map((attempt) => ({ t: attempt.timestamp, value: attempt.percentage, title: attempt.title }));
       // The colour slot is fixed by the subject's position in the student's list, so a
       // subject keeps its colour whatever the filter shows.
-      if (points.length) series.push({ name: bundle.subject.subject, slot: Math.min(8, subjectOrder.indexOf(id) + 1), points });
+      if (points.length) series.push({ name: choiceLabel(bundle), slot: Math.min(8, subjectOrder.indexOf(id) + 1), points });
     }
     if (series.length) cleanups.push(lineChart(target, { series: series.slice(0, 8) }));
   }
@@ -539,14 +541,14 @@ export async function mount(element, context) {
     html`${pageHead({
         title: 'Data Hub',
         sub: 'everything you’ve done, in one place: questions, topics, papers, tests and flashcards',
-        crumbs: [{ label: 'Home', href: links.home() }, { label: 'Data Hub', href: links.hub() }, ...(subjectId === 'all' ? [] : [{ label: bundles.get(subjectId).subject.subject }])],
+        crumbs: [{ label: 'Home', href: links.home() }, { label: 'Data Hub', href: links.hub() }, ...(subjectId === 'all' ? [] : [{ label: choiceLabel(bundles.get(subjectId)) }])],
       })}
       <div data-study-summary-link hidden></div>
       <nav class="chips subject-pills" aria-label="Subject">
         <a class="chip ${subjectId === 'all' ? 'is-on' : ''}" href="${href({ subject: 'all' })}" aria-current="${subjectId === 'all' ? 'true' : 'false'}">All subjects</a>
         ${[...bundles.values()].map(
           (bundle) =>
-            html`<a class="chip ${bundle.subject.subject_id === subjectId ? 'is-on' : ''}" href="${href({ subject: bundle.subject.subject_id })}" aria-current="${bundle.subject.subject_id === subjectId ? 'true' : 'false'}">${groupDot(bundle.subject)}${bundle.subject.subject}</a>`,
+            html`<a class="chip ${bundle.subject.subject_id === subjectId ? 'is-on' : ''}" href="${href({ subject: bundle.subject.subject_id })}" aria-current="${bundle.subject.subject_id === subjectId ? 'true' : 'false'}">${groupDot(bundle.subject)}${choiceLabel(bundle)}</a>`,
         )}
       </nav>
       <div class="hub-tabs-row">
@@ -569,7 +571,7 @@ export async function mount(element, context) {
   if (hasData && tab === 'overview') mountOverviewCharts();
   if (hasData && tab === 'papers') mountTrendChart();
   if (tab === 'flashcards') {
-    const subjectNames = new Map([...bundles.values()].map((bundle) => [bundle.subject.subject_id, `${bundle.subject.level === 'GCSE' ? 'GCSE ' : ''}${bundle.subject.subject}`]));
+    const subjectNames = new Map([...bundles.values()].map((bundle) => [bundle.subject.subject_id, choiceLabel(bundle)]));
     void mountFlashcardsTab($('[data-hub-flashcards]', element), { subjectId, subjectNames, preferences: progress.preferences });
   }
 

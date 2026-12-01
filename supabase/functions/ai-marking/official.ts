@@ -7,6 +7,14 @@ const banks = [
   ['EDX', 'physics', 'EDX_ALEVEL_PHYS_9PH0', '9PH0', '8PH0'],
   ['OCR', 'chem', 'OCR_ALEVEL_CHEM_H432', 'H432', 'H032'],
   ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
+  ['AQA', 'aqamaths', 'AQA_ALEVEL_MATH_7357', '7357'],
+  ['AQA', 'aqabiology', 'AQA_ALEVEL_BIO_7402', '7402'],
+  ['AQA', 'aqachem', 'AQA_ALEVEL_CHEM_7405', '7405'],
+  ['AQA', 'aqaphysics', 'AQA_ALEVEL_PHYS_7408', '7408'],
+  ['AQA', 'aqacs', 'AQA_ALEVEL_CS_7517', '7517'],
+  ['OCR', 'ocrbiology', 'OCR_ALEVEL_BIO_H420', 'H420'],
+  ['OCR', 'ocrphysics', 'OCR_ALEVEL_PHYS_H556', 'H556'],
+  ['OCR', 'ocrfmaths', 'OCR_ALEVEL_FMATH_H645', 'H645'],
 ] as const;
 
 const humanitiesBanks = [

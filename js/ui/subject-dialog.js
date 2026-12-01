@@ -103,7 +103,7 @@ export function subjectDialog({ subject, mode, leaves = 0, learningUnit = 'spec 
       ${routed
         ? html`<fieldset class="step">
             <legend><i>${step++}</i>Choose your qualification and modules</legend>
-            <p class="step__hint">Only Pearson’s permitted combinations can be chosen. Your topic list and questions show Core Pure plus these modules; ticks in other modules are kept if you change later.</p>
+            <p class="step__hint">Choose one of the combinations permitted by ${subject.board}. Your topic list and questions show Core Pure plus these modules; ticks in other modules are kept if you change later.</p>
             ${routeFields(subject, startModules)}
           </fieldset>`
         : ''}
