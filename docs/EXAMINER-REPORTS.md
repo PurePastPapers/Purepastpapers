@@ -79,9 +79,18 @@ a second PDF set `source_url` and declare that PDF’s URL, page count and SHA-2
 in the report’s `sources` array. Candidate-response figures carry a page or page
 range in their section’s PDF. Figures such as an examiner diagram have their own
 label. Verified sample answers and commentary use `source_kind: "sample_commentary"`.
+Use `verified_undiscussed_question_ids` to record individual scored units that a
+reviewed, partially mapped report does not discuss. The panel can then distinguish
+those units from questions whose scope still needs checking in the full PDF.
 
 Maths comments with equations use crops. Physics and Biology use crops for equations. The three June 2024 reports with unreadable text layers use crops for the printed examiner prose too. OCR Computer Science retains one crop for code
 indentation. Report crops count towards [the site-size check](SITE-SIZE.md).
+
+The archived OCR Chemistry A reports cover the two June 2016 H032 components
+and all five June 2017 H032 and H432 components. The page links use the component headings in the report body. The
+H432 report’s contents page lists different starting pages. The archived
+reports show page links and identify their hosting. The H432 report panel also
+keeps OCR’s published qualification summary available.
 
 ## Regenerate and verify
 
@@ -109,6 +118,12 @@ node tools/browser-examiner-report.cjs
 node --test tests/site-size.test.mjs
 ```
 
+For OCR Chemistry A, apply the archived 2016 and 2017 links after running
+`tools/reports/chemistry_links.py`. Save the checksum-matched report files as
+`H032_2016_PAPA.pdf`, `AS_PAPA.pdf` and `OCR_2017_REPORT_TO_CENTRES.pdf` in the PDF directory, then run
+`python3 tools/reports/ocr_chemistry_archives.py --pdf-dir /path/to/pdfs` and
+`python3 tools/reports/extract.py --index-only`.
+
 Compare first and last headings, grouped parts, candidate-response captions, page
 breaks and section boundaries with the source PDF and relevant card. Review exact
 and negative paper, part, route and option matches. Use `model_reviewed` when the
@@ -133,3 +148,10 @@ Source evidence files use a `papers` object keyed by
 paper ID with `status` set to `verified_published`, `not_published`, `not_found` or
 `unverified`, plus its `source_url` and search or verification notes where available.
 Use `--evidence` to include evidence files from outside the checkout.
+
+
+The June 2019 AQA GCSE Psychology reports use archived copies linked at the
+printed question heading. To regenerate, supply both `WRE` reports and matching
+`QP` papers under their AQA filenames, run
+`python3 tools/reports/aqa_gcsepsych_archives.py --pdf-dir /path/to/pdfs`, and
+rebuild the report index with `python3 tools/reports/extract.py --index-only`.

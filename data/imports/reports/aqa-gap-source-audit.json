@@ -501,13 +501,12 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "49969f3758dad68873dee42d5ff9c52023f57f067b2547076111e8a326370487",
+   "verified_undiscussed_question_ids": [
     "AQA_7182_2020_NOVEMBER_01_Q01_P00",
     "AQA_7182_2020_NOVEMBER_01_Q06_P00",
     "AQA_7182_2020_NOVEMBER_01_Q11_P01"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "49969f3758dad68873dee42d5ff9c52023f57f067b2547076111e8a326370487"
+   ]
   },
   "AQA_7182_2020_NOVEMBER_02": {
    "status": "verified_published",
@@ -657,13 +656,12 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "eec0b88aae76a4795ed74d39572e232d0080ef05f3499d6bb3ae471165bddc58",
+   "verified_undiscussed_question_ids": [
     "AQA_7182_2021_NOVEMBER_01_Q09_P00",
     "AQA_7182_2021_NOVEMBER_01_Q10_P00",
     "AQA_7182_2021_NOVEMBER_01_Q15_P00"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "eec0b88aae76a4795ed74d39572e232d0080ef05f3499d6bb3ae471165bddc58"
+   ]
   },
   "AQA_7182_2021_NOVEMBER_02": {
    "status": "verified_published",
@@ -889,26 +887,28 @@
    "scoped_units": {
     "part": 14,
     "parent_part": 0,
-    "full_question": 0,
+    "full_question": 1,
     "section": 0,
-    "none": 1,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 8,
-   "targeted_sections": 14,
+   "targeted_sections": 15,
    "examples": {
     "part": {
      "question_id": "AQA_7182_2022_JUNE_03_Q01_P00",
      "pages": [
       3
      ]
+    },
+    "full_question": {
+     "question_id": "AQA_7182_2022_JUNE_03_Q05_P00",
+     "pages": [
+      3
+     ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_7182_2022_JUNE_03_Q13_P00"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
    "mark_scheme_sha256": "fa009a73747defd88cc30f3981db236e0851d2b915e88bcf3b44302c3f124d1b"
   },
   "AQA_7182_2023_JUNE_01": {
@@ -1379,10 +1379,10 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE2_01_Q06_P00"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7182_SAMPLE2_02": {
    "status": "verified_published",
@@ -1429,11 +1429,11 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE2_02_Q01_P01",
     "AQA_7182_SAMPLE2_02_Q01_P02"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7182_SAMPLE2_03": {
    "status": "verified_published",
@@ -1480,12 +1480,12 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE2_03_Q01_P00",
     "AQA_7182_SAMPLE2_03_Q33_P00",
     "AQA_7182_SAMPLE2_03_Q34_P00"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7182_SAMPLE_01": {
    "status": "verified_published",
@@ -1532,14 +1532,14 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE_01_Q01_P01",
     "AQA_7182_SAMPLE_01_Q01_P02",
     "AQA_7182_SAMPLE_01_Q01_P03",
     "AQA_7182_SAMPLE_01_Q07_P00",
     "AQA_7182_SAMPLE_01_Q12_P00"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7182_SAMPLE_02": {
    "status": "verified_published",
@@ -1586,7 +1586,7 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE_02_Q01_P01",
     "AQA_7182_SAMPLE_02_Q01_P02",
     "AQA_7182_SAMPLE_02_Q05_P01",
@@ -1596,7 +1596,7 @@
     "AQA_7182_SAMPLE_02_Q05_P05",
     "AQA_7182_SAMPLE_02_Q10_P00"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7182_SAMPLE_03": {
    "status": "verified_published",
@@ -1643,7 +1643,7 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7182_SAMPLE_03_Q01_P01",
     "AQA_7182_SAMPLE_03_Q01_P02",
     "AQA_7182_SAMPLE_03_Q17_P00",
@@ -1656,7 +1656,7 @@
     "AQA_7182_SAMPLE_03_Q38_P00",
     "AQA_7182_SAMPLE_03_Q39_P00"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The selected specimen responses and examiner commentary were checked against the original booklet. The listed omitted units have no matching response or examiner commentary in this document."
   },
   "AQA_7191_2020_NOVEMBER_01": {
    "status": "not_found",
@@ -3088,25 +3088,25 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 20,
+    "part": 21,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 18,
+    "none": 17,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 20,
+    "part": 21,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 18,
+    "none": 17,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 6,
-   "targeted_sections": 14,
+   "targeted_sections": 15,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2020_NOVEMBER_02_Q01_P02",
@@ -3116,15 +3116,18 @@
     }
    },
    "full_pdf_fallback_question_ids": [
+    "AQA_8035_2020_NOVEMBER_02_Q01_P03"
+   ],
+   "mapping_note": "The urban regeneration prompt is 01.11 in the booklet. The report misprints it as 01.10 on PDF page 3. The separate distance question 01.10 is discussed in the skills paragraphs.",
+   "mark_scheme_sha256": "9238e511da4e97f27b5fafe6eaa834d943bc694eba981a130ce0541568d29587",
+   "verified_undiscussed_question_ids": [
     "AQA_8035_2020_NOVEMBER_02_Q01_P01",
-    "AQA_8035_2020_NOVEMBER_02_Q01_P03",
     "AQA_8035_2020_NOVEMBER_02_Q01_P04",
     "AQA_8035_2020_NOVEMBER_02_Q01_P07",
     "AQA_8035_2020_NOVEMBER_02_Q02_P01",
     "AQA_8035_2020_NOVEMBER_02_Q02_P02",
     "AQA_8035_2020_NOVEMBER_02_Q02_P05",
     "AQA_8035_2020_NOVEMBER_02_Q02_P06",
-    "AQA_8035_2020_NOVEMBER_02_Q02_P08",
     "AQA_8035_2020_NOVEMBER_02_Q02_P09",
     "AQA_8035_2020_NOVEMBER_02_Q03_P02",
     "AQA_8035_2020_NOVEMBER_02_Q03_P03",
@@ -3135,9 +3138,9 @@
     "AQA_8035_2020_NOVEMBER_02_Q06_P03",
     "AQA_8035_2020_NOVEMBER_02_Q06_P04"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mapping_note": "The urban regeneration prompt is 01.11 in the booklet. The report misprints it as 01.10 on PDF page 3. The separate distance question 01.10 is discussed in the skills paragraphs.",
-   "mark_scheme_sha256": "9238e511da4e97f27b5fafe6eaa834d943bc694eba981a130ce0541568d29587"
+   "unresolved_mapping_notes": {
+    "AQA_8035_2020_NOVEMBER_02_Q01_P03": "Page 3 mentions rounding in the general mathematical-skills discussion. Both 01.3 and 01.10 require rounding, so this comment cannot be assigned to 01.3 specifically."
+   }
   },
   "AQA_8035_2020_NOVEMBER_03": {
    "status": "verified_published",
@@ -3157,38 +3160,33 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 20,
+    "part": 22,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 2,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 20,
+    "part": 22,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 2,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 8,
-   "targeted_sections": 20,
+   "targeted_sections": 21,
    "examples": {
     "part": {
-     "question_id": "AQA_8035_2020_NOVEMBER_03_Q01_P03",
+     "question_id": "AQA_8035_2020_NOVEMBER_03_Q01_P01",
      "pages": [
       3
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_8035_2020_NOVEMBER_03_Q01_P01",
-    "AQA_8035_2020_NOVEMBER_03_Q01_P02"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
    "mark_scheme_sha256": "3e9e031c9fdeb69f17b0656b502b1cbd004085e359a319fd06177ac602d8face"
   },
   "AQA_8035_2021_NOVEMBER_01": {
@@ -3263,25 +3261,25 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 19,
+    "part": 24,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 21,
+    "none": 16,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 19,
+    "part": 24,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 21,
+    "none": 16,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 5,
-   "targeted_sections": 15,
+   "targeted_sections": 18,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2021_NOVEMBER_02_Q01_P02",
@@ -3291,31 +3289,31 @@
     }
    },
    "full_pdf_fallback_question_ids": [
+    "AQA_8035_2021_NOVEMBER_02_Q01_P08",
+    "AQA_8035_2021_NOVEMBER_02_Q01_P09"
+   ],
+   "mapping_note": "The report’s 01.10 text on PDF page 4 discusses the 01.11 urban growth case study. Its grouped .2 line discusses completion of the chart, scored in the original booklet’s 4.1, 5.1 and 6.1.",
+   "mark_scheme_sha256": "1d8ee67a96f6d355ce6dcebbd25c7c66d276c84a75474e75b3694f6e5b841cd5",
+   "verified_undiscussed_question_ids": [
     "AQA_8035_2021_NOVEMBER_02_Q01_P01",
     "AQA_8035_2021_NOVEMBER_02_Q01_P03",
-    "AQA_8035_2021_NOVEMBER_02_Q01_P08",
-    "AQA_8035_2021_NOVEMBER_02_Q01_P09",
     "AQA_8035_2021_NOVEMBER_02_Q01_P10",
-    "AQA_8035_2021_NOVEMBER_02_Q02_P01",
-    "AQA_8035_2021_NOVEMBER_02_Q02_P02",
     "AQA_8035_2021_NOVEMBER_02_Q02_P04",
     "AQA_8035_2021_NOVEMBER_02_Q02_P05",
     "AQA_8035_2021_NOVEMBER_02_Q02_P07",
     "AQA_8035_2021_NOVEMBER_02_Q02_P08",
     "AQA_8035_2021_NOVEMBER_02_Q03_P02",
-    "AQA_8035_2021_NOVEMBER_02_Q04_P02",
     "AQA_8035_2021_NOVEMBER_02_Q04_P03",
     "AQA_8035_2021_NOVEMBER_02_Q04_P04",
-    "AQA_8035_2021_NOVEMBER_02_Q05_P02",
     "AQA_8035_2021_NOVEMBER_02_Q05_P03",
     "AQA_8035_2021_NOVEMBER_02_Q05_P04",
-    "AQA_8035_2021_NOVEMBER_02_Q06_P02",
     "AQA_8035_2021_NOVEMBER_02_Q06_P03",
     "AQA_8035_2021_NOVEMBER_02_Q06_P04"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mapping_note": "The report’s 01.10 text on PDF page 4 discusses the 01.11 urban growth case study. Its grouped .2 line discusses completion of the chart, scored in the original booklet’s 4.1, 5.1 and 6.1.",
-   "mark_scheme_sha256": "1d8ee67a96f6d355ce6dcebbd25c7c66d276c84a75474e75b3694f6e5b841cd5"
+   "unresolved_mapping_notes": {
+    "AQA_8035_2021_NOVEMBER_02_Q01_P08": "Page 3 mentions graph-scale errors in a general mathematical-skills discussion. It does not specify whether they relate to reading the peak in Figure 5 or calculating the range.",
+    "AQA_8035_2021_NOVEMBER_02_Q01_P09": "Page 3 mentions graph-scale errors in a general mathematical-skills discussion. It does not specify whether they relate to reading the peak in Figure 5 or calculating the range."
+   }
   },
   "AQA_8035_2021_NOVEMBER_03": {
    "status": "verified_published",
@@ -3523,25 +3521,25 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 36,
+    "part": 37,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 1,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 36,
+    "part": 37,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 1,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 13,
-   "targeted_sections": 39,
+   "targeted_sections": 40,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2023_JUNE_01_Q01_P01",
@@ -3550,10 +3548,6 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_8035_2023_JUNE_01_Q01_P08"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
    "mark_scheme_sha256": "15b72c0a6abfb1fd6d316dac97517ad350b2b66531109d0299ef59088dd29967"
   },
   "AQA_8035_2023_JUNE_02": {
@@ -3668,42 +3662,44 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 30,
+    "part": 33,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 5,
+    "section": 1,
+    "none": 1,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 30,
+    "part": 33,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 5,
+    "section": 1,
+    "none": 1,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 48,
-   "targeted_sections": 28,
+   "targeted_sections": 32,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2024_JUNE_01_Q01_P01",
      "pages": [
       9
      ]
+    },
+    "section": {
+     "question_id": "AQA_8035_2024_JUNE_01_Q04_P03",
+     "pages": [
+      4
+     ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_8035_2024_JUNE_01_Q02_P07",
-    "AQA_8035_2024_JUNE_01_Q02_P08",
-    "AQA_8035_2024_JUNE_01_Q04_P03",
-    "AQA_8035_2024_JUNE_01_Q04_P04",
-    "AQA_8035_2024_JUNE_01_Q05_P04"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "f95d40add8a8a8e68374e6e4bf691e6fe54446214e1d40181f23cf8b9cc03829"
+   "mark_scheme_sha256": "f95d40add8a8a8e68374e6e4bf691e6fe54446214e1d40181f23cf8b9cc03829",
+   "mapping_note": "Page 11 labels the 2-mark OS-map and valley examples as 4.5 and 5.5. The original booklet and mark scheme place those prompts at 4.4 and 5.4. Pages 13 and 15 discuss the separate 4-mark questions printed as 4.5 and 5.5.",
+   "verified_undiscussed_question_ids": [
+    "AQA_8035_2024_JUNE_01_Q02_P08"
+   ]
   },
   "AQA_8035_2024_JUNE_02": {
    "status": "verified_published",
@@ -3723,25 +3719,25 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 32,
+    "part": 33,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 7,
+    "none": 6,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 32,
+    "part": 33,
     "parent_part": 0,
     "full_question": 0,
     "section": 0,
-    "none": 7,
+    "none": 6,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 29,
-   "targeted_sections": 29,
+   "targeted_sections": 30,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2024_JUNE_02_Q01_P01",
@@ -3750,18 +3746,16 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mapping_note": "The report refers to 4.4 in a group of six-mark scheme evaluation items. That source paragraph is not attached to the booklet’s three-mark food consumption item 4.4.",
+   "mark_scheme_sha256": "e03b4687a59c85665eeb5b89e5ef0bb823d70974d32ebfe8f574bcc259e2e78b",
+   "verified_undiscussed_question_ids": [
     "AQA_8035_2024_JUNE_02_Q01_P04",
-    "AQA_8035_2024_JUNE_02_Q02_P05",
     "AQA_8035_2024_JUNE_02_Q03_P02",
     "AQA_8035_2024_JUNE_02_Q03_P03",
     "AQA_8035_2024_JUNE_02_Q04_P02",
     "AQA_8035_2024_JUNE_02_Q05_P02",
     "AQA_8035_2024_JUNE_02_Q06_P02"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mapping_note": "The report refers to 4.4 in a group of six-mark scheme evaluation items. That source paragraph is not attached to the booklet’s three-mark food consumption item 4.4.",
-   "mark_scheme_sha256": "e03b4687a59c85665eeb5b89e5ef0bb823d70974d32ebfe8f574bcc259e2e78b"
+   ]
   },
   "AQA_8035_2024_JUNE_03": {
    "status": "verified_published",
@@ -3784,8 +3778,8 @@
     "part": 21,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 4,
+    "section": 4,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
@@ -3793,30 +3787,30 @@
     "part": 21,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 4,
+    "section": 4,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 49,
-   "targeted_sections": 20,
+   "targeted_sections": 22,
    "examples": {
+    "section": {
+     "question_id": "AQA_8035_2024_JUNE_03_Q01_P01",
+     "pages": [
+      3
+     ]
+    },
     "part": {
      "question_id": "AQA_8035_2024_JUNE_03_Q01_P02",
      "pages": [
+      3,
       6,
       7,
       9
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_8035_2024_JUNE_03_Q01_P01",
-    "AQA_8035_2024_JUNE_03_Q02_P01",
-    "AQA_8035_2024_JUNE_03_Q02_P02",
-    "AQA_8035_2024_JUNE_03_Q04_P11"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
    "mark_scheme_sha256": "b0c3b3d570c0e7410d84895c3ba91c9d0e2d9059b56f1f0eda77521cb5875afd",
    "mapping_note": "The report labels the Tudeley Village nine-mark question as 03.3 on PDF page 24; the printed question booklet labels it 03."
   },
@@ -3838,46 +3832,45 @@
    "coverage_before": "pdf_only",
    "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 31,
+    "part": 35,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 9,
+    "section": 2,
+    "none": 3,
     "pdf_only": 0,
     "no_report": 0
    },
    "scoped_units": {
-    "part": 31,
+    "part": 35,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 9,
+    "section": 2,
+    "none": 3,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 54,
-   "targeted_sections": 31,
+   "targeted_sections": 36,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2025_JUNE_01_Q01_P01",
      "pages": [
       6
      ]
+    },
+    "section": {
+     "question_id": "AQA_8035_2025_JUNE_01_Q05_P02",
+     "pages": [
+      4
+     ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "676ed1891c9c3bbc0336e13d8687974156fc0f5b24027fb19e0ca4316178a904",
+   "verified_undiscussed_question_ids": [
     "AQA_8035_2025_JUNE_01_Q02_P01",
     "AQA_8035_2025_JUNE_01_Q02_P02",
-    "AQA_8035_2025_JUNE_01_Q02_P07",
-    "AQA_8035_2025_JUNE_01_Q03_P01",
-    "AQA_8035_2025_JUNE_01_Q03_P02",
-    "AQA_8035_2025_JUNE_01_Q03_P04",
-    "AQA_8035_2025_JUNE_01_Q04_P02",
-    "AQA_8035_2025_JUNE_01_Q05_P02",
-    "AQA_8035_2025_JUNE_01_Q05_P03"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "676ed1891c9c3bbc0336e13d8687974156fc0f5b24027fb19e0ca4316178a904"
+    "AQA_8035_2025_JUNE_01_Q02_P07"
+   ]
   },
   "AQA_8035_2025_JUNE_02": {
    "status": "verified_published",
@@ -3924,11 +3917,10 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "b1a20ec7175cefef096f190fcf214a6adda4d27247e6477f1454f8198ce3a86a",
+   "verified_undiscussed_question_ids": [
     "AQA_8035_2025_JUNE_02_Q03_P02"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "b1a20ec7175cefef096f190fcf214a6adda4d27247e6477f1454f8198ce3a86a"
+   ]
   },
   "AQA_8035_2025_JUNE_03": {
    "status": "verified_published",
@@ -3951,8 +3943,8 @@
     "part": 21,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 1,
+    "section": 1,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
@@ -3960,25 +3952,29 @@
     "part": 21,
     "parent_part": 0,
     "full_question": 0,
-    "section": 0,
-    "none": 1,
+    "section": 1,
+    "none": 0,
     "pdf_only": 0,
     "no_report": 0
    },
    "pdf_page_count": 52,
-   "targeted_sections": 21,
+   "targeted_sections": 23,
    "examples": {
     "part": {
      "question_id": "AQA_8035_2025_JUNE_03_Q01_P01",
      "pages": [
+      3,
       8
+     ]
+    },
+    "section": {
+     "question_id": "AQA_8035_2025_JUNE_03_Q04_P07",
+     "pages": [
+      3,
+      4
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
-    "AQA_8035_2025_JUNE_03_Q04_P07"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
    "mark_scheme_sha256": "14756609036478226243b5ebaaa4843f7e56b3c0d6b2f3aa9952629efac944fc"
   },
   "AQA_8035_SAMPLE_01": {
@@ -4356,7 +4352,7 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_7692_SAMPLE_1_P2_Q01_1",
     "AQA_7692_SAMPLE_1_P2_Q01_2",
     "AQA_7692_SAMPLE_1_P2_Q02_1",
@@ -4387,7 +4383,7 @@
     "AQA_7692_SAMPLE_1_P2_Q16_1",
     "AQA_7692_SAMPLE_1_P2_Q16_2"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The document exemplifies three essays only: Rimas (7.1), Las bicicletas son para el verano (8.2) and Volver (14.2). The other essay prompts have no commentary in this document."
   },
   "AQA_7692_2020_AUTUMN_P1": {
    "status": "not_found",
@@ -5640,10 +5636,10 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_8700_SPEC2026_P1_Q02"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The contents page and marked responses cover questions 1, 3, 4 and 5. The other questions have no commentary in this document."
   },
   "AQA_8700_SPEC2026_P2": {
    "status": "verified_published",
@@ -5690,19 +5686,20 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "verified_undiscussed_question_ids": [
     "AQA_8700_SPEC2026_P2_Q01",
     "AQA_8700_SPEC2026_P2_Q03"
    ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified."
+   "mapping_note": "The contents page and marked responses cover questions 2, 4 and 5. The other questions have no commentary in this document."
   },
   "AQA_8182_2019_JUNE_P1": {
-   "status": "unverified",
+   "status": "verified_published",
    "checked_at": "2026-12-01",
-   "reason": "Third-party archives list the report but the matching public publisher PDF could not be verified. Official catalogue omits June 2019 and both expected legacy publisher paths return 404.",
+   "reason": "The AQA-authored report is available from a public archive. A separate public archive lists the same component and WRE filename. No live AQA-hosted PDF was found. Every linked question heading was checked against the checksum-matched booklet.",
    "archive_attempts": [
     "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-81821-WRE-JUN19.PDF",
-    "https://filestore.aqa.org.uk/resources/psychology/AQA-81821-WRE-JUN19.PDF"
+    "https://filestore.aqa.org.uk/resources/psychology/AQA-81821-WRE-JUN19.PDF",
+    "https://cdn.sanity.io/files/p28bar15/green/5a09c4eac68f319da26ae5583ff4285908d7a83e.pdf"
    ],
    "catalogue_url": "https://www.aqa.org.uk/subjects/psychology/gcse/psychology-8182/assessment-resources",
    "question_source_url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81821-QP-JUN19.pdf",
@@ -5710,33 +5707,37 @@
    "practice_cards": 11,
    "scored_units": 11,
    "coverage_before": "no_report",
-   "coverage_after": "no_report",
+   "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 0,
-    "parent_part": 0,
-    "full_question": 0,
-    "section": 0,
-    "none": 0,
-    "pdf_only": 0,
-    "no_report": 11
+    "full_question": 11,
+    "none": 0
    },
    "scoped_units": {
-    "part": 0,
-    "parent_part": 0,
-    "full_question": 0,
-    "section": 0,
-    "none": 0,
-    "pdf_only": 0,
-    "no_report": 11
-   }
+    "full_question": 11,
+    "none": 0
+   },
+   "mirror_evidence": {
+    "url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81821-WRE-JUN19.pdf",
+    "source_sha256": "ac96b432b68b53c4434c21a957cb2611be463f9838459bfde147562372cfb611",
+    "official_component": "8182/1",
+    "verified_identity": "The cover and running header identify GCSE Psychology 8182, June 2019, and the corresponding component."
+   },
+   "source_url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81821-WRE-JUN19.pdf",
+   "source_sha256": "ac96b432b68b53c4434c21a957cb2611be463f9838459bfde147562372cfb611",
+   "source_pages": 10,
+   "source_kind": "examiner_report",
+   "question_source_sha256": "1f7d609c6309072c98db75ea638ff73c5996003773b31c98ee0f3c45cf4fe47f",
+   "verified_undiscussed_question_ids": [],
+   "independent_archive_index": "https://www.papersdaddy.com/aqa/gcse/psychology-8182/2019-june"
   },
   "AQA_8182_2019_JUNE_P2": {
-   "status": "unverified",
+   "status": "verified_published",
    "checked_at": "2026-12-01",
-   "reason": "Third-party archives list the report but the matching public publisher PDF could not be verified. Official catalogue omits June 2019 and both expected legacy publisher paths return 404.",
+   "reason": "The AQA-authored report is available from a public archive. A separate public archive lists the same component and WRE filename. No live AQA-hosted PDF was found. Every linked question heading was checked against the checksum-matched booklet.",
    "archive_attempts": [
     "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-81822-WRE-JUN19.PDF",
-    "https://filestore.aqa.org.uk/resources/psychology/AQA-81822-WRE-JUN19.PDF"
+    "https://filestore.aqa.org.uk/resources/psychology/AQA-81822-WRE-JUN19.PDF",
+    "https://cdn.sanity.io/files/p28bar15/green/e89485c1aa9d3b910d64420706539209ca9e8b02.pdf"
    ],
    "catalogue_url": "https://www.aqa.org.uk/subjects/psychology/gcse/psychology-8182/assessment-resources",
    "question_source_url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81822-QP-JUN19.pdf",
@@ -5744,25 +5745,33 @@
    "practice_cards": 12,
    "scored_units": 12,
    "coverage_before": "no_report",
-   "coverage_after": "no_report",
+   "coverage_after": "page_only",
    "scoped_cards": {
-    "part": 0,
-    "parent_part": 0,
-    "full_question": 0,
-    "section": 0,
-    "none": 0,
-    "pdf_only": 0,
-    "no_report": 12
+    "full_question": 8,
+    "none": 4
    },
    "scoped_units": {
-    "part": 0,
-    "parent_part": 0,
-    "full_question": 0,
-    "section": 0,
-    "none": 0,
-    "pdf_only": 0,
-    "no_report": 12
-   }
+    "full_question": 8,
+    "none": 4
+   },
+   "mirror_evidence": {
+    "url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81822-WRE-JUN19.pdf",
+    "source_sha256": "4225eebd6730874faf8965f1087ab4a6e0dca0a4a8ab2acd9f3f3b858ae994b1",
+    "official_component": "8182/2",
+    "verified_identity": "The cover and running header identify GCSE Psychology 8182, June 2019, and the corresponding component."
+   },
+   "source_url": "https://pastpapers.co/aqa/GCSE/Psychology-8182/AQA-81822-WRE-JUN19.pdf",
+   "source_sha256": "4225eebd6730874faf8965f1087ab4a6e0dca0a4a8ab2acd9f3f3b858ae994b1",
+   "source_pages": 9,
+   "source_kind": "examiner_report",
+   "question_source_sha256": "105f2f21fdbc3ff571b5e3aa42212c07479456afa65030fbd8c375fcd9d706a8",
+   "verified_undiscussed_question_ids": [
+    "AQA_8182_2019_JUNE_P2_Q01_P1",
+    "AQA_8182_2019_JUNE_P2_Q01_P2",
+    "AQA_8182_2019_JUNE_P2_Q01_P3",
+    "AQA_8182_2019_JUNE_P2_Q06"
+   ],
+   "independent_archive_index": "https://www.papersdaddy.com/aqa/gcse/psychology-8182/2019-june"
   },
   "AQA_8062_2025_JUNE_13": {
    "status": "verified_published",
@@ -6373,14 +6382,13 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "78305d896476b81d58e43ffc646172b1b9d645147dca2358476da540e0aaaf28",
+   "verified_undiscussed_question_ids": [
     "AQA_8182_2025_JUNE_P1_Q4_2",
     "AQA_8182_2025_JUNE_P1_Q8_1",
     "AQA_8182_2025_JUNE_P1_Q12_2",
     "AQA_8182_2025_JUNE_P1_Q16"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "78305d896476b81d58e43ffc646172b1b9d645147dca2358476da540e0aaaf28"
+   ]
   },
   "AQA_8182_SAMPLE_P1": {
    "status": "not_found",
@@ -7009,12 +7017,11 @@
      ]
     }
    },
-   "full_pdf_fallback_question_ids": [
+   "mark_scheme_sha256": "be7c523ca3192b82b4c3dbbc139fbeeb1d9fe4d602171f603f22c7c077210f00",
+   "verified_undiscussed_question_ids": [
     "AQA_8182_2025_JUNE_P2_Q12_2",
     "AQA_8182_2025_JUNE_P2_Q15_2"
-   ],
-   "approximate_gap": "These units have a full-source fallback. Some are omitted by the examiner, and some have no question-specific mapping verified.",
-   "mark_scheme_sha256": "be7c523ca3192b82b4c3dbbc139fbeeb1d9fe4d602171f603f22c7c077210f00"
+   ]
   },
   "AQA_7692_SAMPLE_1_P3": {
    "status": "verified_published",
@@ -7199,7 +7206,17 @@
   "8062": "https://www.aqa.org.uk/subjects/religious-studies/gcse/religious-studies-a-8062/assessment-resources",
   "8182": "https://www.aqa.org.uk/subjects/psychology/gcse/psychology-8182/assessment-resources",
   "7181": "https://www.aqa.org.uk/subjects/psychology/as-level/psychology-7181/assessment-resources",
-  "7191": "https://www.aqa.org.uk/subjects/sociology/as-level/sociology-7191/assessment-resources"
+  "7191": "https://www.aqa.org.uk/subjects/sociology/as-level/sociology-7191/assessment-resources",
+  "7202": {
+   "url": "https://www.aqa.org.uk/subjects/art-and-design/a-level/art-and-design-7202/specification/specification-at-a-glance",
+   "practice_status": "no_written_practice_bank",
+   "reason": "Both components are non-exam assessments: personal investigation and an externally set creative assignment."
+  },
+  "8201": {
+   "url": "https://www.aqa.org.uk/subjects/art-and-design/gcse/art-and-design-8201/specification/specification-at-a-glance",
+   "practice_status": "no_written_practice_bank",
+   "reason": "Both components are non-exam assessments: portfolio and an externally set creative assignment."
+  }
  },
  "method": "Public AQA assessments catalogue, legacy filestore, official PDF covers and running headers. Printed labels checked against active question booklets. Scope sampled against report prose and question context. Link only.",
  "denominators": "Current production Practice packs, after practicePool, testPool and linkGroups/testEntries. Cards sharing scored parts count once in the displayed scope. Whole-question links on unsplit units count as exact."

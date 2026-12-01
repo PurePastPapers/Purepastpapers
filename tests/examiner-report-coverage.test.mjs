@@ -37,6 +37,8 @@ test('unmatched page-only scope remains unresolved unless source review establis
   assert.deepEqual(assess(question, document), { kind: 'full_pdf', unresolved_match: true });
   assert.deepEqual(assess(question, document, url, { verified_undiscussed_question_ids: ['Q2a'] }),
     { kind: 'unmentioned', no_question_comment: true });
+  assert.deepEqual(assess(question, { ...document, verified_undiscussed_question_ids: ['Q2a'] }),
+    { kind: 'unmentioned', no_question_comment: true });
   const matched = report([entry('page', [{ q: '2', part: '(a)' }], [])], 'page_only');
   assert.deepEqual(assess(question, matched), { kind: 'targeted_page', pages: [4] });
 });

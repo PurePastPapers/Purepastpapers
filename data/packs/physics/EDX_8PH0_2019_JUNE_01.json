@@ -3347,8 +3347,8 @@
       "scheme_question_number": "16(b)(ii)",
       "context": {
         "full_question_image_url": "assets/physics/EDX_8PH0_2019_JUNE_01/Q16_full.webp",
-        "shared_stem_html": "<p>Original question information and preceding context. Only the selected unit is scored:</p><img data-math-image=\"assets/physics/EDX_8PH0_2019_JUNE_01/Q16_U04_context.webp\" alt=\"Shared source stem for question 16\" />",
-        "full_scheme_image_url": "assets/physics/EDX_8PH0_2019_JUNE_01/Q16_scheme.webp"
+        "full_scheme_image_url": "assets/physics/EDX_8PH0_2019_JUNE_01/Q16_scheme.webp",
+        "stem_image_url": "assets/physics/EDX_8PH0_2019_JUNE_01/Q16_U04_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -3428,7 +3428,32 @@
           }
         ],
         "part_scheme_check": "verified",
-        "booklet_pages_trimmed": true
+        "booklet_pages_trimmed": true,
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.06,
+              0.068,
+              0.942,
+              0.127
+            ]
+          },
+          {
+            "page": 26,
+            "bbox": [
+              0.06,
+              0.162,
+              0.942,
+              0.198
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Keep the filament dimensions, resistance-temperature comparison and supplied constants on page 26. The qualitative switch-on assessment needs none of the preceding scored tasks."
+        ],
+        "part_display_review": "Keep the filament dimensions, resistance-temperature comparison and supplied constants on page 26. The qualitative switch-on assessment needs none of the preceding scored tasks.",
+        "part_display_review_source": "e2de6107efeac417317919562a92a8f0dcc7bc93079c76e76c08811062fd6dbe"
       },
       "part_label": "(b)(ii)"
     }

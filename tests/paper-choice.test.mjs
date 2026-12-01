@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds} from '../js/engine/paper-choice.js';
+import {DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper} from '../js/engine/paper-choice.js';
 import {validatePaper} from '../js/data/schema.js';
 
 test('a Spanish writing paper accepts two texts or one text and one film from different works', () => {
@@ -76,4 +76,21 @@ test('options that share a question keep it when any option holding it is chosen
   assert.equal(marks(sectionB), 63);
   assert.equal(marks(water), 62);
   assert.deepEqual(paperSessionQuestionIds(paper, sectionB, questionsById), sectionB);
+});
+
+test('paper sitting requires indexed questions or a paper-specific PDF', () => {
+  const paper = { total_marks: 80 };
+  const availability = (paper, hasQuestions, hasPaperPdf) => canSitPaper(paper, { hasQuestions, hasPaperPdf });
+  assert.equal(availability(paper, false, false), false);
+  assert.equal(availability(paper, false, true), true);
+  assert.equal(availability(paper, true, false), true);
+  assert.equal(availability({ ...paper, available_marks: 40 }, true, true), false);
+  assert.equal(availability({ ...paper, resources_only: true }, false, true), false);
+});
+
+test('an unindexed required question blocks interactive sitting even when available marks match', () => {
+  const paper = { total_marks: 10 };
+  const questions = new Map([['available', { marks: 10 }]]);
+  assert.deepEqual(paperSessionQuestionIds(paper, ['available'], questions), ['available']);
+  assert.deepEqual(paperSessionQuestionIds(paper, ['available', 'missing'], questions), []);
 });

@@ -29,3 +29,29 @@ test('all J587 units have an inline prompt and valid linked crop', () => {
   }
   assert.equal(units, 414); assert.equal(marks, 1080);
 });
+
+test('inline J587 scheme crops match their catalogues and linked source pages', () => {
+  const files = readdirSync(new URL('../data/packs/jpe/', import.meta.url)).filter(f => f.endsWith('.json'));
+  let count = 0;
+  for (const file of files) {
+    const pack = json(`data/packs/jpe/${file}`);
+    const catalog = json(`data/jpescheme-assets/${pack.papers[0].paper_id}.json`);
+    for (const question of pack.questions) {
+      const url = question.content.mark_scheme_image_url;
+      if (!url?.startsWith('assets/jpescheme/')) continue;
+      const asset = catalog.assets[url.split('/').at(-1)];
+      assert.ok(asset, question.question_id);
+      assert.equal(createHash('sha256').update(Buffer.from(asset.base64, 'base64')).digest('hex'), asset.sha256);
+      assert.equal(Number(question.provenance.scheme_source_url.split('#page=')[1]), question.provenance.inline_scheme_source_page ?? question.provenance.inline_scheme_source_pages?.[0]);
+      count++;
+    }
+  }
+  assert.ok(count >= 200);
+});
+
+test('page-spanning PE scheme keeps all continuation pages available', () => {
+  const pack = json('data/packs/jpe/OCR_J587_2025_JUNE_P1.json');
+  const question = pack.questions.find(q => q.question_number === '23');
+  assert.deepEqual(question.provenance.inline_scheme_source_pages, [19, 20, 21]);
+  assert.deepEqual(question.context.mark_scheme_resources.map(r => Number(r.url.split('#page=')[1])), [20, 21]);
+});

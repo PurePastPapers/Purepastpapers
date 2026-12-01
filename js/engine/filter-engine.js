@@ -9,6 +9,7 @@
 import { RAG } from '../config/app.config.js';
 import { eligibleQualificationCodes } from './paper-identity.js';
 import { hasValidMark } from './analytics.js';
+import { collapseLinked, collapseLocked } from './linked-parts.js';
 import { matchesTextbookSelection } from './textbook-index.js';
 
 /**
@@ -265,6 +266,27 @@ export function filterQuestions(questions, criteria = {}, context) {
     matches.push(question);
   }
   return { matches: sortMatches(matches, criteria.sortBy, specIndex, papersById, criteria.shuffleSeed), locked, total: questions.length };
+}
+
+/** Filter the same cards that the pupil sees, using the total tariff and displayed difficulty. */
+export function filterQuestionCards(questions, criteria, context, questionsById) {
+  const { difficulties, markBands, sortBy, ...unitCriteria } = criteria;
+  const sortCards = ['difficulty', 'marks_asc', 'marks_desc', 'shuffle'].includes(sortBy);
+  const filtered = filterQuestions(questions, {
+    ...unitCriteria,
+    sortBy: sortCards ? 'paper_order' : sortBy,
+  }, context);
+  const selectedDifficulties = nonEmpty(toSet(difficulties));
+  const matchesCard = (card) => (!selectedDifficulties || selectedDifficulties.has(card.difficulty))
+    && (!markBands?.length || markBands.some(({ min, max }) => card.marks >= min && card.marks <= max));
+  const matches = collapseLinked(filtered.matches, questionsById).filter(matchesCard);
+  const locked = collapseLocked(filtered.locked, questionsById).filter(({ question }) => matchesCard(question));
+  return {
+    matches: sortCards
+      ? sortMatches(matches, sortBy, context.specIndex, context.papersById, criteria.shuffleSeed)
+      : matches,
+    locked,
+  };
 }
 
 /**

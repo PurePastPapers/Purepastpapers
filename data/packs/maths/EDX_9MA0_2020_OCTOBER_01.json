@@ -1707,7 +1707,8 @@
       "context": {
         "full_question_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_01/Q11_full.webp",
         "stem_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_01/Q11_U02_context.webp",
-        "full_scheme_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_01/Q11_scheme.webp"
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2020_OCTOBER_01/Q11_scheme.webp",
+        "shared_stem_html": "<p>Given angle AOB = 0.635 radians to 3 significant figures, where O is the origin.</p>"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1768,7 +1769,7 @@
               0.038345,
               0.04250871080139373,
               0.961655,
-              0.5052264808362369
+              0.467595818815331
             ]
           },
           {
@@ -1782,7 +1783,6 @@
           }
         ],
         "context_reasons": [
-          "earlier \"show that\" result",
           "text printed just before this part"
         ],
         "part_scheme_regions": [
@@ -1815,40 +1815,32 @@
           }
         ],
         "part_scheme_check": "verified",
-        "context_named_parts": [
-          "EDX_9MA0_2020_OCTOBER_01_Q11_U01"
-        ],
         "context_regions_refined": [
           {
             "page": 30,
             "bbox": [
               0.038345,
-              0.042289,
+              0.04250871080139373,
               0.961655,
-              0.505463
+              0.467595818815331
             ]
           },
           {
             "page": 30,
             "bbox": [
               0.038345,
-              0.509608,
+              0.5094076655052264,
               0.961655,
-              0.535717
+              0.5358885017421603
             ]
           }
         ],
         "context_siblings_removed": "2026-11-20",
         "context_recut_from_full": "2026-11-19",
-        "dependency_detected": {
-          "EDX_9MA0_2020_OCTOBER_01_Q11_U01": "uses the value of an earlier \"Show that\" part"
-        },
-        "dependency_detected_on": "2026-11-20"
+        "part_display_review": "The question gives the angle in part (a), and the Pearson examiner report (PDF page 7) confirms part (b) can be answered without attempting part (a). Show the given angle with Figure 3 and the part (b) lead-in.",
+        "part_display_review_source": "c78b9b49c89b653e44307aceb010d1020f45ed304379b67179ebe7d1c2910e2d"
       },
-      "part_label": "(b)",
-      "depends_on_question_ids": [
-        "EDX_9MA0_2020_OCTOBER_01_Q11_U01"
-      ]
+      "part_label": "(b)"
     },
     {
       "question_id": "EDX_9MA0_2020_OCTOBER_01_Q12_U01",

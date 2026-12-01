@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { aiMarkingCandidate } from '../js/data/ai-marking.js';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
@@ -100,6 +101,7 @@ function mockedEdge(options = {}) {
     if (options.waitForModel) await options.waitForModel;
     const next = providerResponses.shift();
     if (!next) return Response.json({}, { status: 503 });
+    if (next instanceof Response) return next;
     return Response.json({
       status: 'completed',
       output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(next) }] }],
@@ -447,4 +449,54 @@ test('school marking sends the selected AQA and OCR Maths part and its exact pub
     assert.equal(Object.hasOwn(await absent.send({ ...request, partId: '(b)' }), 'marks'), false);
     assert.ok(absent.calls.every(call => call.endpoint !== 'responses'));
   }
+});
+
+test('questions with a missing required stimulus are ineligible for AI marking', async () => {
+  const { questions } = JSON.parse(await readFile(
+    new URL('../data/packs/chem/OCR_H032_2017_JUNE_02.json', import.meta.url), 'utf8',
+  ));
+  const affected = questions.filter(question => question.context?.required_stimulus_unavailable);
+  assert.deepEqual(affected.map(question => question.question_id), [
+    'OCR_H032_2017_JUNE_02_Q04_b_ii',
+    'OCR_H032_2017_JUNE_02_Q05_c',
+  ]);
+  const edge = mockedEdge({ official: true });
+  for (const question of affected) {
+    assert.equal(aiMarkingCandidate(question), false);
+    assert.deepEqual(await edge.send({ action: 'capability', questionId: question.question_id }), {
+      code: 200, status: 'unavailable',
+    });
+  }
+});
+
+test('a long official essay gets a larger metered budget and token exhaustion cannot cache an abstention', async () => {
+  const modelMark = {
+    status: 'marked', marks: 13, band: { label: 'Level 3', min: 11, max: 15 },
+    strengths: [{ quote: 'Cabinet ministers run departments', feedback: 'Identifies an influence on implementation.' }],
+    improvements: ['Compare the influence of collective Cabinet and individual ministers.'],
+  };
+  const edge = mockedEdge({ official: true, providerResponses: [
+    Response.json({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' }, usage: { input_tokens: 1050, output_tokens: 5000 } }),
+    Response.json({
+      status: 'completed',
+      output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(modelMark) }] }],
+      usage: { input_tokens: 1050, output_tokens: 3400 },
+    }),
+  ] });
+  const input = {
+    ...snapshot, questionId: 'AQA_7152_2023_JUNE_01_Q05_U01', action: 'score',
+    answerText: 'Cabinet ministers run departments and may disagree with the prime minister.',
+  };
+  assert.equal((await edge.send(input)).status, 'failed');
+  assert.equal(edge.cache.size, 0);
+  const result = await edge.send(input);
+  assert.equal(result.marks, 13);
+  assert.deepEqual(await edge.send(input), result);
+  const providerCalls = edge.calls.filter(call => call.endpoint === 'responses');
+  assert.equal(providerCalls.length, 2);
+  assert.ok(providerCalls.every(call => call.body.max_output_tokens === 5000 && call.body.reasoning.effort === 'high'));
+  const reservations = edge.calls.filter(call => call.endpoint === 'ai_marking_reserve');
+  assert.ok(reservations.every(call => call.body.p_output_token_limit === 5000));
+  const completions = edge.calls.filter(call => call.endpoint === 'ai_marking_complete');
+  assert.deepEqual(completions.map(({ body }) => [body.p_outcome, body.p_output_tokens]), [['failed', 5000], ['marked', 3400]]);
 });

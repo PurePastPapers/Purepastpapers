@@ -108,3 +108,37 @@ test('Geography packs validate against the schema and are live', () => {
   const years = read('data/curriculum/index.json').mappings.find(m => m.subject_id === 'AQA_ALEVEL_GEOG_7037');
   assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 47], [13, 36]]);
 });
+
+test('reviewed prompts omit notice-only pages and render each referenced inline figure once', () => {
+  const byId = new Map(units.map(unit => [unit.question_id, unit]));
+  const reviews = read('data/imports/geography/figure-crops.json');
+  const reviewedPages = {
+    AQA_7036_SAMPLE_01_Q04_P04: [26],
+    AQA_7037_2023_JUNE_02_Q04_P01: [24],
+    AQA_7037_SAMPLE_01_Q01_P01: [3],
+    AQA_7037_SAMPLE_01_Q06_P02: [40, 41],
+    AQA_7037_SAMPLE_02_Q01_P01: [3],
+    AQA_7037_SAMPLE_02_Q02_P02: [12, 13],
+    AQA_7037_SAMPLE_02_Q04_P02: [28, 29],
+  };
+  for (const [id, pages] of Object.entries(reviewedPages)) {
+    const q = byId.get(id);
+    assert.deepEqual(q.provenance.source_regions.map(region => region.page), pages, id);
+    assert.deepEqual(reviews[q.paper_id].source_regions[q.part_label], q.provenance.source_regions, id);
+    const filename = q.content.question_image_url.split('/').at(-1);
+    const catalogue = read(`data/geography-assets/${q.paper_id}.json`);
+    assert.ok(catalogue.assets[filename].height > 0, id);
+  }
+  const duplicates = {
+    AQA_7036_2022_JUNE_01_Q01_P04: 'Figure 2',
+    AQA_7036_2022_JUNE_01_Q02_P04: 'Figure 4',
+    AQA_7036_2022_JUNE_01_Q03_P04: 'Figure 6',
+    AQA_7036_SAMPLE_01_Q02_P04: 'Figure 4',
+    AQA_7037_SAMPLE_01_Q06_P02: 'Figure 17',
+  };
+  for (const [id, label] of Object.entries(duplicates)) {
+    const q = byId.get(id);
+    assert.ok(reviews[q.paper_id].inline_figures[q.part_label].includes(label), id);
+    assert.ok(!q.context.figures?.some(figure => figure.label === label), id);
+  }
+});

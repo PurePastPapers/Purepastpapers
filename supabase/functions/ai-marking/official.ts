@@ -1,3 +1,5 @@
+import { publishedJson } from './official-cache.ts';
+
 // Resolve published PPP packs by canonical question ID. The client supplies no
 // asset paths, assessment text, mark scheme or mark totals.
 const banks = [
@@ -56,6 +58,7 @@ type Question = {
   extended_response?: boolean;
   content?: { question_image_url?: string; mark_scheme_image_url?: string };
   context?: {
+    required_stimulus_unavailable?: string;
     full_question_image_url?: string;
     stem_image_url?: string;
     lead_in_image_url?: string;
@@ -86,29 +89,6 @@ export type OfficialQuestion = {
 const site = 'https://purepastpapers.com';
 const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
 
-async function publishedJson(url: string, fetcher: typeof fetch, limit: number): Promise<unknown> {
-  const response = await fetcher(url, { redirect: 'error', signal: AbortSignal.timeout(6500) });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Could not load official evidence');
-  const reader = response.body?.getReader();
-  if (!reader) throw new Error('Missing official evidence');
-  const decoder = new TextDecoder('utf-8', { fatal: true });
-  const chunks = [];
-  let size = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      throw new Error('Official evidence exceeds size limit');
-    }
-    chunks.push(decoder.decode(value, { stream: true }));
-  }
-  chunks.push(decoder.decode());
-  return JSON.parse(chunks.join(''));
-}
-
 export async function resolveOfficialQuestion(id: string, partId: string | null, fetcher: typeof fetch): Promise<OfficialQuestion | null> {
   const match = canonicalId.exec(id);
   if (!match) return null;
@@ -120,6 +100,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
+      q.context?.required_stimulus_unavailable ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
   const prefix = `assets/${slug}/${paper}/`;

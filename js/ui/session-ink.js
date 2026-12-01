@@ -10,7 +10,7 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=practice-ink-6';
+import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=marking-ink-2';
 
 export function createSessionInk(element, session, { onChange = () => {} } = {}) {
   const editors = new Map();

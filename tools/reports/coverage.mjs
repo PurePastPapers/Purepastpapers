@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { reportScopeReviewedFor } from '../../js/engine/examiner-report.js';
 
 const coverageKinds = [
   'exact_inline', 'shared_inline', 'parent_inline', 'question_inline', 'section_inline', 'paper_inline',
@@ -65,15 +66,13 @@ export function unitCoverage(unit, report, matches, source, evidence, status) {
     .map(([source_url, numbers]) => ({ source_url, pages: [...numbers].sort((a, b) => a - b) }));
   const exemplarLinks = matches.matches.flatMap(({ section }) => section.exemplar_links || []);
   const confirmedUndiscussed = evidence?.verified_undiscussed_question_ids?.includes(unit.question_id);
-  const complete = report && (evidence?.scope_verified_exhaustive
-    || ['integrated', 'general_only'].includes(report.coverage_status)
-    || (!report.coverage_status && report.sections.length > 0));
+  const reviewedScope = reportScopeReviewedFor(unit, report) || (report && evidence?.scope_verified_exhaustive) || confirmedUndiscussed;
   const noScopedFeedback = !strongestInline && !pagesByUrl.size && !exemplarLinks.length;
-  const unresolvedMatch = noScopedFeedback && report && !complete && !confirmedUndiscussed;
+  const unresolvedMatch = noScopedFeedback && report && !reviewedScope;
   let kind = strongestInline;
   if (!kind && (pagesByUrl.size || exemplarLinks.length)) kind = 'targeted_page';
   if (!kind && inline(report?.general)) kind = 'paper_inline';
-  if (!kind && (complete || confirmedUndiscussed)) kind = 'unmentioned';
+  if (!kind && reviewedScope) kind = 'unmentioned';
   if (!kind && source) kind = 'full_pdf';
   if (!kind && status === 'verified_published') kind = 'published_unintegrated';
   if (!kind && status === 'verified_unpublished') kind = 'verified_unpublished';
@@ -84,7 +83,7 @@ export function unitCoverage(unit, report, matches, source, evidence, status) {
     ...(secondaryPages.length ? { secondary_page_links: secondaryPages } : {}),
     ...(exemplarLinks.length ? { sample_commentary_links: exemplarLinks } : {}),
     ...(unresolvedMatch ? { unresolved_match: true } : {}),
-    ...(noScopedFeedback && (complete || confirmedUndiscussed) ? { no_question_comment: true } : {}),
+    ...(noScopedFeedback && reviewedScope ? { no_question_comment: true } : {}),
   };
 }
 
@@ -122,6 +121,11 @@ function validateReport(root, report, indexEntry, paper, source, issues) {
     sources.add(secondary.source_url);
   }
   if (report.sections.length !== indexEntry.sections) flag('Indexed section count differs from report');
+  const undiscussed = report.verified_undiscussed_question_ids || [];
+  const paperUnits = new Set(paper.question_ids);
+  if (new Set(undiscussed).size !== undiscussed.length || undiscussed.some((id) => !paperUnits.has(id))) {
+    flag('Verified undiscussed units must be unique questions from this paper');
+  }
   const ids = new Set();
   for (const section of [report.general, ...report.sections].filter(Boolean)) {
     if (section !== report.general) {
@@ -200,7 +204,7 @@ async function buildCoverage(root, filter, extraEvidence) {
   try {
     const fromCheckout = (path) => import(pathToFileURL(resolve(root, path)).href);
     const [
-      { getSubjects, getPackIndex, getBundle }, { practicePool, practiceModes, scopeBundle },
+      { getSubjects, getPackIndex, getBundle, invalidateContent }, { practicePool, practiceModes, scopeBundle },
       { testPool, testEntries }, { qualificationCode, eligibleQualificationCodes, levelOf }, { questionTier },
       { loadReport, loadReportIndex, reportSourceUrl }, { sectionsFor }, { links },
     ] = await Promise.all([
@@ -363,6 +367,8 @@ async function buildCoverage(root, filter, extraEvidence) {
         : bank.practice.papers ? 'practice'
           : bank.samples.scored_units ? 'samples_only'
             : bank.samples.papers || bank.catalogue.papers ? 'catalogue_only' : 'empty';
+      // The audit visits every bank once. Release its parsed papers before loading the next.
+      invalidateContent();
     }
     if (filter && !Object.keys(subjects).length) throw new Error(`No subject or pack folder matches ${filter}`);
     if (!filter) {
@@ -472,6 +478,15 @@ function printMarkdown(audit, baseline) {
     '',
     ...markdownBanks(audit, baseline, reportColumns, rowView),
     '',
+    '## Broader inline feedback on administered papers',
+    '',
+    'Each unit counts once at its strongest inline scope. Whole question includes feedback on split cards. Paper overview is the broadest scope.',
+    '',
+    ...markdownBanks(audit, baseline, {
+      shared_inline: 'Shared', parent_inline: 'Parent part', question_inline: 'Whole question',
+      section_inline: 'Section', paper_inline: 'Paper overview',
+    }, ({ practice }) => practice.coverage, (row) => row && broaderKinds.some((key) => row[key] > 0)),
+    '',
     '## Publisher availability for administered Practice papers',
     '',
     'Units without scoped commentary counts units from reports marked complete, including units whose panel offers a general overview. A publisher notice confirms that a report was unpublished. An unsuccessful source search leaves publication unconfirmed.',
@@ -487,12 +502,13 @@ function printMarkdown(audit, baseline) {
     ...markdownBanks(audit, baseline, {
       papers: 'Sample papers', scored_units: 'Sample units', ...availabilityColumns,
       exact_inline: 'Exact inline', broader_inline: 'Broader inline', targeted_page: 'Page link',
+      full_pdf: 'Full PDF', unmentioned: 'Undiscussed without overview',
     }, ({ samples }) => ({
       ...samples.availability, papers: samples.papers, scored_units: samples.scored_units,
       no_question_comment: samples.no_question_comment,
       exact_inline: samples.coverage.exact_inline,
       broader_inline: broaderKinds.reduce((sum, key) => sum + samples.coverage[key], 0),
-      targeted_page: samples.coverage.targeted_page,
+      targeted_page: samples.coverage.targeted_page, full_pdf: samples.coverage.full_pdf, unmentioned: samples.coverage.unmentioned,
     }), (row) => row?.papers > 0),
   ];
   console.log(rows.join('\n'));

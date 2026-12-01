@@ -7,7 +7,7 @@ import { createBus } from '../core/bus.js';
 import { uid } from '../core/utils.js';
 import { latestByQuestion } from '../engine/analytics.js';
 import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
-import { deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
+import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
@@ -594,6 +594,7 @@ export const changePassword = (currentPassword, newPassword) => activeAdapter.ch
 export async function deleteAccount() {
   const owner = user.user_id;
   await activeAdapter.deleteUser(owner, user.email);
+  if (globalThis.indexedDB) await import('./homework-drafts.js').then(store => store.clearOwner(owner)).catch(() => {});
   if (globalThis.indexedDB) await ink.deleteInkOwnerData(owner).catch(() => {});
   user = null;
   setLegacyMode(false);
@@ -1047,3 +1048,73 @@ export async function importData(data) {
 export async function resetProgress() {
   await replaceProgress(emptyProgress(user.user_id));
 }
+
+// Homework uses the current cloud identity. Discard responses if the account
+// changed while a request was in flight, including responses containing pupil data.
+async function terminalRpc(name, params = {}) {
+  const owner = cloudAccountId();
+  if (!owner) throw new Error('Sign in with a cloud account to open this page.');
+  const client = await getClient();
+  if (cloudAccountId() !== owner) throw new Error('Your account changed.');
+  const { data, error } = await client.rpc(name, params);
+  if (cloudAccountId() !== owner) throw new Error('Your account changed.');
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
+export const teacherClasses = () => terminalRpc('teacher_classes');
+export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
+export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
+export const myClasses = () => terminalRpc('teacher_my_classes');
+export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
+export const setClassSharing = (id, enabled) => terminalRpc('teacher_set_sharing', { p_class_id: id, p_enabled: enabled });
+export const leaveClass = id => terminalRpc('teacher_leave_class', { p_class_id: id });
+export const removeClassMember = (id, student) => terminalRpc('teacher_remove_member', { p_class_id: id, p_student_id: student });
+export const createClassGroup = (id, name) => terminalRpc('teacher_create_group', { p_class_id: id, p_name: name });
+export const setGroupMember = (id, student, enabled) => terminalRpc('teacher_set_group_member', { p_group_id: id, p_student_id: student, p_enabled: enabled });
+export const deleteClassGroup = id => terminalRpc('teacher_delete_group', { p_group_id: id });
+export const sharedStudySummary = (id, student) => terminalRpc('teacher_student_summary', { p_class_id: id, p_student_id: student });
+
+export const teacherCreateHomework = params => terminalRpc('teacher_create_homework', params);
+export async function teacherListHomework(params) {
+  const [fixed, personalised] = await Promise.all([terminalRpc('teacher_list_homework', params), teacherListPersonalisedHomework(params)]);
+  return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+}
+export async function studentListHomework() {
+  const [fixed, personalised] = await Promise.all([terminalRpc('student_list_homework'), studentListPersonalisedHomework()]);
+  return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+}
+export const studentStartHomework = params => terminalRpc('student_start_homework', params);
+export const studentRevealHomeworkAnswer = params => terminalRpc('student_reveal_homework_answer', params);
+export const studentSubmitHomework = params => terminalRpc('student_submit_homework', params);
+export const teacherHomeworkResults = params => terminalRpc('teacher_homework_results', params);
+
+async function homeworkDraft(operation, id, value) {
+  const owner = cloudAccountId();
+  if (!owner) throw new Error('Your cloud account is required for this draft.');
+  const store = await import('./homework-drafts.js');
+  if (owner !== cloudAccountId()) throw new Error('Your account changed.');
+  const result = await store[operation](owner, id, value);
+  if (owner !== cloudAccountId()) throw new Error('Your account changed.');
+  return result;
+}
+
+export const homeworkDraftLoad = id => homeworkDraft('load', id);
+export const homeworkDraftSave = (id, value) => homeworkDraft('save', id, value);
+export const homeworkDraftClear = id => homeworkDraft('clear', id);
+
+export const teacherCreatePersonalisedHomework = params => terminalRpc('teacher_create_personalised_homework', params);
+export const teacherListPersonalisedHomework = params => terminalRpc('teacher_list_personalised_homework', params);
+export const teacherPersonalisedResults = params => terminalRpc('teacher_personalised_results', params);
+export const studentListPersonalisedHomework = () => terminalRpc('student_list_personalised_homework');
+export const studentPinPersonalisedHomework = params => terminalRpc('student_pin_personalised_homework', params);
+export const studentRevealPersonalisedAnswer = params => terminalRpc('student_reveal_personalised_answer', params);
+export const studentSubmitPersonalisedHomework = params => terminalRpc('student_submit_personalised_homework', params);
+
+export const teacherReviewHomework = (id, student) => terminalRpc('teacher_review_homework', { p_homework_id: id, p_student_id: student });
+export const teacherSaveHomeworkReview = (id, student, question, mark, feedback) => terminalRpc('teacher_save_homework_review', {
+  p_homework_id: id, p_student_id: student, p_question_id: question, p_mark: mark, p_feedback: feedback,
+});
+export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
+export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);

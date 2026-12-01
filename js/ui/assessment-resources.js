@@ -1,9 +1,20 @@
 import { html, isSafeUrl } from '../core/dom.js';
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
-  return (paper?.assessment_resources || [])
-    .filter(resource => (resource.kind === 'transcript') === review && isSafeUrl(resource.url))
-    .map(({ label, url }) => html`<a class="${className}" href="${url}" target="_blank" rel="noopener">${label}</a>`);
+  const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
+  if (!review) {
+    resources.push(
+      { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
+      { url: paper?.resource_booklet_pdf_url, label: 'Official resource booklet (PDF)' },
+      { url: paper?.data_sheet_url, label: 'Official data sheet (PDF)' },
+    );
+  }
+  const seen = new Set();
+  return resources.filter(({ url }) => {
+    if (!isSafeUrl(url) || seen.has(url)) return false;
+    seen.add(url);
+    return true;
+  }).map(({ label, url }) => html`<a class="${className}" href="${url}" target="_blank" rel="noopener">${label}</a>`);
 }
 
 export function installAssessmentAudioBounds(root = document) {

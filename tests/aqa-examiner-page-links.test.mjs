@@ -85,4 +85,5 @@ test('AQA English specimen keeps sample answer commentary distinct from an exam 
   assert.equal(report.source_kind, 'sample_commentary');
   assert.deepEqual(pagesFor(byNumber('3'), report), [8]);
   assert.deepEqual(pagesFor(byNumber('2'), report), []);
+  assert.deepEqual(report.verified_undiscussed_question_ids, [byNumber('2').question_id]);
 });

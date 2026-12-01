@@ -3,23 +3,31 @@
   "archives": {
     "film": {
       "qualification_url": "https://www.eduqas.co.uk/qualifications/film-studies-asa-level/",
-      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38430&cultureId=en-GB"
+      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38430&cultureId=en-GB",
+      "online_exam_review_url": "https://oer.eduqas.co.uk/Pages/ProjectByArgs.aspx?lvlId=1&subId=24",
+      "written_exemplar_menu_url": "https://www.eduqas.co.uk/media/gvqinxpj/gce-as-a-level-film-studies-exemplar-menu.pdf",
+      "marking_guidance_url": "https://www.eduqas.co.uk/media/rhgpeg5m/a670qs-eduqas-a-level-film-studies-how-to-mark.pptx",
+      "sample_commentary_review": "The written exemplar menu lists A Level Components 1 and 2 from the 2022–2025 exam series. The marking guidance uses a 2019 exam question and general assessment advice. Neither identifies commentary for the sample papers."
     },
     "drama": {
       "qualification_url": "https://www.eduqas.co.uk/qualifications/drama-and-theatre-asa-level/",
-      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38417&cultureId=en-GB"
+      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38417&cultureId=en-GB",
+      "online_exam_review_url": "https://oer.eduqas.co.uk/Pages/ProjectByArgs.aspx?lvlId=1&subId=19"
     },
     "gcsedrama": {
       "qualification_url": "https://www.eduqas.co.uk/qualifications/drama-gcse/",
-      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38416&cultureId=en-GB"
+      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38416&cultureId=en-GB",
+      "online_exam_review_url": "https://oer.eduqas.co.uk/Pages/ProjectByArgs.aspx?lvlId=2&subId=19"
     },
     "gcseenglit": {
       "qualification_url": "https://www.eduqas.co.uk/qualifications/english-literature-gcse/",
-      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38424&cultureId=en-GB"
+      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38424&cultureId=en-GB",
+      "online_exam_review_url": "https://oer.eduqas.co.uk/Pages/ProjectByArgs.aspx?lvlId=2&subId=23"
     },
     "gcsefood": {
       "qualification_url": "https://www.eduqas.co.uk/qualifications/food-preparation-and-nutrition-gcse/",
-      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38431&cultureId=en-GB"
+      "key_documents_url": "https://www.eduqas.co.uk/umbraco/surface/TabSurface/GetkeydocumentsTab?qualificationId=38431&cultureId=en-GB",
+      "online_exam_review_url": "https://oer.eduqas.co.uk/Pages/ProjectByArgs.aspx?lvlId=2&subId=73"
     }
   },
   "papers": {
@@ -625,7 +633,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O21/o21-8671-01.pdf",
       "question_paper_sha256": "98d7a1ad575e82d7cacb187dc1d8cdafe18baa054511862a9ce7cc89a518de1e",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_A670QS_2021_AUTUMN_C2": {
       "bank": "film",
@@ -637,7 +646,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O21/o21-8671-02.pdf",
       "question_paper_sha256": "320b711fe07dacbab42c7a992cd8755c3cf8b6d2e752eac897bbc4a897736e35",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_A670QS_2022_JUNE_C1": {
       "bank": "film",
@@ -1709,7 +1719,8 @@
           "heading": "Question 2.1",
           "pages": [
             19,
-            20
+            20,
+            21
           ],
           "targets": [
             {
@@ -1720,7 +1731,8 @@
         {
           "heading": "Question 2.2",
           "pages": [
-            21
+            21,
+            22
           ],
           "targets": [
             {
@@ -1774,53 +1786,9 @@
               "q": "4.2"
             }
           ]
-        },
-        {
-          "heading": "Section B",
-          "pages": [
-            19
-          ],
-          "targets": [
-            {
-              "section": "B",
-              "questions": [
-                "2.1",
-                "2.2"
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "Section C",
-          "pages": [
-            22
-          ],
-          "targets": [
-            {
-              "section": "C",
-              "questions": [
-                "3.1",
-                "3.2"
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "Section D",
-          "pages": [
-            24
-          ],
-          "targets": [
-            {
-              "section": "D",
-              "questions": [
-                "4.1",
-                "4.2"
-              ]
-            }
-          ]
         }
-      ]
+      ],
+      "mapping_review": "The Section B, C and D headings lead directly into their first question comments. The remarks at the top of pages 21, 22, 23 and 24 continue the preceding numbered questions."
     },
     "EDUQAS_A670QS_SAM2017_C1": {
       "bank": "film",
@@ -1833,7 +1801,12 @@
       "question_paper_sha256": "04669b3e5ea8f2d340e78c6d1b1cc10b456d76f5030d6c86a8e6d8cc49877443",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/io0fq1as/gce-film-studies-cpd-menu.pdf#page=13",
+      "related_exemplar_note": "The CPD catalogue identifies exemplars with commentary for summer 2024. It does not associate that material with this sample paper.",
+      "current_key_documents_sample_url": "https://www.eduqas.co.uk/media/ckxldvby/wjec-eduqas-a-level-film-studies-sams.pdf",
+      "current_key_documents_sample_note": "The current Key Documents listing offers a different PDF edition of the 2017 sample booklet. The listed booklet contains examination materials and mark schemes."
     },
     "EDUQAS_A670QS_SAM2017_C2": {
       "bank": "film",
@@ -1846,7 +1819,12 @@
       "question_paper_sha256": "04669b3e5ea8f2d340e78c6d1b1cc10b456d76f5030d6c86a8e6d8cc49877443",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/io0fq1as/gce-film-studies-cpd-menu.pdf#page=13",
+      "related_exemplar_note": "The CPD catalogue identifies exemplars with commentary for summer 2024. It does not associate that material with this sample paper.",
+      "current_key_documents_sample_url": "https://www.eduqas.co.uk/media/ckxldvby/wjec-eduqas-a-level-film-studies-sams.pdf",
+      "current_key_documents_sample_note": "The current Key Documents listing offers a different PDF edition of the 2017 sample booklet. The listed booklet contains examination materials and mark schemes."
     },
     "EDUQAS_A670QS_SAM2023_C1": {
       "bank": "film",
@@ -1859,7 +1837,12 @@
       "question_paper_sha256": "92221a53c3c07be274353b7762393cfa7e87d3dc758c351e6d011452a05ade5f",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/io0fq1as/gce-film-studies-cpd-menu.pdf#page=13",
+      "related_exemplar_note": "The CPD catalogue identifies exemplars with commentary for summer 2024. It does not associate that material with this sample paper.",
+      "current_key_documents_sample_url": "https://www.eduqas.co.uk/media/jvpdlvqz/sam2-component-1-v2-updated.pdf",
+      "current_key_documents_sample_note": "The current Key Documents URL serves the same PDF as the source above, verified by SHA-256."
     },
     "EDUQAS_A670QS_SAM2023_C2": {
       "bank": "film",
@@ -1872,7 +1855,12 @@
       "question_paper_sha256": "901820769f430b015b61b142c974ad97e4bbec1e7b8cc5dba85b5cea2fca2aff",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/io0fq1as/gce-film-studies-cpd-menu.pdf#page=13",
+      "related_exemplar_note": "The CPD catalogue identifies exemplars with commentary for summer 2024. It does not associate that material with this sample paper.",
+      "current_key_documents_sample_url": "https://www.eduqas.co.uk/media/ayoc0wfq/al-component-2-sams-v2-updated.pdf",
+      "current_key_documents_sample_note": "The current Key Documents URL serves the same PDF as the source above, verified by SHA-256."
     },
     "EDUQAS_A690QS_2018_JUNE_C3": {
       "bank": "drama",
@@ -2084,7 +2072,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O20/o20-8691-03.pdf",
       "question_paper_sha256": "bd480d68fd0a57cb5c3942588c0a587305d04ba9130e65e1d39588ff4c919739",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_A690QS_2021_AUTUMN_C3": {
       "bank": "drama",
@@ -2096,7 +2085,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O21/o21-8691-03.pdf",
       "question_paper_sha256": "d732bd486072e5173def6f5caf12c704b3e4b31a384ce5199719c6ba933a4296",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_A690QS_2022_JUNE_C3": {
       "bank": "drama",
@@ -2497,7 +2487,8 @@
             }
           ]
         }
-      ]
+      ],
+      "mapping_review": "The shared feedback for Questions 6–10 includes AO3 remarks spanning pages 18–19 and the AO4 discussion on page 19. The separately headed Question 11 begins on page 20."
     },
     "EDUQAS_A690QS_2027_AEMS_C3": {
       "bank": "drama",
@@ -2510,7 +2501,10 @@
       "question_paper_sha256": "4e69032b7bcd7d7a3d6d5d6b9998f8270ff1a22aecb1c11f7a73b5044988fac2",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/hnyjdrrr/eduqas-drama-newsletter-september-25-1.pdf#page=10",
+      "related_exemplar_note": "Eduqas directs centres to Portal for written examination exemplars covering summer series. The notice does not establish commentary for this sample booklet."
     },
     "EDUQAS_A690QS_SAM_C3": {
       "bank": "drama",
@@ -2523,7 +2517,10 @@
       "question_paper_sha256": "4bec1c0f4258c5d6d58e061ce831779c0d4a2adea946d859898ae044c465ce23",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/hnyjdrrr/eduqas-drama-newsletter-september-25-1.pdf#page=10",
+      "related_exemplar_note": "Eduqas directs centres to Portal for written examination exemplars covering summer series. The notice does not establish commentary for this sample booklet."
     },
     "EDUQAS_C690QS_2018_JUNE_C3": {
       "bank": "gcsedrama",
@@ -2978,7 +2975,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5690-03.pdf",
       "question_paper_sha256": "78760dc479bdc251ae7c72a067fb9979a0c969394eb28ebab949c2ba802d1bfc",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_C690QS_2022_JUNE_C3": {
       "bank": "gcsedrama",
@@ -3952,7 +3950,10 @@
       "question_paper_sha256": "a5790cefa74fc79467c0544c20668c2b837e9aa59bb33b47e1a59c27b71a1dc9",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/hnyjdrrr/eduqas-drama-newsletter-september-25-1.pdf#page=10",
+      "related_exemplar_note": "Eduqas directs centres to Portal for written examination exemplars covering summer series. The notice does not establish commentary for this sample booklet."
     },
     "EDUQAS_C690QS_SAM_C3": {
       "bank": "gcsedrama",
@@ -3965,7 +3966,10 @@
       "question_paper_sha256": "ca112ecd7ea83441f93cc5283140383c678d0815a2b242063789a4d4e5873e07",
       "status": "not_found",
       "is_official_sample": true,
-      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located."
+      "reason": "Checked the official sample/exemplar booklet and qualification archive. The assessment material provides questions and marking guidance. No matching examiner report or assessment-specific commentary was located.",
+      "followup_evidence": "Rechecked qualification Key Documents and public Online Exam Review catalogue. No item matching this sample assessment was listed.",
+      "related_exemplar_notice_url": "https://www.eduqas.co.uk/media/hnyjdrrr/eduqas-drama-newsletter-september-25-1.pdf#page=10",
+      "related_exemplar_note": "Eduqas directs centres to Portal for written examination exemplars covering summer series. The notice does not establish commentary for this sample booklet."
     },
     "EDUQAS_C720QS_2017_SUMMER_C1": {
       "bank": "gcseenglit",
@@ -4863,7 +4867,8 @@
         {
           "heading": "Question 2.2 · Macbeth essay",
           "pages": [
-            11
+            11,
+            12
           ],
           "targets": [
             {
@@ -4909,7 +4914,8 @@
         {
           "heading": "Question 21 · A Christmas Carol",
           "pages": [
-            26
+            26,
+            27
           ],
           "targets": [
             {
@@ -4933,7 +4939,8 @@
         {
           "heading": "Question 3.2 · Unseen poetry comparison",
           "pages": [
-            30
+            30,
+            31
           ],
           "targets": [
             {
@@ -5974,7 +5981,8 @@
       "question_paper_url": "https://pastpapers.download.wjec.co.uk/O21/o21-5560-01.pdf",
       "question_paper_sha256": "04aece98fa967825b633c9ebb69878110cb32f2df8d65f6861d4c6d9dd1d5e8f",
       "status": "not_found",
-      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located."
+      "reason": "No matching official report was located in the qualification's Key Documents reports or publisher web search. No publisher notice establishing nonpublication was located.",
+      "followup_evidence": "Rechecked the qualification Key Documents, public Online Exam Review catalogue and publisher-domain searches using the qualification, series and examiner-report terminology. Online Exam Review lists summer series for this bank and has no matching item. No public report or publisher notice confirming nonpublication was located."
     },
     "EDUQAS_C560P1_2022_JUNE_C1": {
       "bank": "gcsefood",
@@ -6332,7 +6340,8 @@
         {
           "heading": "Question 9",
           "pages": [
-            6
+            6,
+            7
           ],
           "targets": [
             {
@@ -7025,7 +7034,8 @@
         {
           "heading": "Question 5(c)(ii)",
           "pages": [
-            15
+            15,
+            16
           ],
           "targets": [
             {
@@ -7047,14 +7057,26 @@
           ]
         },
         {
-          "heading": "Question 6(a)(ii)",
+          "heading": "Question 6(a)(ii)(I)",
           "pages": [
             16
           ],
           "targets": [
             {
               "q": "6",
-              "part": "(a)(ii)"
+              "part": "(a)(ii)(i)"
+            }
+          ]
+        },
+        {
+          "heading": "Question 6(a)(ii)(II)",
+          "pages": [
+            16
+          ],
+          "targets": [
+            {
+              "q": "6",
+              "part": "(a)(ii)(ii)"
             }
           ]
         },
@@ -7153,7 +7175,8 @@
             }
           ]
         }
-      ]
+      ],
+      "mapping_review": "The printed Q6(a)(ii)(I) and Q6(a)(ii)(II) have separate examiner paragraphs on page 16. The Practice unit groups all of Q6(a). Q5(c)(ii) has its closing comment at the top of page 16."
     },
     "EDUQAS_C560P1_2025_JUNE_C1": {
       "bank": "gcsefood",
@@ -7536,7 +7559,8 @@
         {
           "heading": "Question 9",
           "pages": [
-            13
+            13,
+            14
           ],
           "targets": [
             {
@@ -7565,6 +7589,16 @@
       "booklet_url": "https://www.eduqas.co.uk/media/tewf5fmf/eduqas-gcse-food-prep-nutrition-sams-from-2016-v2.pdf",
       "status": "not_found",
       "reason": "Reviewed official sample assessment material and archive. The booklet provides questions and marking guidance. No assessment-specific examiner commentary was located."
+    }
+  ],
+  "reports_outside_active_packs": [
+    {
+      "bank": "gcseenglit",
+      "year": 2021,
+      "series": "Autumn",
+      "status": "verified_published",
+      "source_url": "https://www.eduqas.co.uk/media/qnln4aup/eduqas-gcse-english-literature-report-autumn-2021.pdf",
+      "reason": "The official report covers the exceptional Autumn 2021 components. There are no matching active C720QS papers."
     }
   ]
 }

@@ -81,6 +81,8 @@ def build(config):
                 'source_note': 'Official PDF sources; read the full labelled unit and its complete scheme, including any continuation pages.',
             },
         }
+        if unit.get('shared_stem_html'):
+            q['context']['shared_stem_html'] = unit['shared_stem_html']
         if unit.get('stem_image_url'):
             q['context']['stem_image_url'] = unit['stem_image_url']
         if part:

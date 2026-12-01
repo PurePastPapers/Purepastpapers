@@ -5,6 +5,7 @@ import base64
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import re
 
@@ -38,9 +39,9 @@ def question_id(paper_id, label):
 
 
 def crop_box(region):
-    page, top, bottom = region
+    page, top, bottom, *columns = region
     # The scheme uses a wider printed table than the student paper.
-    left, right = (40, 565) if page > 16 else (52, 551)
+    left, right = columns or ((40, 565) if page > 16 else (52, 551))
     return fitz.Rect(left, top, right, bottom)
 
 
@@ -59,11 +60,13 @@ def render(doc, regions, stem, catalogue, paper_id):
             raster = page.get_pixmap(matrix=fitz.Matrix(SCALE, SCALE), clip=box, alpha=False)
             image = Image.frombytes('RGB', (raster.width, raster.height), raster.samples)
             assert ImageChops.difference(image, Image.new('RGB', image.size, 'white')).getbbox()
-            images.append(image)
-        canvas = Image.new('RGB', (max(image.width for image in images), sum(image.height for image in images)), 'white')
+            images.append((raster.x, image))
+        left = min(x for x, _ in images)
+        right = max(x + image.width for x, image in images)
+        canvas = Image.new('RGB', (right - left, sum(image.height for _, image in images)), 'white')
         y = 0
-        for image in images:
-            canvas.paste(image, (0, y))
+        for x, image in images:
+            canvas.paste(image, (x - left, y))
             y += image.height
         result = io.BytesIO()
         canvas.save(result, 'WEBP', lossless=True, method=6, exact=True)
@@ -91,6 +94,15 @@ def split_pdf(doc, relative, start, end):
         split.save(path, garbage=4, deflate=True, no_new_id=True)
 
 
+def existing_crops(paper_id):
+    pack = ROOT / f'data/packs/itbank/{paper_id}.json'
+    catalogue = ROOT / f'data/itbank-assets/{paper_id}.json'
+    if not pack.is_file() or not catalogue.is_file():
+        return {}, {}
+    questions = {q['question_id']: q for q in json.loads(pack.read_text())['questions']}
+    return questions, json.loads(catalogue.read_text())['assets']
+
+
 def build(source_dir, unit, rows):
     title, filename, sha, revision, minutes, page_count, eligibility = UNITS[unit]
     path = source_dir / f'{unit.lower()}.pdf'
@@ -107,21 +119,32 @@ def build(source_dir, unit, rows):
     questions = []
     catalogue = {}
     occupied = []
+    previous_questions, previous_assets = existing_crops(paper_id)
     with fitz.open(path) as doc:
         cover = ' '.join(doc[0].get_text().split())
         assert len(doc) == page_count and unit in cover and 'total mark for this paper is 60' in cover and revision in cover
         assert ('1 hour 15 minutes' if minutes == 75 else '1 hour 30 minutes') in cover
         assert 'mark scheme' in doc[16].get_text().lower() and unit in doc[16].get_text()
         printed_marks = []
-        for page in doc[1:14]:
+        for page_number, page in enumerate(doc[1:14], start=2):
             for block in page.get_text('dict')['blocks']:
                 for line in block.get('lines', []):
                     for span in line['spans']:
                         mark = re.fullmatch(r'\[(\d+)\]', span['text'].strip())
                         if mark and span['bbox'][0] > 510:
-                            printed_marks.append(int(mark[1]))
-        assert printed_marks == [row[1] for row in rows]
-        for label, marks, own, scheme, context, point, preview, *dependency in rows:
+                            printed_marks.append((int(mark[1]), page_number, fitz.Rect(span['bbox'])))
+        assert [marks for marks, _, _ in printed_marks] == [row[1] for row in rows]
+        for row, (_, mark_page, mark_box) in zip(rows, printed_marks):
+            label, marks, own, scheme, context, point, preview, *dependency = row
+            assert mark_page == own[0]
+            prompt = [own]
+            if not crop_box(own).contains(mark_box):
+                assert mark_box.y0 >= own[2], (unit, label, mark_box)
+                # Keep the printed tariff without restoring the answer lines between rows.
+                prompt.append([
+                    mark_page, math.floor(mark_box.y0) - 1, math.ceil(mark_box.y1) + 1,
+                    math.floor(mark_box.x0) - 1, math.ceil(mark_box.x1) + 1,
+                ])
             assert 2 <= own[0] <= 14 and (context is None or 2 <= context[0] <= 14)
             assert all(20 <= segment[0] <= page_count for segment in scheme)
             extracted_scheme = re.sub(r'\s+', '', extracted(doc, scheme[0]))
@@ -134,11 +157,35 @@ def build(source_dir, unit, rows):
             assert own_label.startswith(allowed_starts), (unit, label, own_label[:64])
             topic = point.split('.')[0]
             occupied.append(own)
+            if len(prompt) > 1:
+                occupied.append(prompt[-1][:3])
             uid = question_id(paper_id, label)
+            prompt_regions = source_regions(doc, prompt)
+            scheme_regions = source_regions(doc, scheme)
+            context_regions = source_regions(doc, [context] if context else [])
+            previous = previous_questions.get(uid, {})
+            provenance = previous.get('provenance', {})
+            # Preserve pinned exports across renderer changes when official bytes
+            # and the documented crop regions have stayed exactly the same.
+            for kind, regions_key, regions in (
+                ('question', 'source_regions', prompt_regions), ('scheme', 'scheme_regions', scheme_regions),
+            ):
+                asset = f'{uid}_{kind}.webp'
+                prior_path = previous.get('content', {}).get(
+                    'question_image_url' if kind == 'question' else 'mark_scheme_image_url')
+                if (asset in previous_assets and prior_path == f'assets/itbank/{paper_id}/{asset}'
+                        and provenance.get('render_scale') == SCALE
+                        and provenance.get(f'{kind}_source_sha256') == sha and provenance.get(regions_key) == regions):
+                    catalogue[asset] = previous_assets[asset]
             stem = {}
             if context:
                 key = '_'.join(map(str, context))
-                stem['stem_image_url'] = render(doc, [context], f'context_{key}.webp', catalogue, paper_id)
+                asset = f'context_{key}.webp'
+                if (asset in previous_assets and provenance.get('question_source_sha256') == sha
+                        and provenance.get('render_scale') == SCALE and provenance.get('context_regions') == context_regions
+                        and previous.get('context', {}).get('stem_image_url') == f'assets/itbank/{paper_id}/{asset}'):
+                    catalogue[asset] = previous_assets[asset]
+                stem['stem_image_url'] = render(doc, [context], asset, catalogue, paper_id)
             question = {
                 **identity, 'question_id': uid, 'parent_question_id': f'{paper_id}_Q{int(number):02d}',
                 'source_type': 'real_past_paper', 'component': unit, 'question_number': number,
@@ -149,7 +196,7 @@ def build(source_dir, unit, rows):
                 'include_in_custom_pool': True, 'extended_response': marks >= 6,
                 'content': {
                     'question_html': '', 'mark_scheme_html': '',
-                    'question_image_url': render(doc, [own], f'{uid}_question.webp', catalogue, paper_id),
+                    'question_image_url': render(doc, prompt, f'{uid}_question.webp', catalogue, paper_id),
                     'mark_scheme_image_url': render(doc, scheme, f'{uid}_scheme.webp', catalogue, paper_id),
                 },
                 'context': stem, 'scheme_scope': 'part', 'scheme_question_number': label,
@@ -157,8 +204,8 @@ def build(source_dir, unit, rows):
                     'review_status': 'model_reviewed', 'reviewer_type': 'model',
                     'question_source_url': url, 'scheme_source_url': url,
                     'question_source_sha256': sha, 'scheme_source_sha256': sha, 'source_revision': revision,
-                    'source_regions': source_regions(doc, [own]), 'scheme_regions': source_regions(doc, scheme),
-                    'context_regions': source_regions(doc, [context] if context else []),
+                    'source_regions': prompt_regions, 'scheme_regions': scheme_regions,
+                    'context_regions': context_regions,
                     'original_parts': [label], 'part_scheme_check': 'verified', 'render_scale': SCALE,
                     'coordinate_system': 'CropBox, zero rotation, 1-indexed pages',
                 },

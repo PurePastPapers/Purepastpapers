@@ -13,16 +13,16 @@ import * as api from '../../data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
-import { countByNode, filterQuestions } from '../../engine/filter-engine.js';
+import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
-import { collapseLinked, collapseLocked, expandLinkedIds, groupEntry, linkGroups } from '../../engine/linked-parts.js';
+import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-controls-1';
+import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-privacy-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -33,7 +33,7 @@ import { questionsForScience, scienceLeaves, sciencesOf, specForScience, validSc
 import { isTiered, questionsForTier, savedTier, searchTierIntent, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { zoomButton } from '../zoom.js';
 import { hasExaminerReport, loadReportIndex, reportLabel, reportPanel, reportQuestionLabel, revealPanel } from '../../data/examiner-reports.js';
-import { placeQuestion } from '../question-fit.js';
+import { observeQuestionLayouts, placeQuestion } from '../question-fit.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
@@ -41,8 +41,8 @@ import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=practice-ink-6';
-import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
+import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
 const SOURCE_CHOICES = [
@@ -336,6 +336,10 @@ export async function mount(element, context) {
     }, '');
     if (!draft?.typed_at || draft.typed_at <= newest) delete state.drafts[id];
   }
+  if (!state.branchDraftVersion) {
+    restoreBranchDrafts(state.drafts, bundle.questionsById);
+    state.branchDraftVersion = 1;
+  }
   if (!Array.isArray(state.schemeQuestions)) state.schemeQuestions = state.showScheme && state.openQuestion ? [state.openQuestion] : [];
   if (!Array.isArray(state.closedQuestions)) state.closedQuestions = [];
   if (!Array.isArray(state.reportQuestions)) state.reportQuestions = [];
@@ -421,7 +425,7 @@ export async function mount(element, context) {
   const oldGroups = state.selectionVersion < 1 && selected.some((id) => id.startsWith('LINKED_'))
     ? linkGroups(bundle.questionsById, bundle.papersById, { includeSiblingParts: true })
     : new Map();
-  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || [id])
+  state.selected = [...new Set(selected.flatMap((id) => oldGroups.get(id) || retiredLinkedMembers(id, bundle.questionsById) || [id])
     .map((id) => bundle.questionsById.get(id)?.linked_group?.id || id)
     .filter((id) => {
       const entry = entryOf(id);
@@ -487,7 +491,7 @@ export async function mount(element, context) {
   const needsChoice = (cardId) => Boolean(user) && goOptions(cardId).length > 0 &&
     (state.goes[cardId] === undefined || (state.goes[cardId] !== 'new' && !currentGo(cardId)));
   const partAttempt = (cardId, partId) => currentGo(cardId)?.parts.get(partId) || null;
-  // Two graph variants can both be visible. Keep their draft answers and marks separate.
+  // Branches can both be visible. Keep their draft answers and marks separate.
   const partStateKey = (cardId, partId) => cardId?.startsWith('LINKED_BRANCH_') ? `${cardId}:${partId}` : partId;
   const answerOf = (cardId, partId = cardId) => state.drafts[partStateKey(cardId, partId)]?.answer ?? (partAttempt(cardId, partId)?.answer || '');
   const inkEditors = new Map();
@@ -1642,7 +1646,7 @@ export async function mount(element, context) {
                   ? html`<div class="qsplit__main is-scheme is-compare">
                     <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
                       <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span></span>${zoomButton('question')}</div>
-                      ${linkedPartBody(part)}
+                      ${linkedPartBody(part, entry)}
                     </div>
                     <div class="qcompare__scheme" data-zoom-src="Mark scheme ${label(part)} · ${ref}">
                       <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${icon('eye', { size: 14 })} Mark scheme ${label(part)}</b></span>${zoomButton('mark scheme')}</div>
@@ -1651,7 +1655,7 @@ export async function mount(element, context) {
                   </div>`
                   : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
                     <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
-                    ${linkedPartBody(part)}
+                    ${linkedPartBody(part, entry)}
                   </div>`}
                 <div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
@@ -1692,14 +1696,12 @@ export async function mount(element, context) {
     const valid = Number.isInteger(min) && min >= 0 && (max === Infinity || Number.isInteger(max)) && max >= min;
     const bands = customMarks ? [{ min: valid ? min : Infinity, max: valid ? max : -Infinity }]
       : bandOptions.filter((band) => state.bands.includes(band.id));
-    const filtered = filterQuestions(
+    const { matches, locked } = filterQuestionCards(
       scopedPool(),
       criteria({ difficulties: state.difficulties, markBands: bands, markStatuses: state.markStatuses, search: searchIntent().search }),
       engineContext,
+      bundle.questionsById,
     );
-    // Linked parts are one question: one card, locked unless every part is learned.
-    const matches = collapseLinked(filtered.matches, bundle.questionsById);
-    const locked = collapseLocked(filtered.locked, bundle.questionsById);
     const sorted = matches;
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
@@ -1750,7 +1752,7 @@ export async function mount(element, context) {
             </p>`
           : ''}
       ${sorted.length
-        ? html`<div class="qlist">${visible.map((question) => questionCard(question))}</div>`
+        ? html`<div class="qlist" data-next-page-first="${sorted[state.page * PAGE_SIZE]?.question_id || ''}">${visible.map((question) => questionCard(question))}</div>`
         : questionBank.length ? emptyState({
             iconName: 'filter',
             title: 'No questions match',
@@ -1801,16 +1803,17 @@ export async function mount(element, context) {
 
   // Answer box below short questions and beside long ones, each question sized to fit the
   // screen (js/ui/question-fit.js).
+  let layoutObserver;
   function fitOpenQuestions() {
+    layoutObserver?.disconnect();
     if (window.matchMedia('(any-pointer: coarse)').matches) return;
-    for (const grid of element.querySelectorAll('.qsplit[data-qfit]')) {
+    layoutObserver = observeQuestionLayouts(element.querySelectorAll('.qsplit[data-qfit]'), grid =>
       placeQuestion(grid, {
         body: grid.querySelector('.qsplit__main'),
         card: grid.querySelector('.qsplit__main'),
         side: grid.querySelector('.qsplit__side'),
         available: () => window.innerHeight - 110,
-      });
-    }
+      }));
   }
 
   function draw() {
@@ -1825,7 +1828,7 @@ export async function mount(element, context) {
         </div>`,
       );
     } else {
-      const base = filterQuestions(scopedPool(), criteria(), engineContext).matches;
+      const base = filterQuestionCards(scopedPool(), criteria(), engineContext, bundle.questionsById).matches;
       setHtml(
         $('[data-body]', element),
         html`<div class="browser">
@@ -1885,7 +1888,8 @@ export async function mount(element, context) {
       if (!main) return;
       // Question and mark scheme together: show both if they fit, else start at the mark scheme.
       const scheme = main.querySelector('.qcompare__scheme');
-      const view = scheme && main.getBoundingClientRect().height > window.innerHeight * 0.85 ? scheme : main;
+      const schemeBelowView = scheme && scheme.getBoundingClientRect().top > window.innerHeight * 0.55;
+      const view = scheme && (schemeBelowView || main.getBoundingClientRect().height > window.innerHeight * 0.85) ? scheme : main;
       const box = view.getBoundingClientRect();
       const header = document.querySelector('.topnav');
       const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
@@ -1936,7 +1940,7 @@ export async function mount(element, context) {
       if (!timed()) {
         const order = $('[data-sort]', element);
         if (order) order.value = state.shuffled ? '' : state.sort;
-        const base = filterQuestions(scopedPool(), criteria(), engineContext).matches;
+        const base = filterQuestionCards(scopedPool(), criteria(), engineContext, bundle.questionsById).matches;
         for (const button of element.querySelectorAll('[data-multi="difficulties"], [data-multi="bands"]')) {
           const band = bandOptions.find((item) => item.id === button.dataset.value);
           const count = base.filter((question) => button.dataset.multi === 'difficulties'
@@ -2047,7 +2051,7 @@ export async function mount(element, context) {
       if (question && !body.hasChildNodes()) {
         setHtml(body, html`<p class="small muted">${question.is_linked_group ? linkedRef(question, bundle.papersById) : questionRef(question, bundle.papersById)}</p>
           ${question.is_linked_group
-            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part))}`
+            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part, question))}`
             : questionBody(question)}`);
       }
     }
@@ -2126,7 +2130,7 @@ export async function mount(element, context) {
   on(element, 'click', '[data-reset-filters]', () => change(() => {
     const kept = {
       mode: state.mode, science: state.science, topicOrganisation: state.topicOrganisation,
-      selected: state.selected, drafts: state.drafts, goes: state.goes,
+      selected: state.selected, drafts: state.drafts, branchDraftVersion: state.branchDraftVersion, goes: state.goes,
       closedQuestions: state.closedQuestions, schemeQuestions: state.schemeQuestions,
       reportQuestions: state.reportQuestions, contextQuestions: state.contextQuestions,
       referenceQuestions: state.referenceQuestions,
@@ -2162,16 +2166,16 @@ export async function mount(element, context) {
     $('[data-output]', element)?.scrollIntoView({ block: 'start' });
   });
   on(element, 'click', '[data-minutes]', (event, button) => change(() => (state.minutes = Number(button.dataset.minutes))));
-  on(
-    element,
-    'input',
-    '[data-minutes-input]',
-    debounce((event, input) => {
-      if (minutesInputValid()) change(() => (state.minutes = Math.round(Number(input.value))), { keepControls: true });
-    }, 350),
-  );
-  // Checked straight away (not debounced), so Start and Export can refuse a length outside 5 to 240.
-  on(element, 'input', '[data-minutes-input]', () => minutesInputValid());
+  const updateCustomLength = debounce(() => {
+    const input = $('[data-minutes-input]', element);
+    if (!element.isConnected || !input || !minutesInputValid()) return;
+    const minutes = Math.round(Number(input.value));
+    if (minutes !== state.minutes) change(() => { state.minutes = minutes; }, { keepControls: true });
+  }, 350);
+  on(element, 'input', '[data-minutes-input]', () => {
+    minutesInputValid();
+    updateCustomLength();
+  });
   on(element, 'click', '[data-difficulty]', (event, button) => change(() => (state.difficulty = button.dataset.difficulty)));
   on(element, 'click', '[data-source]', (event, button) => change(() => (state.source = button.dataset.source)));
   on(element, 'click', '[data-clear-group]', (event, button) => change(() => (state[button.dataset.clearGroup] = [])));
@@ -2639,17 +2643,21 @@ export async function mount(element, context) {
   // Next question: close this card and open the one below it. Never asks anything, and a typed
   // answer stays in the draft (state.drafts) whether or not it was marked.
   on(element, 'click', '[data-next]', (event, button) => {
-    const cards = [...element.querySelectorAll('article[data-card], article[data-group]')];
     const here = button.closest('article');
-    const next = cards[cards.indexOf(here) + 1];
+    const next = here.nextElementSibling;
     const id = button.dataset.next;
-    const nextId = next?.dataset.card || next?.dataset.group;
+    const nextId = next?.dataset.card || next?.dataset.group || here.parentElement.dataset.nextPageFirst;
     change(() => {
+      if (!next && nextId) state.page += 1;
       if (!state.closedQuestions.includes(id)) state.closedQuestions.push(id);
       state.schemeQuestions = state.schemeQuestions.filter((item) => item !== id);
       if (nextId) state.closedQuestions = state.closedQuestions.filter((item) => item !== nextId);
     }, { keepControls: true, keepPage: true });
-    if (nextId) requestAnimationFrame(() => element.querySelector(`[data-card="${CSS.escape(nextId)}"], [data-group="${CSS.escape(nextId)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    if (nextId) requestAnimationFrame(() => {
+      const card = element.querySelector(cardSelector(nextId));
+      if (event.detail === 0) card?.querySelector('[data-open]')?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
     else toast('That was the last question in this list.', { type: 'info' });
   });
 
@@ -2671,7 +2679,11 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-export-test]', async (event, button) => {
     const built = button.dataset.exportTest === 'built';
-    if (built && !minutesInputValid()) return refuseLength();
+    if (built) {
+      if (!minutesInputValid()) return refuseLength();
+      updateCustomLength.flush();
+      button = $('[data-export-test="built"]', element);
+    }
     const ids = built ? currentTest?.question_ids : state.selected;
     if (!ids?.length) return;
     const title = built ? `Custom ${fmtMinutes(currentTest.time_limit_minutes)} test · ${subject.subject}` : `Question set · ${subject.subject}`;
@@ -2706,8 +2718,10 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-start-test]', async (event, button) => {
     if (!minutesInputValid()) return refuseLength();
+    updateCustomLength.flush();
     const test = currentTest;
     if (!test?.questions.length) return;
+    button = $('[data-start-test]', element);
     button.disabled = true;
     const minutes = test.time_limit_minutes;
     const paper = {
@@ -2744,4 +2758,11 @@ export async function mount(element, context) {
     save();
     context.navigate(routeOf(links.session(session.session_id)));
   });
+
+  return () => {
+    window.removeEventListener('resize', onResize);
+    layoutObserver?.disconnect();
+    stopHolding?.();
+    disposeInkEditors();
+  };
 }

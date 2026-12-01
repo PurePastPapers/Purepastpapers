@@ -1145,9 +1145,9 @@
       "scheme_question_number": "4(b)",
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_full.webp",
-        "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_context.webp",
+        "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_reviewed_stem.webp",
         "full_scheme_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_scheme.webp",
-        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_leadin.webp"
+        "lead_in_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q04_U02_source_lead.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1213,16 +1213,15 @@
         "context_bridge_text": "π < < The tangent to C at the point A, where 0 θ , is parallel to the initial line. 2",
         "context_regions": [
           {
-            "page": 10,
             "bbox": [
-              0.038345,
-              0.219999,
-              0.961655,
-              0.24668
-            ]
+              0.13,
+              0.127,
+              0.87,
+              0.151
+            ],
+            "page": 10
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
           "text printed just before this part"
         ],
@@ -1255,7 +1254,18 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "source_lead_in_regions": [
+          {
+            "bbox": [
+              0.128,
+              0.213,
+              0.758,
+              0.246
+            ],
+            "page": 10
+          }
+        ]
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
@@ -1753,7 +1763,13 @@
       "depends_on_question_ids": [
         "EDX_9FM0_2023_JUNE_P2_Q05_U01"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U02_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U02_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9FM0_2023_JUNE_P2_Q05_U03",
@@ -1935,7 +1951,13 @@
       },
       "module_id": "CP",
       "official_paper_code": "9FM0/02",
-      "part_label": "(c)(i)"
+      "part_label": "(c)(i)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U03_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U03_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9FM0_2023_JUNE_P2_Q05_U04",
@@ -2152,7 +2174,13 @@
         "EDX_9FM0_2023_JUNE_P2_Q05_U01",
         "EDX_9FM0_2023_JUNE_P2_Q05_U03"
       ],
-      "part_label": "(c)(ii)"
+      "part_label": "(c)(ii)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U03_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q05_U03_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9FM0_2023_JUNE_P2_Q06_U01",
@@ -2442,6 +2470,7 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "7(b)",
+      "scheme_source_note": "The question paper allocates 2 marks. Pearson’s mark scheme shows two one-mark awards and prints a subtotal of 1. Use the two awards to score this part.",
       "context": {
         "full_question_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q07_full.webp",
         "stem_image_url": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q07_U02_context.webp",
@@ -2580,7 +2609,13 @@
       "depends_on_question_ids": [
         "EDX_9FM0_2023_JUNE_P2_Q07_U01"
       ],
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q07_U02_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q07_U02_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9FM0_2023_JUNE_P2_Q08_U01",
@@ -3267,7 +3302,13 @@
       "depends_on_question_ids": [
         "EDX_9FM0_2023_JUNE_P2_Q08_U03"
       ],
-      "part_label": "(c)(ii)"
+      "part_label": "(c)(ii)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q08_U04_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q08_U04_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9FM0_2023_JUNE_P2_Q08_U05",
@@ -4178,7 +4219,13 @@
       "depends_on_question_ids": [
         "EDX_9FM0_2023_JUNE_P2_Q09_U03"
       ],
-      "part_label": "(d)"
+      "part_label": "(d)",
+      "lead_in_overlap": {
+        "lead": "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q09_U04_leadin.webp",
+        "stems": [
+          "assets/fmaths/EDX_9FM0_2023_JUNE_P2/Q09_U04_context.webp"
+        ]
+      }
     }
   ],
   "source_counts": {

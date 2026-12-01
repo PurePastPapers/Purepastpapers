@@ -15,7 +15,7 @@ MAPS = Path(__file__).with_name('maps')
 # Two adjacent photographs are stacked in their printed order.
 STIMULUS = (75, 85, 520, 760)
 ASSETS = {
-    2018: [('page2.webp', [(2, STIMULUS)]), ('q2-graphs.webp', [(4, (54, 140, 540, 340))])],
+    2018: [('page2.webp', [(2, STIMULUS)]), ('q2-graphs.webp', [(4, (54, 164, 540, 340))])],
     2019: [('page2.webp', [(2, STIMULUS)])],
     2020: [('page2.webp', [(2, STIMULUS)]), ('page5.webp', [(5, (95, 190, 500, 265))])],
     2021: [('page2.webp', [(2, STIMULUS)]), ('q2a.webp', [(5, (168, 162, 419, 391))])],

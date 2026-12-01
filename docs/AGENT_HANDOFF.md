@@ -2,6 +2,21 @@
 
 Last updated: 2026-11-28 (Europe/London)
 
+## Question banks and scored parts (1 December 2026)
+
+[PR #155](https://github.com/PurePastPapers/Purepastpapers/pull/155) covers the Question Picker, Build a Test and full-paper runner. The reference cases are Edexcel 9MA0/01 October 2020 Q11(a) and Q11(b), which have separate examiner commentary, and 9FM0/02 June 2023 Q7(b), whose two-mark tariff agrees with the question paper. OCR GCSE PE uses 290 printed parts in place of 101 grouped entries across 18 papers. Existing saved tests can still resolve both published shapes of the 101 original records.
+
+The integrated catalogue has 40 subjects, 52 qualification/board rows and 1,659 paper records. Local Chromium scoring and saved-review checks covered all 50 populated rows and all 48 rows offering full sittings. OCR Applied Science H051/H151 has partial specimen practice. The two Art and Design rows have no written exam. The PR links the code and CI. The separate audit evidence records verification against the production domain.
+
+## Teacher terminal pilot
+
+The teacher terminal is on a founder-review branch. The launch switch is
+`FEATURES.teacherTerminal.enabled` in `js/config/phases.js`. Staff still need a
+database grant. Class membership and voluntary Data Hub sharing are separate.
+See [the implementation plan](TEACHER-TERMINAL-PLAN.md) and
+[the private staff provisioning procedure](teacher-phase1-admin.md).
+Use synthetic accounts for testing until the founders clear real pupil use.
+
 ## Current release state (28 November 2026)
 
 This section supersedes historical implementation/deployment claims below. Production

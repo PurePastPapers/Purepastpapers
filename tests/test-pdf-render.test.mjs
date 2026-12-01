@@ -358,3 +358,64 @@ function extractHexText(input) {
     return String.fromCharCode(...hex.map((byte) => Number.parseInt(byte, 16)));
   }).join('\n');
 }
+
+test('9FM0/02 June 2023 Q4(b)–(c) exports its defining equation and tangent statement once', async (t) => {
+  const paperId = 'EDX_9FM0_2023_JUNE_P2';
+  const { questions, papers } = JSON.parse(await readFile(new URL(`../data/packs/fmaths/${paperId}.json`, import.meta.url)));
+  const requiredStem = 'Q04_U02_reviewed_stem.webp';
+  const leadIn = 'Q04_U02_source_lead.webp';
+  const assets = JSON.parse(await readFile(new URL(`../data/fmaths-assets/${paperId}.json`, import.meta.url)));
+  t.mock.method(globalThis, 'fetch', async (path) => {
+    assert.equal(path, `data/fmaths-assets/${paperId}.json`);
+    return Response.json(assets);
+  });
+  const { createTestSnapshot, resolveTestSnapshot } = await import('../js/engine/test-snapshot.js');
+  const { linkGroups } = await import('../js/engine/linked-parts.js');
+  const [paper] = papers;
+  const questionsById = new Map(questions.map(question => [question.question_id, question]));
+  const papersById = new Map([[paperId, paper]]);
+  linkGroups(questionsById, papersById);
+  const id = (suffix) => `${paperId}_Q04_${suffix}`;
+  const bundle = { subject: { subject_id: paper.subject_id }, questionsById, papersById };
+  const snapshot = createTestSnapshot({ bundle, ids: [id('U03')] });
+  assert.deepEqual(snapshot.groups[0].parts.map(part => part.id), [id('U02'), id('U03')]);
+  assert.equal(snapshot.totalMarks, 5);
+  const prepared = await prepareTestPdf(snapshot, resolveTestSnapshot(snapshot, bundle));
+  assert.deepEqual(prepared.missing, []);
+  const blocks = prepared.question.groups[0].blocks;
+  const expected = [requiredStem, leadIn, 'Q04_U02.webp', 'Q04_U03.webp'];
+  assert.deepEqual(blocks.filter(block => block.type === 'image').map(block => Buffer.from(block.data).toString('base64')),
+    expected.map(name => assets.assets[name].base64));
+  assert.deepEqual(blocks.filter(block => block.type === 'answer').map(block => block.marks), [4, 1]);
+
+  const originalFirstPart = questionsById.get(id('U02'));
+  const firstPart = { ...originalFirstPart, context: { stem_image_url: originalFirstPart.context.stem_image_url } };
+  const target = questionsById.get(id('U03'));
+  // Its metadata declares that the later lead-in was already printed in the shared stem.
+  const repeated = { ...target, context: originalFirstPart.context, provenance: { source_lead_in_in_stem: true } };
+  const repeatedSnapshot = createTestSnapshot({
+    bundle: { ...bundle, questionsById: new Map([[firstPart.question_id, firstPart], [target.question_id, repeated]]) },
+    ids: [target.question_id],
+  });
+  const repeatedPdf = await prepareTestPdf(repeatedSnapshot, new Map([
+    [firstPart.question_id, { question: firstPart, paper }],
+    [target.question_id, { question: repeated, paper }],
+  ]));
+  assert.equal(repeatedPdf.question.groups[0].blocks.filter(block => block.alt?.startsWith('Printed lead-in')).length, 0);
+  const skippedStem = await prepareTestPdf(repeatedSnapshot, new Map([
+    [firstPart.question_id, { question: { ...firstPart, context: {} }, paper }],
+    [target.question_id, { question: repeated, paper }],
+  ]));
+  assert.equal(skippedStem.question.groups[0].blocks.filter(block => block.alt?.startsWith('Printed lead-in')).length, 1);
+});
+
+test('duplicate lead-in metadata matches the exact stem and ignores a superseded lead crop', async () => {
+  const paperId = 'EDX_9FM0_2022_JUNE_P3B';
+  const { questions } = JSON.parse(await readFile(new URL(`../data/packs/fmaths/${paperId}.json`, import.meta.url)));
+  const { leadInStems } = await import('../js/engine/question-resources.js');
+  const question = questions.find(part => part.question_id === `${paperId}_Q06_U03`);
+  const stem = `assets/fmaths/${paperId}/Q06_U02_context.webp`;
+  assert.ok(leadInStems(question).includes(stem));
+  const revised = { ...question, context: { ...question.context, lead_in_image_url: 'replacement.webp' } };
+  assert.ok(!leadInStems(revised).includes(stem));
+});

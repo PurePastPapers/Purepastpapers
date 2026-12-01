@@ -1,9 +1,24 @@
-# Teacher terminal: plan and decisions (not built yet)
+# Teacher terminal plan and implementation
 
-Status: **planning only. Nothing in this document is built.** Written 30 November 2026 from a
-conversation with the project owner. Read this before starting any teacher, class or homework
-work. Compare it with the school's product requirements document (PRD) once that arrives, and
-read "Who decides" first.
+**All four phases are implemented on the review branch.** The public launch flag is off.
+Approved staff open `#/teacher`. Invited testers use `#/join/<code>` or enter a
+code at `#/join`. Their memberships and revocable sharing controls live at
+`#/classes`. Operator provisioning, revocation and rollback are in
+[the phase 1 runbook](teacher-phase1-admin.md).
+
+Teachers can set a fixed paper or built test with a deadline for a class, group or individual.
+Each assigned pupil gets a subject-specific snapshot. Opening a scheme first saves a locked
+copy of the typed answer and handwriting. Submitted results include self marks, time
+from start to submission (including breaks), late status and topic/spec-point losses.
+
+For topic practice and mistakes homework, teachers select specification points and a
+question count. The database pins each pupil's eligible questions against that pupil's
+own progress and the teacher's question pool. Reopening homework preserves the selection.
+
+Teacher review opens only submitted questions from the teacher's own class, including
+the locked typed answer and attached handwriting. A teacher can revise a mark and add
+short feedback. The pupil sees it on reopening the homework. Class results use the
+reviewed mark when available, preserving the original self mark.
 
 ## Who decides
 
@@ -25,9 +40,9 @@ school; the school does not own or direct it.
 ## Why
 
 A school has agreed to roll PurePastPapers out to its year groups for homework and revision.
-The school is expected to send a PRD for a "teacher terminal". **Wait for that PRD and the
-founders' go-ahead before building.** Use the PRD as input; the founders decide what goes in,
-and this file should be updated with their decisions.
+The school is expected to send a PRD for a "teacher terminal". The founders authorised implementation of all four phases on 1 December 2026.
+School requirements remain input for their review. The founders also approved
+locking typed answers and handwriting when a pupil opens a homework mark scheme.
 
 ## Decisions the owner has made
 
@@ -78,7 +93,7 @@ and this file should be updated with their decisions.
   editable beside the mark scheme and "Go back" hides it again (`js/ui/views/session.js`,
   `data-unreveal`); in Practice the answer box stays editable too (`js/ui/views/practice.js`).
   The AI marking beta marks the answer box, so a student can paste the scheme in. Proposed:
-  opening the scheme freezes that answer and records when it was opened. Owner paused this;
+  opening the scheme freezes that answer and records when it was opened. Founders approved this for homework only;
   it fits naturally into the homework work.
 - **Locking students into the tab.** Not possible from a website: browsers do not let a page
   block other tabs or apps. Feasible instead: hide the site's navigation during a test,
@@ -92,7 +107,7 @@ and this file should be updated with their decisions.
 
 ## Rollout risks to raise before a school-wide launch
 
-- **No privacy notice or terms page** exists on the site. The ICO Children's Code covers
+- The current privacy policy is at `/privacy/` and agreements are recorded in `public.privacy_acceptances`. Founders must review teacher access, consent wording, school paperwork, retention and deletion before inviting real pupils. The ICO Children's Code covers
   services likely to be used by under-18s
   ([ICO](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/likely-to-be-accessed-by-children/)).
   If teachers see pupil data, the school will likely treat PurePastPapers as its processor,
@@ -108,9 +123,9 @@ and this file should be updated with their decisions.
   A class signing up in one lesson can stall.
 - **Content gaps.** Check the school's exam boards per subject against
   `docs/BUILD-A-TEST-COVERAGE.md`. Several subjects have no questions; each bank covers one board.
-- **AI marking coverage.** The beta covers A-level 9MA0, 9FM0, 9BN0, 9PH0, H432 and H446 only
-  (`AI_MARKING_CODES` in `js/ui/views/session.js`), for approved pilot testers. GCSE STEM is not
-  covered. It costs money per answer.
+- **AI marking coverage.** Verified school accounts and an explicit developer binding
+  can access eligible A-level STEM and humanities marking. Class homework defaults
+  to self-marking. The reserved class AI setting does not enable a provider.
 
 ## Owner's other context
 

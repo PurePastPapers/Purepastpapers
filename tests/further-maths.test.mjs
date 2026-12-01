@@ -9,6 +9,7 @@ import { createSpecIndex } from '../js/engine/spec-index.js';
 import {
   bestOptionPair, isConfigured, isValidRoute, normaliseChoice, paperInScope, questionInScope, routeForModules, routesFor, scopeLeaves, scopeOf, scopeSpec,
 } from '../js/engine/module-routes.js';
+import { createTestSnapshot, resolveTestSnapshot } from '../js/engine/test-snapshot.js';
 import { levelOf, paperCode } from '../js/engine/paper-identity.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
@@ -352,4 +353,37 @@ test('activated papers retain one scored record per printed tariff and resolvabl
       assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256, name);
     }
   }
+});
+
+test('June 2023 Core Pure 2 Q7(b) explains the official subtotal error while preserving the two-mark tariff', () => {
+  const { papers, questions } = read('data/packs/fmaths/EDX_9FM0_2023_JUNE_P2.json');
+  const part = questions.find(({ question_id }) => question_id === 'EDX_9FM0_2023_JUNE_P2_Q07_U02');
+
+  assert.equal(part.marks, 2);
+  assert.equal(part.scheme_question_number, '7(b)');
+  assert.equal(part.scheme_scope, 'part');
+  assert.match(part.scheme_source_note, /allocates 2 marks.*two one-mark awards.*subtotal of 1/);
+  assert.match(part.content.mark_scheme_image_url, /Q07_U02_scheme\.webp$/);
+
+  const papersById = new Map(papers.map(paper => [paper.paper_id, paper]));
+  const questionsById = new Map(questions.map(question => [question.question_id, question]));
+  const before = { ...part };
+  delete before.scheme_source_note;
+  const snapshot = createTestSnapshot({
+    bundle: { subject, papersById, questionsById: new Map(questionsById).set(before.question_id, before) },
+    ids: [part.question_id],
+    title: 'Core Pure 2',
+  });
+  assert.equal(resolveTestSnapshot(snapshot, { papersById, questionsById }).get(part.question_id)?.question, part);
+});
+
+test('AS June 2025 Core Pure Q11 uses the scored prompt page without its answer-only continuation', () => {
+  const paperId = 'EDX_8FM0_2025_JUNE_01';
+  const questionId = `${paperId}_Q11_U01`;
+  const q = importedPacks.find(pack => pack.papers[0].paper_id === paperId).questions.find(unit => unit.question_id === questionId);
+  const review = read('data/imports/fmaths/part-display-overrides.json')[questionId];
+  assert.equal(q.marks, 7);
+  assert.deepEqual(q.provenance.source_regions.map(region => region.page), [34]);
+  assert.deepEqual(q.provenance.source_regions, review.source_regions);
+  assert.equal(q.provenance.question_source_sha256, review.source_sha256);
 });
