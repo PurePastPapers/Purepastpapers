@@ -3398,5 +3398,2680 @@
         ]
       }
     }
+  },
+  "AQA_7402_2021_NOVEMBER_01": {
+    "question_sha256": "794c8c7fdff689f93ca35970afaba50e997a4e87975703dfb1a62d8892fb02d3",
+    "scheme_sha256": "6d9b3cfa258302c7fd91c3fe8e37aea6b3bb4af00d9e0aebb4c4c40430a4a7aa",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.1.4.2"
+        ],
+        "preview": "Describe induced fit and how an enzyme catalyses a reaction."
+      },
+      "01.2": {
+        "topics": [
+          "3.1.6"
+        ],
+        "preview": "Identify the substrate that ATP synthase combines with inorganic phosphate.",
+        "prerequisites": [
+          "3.1.4.2"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.1.4.2"
+        ],
+        "preview": "Suggest and explain how to stop the ATP synthase reaction.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.1.4.2"
+        ],
+        "preview": "Explain the ATP response to increasing inorganic phosphate concentration.",
+        "prerequisites": [
+          "3.1.6"
+        ],
+        "replace_context": [
+          [
+            3,
+            [
+              45,
+              61,
+              540,
+              365
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.3.1"
+        ],
+        "preview": "Explain why larger animals benefit from specialised oxygen uptake.",
+        "prerequisites": [
+          "3.3.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.3.2"
+        ],
+        "preview": "Use the diagrams to link environmental conditions to gas-exchange adaptations.",
+        "prerequisites": [
+          "3.4.4"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.3.2"
+        ],
+        "preview": "Compare oxygen exchange in the two systems using the supplied figure.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "3.3.2"
+        ],
+        "preview": "Explain how counter-current flow supports oxygen uptake in fish."
+      },
+      "02.5": {
+        "topics": [
+          "3.3.2"
+        ],
+        "preview": "Calculate and explain the difference in lung volume per unit body mass.",
+        "prerequisites": [
+          "3.5.2",
+          "8.3"
+        ],
+        "exclude_dependencies": [
+          "02.4"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.4.2"
+        ],
+        "preview": "Describe how a ribosome adds an amino acid during translation.",
+        "prerequisites": [
+          "3.1.4.1",
+          "3.1.6"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.1.4.1",
+          "3.8.1"
+        ],
+        "preview": "Use the amino-acid table to explain the change in crystallin properties.",
+        "prerequisites": [
+          "3.4.2"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.4.2",
+          "3.4.3"
+        ],
+        "preview": "Complete the codon and DNA-triplet table for the point mutation.",
+        "prerequisites": [
+          "3.1.5.1"
+        ],
+        "replace_context": [
+          [
+            10,
+            [
+              45,
+              61,
+              540,
+              436
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Suggest improvements to the drawing from the blood vessel dissection.",
+        "prerequisites": [
+          "3.3.4.1"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.3.4.1"
+        ],
+        "preview": "Identify the blood vessel types from the dissection photograph.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            12,
+            [
+              45,
+              61,
+              540,
+              348
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Describe precautions for clearing up after the dissection.",
+        "replace_context": [
+          [
+            12,
+            [
+              45,
+              61,
+              540,
+              112
+            ]
+          ]
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.2.1.3"
+        ],
+        "preview": "Describe isolating chloroplasts from leaves.",
+        "prerequisites": [
+          "3.2.1.1"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.2.1.1"
+        ],
+        "preview": "Compare a protein-synthesis feature inside a chloroplast with its counterpart elsewhere in the cell.",
+        "prerequisites": [
+          "3.4.1",
+          "3.4.2"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate the protein-to-chlorophyll ratio in iron-deficient plants.",
+        "prerequisites": [
+          "3.2.1.1"
+        ]
+      },
+      "05.4": {
+        "topics": [
+          "3.2.1.1"
+        ],
+        "preview": "Relate differences in chloroplast structure to plant growth.",
+        "prerequisites": [
+          "3.5.1"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.2.2"
+        ],
+        "preview": "Use the graph to calculate the rate of centromere movement.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.2.2"
+        ],
+        "preview": "Identify the phases and describe the spindle and chromosomes in each."
+      },
+      "07.1": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Use phagocytosis to explain how an antibody–drug conjugate acts on tumour cells.",
+        "prerequisites": [
+          "3.2.1.1"
+        ]
+      },
+      "07.2": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Explain why an antibody–drug conjugate may also affect healthy cells."
+      },
+      "07.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate the volume of antibody solution from the printed dose information.",
+        "prerequisites": [
+          "3.2.4"
+        ],
+        "replace_context": [
+          [
+            22,
+            [
+              111,
+              215,
+              540,
+              266
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "07.2"
+        ],
+        "independent_of_removed_stimulus": true
+      },
+      "07.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Suggest a reason two groups lack observations after the specified day.",
+        "prerequisites": [
+          "3.2.4"
+        ],
+        "replace_context": [
+          [
+            22,
+            [
+              45,
+              61,
+              540,
+              395
+            ]
+          ]
+        ],
+        "review_blocker": "Figure 9 is missing from AQA’s public question paper."
+      },
+      "07.5": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Suggest further investigations before testing the treatment in patients.",
+        "prerequisites": [
+          "3.2.4"
+        ],
+        "replace_context": [
+          [
+            22,
+            [
+              45,
+              61,
+              540,
+              303
+            ]
+          ]
+        ]
+      },
+      "08.1": {
+        "topics": [
+          "3.1.3"
+        ],
+        "preview": "Describe the formation of a triglyceride molecule.",
+        "prerequisites": [
+          "3.1.1"
+        ]
+      },
+      "08.2": {
+        "topics": [
+          "3.1.3"
+        ],
+        "preview": "Match the listed fatty acid to its structure and degree of saturation."
+      },
+      "08.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain why a data logger could be preferable for measuring root length."
+      },
+      "08.4": {
+        "topics": [
+          "3.4.4",
+          "3.1.3"
+        ],
+        "preview": "Use the study to explain how each plant population is adapted to its environment.",
+        "prerequisites": [
+          "3.1.4.2",
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              45,
+              61,
+              540,
+              514
+            ]
+          ]
+        ]
+      },
+      "08.5": {
+        "topics": [
+          "3.4.5"
+        ],
+        "preview": "Explain why the two populations have the same binomial name.",
+        "prerequisites": [
+          "3.4.7"
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "3.1.2",
+          "3.1.3",
+          "3.1.5.1"
+        ],
+        "preview": "Identify the elements present in the listed biological molecules."
+      },
+      "09.2": {
+        "topics": [
+          "3.2.2"
+        ],
+        "preview": "Find bacterial generation time with the supplied formula and graph.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "exclude_dependencies": [
+          "09.1"
+        ]
+      },
+      "09.3": {
+        "topics": [
+          "3.1.5.2"
+        ],
+        "preview": "Identify the model of DNA replication supported by the density data.",
+        "prerequisites": [
+          "3.1.5.1",
+          "8.3"
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.1.5.1"
+        ],
+        "preview": "Describe the structure of DNA.",
+        "prerequisites": [
+          "3.1.1"
+        ]
+      },
+      "10.2": {
+        "topics": [
+          "3.2.3"
+        ],
+        "preview": "Name and describe five ways substances enter across the cell membrane."
+      },
+      "10.3": {
+        "topics": [
+          "3.2.1.1",
+          "3.2.1.2"
+        ],
+        "preview": "Contrast the structures visible in the animal and prokaryotic cell micrographs.",
+        "prerequisites": [
+          "3.2.1.3"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "24f622456d80bea356a965bfd6adeb06c7595f97f6528bbcbf4857b2acb2323f",
+      "parts": {
+        "01.3": [
+          3
+        ],
+        "01.4": [
+          3
+        ],
+        "02.1": [
+          3
+        ],
+        "02.2": [
+          3
+        ],
+        "02.3": [
+          3
+        ],
+        "02.5": [
+          3
+        ],
+        "03.2": [
+          3
+        ],
+        "04.1": [
+          3
+        ],
+        "04.2": [
+          3,
+          4
+        ],
+        "04.3": [
+          4
+        ],
+        "05.2": [
+          4
+        ],
+        "05.3": [
+          4
+        ],
+        "05.4": [
+          4
+        ],
+        "06.1": [
+          4
+        ],
+        "06.2": [
+          4
+        ],
+        "07.5": [
+          4
+        ],
+        "08.3": [
+          4
+        ],
+        "08.4": [
+          4
+        ],
+        "09.1": [
+          4
+        ],
+        "09.2": [
+          4
+        ],
+        "10.2": [
+          4
+        ],
+        "10.3": [
+          4
+        ]
+      }
+    }
+  },
+  "AQA_7402_2021_NOVEMBER_02": {
+    "question_sha256": "44989ff9edef42e4fc7f75a0603eec806d0346ff3e5df1c7c159641b674e2f43",
+    "scheme_sha256": "ae0edaf1e01cd6c25a011aeb66e7957dc2e1f82f0a2bd797d824e29b3f70460f",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.5.2"
+        ],
+        "preview": "Describe glycolysis.",
+        "prerequisites": [
+          "3.1.6"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.5.2"
+        ],
+        "preview": "Explain why inhibiting the Krebs cycle reduces oxygen uptake."
+      },
+      "02.1": {
+        "topics": [
+          "3.6.2.1"
+        ],
+        "preview": "Explain how a neurone maintains resting potential.",
+        "prerequisites": [
+          "3.2.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.6.2.1"
+        ],
+        "preview": "Explain why impulses travel faster along a myelinated axon."
+      },
+      "02.3": {
+        "topics": [
+          "3.6.2.1"
+        ],
+        "preview": "Explain how a respiratory inhibitor changes the resting potential.",
+        "prerequisites": [
+          "3.5.2",
+          "3.1.6",
+          "3.2.3"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.6.1.1"
+        ],
+        "preview": "Explain the curvature of the shoot using knowledge of IAA."
+      },
+      "03.2": {
+        "topics": [
+          "3.6.1.1",
+          "8.3"
+        ],
+        "preview": "Describe and control a bioassay that compares IAA concentrations in two species.",
+        "replace_context": [
+          [
+            6,
+            [
+              45,
+              61,
+              540,
+              571
+            ]
+          ]
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "3.6.1.1"
+        ],
+        "preview": "Draw two conclusions about IAA from the experiment.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            8,
+            [
+              45,
+              61,
+              540,
+              676
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Explain the sex difference in the frequency of white eyes in fruit flies."
+      },
+      "04.2": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Predict the offspring phenotypes of the stated fruit-fly cross."
+      },
+      "04.3": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Explain the results of the wing and body colour cross.",
+        "prerequisites": [
+          "3.4.3"
+        ],
+        "replace_context": [
+          [
+            11,
+            [
+              45,
+              61,
+              540,
+              309
+            ]
+          ]
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "3.7.2"
+        ],
+        "preview": "Calculate the number of females in the fifth generation.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "replace_context": [],
+        "exclude_dependencies": [
+          "04.3"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.1.4.1"
+        ],
+        "preview": "Explain how changing insulin’s amino acid sequence can prevent receptor binding.",
+        "prerequisites": [
+          "3.6.4.2",
+          "3.8.1"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.6.4.2"
+        ],
+        "preview": "Use the diagram to explain how low PI3K activity can affect glucose uptake.",
+        "prerequisites": [
+          "3.2.3"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.2.3",
+          "3.6.4.2"
+        ],
+        "preview": "Explain why glucose can appear in urine in untreated diabetes.",
+        "prerequisites": [
+          "3.6.4.3"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.8.2.1"
+        ],
+        "preview": "Explain how a stem-cell transplant can treat the described bone marrow cancer.",
+        "prerequisites": [
+          "3.8.2.3",
+          "3.2.2"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.8.2.2",
+          "3.8.2.3"
+        ],
+        "preview": "Explain the potential effect of inhibiting the methylation enzyme."
+      },
+      "06.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain why the control group received conventional cancer treatment.",
+        "prerequisites": [
+          "3.8.2.3"
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate the difference in survivors from the graph and group sizes.",
+        "prerequisites": [
+          "3.8.2.3"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              45,
+              61,
+              540,
+              382
+            ]
+          ]
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.2.1.2",
+          "3.2.1.3"
+        ],
+        "preview": "Compare the diameter of a liver cell with the diameter in the labelled viral diagram.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "07.2": {
+        "topics": [
+          "3.2.3"
+        ],
+        "preview": "Explain how association with a lipid can affect uptake across a cell membrane.",
+        "prerequisites": [
+          "3.1.3",
+          "3.8.2.2"
+        ],
+        "replace_context": []
+      },
+      "07.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Evaluate the evidence for the proposed RNA treatment.",
+        "prerequisites": [
+          "3.8.2.2"
+        ],
+        "replace_context": [
+          [
+            19,
+            [
+              45,
+              61,
+              540,
+              513
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "07.2"
+        ]
+      },
+      "08.1": {
+        "topics": [
+          "3.8.4.1"
+        ],
+        "preview": "Describe how PCR amplifies a DNA fragment.",
+        "prerequisites": [
+          "3.1.5.2"
+        ]
+      },
+      "08.2": {
+        "topics": [
+          "3.8.4.1"
+        ],
+        "preview": "Explain the shape of the PCR yield curve.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "3.7.4",
+          "8.3"
+        ],
+        "preview": "Design a sampling method to estimate mean algal cover."
+      },
+      "09.2": {
+        "topics": [
+          "3.7.4"
+        ],
+        "preview": "Link ecological succession to increased variety of fish on reefs.",
+        "prerequisites": [
+          "3.4.6"
+        ]
+      },
+      "09.3": {
+        "topics": [
+          "3.7.4",
+          "8.3"
+        ],
+        "preview": "Evaluate the evidence for effects of the two fish species on algal growth."
+      },
+      "10.1": {
+        "topics": [
+          "3.7.3"
+        ],
+        "preview": "Explain how Lake Malawi fish populations may have speciated.",
+        "prerequisites": [
+          "3.4.4"
+        ]
+      },
+      "10.2": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate the average weekly loss in forest cover.",
+        "prerequisites": [
+          "3.7.4"
+        ]
+      },
+      "10.3": {
+        "topics": [
+          "3.5.4"
+        ],
+        "preview": "Explain how nutrient input can reduce fish populations.",
+        "prerequisites": [
+          "3.5.1",
+          "3.5.2",
+          "3.7.4"
+        ]
+      },
+      "10.4": {
+        "topics": [
+          "3.7.4",
+          "8.3"
+        ],
+        "preview": "Explain how to estimate fish abundance by mark–release–recapture."
+      },
+      "10.5": {
+        "topics": [
+          "3.7.4",
+          "8.3"
+        ],
+        "preview": "Explain why mark–release–recapture can be unreliable in large lakes."
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "292d86346f30fc587c999b4cc9bf24d1fe474ff722448c6747ea103fc4d9a58d",
+      "parts": {
+        "01.1": [
+          4
+        ],
+        "02.1": [
+          4
+        ],
+        "02.2": [
+          4,
+          5
+        ],
+        "03.1": [
+          5
+        ],
+        "03.2": [
+          5
+        ],
+        "03.3": [
+          5,
+          6
+        ],
+        "04.1": [
+          6
+        ],
+        "04.2": [
+          6
+        ],
+        "04.3": [
+          6
+        ],
+        "04.4": [
+          6
+        ],
+        "05.2": [
+          6,
+          7
+        ],
+        "05.3": [
+          7
+        ],
+        "06.1": [
+          7
+        ],
+        "06.3": [
+          7
+        ],
+        "06.4": [
+          7
+        ],
+        "07.1": [
+          7,
+          8
+        ],
+        "07.2": [
+          8
+        ],
+        "08.1": [
+          8
+        ],
+        "08.2": [
+          8
+        ],
+        "10.2": [
+          10
+        ],
+        "10.3": [
+          10,
+          11
+        ]
+      }
+    }
+  },
+  "AQA_7402_2021_NOVEMBER_03": {
+    "question_sha256": "462c5d4524bad5587cfdca982a426aafe47a698b32bf0be00d66f009ed4fe21a",
+    "scheme_sha256": "6b6b38be45000fdacf2eb010218ca9fae947775d3e1f3c39671b0a782e92ba39",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.7.2"
+        ],
+        "preview": "Estimate the heterozygote count using Hardy–Weinberg.",
+        "prerequisites": [
+          "3.7.1"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              45,
+              151,
+              540,
+              376
+            ]
+          ]
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.7.2"
+        ],
+        "preview": "Calculate the observed allele frequency directly from the squirrel counts.",
+        "prerequisites": [
+          "3.7.1"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              45,
+              151,
+              540,
+              376
+            ]
+          ],
+          [
+            2,
+            [
+              112,
+              397,
+              540,
+              419
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "01.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.4.7",
+          "3.7.3"
+        ],
+        "preview": "Use the distribution of a shared mutation to infer its origin.",
+        "prerequisites": [
+          "3.4.3"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              45,
+              151,
+              540,
+              376
+            ]
+          ]
+        ]
+      },
+      "01.4": {
+        "topics": [
+          "3.8.1",
+          "3.4.2"
+        ],
+        "preview": "Calculate the percentage reduction in protein length caused by the deletion.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            4,
+            [
+              45,
+              61,
+              540,
+              107
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "01.3"
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.8.1",
+          "3.7.1"
+        ],
+        "preview": "Explain the effect of the altered receptor on fur pigmentation.",
+        "prerequisites": [
+          "3.1.4.1",
+          "3.4.2"
+        ],
+        "replace_context": [
+          [
+            2,
+            [
+              45,
+              151,
+              540,
+              376
+            ]
+          ],
+          [
+            4,
+            [
+              45,
+              347,
+              540,
+              767
+            ]
+          ],
+          [
+            5,
+            [
+              45,
+              61,
+              540,
+              113
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Describe the role of the host cell in HIV replication.",
+        "prerequisites": [
+          "3.2.1.2",
+          "3.4.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.2.4",
+          "8.3"
+        ],
+        "preview": "Evaluate the evidence for the transplant treatment for HIV.",
+        "prerequisites": [
+          "3.8.2.1"
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.6.1.1"
+        ],
+        "preview": "Identify the beetles’ response to the stimulus and suggest an advantage."
+      },
+      "03.2": {
+        "topics": [
+          "3.6.1.1",
+          "8.3"
+        ],
+        "preview": "Assess whether the evidence supports conclusions about beetle movement.",
+        "replace_context": [
+          [
+            10,
+            [
+              45,
+              61,
+              540,
+              522
+            ]
+          ]
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.5.3"
+        ],
+        "preview": "Explain carbon use efficiency from the rates of net and gross production.",
+        "prerequisites": [
+          "3.5.2"
+        ]
+      },
+      "04.2": {
+        "topics": [
+          "3.5.4"
+        ],
+        "preview": "Explain the forms of nitrogen found in waterlogged marsh soil.",
+        "replace_context": []
+      },
+      "04.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Identify and evaluate the assumption in the plant growth measurement.",
+        "prerequisites": [
+          "3.5.3"
+        ],
+        "replace_context": [
+          [
+            13,
+            [
+              45,
+              61,
+              540,
+              282
+            ]
+          ]
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Use the given equation and plant measurements to calculate the study duration.",
+        "prerequisites": [
+          "3.5.3"
+        ],
+        "replace_context": [
+          [
+            13,
+            [
+              45,
+              87,
+              540,
+              230
+            ]
+          ]
+        ],
+        "exclude_dependencies": [
+          "04.3"
+        ]
+      },
+      "05.1": {
+        "topics": [
+          "3.3.3"
+        ],
+        "preview": "Explain how the two classes of peptidases act together in digestion.",
+        "prerequisites": [
+          "3.1.4.1",
+          "3.1.4.2"
+        ]
+      },
+      "05.2": {
+        "topics": [
+          "3.6.3",
+          "3.2.4"
+        ],
+        "preview": "Name proteins relevant to both muscle power and immunity.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.3.3",
+          "8.3"
+        ],
+        "preview": "Use the supplied study to compare the effects of the two dietary proteins.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.8.4.2"
+        ],
+        "preview": "Describe detecting a named tobacco gene with a labelled DNA probe.",
+        "prerequisites": [
+          "3.8.4.1",
+          "3.1.5.1"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.8.2.2"
+        ],
+        "preview": "Explain how antisense RNA can reduce expression of the sucrose transporter.",
+        "prerequisites": [
+          "3.4.2",
+          "3.3.4.2"
+        ]
+      },
+      "06.3": {
+        "topics": [
+          "3.3.4.2"
+        ],
+        "preview": "Read the tracer graph to calculate a ratio for the two tobacco plants.",
+        "prerequisites": [
+          "3.5.1",
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              111,
+              152,
+              540,
+              218
+            ]
+          ]
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.5.1",
+          "3.3.4.2"
+        ],
+        "preview": "Suggest why some labelled carbon remains in the leaves.",
+        "prerequisites": [
+          "3.1.2"
+        ],
+        "replace_context": [
+          [
+            17,
+            [
+              111,
+              152,
+              540,
+              218
+            ]
+          ],
+          [
+            18,
+            [
+              45,
+              61,
+              540,
+              489
+            ]
+          ]
+        ]
+      },
+      "06.5": {
+        "topics": [
+          "3.3.4.2",
+          "3.5.1"
+        ],
+        "preview": "Use the evidence to explain reduced dry mass in the modified tobacco plants.",
+        "prerequisites": [
+          "3.8.2.2",
+          "8.3"
+        ],
+        "replace_context": [
+          [
+            16,
+            [
+              45,
+              61,
+              540,
+              140
+            ]
+          ],
+          [
+            17,
+            [
+              45,
+              63,
+              540,
+              218
+            ]
+          ],
+          [
+            20,
+            [
+              45,
+              61,
+              540,
+              348
+            ]
+          ],
+          [
+            21,
+            [
+              45,
+              61,
+              540,
+              105
+            ]
+          ]
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.1.4.2",
+          "3.1.5.1",
+          "3.1.5.2",
+          "3.1.6",
+          "3.2.2",
+          "3.2.3",
+          "3.2.4",
+          "3.3.3",
+          "3.4.1",
+          "3.4.2",
+          "3.4.3",
+          "3.5.1",
+          "3.5.2",
+          "3.6.1.2",
+          "3.6.2.1",
+          "3.6.2.2",
+          "3.6.3",
+          "3.6.4.2",
+          "3.6.4.3",
+          "3.8.1",
+          "3.8.2.2",
+          "3.8.2.3"
+        ],
+        "preview": "The importance of complementary shapes of molecules in organisms."
+      },
+      "07.2": {
+        "topics": [
+          "3.1.4.2",
+          "3.1.5.2",
+          "3.1.6",
+          "3.1.8",
+          "3.2.3",
+          "3.3.3",
+          "3.3.4.1",
+          "3.3.4.2",
+          "3.4.2",
+          "3.5.1",
+          "3.5.2",
+          "3.5.4",
+          "3.6.1.1",
+          "3.6.1.2",
+          "3.6.2.1",
+          "3.6.2.2",
+          "3.6.3",
+          "3.6.4.3",
+          "3.8.4.3"
+        ],
+        "preview": "The importance of ions in metabolic processes."
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "937af5c47ea59ad5194a549bd094ec746f430615d39cda6400e0ee0540ff6cd8",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "01.2": [
+          3
+        ],
+        "01.3": [
+          3
+        ],
+        "01.4": [
+          3
+        ],
+        "01.5": [
+          3
+        ],
+        "02.1": [
+          4
+        ],
+        "02.2": [
+          4
+        ],
+        "03.2": [
+          4
+        ],
+        "04.1": [
+          4
+        ],
+        "04.2": [
+          4
+        ],
+        "04.3": [
+          4
+        ],
+        "04.4": [
+          4
+        ],
+        "05.1": [
+          4
+        ],
+        "05.2": [
+          4
+        ],
+        "05.3": [
+          4
+        ],
+        "06.1": [
+          5
+        ],
+        "06.2": [
+          5
+        ],
+        "06.3": [
+          5
+        ],
+        "06.4": [
+          5
+        ],
+        "06.5": [
+          5
+        ],
+        "07.1": [
+          5
+        ],
+        "07.2": [
+          6
+        ]
+      }
+    }
+  },
+  "AQA_7402_2020_NOVEMBER_01": {
+    "question_sha256": "906dda40de1536a1b6ec27c79ffa3faef49262fdf365cd4702fe52ccb97cfd36",
+    "scheme_sha256": "bdb8118e97dcca0607208bccab6e3f13e45701c94ba4a1c448e80234fda3b9e4",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.2.3",
+          "3.1.6"
+        ],
+        "preview": "Explain the function of the membrane-bound ATP hydrolase in ileum cells."
+      },
+      "01.2": {
+        "topics": [
+          "3.3.3",
+          "3.2.3"
+        ],
+        "preview": "Explain how movement of sodium enables glucose absorption."
+      },
+      "01.3": {
+        "topics": [
+          "3.2.1.1",
+          "3.3.3"
+        ],
+        "preview": "Explain two features of a cell specialised for absorption.",
+        "prerequisites": [
+          "3.3.1"
+        ],
+        "replace_context": []
+      },
+      "01.4": {
+        "topics": [
+          "3.2.3",
+          "3.1.3"
+        ],
+        "preview": "Draw the phospholipids around the membrane carrier protein.",
+        "replace_context": [],
+        "replace_question_regions": [
+          [
+            4,
+            [
+              45,
+              61,
+              540,
+              442
+            ]
+          ],
+          [
+            4,
+            [
+              45,
+              570,
+              540,
+              646
+            ]
+          ]
+        ]
+      },
+      "01.5": {
+        "topics": [
+          "3.1.4.1"
+        ],
+        "preview": "Explain why a polypeptide has different functional groups at its ends.",
+        "replace_context": [
+          [
+            4,
+            [
+              45,
+              61,
+              540,
+              442
+            ]
+          ]
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.3.3"
+        ],
+        "preview": "Explain the differences between the two lipid digestion samples.",
+        "prerequisites": [
+          "3.1.3",
+          "3.1.4.2"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.1.4.2"
+        ],
+        "preview": "Explain why scientists heated the digestive samples immediately after collecting them.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.3.3"
+        ],
+        "preview": "Describe the role of micelles in lipid absorption.",
+        "prerequisites": [
+          "3.1.3",
+          "3.2.3"
+        ],
+        "replace_context": []
+      },
+      "03.1": {
+        "topics": [
+          "3.3.4.1"
+        ],
+        "preview": "Explain the pressure and blood-flow relationship at the labelled point."
+      },
+      "03.2": {
+        "topics": [
+          "3.3.4.1"
+        ],
+        "preview": "Explain the cause and importance of the brief change in aortic pressure and flow."
+      },
+      "03.3": {
+        "topics": [
+          "3.3.4.1"
+        ],
+        "preview": "Compare the pressure curves of the two ventricles."
+      },
+      "03.4": {
+        "topics": [
+          "3.3.4.1"
+        ],
+        "preview": "Calculate the dog’s heart rate from the cardiac cycle graph.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Choose the volumes needed for the desired extraction solvent ratio."
+      },
+      "04.2": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Identify two further control variables for the pigment extraction investigation."
+      },
+      "04.3": {
+        "topics": [
+          "3.2.3"
+        ],
+        "preview": "Explain the pigment extraction results using membrane structure.",
+        "prerequisites": [
+          "3.1.3",
+          "3.1.4.1",
+          "8.3"
+        ]
+      },
+      "04.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Describe a way to measure pigment extraction using prepared colour standards."
+      },
+      "05.1": {
+        "topics": [
+          "3.1.5.2"
+        ],
+        "preview": "Describe what DNA polymerase does during DNA replication."
+      },
+      "05.2": {
+        "topics": [
+          "3.2.2"
+        ],
+        "preview": "Use the graph to calculate the percentage decrease in time to the specified replication level.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "05.3": {
+        "topics": [
+          "3.1.6"
+        ],
+        "preview": "Describe how an enzyme can be phosphorylated.",
+        "prerequisites": [
+          "3.1.4.2"
+        ]
+      },
+      "05.4": {
+        "topics": [
+          "3.2.2",
+          "3.8.2.3"
+        ],
+        "preview": "Relate excess cyclin D to tumour formation using the graph.",
+        "prerequisites": [
+          "3.1.5.2"
+        ],
+        "replace_context": [
+          [
+            14,
+            [
+              45,
+              301,
+              540,
+              764
+            ]
+          ]
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.3.2",
+          "3.3.1"
+        ],
+        "preview": "Explain how damage to the alveolar epithelium reduces gas exchange."
+      },
+      "06.2": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Test whether the particulate matter data show a linear relationship.",
+        "prerequisites": [
+          "3.3.2"
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.1.2"
+        ],
+        "preview": "Give the formula of alpha-gal and describe how it forms from galactose.",
+        "prerequisites": [
+          "3.1.1"
+        ]
+      },
+      "07.2": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Draw and label an antibody, including its antigen-binding site.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "07.3": {
+        "topics": [
+          "3.2.4"
+        ],
+        "preview": "Explain how the same antibody could bind a tick protein and alpha-gal.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "07.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Assess whether the antibody data support the tick-bite hypothesis.",
+        "prerequisites": [
+          "3.2.4"
+        ]
+      },
+      "08.1": {
+        "topics": [
+          "3.4.1",
+          "3.2.1.2"
+        ],
+        "preview": "Compare nuclear DNA in plants with DNA in prokaryotes.",
+        "prerequisites": [
+          "3.2.1.1"
+        ]
+      },
+      "08.2": {
+        "topics": [
+          "3.4.1",
+          "3.8.4.3"
+        ],
+        "preview": "Define non-coding DNA and state the location of non-coding repeats."
+      },
+      "08.3": {
+        "topics": [
+          "3.4.7",
+          "3.4.5"
+        ],
+        "preview": "Complete the phylogenetic tree using the sequence similarities.",
+        "prerequisites": [
+          "3.8.4.3"
+        ]
+      },
+      "08.4": {
+        "topics": [
+          "3.4.7",
+          "8.3"
+        ],
+        "preview": "Evaluate the tree in light of variation within one species.",
+        "prerequisites": [
+          "3.4.5"
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate mean stomatal density from three fields of view.",
+        "prerequisites": [
+          "3.3.2",
+          "3.2.1.3"
+        ]
+      },
+      "09.2": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Write a null hypothesis and select a statistical test for the stomatal data.",
+        "prerequisites": [
+          "3.3.2"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              45,
+              60,
+              540,
+              570
+            ]
+          ]
+        ]
+      },
+      "09.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Use the graph and atmospheric carbon dioxide data to estimate the change in stomatal density.",
+        "prerequisites": [
+          "3.3.2"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              45,
+              60,
+              540,
+              570
+            ]
+          ]
+        ]
+      },
+      "09.4": {
+        "topics": [
+          "3.3.4.2",
+          "8.3"
+        ],
+        "preview": "Evaluate the prediction about carbon dioxide and future transpiration.",
+        "prerequisites": [
+          "3.3.2"
+        ],
+        "replace_context": [
+          [
+            26,
+            [
+              45,
+              60,
+              540,
+              570
+            ]
+          ]
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.4.2"
+        ],
+        "preview": "Describe transcription in eukaryotes.",
+        "prerequisites": [
+          "3.1.5.1"
+        ]
+      },
+      "10.2": {
+        "topics": [
+          "3.4.2"
+        ],
+        "preview": "Describe translation of mRNA into a polypeptide.",
+        "prerequisites": [
+          "3.1.4.1"
+        ]
+      },
+      "10.3": {
+        "topics": [
+          "3.4.3",
+          "3.8.1"
+        ],
+        "preview": "Define gene mutation and explain its possible effects on an individual.",
+        "prerequisites": [
+          "3.4.4"
+        ]
+      }
+    },
+    "evidence_reviewed": true,
+    "examiner_report": {
+      "sha256": "464c7191df938fa61c2ef235eb33fbd28985bb39bb47afd0ecef61599e64b960",
+      "parts": {
+        "01.1": [
+          3
+        ],
+        "04.2": [
+          5
+        ],
+        "04.4": [
+          5
+        ],
+        "08.4": [
+          6
+        ],
+        "09.3": [
+          7
+        ]
+      }
+    }
+  },
+  "AQA_7402_2020_NOVEMBER_02": {
+    "question_sha256": "5ee399e2073253bdb471ad009503b26305a73e0a0017328a2e4fe22601f2020c",
+    "scheme_sha256": "015e1c3d66875c4f75cf56be2d6a6a25edbf343d15c6f091e62da0675ab6e803",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.6.3"
+        ],
+        "preview": "Use the diagram to explain how muscles constrict the pupil.",
+        "prerequisites": [
+          "3.6.1.2"
+        ]
+      },
+      "01.2": {
+        "topics": [
+          "3.6.1.2"
+        ],
+        "preview": "Explain why densely packed cones support detailed vision.",
+        "replace_context": []
+      },
+      "01.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate the fraction of the retina occupied by the fovea as a percentage.",
+        "prerequisites": [
+          "3.6.1.2"
+        ],
+        "replace_context": []
+      },
+      "01.4": {
+        "topics": [
+          "3.6.1.2"
+        ],
+        "preview": "Explain why rod cells support vision during night hunting.",
+        "replace_context": []
+      },
+      "02.1": {
+        "topics": [
+          "3.2.3"
+        ],
+        "preview": "Explain how a steroid hormone can cross a cell membrane.",
+        "prerequisites": [
+          "3.1.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.1.4.1"
+        ],
+        "preview": "Explain why testosterone binds to its specific receptor.",
+        "prerequisites": [
+          "3.8.2.2"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.8.2.2"
+        ],
+        "preview": "Suggest how the activated receptor could stimulate gene expression.",
+        "prerequisites": [
+          "3.4.2"
+        ],
+        "replace_question_regions": [
+          [
+            6,
+            [
+              45,
+              61,
+              540,
+              137
+            ]
+          ]
+        ]
+      },
+      "02.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Interpret the statistical evidence linking repeat counts to prostate cancer risk.",
+        "prerequisites": [
+          "3.8.2.3"
+        ],
+        "replace_context": [
+          [
+            6,
+            [
+              45,
+              297,
+              540,
+              494
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.5.3",
+          "8.3"
+        ],
+        "preview": "Explain how the calorimeter design supports a valid measurement."
+      },
+      "03.2": {
+        "topics": [
+          "3.5.3",
+          "8.3"
+        ],
+        "preview": "Calculate the heat released per gram of biomass.",
+        "replace_context": []
+      },
+      "03.3": {
+        "topics": [
+          "3.5.3"
+        ],
+        "preview": "Explain why producers use only some of the incident light in photosynthesis.",
+        "prerequisites": [
+          "3.5.1"
+        ],
+        "replace_context": []
+      },
+      "03.4": {
+        "topics": [
+          "3.5.1"
+        ],
+        "preview": "Name the two light-dependent products required for the light-independent reaction.",
+        "prerequisites": [
+          "3.1.6"
+        ],
+        "replace_context": []
+      },
+      "03.5": {
+        "topics": [
+          "3.2.2",
+          "8.3"
+        ],
+        "preview": "Calculate the number of algal cells after the specified growth period.",
+        "replace_context": [],
+        "exclude_dependencies": [
+          "03.4"
+        ]
+      },
+      "04.1": {
+        "topics": [
+          "3.6.3"
+        ],
+        "preview": "Explain the banding pattern in the sarcomere diagram."
+      },
+      "04.2": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Describe how to produce a calibration curve for creatinine.",
+        "replace_context": [
+          [
+            11,
+            [
+              45,
+              61,
+              540,
+              232
+            ]
+          ]
+        ]
+      },
+      "04.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain how to determine creatinine concentration from the calibration curve.",
+        "replace_context": [
+          [
+            11,
+            [
+              45,
+              61,
+              540,
+              232
+            ]
+          ]
+        ]
+      },
+      "05": {
+        "topics": [
+          "3.6.2.2"
+        ],
+        "preview": "Describe the events involved in transmission across a cholinergic synapse."
+      },
+      "06.1": {
+        "topics": [
+          "3.4.3"
+        ],
+        "preview": "Give two sources of genetic variation other than mutation.",
+        "prerequisites": [
+          "3.7.1"
+        ]
+      },
+      "06.2": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Identify the relationship between the flower colour alleles."
+      },
+      "06.3": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Complete the genetic diagram for the specified cross.",
+        "replace_context": [
+          [
+            14,
+            [
+              45,
+              247,
+              540,
+              313
+            ]
+          ]
+        ]
+      },
+      "06.4": {
+        "topics": [
+          "3.7.2"
+        ],
+        "preview": "Use Hardy–Weinberg to calculate the percentage of pink flowers.",
+        "prerequisites": [
+          "3.7.1"
+        ],
+        "replace_context": [
+          [
+            14,
+            [
+              45,
+              247,
+              540,
+              313
+            ]
+          ]
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.5.4",
+          "8.3"
+        ],
+        "preview": "Calculate the ratio of the mean growth rates under the two fertilisers."
+      },
+      "07.2": {
+        "topics": [
+          "3.5.4",
+          "8.3"
+        ],
+        "preview": "Evaluate the effects of different fertilisers on spinach growth."
+      },
+      "07.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain how to confirm that all water was removed from the sample.",
+        "prerequisites": [
+          "3.5.3"
+        ],
+        "replace_context": []
+      },
+      "08.1": {
+        "topics": [
+          "3.6.4.3",
+          "3.2.3"
+        ],
+        "preview": "Suggest how the kidney disorder leads to protein in urine."
+      },
+      "08.2": {
+        "topics": [
+          "3.7.1",
+          "3.4.3"
+        ],
+        "preview": "Identify the location of the sex-linked mutation."
+      },
+      "08.3": {
+        "topics": [
+          "3.8.2.1",
+          "8.3"
+        ],
+        "preview": "Evaluate evidence for using stem cells to treat the kidney disorder.",
+        "prerequisites": [
+          "3.6.4.3"
+        ]
+      },
+      "08.4": {
+        "topics": [
+          "3.8.2.1",
+          "3.2.2"
+        ],
+        "preview": "Explain how transplanted cells could reduce protein in urine.",
+        "prerequisites": [
+          "3.6.4.3"
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "3.8.4.1"
+        ],
+        "preview": "Describe the role of enzymes in inserting a named fish gene into a plasmid."
+      },
+      "09.2": {
+        "topics": [
+          "3.8.4.1"
+        ],
+        "preview": "Explain how delayed gene insertion can affect inheritance in transgenic fish.",
+        "prerequisites": [
+          "3.2.2",
+          "3.7.1"
+        ]
+      },
+      "09.3": {
+        "topics": [
+          "3.8.4.1",
+          "8.3"
+        ],
+        "preview": "Interpret the study results for growth in transgenic fish."
+      },
+      "09.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain how the fish study design supported valid conclusions.",
+        "prerequisites": [
+          "3.8.4.1"
+        ],
+        "replace_context": [
+          [
+            23,
+            [
+              45,
+              61,
+              540,
+              290
+            ]
+          ]
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.5.2",
+          "3.1.3"
+        ],
+        "preview": "Explain how bears can survive the stated hibernation period.",
+        "prerequisites": [
+          "3.6.1.1"
+        ]
+      },
+      "10.2": {
+        "topics": [
+          "3.6.1.3"
+        ],
+        "preview": "Link nervous control of heart rate to reduced metabolism in hibernation.",
+        "prerequisites": [
+          "3.5.2"
+        ]
+      },
+      "10.3": {
+        "topics": [
+          "3.5.2"
+        ],
+        "preview": "Explain how uncoupling proteins help maintain body temperature.",
+        "prerequisites": [
+          "3.2.3",
+          "3.6.4.1"
+        ]
+      },
+      "10.4": {
+        "topics": [
+          "3.4.4",
+          "3.7.4"
+        ],
+        "preview": "Explain how climate change can reduce hare survival."
+      },
+      "10.5": {
+        "topics": [
+          "3.4.4",
+          "3.7.2"
+        ],
+        "preview": "Explain how variation in moulting times can help hare populations survive.",
+        "prerequisites": [
+          "3.4.3"
+        ]
+      }
+    },
+    "evidence_reviewed": true
+  },
+  "AQA_7402_2019_JUNE_02": {
+    "question_sha256": "0bda6e2f3c9844ad0554463592ecfc687701d85af0f27b8b4d47b129c8e4f132",
+    "scheme_sha256": "a83970336f83d00178cf67accb8439131cbf582e3f213c184a907f3c81a6afc5",
+    "units": {
+      "01.1": {
+        "topics": [
+          "3.7.4"
+        ],
+        "preview": "Describe and explain ecological succession."
+      },
+      "01.2": {
+        "topics": [
+          "3.5.3"
+        ],
+        "preview": "Calculate the percentage of sunlight energy transferred into zebra waste.",
+        "prerequisites": [
+          "8.3"
+        ],
+        "exclude_dependencies": [
+          "01.1"
+        ]
+      },
+      "01.3": {
+        "topics": [
+          "3.5.3"
+        ],
+        "preview": "Calculate the energy stored in new zebra tissue.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "02.1": {
+        "topics": [
+          "3.8.1",
+          "3.1.4.1"
+        ],
+        "preview": "Explain how a single base substitution can alter a polypeptide’s structure.",
+        "prerequisites": [
+          "3.4.3"
+        ]
+      },
+      "02.2": {
+        "topics": [
+          "3.8.2.1",
+          "3.2.2"
+        ],
+        "preview": "Explain why a stem-cell transplant can treat the described inherited disorder long term.",
+        "prerequisites": [
+          "3.8.1"
+        ]
+      },
+      "02.3": {
+        "topics": [
+          "3.8.4.2",
+          "8.3"
+        ],
+        "preview": "Evaluate the comparison between gene therapy and stem-cell transplantation.",
+        "prerequisites": [
+          "3.8.2.1",
+          "3.8.4.1"
+        ],
+        "replace_context": [
+          [
+            4,
+            [
+              45,
+              61,
+              540,
+              129
+            ]
+          ],
+          [
+            4,
+            [
+              45,
+              448,
+              540,
+              517
+            ]
+          ],
+          [
+            5,
+            [
+              45,
+              61,
+              540,
+              445
+            ]
+          ]
+        ]
+      },
+      "03.1": {
+        "topics": [
+          "3.6.1.1"
+        ],
+        "preview": "Explain the purpose of removing each shoot tip.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "03.2": {
+        "topics": [
+          "3.5.2"
+        ],
+        "preview": "Explain the role of glucose in the oat seedling investigation.",
+        "prerequisites": [
+          "8.3"
+        ]
+      },
+      "03.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain why the Petri dishes were kept covered."
+      },
+      "03.4": {
+        "topics": [
+          "3.6.1.1",
+          "8.3"
+        ],
+        "preview": "Interpret the shoot growth results and compare the expected response of roots."
+      },
+      "03.5": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Calculate how much stock solution and water are needed for the desired IAA concentration.",
+        "prerequisites": [
+          "3.6.1.1"
+        ],
+        "replace_context": []
+      },
+      "04.1": {
+        "topics": [
+          "3.6.3",
+          "8.3"
+        ],
+        "preview": "Assess whether the data support an effect of pH on muscle contraction force."
+      },
+      "04.2": {
+        "topics": [
+          "3.6.3"
+        ],
+        "preview": "Explain why a reduction in calcium ion concentration could reduce muscle force.",
+        "replace_context": []
+      },
+      "04.3": {
+        "topics": [
+          "3.5.2"
+        ],
+        "preview": "Explain how lactate formation allows anaerobic ATP production to continue.",
+        "prerequisites": [
+          "3.1.6"
+        ],
+        "replace_context": []
+      },
+      "05.1": {
+        "topics": [
+          "3.6.4.2"
+        ],
+        "preview": "Describe glucagon’s role in gluconeogenesis."
+      },
+      "05.2": {
+        "topics": [
+          "3.1.5.1",
+          "8.3"
+        ],
+        "preview": "Calculate the physical length of the gene for glucagon."
+      },
+      "05.3": {
+        "topics": [
+          "3.6.4.2"
+        ],
+        "preview": "Explain why higher insulin sensitivity lowers blood glucose concentration.",
+        "prerequisites": [
+          "3.2.3"
+        ]
+      },
+      "05.4": {
+        "topics": [
+          "3.6.4.2"
+        ],
+        "preview": "Explain how inhibiting an enzyme in the signalling pathway could affect blood glucose.",
+        "prerequisites": [
+          "3.1.6"
+        ]
+      },
+      "06.1": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Read the pedigree to identify the genotype of a specified fruit fly."
+      },
+      "06.2": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Use the pedigree to justify that grey body colour is dominant."
+      },
+      "06.3": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Use the pedigree to explain why the body colour gene is not on the X chromosome."
+      },
+      "06.4": {
+        "topics": [
+          "3.7.1"
+        ],
+        "preview": "Complete the genetic cross for two traits.",
+        "replace_context": [
+          [
+            16,
+            [
+              45,
+              61,
+              540,
+              147
+            ]
+          ]
+        ]
+      },
+      "06.5": {
+        "topics": [
+          "3.7.2"
+        ],
+        "preview": "Use Hardy–Weinberg to calculate the proportion of heterozygous flies.",
+        "prerequisites": [
+          "3.7.1"
+        ],
+        "replace_context": [
+          [
+            16,
+            [
+              45,
+              61,
+              540,
+              147
+            ]
+          ]
+        ]
+      },
+      "07.1": {
+        "topics": [
+          "3.5.1"
+        ],
+        "preview": "Identify the reactants of the light-dependent reaction."
+      },
+      "07.2": {
+        "topics": [
+          "3.5.1"
+        ],
+        "preview": "Describe photoionisation in photosynthesis."
+      },
+      "07.3": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain why a pencil was used to mark the chromatogram origin.",
+        "prerequisites": [
+          "3.5.1"
+        ]
+      },
+      "07.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Describe the chromatography steps after the pigment extract is applied.",
+        "replace_context": [
+          [
+            20,
+            [
+              45,
+              61,
+              540,
+              375
+            ]
+          ]
+        ]
+      },
+      "07.5": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Use the chromatogram to calculate the specified retention factor.",
+        "prerequisites": [
+          "3.5.1"
+        ]
+      },
+      "07.6": {
+        "topics": [
+          "3.5.1"
+        ],
+        "preview": "Explain the advantage of having different pigments in leaves."
+      },
+      "08.1": {
+        "topics": [
+          "3.8.4.2"
+        ],
+        "preview": "Define a DNA probe.",
+        "prerequisites": [
+          "3.1.5.1"
+        ]
+      },
+      "08.2": {
+        "topics": [
+          "3.8.4.1",
+          "3.8.4.2"
+        ],
+        "preview": "Describe how DNA is split into fragments in the detection procedure."
+      },
+      "08.3": {
+        "topics": [
+          "3.8.4.2"
+        ],
+        "preview": "Explain why DNA on the membrane is made single-stranded.",
+        "prerequisites": [
+          "3.1.5.1"
+        ],
+        "replace_context": [
+          [
+            22,
+            [
+              45,
+              220,
+              540,
+              556
+            ]
+          ]
+        ]
+      },
+      "08.4": {
+        "topics": [
+          "3.8.4.2",
+          "3.8.4.3"
+        ],
+        "preview": "Explain how the first electrophoresis lane helps identify fragment sizes."
+      },
+      "08.5": {
+        "topics": [
+          "3.8.4.2"
+        ],
+        "preview": "Read the electrophoresis lanes to identify volunteers with the specified DNA fragment lengths.",
+        "prerequisites": [
+          "3.8.4.3"
+        ],
+        "replace_context": [
+          [
+            23,
+            [
+              45,
+              180,
+              540,
+              514
+            ]
+          ],
+          [
+            24,
+            [
+              45,
+              61,
+              540,
+              169
+            ]
+          ]
+        ]
+      },
+      "09.1": {
+        "topics": [
+          "3.7.4",
+          "8.3"
+        ],
+        "preview": "Design a method to estimate the number of sundews in the marsh."
+      },
+      "09.2": {
+        "topics": [
+          "3.5.4",
+          "3.7.4"
+        ],
+        "preview": "Explain how digesting insects supports sundew growth in nutrient-poor soil.",
+        "prerequisites": [
+          "3.3.3"
+        ]
+      },
+      "10.1": {
+        "topics": [
+          "3.6.2.1",
+          "3.6.3"
+        ],
+        "preview": "Explain why myelin damage can lead to muscular paralysis.",
+        "prerequisites": [
+          "3.6.2.2"
+        ]
+      },
+      "10.2": {
+        "topics": [
+          "3.6.1.3",
+          "3.6.2.1"
+        ],
+        "preview": "Suggest why the condition can cause heart rate irregularities."
+      },
+      "10.3": {
+        "topics": [
+          "3.8.2.2"
+        ],
+        "preview": "Explain how the described treatment could reduce huntingtin production.",
+        "prerequisites": [
+          "3.4.2",
+          "3.8.4.2"
+        ]
+      },
+      "10.4": {
+        "topics": [
+          "8.3"
+        ],
+        "preview": "Explain why reducing huntingtin does not establish that the treatment is a cure.",
+        "prerequisites": [
+          "3.8.4.2"
+        ]
+      },
+      "10.5": {
+        "topics": [
+          "3.3.3",
+          "3.1.5.1"
+        ],
+        "preview": "Explain the choice of injection into cerebrospinal fluid for the treatment.",
+        "prerequisites": [
+          "3.2.3",
+          "3.8.4.2"
+        ]
+      },
+      "10.6": {
+        "topics": [
+          "3.8.2.2"
+        ],
+        "preview": "Explain how epigenetic changes could affect the onset of symptoms.",
+        "prerequisites": [
+          "3.8.1"
+        ]
+      }
+    },
+    "evidence_reviewed": true
   }
 }
