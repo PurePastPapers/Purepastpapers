@@ -24,6 +24,7 @@ import { links } from './core/links.js';
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-3');
+const joinView = () => import('./ui/views/join-class.js?v=join-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2-status'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=teacher-3'))[name] });
 const papersView = () => import('./ui/views/papers.js');
@@ -83,8 +84,8 @@ const ROUTES = [
   { path: '/homework/personalised/:homeworkId', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
   { path: '/teacher/review/:homeworkId/:studentId', load: () => import('./ui/views/homework-review.js?v=teacher-4'), auth: true, staff: true },
   { path: '/classes', load: terminalView, auth: true, member: true },
-  { path: '/join', load: terminalView, auth: true },
-  { path: '/join/:code', load: terminalView, auth: true },
+  { path: '/join', load: joinView },
+  { path: '/join/:code', load: joinView },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];

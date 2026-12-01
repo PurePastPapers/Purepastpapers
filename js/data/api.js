@@ -1068,6 +1068,45 @@ export const teacherCreateClass = name => terminalRpc('teacher_create_class', { 
 export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
+
+// Joining a class. The preview works signed out, so the invitation can show the class, its
+// teacher and what the teacher will see before the pupil has an account.
+async function joinRpc(name, params) {
+  const client = await getClient();
+  const { data, error } = await client.rpc(name, params);
+  if (error) throw new Error(error.message);
+  return data;
+}
+export const classJoinPreview = code => joinRpc('class_join_preview', { p_code: code });
+
+/** Joins with the sharing choice made on the invitation page. */
+export async function joinClassWithChoice(code, sharing) {
+  const joined = await joinClass(code);
+  if (sharing && !joined.sharing) await setClassSharing(joined.id, true);
+  return { ...joined, sharing: Boolean(sharing || joined.sharing) };
+}
+
+/**
+ * Pupils signing up from a class invitation: the class-signup Edge Function checks the join code,
+ * makes an already-confirmed account and adds it to the class, so no confirmation email is sent
+ * (a whole class signing up in one lesson would hit the email limits). Then we log in as normal.
+ */
+async function classSignupFunction(body) {
+  const client = await getClient();
+  const { data, error } = await client.functions.invoke('class-signup', { body });
+  if (error) {
+    const detail = await error.context?.json?.().catch(() => null);
+    const failure = new Error(detail?.message || 'Could not make your account. Try again.');
+    failure.code = detail?.code;
+    throw failure;
+  }
+  return data;
+}
+export async function signUpWithClassCode({ code, displayName, email, password, sharing }) {
+  const made = await classSignupFunction({ code, display_name: displayName, email, password, sharing: Boolean(sharing), privacy_agreed: true });
+  await signIn({ email, password });
+  return made;
+}
 export const setClassSharing = (id, enabled) => terminalRpc('teacher_set_sharing', { p_class_id: id, p_enabled: enabled });
 export const leaveClass = id => terminalRpc('teacher_leave_class', { p_class_id: id });
 export const removeClassMember = (id, student) => terminalRpc('teacher_remove_member', { p_class_id: id, p_student_id: student });

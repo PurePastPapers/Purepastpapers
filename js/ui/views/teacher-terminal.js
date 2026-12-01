@@ -2,6 +2,8 @@
 import * as api from '../../data/api.js';
 import { html, setHtml } from '../../core/dom.js';
 import { pageHead } from '../ui.js';
+import { getSubject } from '../../data/content-repository.js';
+import { teacherCanSee } from './join-class.js?v=join-1';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
 const dateLabel = value => value ? new Date(value).toLocaleDateString('en-GB') : 'No activity recorded';
@@ -46,11 +48,14 @@ function classDetails(c, homework) {
   </div></div>`;
 }
 
-function pupilClasses(classes) {
+function pupilClasses(classes, subjects) {
   return html`<div class="stack">
-    ${classes.map(c => card(c.name, html`<label><input type="checkbox" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} />
-      Share my Data Hub with my teacher</label>
-      <p class="small muted">Your teacher can see your revision activity and marks while this is on. You can turn it off at any time. Your submitted homework results are shared separately.</p>
+    ${classes.map(c => card(c.name, html`<p class="small muted">${c.teacher_name ? html`${c.teacher_name} · ` : ''}${subjects.get(c.id)?.subject || ''}</p>
+      <label class="join-share">
+        <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
+        <span><b>Share my ${subjects.get(c.id)?.subject || ''} Data Hub with my teacher</b><span class="small muted">You can turn this off at any time.</span></span>
+      </label>
+      <details class="join-details"><summary>What your teacher can see</summary>${teacherCanSee({ subject: subjects.get(c.id), sharing: c.sharing, compact: true })}</details>
       <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>`))}
     <div class="row"><a class="btn" href="#/homework">My homework</a><a class="btn" href="#/join">Join a class</a></div></div>`;
 }
@@ -79,7 +84,11 @@ export async function mount(element, context) {
   context.setTitle(title);
   let content;
   if (joining) content = joinForm(code);
-  else if (pupil) content = pupilClasses(await api.myClasses());
+  else if (pupil) {
+    const classes = await api.myClasses();
+    const subjects = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
+    content = pupilClasses(classes, subjects);
+  }
   else if (detail) content = classDetails(detail, await api.teacherListHomework({ p_class_id: classId }));
   else content = teacherHome(await api.teacherClasses());
   setHtml(element, html`${pageHead({ title, crumbs: detail ? [{label:'Teacher terminal', href:'#/teacher'}, {label:title}] : [] })}
