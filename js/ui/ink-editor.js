@@ -9,8 +9,8 @@ const MAX_CANVAS_AREA = 4_000_000;
 // Pen and eraser each keep their own size, remembered on this device. The eraser starts
 // much thicker than the pen, so rubbing out is not a fiddly job.
 const SIZES = {
-  pen: { key: 'ppp:practice:pen-thickness', min: 1, max: 12, start: 3, label: 'Pen size' },
-  eraser: { key: 'ppp:practice:eraser-thickness', min: 10, max: 150, start: 50, label: 'Eraser size' },
+  pen: { key: 'ppp:practice:pen-thickness', min: 1, max: 12, start: 3, step: 1, label: 'Pen size' },
+  eraser: { key: 'ppp:practice:eraser-thickness', min: 10, max: 150, start: 50, step: 10, label: 'Eraser size' },
 };
 const thickness = {};
 for (const [tool, size] of Object.entries(SIZES)) {
@@ -149,7 +149,10 @@ function drawSection(surface, activeStroke) {
 }
 
 function addControl(parent, label, control) {
-  const wrapper = document.createElement('label');
+  // A label around several buttons would press the first one when its text is clicked.
+  const single = control instanceof HTMLInputElement;
+  const wrapper = document.createElement(single ? 'label' : 'div');
+  if (!single) wrapper.setAttribute('role', 'group');
   wrapper.className = 'ink-editor__control';
   const text = document.createElement('span');
   text.textContent = label;
@@ -376,23 +379,45 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     colorInput.value = '#172554';
     colorInput.setAttribute('aria-label', 'Pen colour');
     addControl(toolbar, 'Colour', colorInput);
+    // Each size is a number box with - and + either side; typing a number also works.
     for (const [tool, size] of Object.entries(SIZES)) {
       const input = document.createElement('input');
-      input.type = 'range';
+      input.type = 'number';
+      input.inputMode = 'numeric';
       input.min = String(size.min);
       input.max = String(size.max);
+      input.step = '1';
       input.value = thickness[tool];
-      input.addEventListener('input', () => {
-        thickness[tool] = input.value;
-        for (const control of document.querySelectorAll(`.ink-editor__thickness[data-tool="${tool}"]`)) control.value = input.value;
-        try { localStorage.setItem(size.key, input.value); } catch { /* remember until reload */ }
-        updateCursor();
-      });
+      const apply = (value, { tidy = false } = {}) => {
+        const number = Math.round(Number(value));
+        if (value === '' || !Number.isFinite(number)) { if (tidy) input.value = thickness[tool]; return; }
+        const next = String(Math.max(size.min, Math.min(size.max, number)));
+        if (tidy || next === String(number)) {
+          thickness[tool] = next;
+          for (const control of document.querySelectorAll(`.ink-editor__thickness[data-tool="${tool}"]`)) if (control !== input || tidy) control.value = next;
+          try { localStorage.setItem(size.key, next); } catch { /* remember until reload */ }
+          updateCursor();
+        }
+      };
+      input.addEventListener('input', () => apply(input.value));
+      input.addEventListener('change', () => apply(input.value, { tidy: true }));
       input.className = 'ink-editor__thickness';
       input.dataset.tool = tool;
       input.setAttribute('aria-label', size.label);
-      sizeInputs[tool] = input;
-      addControl(toolbar, size.label, input).parentElement.classList.add(`ink-editor__control--${tool}`);
+      sizeInputs[tool] = { set: (value) => apply(value, { tidy: true }), get: () => Number(thickness[tool]), step: size.step };
+      const stepper = document.createElement('span');
+      stepper.className = 'ink-editor__stepper';
+      const nudge = (sign, text) => {
+        const element = document.createElement('button');
+        element.type = 'button';
+        element.className = 'ink-editor__step';
+        element.textContent = text;
+        element.setAttribute('aria-label', `${sign < 0 ? 'Smaller' : 'Bigger'} ${tool}`);
+        element.addEventListener('click', () => apply(Number(thickness[tool]) + sign * size.step, { tidy: true }));
+        return element;
+      };
+      stepper.append(nudge(-1, '−'), input, nudge(1, '+'));
+      addControl(toolbar, size.label, stepper).parentElement.classList.add(`ink-editor__control--${tool}`);
     }
     const button = (label, action, parent = toolbar) => {
       const element = document.createElement('button');
@@ -450,10 +475,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     pen: () => setMode('pen'),
     eraser: () => setMode('eraser'),
     thicker: (step) => {
-      const input = sizeInputs[drawingMode];
-      if (!input) return;
-      input.value = String(Number(input.value) + step * (drawingMode === 'eraser' ? 10 : 1));
-      input.dispatchEvent(new Event('input'));
+      const size = sizeInputs[drawingMode];
+      if (size) size.set(size.get() + step * size.step);
     },
   };
   const claimShortcuts = () => {

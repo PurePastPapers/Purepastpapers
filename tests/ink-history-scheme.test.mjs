@@ -123,6 +123,11 @@ test('handwriting keeps its undo history and the page stays put when the mark sc
     assert.equal(eraserRing[2], 'eraser');
     assert.ok(eraserRing[1] > penRing[1] * 4, `eraser ring wider than the pen ring (${eraserRing[1]} vs ${penRing[1]})`);
     await page.keyboard.press(']');
+    await card.locator('[aria-label="Bigger pen"]').click();
+    assert.equal(await card.locator('[aria-label="Pen size"]').inputValue(), '4', '+ makes the pen bigger');
+    await card.locator('[aria-label="Pen size"]').fill('99');
+    await card.locator('[aria-label="Pen size"]').press('Tab');
+    assert.equal(await card.locator('[aria-label="Pen size"]').inputValue(), '12', 'typed sizes are kept in range');
     assert.equal(await card.locator('[aria-label="Eraser size"]').inputValue(), '60', '] makes the eraser bigger');
     await page.keyboard.press('e');
 

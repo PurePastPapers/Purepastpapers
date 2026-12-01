@@ -95,8 +95,48 @@
   background: var(--ink-surface);
 }
 
-.ink-editor__control input[type="range"] {
-  width: 4.25rem;
+.ink-editor__stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--ink-border);
+  border-radius: .45rem;
+  background: var(--ink-surface);
+  overflow: hidden;
+}
+
+.ink-editor__step {
+  width: 1.7rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ink-editor__step:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.ink-editor__stepper input[type="number"] {
+  width: 2.6rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid var(--ink-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .85rem;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.ink-editor__stepper input[type="number"]::-webkit-inner-spin-button,
+.ink-editor__stepper input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .ink-editor__status {
