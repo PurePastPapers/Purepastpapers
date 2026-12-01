@@ -5,13 +5,25 @@ import re
 from tools.boards.aqa.maths import pdf_lines
 
 HEADING = re.compile(r'^Question\s+(\d{1,2})(?:\s*\(multiple[- ]choice\))?$', re.I)
-OVERVIEW = re.compile(r'^(?:General(?: comments)?|Overall)$', re.I)
+OVERVIEW = re.compile(r'^(?:General(?: comments| introduction to the autumn series)?|Overall)$', re.I)
 GRADE_BOUNDARIES = re.compile(r'^Mark Ranges and Award of Grades$', re.I)
 
 # Most discussion stays on the page with the printed question heading.
 # Overrides record the physical PDF pages for the parts that start later or
 # run across a page boundary. An empty tuple records a verified omission.
 PAGES = {
+    'AQA_7357_2021_NOVEMBER_01': {
+        '5(b)': (3, 4), '9(a)': (4, 5), '9(b)(i)': (5,), '9(b)(ii)': (5,),
+        '9(c)(i)': (5,), '9(c)(ii)': (5,), '9(d)': (5,), '9(e)': (5,), '9(f)': (5,),
+        '11': (5, 6), '14(b)(i)': (7,), '14(b)(ii)': (7,), '14(b)(iii)': (7,),
+        '15(c)(ii)': (),
+    },
+    'AQA_7357_2021_NOVEMBER_02': {
+        '17(c)': (7,),
+    },
+    'AQA_7357_2021_NOVEMBER_03': {
+        '7(e)': (5,), '18(b)(i)': (6, 7), '18(b)(ii)': (7,),
+    },
     'AQA_7357_2022_JUNE_01': {
         '6(b)': (4, 5), '9(a)': (5, 6), '9(b)(i)': (6,), '9(b)(ii)': (6,),
         '9(c)': (6,), '13(a)': (7, 8), '13(b)': (8,), '13(c)': (8,),
@@ -69,9 +81,12 @@ PAGES = {
 def report_page_links(doc, paper, source, units, unit_ids):
     """Resolve reviewed parts against the source headings and original unit labels."""
     cover = ' '.join(doc[0].get_text().split()).lower()
+    release = f'{paper["series"]} {paper["year"]}'.lower()
+    if paper["series"] == "November" and f'autumn {paper["year"]}' in cover:
+        release = f'autumn {paper["year"]}'
     if any(word not in cover for word in ('report on the examination', 'mathematics',
                                           f'7357/{int(paper["paper_code"])}',
-                                          f'{paper["series"]} {paper["year"]}'.lower())):
+                                          release)):
         raise ValueError(f'{paper["paper_id"]}: wrong examiner report cover')
     result = {
         'format': 'examiner-report-text-v1', 'extractor_version': 2,

@@ -16,6 +16,12 @@ ENTRY = re.compile(r'(.+?)\s*\.{5,}\s*(\d+)$')
 def targets_for(heading, scopes):
     heading = re.sub(r'^Questions?\s*', '', heading, flags=re.I)
     heading = re.sub(r'^\((\d+)\)', r'\1', heading).replace('*', '')
+    # OCR sometimes encloses an entire roman-numeral range in one pair of parentheses.
+    roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
+    def expand(match):
+        first, last = roman.index(match[2]), roman.index(match[3])
+        return ' and '.join(match[1] + '(' + n + ')' for n in roman[first:last+1])
+    heading = re.sub(r'(\([a-z]\))\s*\(([ivx]+)\s*[–-]\s*([ivx]+)\)', expand, heading)
     targets, number, parts = [], '', []
     for piece in re.split(r'\s*(?:,|\band\b|\bto\b|[––])\s*', heading):
         if match := re.match(r'^(\d+)\s*', piece):
@@ -36,6 +42,10 @@ def targets_for(heading, scopes):
             if len(suffixes) != 1:
                 continue
             tag = suffixes.pop()
+        if tag not in scopes[number]:
+            ancestors = [s for s in scopes[number] if s and tag.startswith(s + '(')]
+            if ancestors:
+                tag = max(ancestors, key=len)
         targets.append({'q': number, 'part': tag})
         parts = sub
     return targets
@@ -53,7 +63,7 @@ def combined_2017(path, source, paper, scopes, checked):
         start = next((p for p,line in boundaries if line.text.startswith(component)), None)
         if start is None:
             raise ValueError(f'{path.name}: missing report component {component}')
-        stop = next((p for p,_ in boundaries if p > start), len(pdf))
+        stop = next((p for p,_ in boundaries if p > start), len(pdf) + 1)
         markers = []
         for p, line in lines:
             if not start <= p < stop or not 55 < line.x < 97:
@@ -65,7 +75,10 @@ def combined_2017(path, source, paper, scopes, checked):
                 numbers = [str(n) for n in range(int(m[1]), int(m[2]) + 1) if str(n) in scopes]
                 targets = [{'section': 'A', 'questions': numbers}] if numbers else []
                 heading = f'Questions {m[1]}–{m[2]}'
-            elif m := re.match(r'^(\d{1,2})((?:\([a-z]+\)){1,2}(?:\d)?)(?:$|\s)', heading):
+            elif m := re.fullmatch(r'(\d{1,2})([a-z])(i{1,3}|iv|v|vi{1,3}|ix|x)?', heading):
+                heading = f'Question {m[1]} ({m[2]})' + (f'({m[3]})' if m[3] else '')
+                targets = targets_for(heading, scopes)
+            elif m := re.match(r'^Q?(\d{1,2})((?:\([a-z]+\)){1,2}(?:\d)?)(?:$|\s)', heading):
                 heading = f'Question {m[1]} {m[2]}'
                 targets = targets_for(heading, scopes)
             else:
@@ -81,7 +94,7 @@ def combined_2017(path, source, paper, scopes, checked):
         return {'format': 'examiner-report-text-v1', 'paper_id': paper['paper_id'], 'subject_id': paper['subject_id'],
                 'coverage_status': 'page_only' if sections else 'document_only', 'source_url': source['url'],
                 'source_pages': len(pdf), 'source_sha256': source['sha256'], 'extracted_on': checked,
-                'review_status': 'model_reviewed', 'general': {'pages': [start], 'paras': []}, 'sections': sections}
+                'source_host': source.get('source_host', 'publisher'), 'review_status': 'needs_review', 'general': {'pages': [start], 'paras': []}, 'sections': sections}
 
 
 def report_data(path, source, paper, questions, checked, multiple_choice):
@@ -113,7 +126,7 @@ def report_data(path, source, paper, questions, checked, multiple_choice):
                     if (m := ENTRY.fullmatch(text)) and (HEADING.match(m[1]) or OVERVIEW.fullmatch(m[1])):
                         toc.add((int(m[2]), m[1]))
                     continue
-                if line.x < 100 and line.size >= 12.4:
+                if line.x < 100 and (line.size >= 12.4 or (n, text) in toc):
                     if text == 'Supporting you' or text == 'Need to get in touch?':
                         break
                     if HEADING.match(text) or OVERVIEW.fullmatch(text):
@@ -148,5 +161,5 @@ def report_data(path, source, paper, questions, checked, multiple_choice):
         return {'format': 'examiner-report-text-v1', 'paper_id': paper['paper_id'], 'subject_id': paper['subject_id'],
                 'coverage_status': 'page_only' if sections else 'document_only', 'source_url': source['url'],
                 'source_pages': len(pdf), 'source_sha256': checksum, 'extracted_on': checked,
-                'review_status': 'model_reviewed', 'general': {'pages': [series_heading] if series_heading else [], 'paras': []},
+                'source_host': source.get('source_host', 'publisher'), 'review_status': 'needs_review', 'general': {'pages': [series_heading] if series_heading else [], 'paras': []},
                 'sections': sections}, rejected

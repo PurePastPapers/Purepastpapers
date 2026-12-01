@@ -104,15 +104,64 @@
         {
           "k": "p",
           "t": "Question part 2.1 was not well answered, with many answers showing some understanding of the process of removing an item from a circular queue but lacking the precision required to get many marks. Common errors were to write about removing from the rear of the queue and to describe a linear queue with all items moving “up one” after deleting an item. Students who did know the correct process sometimes omitted the need to check for an empty queue before attempting deletion. There were a number of students who described a linear queue instead of a circular queue or whose answers removed items that were not at the front of the queue."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "heading": "Question 2.2",
+      "targets": [
+        {
+          "q": "2",
+          "part": "2.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 2.2 was better answered, though few students could describe three differences. The most frequently seen answer was about static data structures having a fixed size."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "heading": "Question 2.3, 2.4",
+      "targets": [
+        {
+          "q": "2",
+          "part": "2.3"
         },
+        {
+          "q": "2",
+          "part": "2.4"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Parts 2.3 and 2.4 were answered correctly by the majority of students, slightly fewer understanding the pop operator than the peek operator."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "heading": "Question 2.5",
+      "targets": [
+        {
+          "q": "2",
+          "part": "2.5"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 2.5 asked students to describe how a stack could be used to reverse the order of the items in a queue. This was a question that has been asked before and most students were able to at least partially describe the process. The most common omission was not to add the items back into the queue after they are removed from the stack."
@@ -120,12 +169,16 @@
       ]
     },
     {
-      "id": "s4",
-      "heading": "Question 3",
+      "id": "s7",
+      "heading": "Question 3.1, 3.3",
       "targets": [
         {
           "q": "3",
-          "part": ""
+          "part": "3.1"
+        },
+        {
+          "q": "3",
+          "part": "3.3"
         }
       ],
       "pages": [
@@ -139,7 +192,7 @@
       ]
     },
     {
-      "id": "s5",
+      "id": "s8",
       "heading": "Question 4",
       "targets": [
         {
@@ -148,30 +201,112 @@
         }
       ],
       "pages": [
-        4,
-        5
+        4
       ],
       "paras": [
         {
           "k": "p",
           "t": "Question 4 was about the graph data structure."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "heading": "Question 4.1",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.1"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 4.1 asked students to indicate the statements that were true about Djikstra’s algorithm. Over half of students got all full marks and most students got at least one mark."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "heading": "Question 4.2",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 4.2 asked for a definition of recursion, a question that has been asked before. Almost all students were able to provide a suitable definition."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "heading": "Question 4.3",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.3"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 4.3 was a short algorithm trace. Only about 20% of students were able to complete the trace successfully. Common errors were to have multiple values being returned and to have additional values for the Count variable. Most students were able to complete the adjacency matrix for part 4.4."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "heading": "Question 4.5",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.5"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 4.5 was a more complex trace than the one for part 4.3 and included the use of recursion. However, the mean percentage mark for this question part was higher than for the shorter trace from part 4.3 as many students were able to get marks on this question for completing the early parts of the trace successfully. This was intended to be one of the more challenging question parts on the paper: about 10% of students were able to get full marks for completing it."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "heading": "Question 4.6, 4.7, 4.8",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.6"
         },
+        {
+          "q": "4",
+          "part": "4.7"
+        },
+        {
+          "q": "4",
+          "part": "4.8"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Parts 4.6 to 4.8 assessed student understanding of the algorithms given in question 4. More students were able to recognise that G was a depth-first traversal for part 4.7 than were able to identify the correct answers for parts 4.6 and 4.8. There were some students who managed to get the marks for 4.7 and 4.8 even though they had not completed the trace for part 4.5 correctly."
@@ -179,12 +314,12 @@
       ]
     },
     {
-      "id": "s6",
-      "heading": "Question 5",
+      "id": "s14",
+      "heading": "Question 5.1",
       "targets": [
         {
           "q": "5",
-          "part": ""
+          "part": "5.1"
         }
       ],
       "pages": [
@@ -222,7 +357,7 @@
       ]
     },
     {
-      "id": "s7",
+      "id": "s15",
       "heading": "Question 6",
       "targets": [
         {
@@ -237,15 +372,64 @@
         {
           "k": "p",
           "t": "Question 6 was about object-oriented programming in the skeleton program."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "heading": "Question 6.1, 6.2",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.1"
         },
+        {
+          "q": "6",
+          "part": "6.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Part 6.1 was answered correctly by most students. The most common wrong answer was aggregation. Part 6.2 was also answered well, with Breakthrough being the most common wrong answer."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "heading": "Question 6.3",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.3"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "For part 6.3, a significant number of students described the private specifier instead of the protected specifier. Answers showed that more students understood the public specifier than the protected specifier. A common incorrect answer was to talk about the permissions people would have to modify parts of the code."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "heading": "Question 6.4",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.4"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Answers for part 6.4 often lacked precision and showed limited understanding of overriding. To gain the mark answers needed to make clear the link to inheritance."
@@ -253,12 +437,12 @@
       ]
     },
     {
-      "id": "s8",
-      "heading": "Question 7",
+      "id": "s19",
+      "heading": "Question 7.1",
       "targets": [
         {
           "q": "7",
-          "part": ""
+          "part": "7.1"
         }
       ],
       "pages": [
@@ -268,11 +452,45 @@
         {
           "k": "p",
           "t": "Question 7 was about the CardCollection class in the skeleton program. Part 7.1 was well-answered with most students explaining that one of the cards would be duplicated/lost."
-        },
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "heading": "Question 7.2",
+      "targets": [
+        {
+          "q": "7",
+          "part": "7.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Answers to part 7.2 often stated that all values in a set have to be unique. This is a property of a set but was not relevant to the list in a card collection as each card is unique. Good answers made it clear that a set could not be used as it would not allow there to be an order to the cards."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "heading": "Question 7.3, 7.4",
+      "targets": [
+        {
+          "q": "7",
+          "part": "7.3"
         },
+        {
+          "q": "7",
+          "part": "7.4"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "The most commonly achieved mark point for 7.3 was that the result of the hashing algorithm indicated the location that the card should be stored at. The mark points about dealing with clashes/collisions and applying the hash algorithm to the card number (because it is unique) were seen less frequently. Good answers for part 7.4 made it clear that a hash table would be suitable as it would provide direct access to the needed data in constant time."
@@ -280,7 +498,7 @@
       ]
     },
     {
-      "id": "s9",
+      "id": "s22",
       "heading": "Question 8",
       "targets": [
         {
@@ -295,7 +513,34 @@
         {
           "k": "p",
           "t": "Question 8 required students to demonstrate understanding of a few different parts of the skeleton program."
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "heading": "Question 8.1, 8.2, 8.3, 8.4",
+      "targets": [
+        {
+          "q": "8",
+          "part": "8.1"
         },
+        {
+          "q": "8",
+          "part": "8.2"
+        },
+        {
+          "q": "8",
+          "part": "8.3"
+        },
+        {
+          "q": "8",
+          "part": "8.4"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
         {
           "k": "p",
           "t": "Parts 8.1, 8.2 and 8.4 were answered well, but fewer students were able to state the actual data value for part 8.3. Some of the identifiers suggested for part 8.2 did not get a mark as it was not clear that they were about the hand e.g. NoOfCards. Some responses to part 8.3 gave generic answers about the contents of a stack frame and did not apply to the SetupGame subroutine."
@@ -303,7 +548,7 @@
       ]
     },
     {
-      "id": "s10",
+      "id": "s24",
       "heading": "Question 9",
       "targets": [
         {
@@ -322,7 +567,7 @@
       ]
     },
     {
-      "id": "s11",
+      "id": "s25",
       "heading": "Question 10",
       "targets": [
         {
@@ -341,12 +586,12 @@
       ]
     },
     {
-      "id": "s12",
-      "heading": "Question 11",
+      "id": "s26",
+      "heading": "Question 11.1",
       "targets": [
         {
           "q": "11",
-          "part": ""
+          "part": "11.1"
         }
       ],
       "pages": [
@@ -364,12 +609,12 @@
       ]
     },
     {
-      "id": "s13",
-      "heading": "Question 12",
+      "id": "s27",
+      "heading": "Question 12.1",
       "targets": [
         {
           "q": "12",
-          "part": ""
+          "part": "12.1"
         }
       ],
       "pages": [
@@ -391,12 +636,12 @@
       ]
     },
     {
-      "id": "s14",
-      "heading": "Question 13",
+      "id": "s28",
+      "heading": "Question 13.1",
       "targets": [
         {
           "q": "13",
-          "part": ""
+          "part": "13.1"
         }
       ],
       "pages": [
@@ -417,21 +662,36 @@
         },
         {
           "k": "p",
-          "t": "Some students did not get the mark for part 13.2 as they only completed part of the test, most frequently omitting the attempt to use a blasting cap for a second time."
-        },
-        {
-          "k": "p",
           "t": "Students should be encouraged to attempt the longer programming questions as there are some marks available for relatively simple parts of the code. For instance, there was one mark in this question for creating a variable and giving it an initial value in an appropriate place. Over 15% of students did not attempt this question but would probably have obtained some marks if they had done so."
         }
       ]
     },
     {
-      "id": "s15",
-      "heading": "Question 14",
+      "id": "s29",
+      "heading": "Question 13.2",
+      "targets": [
+        {
+          "q": "13",
+          "part": "13.2"
+        }
+      ],
+      "pages": [
+        8
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Some students did not get the mark for part 13.2 as they only completed part of the test, most frequently omitting the attempt to use a blasting cap for a second time."
+        }
+      ]
+    },
+    {
+      "id": "s30",
+      "heading": "Question 14.1",
       "targets": [
         {
           "q": "14",
-          "part": ""
+          "part": "14.1"
         }
       ],
       "pages": [

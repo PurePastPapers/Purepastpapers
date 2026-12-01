@@ -2,6 +2,7 @@
 """Build source-rendered A-level OCR Biology and Physics booklet packs for local review."""
 import argparse
 import concurrent.futures
+import hashlib
 import io
 import json
 import re
@@ -13,7 +14,7 @@ from PIL import Image
 
 from tools.boards.common.packs import write_json, write_pack
 from tools.boards.ocr.science_context import dependencies, earlier_figures
-from tools.boards.ocr.science_layout import question_layout, digest
+from tools.boards.ocr.science_layout import question_layout, digest, region
 from tools.boards.ocr.science_reports import report_data
 from tools.boards.ocr.science_schemes import align_rows, multiple_choice_rows, scheme_rows
 from tools.boards.ocr.science_topics import sections_for
@@ -86,7 +87,25 @@ def choose_layout(question_path, paper, mcq, adjustments):
     if paper['paper_id'] == 'OCR_H556_2022_JUNE_02':
         adjustments = {**adjustments, 'combine': [(10, 758)]}
     if paper['paper_id'] == 'OCR_H420_2020_NOVEMBER_02':
-        raise ValueError('Image-only OCR question PDF requires a manually verified transcription')
+        layout = read_json(ROOT/'tools/ocrbiology/scanned-layout.json')
+        if digest(question_path) != layout['question_sha256'] or layout['paper_id'] != paper['paper_id']:
+            raise ValueError('Scanned question booklet differs from the source-reviewed layout')
+        units, context = [], {}
+        with fitz.open(question_path) as doc:
+            if len(doc) != layout['page_count']:
+                raise ValueError('Unexpected scanned question booklet page count')
+            for page_number, label, top, bottom, marks in layout['rows']:
+                page = doc[page_number - 1]
+                areas = [region(page, top, bottom)]
+                if marks:
+                    number = re.match(r'\d+', label)[0]
+                    parents = [k for k in context if label.startswith(k+'(') or number in k.split('+') and '+' in k]
+                    units.append({'label': label, 'question': number, 'text': '', 'context': parents, 'marks': marks,
+                                  'regions': areas, 'tariff': {'page': page_number, 'top': bottom},
+                                  'extended_response': label in layout['extended_response']})
+                else:
+                    context[label] = {'text': '', 'regions': areas}
+        return {'units': units, 'context': context, 'total_marks': sum(u['marks'] for u in units)}
     try:
         candidate = question_layout(question_path, mcq, adjustments=adjustments, numbered_parts=uses_numeric_parts)
     except ValueError:
@@ -153,7 +172,14 @@ def runtime_paper(paper, config, records):
             'examiner_report_url': docs.get('examiner_report', {}).get('url'),
             **({'data_sheet_url': paper['data_sheet']['url']} if paper.get('data_sheet') else {}),
             **({'insert_url': docs['insert']['url']} if docs.get('insert') else {}),
-            **({'erratum_url': docs['erratum']['url']} if docs.get('erratum') else {})}
+            **({'erratum_url': docs['erratum']['url']} if docs.get('erratum') else {}),
+            **({'examiner_report_source_host': docs['examiner_report'].get('source_host', 'publisher')}
+               if docs.get('examiner_report') else {})}
+
+
+def content_signature(question_hash, scheme_hash, question_regions, scheme_regions, context_evidence, dependencies):
+    evidence = [question_hash, scheme_hash, question_regions, scheme_regions, context_evidence, dependencies]
+    return hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def build_one(config, paper, sources, *, review=None):
@@ -171,6 +197,9 @@ def build_one(config, paper, sources, *, review=None):
     adjustments = {'labels': {(n, y): label for n, y, label in review.get('labels', [])},
                    'marks': {(n, y): marks for n, y, marks in review.get('marks', [])}}
     candidate = choose_layout(paths['question_paper'], paper, mcq, adjustments)
+    for u in candidate['units']:
+        if explicit := review.get('question_regions', {}).get(u['label']):
+            u['regions'] = explicit
     schemes = scheme_evidence(paths['mark_scheme'], candidate, paper['is_sample'],
                               {(n, y): label for n, y, label in review.get('scheme_labels', [])}, mcq)
     schemes.update(review.get('scheme_regions', {}))
@@ -189,6 +218,11 @@ def build_one(config, paper, sources, *, review=None):
     prefix = f'assets/{slug}/{pid}/'
     by_label = {u['label']: u for u in units}
     records = []
+    with fitz.open(paths['question_paper']) as source_pdf:
+        removed_stimuli = [(page.number + 1, (b[1]+b[3])/(2*page.rect.height))
+                           for page in source_pdf for b in page.get_text('blocks')
+                           if re.search(r'(?:item|material|image|photograph|figure) (?:was |has been )?removed (?:due to|for).{0,85}copyright',
+                                        ' '.join(b[4].split()), re.I)]
     pdfs = {key: pdfium.PdfDocument(path) for key, path in paths.items()}
     try:
         def image(resource, name, regions):
@@ -201,8 +235,15 @@ def build_one(config, paper, sources, *, review=None):
             label, q = u['label'], u['question']
             name = asset_name(label)
             scheme = schemes[label]
-            intro_keys = list(u['context'])
+            intro_keys = list(dict.fromkeys([*review.get('additional_context', {}).get(label, []), *u['context']]))
             intros = []
+            context_evidence = []
+
+            def add_intro(heading, resource, name, regions):
+                url = image(resource, name, regions)
+                intros.append({'label': heading, 'image_url': url})
+                context_evidence.append({'image_url': url, 'document': resource,
+                                         'sha256': documents[resource]['sha256'], 'regions': regions})
             intro_text = '\n'.join(candidate['context'][key]['text'] for key in intro_keys)
             for key in intro_keys:
                 src = candidate['context'][key]['regions']
@@ -212,22 +253,25 @@ def build_one(config, paper, sources, *, review=None):
                 else:
                     heading = f'Question {key}' if '(' not in key else f'Part {key}'
                     context_asset = asset_name(key)
-                intros.append({'label': heading,
-                               'image_url': image('question_paper', 'CTX_'+context_asset, src)})
+                if (candidate['context'][key]['text'].strip() in (key, key[len(q):]) and len(src) == 1
+                        and src[0]['bbox'][3] - src[0]['bbox'][1] < .025):
+                    continue
+                add_intro(heading, 'question_paper', 'CTX_'+context_asset, src)
+            for stimulus in review.get('stimuli', []):
+                if label in stimulus['labels']:
+                    add_intro(stimulus['heading'], 'question_paper', 'CTX_'+stimulus['name'], stimulus['regions'])
             for earlier in figures.get(label, []):
                 if earlier in depends.get(label, []):
                     continue
-                intros.append({'label': f'Source figure or table from {earlier}',
-                               'image_url': image('question_paper', asset_name(earlier), by_label[earlier]['regions'])})
+                add_intro(f'Source figure or table from {earlier}', 'question_paper',
+                          asset_name(earlier), by_label[earlier]['regions'])
             if q in INSERT_PAGES.get(pid, {}) and 'insert' in pdfs:
                 for n in INSERT_PAGES[pid][q]:
-                    intros.append({'label': f'Official insert, page {n}',
-                                   'image_url': image('insert', f'INSERT_{n}', full_pages(pdfs['insert'], (n,)))})
+                    add_intro(f'Official insert, page {n}', 'insert', f'INSERT_{n}', full_pages(pdfs['insert'], (n,)))
             for corrected, pages in ERRATA.get(pid, {}).items():
                 if 'erratum' in pdfs and (label == corrected or label.startswith(corrected+'(')):
                     for n in pages:
-                        intros.append({'label': 'OCR correction notice',
-                                       'image_url': image('erratum', f'ERRATUM_{n}', full_pages(pdfs['erratum'], (n,)))})
+                        add_intro('OCR correction notice', 'erratum', f'ERRATUM_{n}', full_pages(pdfs['erratum'], (n,)))
             text = re.split(r'\bYour answer\b', u['text'], flags=re.I)[0]
             answer_text = ' '.join(row['answer'] for row in scheme.get('rows', []))
             primary, crossover = sections_for(config, paper, text, intro_text, answer_text)
@@ -239,9 +283,13 @@ def build_one(config, paper, sources, *, review=None):
             topics = [point_ids[tag]['title'] for tag in primary]
             questions_scope = 'full_question' if '(' not in label or scheme['scope']=='question' else (
                               'parent_part' if scheme['scope'] == 'parent' else 'part')
-            public_stimulus_missing = re.search(r'(?:item|material|image|photograph|figure) (?:was |has been )?removed (?:due to|for).{0,85}copyright',
-                                                ' '.join(intro_text.split()) + ' ' + ' '.join(text.split()), re.I)
-            verified_marking = scheme.get('locator') != 'legacy_ocr_table' or label in review.get('scheme_regions', {})
+            public_stimulus_missing = any(n == band['page'] and band['bbox'][1] < centre < band['bbox'][3]
+                                          for n, centre in removed_stimuli
+                                          for band in [*u['regions'], *(b for e in context_evidence if e['document']=='question_paper' for b in e['regions'])])
+            checked = review.get('checked_units', {}).get(label)
+            signature = content_signature(documents['question_paper']['sha256'], documents['mark_scheme']['sha256'],
+                                          u['regions'], scheme['regions'], context_evidence, depends.get(label, []))
+            reviewed = bool(checked and checked['signature'] == signature and not public_stimulus_missing)
             r = {'question_id': ids[label], 'parent_question_id': f'{pid}_Q{int(q):02}',
                  'source_type': 'real_past_paper', 'is_sample': False, 'paper_id': pid, 'subject_id': config['subject_id'],
                  'board': 'OCR', 'level': 'A-Level', 'subject': config['subject'], 'spec_code': paper['qualification_code'],
@@ -254,7 +302,7 @@ def build_one(config, paper, sources, *, review=None):
                  'primary_spec_points': [point_ids[tag]['id'] for tag in primary],
                  'crossover_spec_points': [point_ids[tag]['id'] for tag in crossover],
                  'preview_text': topics[0] if topics else f'Question {label}',
-                 'include_in_custom_pool': bool(manual and not public_stimulus_missing),
+                 'include_in_custom_pool': bool(manual and reviewed),
                  'extended_response': u['extended_response'],
                  **({'question_type': 'multiple_choice'} if int(q) <= mcq else {}),
                  'content': {'question_html': '', 'question_image_url': image('question_paper', name, u['regions']),
@@ -262,10 +310,10 @@ def build_one(config, paper, sources, *, review=None):
                  'scheme_scope': questions_scope, 'scheme_question_number': label,
                  **({'scheme_part': label.rsplit('(', 1)[0][len(q):]} if questions_scope == 'parent_part' else {}),
                  'context': {'intros': intros} if intros else {},
-                 'provenance': {'review_status': 'model_reviewed' if verified_marking and not public_stimulus_missing else 'needs_review',
-                                'reviewer_type': 'model', 'question_source_sha256': documents['question_paper']['sha256'],
+                 'provenance': {'review_status': 'model_reviewed' if reviewed else 'needs_review',
+                                **({'reviewer_type': 'model'} if reviewed else {}), 'question_source_sha256': documents['question_paper']['sha256'],
                                 'scheme_source_sha256': documents['mark_scheme']['sha256'], 'source_regions': u['regions'],
-                                'scheme_regions': scheme['regions'], 'original_parts': [label],
+                                'scheme_regions': scheme['regions'], 'context_evidence': context_evidence, 'original_parts': [label],
                                 'original_tariff_indices': [0], 'extraction_version': VERSION,
                                 'content_year_basis': 'OCR AS co-teaching (Modules 1 to 4)',
                                 'topic_review_status': 'model_reviewed' if manual else 'provisional',
@@ -274,6 +322,8 @@ def build_one(config, paper, sources, *, review=None):
                  **({'depends_on_question_ids': [ids[l] for l in depends[label]]} if label in depends else {})}
             if public_stimulus_missing:
                 r['context']['required_stimulus_unavailable'] = 'OCR removed required material from the published question PDF.'
+            if checked and reviewed:
+                r['provenance']['content_review_note'] = checked['observation']
             records.append(r)
     finally:
         for pdf in pdfs.values():
@@ -292,7 +342,9 @@ def build_one(config, paper, sources, *, review=None):
     return {'paper_id': pid, 'status': 'built', **entry, 'units': len(records),
             'marks': sum(q['marks'] for q in records), 'linked_units': len(depends),
             'reviewed_topics': len(review.get('topics', {})),
-            'scheme_needs_review': [q['scheme_question_number'] for q in records if q['provenance']['review_status'] != 'model_reviewed'],
+            'content_reviewed': sum(q['provenance']['review_status'] == 'model_reviewed' for q in records),
+            'scheme_needs_review': [q['scheme_question_number'] for q in records if q['provenance']['scheme_locator'] == 'legacy_ocr_table'],
+            'blocked_stimuli': [q['scheme_question_number'] for q in records if q['context'].get('required_stimulus_unavailable')],
             'report': report_status}
 
 

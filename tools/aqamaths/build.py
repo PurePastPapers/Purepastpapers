@@ -13,6 +13,7 @@ from tools.aqamaths.report_pages import report_page_links
 from tools.aqamaths.reports import extract_report
 from tools.aqamaths.spec import COMPONENTS, POINT_YEARS, SLUG, SUBJECT, SUBJECT_ID, build_spec, spec_id
 from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render
+from tools.boards.aqa.maths_archive import extract_archived_schemes
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
 REVIEW_DIR = Path(__file__).with_name('reviews')
@@ -69,7 +70,8 @@ def build_paper(key, documents, repo, resource_urls=None):
         units = [s for s in segments if s.marks is not None]
         if set(reviews) != {s.label for s in units} or any(LOST.search(s.text) for s in segments):
             raise ValueError(f'{key}: review must match every available printed tariff')
-        schemes = extract_schemes(mdoc, units)
+        scheme_extractor = extract_archived_schemes if int(year) < 2022 else extract_schemes
+        schemes = scheme_extractor(mdoc, units)
         assets, questions, stem_regions, full_regions, unit_ids = {}, [], {}, {}, {}
         prior, sequence = None, Counter()
         for unit in segments:
@@ -184,6 +186,21 @@ def build_paper(key, documents, repo, resource_urls=None):
             'scoped_report_sections': report_sections}
 
 
+def pending_review(key, documents):
+    result = {'paper_id': key, 'reason': 'Unit-level review pending'}
+    with fitz.open(documents['question_paper'][1]) as qdoc:
+        segments, maximum = extract_questions(qdoc)
+    units = [unit for unit in segments if unit.marks is not None]
+    result.update(printed_marks=maximum, printed_scored_units=len(units))
+    extractor = extract_archived_schemes if int(key.split('_')[2]) < 2022 else extract_schemes
+    try:
+        with fitz.open(documents['mark_scheme'][1]) as mdoc:
+            extractor(mdoc, units)
+    except ValueError as error:
+        result['scheme_review_blocker'] = str(error)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True, help='7357 directory with publisher manifest and PDFs')
@@ -208,14 +225,14 @@ def main():
         if missing:
             pending.append({'paper_id': key, 'reason': 'Publisher source pending', 'documents': missing})
         elif not (REVIEW_DIR / f'{key}.tsv').is_file():
-            pending.append({'paper_id': key, 'reason': 'Unit-level review pending'})
+            pending.append(pending_review(key, documents))
         else:
             result = build_paper(key, documents, args.repo, resource_urls)
             accepted.append(result)
             print(result, flush=True)
     write_json(import_dir / 'coverage.json', {'subject_id': SUBJECT_ID, 'status': 'partial', 'indexed': False,
                'accepted': accepted, 'pending': pending, 'reviewer_type': 'model',
-               'notes': ['Catalogue lists sample sets, historic ZIPs and alternate publisher files that need source identity reconciliation.',
+               'notes': ['The assessment register includes sample and practice sets, historical ZIPs and alternative editions.',
                          'June 2026 releases are not included in the verified local cache.']})
 
 

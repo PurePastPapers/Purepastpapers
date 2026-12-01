@@ -73,7 +73,8 @@
       "full_mark_scheme_pdf_url": "https://www.ocr.org.uk/Images/529275-mark-scheme-exploring-physics.pdf",
       "examiner_report_url": "https://www.ocr.org.uk/Images/538033-examiners-report-exploring-physics.pdf",
       "data_sheet_url": "https://www.ocr.org.uk/Images/536433-data-sheet.pdf",
-      "erratum_url": "https://www.ocr.org.uk/Images/536421-question-paper-exploring-physics-erratum.pdf"
+      "erratum_url": "https://www.ocr.org.uk/Images/536421-question-paper-exploring-physics-erratum.pdf",
+      "examiner_report_source_host": "publisher"
     }
   ],
   "questions": [
@@ -101,11 +102,13 @@
       "difficulty": "easy",
       "introduced_year": 12,
       "primary_spec_points": [
+        "OCR_H556_2.1.2"
+      ],
+      "crossover_spec_points": [
         "OCR_H556_4.1.1"
       ],
-      "crossover_spec_points": [],
-      "preview_text": "Charge",
-      "include_in_custom_pool": false,
+      "preview_text": "S.I. units",
+      "include_in_custom_pool": true,
       "extended_response": false,
       "question_type": "multiple_choice",
       "content": {
@@ -129,7 +132,7 @@
               0.0403174,
               0.2096431,
               0.9596826,
-              0.3983243
+              0.4023792
             ]
           }
         ],
@@ -144,6 +147,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "1"
         ],
@@ -152,9 +156,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "printed_multiple_choice_key"
+        "scheme_locator": "printed_multiple_choice_key",
+        "content_review_note": "The ampere-second prompt has four choices and the one-mark scheme gives A."
       }
     },
     {
@@ -198,8 +203,7 @@
       "scheme_question_number": "2",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -209,7 +213,7 @@
               0.0403174,
               0.4305816,
               0.9596826,
-              0.8122908
+              0.8163466
             ]
           }
         ],
@@ -224,6 +228,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "2"
         ],
@@ -278,8 +283,7 @@
       "scheme_question_number": "3",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -289,7 +293,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.2902342
+              0.2942891
             ]
           }
         ],
@@ -304,6 +308,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "3"
         ],
@@ -358,8 +363,7 @@
       "scheme_question_number": "4",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -369,7 +373,7 @@
               0.0403174,
               0.3224914,
               0.9596826,
-              0.8712303
+              0.8752854
             ]
           }
         ],
@@ -384,6 +388,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "4"
         ],
@@ -438,8 +443,7 @@
       "scheme_question_number": "5",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -449,7 +453,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.4834634
+              0.4875186
             ]
           }
         ],
@@ -464,6 +468,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "5"
         ],
@@ -505,7 +510,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Measurements and uncertainties",
-      "include_in_custom_pool": false,
+      "include_in_custom_pool": true,
       "extended_response": false,
       "question_type": "multiple_choice",
       "content": {
@@ -536,7 +541,7 @@
               0.0403174,
               0.5157206,
               0.9596826,
-              0.7044042
+              0.7084595
             ]
           }
         ],
@@ -551,6 +556,24 @@
             ]
           }
         ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/ERRATUM_1.webp",
+            "document": "erratum",
+            "sha256": "e2400a31495fd05a343568a618a7b57cc719be994ead588e81b6f97c62796c3e",
+            "regions": [
+              {
+                "page": 1,
+                "bbox": [
+                  0.04,
+                  0.045,
+                  0.96,
+                  0.955
+                ]
+              }
+            ]
+          }
+        ],
         "original_parts": [
           "6"
         ],
@@ -559,9 +582,10 @@
         ],
         "extraction_version": "ocr-science-layout-v1",
         "content_year_basis": "OCR AS co-teaching (Modules 1 to 4)",
-        "topic_review_status": "provisional",
+        "topic_review_status": "model_reviewed",
         "difficulty_basis": "Printed mark tariff and extended-response designation",
-        "scheme_locator": "printed_multiple_choice_key"
+        "scheme_locator": "printed_multiple_choice_key",
+        "content_review_note": "The OCR erratum specifies uncertainty. All four measurements and the single C answer row are visible."
       }
     },
     {
@@ -605,8 +629,7 @@
       "scheme_question_number": "7",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -616,7 +639,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.3056757
+              0.3097305
             ]
           }
         ],
@@ -631,6 +654,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "7"
         ],
@@ -685,8 +709,7 @@
       "scheme_question_number": "8",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -696,7 +719,7 @@
               0.0403174,
               0.3379329,
               0.9596826,
-              0.5574994
+              0.5615544
             ]
           }
         ],
@@ -711,6 +734,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "8"
         ],
@@ -765,8 +789,7 @@
       "scheme_question_number": "9",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -776,7 +799,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.4683221
+              0.4723777
             ]
           }
         ],
@@ -791,6 +814,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "9"
         ],
@@ -845,8 +869,7 @@
       "scheme_question_number": "10",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -856,7 +879,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.5596199
+              0.5636746
             ]
           }
         ],
@@ -871,6 +894,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "10"
         ],
@@ -925,8 +949,7 @@
       "scheme_question_number": "11",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -936,7 +959,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.43119
+              0.4352457
             ]
           }
         ],
@@ -951,6 +974,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "11"
         ],
@@ -1005,8 +1029,7 @@
       "scheme_question_number": "12",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1016,7 +1039,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.580406
+              0.5844612
             ]
           }
         ],
@@ -1031,6 +1054,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "12"
         ],
@@ -1085,8 +1109,7 @@
       "scheme_question_number": "13",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1096,7 +1119,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.5303213
+              0.5343762
             ]
           }
         ],
@@ -1111,6 +1134,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "13"
         ],
@@ -1165,8 +1189,7 @@
       "scheme_question_number": "14",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1176,7 +1199,7 @@
               0.0403174,
               0.5625785,
               0.9596826,
-              0.7512622
+              0.7553172
             ]
           }
         ],
@@ -1191,6 +1214,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "14"
         ],
@@ -1245,8 +1269,7 @@
       "scheme_question_number": "15",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1256,7 +1279,7 @@
               0.0403174,
               0.0706618,
               0.9596826,
-              0.2902342
+              0.2942891
             ]
           }
         ],
@@ -1271,6 +1294,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "15"
         ],
@@ -1325,8 +1349,7 @@
       "scheme_question_number": "16(a)",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1351,6 +1374,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "16(a)"
         ],
@@ -1412,8 +1436,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1435,6 +1458,24 @@
               0.3742525,
               0.9346375,
               0.4513539
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 12,
+                "bbox": [
+                  0.0403174,
+                  0.3867244,
+                  0.9596826,
+                  0.7275677
+                ]
+              }
             ]
           }
         ],
@@ -1503,8 +1544,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1526,6 +1566,40 @@
               0.4490022,
               0.9346375,
               0.6142915
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 12,
+                "bbox": [
+                  0.0403174,
+                  0.3867244,
+                  0.9596826,
+                  0.7275677
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b_ii.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 13,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.3147182
+                ]
+              }
             ]
           }
         ],
@@ -1594,8 +1668,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1617,6 +1690,40 @@
               0.6119398,
               0.9346375,
               0.7209568
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 12,
+                "bbox": [
+                  0.0403174,
+                  0.3867244,
+                  0.9596826,
+                  0.7275677
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b_ii.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 13,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.3147182
+                ]
+              }
             ]
           }
         ],
@@ -1685,8 +1792,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1708,6 +1814,40 @@
               0.7186051,
               0.9346375,
               0.8679366
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 12,
+                "bbox": [
+                  0.0403174,
+                  0.3867244,
+                  0.9596826,
+                  0.7275677
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q16_b_ii.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 13,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.3147182
+                ]
+              }
             ]
           }
         ],
@@ -1764,8 +1904,7 @@
       "scheme_question_number": "17",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1799,6 +1938,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "17"
         ],
@@ -1858,8 +1998,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1881,6 +2020,24 @@
               0.1516831,
               0.9346375,
               0.3077337
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q18.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 16,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.4193951
+                ]
+              }
             ]
           }
         ],
@@ -1945,8 +2102,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -1968,6 +2124,24 @@
               0.305382,
               0.9346375,
               0.3934019
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q18.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 16,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.4193951
+                ]
+              }
             ]
           }
         ],
@@ -2030,8 +2204,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2053,6 +2226,24 @@
               0.3910502,
               0.9346375,
               0.5689377
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q18.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 16,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.4193951
+                ]
+              }
             ]
           }
         ],
@@ -2110,8 +2301,7 @@
       "scheme_question_number": "19(a)",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2136,6 +2326,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "19(a)"
         ],
@@ -2190,8 +2381,7 @@
       "scheme_question_number": "19(b)",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2216,6 +2406,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "19(b)"
         ],
@@ -2277,8 +2468,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2300,6 +2490,24 @@
               0.1533629,
               0.9346375,
               0.2640597
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q20_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 20,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.7532386
+                ]
+              }
             ]
           }
         ],
@@ -2362,8 +2570,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2385,6 +2592,24 @@
               0.261708,
               0.9346375,
               0.4421152
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q20_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 20,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.7532386
+                ]
+              }
             ]
           }
         ],
@@ -2452,8 +2677,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2475,6 +2699,24 @@
               0.4397635,
               0.9346375,
               0.5697776
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q20_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 20,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.7532386
+                ]
+              }
             ]
           }
         ],
@@ -2540,8 +2782,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2563,6 +2804,24 @@
               0.5674259,
               0.9346375,
               0.8897736
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q20_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 20,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.7532386
+                ]
+              }
             ]
           }
         ],
@@ -2620,8 +2879,7 @@
       "scheme_question_number": "20(b)",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2646,6 +2904,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "20(b)"
         ],
@@ -2707,8 +2966,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2730,6 +2988,24 @@
               0.1533629,
               0.9346375,
               0.2203857
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q21.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 24,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.5982075
+                ]
+              }
             ]
           }
         ],
@@ -2794,8 +3070,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2817,6 +3092,24 @@
               0.218034,
               0.9346375,
               0.5219042
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q21.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 24,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.5982075
+                ]
+              }
             ]
           }
         ],
@@ -2883,8 +3176,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2906,6 +3198,24 @@
               0.5195525,
               0.9346375,
               0.6949204
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q21.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 24,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.5982075
+                ]
+              }
             ]
           }
         ],
@@ -2970,8 +3280,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -2993,6 +3302,24 @@
               0.1399247,
               0.9243753,
               0.2279446
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q22.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 26,
+                "bbox": [
+                  0.0403174,
+                  0.0719767,
+                  0.9596826,
+                  0.4886046
+                ]
+              }
             ]
           }
         ],
@@ -3057,8 +3384,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3080,6 +3406,24 @@
               0.225593,
               0.9243753,
               0.8083048
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q22.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 26,
+                "bbox": [
+                  0.0403174,
+                  0.0719767,
+                  0.9596826,
+                  0.4886046
+                ]
+              }
             ]
           }
         ],
@@ -3142,8 +3486,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3165,6 +3508,24 @@
               0.1416045,
               0.9243753,
               0.1775516
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q23_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 28,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.6102166
+                ]
+              }
             ]
           }
         ],
@@ -3227,8 +3588,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3250,6 +3610,24 @@
               0.1751999,
               0.9243753,
               0.501747
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q23_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 28,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.6102166
+                ]
+              }
             ]
           }
         ],
@@ -3314,8 +3692,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3337,6 +3714,24 @@
               0.4993953,
               0.9243753,
               0.6604851
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q23_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 29,
+                "bbox": [
+                  0.0403174,
+                  0.2868752,
+                  0.9596826,
+                  0.3377212
+                ]
+              }
             ]
           }
         ],
@@ -3399,8 +3794,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3422,6 +3816,24 @@
               0.6581334,
               0.9243753,
               0.8754955
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q23_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 29,
+                "bbox": [
+                  0.0403174,
+                  0.2868752,
+                  0.9596826,
+                  0.3377212
+                ]
+              }
             ]
           }
         ],
@@ -3490,8 +3902,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3513,6 +3924,40 @@
               0.1399247,
               0.9243753,
               0.174192
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.0797851,
+                  0.9596826,
+                  0.4075942
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.4064064,
+                  0.9596826,
+                  0.4384818
+                ]
+              }
             ]
           }
         ],
@@ -3581,8 +4026,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3604,6 +4048,40 @@
               0.1718404,
               0.9243753,
               0.2581805
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.0797851,
+                  0.9596826,
+                  0.4075942
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.4064064,
+                  0.9596826,
+                  0.4384818
+                ]
+              }
             ]
           }
         ],
@@ -3670,8 +4148,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3693,6 +4170,40 @@
               0.2558288,
               0.9243753,
               0.4169186
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.0797851,
+                  0.9596826,
+                  0.4075942
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 31,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.1799468
+                ]
+              }
             ]
           }
         ],
@@ -3761,8 +4272,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3784,6 +4294,40 @@
               0.414567,
               0.9243753,
               0.8276221
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 30,
+                "bbox": [
+                  0.0403174,
+                  0.0797851,
+                  0.9596826,
+                  0.4075942
+                ]
+              }
+            ]
+          },
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q24_b.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 31,
+                "bbox": [
+                  0.0403174,
+                  0.0706618,
+                  0.9596826,
+                  0.1799468
+                ]
+              }
             ]
           }
         ],
@@ -3846,8 +4390,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3869,6 +4412,24 @@
               0.1399247,
               0.9243753,
               0.2380232
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q25_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 32,
+                "bbox": [
+                  0.0403174,
+                  0.0804588,
+                  0.9596826,
+                  0.2461667
+                ]
+              }
             ]
           }
         ],
@@ -3931,8 +4492,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -3954,6 +4514,24 @@
               0.2356716,
               0.9243753,
               0.4219579
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q25_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 32,
+                "bbox": [
+                  0.0403174,
+                  0.0804588,
+                  0.9596826,
+                  0.2461667
+                ]
+              }
             ]
           }
         ],
@@ -4018,8 +4596,7 @@
         ]
       },
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -4041,6 +4618,24 @@
               0.4196063,
               0.9243753,
               0.581536
+            ]
+          }
+        ],
+        "context_evidence": [
+          {
+            "image_url": "assets/ocrphysics/OCR_H556_2018_JUNE_02/CTX_Q25_a.webp",
+            "document": "question_paper",
+            "sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
+            "regions": [
+              {
+                "page": 32,
+                "bbox": [
+                  0.0403174,
+                  0.0804588,
+                  0.9596826,
+                  0.2461667
+                ]
+              }
             ]
           }
         ],
@@ -4096,8 +4691,7 @@
       "scheme_question_number": "25(b)",
       "context": {},
       "provenance": {
-        "review_status": "model_reviewed",
-        "reviewer_type": "model",
+        "review_status": "needs_review",
         "question_source_sha256": "d67f72ae4b45364f33f181c949235a3f2a94513c1f8dd9d407154e2ef1f26515",
         "scheme_source_sha256": "076bc6e21888bfc7ddaac10d47b6c893b2163a73e52a76175fc2803e362337c5",
         "source_regions": [
@@ -4122,6 +4716,7 @@
             ]
           }
         ],
+        "context_evidence": [],
         "original_parts": [
           "25(b)"
         ],

@@ -64,6 +64,10 @@ def source_papers(slug, subject, indexed):
         config_path = ROOT / "tools" / slug / "config.json"
         components = read(config_path).get("components", {}) if config_path.exists() else {}
         papers = register["papers"]
+        archive = folder / "archive-sources.json"
+        if archive.is_file():
+            published_ids = {row["paper_id"] for row in papers if not row.get("missing_from_register")}
+            papers = [*papers, *(row for row in read(archive)["papers"] if row["paper_id"] not in published_ids)]
     else:
         register = read(folder / "inventory.json")
         components = {}
@@ -71,8 +75,8 @@ def source_papers(slug, subject, indexed):
 
     def source(row, kind):
         found = row["documents"].get(kind)
-        if slug.startswith("aqa"):
-            options = [register["resources"][key] for key in found or []]
+        if isinstance(found, list):
+            options = [register["resources"][key] for key in found]
             found = options[0] if len(options) == 1 else None
         return found if found and found.get("sha256") and found["url"].startswith("https://") else None
 
@@ -81,6 +85,7 @@ def source_papers(slug, subject, indexed):
         question, scheme = source(row, "question_paper"), source(row, "mark_scheme")
         if pid in indexed or not question or not scheme:
             continue
+        indexed.add(pid)
         component = row["component"]
         settings = components.get(component, {})
         code = subject["spec_code"]

@@ -217,6 +217,17 @@ def main():
         for paper in papers:
             for doc in documents_in(paper):
                 doc.update(verified[doc['url']])
+    # Some OCR-authored reports are absent from the current qualification listing.
+    # Add only digest-pinned exceptions, keeping the hosting service visible.
+    for extra in config.get('supplemental_reports', []):
+        for paper in papers:
+            if paper['paper_id'] in extra['paper_ids'] and 'examiner_report' not in paper['documents']:
+                paper['documents']['examiner_report'] = dict(extra['document'])
+                missing = [kind for kind in paper.get('unavailable', []) if kind != 'examiner_report']
+                if missing:
+                    paper['unavailable'] = missing
+                else:
+                    paper.pop('unavailable', None)
     write_json(args.output, {'qualification': config['qualification_code'], 'checked_at': checked,
                              'assessment_url': config['assessment_url'], 'papers': papers})
     print(f"{config['qualification_code']}: {len(papers)} booklets, "

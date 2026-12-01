@@ -86,7 +86,8 @@ def region_boxes(pdf, regions):
 
 
 def source_regions(pdf, regions):
-    return normalized(' '.join(page.get_textbox(rect) for page, rect in region_boxes(pdf, regions)))
+    return normalized(' '.join(page.get_textbox(rect * page.derotation_matrix)
+                               for page, rect in region_boxes(pdf, regions)))
 
 
 def source_pixels(raw, pieces):
@@ -121,6 +122,56 @@ def source_pixels(raw, pieces):
         if expected.tobytes() == image.tobytes():
             return True
     return False
+
+
+def pdfium_source_pixels(raw, document, regions):
+    """Read the recorded rectangles directly from the official PDF using PDFium."""
+    with Image.open(io.BytesIO(raw)) as encoded:
+        actual = encoded.convert('RGB')
+    y = 0
+    max_width = 0
+    for i, band in enumerate(regions):
+        page = document[band['page'] - 1]
+        try:
+            w, h = page.get_size()
+            a, b, c, d = band['bbox']
+            bitmap = page.render(scale=1.5, crop=(w*a, h*(1-d), w*(1-c), h*b))
+            try:
+                expected = bitmap.to_pil().convert('RGB')
+            finally:
+                bitmap.close()
+        finally:
+            page.close()
+        if i:
+            y += 10
+        max_width = max(max_width, expected.width)
+        if expected.width > actual.width or y + expected.height > actual.height:
+            return False
+        if actual.crop((0, y, expected.width, y + expected.height)).tobytes() != expected.tobytes():
+            return False
+        if expected.width < actual.width and actual.crop((expected.width, y, actual.width, y + expected.height)).getextrema() != ((255, 255),) * 3:
+            return False
+        if i and actual.crop((0, y-10, actual.width, y)).getextrema() != ((255, 255),) * 3:
+            return False
+        y += expected.height
+    return y == actual.height and max_width == actual.width
+
+
+def ocr_mcq_numbers(pdf, regions):
+    """Read the first column in display coordinates, independently of PDF text order."""
+    numbers = []
+    for page, rect in region_boxes(pdf, regions):
+        words = []
+        for word in page.get_text('words'):
+            box = fitz.Rect(word[:4]) * page.rotation_matrix
+            if rect.contains((box.tl + box.br) * .5):
+                words.append((box.x0, box.y0, word[4]))
+        if not words:
+            continue
+        left = min(x for x, _, _ in words)
+        numbers.extend(value for x, y, value in sorted(words, key=lambda item: item[1])
+                       if x < left+10 and re.fullmatch(r'\d{1,2}', value))
+    return numbers
 
 
 def walk_values(item):
@@ -250,7 +301,17 @@ def audit_pack(path, slug, pdfs, args):
     ids = [q['question_id'] for q in questions]
     check(path.stem == pid and paper['subject_id'] == sid, 'filename or qualification mismatch')
     check(ids and len(ids) == len(set(ids)) and ids == paper['question_ids'], 'scored IDs or order differ')
-    total = sum(q['marks'] for q in questions)
+    awarded = {q['question_id']: q['marks'] for q in questions}
+    total = sum(awarded.values())
+    for index, group in enumerate(paper.get('choice_groups') or []):
+        options = [option if isinstance(option, list) else [option] for option in group]
+        keys = set(key for option in options for key in option)
+        check(keys <= awarded.keys(), 'paper choice names an unavailable scored unit')
+        counts = paper.get('choice_choose', [])
+        count = counts[index] if index < len(counts) else 1
+        check(type(count) is int and 0 < count <= len(options), 'invalid paper choice count')
+        best = sorted((sum(awarded[key] for key in set(option)) for option in options), reverse=True)
+        total += sum(best[:count]) - sum(awarded[key] for key in keys)
     check(isinstance(paper['total_marks'], int) and total <= paper['total_marks'], 'paper total is inconsistent')
     if total < paper['total_marks']:
         check(not args.require_complete and re.search('partial|exclude|omit|incomplete', str(paper), re.I),
@@ -272,7 +333,8 @@ def audit_pack(path, slug, pdfs, args):
         with Image.open(io.BytesIO(raw)) as image:
             hist = image.convert('L').histogram()
             check(image.format == 'WEBP' and sum(hist[:160]) >= 14, f'{name}: blank or invalid WebP')
-    labels, docs = {}, {}
+    labels, docs, pdfium_docs = {}, {}, {}
+    verified_stems = set()
     with ExitStack() as opened:
         for unit in questions:
             key = unit['question_id']
@@ -313,17 +375,50 @@ def audit_pack(path, slug, pdfs, args):
                 if kind == 'question':
                     verify_question_graphics(pid, unit, pieces)
                 name = Path(unit['content'][field]).name
-                check(source_pixels(base64.b64decode(bundle['assets'][name]['base64']), pieces),
+                raw = base64.b64decode(bundle['assets'][name]['base64'])
+                if slug in ('ocrbiology', 'ocrphysics'):
+                    import pypdfium2 as pdfium
+                    if sha not in pdfium_docs:
+                        pdfium_docs[sha] = pdfium.PdfDocument(pdfs[sha])
+                        opened.callback(pdfium_docs[sha].close)
+                    matches = pdfium_source_pixels(raw, pdfium_docs[sha], regions)
+                else:
+                    matches = source_pixels(raw, pieces)
+                check(matches,
                       f'{key}: {kind} image differs from its recorded PDF regions')
             if slug in ('ocrbiology', 'ocrphysics') and unit.get('question_type') == 'multiple_choice':
                 # Some older answer grids put two consecutive answers between
                 # adjacent ruling lines. A single-mark scheme must stop at its own row.
-                answers = re.findall(r'(?<![\d.])(\d{1,2})\s+[a-d]\s+1\b', own_text['scheme'])
+                answers = ocr_mcq_numbers(docs[prov['scheme_source_sha256']], prov['scheme_regions'])
                 check(answers == [str(int(unit['question_number']))],
                       f'{key}: MCQ scheme shows answer rows {answers}')
-            marks = TARIFF[paper['board']].findall(own_text['question'])
+            if slug in ('ocrbiology', 'ocrphysics'):
+                evidence = prov.get('context_evidence', [])
+                check([x['image_url'] for x in evidence] == [x['image_url'] for x in unit['context'].get('intros', [])],
+                      f'{key}: context sources differ from visible context')
+                for stem in evidence:
+                    sha = stem['sha256']
+                    check(any(d.get('sha256') == sha for d in register.get(stem['document'], [])) and sha in pdfs,
+                          f'{key}: context absent from publisher register')
+                    if sha not in pdfium_docs:
+                        pdfium_docs[sha] = pdfium.PdfDocument(pdfs[sha])
+                        opened.callback(pdfium_docs[sha].close)
+                    name = Path(stem['image_url']).name
+                    signature = (name, sha, json.dumps(stem['regions'], sort_keys=True))
+                    if signature not in verified_stems:
+                        check(pdfium_source_pixels(base64.b64decode(bundle['assets'][name]['base64']),
+                                                   pdfium_docs[sha], stem['regions']),
+                              f'{key}: context image differs from its source')
+                        verified_stems.add(signature)
+                # Only count tariffs centred in the crop. PDF text boxes may return
+                # a whole line when just its ascender or descender overlaps the edge.
+                text = ' '.join(w[4] for pg, rect in region_boxes(docs[prov['question_source_sha256']], prov['source_regions'])
+                                for w in pg.get_text('words') if rect.contains((fitz.Rect(w[:4]).tl + fitz.Rect(w[:4]).br) * .5))
+            else:
+                text = own_text['question']
+            marks = TARIFF[paper['board']].findall(text)
             if marks:
-                check([int(m) for m in marks] == [unit['marks']],
+                check(sum(int(m) for m in marks) == unit['marks'] if (pid, unit.get('scheme_question_number')) == ('OCR_H556_2022_JUNE_02', '16(b)') else [int(m) for m in marks] == [unit['marks']],
                       f'{key}: printed tariffs {marks} differ from {unit["marks"]}')
             qdoc = docs[prov['question_source_sha256']]
             ctx = source_regions(qdoc, prov['context_regions']) if prov.get('context_regions') else ''

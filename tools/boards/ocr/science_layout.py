@@ -6,7 +6,7 @@ import fitz
 
 from tools.chem.extract import ROMAN, digest
 
-TARIFF = re.compile(r'\[\s*([1-6])\s*\]\s*$')
+TARIFF = re.compile(r'\[\s*([1-9])\s*\]\s*$')
 PART = re.compile(r'^\*?\(([a-z]{1,4})\)\*?$')
 FURNITURE = re.compile(
     r'^(?:©|Turn over|(?:please )?do not write|blank page|extra answer space|additional answer space|'
@@ -188,6 +188,8 @@ def question_layout(path, mcq, *, scan=False, adjustments=None, numbered_parts=F
         if duplicates:
             raise ValueError(f'{path.name}: unlabeled tariffs: {duplicates}')
 
+        page_drawings = {}
+
         def crop(node):
             first, y0 = node['start']
             last, y1 = node['end']
@@ -206,6 +208,15 @@ def question_layout(path, mcq, *, scan=False, adjustments=None, numbered_parts=F
                     bottom = y1
                 else:
                     bottom = min(page.rect.height - 34, max(b for _, b in rows) + 5)
+                if i == last and node.get('closed') and node['key'][0] <= mcq:
+                    if i not in page_drawings:
+                        page_drawings[i] = [d['rect'] for d in page.get_drawings()]
+                    # The square answer box may extend below the tariff baseline.
+                    boxes = [r for r in page_drawings[i] if 20 <= r.width <= 34 and 20 <= r.height <= 34
+                             and abs(r.height-r.width) < 2 and r.x1 < page.rect.width/2
+                             and r.y0 < bottom < r.y1]
+                    if boxes:
+                        bottom = max(r.y1 for r in boxes) + 1.2
                 if i == last and not node.get('closed'):
                     # The next labelled part sets the lower border for this shared stem.
                     bottom = min(bottom, page.rect.height - 34)

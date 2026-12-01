@@ -5,6 +5,7 @@ Question topics are accepted only from the per-paper review file. The public
 subject, pack and report indexes are maintained independently of this importer.
 """
 import argparse
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha1, sha256
 import json
@@ -63,6 +64,18 @@ def source_groups(directory, config):
         editions = group['documents'].setdefault(KIND[kind], [])
         if not any(known['publisher_sha1'] == source['publisher_sha1'] for known in editions):
             editions.append(source)
+    archive = ROOT / 'data/imports' / config['slug'] / 'archive-sources.json'
+    if archive.is_file():
+        for entry in load_json(archive)['papers']:
+            group = result.setdefault(entry['paper_id'], {**entry, 'documents':{}})
+            for kind, record in entry['documents'].items():
+                # Keep archive evidence separate from the catalogue digest list. A
+                # publisher edition wins if AQA republishes the original resource.
+                if group['documents'].get(kind):
+                    continue
+                path = directory / 'archive' / record['file_name']
+                if path.is_file() and sha256(path.read_bytes()).hexdigest() == record['sha256']:
+                    group['documents'][kind] = [{**record, 'local_path':str(path)}]
     series_years = {(row['series'],row['year']) for row in result.values() if row['year'] >= config['first_year']}
     for series,year in series_years:
         for component in config['components']:
@@ -115,6 +128,13 @@ def check_identity(group, documents, config):
 
 def unit_id(paper_id, label):
     return f'{paper_id}_Q{label.replace(".", "_")}' + ('_W' if '.' not in label else '')
+
+
+def reviewed_regions(doc, coordinates):
+    return [
+        science_layout.source_region(doc, page-1, fitz.Rect(bounds))
+        for page, bounds in coordinates
+    ]
 
 
 def assemble_pack(group, config, component, documents, units, schemes, tags, leaves, evidence_reviewed):
@@ -244,16 +264,24 @@ def process(job):
     missing_prompt = [u['label'] for u in units if not u['text'] or not u['regions']]
     if missing_prompt:
         blockers.append('Scored prompts missing: ' + ', '.join(missing_prompt))
-    if blockers:
-        return {**evidence, 'status':'source_alignment_gap', 'blockers':blockers}
     review = reviews.get(pid, {})
     tags = review.get('units', {})
+    if blockers or not tags:
+        # Keep proven individual alignments even when a whole older layout fails
+        # reconciliation. These coordinates are review evidence, never scored cards.
+        labels = Counter(unit['label'] for unit in units)
+        evidence['aligned_units'] = [
+            {'label': u['label'], 'marks': u['marks'], 'page': u['page'],
+             'source_regions': u['regions'], 'context_regions': u['context_regions'],
+             'scheme_regions': schemes[u['label']]['regions'], 'dependencies': u['dependencies'],
+             'required_stimulus_unavailable': u['removed']}
+            for u in units if labels[u['label']] == 1 and u['label'] in schemes
+            and u['text'] and u['regions']
+        ]
+    if blockers:
+        return {**evidence, 'status':'source_alignment_gap', 'blockers':blockers}
     if not tags:
-        alignment = [{'label': u['label'], 'marks': u['marks'], 'page': u['page'],
-                      'source_regions': u['regions'], 'context_regions': u['context_regions'],
-                      'scheme_regions': schemes[u['label']]['regions'], 'dependencies': u['dependencies'],
-                      'required_stimulus_unavailable': u['removed']} for u in units]
-        return {**evidence, 'status':'topic_review_required', 'aligned_units':alignment}
+        return {**evidence, 'status':'topic_review_required'}
     if (review.get('question_sha256') != documents['question_paper']['sha256']
             or review.get('scheme_sha256') != documents['mark_scheme']['sha256']):
         return {**evidence, 'status':'review_revision_mismatch'}
@@ -263,14 +291,32 @@ def process(job):
         return {**evidence, 'status':'topic_review_incomplete', 'unreviewed_labels':sorted(unit_labels-tags.keys())}
     # Coordinates below are supplemental evidence from the exact publisher revision
     # pinned by the source hashes above.
-    with fitz.open(documents['question_paper']['local_path']) as question_pdf:
+    with (fitz.open(documents['question_paper']['local_path']) as question_pdf,
+          fitz.open(documents['mark_scheme']['local_path']) as scheme_pdf):
         seen = set()
         for unit in units:
             review_unit = tags[unit['label']]
-            context = [science_layout.source_region(question_pdf, page-1, fitz.Rect(bounds))
-                       for page, bounds in review_unit.get('additional_context', [])]
-            unit['context_regions'] = science_layout.merge_regions(unit['context_regions'] + context)
-            dependencies = list(dict.fromkeys(unit['dependencies'] + review_unit.get('required_previous_parts', [])))
+            for field, pdf, additional in (
+                ('regions', question_pdf, 'additional_question_regions'),
+                ('context_regions', question_pdf, 'additional_context'),
+            ):
+                regions = unit[field]
+                if field == 'context_regions' and 'replace_context' in review_unit:
+                    regions = reviewed_regions(question_pdf, review_unit['replace_context'])
+                if corrections := review_unit.get(additional):
+                    regions = science_layout.merge_regions(regions + reviewed_regions(pdf, corrections))
+                unit[field] = regions
+            if (review_unit.get('independent_of_removed_stimulus') is True
+                    and review_unit.get('replace_context') and not science_layout.REMOVED.search(unit['text'])):
+                unit['removed'] = False
+            if continuation := review_unit.get('additional_scheme_regions'):
+                mark_row = schemes[unit['label']]
+                mark_row['regions'] = science_layout.merge_regions(
+                    mark_row['regions'] + reviewed_regions(scheme_pdf, continuation),
+                )
+            excluded = set(review_unit.get('exclude_dependencies', []))
+            detected = [label for label in unit['dependencies'] if label not in excluded]
+            dependencies = list(dict.fromkeys(detected + review_unit.get('required_previous_parts', [])))
             if not set(dependencies) <= seen:
                 raise ValueError(f"{pid} {unit['label']}: dependency does not name a previous scored part")
             unit['dependencies'] = dependencies

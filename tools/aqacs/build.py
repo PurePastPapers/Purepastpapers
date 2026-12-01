@@ -31,7 +31,7 @@ def build_paper(key, documents, years, repo):
     extraction = questions(qp_path, key)
     units = extraction['units']
     marks = {unit['label']: unit['marks'] for unit in units}
-    if reviews.keys() != marks.keys() or any(unit['removed'] for unit in units):
+    if reviews.keys() != marks.keys() or (not paper_one and any(unit['removed'] for unit in units)):
         raise ValueError(f'{key}: unit review must match every scored printed label')
     assets, records, unit_ids = {}, [], {}
     sequence = Counter()
@@ -94,12 +94,29 @@ def build_paper(key, documents, years, repo):
                         record['include_in_custom_pool'] = False
                         record['content']['question_html'] = ('<p>Run the specified test in your local programming environment. '
                                                                'Keep the screen capture and self-mark it using the official scheme.</p>')
+                    elif response_type == 'automatic_credit':
+                        record['include_in_custom_pool'] = False
+                        record['content']['question_html'] = ('<p>AQA awarded this mark to every candidate. '
+                                                               'Use the official mark scheme to record the credit.</p>')
                 if unit.get('requires_skeleton_program'):
                     context = record.setdefault('context', {})
                     context['official_resources'] = sources
                     if not archive:
                         context['required_stimulus_unavailable'] = 'The official skeleton program and data files are unavailable.'
                         record['include_in_custom_pool'] = False
+                if preliminary_pages := unit.get('preliminary_pages'):
+                    context = record.setdefault('context', {})
+                    preliminary = next((source for source in sources if source['kind'] == 'preliminary_material'), None)
+                    if preliminary:
+                        context['official_resources'] = [
+                            {**preliminary, 'url': f'{preliminary["url"]}#page={page}',
+                             'label': f'Official preliminary material (PDF page {page})'} for page in preliminary_pages]
+                    else:
+                        context['required_stimulus_unavailable'] = 'The official preliminary material is unavailable.'
+                        record['include_in_custom_pool'] = False
+                if unit['removed']:
+                    record.setdefault('context', {})['required_stimulus_unavailable'] = 'AQA removed the coloured shapes from Figure 1 in its public question paper.'
+                    record['include_in_custom_pool'] = False
                 if label in examples:
                     record.setdefault('context', {})['mark_scheme_resources'] = [
                         {'url': example['url'], 'label': f'{example["language"]} example (PDF page {example["page"]})'}
@@ -134,6 +151,7 @@ def build_paper(key, documents, years, repo):
         summary['source_code_units'] = len(source_code_labels)
         summary['external_execution_units'] = sum(record.get('response_type') == 'external_execution_evidence' for record in records)
         summary['missing_stimulus_units'] = sum(bool(record.get('context', {}).get('required_stimulus_unavailable')) for record in records)
+        summary['missing_stimulus_marks'] = sum(record['marks'] for record in records if record.get('context', {}).get('required_stimulus_unavailable'))
     return summary
 
 

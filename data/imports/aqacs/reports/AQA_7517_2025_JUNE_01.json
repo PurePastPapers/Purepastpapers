@@ -1,0 +1,590 @@
+{
+  "format": "examiner-report-text-v1",
+  "extractor_version": 1,
+  "paper_id": "AQA_7517_2025_JUNE_01",
+  "subject_id": "AQA_ALEVEL_CS_7517",
+  "source_url": "https://cdn.sanity.io/files/p28bar15/green/8297dd683acddd2eb394e15e77b90cd44e0b5019.pdf",
+  "source_sha256": "1f976b57bf863380d67dcdbdfe6fbc3e72d1d8bb62e245b3333fa55909e65a95",
+  "source_pages": 9,
+  "review_status": "unreviewed",
+  "coverage_status": "scoped",
+  "general": {
+    "heading": "General comments",
+    "targets": [],
+    "pages": [
+      3
+    ],
+    "paras": [
+      {
+        "k": "p",
+        "t": "General"
+      },
+      {
+        "k": "p",
+        "t": "Most students were well prepared for this exam and had made good use of the time available between the release of the Preliminary Material and the day of the exam."
+      },
+      {
+        "k": "p",
+        "t": "The Preliminary Material is released on 1 September and centres should give students access to it soon after that date so students have time to study the material. Centres should make sure they test the Skeleton Program on the computers to be used for the exam to ensure everything will go smoothly in advance of the exam."
+      },
+      {
+        "k": "p",
+        "t": "Students will not receive marks for screen captures that have not been produced by running their code. There were still students who provided screen captures that were not produced by their code. Their time would have been better spent trying to get their program code to work correctly."
+      },
+      {
+        "k": "p",
+        "t": "A copy of the Skeleton Program used by the centre should be included alongside the scripts sent to the examiner, whether or not the Skeleton Program was modified. A significant number of centres did not do this. A few centres attached a copy of the Skeleton Program to each student’s Electronic Answer Document and sometimes also the exam paper, which is not required."
+      },
+      {
+        "k": "p",
+        "t": "Some students took screen captures of code rather than copying the code out of the program editor and pasting it as text into the EAD. Whilst this is allowed, it must be discouraged as it makes the code difficult to read, particularly if a dark background colour has been used. Screen captures of code also sometimes resulted in long lines of code only being partially visible when they went beyond the right-hand side of the screen which prevented some students from gaining marks."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Question 1",
+      "targets": [
+        {
+          "q": "1",
+          "part": ""
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 1 was about data structures and algorithms."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "heading": "Question 1.1",
+      "targets": [
+        {
+          "q": "1",
+          "part": "1.1"
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 1.1, just over 50% of students were able to explain why a record in a hash table could normally be found more quickly than in a sorted list. Some students simply stated the time complexity of accessing a record in a hash table which was not sufficient for the mark to be awarded."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "heading": "Question 1.2",
+      "targets": [
+        {
+          "q": "1",
+          "part": "1.2"
+        }
+      ],
+      "pages": [
+        3,
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 1.2 asked students to describe the steps involved in adding a new record to a hash table. This question part was well answered and 80% of students were able to get some marks, but relatively few obtained full marks. The most common omission was to fail to state what the hash function was applied to."
+        },
+        {
+          "k": "p",
+          "t": "Most students gave answers to question part 1.3 that showed some understanding of the reason why the time taken to access a record might increase when more records are stored in a hash table but many answer were too vague for the mark to be awarded, frequently stating simply that more collisions occur."
+        },
+        {
+          "k": "p",
+          "t": "More students were able to explain the reason for the time complexity of the binary search (question part 1.5) than the reason for the time complexity of the linear search (question part 1.4). Students often did not make it clear that the worst case for a linear search would be n comparisons and instead stated that n comparisons were needed. Over half of students were able to state an advantage of a linear search over a binary search (question part 1.6). A similar proportion of students answered question part 1.7 correctly, where the most frequently seen correct answer was that both algorithms had less than exponential time complexity."
+        },
+        {
+          "k": "p",
+          "t": "Less than 20% of students gave the correct answer of 99 for question part 1.8. The most frequently seen incorrect answer was 10000 (i.e. 1002), suggesting that students recognised that the algorithm was quadratic time complexity but had not answered the question that was asked."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "heading": "Question 2",
+      "targets": [
+        {
+          "q": "2",
+          "part": ""
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 2 asked students to define decomposition."
+        },
+        {
+          "k": "p",
+          "t": "Nearly 90% of students were able to give a partial definition and obtained one mark for this question. Not many students were able to give a two-mark definition with the idea of “identifiable task” (or equivalent) rarely seen."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "heading": "Question 3",
+      "targets": [
+        {
+          "q": "3",
+          "part": ""
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 3 was about the graph data structure."
+        },
+        {
+          "k": "p",
+          "t": "About three quarters of students could state the purpose of Dijkstra’s algorithm (question part 3.1). Some students did not get the mark as they stated it found the shortest path in a graph, rather than the shortest path between two nodes in a graph."
+        },
+        {
+          "k": "p",
+          "t": "Most students were able to give two correct answers for question part 3.2, with almost all giving at least one correct answer. Some students believed that all trees had to have a root node, and the most common incorrect answer was to state that there was not a root node."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "heading": "Question 3.3",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.3"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 3.3 asked students to complete an adjacency matrix. This question was also answered well by most students. The most commonly seen errors were to store a count of how many nodes a node was connected to instead of an indication if there was an edge between two nodes and to indicate that there was an edge from a node to itself for each of the nodes in the given graph."
+        },
+        {
+          "k": "p",
+          "t": "Almost all students who got the mark for question part 3.4 gave the answer that the start and end nodes were the same. The other possible correct answer was more difficult to describe and was rarely seen."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "heading": "Question 3.5",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.5"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 3.5 asked students to complete a trace table. It was pleasing to see that most students did attempt this question part. Giving the correct initial values for the contents of V and the correct values of j were the marks students found easiest to achieve."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "heading": "Question 4",
+      "targets": [
+        {
+          "q": "4",
+          "part": ""
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Most students were able to get some marks on this programming question, with many students producing fully-working code – consistent with achievement on past section B questions."
+        },
+        {
+          "k": "p",
+          "t": "Many students were able to get about half of the marks on this question by writing program code that got a number and a string from the user, setting up some iteration structures and attempting to remove some characters from the string."
+        },
+        {
+          "k": "p",
+          "t": "Most students found it easier to remove non-alphabetic characters from the string than to encrypt the string, though this was not always the case and there were some students whose code for the encryption was correct who did not have working code for the removal of the non-alphabetic characters."
+        },
+        {
+          "k": "p",
+          "t": "Some common errors were to: write code to remove only certain, specified, non-alphabetic characters • have an iteration structure that repeated once too often, normally resulting in an out • of bounds error when the program code was executed not realise that there are some non-alphabetic characters in the ASCII code range 65 to • 122 (for students who used ASCII codes in their attempt to remove non-alphabetic characters)."
+        },
+        {
+          "k": "p",
+          "t": "A wide variety of approaches to this question were seen that allowed students to get full marks."
+        },
+        {
+          "k": "p",
+          "t": "For the encryption part of the task some students used:"
+        },
+        {
+          "k": "p",
+          "t": "a two-dimensional list/array to store characters • remainder division with a one-dimensional list/array • nested for loops with a string. •"
+        },
+        {
+          "k": "p",
+          "t": "For the removal of non-alphabetic characters part of the task some students:"
+        },
+        {
+          "k": "p",
+          "t": "compared a character with a list containing all of the allowed characters • used a regular expression to check if a character was allowed • checked if the ASCII code for a character was in one of the two allowed ranges of ASCII • codes used a built-in function to test if a character was alphabetic. •"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "heading": "Question 5",
+      "targets": [
+        {
+          "q": "5",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "This question was about the ConvertToRPN subroutine."
+        },
+        {
+          "k": "p",
+          "t": "Most students were able to give at least one advantage of using RPN to represent expressions (question part 5.1). The most frequently given correct answer was that the expressions are simpler for a computer to evaluate. For question part 5.2, most students stated that a dictionary consisted of key-value pairs but only about a third could give the full explanation."
+        },
+        {
+          "k": "p",
+          "t": "About half of students gave a correct answer for question part 5.3. The most common incorrect answer was list."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "heading": "Question 6",
+      "targets": [
+        {
+          "q": "6",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "This question was about the CheckIfUserInputValid subroutine."
+        },
+        {
+          "k": "p",
+          "t": "Almost all students obtained full marks for question part 6.1."
+        },
+        {
+          "k": "p",
+          "t": "Students found question part 6.2 more challenging. Some students recognised that the FSM would not match with some strings that contained operands with an even number of digits but did not state that this was only for operands other than the first."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "heading": "Question 6.3",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.3"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 6.3 over half of students could give a partially correct explanation about which strings would be accepted but only about 20% were able to get both marks."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "heading": "Question 6.4",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.4"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 6.4 was discounted and all students were given the mark for this question part. This was because the question asked students to explain the purpose of the metacharacter $ in the regular expression in the CheckIfUserInputValid subroutine in the Skeleton program. However, the specification does not require students to be familiar with this metacharacter. We apologise for this oversight in the question setting."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "heading": "Question 6.5",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.5"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 6.5 was well-answered. The most common mistake was to confuse the purpose of the * metacharacter with the purpose of the + metacharacter."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "heading": "Question 6.6",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.6"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 6.6 asked students to give two properties of a set that are not true for a list. More students recognised that lists were unordered than that they have no duplicate values."
+        },
+        {
+          "k": "p",
+          "t": "Less than 20% of students were able to explain why a regular expression could not check an infix expression was valid if it was allowed to contain brackets for question part 6.7. A common incorrect answer was that this was because brackets are used in regular expressions, implying that it would not be possible to tell if the bracket was part of the infix expression or not."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "heading": "Question 6.8",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.8"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 6.8 over half of students were able to write a partially correct BNF rule that covered some of the expressions that it needed to match with but less than 2% of students were able to write a BNF rule that matched with all of the required infix expressions."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "heading": "Question 7",
+      "targets": [
+        {
+          "q": "7",
+          "part": ""
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "This question was about the EvaluateRPN subroutine."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "heading": "Question 7.1",
+      "targets": [
+        {
+          "q": "7",
+          "part": "7.1"
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 7.1 most students incorrectly described an expression that would not be accepted by CheckIfUserInputValid. The most frequently seen correct answer was an expression that contained division by zero."
+        },
+        {
+          "k": "p",
+          "t": "Over half of students got a mark for question 7.2 but explanations were rarely detailed enough for both marks to be awarded."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "heading": "Question 8",
+      "targets": [
+        {
+          "q": "8",
+          "part": ""
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "This question was about the vector data structure."
+        },
+        {
+          "k": "p",
+          "t": "About a third of students correctly identified a variable in the Skeleton Program that could represent a vector. Targets was the most frequently seen correct answer."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "heading": "Question 9",
+      "targets": [
+        {
+          "q": "9",
+          "part": ""
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 9 required students to write program code that changed the player’s score based on two penalty positions in the list of targets. About a third of students obtained full marks on this question."
+        },
+        {
+          "k": "p",
+          "t": "The most common mistakes made were: to use positions 1 and 2 of Targets, instead of 0 and 1 • to multiply the value in position 0 by 10, instead of adding 10 • placing the new selection structures in an incorrect place in the code • writing the code in a way that meant it was not possible for both of the two penalty • positions to result in a change in the score in the same turn."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "heading": "Question 10",
+      "targets": [
+        {
+          "q": "10",
+          "part": ""
+        }
+      ],
+      "pages": [
+        7,
+        8
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 10 required students to adapt the Skeleton Program so that expressions that used the exponentiation operator could be used."
+        },
+        {
+          "k": "p",
+          "t": "Over 80% of students were able to get half of the marks for question part 10.1, but few obtained full marks."
+        },
+        {
+          "k": "p",
+          "t": "Most students adapted the Skeleton Program so that exponentiation could be used but did not attempt to write code to make exponentiation be right-associative. These students normally got 5 marks for question part 10.1 but were unable to get the mark for question part 10.2."
+        },
+        {
+          "k": "p",
+          "t": "There were a significant number of students whose attempt at right-associativity was to calculate the second operand to the power of the first operand instead of the first operand to"
+        },
+        {
+          "k": "p",
+          "t": "the power of the second operand. This was not correct but did work correctly for the test students were asked to do for question part 10.2. These students normally only got 4 marks for question part 10.1 but did get the mark for question part 10.2."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "heading": "Question 11",
+      "targets": [
+        {
+          "q": "11",
+          "part": ""
+        }
+      ],
+      "pages": [
+        8
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 11 required students to write a new subroutine that would list all the values that appeared multiple times in the list of targets. About a third of students obtained full marks on this question. A wide range of creative approaches were seen in the answers to this question including: using a set to hold duplicates found meaning that further instances of that value would • not be added sorting a copy of the Targets list to make finding duplicates easier • using a dictionary based on the Targets list where the key-value pairs are the target • and a count of how often that target has been found in the list so far."
+        },
+        {
+          "k": "p",
+          "t": "Some of the common mistakes seen were: to not ignore the -1 values in the list of Targets • writing code that would only work if there were up to three instances of a target in the • list writing code that would either go beyond the upper bound of the list or not check the • last item in the list."
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "heading": "Question 12",
+      "targets": [
+        {
+          "q": "12",
+          "part": ""
+        }
+      ],
+      "pages": [
+        8
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 12 required students to write a new subroutine that would check if it was possible to get a target using exactly three of the numbers allowed. As was the case with question 11, a wide range of different approaches were seen in working solutions to this question."
+        },
+        {
+          "k": "p",
+          "t": "About 25% of students did not attempt this question, even though it was possible to get a mark for simply creating the new subroutine."
+        },
+        {
+          "k": "p",
+          "t": "Some students used 16 selection structures, instead of nested iteration, to obtain two operators. Where this was done accurately, students were awarded the marks but many students who used this approach missed out one or more combinations of the two operators."
+        },
+        {
+          "k": "p",
+          "t": "Some of the common mistakes seen were: to not ignore the -1 values in the list of Targets • to not check that the three positions used in NumbersAllowed were different • to write code that would change the contents of the Targets list eg calling • CheckIfUserInputEvaluationIsATarget with Targets rather than a copy of Targets."
+        }
+      ]
+    }
+  ]
+}

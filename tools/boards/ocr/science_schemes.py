@@ -189,6 +189,11 @@ def align_rows(rows, units, *, overrides=None):
     unassigned = []
     for row in rows:
         tokens = row['tokens']
+        if (tokens == ['0'] and current and marks.get(current, 0) >= 5
+                and re.search(r'\b(?:level\s*[123]|[123]\s*\([135]\s*[-–]\s*[246] marks)', row['answer'], re.I)):
+            # The zero-mark descriptor can occupy space used for the label
+            # column on a new rubric page. Its rubric belongs to the open unit.
+            tokens = []
         candidates = []
         untrusted = ' '.join(row['original_label'])
         if any(w in untrusted.lower() for w in ('question', 'total', 'guidance')):
@@ -222,7 +227,7 @@ def align_rows(rows, units, *, overrides=None):
             unassigned.append(row)
             continue
         if current:
-            if current in marks and current.isdecimal() and len(assigned[current]):
+            if marks.get(current) == 1 and current.isdecimal() and len(assigned[current]):
                 unassigned.append(row)
             else:
                 assigned[current].append(row)
