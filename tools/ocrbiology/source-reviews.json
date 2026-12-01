@@ -243,8 +243,8 @@
         "observation": "Compared written 16(a)(ii) and its 2-mark tariff on question paper p. 8 with the credited answer and guidance on scheme p. 13. Shared material: Part 16(a)."
       },
       "16(b)(i)": {
-        "signature": "b4f4d40f49272111d3d7a0ab4de4206b6dc75bc2e9673492d81a47860f5cf938",
-        "observation": "Compared written 16(b)(i) and its 3-mark tariff on question paper p. 10 with the credited answer and guidance on scheme p. 14. Shared material: Part 16(b). The absolute ruler measurement requires the original print scale on PDF page 10."
+        "signature": "3661bb53a8d4e7f6362ea28a594b98c9ea3fcd5ec6f0c0ea9e410afeec707dc9",
+        "observation": "Compared written 16(b)(i) and its 3-mark tariff on question paper p. 10 with the credited answer and guidance on scheme p. 14. Shared material: Part 16(b). The absolute ruler measurement requires the original print scale on PDF page 10. Verified the complete marking guidance across both printed pages."
       },
       "16(b)(ii)": {
         "signature": "c410d158c5c8f84867b22f231a8cb1669fa6e671e8e4c451cac86b167ddeae58",
@@ -390,6 +390,33 @@
     "report_scope_signature": "cc06cbc527870734ce34065cffb5aa2bd66b5e18bcf3886c4d64f29f464de299",
     "print_scale_pages": {
       "16(b)(i)": 10
+    },
+    "scheme_regions": {
+      "16(b)(i)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0487932,
+              0.1575623,
+              0.9514563,
+              0.8931331
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.049886,
+              0.1578983,
+              0.9502091,
+              0.8835584
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      }
     }
   },
   "OCR_H420_2025_JUNE_02": {
@@ -773,8 +800,8 @@
         "observation": "Compared written 19(b)(iii) and its 2-mark tariff on question paper p. 24 with the credited answer and guidance on scheme p. 21. Shared material: Question 19, Part 19(b)."
       },
       "19(c)": {
-        "signature": "5b605263bcac8b35a73aace94550b905eebe7bb82297eb1d59ed535197f639d4",
-        "observation": "Compared written 19(c) and its 6-mark tariff on question paper p. 25 with the credited answer and guidance on scheme p. 22. Shared material: Question 19."
+        "signature": "209efb79a3de8127cf6979bd404e7d57e4b4033a600d10c8c3ca64b280d55a29",
+        "observation": "Compared written 19(c) and its 6-mark tariff on question paper p. 25 with the credited answer and guidance on scheme p. 22. Shared material: Question 19. Verified the complete marking guidance across both printed pages."
       },
       "20(a)(i)": {
         "signature": "8e586cf2c798c8f6056bf36e2290c2cc887d981df73ebbdebfb909ab753e66f8",
@@ -812,6 +839,33 @@
     "report_scope_signature": "300b704a0df8c6f950b05c08249e025b7422730f8580152aa0201d108733b9d5",
     "print_scale_pages": {
       "16(a)(ii)": 10
+    },
+    "scheme_regions": {
+      "19(c)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0487932,
+              0.1399247,
+              0.9771474,
+              0.8922932
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.049886,
+              0.1411006,
+              0.9763398,
+              0.4451387
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      }
     }
   },
   "OCR_H420_2025_JUNE_03": {
@@ -1204,6 +1258,1237 @@
       "1": [
         "5.1.1"
       ]
+    }
+  },
+  "OCR_H420_2024_JUNE_01": {
+    "topics": {
+      "16(a)": [
+        "2.1.2"
+      ],
+      "16(b)": [
+        "2.1.2"
+      ],
+      "16(c)(i)": [
+        "2.1.2"
+      ],
+      "16(c)(ii)": [
+        "2.1.4"
+      ],
+      "17(a)(i)": [
+        "5.2.1",
+        "5.2.2"
+      ],
+      "17(a)(ii)": [
+        "5.2.1",
+        "5.2.2"
+      ],
+      "17(b)(i)": [
+        "5.2.1"
+      ],
+      "17(b)(ii)": [
+        "5.2.1"
+      ],
+      "17(b)(iii)": [
+        "5.2.1"
+      ],
+      "17(c)(i)": [
+        "5.2.1"
+      ],
+      "17(c)(ii)": [
+        "5.2.1"
+      ],
+      "18(a)(i)": [
+        "5.1.2"
+      ],
+      "18(a)(ii)": [
+        "5.1.2"
+      ],
+      "18(a)(iii)": [
+        "5.1.2"
+      ],
+      "18(b)(i)": [
+        "5.1.2"
+      ],
+      "18(b)(ii)": [
+        "5.1.2"
+      ],
+      "18(c)(i)": [
+        "3.1.2"
+      ],
+      "18(c)(ii)": [
+        "3.1.2"
+      ],
+      "18(d)": [
+        "5.1.2",
+        "5.1.1"
+      ],
+      "19(a)(i)": [
+        "5.1.5"
+      ],
+      "19(a)(ii)": [
+        "5.1.5"
+      ],
+      "19(a)(iii)": [
+        "5.1.5"
+      ],
+      "19(b)(i)": [
+        "1.1.1",
+        "5.1.5"
+      ],
+      "19(b)(ii)": [
+        "1.1.4",
+        "1.1.3",
+        "5.1.5"
+      ],
+      "20(a)(i)": [
+        "3.1.1"
+      ],
+      "20(a)(ii)": [
+        "3.1.1",
+        "1.1.3"
+      ],
+      "20(a)(iii)": [
+        "3.1.1"
+      ],
+      "20(a)(iv)": [
+        "5.1.1",
+        "3.1.1"
+      ],
+      "20(b)": [
+        "1.1.1",
+        "3.1.1"
+      ],
+      "20(c)(i)": [
+        "5.2.2"
+      ],
+      "20(c)(ii)": [
+        "5.2.2"
+      ],
+      "21(a)": [
+        "2.1.1",
+        "2.1.5"
+      ],
+      "21(b)(i)": [
+        "2.1.4"
+      ],
+      "21(b)(ii)": [
+        "2.1.4",
+        "1.1.3"
+      ],
+      "21(c)(i)": [
+        "2.1.4",
+        "2.1.1"
+      ],
+      "21(c)(ii)": [
+        "1.1.4",
+        "2.1.5"
+      ],
+      "21(c)(iii)": [
+        "2.1.5"
+      ],
+      "22(a)": [
+        "1.1.1",
+        "2.1.5"
+      ],
+      "22(b)(i)": [
+        "2.1.5"
+      ],
+      "22(b)(ii)": [
+        "2.1.5"
+      ],
+      "1": [
+        "2.1.2"
+      ],
+      "2": [
+        "2.1.2"
+      ],
+      "3": [
+        "2.1.5",
+        "2.1.2"
+      ],
+      "4": [
+        "2.1.5"
+      ],
+      "5": [
+        "5.1.4"
+      ],
+      "6": [
+        "3.1.2"
+      ],
+      "7": [
+        "3.1.2"
+      ],
+      "8": [
+        "3.1.1"
+      ],
+      "9": [
+        "3.1.1"
+      ],
+      "10": [
+        "5.1.2"
+      ],
+      "11": [
+        "5.1.2"
+      ],
+      "12": [
+        "5.1.2"
+      ],
+      "13": [
+        "5.2.1"
+      ],
+      "14": [
+        "5.2.1"
+      ],
+      "15": [
+        "5.2.2",
+        "2.1.2"
+      ]
+    },
+    "stimuli": [
+      {
+        "labels": [
+          "20(a)(iv)",
+          "20(b)"
+        ],
+        "name": "Q20_fig_2",
+        "heading": "Heart rate and blood oxygen saturation, Fig. 20.2",
+        "regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.0403174,
+              0.0700804,
+              0.9592189,
+              0.4869995
+            ]
+          }
+        ]
+      }
+    ],
+    "report_scope_signature": "066285f538739b9fdd2fd3f95bd91e5d034ba2e8c3102d71f4a185bb4aaf3dfc",
+    "scheme_regions": {
+      "18(d)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.048722,
+              0.1046496,
+              0.9534873,
+              0.8838944
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.049886,
+              0.1058254,
+              0.9525846,
+              0.2654035
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      },
+      "19(b)(ii)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.048722,
+              0.1046496,
+              0.9534873,
+              0.8872539
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.049886,
+              0.1058254,
+              0.9525846,
+              0.8163677
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      }
+    },
+    "checked_units": {
+      "1": {
+        "signature": "9585b085a2b78e68873e03c49184f7d4d661324e963c6ffa5f82d2d27c240fde",
+        "observation": "Checked 1 and its 1-mark tariff on question paper p. 2 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "2": {
+        "signature": "b91b209b586f1f10c552377c71c643d70ca23bb02caceb634162a9f832c94981",
+        "observation": "Checked 2 and its 1-mark tariff on question paper p. 2 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "3": {
+        "signature": "58758def05da02b3fc1a6ac9532840d1e6011f5b63b0e24bcd266c5f58701fc8",
+        "observation": "Checked 3 and its 1-mark tariff on question paper p. 3 against scheme p. 9. Compared the full options with the numbered answer row (A)."
+      },
+      "4": {
+        "signature": "8fff8e775aab3b4c922506982ec1065b6043e85ae0e869dbf0347e603d284da8",
+        "observation": "Checked 4 and its 1-mark tariff on question paper p. 3 against scheme p. 9. Compared the full options with the numbered answer row (A)."
+      },
+      "5": {
+        "signature": "a04e56d8cd487c2d48fbb32171ae5f9f383ee186628c81c8ad5ab7963830a8cc",
+        "observation": "Checked 5 and its 1-mark tariff on question paper p. 4 against scheme p. 9. Compared the full options with the numbered answer row (D)."
+      },
+      "6": {
+        "signature": "071cb5823b2b2cc6c9befc80e96ba20a1ff7ec58bba33f0142c7de06a8dc8be0",
+        "observation": "Checked 6 and its 1-mark tariff on question paper p. 4 against scheme p. 9. Compared the full options with the numbered answer row (A)."
+      },
+      "7": {
+        "signature": "065836581832b208b439eba4e94096d5f3cab20685e0dbb26efc91992b689cfa",
+        "observation": "Checked 7 and its 1-mark tariff on question paper p. 4 against scheme p. 9. Compared the full options with the numbered answer row (D)."
+      },
+      "8": {
+        "signature": "f44b19a1a143d8c77bcc476c40cb6045eae7c8b736515948e170956ec1fb1250",
+        "observation": "Checked 8 and its 1-mark tariff on question paper p. 5 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "9": {
+        "signature": "11febe71cb1a8755f11e750ebb3dee61dee949a0a72858543c73f324ab795245",
+        "observation": "Checked 9 and its 1-mark tariff on question paper p. 5 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "10": {
+        "signature": "3d7e359bc4e35e14d13d2dbf8dbfd22afa77182b95b2d796833870540382640a",
+        "observation": "Checked 10 and its 1-mark tariff on question paper p. 6 against scheme p. 9. Compared the full options with the numbered answer row (D)."
+      },
+      "11": {
+        "signature": "1f19fd790aaf833ee8a1ca74f32645f2250790e1eb59a577e14b4cdae31ee4cc",
+        "observation": "Checked 11 and its 1-mark tariff on question paper p. 7 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "12": {
+        "signature": "0dfef951bf27d65cfcb7615e2c4ff18bcbe12cfd0877d8eace1d2e75cfd56164",
+        "observation": "Checked 12 and its 1-mark tariff on question paper p. 7 against scheme p. 9. Compared the full options with the numbered answer row (C)."
+      },
+      "13": {
+        "signature": "5c1d07b10c84b5c6bd95b2bc555b1e1b0f864c2b8a85b5206cbab6f5a1aceac2",
+        "observation": "Checked 13 and its 1-mark tariff on question paper p. 8 against scheme p. 9. Compared the full options with the numbered answer row (B)."
+      },
+      "14": {
+        "signature": "f00c0e9b9630f2d3e8f330ec0aa4aa021e07908311666f66d9a0c516d7a91f39",
+        "observation": "Checked 14 and its 1-mark tariff on question paper p. 8 against scheme p. 9. Compared the full options with the numbered answer row (A)."
+      },
+      "15": {
+        "signature": "509ea6f6ecd0b5cf70e8e7d12aac69e456711cd3fd641f21a7636dc26fdb5be8",
+        "observation": "Checked 15 and its 1-mark tariff on question paper p. 8 against scheme p. 9. Compared the full options with the numbered answer row (C)."
+      },
+      "16(a)": {
+        "signature": "30bbbab57faf8aa4a1356ebfa2afb18a2269c7d4a1effd0840b76e2803a32800",
+        "observation": "Checked 16(a) and its 3-mark tariff on question paper p. 9 against scheme p. 10."
+      },
+      "16(b)": {
+        "signature": "27c6aa37e75f3c2860d6272ad623b4903c9f6ded9d1f366037c14cbcbe5a99bf",
+        "observation": "Checked 16(b) and its 2-mark tariff on question paper p. 9 against scheme p. 10."
+      },
+      "16(c)(i)": {
+        "signature": "bdc17e365264ee6990ee576e2387d47c0a26996648d88ef809f5eb3ff31f00b6",
+        "observation": "Checked 16(c)(i) and its 2-mark tariff on question paper p. 10 against scheme p. 10. Shared material: Part 16(c)."
+      },
+      "16(c)(ii)": {
+        "signature": "98f2fa44d1563b19412be7cddd2cb59a4ae3e7e081834a968adee8c8aeccd36b",
+        "observation": "Checked 16(c)(ii) and its 1-mark tariff on question paper p. 10 against scheme p. 11. Shared material: Part 16(c)."
+      },
+      "17(a)(i)": {
+        "signature": "3b1cb33b1f26e32dc9e3642f8f8beb59724d0aa9082de6275c135d6ba67f0608",
+        "observation": "Checked 17(a)(i) and its 2-mark tariff on question paper p. 11 against scheme p. 12. Shared material: Part 17(a)."
+      },
+      "17(a)(ii)": {
+        "signature": "e0bf033595ebb3a7b8e2af9dd8025226f551299279ab6aa8198e409d816f2b93",
+        "observation": "Checked 17(a)(ii) and its 3-mark tariff on question paper p. 11 against scheme p. 12. Shared material: Part 17(a)."
+      },
+      "17(b)(i)": {
+        "signature": "d03f3c1c7577e3331e6194ebb0d3709bf2d19ad8b612ad8e45a45ae733981734",
+        "observation": "Checked 17(b)(i) and its 1-mark tariff on question paper p. 12 against scheme p. 12. Shared material: Part 17(b)."
+      },
+      "17(b)(ii)": {
+        "signature": "a0b26995dd13f61b45e3571be153eb1a66e2aa8efee7a82282bc6b0b4deaee78",
+        "observation": "Checked 17(b)(ii) and its 3-mark tariff on question paper p. 13 against scheme p. 13. The scored prerequisite is 17(b)(i). Shared material: Part 17(b)."
+      },
+      "17(b)(iii)": {
+        "signature": "4fd2eaaea7914949cfa17fb69df0e504fdae2b629f4f62e5c1ff95d9774b153e",
+        "observation": "Checked 17(b)(iii) and its 2-mark tariff on question paper p. 13 against scheme p. 13. Shared material: Part 17(b)."
+      },
+      "17(c)(i)": {
+        "signature": "cfdb8ff02686804f1355adb9b5a54b8f40520943d14928887a2c1d5ef374209f",
+        "observation": "Checked 17(c)(i) and its 2-mark tariff on question paper p. 15 against scheme p. 13. Shared material: Part 17(c)."
+      },
+      "17(c)(ii)": {
+        "signature": "d836df98a5b72786c52a9acc383158b24514624b95cfdb6d329484868abe84af",
+        "observation": "Checked 17(c)(ii) and its 1-mark tariff on question paper p. 15 against scheme p. 13. Shared material: Part 17(c)."
+      },
+      "18(a)(i)": {
+        "signature": "b2c73a702cd71e1360a9eac4f66df787a148053dcb1193ae47f0aea920dc5d75",
+        "observation": "Checked 18(a)(i) and its 1-mark tariff on question paper p. 16 against scheme p. 14. Shared material: Part 18(a)."
+      },
+      "18(a)(ii)": {
+        "signature": "3e69413624d98b0388b2998744c7fe5b35a8f61b4dd1e4341f12c454ba5501f0",
+        "observation": "Checked 18(a)(ii) and its 2-mark tariff on question paper p. 16 against scheme p. 14. Shared material: Part 18(a)."
+      },
+      "18(a)(iii)": {
+        "signature": "d0854a4208c785bf2da6f073f682e6fb36556932504215bc2f2731e38b38a197",
+        "observation": "Checked 18(a)(iii) and its 1-mark tariff on question paper p. 16 against scheme p. 14. Shared material: Part 18(a)."
+      },
+      "18(b)(i)": {
+        "signature": "933eedd74e5f15eb5620d3a023b5abafb15567ff11f357766ad1aba199625440",
+        "observation": "Checked 18(b)(i) and its 1-mark tariff on question paper p. 16 against scheme p. 15. Shared material: Part 18(b)."
+      },
+      "18(b)(ii)": {
+        "signature": "a844a83243e75bb9f05e6c749616bd0e12aab02313f0e438ba58a069361b5d0b",
+        "observation": "Checked 18(b)(ii) and its 1-mark tariff on question paper p. 17 against scheme p. 15. Shared material: Part 18(b)."
+      },
+      "18(c)(i)": {
+        "signature": "061fe3410d8453139f468299532438d4a9dda75e30fe2426067a483063dfc767",
+        "observation": "Checked 18(c)(i) and its 2-mark tariff on question paper p. 17 against scheme p. 15. Shared material: Part 18(c)."
+      },
+      "18(c)(ii)": {
+        "signature": "388f812ae54678efb5ea32243df1891ad1aa47fa24880d420af998fe2a88cd1f",
+        "observation": "Checked 18(c)(ii) and its 2-mark tariff on question paper p. 17 against scheme p. 16. Shared material: Part 18(c)."
+      },
+      "18(d)": {
+        "signature": "a31ab736023a4a106aaac658469318aacd67931a8470f69ce58f6649d84f71f2",
+        "observation": "Checked 18(d) and its 6-mark tariff on question paper p. 18 against scheme p. 17, 18. Checked the boundaries of the printed marking row and guidance."
+      },
+      "19(a)(i)": {
+        "signature": "5e97defdcce3a0d9f18849abbe5cd64218e56a92c9ae64906ea4e742e1120bd3",
+        "observation": "Checked 19(a)(i) and its 1-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Part 19(a)."
+      },
+      "19(a)(ii)": {
+        "signature": "a7861341a6c84e118740326014f1ddbb486b4aeabd44f9edf78b6c5aa159bcf0",
+        "observation": "Checked 19(a)(ii) and its 1-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Part 19(a)."
+      },
+      "19(a)(iii)": {
+        "signature": "6496b7599af2e77074a143bc2eaa0377cb89188dffcf3dba49ef644ddf29d38f",
+        "observation": "Checked 19(a)(iii) and its 2-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Part 19(a)."
+      },
+      "19(b)(i)": {
+        "signature": "4cea1239fda5b195c07098e717cd972a6cdff806d7fbf64f670c7c527572bce7",
+        "observation": "Checked 19(b)(i) and its 1-mark tariff on question paper p. 20 against scheme p. 20. Shared material: Part 19(b)."
+      },
+      "19(b)(ii)": {
+        "signature": "6f10410867713eb9aaadb6e7c64d6176be2d9b1e67989c23d6300d10b82c6ae2",
+        "observation": "Checked 19(b)(ii) and its 6-mark tariff on question paper p. 20, 21 against scheme p. 21, 22. Shared material: Part 19(b). Checked the boundaries of the printed marking row and guidance."
+      },
+      "20(a)(i)": {
+        "signature": "16362c4450072bc80dd0673f70aff3d1811605cb635d0f4f382ba0a355689e22",
+        "observation": "Checked 20(a)(i) and its 1-mark tariff on question paper p. 23 against scheme p. 23. Shared material: Question 20."
+      },
+      "20(a)(ii)": {
+        "signature": "888edc14927ef147eb885acb595de1d6ecb138ac09672b5684ade586f1c01daa",
+        "observation": "Checked 20(a)(ii) and its 2-mark tariff on question paper p. 23 against scheme p. 23. Shared material: Question 20."
+      },
+      "20(a)(iii)": {
+        "signature": "38b0032dd2859ec181ea8eab9667b5c1eff37a2fccd45bba11b1422df1b0c469",
+        "observation": "Checked 20(a)(iii) and its 2-mark tariff on question paper p. 23 against scheme p. 23. Shared material: Question 20."
+      },
+      "20(a)(iv)": {
+        "signature": "cb541da54757ff86841ddb710f1ba202ee4abb5d664d493dc3ab9588574755b9",
+        "observation": "Checked 20(a)(iv) and its 4-mark tariff on question paper p. 24 against scheme p. 24. Shared material: Question 20, Heart rate and blood oxygen saturation, Fig. 20.2."
+      },
+      "20(b)": {
+        "signature": "47bb8fadf3ae5fc278317623b324795ee0b5607b8dcd95cfa10842fabee04d53",
+        "observation": "Checked 20(b) and its 2-mark tariff on question paper p. 25 against scheme p. 24. Shared material: Question 20, Heart rate and blood oxygen saturation, Fig. 20.2."
+      },
+      "20(c)(i)": {
+        "signature": "b2a3410a417e0b4d36e8bcbf5b3ed82daeb54ec4994b45e211ac4daa74c38f95",
+        "observation": "Checked 20(c)(i) and its 1-mark tariff on question paper p. 26 against scheme p. 24. Shared material: Question 20, Part 20(c)."
+      },
+      "20(c)(ii)": {
+        "signature": "5d58c8a4013ad6c6a59ac78d33164e182c0db2cbc1fa96a7d193efed2012efc7",
+        "observation": "Checked 20(c)(ii) and its 3-mark tariff on question paper p. 26 against scheme p. 25. Shared material: Question 20, Part 20(c)."
+      },
+      "21(a)": {
+        "signature": "cf25c8861fc6f074be4732ffd3d1aead40c5e916c0e1206373971d8c72c00786",
+        "observation": "Checked 21(a) and its 3-mark tariff on question paper p. 27 against scheme p. 26."
+      },
+      "21(b)(i)": {
+        "signature": "929517478dbbd05a88258601a05895e94686f021ec3a0bf52a237c48d288935d",
+        "observation": "Checked 21(b)(i) and its 2-mark tariff on question paper p. 27 against scheme p. 26. Shared material: Part 21(b)."
+      },
+      "21(b)(ii)": {
+        "signature": "7fa2fcbc1ead81d11f5493b87ff699cdc02731d0ec86e1cfbbed2b352313f08d",
+        "observation": "Checked 21(b)(ii) and its 3-mark tariff on question paper p. 28 against scheme p. 26. Shared material: Part 21(b)."
+      },
+      "21(c)(i)": {
+        "signature": "7da5113b992c29fe71125888c59b4992a39db437093517825ad0a3ff106541a8",
+        "observation": "Checked 21(c)(i) and its 2-mark tariff on question paper p. 29 against scheme p. 27. Shared material: Part 21(c)."
+      },
+      "21(c)(ii)": {
+        "signature": "9b8a8155ff86098815d4806fa6bef29fdd93a5b3f4a07e606dd36433e983d51d",
+        "observation": "Checked 21(c)(ii) and its 3-mark tariff on question paper p. 30, 31 against scheme p. 28. Shared material: Part 21(c)."
+      },
+      "21(c)(iii)": {
+        "signature": "e62a7c863264b3c958e387a8884fb8f4f55e3e73a8af8eaa0d03fce281616bfa",
+        "observation": "Checked 21(c)(iii) and its 2-mark tariff on question paper p. 31 against scheme p. 28. Shared material: Part 21(c)."
+      },
+      "22(a)": {
+        "signature": "39deca271441eedb4bfb7011b830e1bc33fe9144de848a90fa1e9b4fcc9e3808",
+        "observation": "Checked 22(a) and its 2-mark tariff on question paper p. 32 against scheme p. 29. Shared material: Question 22."
+      },
+      "22(b)(i)": {
+        "signature": "b37bb82fb8581de00fd8c3aa7c0c7f90fa66314867a5cfdd95856c132733a86c",
+        "observation": "Checked 22(b)(i) and its 2-mark tariff on question paper p. 32 against scheme p. 29. Shared material: Question 22, Part 22(b)."
+      },
+      "22(b)(ii)": {
+        "signature": "9f00cb3a1e4f906c13d0107b19c0848fe40f1cc35040e266cca4cdd05fd66385",
+        "observation": "Checked 22(b)(ii) and its 2-mark tariff on question paper p. 32 against scheme p. 29. Shared material: Question 22, Part 22(b)."
+      }
+    }
+  },
+  "OCR_H420_2024_JUNE_02": {
+    "topics": {
+      "16(a)": [
+        "6.1.3"
+      ],
+      "16(b)(i)": [
+        "6.1.3"
+      ],
+      "16(b)(ii)": [
+        "6.1.3"
+      ],
+      "16(b)(iii)": [
+        "6.1.3"
+      ],
+      "16(b)(iv)": [
+        "6.1.3"
+      ],
+      "16(c)(i)": [
+        "6.1.3"
+      ],
+      "16(c)(ii)": [
+        "6.1.3"
+      ],
+      "17(a)": [
+        "2.1.1",
+        "1.1.2"
+      ],
+      "17(b)(i)": [
+        "3.1.2"
+      ],
+      "17(b)(ii)": [
+        "2.1.1",
+        "1.1.2"
+      ],
+      "17(b)(iii)": [
+        "2.1.1",
+        "1.1.2"
+      ],
+      "18(a)(i)": [
+        "4.2.2"
+      ],
+      "18(a)(ii)": [
+        "4.2.2"
+      ],
+      "18(a)(iii)": [
+        "4.2.2",
+        "6.1.3"
+      ],
+      "18(a)(iv)": [
+        "4.2.2"
+      ],
+      "18(b)(i)": [
+        "6.1.3"
+      ],
+      "18(b)(ii)": [
+        "6.1.3"
+      ],
+      "18(c)(i)": [
+        "4.2.1",
+        "1.1.3"
+      ],
+      "18(c)(ii)": [
+        "4.2.1",
+        "1.1.4"
+      ],
+      "19(a)(i)": [
+        "4.1.1"
+      ],
+      "19(a)(ii)": [
+        "4.1.1"
+      ],
+      "19(b)(i)": [
+        "1.1.3",
+        "4.1.1"
+      ],
+      "19(b)(ii)": [
+        "1.1.4",
+        "4.1.1"
+      ],
+      "19(b)(iii)": [
+        "1.1.3"
+      ],
+      "19(b)(iv)": [
+        "4.1.1"
+      ],
+      "20(a)(i)": [
+        "1.1.3",
+        "4.2.1"
+      ],
+      "20(a)(ii)": [
+        "1.1.3",
+        "4.2.1"
+      ],
+      "20(a)(iii)": [
+        "1.1.1",
+        "4.2.1"
+      ],
+      "20(b)(i)": [
+        "6.3.1"
+      ],
+      "20(b)(ii)": [
+        "6.3.1"
+      ],
+      "20(b)(iii)": [
+        "6.3.1"
+      ],
+      "21(a)(i)": [
+        "2.1.6"
+      ],
+      "21(a)(ii)": [
+        "2.1.6"
+      ],
+      "21(a)(iii)": [
+        "2.1.6"
+      ],
+      "21(b)(i)": [
+        "2.1.6"
+      ],
+      "21(b)(ii)": [
+        "2.1.6"
+      ],
+      "21(c)": [
+        "2.1.6"
+      ],
+      "21(d)": [
+        "2.1.6"
+      ],
+      "1": [
+        "6.3.1"
+      ],
+      "2": [
+        "6.3.1"
+      ],
+      "3": [
+        "6.3.1"
+      ],
+      "4": [
+        "2.1.1"
+      ],
+      "5": [
+        "4.2.2",
+        "6.1.2"
+      ],
+      "6": [
+        "2.1.3",
+        "6.1.1"
+      ],
+      "7": [
+        "6.1.1"
+      ],
+      "8": [
+        "1.1.3",
+        "3.1.1"
+      ],
+      "9": [
+        "3.1.1"
+      ],
+      "10": [
+        "6.2.1"
+      ],
+      "11": [
+        "6.2.1"
+      ],
+      "12": [
+        "6.2.1"
+      ],
+      "13": [
+        "6.2.1"
+      ],
+      "14": [
+        "2.1.1"
+      ],
+      "15": [
+        "2.1.1"
+      ]
+    },
+    "dependencies": {
+      "20(a)(ii)": [
+        "20(a)(i)"
+      ]
+    },
+    "report_scope_signature": "ae46e1f09da25a4e8569be8d9336640b2f1d344d9aa4723cd0470d442e2e6af4",
+    "checked_units": {
+      "1": {
+        "signature": "51f9a49e37ebdbe977468eb23533a8e839cd3fa4f43cb96c9592ab0dfb99c7df",
+        "observation": "Checked 1 and its 1-mark tariff on question paper p. 2 against scheme p. 10. Compared the full options with the numbered answer row (B)."
+      },
+      "2": {
+        "signature": "c4d1c0eab94f79686f14e354170ae2570388a41fdc006c148ccc79292bf4b549",
+        "observation": "Checked 2 and its 1-mark tariff on question paper p. 2 against scheme p. 10. Compared the full options with the numbered answer row (D)."
+      },
+      "3": {
+        "signature": "5f680542c1fe318fc237311953b76da7b0ae300f8ca8b0aa608e4ff90373a15f",
+        "observation": "Checked 3 and its 1-mark tariff on question paper p. 3 against scheme p. 10. Compared the full options with the numbered answer row (B)."
+      },
+      "4": {
+        "signature": "75f9578c1e24ef6d3c59bcc675d54cdcfcd8df4b233c3910895fbaeb23200fbd",
+        "observation": "Checked 4 and its 1-mark tariff on question paper p. 3 against scheme p. 10. Compared the full options with the numbered answer row (B)."
+      },
+      "5": {
+        "signature": "bc00b97fe3473a1b3cdafa241bc540c6219aa703d95f2050bdff81cb1dbedc91",
+        "observation": "Checked 5 and its 1-mark tariff on question paper p. 4 against scheme p. 10. Compared the full options with the numbered answer row (C)."
+      },
+      "6": {
+        "signature": "b0189225dba69f73b3bdc487e723cc008b852a22c04da4b4db0d88bf7a2166eb",
+        "observation": "Checked 6 and its 1-mark tariff on question paper p. 4 against scheme p. 10. Compared the full options with the numbered answer row (B)."
+      },
+      "7": {
+        "signature": "e01330cb2eafa89ea32bcbb15650813d7eb501a278e51f00d12e71e385791667",
+        "observation": "Checked 7 and its 1-mark tariff on question paper p. 4 against scheme p. 10. Compared the full options with the numbered answer row (C)."
+      },
+      "8": {
+        "signature": "09656caa898334a1bb5ca95cf038c9e9cf7ad5755be8095f8c18533a4db9579c",
+        "observation": "Checked 8 and its 1-mark tariff on question paper p. 5 against scheme p. 10. Compared the full options with the numbered answer row (A)."
+      },
+      "9": {
+        "signature": "50f34018734cdbabcb5e9fa2fbabb485beba2b2721644b2cdd8f30a4af48a49c",
+        "observation": "Checked 9 and its 1-mark tariff on question paper p. 5 against scheme p. 10. Compared the full options with the numbered answer row (D)."
+      },
+      "10": {
+        "signature": "c49e79e5f4cf973a5d23536b9a2f69857b2b91af1273addd3633125d3ebc8348",
+        "observation": "Checked 10 and its 1-mark tariff on question paper p. 6 against scheme p. 10. Compared the full options with the numbered answer row (D)."
+      },
+      "11": {
+        "signature": "f910b366f73268192380610d9fdcfc7a4f53d72ef689b2477e470372cce0f8a9",
+        "observation": "Checked 11 and its 1-mark tariff on question paper p. 6 against scheme p. 10. Compared the full options with the numbered answer row (C)."
+      },
+      "12": {
+        "signature": "c1ea768e99ad8cd131cbd9d90b132ac8f02518387d0b1392002fb89daea5314c",
+        "observation": "Checked 12 and its 1-mark tariff on question paper p. 6 against scheme p. 10. Compared the full options with the numbered answer row (A)."
+      },
+      "13": {
+        "signature": "23405e3ac4940ce20a071ededdd7fd32bfe1b4d1ebe88d29ea1af6276f5d3596",
+        "observation": "Checked 13 and its 1-mark tariff on question paper p. 7 against scheme p. 10. Compared the full options with the numbered answer row (D)."
+      },
+      "14": {
+        "signature": "47ee40ee09f7178f9ff7a59b86aa78761e82c5ba68fbf3e33325bb55954ef80b",
+        "observation": "Checked 14 and its 1-mark tariff on question paper p. 8 against scheme p. 10. Compared the full options with the numbered answer row (C). Shared material: Questions 14 and 15."
+      },
+      "15": {
+        "signature": "8bcabdc20e5b53919fdf5263e96fdce27438aba7b57b9adcc54e2bc5eb694129",
+        "observation": "Checked 15 and its 1-mark tariff on question paper p. 8 against scheme p. 10. Compared the full options with the numbered answer row (C). Shared material: Questions 14 and 15."
+      },
+      "16(a)": {
+        "signature": "7e77b2852a08016b294093fbe0c8daaa1dd09c0a5093a728837ed4861244c6c8",
+        "observation": "Checked 16(a) and its 1-mark tariff on question paper p. 9 against scheme p. 11. Shared material: Question 16."
+      },
+      "16(b)(i)": {
+        "signature": "45bc4765e3a00a92ec82bdbeb01ee25a391112671833c985342fa2912193247d",
+        "observation": "Checked 16(b)(i) and its 1-mark tariff on question paper p. 10 against scheme p. 11. Shared material: Question 16, Part 16(b)."
+      },
+      "16(b)(ii)": {
+        "signature": "c74933439bb2feae933fad9dc95a60b708d5fc5de7ee18320c0b347a15f20974",
+        "observation": "Checked 16(b)(ii) and its 3-mark tariff on question paper p. 10 against scheme p. 11. Shared material: Question 16, Part 16(b)."
+      },
+      "16(b)(iii)": {
+        "signature": "b7de817ac3b3096b60a6f52b4dd0ef960fb9614edaff9884d2dbbfc683f97d34",
+        "observation": "Checked 16(b)(iii) and its 3-mark tariff on question paper p. 10 against scheme p. 12. Shared material: Question 16, Part 16(b)."
+      },
+      "16(b)(iv)": {
+        "signature": "bc9ba3367bceaaf8bd57354252cbc853f18f53c682a3733c8d003605314b7857",
+        "observation": "Checked 16(b)(iv) and its 1-mark tariff on question paper p. 11 against scheme p. 12. Shared material: Question 16, Part 16(b)."
+      },
+      "16(c)(i)": {
+        "signature": "be13dacd31d341ce10d2c2b54d7d384b672c7d84994ff05e8767636e4c410368",
+        "observation": "Checked 16(c)(i) and its 2-mark tariff on question paper p. 11 against scheme p. 12. Shared material: Question 16, Part 16(c)."
+      },
+      "16(c)(ii)": {
+        "signature": "7903e6318c6799015ff0d3c25c95c56de38dcfcf8b34f0d2586da3d30ae38f72",
+        "observation": "Checked 16(c)(ii) and its 3-mark tariff on question paper p. 11 against scheme p. 13. Shared material: Question 16, Part 16(c)."
+      },
+      "17(a)": {
+        "signature": "40580c13517f8cd7ecd7994034dca126eb8c3929240d11aad1a1cd473e5d497a",
+        "observation": "Checked 17(a) and its 3-mark tariff on question paper p. 13 against scheme p. 14. Shared material: Question 17."
+      },
+      "17(b)(i)": {
+        "signature": "204a30ac0fcd2fa046f6ef47a8bd9717d6d2a4d57dd2912cf9e71c853683af28",
+        "observation": "Checked 17(b)(i) and its 1-mark tariff on question paper p. 14 against scheme p. 14. Shared material: Question 17, Part 17(b)."
+      },
+      "17(b)(ii)": {
+        "signature": "b0ead31562934c8dbcf4df33c38ba8bbc4120ccb710ca643a3c9b32349e6dc2d",
+        "observation": "Checked 17(b)(ii) and its 4-mark tariff on question paper p. 14 against scheme p. 15. Shared material: Question 17, Part 17(b)."
+      },
+      "17(b)(iii)": {
+        "signature": "bd2328085cff48dc1716d0fc03cc7e5098b34894e9cac533c8e6edff8578307a",
+        "observation": "Checked 17(b)(iii) and its 3-mark tariff on question paper p. 15 against scheme p. 16. Shared material: Question 17, Part 17(b)."
+      },
+      "18(a)(i)": {
+        "signature": "62a8b674be1d4fb7258ded0e97cd1e17ee2ca8e258ad34387f5d929b16c4b181",
+        "observation": "Checked 18(a)(i) and its 1-mark tariff on question paper p. 16 against scheme p. 17. Shared material: Question 18, Part 18(a)."
+      },
+      "18(a)(ii)": {
+        "signature": "9d4633757a6c3e3ffc12626ccb85fc2e8753fdf980120e837ef6e7bbbac26505",
+        "observation": "Checked 18(a)(ii) and its 3-mark tariff on question paper p. 17 against scheme p. 17. Shared material: Question 18, Part 18(a)."
+      },
+      "18(a)(iii)": {
+        "signature": "1353d3586fdf2951f60ade5eb9779e9ef17f09796f8661851500349643f5e7da",
+        "observation": "Checked 18(a)(iii) and its 2-mark tariff on question paper p. 17 against scheme p. 17. Shared material: Question 18, Part 18(a)."
+      },
+      "18(a)(iv)": {
+        "signature": "92acfb40c9a2cba828affb211ce5103cedede8e9a185323af2d074b727dd3614",
+        "observation": "Checked 18(a)(iv) and its 1-mark tariff on question paper p. 17 against scheme p. 17. Shared material: Question 18, Part 18(a)."
+      },
+      "18(b)(i)": {
+        "signature": "af0bdd71948389ac5b8e3911ec565286ed331bc67b890f1fa002aa21233ed1bc",
+        "observation": "Checked 18(b)(i) and its 6-mark tariff on question paper p. 18 against scheme p. 18. Shared material: Question 18, Part 18(b)."
+      },
+      "18(b)(ii)": {
+        "signature": "deef930e7289f95997313f324ef0de68b238fd33f1aead7a6b84c3f2e2fbeef8",
+        "observation": "Checked 18(b)(ii) and its 1-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Question 18, Part 18(b)."
+      },
+      "18(c)(i)": {
+        "signature": "72d7d8683b8efa4de3b1eeb2d7f24d2e21c29f68e709037fb4d622fd481fb08a",
+        "observation": "Checked 18(c)(i) and its 2-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Question 18, Part 18(c)."
+      },
+      "18(c)(ii)": {
+        "signature": "8bb0d54a5c8b4744202f34d631b18c8cd0eb19672c760aedd96c2cb87e3f95ae",
+        "observation": "Checked 18(c)(ii) and its 1-mark tariff on question paper p. 19 against scheme p. 19. Shared material: Question 18, Part 18(c)."
+      },
+      "19(a)(i)": {
+        "signature": "459365a199550622d5b54b86f468936c26bd01879e2ea2a9f6f9676277eb97a1",
+        "observation": "Checked 19(a)(i) and its 1-mark tariff on question paper p. 20 against scheme p. 20. Shared material: Question 19, Part 19(a)."
+      },
+      "19(a)(ii)": {
+        "signature": "9c464ca6bda7a1110f7c8332f78385591f7dd13def7e56081bdd0c80645ae429",
+        "observation": "Checked 19(a)(ii) and its 4-mark tariff on question paper p. 20 against scheme p. 20. Shared material: Question 19, Part 19(a)."
+      },
+      "19(b)(i)": {
+        "signature": "cb33deb4638fbaf4f2af7c925768ad900dc04b4626e8d6cb206b1bb7d7d33355",
+        "observation": "Checked 19(b)(i) and its 2-mark tariff on question paper p. 21 against scheme p. 21. Shared material: Question 19, Part 19(b)."
+      },
+      "19(b)(ii)": {
+        "signature": "7c9d3dd3cee8a0f100e72291166b5052c9654e9213e8ff538ccaf57ae5352cc8",
+        "observation": "Checked 19(b)(ii) and its 2-mark tariff on question paper p. 21 against scheme p. 21. The scored prerequisite is 19(b)(i). Shared material: Question 19, Part 19(b)."
+      },
+      "19(b)(iii)": {
+        "signature": "4bff8c95ce9aebcd5a19fc3b973bd63180191d009f1bf7b3e12f7f5826767e06",
+        "observation": "Checked 19(b)(iii) and its 1-mark tariff on question paper p. 22 against scheme p. 21. Shared material: Question 19, Part 19(b)."
+      },
+      "19(b)(iv)": {
+        "signature": "d8d1c9cffdfdc188765b6a7a88868ad8d3e0d7b5149482f43f900958afcec383",
+        "observation": "Checked 19(b)(iv) and its 2-mark tariff on question paper p. 22 against scheme p. 22. Shared material: Question 19, Part 19(b)."
+      },
+      "20(a)(i)": {
+        "signature": "a016af9521592ee7743975858b81d3926a6c5a96801bb5eb07b51dd831f80e89",
+        "observation": "Checked 20(a)(i) and its 3-mark tariff on question paper p. 24 against scheme p. 22. Shared material: Question 20, Part 20(a)."
+      },
+      "20(a)(ii)": {
+        "signature": "670e635c8bbd8480e55403ae8135e5f8a0a5f78baeab1957e7854adb896fb9c9",
+        "observation": "Checked 20(a)(ii) and its 3-mark tariff on question paper p. 25 against scheme p. 23. The scored prerequisite is 20(a)(i). Shared material: Question 20, Part 20(a)."
+      },
+      "20(a)(iii)": {
+        "signature": "e6e8202d0a6e53f162df2a1f8c7f4295038e823c67ec2b5f91e76c3f6c9e00fb",
+        "observation": "Checked 20(a)(iii) and its 2-mark tariff on question paper p. 25 against scheme p. 23. Shared material: Question 20, Part 20(a)."
+      },
+      "20(b)(i)": {
+        "signature": "57b779221f4651df09928f46e387bfe5b1c881b19d2f95527a792e1ce1fa5644",
+        "observation": "Checked 20(b)(i) and its 6-mark tariff on question paper p. 26 against scheme p. 24. Shared material: Question 20, Part 20(b)."
+      },
+      "20(b)(ii)": {
+        "signature": "5d79c45aa8b01ea02eb79ec455c4522672ab98efe125f288997fab8d921a5e62",
+        "observation": "Checked 20(b)(ii) and its 1-mark tariff on question paper p. 27 against scheme p. 25. Shared material: Question 20, Part 20(b)."
+      },
+      "20(b)(iii)": {
+        "signature": "4d9aa7679ca7be9af813916198a6f7aee36f2f737167a51ef55d517cf4e625c5",
+        "observation": "Checked 20(b)(iii) and its 1-mark tariff on question paper p. 27 against scheme p. 25. Shared material: Question 20, Part 20(b)."
+      },
+      "21(a)(i)": {
+        "signature": "3a1c1187a9bec220b42c22722789891ded8bba8886de02422fb284321bea2be7",
+        "observation": "Checked 21(a)(i) and its 1-mark tariff on question paper p. 28 against scheme p. 26. Shared material: Question 21, Part 21(a)."
+      },
+      "21(a)(ii)": {
+        "signature": "a11b5c96da589f3b541087ec4197ff95daa5f8782aaa43a0bf5535a7389258ff",
+        "observation": "Checked 21(a)(ii) and its 2-mark tariff on question paper p. 28 against scheme p. 26. Shared material: Question 21, Part 21(a)."
+      },
+      "21(a)(iii)": {
+        "signature": "4084f71b2f741d2c2ff73fd8f8a4f652922c4ec8bc34e0e8ec715c45ee19da04",
+        "observation": "Checked 21(a)(iii) and its 1-mark tariff on question paper p. 28 against scheme p. 26. Shared material: Question 21, Part 21(a)."
+      },
+      "21(b)(i)": {
+        "signature": "723e77bb160e7f129dcd37e0bcba93522001d50ac9f3e48f870313933b264f5b",
+        "observation": "Checked 21(b)(i) and its 2-mark tariff on question paper p. 28 against scheme p. 26. Shared material: Question 21, Part 21(b)."
+      },
+      "21(b)(ii)": {
+        "signature": "812932c3a39e668bf9d20f3bab2e48ff2d4c90e26b697c1bdeaf6b97279dee4e",
+        "observation": "Checked 21(b)(ii) and its 1-mark tariff on question paper p. 29 against scheme p. 26. Shared material: Question 21, Part 21(b)."
+      },
+      "21(c)": {
+        "signature": "1f5fb47a8f2ccbf5aacc1e63c2df9118b745b3f18957178712bc9518bffaad73",
+        "observation": "Checked 21(c) and its 2-mark tariff on question paper p. 29 against scheme p. 27. Shared material: Question 21."
+      },
+      "21(d)": {
+        "signature": "2419dfd58f012b8da74b2cdd703a1c0e136bb7bcb4a10aed9d79e958ebff2f94",
+        "observation": "Checked 21(d) and its 6-mark tariff on question paper p. 29 against scheme p. 27. Shared material: Question 21."
+      }
+    }
+  },
+  "OCR_H420_2024_JUNE_03": {
+    "topics": {
+      "1(a)(i)": [
+        "2.1.1"
+      ],
+      "1(a)(ii)": [
+        "2.1.1"
+      ],
+      "1(b)(i)": [
+        "1.1.4",
+        "6.2.1"
+      ],
+      "1(b)(ii)": [
+        "6.2.1",
+        "1.1.3"
+      ],
+      "1(c)": [
+        "6.2.1",
+        "6.1.3"
+      ],
+      "2(a)": [
+        "4.2.1",
+        "1.1.1"
+      ],
+      "2(b)(i)": [
+        "1.1.3",
+        "4.2.1"
+      ],
+      "2(b)(ii)": [
+        "1.1.4",
+        "4.2.1"
+      ],
+      "2(c)": [
+        "6.3.2",
+        "4.2.1"
+      ],
+      "3(a)": [
+        "3.1.3",
+        "2.1.6"
+      ],
+      "3(b)(i)": [
+        "1.1.2",
+        "3.1.3"
+      ],
+      "3(b)(ii)": [
+        "2.1.1",
+        "3.1.3"
+      ],
+      "3(c)(i)": [
+        "3.1.3",
+        "1.1.3"
+      ],
+      "3(c)(ii)": [
+        "1.1.1",
+        "3.1.3"
+      ],
+      "3(d)": [
+        "3.1.3"
+      ],
+      "4(a)": [
+        "2.1.3"
+      ],
+      "4(b)": [
+        "5.2.2",
+        "2.1.3"
+      ],
+      "4(c)(i)": [
+        "5.2.1"
+      ],
+      "4(c)(ii)": [
+        "5.2.1"
+      ],
+      "5(a)": [
+        "5.1.4",
+        "6.1.2",
+        "1.1.4"
+      ],
+      "5(b)": [
+        "5.1.4"
+      ],
+      "5(c)": [
+        "1.1.3",
+        "5.1.4"
+      ],
+      "5(d)": [
+        "2.1.2"
+      ],
+      "5(e)(i)": [
+        "6.1.3"
+      ],
+      "5(e)(ii)": [
+        "6.1.3"
+      ],
+      "5(f)(i)": [
+        "2.1.6"
+      ],
+      "5(f)(ii)": [
+        "4.1.1",
+        "5.1.4"
+      ],
+      "6(a)": [
+        "6.2.1"
+      ],
+      "6(b)": [
+        "4.1.1"
+      ],
+      "6(c)(i)": [
+        "6.2.1"
+      ],
+      "6(c)(ii)": [
+        "6.2.1"
+      ]
+    },
+    "scheme_regions": {
+      "3(c)(ii)": {
+        "scope": "unit",
+        "locator": "source_reviewed_rubric",
+        "rows": [],
+        "regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.0487167,
+              0.0806452,
+              0.9089829,
+              0.8686156
+            ]
+          }
+        ]
+      },
+      "5(a)": {
+        "scope": "unit",
+        "locator": "source_reviewed_rubric",
+        "rows": [],
+        "regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.0487167,
+              0.0823253,
+              0.9173004,
+              0.8820564
+            ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.0487167,
+              0.0823253,
+              0.9173004,
+              0.7896505
+            ]
+          }
+        ]
+      },
+      "3(d)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0480632,
+              0.1281922,
+              0.8758317,
+              0.874832
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.0487167,
+              0.0823253,
+              0.8745247,
+              0.2402554
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      },
+      "4(b)": {
+        "scope": "unit",
+        "rows": [],
+        "regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.0480632,
+              0.6775874,
+              0.8758317,
+              0.8370296
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.0487167,
+              0.1192876,
+              0.8745247,
+              0.2284946
+            ]
+          }
+        ],
+        "locator": "source_reviewed_rubric"
+      },
+      "3(c)(i)": {
+        "scope": "unit",
+        "rows": [],
+        "locator": "source_reviewed_rubric",
+        "regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0480632,
+              0.4709341,
+              0.8758317,
+              0.875672
+            ]
+          }
+        ]
+      }
+    },
+    "print_scale_pages": {
+      "3(b)(ii)": 9
+    },
+    "report_scope_signature": "0978315408f4292920bc60a4a4fc968dd238e38d29523439d417a3caae1b55a4",
+    "checked_units": {
+      "1(a)(i)": {
+        "signature": "2b5ced2632fb66ff5a77983cc84c0f68bd33ca11aead18a1e3e63a9a848828e2",
+        "observation": "Checked 1(a)(i) and its 1-mark tariff on question paper p. 2 against scheme p. 9. Shared material: Question 1, Part 1(a)."
+      },
+      "1(a)(ii)": {
+        "signature": "a32e762c0c5b1abaf209b110a39dd246da86053d715b48671f8b7b9bff6965e2",
+        "observation": "Checked 1(a)(ii) and its 1-mark tariff on question paper p. 2 against scheme p. 9. Shared material: Question 1, Part 1(a)."
+      },
+      "1(b)(i)": {
+        "signature": "1bb6d7412c3bfec6c039e586658bebf2e536655a5e73279d49b61b63e3baefea",
+        "observation": "Checked 1(b)(i) and its 2-mark tariff on question paper p. 3 against scheme p. 9. Shared material: Question 1, Part 1(b)."
+      },
+      "1(b)(ii)": {
+        "signature": "1ef629a0e0119e75dd1338556177444cae88b988300db23133b42636e802a72d",
+        "observation": "Checked 1(b)(ii) and its 3-mark tariff on question paper p. 3 against scheme p. 10. Shared material: Question 1, Part 1(b)."
+      },
+      "1(c)": {
+        "signature": "b304b4c890fcf9a6f74f59115c334e57551380d06f812286888d351d0deecd0f",
+        "observation": "Checked 1(c) and its 2-mark tariff on question paper p. 3 against scheme p. 11. Shared material: Question 1."
+      },
+      "2(a)": {
+        "signature": "f00dc08babdbc09c8aacfc08dc987c81d803945fd1f4a16eb82602906276d806",
+        "observation": "Checked 2(a) and its 4-mark tariff on question paper p. 5 against scheme p. 12, 13. Shared material: Question 2."
+      },
+      "2(b)(i)": {
+        "signature": "9f01d0ddd6b757cafe4626b29a42a130e023a34809e42d4ac83d262cb5dcb9cf",
+        "observation": "Checked 2(b)(i) and its 2-mark tariff on question paper p. 6 against scheme p. 14. Shared material: Question 2, Part 2(b)."
+      },
+      "2(b)(ii)": {
+        "signature": "dfee301d5843f5e772be67a94d7e42beb4a4198aea417922de84a6d32e6f43f3",
+        "observation": "Checked 2(b)(ii) and its 4-mark tariff on question paper p. 7 against scheme p. 14, 15. Shared material: Question 2, Part 2(b)."
+      },
+      "2(c)": {
+        "signature": "408ea4566ce7074b0274b8065146b0d570494120e1d79959fd7e5719a692b37e",
+        "observation": "Checked 2(c) and its 1-mark tariff on question paper p. 7 against scheme p. 16. Shared material: Question 2."
+      },
+      "3(a)": {
+        "signature": "e4c2f877a57d06b9a6289e49d997ff083ccfeb746cd4bd101441b051e31b3075",
+        "observation": "Checked 3(a) and its 2-mark tariff on question paper p. 8 against scheme p. 17. Shared material: Question 3."
+      },
+      "3(b)(i)": {
+        "signature": "3b99165c14ad1be63d879df32bd73a556c101accdfe48a4a79b6f69f3556a077",
+        "observation": "Checked 3(b)(i) and its 2-mark tariff on question paper p. 8 against scheme p. 17. Shared material: Question 3, Part 3(b)."
+      },
+      "3(b)(ii)": {
+        "signature": "e9d5afbe156ba802952eed06dac08b2bb12cca2a8e68ab86e775bc2a42e13d04",
+        "observation": "Checked 3(b)(ii) and its 2-mark tariff on question paper p. 9 against scheme p. 18. Shared material: Question 3, Part 3(b). Absolute ruler measurement uses the linked original PDF at actual size."
+      },
+      "3(c)(i)": {
+        "signature": "b5d8e5d2f9b11be913e1f60f0f98217312961872a6abb9bf3e332bb3a51e8f6e",
+        "observation": "Checked 3(c)(i) and its 2-mark tariff on question paper p. 10 against scheme p. 18. Shared material: Question 3, Part 3(c). Checked the boundaries of the printed marking row and guidance."
+      },
+      "3(c)(ii)": {
+        "signature": "13ab3309cf392645684c68727fad38f61723e6ea0f4e52d1613c9b9aea394fc4",
+        "observation": "Checked 3(c)(ii) and its 6-mark tariff on question paper p. 11 against scheme p. 19. Shared material: Question 3, Part 3(c). Checked the boundaries of the printed marking row and guidance."
+      },
+      "3(d)": {
+        "signature": "5bab057dbd578ae01c346adf2f201bd369b4a9692666da6f72462f26ad14f57c",
+        "observation": "Checked 3(d) and its 2-mark tariff on question paper p. 12 against scheme p. 20, 21. Shared material: Question 3. Checked the boundaries of the printed marking row and guidance."
+      },
+      "4(a)": {
+        "signature": "4ca0c2b2e9bd13c1cffdb921faa7a104e840c75f168f816c48080da80d60f02c",
+        "observation": "Checked 4(a) and its 2-mark tariff on question paper p. 13 against scheme p. 21. Shared material: Question 4."
+      },
+      "4(b)": {
+        "signature": "4ccd24e12a551e8281ce95ee2e37e8c798736f951d08e461a0108cef3d45bc8f",
+        "observation": "Checked 4(b) and its 1-mark tariff on question paper p. 13 against scheme p. 21, 22. Shared material: Question 4. Checked the boundaries of the printed marking row and guidance."
+      },
+      "4(c)(i)": {
+        "signature": "95ab145d3c4923f1849a12b706538a729e26860abf769556aef4de58f963f071",
+        "observation": "Checked 4(c)(i) and its 2-mark tariff on question paper p. 13 against scheme p. 22. Shared material: Question 4, Part 4(c)."
+      },
+      "4(c)(ii)": {
+        "signature": "f877496f9a4d381fd0534ea52003a1c7e707156c2b832cd070206c563293a800",
+        "observation": "Checked 4(c)(ii) and its 2-mark tariff on question paper p. 14 against scheme p. 23. Shared material: Question 4, Part 4(c)."
+      },
+      "5(a)": {
+        "signature": "6233abe76c9a0bc1163b287a959575ccc50740348a0e0f2586d5ab3f96c33083",
+        "observation": "Checked 5(a) and its 6-mark tariff on question paper p. 16 against scheme p. 24, 25. Shared material: Question 5. Checked the boundaries of the printed marking row and guidance."
+      },
+      "5(b)": {
+        "signature": "6e33d779fe6fb9ea781c3cec9ccb598eaef9d072e4d75ca0fad7955a58b5681a",
+        "observation": "Checked 5(b) and its 3-mark tariff on question paper p. 17 against scheme p. 26. Shared material: Question 5."
+      },
+      "5(c)": {
+        "signature": "77af0eb353f34cd3fdc7c08aaf98698546329d853de4cf3a0f3f1621d57f81e6",
+        "observation": "Checked 5(c) and its 2-mark tariff on question paper p. 18 against scheme p. 26. Shared material: Question 5."
+      },
+      "5(d)": {
+        "signature": "6ba18b9612ce852ebd17552c865b0cea6320a12e13592ea814524b529499cb88",
+        "observation": "Checked 5(d) and its 2-mark tariff on question paper p. 19 against scheme p. 26. Shared material: Question 5."
+      },
+      "5(e)(i)": {
+        "signature": "c1605fd50f5c6916b316558af9a6519411d8578d459cd16e0225e115d496957b",
+        "observation": "Checked 5(e)(i) and its 1-mark tariff on question paper p. 19 against scheme p. 26. Shared material: Question 5, Part 5(e)."
+      },
+      "5(e)(ii)": {
+        "signature": "fa5eb99bc2a74e30bb429115fe31d822edf3d8a80e089a8db15fce90958d608d",
+        "observation": "Checked 5(e)(ii) and its 1-mark tariff on question paper p. 19 against scheme p. 27. Shared material: Question 5, Part 5(e)."
+      },
+      "5(f)(i)": {
+        "signature": "1edb4465f1d61776933723ae6f486df84e15720b5697990e3e42f87e70081633",
+        "observation": "Checked 5(f)(i) and its 1-mark tariff on question paper p. 19 against scheme p. 27. Shared material: Question 5, Part 5(f)."
+      },
+      "5(f)(ii)": {
+        "signature": "91e5273db687f4ad16722a923443320c57c65e3f58ae7cd34c9d074961910042",
+        "observation": "Checked 5(f)(ii) and its 1-mark tariff on question paper p. 19 against scheme p. 27. Shared material: Question 5, Part 5(f)."
+      },
+      "6(a)": {
+        "signature": "e03c107d52002213fa3293b1290940a00e64cb7ba26e4935e1b0d9e2d5218aa0",
+        "observation": "Checked 6(a) and its 4-mark tariff on question paper p. 20 against scheme p. 28. Shared material: Question 6."
+      },
+      "6(b)": {
+        "signature": "036f23b1ef705e92b0fa3619e12442681f6fcc5d0da728d286e123141221c7c8",
+        "observation": "Checked 6(b) and its 2-mark tariff on question paper p. 20 against scheme p. 29. Shared material: Question 6."
+      },
+      "6(c)(i)": {
+        "signature": "84dfa228c915ad504a401630552e6c55b7af4f87babc03ffb6044b0760b9f065",
+        "observation": "Checked 6(c)(i) and its 2-mark tariff on question paper p. 21 against scheme p. 30. Shared material: Question 6, Part 6(c)."
+      },
+      "6(c)(ii)": {
+        "signature": "e2c0f80fe30e2acc68958027aaa1f1195209c561a493139feee0b9c2ad4465e4",
+        "observation": "Checked 6(c)(ii) and its 2-mark tariff on question paper p. 21 against scheme p. 30. Shared material: Question 6, Part 6(c)."
+      }
     }
   }
 }

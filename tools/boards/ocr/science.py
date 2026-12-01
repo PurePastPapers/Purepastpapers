@@ -281,6 +281,7 @@ def build_one(config, paper, sources, *, review=None):
             if any(tag not in point_ids for tag in primary+crossover):
                 raise ValueError(f'{pid} {label}: invalid specification tag')
             topics = [point_ids[tag]['title'] for tag in primary]
+            a_level_only = review.get('a_level_only', {}).get(label)
             questions_scope = 'full_question' if '(' not in label or scheme['scope']=='question' else (
                               'parent_part' if scheme['scope'] == 'parent' else 'part')
             public_stimulus_missing = any(n == band['page'] and band['bbox'][1] < centre < band['bbox'][3]
@@ -298,7 +299,7 @@ def build_one(config, paper, sources, *, review=None):
                  'question_number': q, **({'part_label': label[len(q):]} if '(' in label else {}),
                  'marks': u['marks'], 'estimated_minutes': max(1, round(u['marks'] * paper['duration_minutes'] / paper['max_marks'])),
                  'difficulty': 'hard' if u['extended_response'] or u['marks'] >= 5 else 'medium' if u['marks'] > 1 else 'easy',
-                 'introduced_year': 13 if not primary or any(int(t[0]) > 4 for t in primary+crossover) else 12,
+                 'introduced_year': 13 if a_level_only or not primary or any(int(t[0]) > 4 for t in primary+crossover) else 12,
                  'primary_spec_points': [point_ids[tag]['id'] for tag in primary],
                  'crossover_spec_points': [point_ids[tag]['id'] for tag in crossover],
                  'preview_text': topics[0] if topics else f'Question {label}',
@@ -315,7 +316,7 @@ def build_one(config, paper, sources, *, review=None):
                                 'scheme_source_sha256': documents['mark_scheme']['sha256'], 'source_regions': u['regions'],
                                 'scheme_regions': scheme['regions'], 'context_evidence': context_evidence, 'original_parts': [label],
                                 'original_tariff_indices': [0], 'extraction_version': VERSION,
-                                'content_year_basis': 'OCR AS co-teaching (Modules 1 to 4)',
+                                'content_year_basis': a_level_only or 'OCR AS co-teaching (Modules 1 to 4)',
                                 'topic_review_status': 'model_reviewed' if manual else 'provisional',
                                 'difficulty_basis': 'Printed mark tariff and extended-response designation',
                                 'scheme_locator': scheme.get('locator', 'ruled_table_label')},
