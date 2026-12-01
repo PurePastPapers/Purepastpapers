@@ -1,3 +1,5 @@
+import { publishedJson } from './official-cache.ts';
+
 // Resolve published PPP packs by canonical question ID. The client supplies no
 // asset paths, assessment text, mark scheme or mark totals.
 const banks = [
@@ -77,29 +79,6 @@ export type OfficialQuestion = {
 
 const site = 'https://purepastpapers.com';
 const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
-
-async function publishedJson(url: string, fetcher: typeof fetch, limit: number): Promise<unknown> {
-  const response = await fetcher(url, { redirect: 'error', signal: AbortSignal.timeout(6500) });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Could not load official evidence');
-  const reader = response.body?.getReader();
-  if (!reader) throw new Error('Missing official evidence');
-  const decoder = new TextDecoder('utf-8', { fatal: true });
-  const chunks = [];
-  let size = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > limit) {
-      await reader.cancel();
-      throw new Error('Official evidence exceeds size limit');
-    }
-    chunks.push(decoder.decode(value, { stream: true }));
-  }
-  chunks.push(decoder.decode());
-  return JSON.parse(chunks.join(''));
-}
 
 export async function resolveOfficialQuestion(id: string, partId: string | null, fetcher: typeof fetch): Promise<OfficialQuestion | null> {
   const match = canonicalId.exec(id);

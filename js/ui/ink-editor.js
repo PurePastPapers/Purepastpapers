@@ -650,64 +650,104 @@ export function renderInkPreview(container, value) {
   return createInkEditor(container, { value, readOnly: true });
 }
 
+// Quadratic stroke segments stay within their control points. Include the largest
+// possible cap, then intersect with the section so unused writing space never
+// determines the export resolution.
+function inkImageLayout(sections) {
+  const layout = [];
+  let offset = 0;
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const section of sections) {
+    const scale = LOGICAL_WIDTH / section.width;
+    layout.push({ section, scale, offset });
+    for (const stroke of section.strokes) {
+      if (stroke.tool === 'eraser') continue;
+      const radius = stroke.width / 2;
+      for (const point of stroke.points) {
+        left = Math.min(left, Math.max(0, point.x - radius) * scale);
+        top = Math.min(top, offset + Math.max(0, point.y - radius) * scale);
+        right = Math.max(right, Math.min(section.width, point.x + radius) * scale);
+        bottom = Math.max(bottom, offset + Math.min(section.height, point.y + radius) * scale);
+      }
+    }
+    offset += section.height * scale;
+  }
+  return { layout, left, top, right, bottom };
+}
+
 /** Render committed ink as a tight, white-background JPEG for a bounded vision request. */
 export async function renderInkImage(value, { maxPixels = 4_000_000, maxBytes = 1_000_000 } = {}) {
   const ink = normalizeInk(value, true);
-  const totalHeight = ink.sections.reduce((sum, section) => sum + section.height * LOGICAL_WIDTH / section.width, 0);
-  if (!ink.sections.length || !Number.isFinite(totalHeight) || totalHeight <= 0) throw new Error('Handwriting is empty or unreadable.');
-  const baseWidth = LOGICAL_WIDTH;
-  const scale = Math.min(2, Math.sqrt(maxPixels / (baseWidth * totalHeight)), 4096 / baseWidth, 4096 / totalHeight);
-  const width = Math.max(1, Math.floor(baseWidth * scale));
-  const height = Math.max(1, Math.floor(totalHeight * scale));
-  if (width * height > maxPixels || height > 4096 || width < 600) throw new Error('Handwritten answer is too long to fit clearly in one image. Keep the original writing and split it into shorter sections.');
+  const { layout, left, top, right, bottom } = inkImageLayout(ink.sections);
+  if (right < left || bottom < top) throw new Error('No saved handwriting was found for this answer.');
+  const margin = 12;
+  const logicalWidth = right - left + 2 * margin;
+  const logicalHeight = bottom - top + 2 * margin;
+  const scale = Math.min(2, Math.sqrt(maxPixels / (logicalWidth * logicalHeight)), 4096 / logicalWidth, 4096 / logicalHeight);
+  if (!Number.isFinite(scale) || scale < 0.6) throw new Error('Handwritten answer is too long to fit clearly in one image. Keep the original writing and split it into shorter sections.');
+  const width = Math.floor(logicalWidth * scale);
+  const height = Math.floor(logicalHeight * scale);
+  const originX = left - margin;
+  const originY = top - margin;
 
   const source = document.createElement('canvas');
   source.width = width;
   source.height = height;
   const context = source.getContext('2d', { willReadFrequently: true });
   if (!context) throw new Error('Handwriting preview could not be rendered.');
-  let offset = 0;
-  for (const section of ink.sections) {
-    const sectionHeight = section.height * LOGICAL_WIDTH / section.width;
+  for (const { section, scale: sectionScale, offset } of layout) {
+    const y = (offset - originY) * scale;
+    const firstRow = Math.round(y);
+    const nextRow = Math.round((offset + section.height * sectionScale - originY) * scale);
+    if (firstRow >= height || nextRow <= 0 || nextRow <= firstRow) continue;
     context.save();
-    context.setTransform(scale * LOGICAL_WIDTH / section.width, 0, 0, scale * LOGICAL_WIDTH / section.width, 0, offset);
+    // Each editor section has its own canvases. Use disjoint rows here too, so
+    // pen caps and erasers at a section seam cannot alter another section.
+    context.beginPath();
+    context.rect(-originX * scale, firstRow, LOGICAL_WIDTH * scale, nextRow - firstRow);
+    context.clip();
+    const drawScale = sectionScale * scale;
+    context.setTransform(drawScale, 0, 0, drawScale, -originX * scale, y);
     const tile = { context, top: 0, bottom: section.height };
-    for (const stroke of section.strokes) drawStroke([tile], stroke.tool === 'eraser' ? stroke : { ...stroke, color: '#111827' }, 0, true);
+    for (const stroke of section.strokes) drawStroke([tile], stroke.tool === 'eraser' ? stroke : { ...stroke, color: '#111827' });
     context.restore();
-    offset += sectionHeight * scale;
   }
-  const pixels = context.getImageData(0, 0, width, height);
-  let left = width, top = height, right = -1, bottom = -1;
+  const { data } = context.getImageData(0, 0, width, height);
+  let minX = width, minY = height, maxX = -1, maxY = -1;
   for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
-    if (pixels.data[(y * width + x) * 4 + 3] === 0) continue;
-    if (x < left) left = x;
-    if (x > right) right = x;
-    if (y < top) top = y;
-    if (y > bottom) bottom = y;
+    if (data[(y * width + x) * 4 + 3] === 0) continue;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
   }
-  if (right < left || bottom < top) throw new Error('No saved handwriting was found for this answer.');
-  const margin = Math.max(12, Math.round(width / 100));
-  left = Math.max(0, left - margin); top = Math.max(0, top - margin);
-  right = Math.min(width - 1, right + margin); bottom = Math.min(height - 1, bottom + margin);
-  let outWidth = right - left + 1, outHeight = bottom - top + 1;
-  if (outWidth * outHeight > maxPixels) {
-    const fit = Math.sqrt(maxPixels / (outWidth * outHeight));
-    outWidth = Math.max(1, Math.floor(outWidth * fit));
-    outHeight = Math.max(1, Math.floor(outHeight * fit));
+  if (maxX < minX || maxY < minY) {
+    source.width = source.height = 1;
+    throw new Error('No saved handwriting was found for this answer.');
   }
+  const padding = Math.floor(margin * scale);
+  minX = Math.max(0, minX - padding); minY = Math.max(0, minY - padding);
+  maxX = Math.min(width - 1, maxX + padding); maxY = Math.min(height - 1, maxY + padding);
+  const outWidth = maxX - minX + 1;
+  const outHeight = maxY - minY + 1;
   const output = document.createElement('canvas');
   output.width = outWidth; output.height = outHeight;
   const out = output.getContext('2d');
   if (!out) throw new Error('Handwriting preview could not be rendered.');
   out.fillStyle = '#fff'; out.fillRect(0, 0, outWidth, outHeight);
-  out.drawImage(source, left, top, right - left + 1, bottom - top + 1, 0, 0, outWidth, outHeight);
-  let dataUrl;
-  for (const quality of [0.82, 0.68, 0.54, 0.4, 0.28]) {
-    dataUrl = output.toDataURL('image/jpeg', quality);
-    if (Math.floor((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75) <= maxBytes) break;
-    dataUrl = null;
-  }
+  out.drawImage(source, minX, minY, outWidth, outHeight, 0, 0, outWidth, outHeight);
   source.width = source.height = 1;
-  if (!dataUrl) throw new Error('Handwritten answer is too large to send. Keep the original writing and shorten the answer.');
-  return { dataUrl, width: outWidth, height: outHeight, format: 'image/jpeg' };
+  let result;
+  for (const quality of [0.82, 0.68, 0.54, 0.4, 0.28]) {
+    const dataUrl = output.toDataURL('image/jpeg', quality);
+    const encodedLength = dataUrl.length - dataUrl.indexOf(',') - 1;
+    const paddingBytes = dataUrl.endsWith('==') ? 2 : dataUrl.endsWith('=') ? 1 : 0;
+    if (dataUrl.startsWith('data:image/jpeg;base64,') && encodedLength * 0.75 - paddingBytes <= maxBytes) {
+      result = { dataUrl, width: outWidth, height: outHeight, format: 'image/jpeg' };
+      break;
+    }
+  }
+  output.width = output.height = 1;
+  if (!result) throw new Error('Handwritten answer is too large to send. Keep the original writing and shorten the answer.');
+  return result;
 }

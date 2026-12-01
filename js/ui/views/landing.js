@@ -1,7 +1,7 @@
 // The public front door (approved round 7 design): what the site has, how it works,
 // the subjects and boards it covers, and what is coming later.
 
-import { FEATURES, PHASES } from '../../config/phases.js';
+import { FEATURES, PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { focusSection, html, setHtml } from '../../core/dom.js';
 import { getSubjects } from '../../data/content-repository.js';
 import { doodle } from '../doodles.js';
@@ -19,7 +19,7 @@ export function roadmap() {
     ${PHASES.map(
       (phase) => html`<li class="phase ${phase.status === 'live' ? 'phase--live' : ''}">
         <span class="phase__num" aria-hidden="true">${phase.id}</span>
-        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
+        <div><p class="row row--tight"><strong>${phase.title}</strong>${phase.status === 'live' ? liveBadge() : phase.status === 'pilot' ? html`<span class="badge badge--live">School pilot</span>` : html`<span class="badge badge--soon">Coming soon</span>`}</p><p class="muted">${phase.summary}</p></div>
       </li>`,
     )}
   </ol>`;
@@ -75,8 +75,8 @@ export async function mount(element, context) {
   const boards = [...new Set(subjects.map((subject) => BOARD_NAMES[subject.board] || subject.board))].sort((a, b) => boardOrder.indexOf(a) - boardOrder.indexOf(b));
   const levelOrder = ['GCSE', 'A-Level', 'Level 3'];
   const levelSet = [...new Set(subjects.map((subject) => subject.level))].sort((a, b) => levelOrder.indexOf(a) - levelOrder.indexOf(b));
-  const soon = ['aiQuestionPool', 'predictedPapers', 'aiMarking'].filter((key) => !FEATURES[key]?.enabled);
-  const soonLabels = { aiQuestionPool: 'AI practice questions', predictedPapers: 'AI predicted papers', aiMarking: 'AI marking' };
+  const soon = ['aiQuestionPool', 'predictedPapers'].filter((key) => !FEATURES[key]?.enabled);
+  const soonLabels = { aiQuestionPool: 'AI practice questions', predictedPapers: 'AI predicted papers' };
 
   setHtml(
     element,
@@ -196,6 +196,12 @@ export async function mount(element, context) {
           ${stats.spec_points ? html`<div class="card tilt-4"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.spec_points)}</b><span>spec points</span></div>` : ''}
         </div>
         ${boardWaitlist({ source: 'home' })}
+      </section>
+
+      <section class="lp-section" aria-labelledby="ai-marking-title">
+        <h2 id="ai-marking-title">AI marking pilot</h2>
+        <p>Get suggested marks for typed answers or saved handwriting on supported questions. The pilot is available to verified Reach Free School accounts and approved developer accounts.</p>
+        <a class="btn" href="${links.aiMarking()}">About the pilot →</a>
       </section>
 
       ${soon.length
