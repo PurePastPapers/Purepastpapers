@@ -163,6 +163,38 @@ def grid_key_rows(doc,page,rows,labels,header):
     return result
 
 
+def unheaded_grid_key_rows(doc, page, rows, labels):
+    if not labels:
+        return {}
+    question_bands = defaultdict(list)
+    for row in rows:
+        if row.text.isdecimal() and canonical_label(row.text) in labels:
+            question_bands[round(center(row))].append(row)
+    result = {}
+    for band in question_bands.values():
+        band.sort(key=lambda row: row.box.x0)
+        xs = [(row.box.x0+row.box.x1)/2 for row in band]
+        if len(band) < 5:
+            continue
+        spacing = (xs[-1] - xs[0]) / (len(xs) - 1)
+        if spacing < 20 or any(abs(x - (xs[0] + i*spacing)) > 2 for i, x in enumerate(xs)):
+            continue
+        top = center(band[0])
+        for question, x in zip(band, xs):
+            matches = [row for row in rows if 13 < center(row) - top < 28
+                       and abs((row.box.x0+row.box.x1)/2 - x) < 3 and OPTION.fullmatch(row.text)
+                       and 'Bold' in row.font]
+            label = canonical_label(question.text)
+            if len(matches) != 1 or label in result:
+                return {}
+            answer = matches[0]
+            bounds = fitz.Rect(x-15, question.box.y0-3, x+15, answer.box.y1+3)
+            result[label] = {'regions': [source_region(doc, page.number, bounds)],
+                             'html': f'<p>Official answer: {answer.text}</p>',
+                             'marks': 1, 'answer_key': answer.text}
+    return result if result.keys() == labels.keys() else {}
+
+
 def html_cells(rows, header, mark_column, rows_left, rows_right):
     # Keep independent columns in reading order. The original image carries visual equations and diagrams.
     primary, notes, mark = [], [], []
@@ -213,6 +245,10 @@ def extract(path, units, *, aliases=None, alternative_rows=(), pinned_rows=None)
             if key_columns:
                 keys.update(answer_key_rows(doc,page,page_lines,labels,key_columns))
                 continue
+            if not headings and page.number == len(doc)-1 and not keys:
+                if grid_keys := unheaded_grid_key_rows(doc,page,page_lines,objective):
+                    keys.update(grid_keys)
+                    continue
             if not headings and (columns := unheaded_key_columns(page_lines,objective,width)):
                 keys.update(answer_key_rows(doc,page,page_lines,objective,columns))
                 continue

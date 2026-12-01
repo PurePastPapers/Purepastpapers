@@ -210,6 +210,11 @@ def build_one(config, paper, sources, *, review=None):
     if missing := [u['label'] for u in units if u['label'] not in schemes]:
         raise ValueError(f'No verifiable scheme row for {missing}')
     ids = {u['label']: f"{pid}_{asset_name(u['label'])}" + ('_W' if '(' not in u['label'] else '') for u in units}
+    # Keep saved answers linked when review corrects a printed part label.
+    for label, existing_id in review.get('existing_unit_ids', {}).items():
+        if label not in ids or not existing_id.startswith(pid + '_Q'):
+            raise ValueError(f'{pid}: invalid retained unit ID for {label}')
+        ids[label] = existing_id
     depends = dependencies(units, review.get('dependencies'))
     figures = earlier_figures(units, candidate['context'])
     spec = read_json(ROOT / 'data/specs' / f"{config['subject_id']}.json")

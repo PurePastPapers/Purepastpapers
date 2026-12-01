@@ -11,7 +11,8 @@ except ImportError:
     from science_layout import canonical_label, lines, source_region
 
 LABEL = re.compile(r'^\d{1,2}\s*\.\s*\d{1,2}$')
-PRINTED_MARK = re.compile(r'^(\d{1,2})(?:\s+max\b|\s*$)', re.I)
+PRINTED_MARK = re.compile(r'^(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})(?:\s+(?:max|marks?)\b|\s*$)', re.I)
+PRINTED_CAP = re.compile(r'^\d{1,2}\s+max\s+(\d{1,2})\s*$', re.I)
 
 # Each tuple gives the physical PDF page, the four printed table edges in PDF
 # points, and the upper-left position of the printed award. Some PDF text
@@ -77,7 +78,8 @@ def reviewed_rows(path, doc, labels, supplied=None):
         identifiers = [canonical_label(row.text) for row in rows
                        if row.box.x0 < rect.x0 + 44 and LABEL.fullmatch(row.text)]
         awards = [[int(match[1]) for row in rows if abs(row.box.x0 - mark_x) < 1.25
-                  and abs(row.box.y0 - mark_y) < 1.25 and (match := PRINTED_MARK.match(row.text))]
+                  and abs(row.box.y0 - mark_y) < 1.25
+                  and (match := PRINTED_CAP.fullmatch(row.text) or PRINTED_MARK.match(row.text))]
                   for mark_x, mark_y in mark_positions]
         if identifiers != [label] or any(len(cell) != 1 for cell in awards) or sum(map(sum, awards)) != labels[label]:
             raise ValueError(f'{label}: reviewed archived row differs, labels {identifiers}, awards {awards}')

@@ -97,7 +97,9 @@ def canonical_label(value):
 
 
 def source_region(doc, page, rect):
-    width, height = doc[page].rect.width, doc[page].rect.height
+    page_rect = doc[page].rect
+    width, height = page_rect.width, page_rect.height
+    rect = rect & page_rect
     return {'page': page+1, 'bbox': [round(value / (width if i % 2 == 0 else height), 6)
                                        for i, value in enumerate(rect)]}
 
