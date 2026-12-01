@@ -86,6 +86,7 @@ export function aiMarkingCandidate(question) {
   return (advanced || appliedBusiness(question))
     && question.source_type === 'real_past_paper'
     && question.provenance?.review_status === 'model_reviewed'
+    && !question.context?.required_stimulus_unavailable
     && Boolean(question.content?.question_image_url && question.content?.mark_scheme_image_url);
 }
 
