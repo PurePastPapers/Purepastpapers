@@ -14,6 +14,7 @@ import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
 import { installAssessmentAudioBounds } from './ui/assessment-resources.js';
 import { installModuleScopeHandlers } from './ui/module-scope.js';
+import { installSetTextHandlers } from './ui/set-text-scope.js';
 import { getBundle, getSubjects } from './data/content-repository.js';
 import { closeWelcome } from './ui/welcome.js';
 import { openPrivacyGate } from './ui/privacy-gate.js';
@@ -59,10 +60,10 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=ink-history-3') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=ai-handwriting-1') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ai-marking-test-1'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=ai-handwriting-1'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
   { path: '/hub', load: () => import('./ui/views/hub.js?v=hub-wrong-test-1'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
@@ -287,6 +288,10 @@ async function start() {
   installModuleScopeHandlers({
     getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
     getSpec: async (id) => (await getBundle(id)).spec,
+  });
+  installSetTextHandlers({
+    getSubject: async (id) => (await getSubjects()).find((subject) => subject.subject_id === id) || null,
+    getQuestions: async (id) => (await getBundle(id)).questions,
   });
   await api.init();
   shell.mountShell(document.getElementById('app'));

@@ -4,7 +4,6 @@ export const MAX_JPEG_BYTES = 1024 * 1024;
 export const MAX_BODY_BYTES = 4 * Math.ceil(MAX_JPEG_BYTES / 3) + 48000;
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const identifier = /^[!-~]{1,200}$/;
-export const requestKey = /^[0-9a-f]{64}$/;
 
 function decodeBase64(value: string) {
   return Uint8Array.from(atob(value), character => character.charCodeAt(0));

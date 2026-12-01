@@ -15,6 +15,7 @@ import { topicOrganisationControl } from '../topic-organisation.js';
 import { textbookMasteryByNode } from '../../engine/textbook-index.js';
 import { attemptInSubject, practicePool, questionAvailability, scopeBundle } from '../student.js';
 import { moduleScopeBanner } from '../module-scope.js';
+import { setTextBanner } from '../set-text-scope.js';
 import { saveSubjectSettings, scStyle, targetGrade, tintPage } from '../subject-colours.js';
 import { addSubject, editSubject } from '../enrol.js';
 import { isTiered, questionsForTier, savedTier, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
@@ -106,7 +107,7 @@ export async function mount(element, context) {
       <div class="stack stack--lg" style="${scStyle(subject)}">
         <div class="row row--tight subject-settings" data-settings></div>
         <div data-enrol-banner></div>
-        ${moduleScopeBanner(bundle)}
+        ${moduleScopeBanner(bundle)}${setTextBanner(bundle)}
         ${subject.board_note ? banner(subject.board_note, { type: 'warn' }) : ''}
         ${tierControl()}
         ${availability.state !== 'populated' ? questionAvailabilityNotice(bundle, availability.state) : ''}

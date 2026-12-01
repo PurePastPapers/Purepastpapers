@@ -2418,3 +2418,157 @@ input[type='checkbox']:not([role='switch']):disabled {
 .privacy-gate__points { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
 .privacy-gate__points li { margin-bottom: 6px; }
 .privacy-gate .modal__foot { flex-wrap: wrap; gap: 10px; }
+/* Set-text choice (Drama and English Literature, add/edit subject window) */
+.text-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.text-slot {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.text-slot .field__label {
+  margin-bottom: 6px;
+}
+.text-slot__group {
+  margin: 8px 0 6px;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.text-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 45%), 1fr));
+  gap: 12px;
+}
+.text-pick {
+  position: relative;
+  display: block;
+}
+.text-pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.text-pick__card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-height: 74px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.text-pick__spine {
+  flex: 0 0 12px;
+  background-color: var(--sc, var(--highlight));
+  border-right: 2px solid var(--ink);
+  background-image: repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--ink) 22%, transparent) 9px 10px);
+}
+.text-pick__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 34px 11px 12px;
+  min-width: 0;
+}
+.text-pick__body b {
+  font: 700 15px/1.25 var(--font);
+}
+.text-pick--text .text-pick__body small {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sc, var(--highlight)) 22%, var(--surface));
+  font-size: 12px;
+  color: var(--ink);
+}
+.text-pick--other .text-pick__body small {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.text-pick__tick {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.text-pick:hover .text-pick__card {
+  transform: translate(-1px, -2px) rotate(-0.4deg);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.text-pick input:checked + .text-pick__card {
+  background: var(--highlight);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-1px, -1px) rotate(-0.6deg);
+}
+.text-pick input:checked + .text-pick__card .text-pick__tick {
+  background: var(--ink);
+}
+.text-pick input:checked + .text-pick__card .text-pick__tick::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--surface);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.text-pick input:focus-visible + .text-pick__card {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 4px;
+}
+:root[data-theme='dark'] .text-pick input:checked + .text-pick__card {
+  color: #2a2723;
+}
+.text-picks--other {
+  margin-top: 12px;
+}
+.text-picks--other .text-pick__card {
+  min-height: 0;
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+}
+.text-picks--other .text-pick__body {
+  padding-left: 14px;
+}
+.text-slot__elsewhere {
+  margin-top: 8px;
+}
+.text-slot > .field__label {
+  font: 700 16px/1.3 var(--font);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.text-picks + .text-slot__group {
+  margin-top: 16px;
+}
+.text-pick--multi .text-pick__tick {
+  border-radius: 5px;
+}
+.text-pick.is-disabled .text-pick__card {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.text-slot__hint {
+  margin: 0 0 8px;
+}
