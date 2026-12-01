@@ -2275,11 +2275,14 @@ input[type='checkbox']:not([role='switch']):disabled {
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
-.runner .runner__grid[data-qlayout='beside'],
-.runner .runner__grid[data-qlayout='long'] {
-  /* the question column is as wide as the sized question, the answer box takes the rest */
-  grid-template-columns: minmax(0, max-content) minmax(360px, 1fr);
-  align-items: start;
+@media (min-width: 901px) {
+  .runner .runner__grid[data-qlayout='beside'],
+  .runner .runner__grid[data-qlayout='long'],
+  .qsplit[data-qlayout='beside'],
+  .qsplit[data-qlayout='long'] {
+    grid-template-columns: minmax(0, max-content) minmax(360px, 1fr);
+    align-items: start;
+  }
 }
 /* too long for one screen: the question and the answer box each scroll on their own,
    both exactly one screen tall, so neither runs off the page */
@@ -2303,10 +2306,6 @@ input[type='checkbox']:not([role='switch']):disabled {
 }
 .qsplit[data-qlayout='long'] .qsplit__answer {
   max-height: calc(var(--qfit-room) - 160px);
-}
-.qsplit[data-qlayout='beside'],
-.qsplit[data-qlayout='long'] {
-  grid-template-columns: minmax(0, max-content) minmax(360px, 1fr);
 }
 .runner .runner__grid[data-qlayout] .qview .qcontent img {
   width: auto;

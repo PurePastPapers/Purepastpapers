@@ -64,7 +64,8 @@ def build(config):
             'scheme_scope': 'part' if part else 'full_question',
             'scheme_question_number': reference,
             'content': {
-                'question_html': '', 'question_image_url': None,
+                'question_html': unit.get('question_html', ''),
+                'question_image_url': unit.get('question_image_url'),
                 'mark_scheme_html': '', 'mark_scheme_image_url': None,
             },
             'context': {'official_resources': resources, 'official_scheme_required': True},
@@ -80,6 +81,8 @@ def build(config):
                 'source_note': 'Official PDF sources; read the full labelled unit and its complete scheme, including any continuation pages.',
             },
         }
+        if unit.get('stem_image_url'):
+            q['context']['stem_image_url'] = unit['stem_image_url']
         if part:
             q.update(parent_question_id=f'{PID}_Q{number}', part_label=f'({part})')
         questions.append(q)
