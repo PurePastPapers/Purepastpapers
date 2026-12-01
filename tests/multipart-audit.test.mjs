@@ -142,6 +142,18 @@ test('pre-audit picker selections retain both parts of retired groups', () => {
   }
 });
 
+test('reviewed Physics context is supplied through one displayed crop', () => {
+  for (const [paperId, part] of [
+    ['EDX_8PH0_2019_JUNE_01', 'Q16_U04'],
+    ['EDX_9PH0_2019_JUNE_01', 'Q13_U05'],
+  ]) {
+    const { questionsById } = bank('physics', paperId);
+    const { context } = questionsById.get(`${paperId}_${part}`);
+    assert.match(context.stem_image_url, new RegExp(`${part}_context\\.webp$`));
+    assert.equal(context.shared_stem_html, undefined);
+  }
+});
+
 test('frozen multipart test records keep marking against the same verified schemes', async () => {
   for (const [id, review] of Object.entries(testSnapshotRevisions)) {
     const paperId = id.split(/_Q\d+_U\d+$/)[0];

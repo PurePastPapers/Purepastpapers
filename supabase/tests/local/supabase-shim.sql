@@ -8,12 +8,23 @@ do $$ begin
 end $$;
 
 create schema if not exists auth;
+-- pg_net and Vault are hosted Supabase extensions. The local QA stack never
+-- sends HTTP; this empty secret store exercises the no-secret trigger path.
+create schema if not exists vault;
+create table vault.decrypted_secrets (name text, decrypted_secret text);
+-- Production import staging predates the migrations in this repository. These
+-- empty stand-ins let the lockdown migration exercise its real RLS and grants.
+create table public._ppp_pol_map (local_placeholder boolean);
+create table public._ppp_pol_keyed (local_placeholder boolean);
+create table public._ppp_pol_stage (local_placeholder boolean);
 create table if not exists auth.users (
   instance_id uuid,
   id uuid primary key,
   aud text,
   role text,
   email text,
+  email_change text default '',
+  is_anonymous boolean not null default false,
   encrypted_password text,
   email_confirmed_at timestamptz,
   banned_until timestamptz,
@@ -40,8 +51,16 @@ create or replace function auth.uid() returns uuid language sql stable as $$
   )::uuid
 $$;
 
+create or replace function auth.role() returns text language sql stable as $$
+  select coalesce(
+    nullif(current_setting('request.jwt.claim.role', true), ''),
+    nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'
+  )
+$$;
+
 grant usage on schema public, auth to anon, authenticated, service_role;
 grant execute on function auth.uid() to anon, authenticated, service_role;
+grant execute on function auth.role() to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

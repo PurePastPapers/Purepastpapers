@@ -3,11 +3,11 @@ import { sourceImageChecksums } from '../data/source-images.js?v=20261127-pdf3';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
 import { printedQuestionNumber } from './paper-identity.js';
 import { testSnapshotRevisions } from './test-snapshot-revisions.js';
-import { sourceAuditSnapshotRevisions } from './source-audit-snapshot-revisions.js';
 
 const digest = (value) => toHex(sha256(JSON.stringify(value)));
 const sorted = (value) => Array.isArray(value) ? value.map(sorted) : value && typeof value === 'object'
   ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value;
+const isApprovedCrop = (pair, before, after) => Boolean(pair && pair[0] === before && pair[1] === after);
 
 export const displayedPartLabel = (groupNumber, label) => `Question ${groupNumber}${label ? ` ${label}` : ''}`;
 
@@ -121,7 +121,7 @@ export function createTestSnapshot({ bundle, ids, title, choices = [] }) {
   return freeze({ ...snapshot, id: `pdf_${digest(snapshot).slice(0, 32)}` });
 }
 
-export function resolveTestSnapshot(snapshot, bundle) {
+export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } = {}) {
   const { questionsById, papersById } = bundle;
   const resolved = new Map();
   const taken = new Set();
@@ -138,11 +138,13 @@ export function resolveTestSnapshot(snapshot, bundle) {
       const paper = papersById.get(question.paper_id);
       const current = contentFingerprint(question, paper);
       if (current === part.fingerprint) return { question, paper };
-      const review = testSnapshotRevisions[question.question_id] || sourceAuditSnapshotRevisions[question.question_id];
-      if (!review || review.before !== part.fingerprint || review.after !== current) return null;
+      const reviews = [testSnapshotRevisions[question.question_id], ...(sourceRevisions[question.question_id] || [])];
+      const review = reviews.find((entry) => entry && entry.before === part.fingerprint && entry.after === current);
+      if (!review) return null;
       return {
         question, paper, compatibleRevision: true,
         promptRevised: Boolean(review.promptRevised), compatibleCrops: review.compatibleCrops,
+        compatibleSchemeCrops: review.compatibleSchemeCrops,
       };
     };
     const item = match(original) || legacy.get(part.id)?.map(match).find(Boolean);
@@ -204,12 +206,11 @@ export async function verifyTestCrops(snapshot, questions, { checksums = sourceI
     const current = questions.get(part.id);
     if (!current) continue;
     const { prompt, scheme } = crops.get(part.id);
-    const [previousPrompt, revisedPrompt] = current.compatibleCrops || [];
-    const compatiblePrompt = current.compatibleCrops && previousPrompt === part.promptCrops && revisedPrompt === prompt;
     verified.set(part.id, {
       ...current,
-      promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt && !compatiblePrompt)),
-      schemeRevised: part.schemeCrops !== scheme,
+      promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt
+        && !isApprovedCrop(current.compatibleCrops, part.promptCrops, prompt))),
+      schemeRevised: part.schemeCrops !== scheme && !isApprovedCrop(current.compatibleSchemeCrops, part.schemeCrops, scheme),
     });
   }
   return verified;

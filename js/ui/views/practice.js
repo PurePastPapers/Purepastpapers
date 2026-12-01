@@ -2166,16 +2166,16 @@ export async function mount(element, context) {
     $('[data-output]', element)?.scrollIntoView({ block: 'start' });
   });
   on(element, 'click', '[data-minutes]', (event, button) => change(() => (state.minutes = Number(button.dataset.minutes))));
-  on(
-    element,
-    'input',
-    '[data-minutes-input]',
-    debounce((event, input) => {
-      if (minutesInputValid()) change(() => (state.minutes = Math.round(Number(input.value))), { keepControls: true });
-    }, 350),
-  );
-  // Checked straight away (not debounced), so Start and Export can refuse a length outside 5 to 240.
-  on(element, 'input', '[data-minutes-input]', () => minutesInputValid());
+  const updateCustomLength = debounce(() => {
+    const input = $('[data-minutes-input]', element);
+    if (!element.isConnected || !input || !minutesInputValid()) return;
+    const minutes = Math.round(Number(input.value));
+    if (minutes !== state.minutes) change(() => { state.minutes = minutes; }, { keepControls: true });
+  }, 350);
+  on(element, 'input', '[data-minutes-input]', () => {
+    minutesInputValid();
+    updateCustomLength();
+  });
   on(element, 'click', '[data-difficulty]', (event, button) => change(() => (state.difficulty = button.dataset.difficulty)));
   on(element, 'click', '[data-source]', (event, button) => change(() => (state.source = button.dataset.source)));
   on(element, 'click', '[data-clear-group]', (event, button) => change(() => (state[button.dataset.clearGroup] = [])));
@@ -2679,7 +2679,11 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-export-test]', async (event, button) => {
     const built = button.dataset.exportTest === 'built';
-    if (built && !minutesInputValid()) return refuseLength();
+    if (built) {
+      if (!minutesInputValid()) return refuseLength();
+      updateCustomLength.flush();
+      button = $('[data-export-test="built"]', element);
+    }
     const ids = built ? currentTest?.question_ids : state.selected;
     if (!ids?.length) return;
     const title = built ? `Custom ${fmtMinutes(currentTest.time_limit_minutes)} test · ${subject.subject}` : `Question set · ${subject.subject}`;
@@ -2714,8 +2718,10 @@ export async function mount(element, context) {
 
   on(element, 'click', '[data-start-test]', async (event, button) => {
     if (!minutesInputValid()) return refuseLength();
+    updateCustomLength.flush();
     const test = currentTest;
     if (!test?.questions.length) return;
+    button = $('[data-start-test]', element);
     button.disabled = true;
     const minutes = test.time_limit_minutes;
     const paper = {

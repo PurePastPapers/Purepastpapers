@@ -83,7 +83,11 @@ export async function mount(element, context) {
   let verified = new Map();
   let recovery = '';
   try {
-    const resolved = resolveTestSnapshot(snapshot, await getBundle(snapshot.subjectId));
+    const [bundle, revisions] = await Promise.all([
+      getBundle(snapshot.subjectId),
+      import('../../engine/source-audit-snapshot-revisions.js').catch(() => null),
+    ]);
+    const resolved = resolveTestSnapshot(snapshot, bundle, { sourceRevisions: revisions?.sourceAuditSnapshotRevisions });
     verified = await verifyTestCrops(snapshot, resolved);
   } catch {
     recovery = 'The question bank could not be loaded. You can enter an overall score or reopen this test to try again.';

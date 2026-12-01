@@ -7,8 +7,8 @@ const data = (path) => JSON.parse(readFileSync(new URL('../data/' + path, import
 const index = data('reports/index.json');
 const publisherSummary = 'https://www.ocr.org.uk/Images/514637-examiner-comment-summary.pdf';
 
-function fixture(qualification, component) {
-  const paperId = `OCR_${qualification}_2017_JUNE_${component}`;
+function fixture(qualification, component, year = 2017) {
+  const paperId = `OCR_${qualification}_${year}_JUNE_${component}`;
   const entry = index.papers[paperId];
   const report = data(`reports/${entry.file}`);
   const pack = data(`packs/chem/${paperId}.json`);
@@ -56,4 +56,25 @@ test('OCR archive corrections use the booklet part and only mark verified omissi
   assert.equal(sectionsFor(paper1.unit('Q01_W'), paper1.report).scope, 'none');
   const [shared] = sectionsFor(paper1.unit('Q02_W'), paper1.report).matches;
   assert.deepEqual(shared.section.targets.map(target => target.q), ['2', '3', '5']);
+});
+
+
+test('OCR June 2016 AS archive preserves grouped MCQ feedback and source-verified part labels', () => {
+  const breadth = fixture('H032', '01', 2016);
+  const depth = fixture('H032', '02', 2016);
+  assert.equal(breadth.report.source_url, depth.report.source_url);
+  assert.deepEqual(breadth.report.general.pages, [4]);
+  assert.deepEqual(depth.report.general.pages, [8]);
+  const grouped = sectionsFor(breadth.unit('Q03_W'), breadth.report).matches;
+  assert.equal(grouped.length, 2);
+  assert.equal(grouped[0].section.targets.length, 6);
+  assert.equal(grouped[1].section.targets.length, 1);
+  assert.deepEqual(sectionsFor(breadth.unit('Q22_d'), breadth.report).matches[0].section.pages, [5, 6]);
+  for (const [id, heading, page] of [['Q01_b_i', 'Question 1(b)(i)', 8], ['Q03_a_i', 'Question 3(a)(i)', 9]]) {
+    const { matches } = sectionsFor(depth.unit(id), depth.report);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].relation, 'own');
+    assert.equal(matches[0].section.heading, heading);
+    assert.deepEqual(matches[0].section.pages, [page]);
+  }
 });

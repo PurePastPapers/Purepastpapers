@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Apply reviewed, separately scored OCR PE parts over the existing numbered records."""
+"""Apply reviewed OCR PE part splits, then run inline_part_schemes.py.
+
+The overlay retains the published numbered records for saved sessions.
+"""
 import argparse
 from copy import deepcopy
 from hashlib import sha256
@@ -209,7 +212,8 @@ def split(question, review, qp, ms, assets):
         scheme = q['provenance']
         if not 1 <= scheme_page <= len(ms):
             raise ValueError(f'{parent} ({label}): mark scheme page out of range')
-        for key in ['inline_source_regions', 'scheme_pdf_pages_1_based']:
+        for key in ['inline_source_regions', 'scheme_pdf_pages_1_based',
+                    'inline_scheme_source_page', 'inline_scheme_source_pages']:
             scheme.pop(key, None)
         scheme.update(
             question_source_url=source_url,
@@ -225,12 +229,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--question-papers', required=True, type=Path)
     parser.add_argument('--schemes', required=True, type=Path)
+    parser.add_argument('--original-packs', default=ROOT / 'data/packs/jpe', type=Path)
     args = parser.parse_args()
     reviews = json.loads(REVIEW.read_text())
     paper_ids = sorted({id.rsplit('_Q', 1)[0] for id in reviews})
+    overlay_path = ROOT / 'data/packs/jpe-scored-parts.json'
     output = {'pack_id': 'ocr_j587_scored_parts', 'papers': [], 'questions': []}
     for pid in paper_ids:
-        pack = json.loads((ROOT / f'data/packs/jpe/{pid}.json').read_text())
+        pack = json.loads((args.original_packs / f'{pid}.json').read_text())
         paper = pack['papers'][0]
         manifest_path = ROOT / f'data/jpe-assets/{pid}.json'
         manifest = json.loads(manifest_path.read_text())
@@ -247,7 +253,7 @@ def main():
                         output['questions'].extend(new_records)
         output['papers'].append({'paper_id': pid, 'subject_id': paper['subject_id'], 'question_ids': paper['question_ids']})
         emit(manifest_path, manifest, compact=True)
-    emit(ROOT / 'data/packs/jpe-scored-parts.json', output, compact=True)
+    emit(overlay_path, output, compact=True)
     print(f'{len(paper_ids)} papers, {len(reviews)} numbered records, {len(output["questions"]) - len(reviews)} scored parts')
 
 

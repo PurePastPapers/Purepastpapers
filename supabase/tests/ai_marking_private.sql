@@ -134,19 +134,28 @@ begin
   assert not public.ai_marking_complete(pg_temp.school_id(),k,old_claim,'AES-GCM:stale',1,1,1,'marked');
   assert public.ai_marking_complete(pg_temp.school_id(),k,new_claim,null,0,0,100,'failure') is false;
   update ppp_ai_private.reservation set retry_after=now()-interval '1 second' where request_key=k;
-  assert public.ai_marking_reserve(pg_temp.school_id(),'fixture@reachfree.co.uk',pg_temp.session_id(),k)->>'status'='quota';
+  assert public.ai_marking_reserve(pg_temp.school_id(),'fixture@reachfree.co.uk',pg_temp.session_id(),k)->>'status'='unavailable';
 end $$;
 
--- Per-user request cap counts successful and retry claims before any further provider call.
+-- Requests beyond the former per-user daily cap remain available and metered.
 do $$
 declare n integer; k text; result jsonb;
 begin
-  for n in 1..6 loop
+  for n in 1..48 loop
     k:=lpad(to_hex(n),64,'0');
     result:=public.ai_marking_reserve(pg_temp.school_id(),'fixture@reachfree.co.uk',pg_temp.session_id(),k);
-    if n<=2 then assert result->>'status'='ready'; end if;
-    if n>=3 then assert result->>'status'='quota'; end if;
+    assert result->>'status'='ready';
   end loop;
+  assert (select claims=51 from ppp_ai_private.daily_usage where user_id=pg_temp.school_id());
+end $$;
+
+-- The former shared daily cap also does not block an eligible user, and the
+-- global counter still records the claim.
+update ppp_ai_private.daily_global_usage set claims=100 where usage_day=(now() at time zone 'UTC')::date;
+do $$ begin
+  assert public.ai_marking_reserve('00000000-0000-4000-8000-000000000032',
+    'fixture@outside.example','00000000-0000-4000-8000-000000000042',repeat('c',64))->>'status'='ready';
+  assert (select claims=101 from ppp_ai_private.daily_global_usage where usage_day=(now() at time zone 'UTC')::date);
 end $$;
 
 rollback;

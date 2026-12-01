@@ -54,7 +54,8 @@ async function asCaller(caller, statement) {
   const output = await psql(`begin;${prelude}${statement};commit;`);
   const lines = output.split('\n').filter(Boolean);
   // set_config emits one line; the statement's JSON result is the final line.
-  return lines.length ? JSON.parse(lines[lines.length - 1]) : null;
+  try { return lines.length ? JSON.parse(lines[lines.length - 1]) : null; }
+  catch (error) { throw new Error(`Local SQL returned invalid JSON: ${JSON.stringify(output)} (${error.message})`); }
 }
 
 async function userRow(where) {
@@ -164,13 +165,13 @@ async function rpc(caller, name, args) {
   const json = `${literal(JSON.stringify(args || {}))}::jsonb`;
   const parameters = supplied.map((key) => {
     const type = overload.types[overload.args.indexOf(key)];
-    const value = type === 'jsonb' || type === 'json' ? `(${json}->${literal(key)})::${type}`
+    const value = type === 'jsonb' || type === 'json' ? `nullif(${json}->${literal(key)},'null'::jsonb)::${type}`
       : type.endsWith('[]') ? `(select array_agg(x) from jsonb_array_elements_text(nullif(${json}->${literal(key)},'null'::jsonb)) x)::${type}`
       : `(${json}->>${literal(key)})::${type}`;
     return `${key} => ${value}`;
   }).join(',');
   const call = `public.${name}(${parameters})`;
-  return asCaller(caller, overload.set ? `select coalesce(jsonb_agg(r),'[]') from ${call} r` : `select to_jsonb(${call})`);
+  return asCaller(caller, overload.set ? `select coalesce(jsonb_agg(r),'[]') from ${call} r` : `select coalesce(to_jsonb(${call}),'null'::jsonb)`);
 }
 
 async function readBody(request) {

@@ -189,13 +189,13 @@ test('re-exports a verified printed tariff crop while preserving the pinned OCR 
   const pinned = await pinTestCrops(current, resolveTestSnapshot(current, bundle), { checksums });
   const [group] = pinned.groups;
   const [part] = group.parts;
-  const review = sourceAuditSnapshotRevisions[id];
+  const [review] = sourceAuditSnapshotRevisions[id];
   assert.equal(part.promptCrops, review.compatibleCrops[1]);
   const original = {
     ...pinned,
     groups: [{ ...group, parts: [{ ...part, fingerprint: review.before, promptCrops: review.compatibleCrops[0] }] }],
   };
-  const resolved = resolveTestSnapshot(original, bundle);
+  const resolved = resolveTestSnapshot(original, bundle, { sourceRevisions: sourceAuditSnapshotRevisions });
   const verified = await verifyTestCrops(original, resolved, { checksums });
   assert.equal(verified.get(id).promptRevised, false);
   assert.equal(verified.get(id).schemeRevised, false);
@@ -204,6 +204,33 @@ test('re-exports a verified printed tariff crop while preserving the pinned OCR 
   const prompt = bundle.questionsById.get(id).content.question_image_url.split('/').at(-1);
   assets[prompt].sha256 = 'another source revision';
   assert.equal((await verifyTestCrops(original, resolved, { checksums })).get(id).promptRevised, true);
+});
+
+test('the verified Film scoring part resolves both previously published versions', () => {
+  const paperId = 'EDUQAS_A670QS_2019_JUNE_C1';
+  const id = `${paperId}_Q11`;
+  const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url)));
+  const pack = read(`packs/film/${paperId}`);
+  const paper = pack.papers[0];
+  const cataloguePaper = read(`papers/${paper.subject_id}`).find((entry) => entry.paper_id === paperId);
+  const bundle = {
+    subject: { subject_id: paper.subject_id },
+    questionsById: new Map(pack.questions.map((question) => [question.question_id, question])),
+    papersById: new Map([[paperId, { ...cataloguePaper, ...paper }]]),
+  };
+  const revision = sourceAuditSnapshotRevisions[id];
+  assert.equal(revision.length, 2);
+  const current = makeSnapshot(bundle, [id], []);
+  assert.equal(current.totalMarks, 40);
+  const [group] = current.groups;
+  const [part] = group.parts;
+  for (const { before } of revision) {
+    const original = { ...current, groups: [{ ...group, parts: [{ ...part, fingerprint: before }] }] };
+    const resolved = resolveTestSnapshot(original, bundle, { sourceRevisions: sourceAuditSnapshotRevisions });
+    assert.equal(resolved.get(id)?.question.question_id, id);
+    assert.match(resolved.get(id)?.question.content.mark_scheme_html, /indicative|assessment/i);
+    assert.equal(resolved.get(id)?.promptRevised, false);
+  }
 });
 
 test('real Edexcel 9MA0/01 June 2023 Q3(a)–(b) and standalone Q4(b) retain exact scoring parts', () => {
