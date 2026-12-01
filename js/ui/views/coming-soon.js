@@ -21,7 +21,22 @@ export async function mount(element, context) {
   const phase = phaseOf(key);
   context.setTitle(feature.title);
   const signedIn = api.isSignedIn();
-  const live = isEnabled(key); // a capability with no page of its own (AI marking) still lands here once live
+  if (key === 'aiMarking') {
+    setHtml(element, html`${pageHead({
+      crumbs: [{ label: 'Home', href: links.home() }, { label: 'AI marking' }],
+      title: 'AI marking',
+      badge: html`<span class="badge badge--live">School pilot</span>`,
+      sub: 'Available to verified Reach Free School accounts and approved developer accounts.',
+    })}
+    <section class="card ruled stack">
+      <h2 class="card__title">Get a suggested mark</h2>
+      <p>Open a supported question in Practice, type your answer or save your handwriting, then choose <strong>Mark with AI</strong>. For handwriting, check the image and choose <strong>Mark handwriting</strong>.</p>
+      <p>For a custom test or digital past paper, choose <strong>Finish and mark</strong> to review your answers. Check the feedback before saving the marks to your progress.</p>
+      <div class="row"><a class="btn btn--primary" href="${links.practice()}">Open Practice</a><a class="btn" href="${links.papers()}">Past papers</a></div>
+    </section>`);
+    return;
+  }
+  const live = isEnabled(key);
   const before = PHASES.find((entry) => entry.id === phase.id - 1);
 
   setHtml(
@@ -50,7 +65,7 @@ export async function mount(element, context) {
           <section class="card ruled tilt-3">
             <i class="tape tape--r" aria-hidden="true"></i>
             <h2 class="card__title">Available now</h2>
-            <p class="muted">${key === 'aiMarking' ? 'Mark your own answers against the mark scheme in Practice and Past papers.' : 'Official past papers and customisable practice are live.'}</p>
+            <p class="muted">Official past papers and customisable practice are live.</p>
             <div class="row" style="margin-top:16px">
               ${signedIn
                 ? html`<a class="btn btn--primary" href="${links.practice()}">Practice</a><a class="btn" href="${links.papers()}">Past papers</a>`
