@@ -86,3 +86,33 @@ test('Maths run-in groups and later subparts link to their source pages', () => 
   assert.deepEqual(matches(higher, '_Q15_U02')[0].pages, [8, 9]);
   assert.deepEqual(matches(higher, '_Q15_U03')[0].pages, [9]);
 });
+
+test('Combined Science compact labels and shared candidate scripts keep their original scope', () => {
+  const chemistry = openPaper('gcsechem', 'EDX_1SC0_2020_NOVEMBER_1CH');
+  assert.deepEqual(matches(chemistry, '_Q03_U03')[0].pages, [3]);
+  assert.deepEqual(matches(chemistry, '_Q03_U04')[0].pages, [4]);
+  assert.deepEqual(matches(chemistry, '_Q03_U05'), []);
+
+  const biology = openPaper('gcsebio', 'EDX_1SC0_2025_JUNE_2BF');
+  const [group] = matches(biology, '_Q04_U02');
+  assert.equal(group.source_heading, 'Question 4(a)i-aii');
+  assert.deepEqual(group.pages, [41, 42, 43, 44, 45, 46, 47]);
+  assert.deepEqual(group.figures.map(({ page }) => page), [42, 44, 46]);
+  assert.deepEqual(matches(biology, '_Q04_U03'), []);
+});
+
+test('Combined Science prose introductions do not broaden candidate script scope', () => {
+  const paper = openPaper('gcsechem', 'EDX_1SC0_2025_JUNE_1CF');
+  const [condenser] = matches(paper, '_Q02_U03');
+  assert.deepEqual(condenser.pages, [18, 19, 20]);
+  assert.deepEqual(condenser.figures.map(({ page }) => page), [18, 19]);
+  assert.deepEqual(matches(paper, '_Q02_U04')[0].pages, [21, 22, 23, 24]);
+
+  assert.deepEqual(matches(paper, '_Q04_U01'), []);
+  const [electrolysis] = matches(paper, '_Q04_U02');
+  assert.deepEqual(electrolysis.pages, [45, 46, 47]);
+  assert.deepEqual(electrolysis.figures.map(({ page }) => page), [45, 46]);
+  assert.ok(paper.report.verified_undiscussed_question_ids.includes(
+    'EDX_1SC0_2025_JUNE_1CF_Q04_U01',
+  ));
+});

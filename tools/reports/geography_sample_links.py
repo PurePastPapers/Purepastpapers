@@ -50,6 +50,21 @@ def prompt(text, heading, marks):
     return ' '.join(result[1].split())
 
 
+def read_question_booklet(pdf_dir, qualification, component):
+    paper_id = f'AQA_{qualification}_SAMPLE_{component}'
+    pack = json.loads((ROOT / f'data/packs/geography/{paper_id}.json').read_text())
+    digest = pack['questions'][0]['provenance']['question_source_sha256']
+    official = pdf_pages(pdf_dir / f'{qualification}-{component}.pdf', digest)
+    parts = {f'{int(question)}.{part}' for question, part in
+             re.findall(r'^ *0\s*(\d)\s*\.\s*(\d+)\b', '\n'.join(official), re.M)}
+    active_parts = {part for unit in pack['questions'] for part in unit['provenance']['original_parts']}
+    if not active_parts <= parts:
+        raise ValueError(f'{paper_id}: active parts missing in the official question booklet')
+    evidence = {'question_source_url': pack['papers'][0]['full_paper_pdf_url'],
+                'question_source_sha256': digest, 'active_scored_units': len(pack['questions'])}
+    return paper_id, pack, official, evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pdf-dir', type=Path, required=True)
@@ -59,13 +74,21 @@ def main():
     evidence = json.loads(evidence_path.read_text())
     evidence['checked_at'] = args.date
     reports = {}
+    paper_id, _, _, question_evidence = read_question_booklet(args.pdf_dir, '7036', '01')
+    evidence['papers'][paper_id].update(question_evidence)
     for (qualification, component), (filename, digest, links) in COMPONENTS.items():
-        paper_id = f'AQA_{qualification}_SAMPLE_{component}'
-        pack = json.loads((ROOT / f'data/packs/geography/{paper_id}.json').read_text())
-        official = pdf_pages(args.pdf_dir / f'{qualification}-{component}.pdf',
-                             pack['questions'][0]['provenance']['question_source_sha256'])
+        paper_id, pack, official, question_evidence = read_question_booklet(
+            args.pdf_dir, qualification, component)
         source = pdf_pages(args.pdf_dir / filename, digest)
+        if component == '01':
+            printed_headings = {f'{int(question)}.{part}' for question, part in
+                                re.findall(r'^\s*0\s*(\d)\s*\.\s*(\d+)\b', '\n'.join(source), re.M)}
+        else:
+            printed_headings = set(re.findall(r'^Question (\d+\.\d+)\s*$', '\n'.join(source), re.M))
+        if printed_headings != {exemplar_part for _, exemplar_part, *_ in links}:
+            raise ValueError(f'{paper_id}: mappings do not account for every printed specimen commentary heading')
         sections = []
+        matched_ids = set()
         for part, exemplar_part, marks, prompt_page, pages in links:
             unit, = (unit for unit in pack['questions'] if unit['provenance']['original_parts'] == [part])
             if unit['marks'] != marks:
@@ -79,22 +102,31 @@ def main():
             from_original = prompt('\n'.join(official), part_label(part), marks)
             if from_exemplar != from_original:
                 raise ValueError(f'{paper_id} {part}: exemplar prompt differs from the active question')
+            matched_ids.add(unit['question_id'])
             question = part.split('.')[0]
             sections.append({'id': f's{len(sections) + 1}', 'heading': f'Question 0{part}',
                              'targets': [{'q': question, 'part': f'0{part}'}], 'pages': pages, 'paras': []})
+        undiscussed = [unit['question_id'] for unit in pack['questions']
+                       if unit['question_id'] not in matched_ids]
         common = {'source_url': BASE_URL + filename, 'source_sha256': digest,
                   'source_pages': len(source), 'source_kind': 'sample_commentary'}
         reports[paper_id] = {'format': 'examiner-report-text-v1', 'paper_id': paper_id,
                              'subject_id': pack['papers'][0]['subject_id'], **common,
                              'extracted_on': args.date, 'review_status': 'model_reviewed',
-                             'coverage_status': 'page_only', 'sections': sections}
+                             'coverage_status': 'page_only', 'sections': sections,
+                             'verified_undiscussed_question_ids': undiscussed}
         reason = ('AQA’s marked specimen responses. The prompts and marks match the active specimen, '
                   'and the linked pages contain examiner annotations or commentary.')
         if qualification == '7036':
             reason += ' The commentary transcribes “extent” as “extend” in Question 03.4.'
         if component == '01':
             reason += ' The resource labels this question 05.8 and the active specimen prints 05.5.'
-        evidence['papers'][paper_id] = {'status': 'verified_published', **common, 'reason': reason}
+        evidence['papers'][paper_id] = {
+            'status': 'verified_published', **common, **question_evidence, 'reason': reason,
+            'commentary_scope_review': 'Compared the official question booklet with every question heading '
+                                       'in the published commentary booklet.',
+            'verified_undiscussed_question_ids': undiscussed,
+        }
     for paper_id, report in reports.items():
         path = ROOT / f'data/reports/geography/{paper_id}.json'
         path.write_text(json.dumps(report, indent=2) + '\n')

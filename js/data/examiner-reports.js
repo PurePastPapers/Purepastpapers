@@ -189,9 +189,10 @@ function sourceLine(report, paper, section) {
   const board = paper.board === 'Edexcel' ? 'Pearson Edexcel' : paper.board;
   const label = report?.source_kind === 'qualification_summary' ? 'qualification-wide examiner summary' : reportLabel(paper, report).toLowerCase();
   const who = [board, label].filter(Boolean).join(' ');
+  const fullLabel = reportLabel(paper, report) === 'Sample-answer commentary' ? 'Open the full commentary' : 'Open the full report';
   const reproduced = report && !['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
   return html`<p class="erpanel__src small muted">From the official ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
-    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : 'Open the full report'} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
+    ${link ? html`<a href="${link}" target="_blank" rel="noopener">${page ? `Open page ${page}` : fullLabel} ${icon('external', { size: 12 })}</a>` : ''}</p>`;
 }
 
 function noComment(report, paper, units) {
@@ -201,10 +202,12 @@ function noComment(report, paper, units) {
   const general = report.general?.paras?.length ? html`<details class="er-general"><summary>The examiners’ general comments on this paper</summary>${paragraphs(report.general.paras)}</details>`
     : overviewUrl ? html`<p class="small"><a href="${overviewUrl}" target="_blank" rel="noopener">General feedback on this paper · Page ${overviewPage}</a></p>` : '';
   const paperOnly = ['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
+  const omission = report.source_kind === 'sample_commentary' ? 'The published sample-answer commentary does not cover this question.'
+    : 'The examiners didn’t comment on this question in their report.';
   const message = report.source_kind === 'qualification_summary' ? 'The board published a summary for the whole qualification.'
     : report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
     : report.coverage_status === 'pdf_only' ? 'The report is available as a full PDF.'
-    : units.every((unit) => reportScopeReviewedFor(unit, report)) ? 'The examiners didn’t comment on this question in their report.'
+    : units.every((unit) => reportScopeReviewedFor(unit, report)) ? omission
     : 'Open the official PDF for any further feedback on this question.';
   return html`<p>${message}</p>${general}${sourceLine(report, paper, paperOnly ? null : report.general)}`;
 }

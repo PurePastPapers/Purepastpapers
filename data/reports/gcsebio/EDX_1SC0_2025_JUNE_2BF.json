@@ -4,7 +4,7 @@
  "paper_id": "EDX_1SC0_2025_JUNE_2BF",
  "subject_id": "EDX_GCSE_COMBSCI_1SC0",
  "extracted_on": "2026-12-01",
- "review_status": "unreviewed",
+ "review_status": "model_reviewed",
  "source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Exam-materials/1sc0-2bf-pef-20250821.pdf",
  "source_sha256": "5db35066be63c522b366b351ed168045659bab5f2a8e2cf0a5b08763eaaafa57",
  "source_pages": 98,
@@ -228,21 +228,42 @@
   },
   {
    "id": "s14",
-   "heading": "Question 4(a)(i)",
+   "heading": "Questions 4(a)(i) and 4(a)(ii)",
    "targets": [
     {
      "q": "4",
      "part": "(a)(i)"
+    },
+    {
+     "q": "4",
+     "part": "(a)(ii)"
     }
    ],
    "pages": [
     41,
+    42,
     43,
+    44,
     45,
+    46,
     47
    ],
    "paras": [],
-   "figures": []
+   "figures": [
+    {
+     "kind": "candidate_response",
+     "page": 42
+    },
+    {
+     "kind": "candidate_response",
+     "page": 44
+    },
+    {
+     "kind": "candidate_response",
+     "page": 46
+    }
+   ],
+   "source_heading": "Question 4(a)i-aii"
   },
   {
    "id": "s15",
@@ -555,5 +576,11 @@
    96
   ],
   "paras": []
- }
+ },
+ "verified_undiscussed_question_ids": [
+  "EDX_1SC0_2025_JUNE_2BF_Q02_U03",
+  "EDX_1SC0_2025_JUNE_2BF_Q03_U06",
+  "EDX_1SC0_2025_JUNE_2BF_Q04_U03",
+  "EDX_1SC0_2025_JUNE_2BF_Q06_U04"
+ ]
 }

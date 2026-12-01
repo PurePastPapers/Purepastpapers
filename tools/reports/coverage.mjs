@@ -204,7 +204,7 @@ async function buildCoverage(root, filter, extraEvidence) {
   try {
     const fromCheckout = (path) => import(pathToFileURL(resolve(root, path)).href);
     const [
-      { getSubjects, getPackIndex, getBundle }, { practicePool, practiceModes, scopeBundle },
+      { getSubjects, getPackIndex, getBundle, invalidateContent }, { practicePool, practiceModes, scopeBundle },
       { testPool, testEntries }, { qualificationCode, eligibleQualificationCodes, levelOf }, { questionTier },
       { loadReport, loadReportIndex, reportSourceUrl }, { sectionsFor }, { links },
     ] = await Promise.all([
@@ -367,6 +367,8 @@ async function buildCoverage(root, filter, extraEvidence) {
         : bank.practice.papers ? 'practice'
           : bank.samples.scored_units ? 'samples_only'
             : bank.samples.papers || bank.catalogue.papers ? 'catalogue_only' : 'empty';
+      // The audit visits every bank once. Release its parsed papers before loading the next.
+      invalidateContent();
     }
     if (filter && !Object.keys(subjects).length) throw new Error(`No subject or pack folder matches ${filter}`);
     if (!filter) {
@@ -476,6 +478,15 @@ function printMarkdown(audit, baseline) {
     '',
     ...markdownBanks(audit, baseline, reportColumns, rowView),
     '',
+    '## Broader inline feedback on administered papers',
+    '',
+    'Each unit counts once at its strongest inline scope. Whole question includes feedback on split cards. Paper overview is the broadest scope.',
+    '',
+    ...markdownBanks(audit, baseline, {
+      shared_inline: 'Shared', parent_inline: 'Parent part', question_inline: 'Whole question',
+      section_inline: 'Section', paper_inline: 'Paper overview',
+    }, ({ practice }) => practice.coverage, (row) => row && broaderKinds.some((key) => row[key] > 0)),
+    '',
     '## Publisher availability for administered Practice papers',
     '',
     'Units without scoped commentary counts units from reports marked complete, including units whose panel offers a general overview. A publisher notice confirms that a report was unpublished. An unsuccessful source search leaves publication unconfirmed.',
@@ -491,12 +502,13 @@ function printMarkdown(audit, baseline) {
     ...markdownBanks(audit, baseline, {
       papers: 'Sample papers', scored_units: 'Sample units', ...availabilityColumns,
       exact_inline: 'Exact inline', broader_inline: 'Broader inline', targeted_page: 'Page link',
+      full_pdf: 'Full PDF', unmentioned: 'Undiscussed without overview',
     }, ({ samples }) => ({
       ...samples.availability, papers: samples.papers, scored_units: samples.scored_units,
       no_question_comment: samples.no_question_comment,
       exact_inline: samples.coverage.exact_inline,
       broader_inline: broaderKinds.reduce((sum, key) => sum + samples.coverage[key], 0),
-      targeted_page: samples.coverage.targeted_page,
+      targeted_page: samples.coverage.targeted_page, full_pdf: samples.coverage.full_pdf, unmentioned: samples.coverage.unmentioned,
     }), (row) => row?.papers > 0),
   ];
   console.log(rows.join('\n'));

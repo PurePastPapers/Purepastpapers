@@ -106,9 +106,9 @@ async function checkTargetedPageLinks(browser) {
     await unmatched.getByRole('button', {name: 'Sample-answer commentary', exact: true}).click();
     const fallback = unmatched.locator('.erpanel');
     assert.equal(await fallback.getByRole('link', {name: 'General feedback on this paper · Page 2'}).getAttribute('href'), `${PDF}#page=2`);
-    assert.equal(await fallback.getByRole('link', {name: 'Open the full report'}).getAttribute('href'), PDF);
+    assert.equal(await fallback.getByRole('link', {name: 'Open the full commentary'}).getAttribute('href'), PDF);
     assert.equal(await fallback.locator('.er-sec').count(), 0);
-    assert.match(await fallback.innerText(), /didn’t comment on this question/);
+    assert.match(await fallback.innerText(), /sample-answer commentary does not cover this question/);
     assert.equal(requests(), 1, 'both cards reuse the same paper data');
   } finally {
     await page.close();
