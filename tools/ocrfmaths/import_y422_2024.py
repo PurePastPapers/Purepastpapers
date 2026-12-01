@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -66,6 +66,9 @@ for u in units:
     u['context_regions']=kept
 tags={('1','(a)'):['SR2','SR3'],('1','(b)'):['SR4','SR5'],('2','(a)'):['SR14'],('2','(b)(i)'):['SR13'],('2','(b)(ii)'):['SR13'],('2','(c)'):['SR15'],('3','(a)'):['SR28'],('3','(b)'):['SR28'],('3','(c)'):['SR29'],('3','(d)'):['SR29'],('4','(a)'):['SR21'],('4','(b)'):['SR20'],('4','(c)'):['SR23'],('5','(a)'):['SI6'],('5','(b)'):['SI13'],('5','(c)(i)'):['SI4'],('5','(c)(ii)'):['SI4'],('5','(d)'):['SI9','SI13'],('6','(a)'):['Sb10'],('6','(b)'):['Sx3'],('6','(c)'):['Sb9'],('7','(a)'):['SI1','SI2'],('7','(b)'):['SR31'],('7','(c)'):['SR31'],('7','(d)'):['SH6'],('7','(e)'):['SH5'],('8','(a)'):['Sb3'],('8','(b)'):['Sb11'],('8','(c)'):['Sb12'],('8','(d)'):['Sb12'],('8','(e)'):['Sb15'],('9','(a)'):['SH1'],('9','(b)'):['SH1'],('9','(c)'):['SH1','SH2'],('9','(d)'):['SH2'],('10','(a)'):['SR27'],('10','(b)'):['SR22','SR27'],('10','(c)'):['SZ2'],('10','(d)'):['SI6'],('11','(a)'):['SR8'],('11','(b)'):['SI3'],('11','(c)'):['SI6'],('12','(a)'):['SR24'],('12','(b)'):['SR26']}
 deps={('1','(b)'):['(a)'],('4','(b)'):['(a)'],('4','(c)'):['(a)'],('5','(c)(ii)'):['(c)(i)'],('5','(d)'):['(b)'],('6','(c)'):['(b)'],('7','(c)'):['(b)'],('8','(c)'):['(b)'],('8','(d)'):['(c)'],('8','(e)'):['(b)'],('9','(b)'):['(a)'],('9','(c)'):['(b)'],('9','(d)'):['(c)'],('10','(b)'):['(a)'],('10','(d)'):['(a)','(b)'],('11','(c)'):['(b)'],('12','(b)'):['(a)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'

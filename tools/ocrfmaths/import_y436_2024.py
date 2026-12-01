@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -71,6 +71,9 @@ for u in units:
     u['context_regions']=kept
 tags={('1','(a)(i)'):['TC1'],('1','(a)(ii)'):['TC4'],('1','(a)(iii)'):['TC4'],('1','(a)(iv)'):['TC4'],('1','(a)(v)'):['TC4'],('1','(a)(vi)'):['TC4'],('1','(a)(vii)'):['TC4'],('1','(b)(i)'):['TC2','TC4'],('1','(b)(ii)'):['TC2','TC4'],('2','(a)(i)'):['TT7'],('2','(a)(ii)'):['TT7'],('2','(b)(i)'):['TT1','TT7'],('2','(b)(ii)'):['TT1','TT7'],('2','(c)(i)'):['TT4'],('2','(c)(ii)'):['TT4'],('2','(c)(iii)'):['TT4'],('2','(c)(iv)'):['TT4'],('2','(c)(v)'):['TT4'],('2','(d)(i)'):['TT4'],('2','(d)(ii)'):['TT3'],('2','(d)(iii)'):['TT3','TT4'],('2','(d)(iv)'):['TT3','TT4'],('3','(a)(i)'):['Tc1'],('3','(a)(ii)'):['Tc6'],('3','(a)(iii)'):['Tc6'],('3','(b)(i)'):['Tc6'],('3','(b)(ii)'):['Tc6'],('3','(b)(iii)'):['Tc2'],('3','(c)(i)'):['Tc3','Tc7'],('3','(c)(ii)'):['Tc7'],('3','(c)(iii)'):['Tc8'],('3','(c)(iv)'):['Tc8'],('3','(d)(i)'):['Tc3','Tc7'],('3','(d)(ii)'):['Tc7'],('3','(d)(iii)'):['Tc7'],('3','(d)(iv)'):['Tc7']}
 deps={('1','(a)(ii)'):['(a)(i)'],('1','(a)(vi)'):['(a)(v)'],('1','(a)(vii)'):['(a)(vi)'],('1','(b)(ii)'):['(b)(i)'],('2','(a)(ii)'):['(a)(i)'],('2','(b)(ii)'):['(b)(i)'],('2','(c)(iii)'):['(b)(ii)'],('2','(c)(v)'):['(c)(iv)'],('2','(d)(iv)'):['(c)(iv)','(c)(v)','(d)(iii)'],('3','(a)(iii)'):['(a)(ii)'],('3','(b)(ii)'):['(b)(i)'],('3','(c)(ii)'):['(c)(i)'],('3','(c)(iii)'):['(a)(i)','(c)(ii)'],('3','(c)(iv)'):['(c)(ii)'],('3','(d)(i)'):['(c)(i)'],('3','(d)(ii)'):['(d)(i)'],('3','(d)(iii)'):['(d)(i)'],('3','(d)(iv)'):['(d)(i)','(d)(iii)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'

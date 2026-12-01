@@ -301,3 +301,132 @@ def scheme_tables(pdf, pages, known):
                 scheme[ref].append(region(index, left-1, start, right+1, bottom+1))
                 previous = ref
     return dict(scheme)
+
+
+def repair_prompt_geometry(units, pdf):
+    """Expand printed prompt crops to include characters crossing their edges.
+
+    Tall mathematical expressions extend outside the line containing a tariff
+    or part label. Expansion is limited to 26 points, the body of the page and
+    neighbouring scored units. Context crops may not absorb a scored part.
+    """
+    from copy import deepcopy
+
+    originals = {id(u): deepcopy(u['question_regions']) for u in units}
+
+    def fix(item, low, high):
+        page = pdf[item['page']-1]
+        box = item['bbox']
+        # OCR tables can extend a few points beyond the body-text margin.
+        box[0] = min(box[0], 27)
+        box[2] = max(box[2], page.rect.width-27)
+        start, end = box[1], box[3]
+        low, high = max(36, low, start-26), min(page.rect.height-35, high, end+26)
+        start, end = max(start, low), min(end, high)
+        words = [w for w in page.get_text('words') if box[0] < w[0] < box[2]]
+        top, bottom = start, end
+        # PDF word rectangles join vertically stacked glyphs in tall formulae.
+        for _ in range(8):
+            above = [w[1] for w in words if w[1] < top < w[3] and w[1] >= low]
+            below = [w[3] for w in words if w[1] < bottom < w[3] and w[3] <= high]
+            new_top = max(low, min(above, default=top)-1) if above else top
+            new_bottom = min(high, max(below, default=bottom)+1) if below else bottom
+            if new_top == top and new_bottom == bottom:
+                break
+            top, bottom = new_top, new_bottom
+        box[1], box[3] = top, bottom
+
+    # Parser bridges can consist solely of fragments of the adjacent
+    # formulae. They are not standalone stimulus and must not pin a part edge.
+    for unit in units:
+        keep = []
+        for r in unit['context_regions']:
+            pg = pdf[r['page']-1]
+            left, lo, right, hi = r['bbox']
+            complete = any(left < w[0] < right and lo <= w[1] and w[3] <= hi
+                           for w in pg.get_text('words'))
+            if hi-lo < 26 and not complete:
+                continue
+            keep.append(r)
+        unit['context_regions'] = keep
+
+    # Work in page order so the preceding corrected part is a hard boundary.
+    by_page = defaultdict(list)
+    for unit in units:
+        for r in unit['question_regions']:
+            by_page[r['page']].append((unit, r))
+    for page_number, regions in by_page.items():
+        regions.sort(key=lambda pair: pair[1]['bbox'][1])
+        previous_end = 36
+        page = pdf[page_number-1]
+        for index, (unit, r) in enumerate(regions):
+            upper = page.rect.height-35
+            if index+1 < len(regions):
+                next_unit, following = regions[index+1]
+                next_start = following['bbox'][1]
+                # The parser leaves padding before the next label. Use the
+                # printed label as the boundary, so a tall fraction can extend
+                # into that blank padding without exposing the next part.
+                labels = [w[1] for w in page.get_text('words')
+                          if 30 < w[0] < 145 and next_start <= w[1] < next_start+25
+                          and (LABEL.fullmatch(w[4]) or w[4] == next_unit['question'])]
+                upper = min(labels, default=next_start)-0.5
+            lower = previous_end
+            for context in unit['context_regions']:
+                if context['page'] != page_number:
+                    continue
+                c0, c1 = context['bbox'][1], context['bbox'][3]
+                if c0 < r['bbox'][1]-10 and c1 <= r['bbox'][1]+1:
+                    lower = max(lower, c1)
+                elif c0 < r['bbox'][1] < c1:
+                    lower = max(lower, r['bbox'][1])
+            fix(r, lower, upper)
+            previous_end = r['bbox'][3]
+
+    scored = [s for unit in units for s in unit['question_regions']]
+    for unit in units:
+        revised = []
+        for r in unit['context_regions']:
+            lo, hi = r['bbox'][1], r['bbox'][3]
+            same_page = [s for s in scored if s['page'] == r['page']]
+            for s in same_page:
+                if s['bbox'][1] <= lo < s['bbox'][3] < hi:
+                    lo = s['bbox'][3]
+            r['bbox'][1] = lo
+            lower = max((s['bbox'][3] for s in same_page if s['bbox'][3] <= lo), default=36)
+            upper = min((s['bbox'][1] for s in same_page if s['bbox'][1] >= hi), default=pdf[r['page']-1].rect.height-35)
+            # If an expanded scored part overlaps a context edge, clip context.
+            original_own = originals[id(unit)]
+            for s in same_page:
+                intentional = any(o['page'] == r['page'] and lo < o['bbox'][1] < hi for o in original_own)
+                if intentional:
+                    upper = min(upper, hi)
+                elif lo < s['bbox'][1] < hi and s['bbox'][3] >= hi:
+                    hi = s['bbox'][1]
+            clipped = hi < r['bbox'][3]
+            r['bbox'][3] = hi
+            if clipped:
+                upper = min(upper, hi)
+            if hi > lo+3:
+                fix(r, lower, upper)
+                # Remove any scored region that the original bridge or edge
+                # expansion overlapped. Preserve the deliberately overlapping
+                # stem only when its own original prompt starts inside it.
+                intentional_own = any(o['page'] == r['page'] and r['bbox'][1] < o['bbox'][1] < r['bbox'][3]
+                                      for o in original_own)
+                segments = [(r['bbox'][1], r['bbox'][3])]
+                for s in same_page:
+                    if intentional_own and any(s is own for own in unit['question_regions']):
+                        continue
+                    a, b = s['bbox'][1], s['bbox'][3]
+                    segments = [(lo2, hi2) for lo, hi in segments
+                                for lo2, hi2 in ((lo, min(hi, a)), (max(lo, b), hi)) if hi2 > lo2+3]
+                for lo2, hi2 in segments:
+                    fragment = {'page': r['page'], 'bbox': [r['bbox'][0], lo2, r['bbox'][2], hi2]}
+                    if hi2-lo2 < 26:
+                        pg = pdf[r['page']-1]
+                        if not any(fragment['bbox'][0] < w[0] < fragment['bbox'][2] and lo2 <= w[1] and w[3] <= hi2
+                                   for w in pg.get_text('words')):
+                            continue
+                    revised.append(fragment)
+        unit['context_regions'] = revised

@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -53,6 +53,10 @@ def common(regions):
     return out
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
+# Q5(a) contains three-column vectors extending above and below its baseline.
+# Keep the full vector symbols with the question and remove the redundant sliver.
+byq['5'][0]['question_regions']=[region(2,555,615)]
+byq['5'][1]['context_regions']=[]
 # The OCR scheme misprints the second Q17(a) anchor with a leading backtick.
 # Split both source rows at the verified printed boundary.
 for u in byq['17']:
@@ -72,6 +76,9 @@ for u in units:
 
 tags={('1',''):['Ps2'],('2','(a)(i)'):['Pj4'],('2','(a)(ii)'):['Pj4'],('2','(b)'):['Pj7'],('3',''):['Pa1'],('4',''):['Pc2'],('5','(a)'):['Pv7'],('5','(b)'):['Pv8'],('6','(a)'):['Pj11'],('6','(b)'):['Pj11'],('7','(a)'):['Pc1'],('7','(b)'):['Pc1'],('8','(a)'):['Pm4'],('8','(b)(i)'):['Pm7'],('8','(b)(ii)'):['Pm8'],('8','(c)'):['Pp5'],('8','(d)'):['Pm5'],('9','(a)'):['PP2'],('9','(b)'):['PP3'],('10','(a)'):['Ps5'],('10','(b)'):['Ps5'],('10','(c)'):['Ps4'],('11','(a)'):['Pv17'],('11','(b)'):['Pv9'],('11','(c)'):['Pv14'],('11','(d)'):['Pv15'],('11','(e)'):['Pv17'],('12','(a)(i)'):['Pa3','Pa7'],('12','(a)(ii)'):['Pa3'],('12','(b)'):['Pa5'],('13','(a)(i)'):['Pj14','Pj18'],('13','(a)(ii)'):['Pj14','Pj18'],('13','(b)(i)'):['Pj14'],('13','(b)(ii)'):['Pj14'],('14','(a)'):['Pc13','Pc14'],('14','(b)'):['Pc13'],('15','(a)'):['Pv4','Pv5'],('15','(b)'):['Pv5'],('16',''):['Pc4','Pc6'],('17','(a)(i)'):['Pp19'],('17','(a)(ii)'):['Pp19','Pp20'],('17','(b)'):['Pc9','Pc10'],('17','(c)(i)'):['Pp22'],('17','(c)(ii)'):['Pc10'],('17','(d)'):['Pp22']}
 deps={('5','(b)'):['(a)'],('7','(b)'):['(a)'],('8','(b)(i)'):['(a)'],('8','(b)(ii)'):['(a)','(b)(i)'],('8','(c)'):['(a)'],('8','(d)'):['(a)','(c)'],('10','(b)'):['(a)'],('10','(c)'):['(a)'],('11','(e)'):['(a)','(b)','(c)','(d)'],('12','(a)(ii)'):['(a)(i)'],('13','(b)(ii)'):['(b)(i)'],('14','(b)'):['(a)'],('15','(b)'):['(a)'],('17','(a)(ii)'):['(a)(i)'],('17','(b)'):['(a)(ii)'],('17','(c)(i)'):['(b)'],('17','(c)(ii)'):['(b)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'

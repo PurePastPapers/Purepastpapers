@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -54,6 +54,15 @@ def common(regions):
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
 # Carry forward statements and diagrams introduced between printed parts.
+# The matrix and the two eigenvectors extend above their text baselines.
+for u in byq['4']:
+    u['context_regions'][0]['bbox'][1]=55
+b1=next(u for u in byq['4'] if u['part']=='(b)(i)')
+b2=next(u for u in byq['4'] if u['part']=='(b)(ii)')
+b1['question_regions']=[region(6,182,241)]
+b1['context_regions'][1]['bbox'][3]=182
+b2['question_regions']=[region(6,242,322)]
+b2['context_regions']=[b2['context_regions'][0],b1['context_regions'][1]]
 # Q4(c)(i) has its two-mark total on the following page.
 next(u for u in byq['4'] if u['part']=='(c)(i)')['scheme_regions'].append({'page':19,'bbox':[40,64,800,81]})
 for number, source_part, targets in [('3','(b)',['(c)','(d)','(e)']),('4','(b)(i)',['(b)(ii)']),('4','(c)(i)',['(c)(ii)','(c)(iii)'])]:
@@ -67,6 +76,9 @@ for u in units:
     u['context_regions']=kept
 tags={('1','(a)'):['Xc3','Xc4'],('1','(b)'):['Xc2'],('1','(c)'):['Xc2'],('1','(d)'):['Xc6','Xc7'],('1','(e)'):['Xc7'],('2','(a)'):['Xs7'],('2','(b)'):['Xs8'],('2','(c)'):['Xs8'],('2','(d)'):['Xs9'],('3','(a)'):['Xa2'],('3','(b)'):['Xa2'],('3','(c)'):['Xa6'],('3','(d)'):['Xa5'],('3','(e)'):['Xa8'],('4','(a)'):['Xm2'],('4','(b)(i)'):['Xm1'],('4','(b)(ii)'):['Xm1'],('4','(c)(i)'):['Xm5'],('4','(c)(ii)'):['Xm5'],('4','(c)(iii)'):['Xm3','Xm4'],('5','(a)'):['XS2'],('5','(b)'):['XS2']}
 deps={('2','(b)'):['(a)'],('2','(c)'):['(b)'],('2','(d)'):['(c)'],('3','(b)'):['(a)'],('3','(d)'):['(b)'],('3','(e)'):['(b)'],('4','(b)(i)'):['(a)'],('4','(b)(ii)'):['(a)'],('4','(c)(ii)'):['(c)(i)'],('4','(c)(iii)'):['(c)(ii)'],('5','(b)'):['(a)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'

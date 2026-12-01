@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -54,6 +54,9 @@ def common(regions):
 units=audit['units']; byq=defaultdict(list)
 for u in units: byq[u['question']].append(u)
 # Carry forward statements and diagrams introduced between printed parts.
+# The force vector starts above the question-number baseline.
+for u in byq['3']:
+    u['context_regions'][0]['bbox'][1]=55
 for number, source_part, targets in [
     ('5','(b)',['(c)','(d)','(e)']), ('7','(b)',['(c)','(d)']),
     ('9','(b)',['(c)'])]:
@@ -76,6 +79,9 @@ tags={
  ('11','(a)'):['Mi13'],('11','(b)'):['Mi16'],('12','(a)'):['Mh7'],('12','(b)'):['Mh7'],('12','(c)'):['Mh7'],('12','(d)'):['Mh7'],('12','(e)'):['Mh8'],
  ('13','(a)'):['Mv3'],('13','(b)'):['Mv3'],('13','(c)'):['Mv3','Mv4'],('14','(a)'):['Mr5','Mr6'],('14','(b)'):['Mr7'],('15',''):['Md14','Md15','Md3']}
 deps={('2','(b)'):['(a)'],('3','(b)'):['(a)'],('14','(b)'):['(a)'],('4','(c)'):['(b)'],('5','(d)'):['(a)','(c)'],('6','(b)'):['(a)'],('7','(b)'):['(a)'],('7','(c)'):['(a)','(b)'],('7','(d)'):['(a)','(b)'],('8','(b)'):['(a)'],('8','(c)'):['(b)'],('9','(b)'):['(a)'],('10','(b)'):['(a)'],('11','(b)'):['(a)'],('12','(b)'):['(a)'],('12','(c)'):['(a)'],('12','(e)'):['(b)'],('13','(b)'):['(a)'],('13','(c)'):['(b)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'

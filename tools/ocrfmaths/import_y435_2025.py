@@ -34,7 +34,7 @@ def render(regions,name,kind='question_paper'):
     b=io.BytesIO();image.save(b,format='WEBP',lossless=True,method=4)
     assets[name+'.webp']=b.getvalue()
     return f'assets/ocrfmaths/{PID}/{name}.webp'
-def region(page,y0,y1): return {'page':page,'bbox':[37,y0,558,y1]}
+def region(page,y0,y1): return {'page':page,'bbox':[32,y0,docs['question_paper'][page-1].rect.width-32,y1]}
 def normalized(regions, kind):
     result=[]
     for r in regions:
@@ -71,6 +71,9 @@ for u in units:
     u['context_regions']=kept
 tags={('1','(a)'):['Xa1'],('1','(b)'):['Xa1'],('1','(c)'):['Xa1'],('1','(d)'):['Xa1'],('2','(a)'):['Xs8'],('2','(b)(i)'):['Xs8'],('2','(b)(ii)'):['Xs1','Xs9'],('2','(b)(iii)'):['Xs1','Xs9'],('2','(c)'):['Xs3'],('3','(a)'):['Xa1'],('3','(b)'):['Xa6'],('3','(c)'):['Xa3'],('3','(d)(i)'):['Xa5'],('3','(d)(ii)'):['Xa6'],('4','(a)'):['Xc3','Xc4'],('4','(b)'):['Xc2','Xc4'],('4','(c)'):['Xc6','Xc7'],('4','(d)'):['Xc2'],('5','(a)(i)'):['Xm2'],('5','(a)(ii)'):['Xm2'],('5','(b)'):['Xm1','Xm2'],('5','(c)(i)'):['Xm6'],('5','(c)(ii)'):['Xm6'],('5','(c)(iii)'):['Xm1','Xm6']}
 deps={('1','(d)'):['(b)'],('2','(b)(i)'):['(a)'],('2','(b)(ii)'):['(b)(i)'],('2','(b)(iii)'):['(b)(i)'],('2','(c)'):['(a)'],('3','(d)(ii)'):['(d)(i)'],('5','(a)(ii)'):['(a)(i)'],('5','(b)'):['(a)(ii)'],('5','(c)(ii)'):['(c)(i)'],('5','(c)(iii)'):['(c)(i)']}
+sys.path.insert(0,str(ROOT))
+from tools.boards.ocr.fmaths import repair_prompt_geometry
+repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'
