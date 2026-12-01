@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "audit_date": "2026-12-01",
   "baseline_commit": "91a657c966b6ea2ce906fc57d1e3ef8e45733839",
   "release": {
@@ -7,11 +7,81 @@
     "audit_merge": "3c82321f6ef907678a5627cb5b18e038c2b6dd4a",
     "psychology_reports_pr": 159,
     "psychology_reports_merge": "59ea6b89fe2d390a42fe07b023cd1487e7d7e316",
-    "production_status": "pending_verification",
-    "last_direct_production_fingerprint_check_utc": "2026-12-01T16:42:51.994296+00:00",
-    "last_direct_production_matching_release_files": 0,
-    "last_direct_production_checked_release_files": 11,
-    "current_tool_observation": "Public asset endpoints could not be retrieved through the available web reader after workspace access ended."
+    "initial_production_observation": {
+      "production_status": "pending_verification",
+      "last_direct_production_fingerprint_check_utc": "2026-12-01T16:42:51.994296+00:00",
+      "last_direct_production_matching_release_files": 0,
+      "last_direct_production_checked_release_files": 11,
+      "current_tool_observation": "Public asset endpoints could not be retrieved through the available web reader after workspace access ended."
+    },
+    "source_revision_for_regenerated_evidence": "68c3c00e974f5a5c839e795a419e0fa8ec657e9f",
+    "production": {
+      "status": "targeted_live_replays_passed",
+      "baseline": "1275cb214e8ca2f49d6c67f0bf6e500a932940b8",
+      "fingerprints_matched": 15,
+      "fingerprints_checked_per_variant": 15,
+      "fingerprint_variants": [
+        "ordinary",
+        "cache-busted"
+      ],
+      "browser_journeys_passed": 6,
+      "browser_journeys_checked": 6,
+      "ocr_pe_archive_activation": {
+        "status": "verified_on_public_site",
+        "source_commit": "532009842c175e407b6678b8a2624556088ddc80",
+        "workers_build_check_id": 143043428090,
+        "workers_build_completed_utc": "2026-12-01T22:24:15Z",
+        "workers_build_evidence": "cloudflare-deployment-check.json",
+        "fingerprints_started_utc": "2026-12-01T22:25:42+00:00",
+        "fingerprints_completed_utc": "2026-12-01T22:25:49+00:00",
+        "fingerprints_matched_per_variant": 8,
+        "fingerprints_checked_per_variant": 8,
+        "fingerprints_evidence": "production-pe-archive-fingerprints.json",
+        "browser_started_utc": "2026-12-01T22:25:50.128Z",
+        "browser_completed_utc": "2026-12-01T22:26:03.219Z",
+        "archive_papers_replayed": 6,
+        "archive_papers_passed": 6,
+        "browser_evidence": "production-pe-archive-browser.json",
+        "consolidated_proof": "production-release-proof.json"
+      },
+      "summary_markdown": "On the public site, 15 of 15 ordinary and 15 of 15 cache-busted files matched the pre-PE release baseline `1275cb21`. Six targeted Chromium journeys passed across five qualification rows. They covered the split Mathematics Q11 comments, the PE Q22 parts, Film set lists and scheme links, GCSE Psychology archive feedback, Next across a results page, and start and export with the immediate custom duration.\n\nAfter PR #162 merged, Cloudflare Workers Builds succeeded at 22:24:15 UTC. The report loader, index and six report files matched the merge in all eight ordinary and eight cache-busted requests at 22:25 UTC. A subsequent live Chromium replay opened all six archived PE reports and exercised their question-level and paper-wide controls.",
+      "rows": [
+        {
+          "subject_id": "EDX_ALEVEL_MATH_9MA0",
+          "qualification": "9MA0",
+          "status": "targeted_live_replay_passed",
+          "evidence": "Separate Q11(a) and Q11(b) feedback"
+        },
+        {
+          "subject_id": "EDUQAS_ALEVEL_FILM_A670QS",
+          "qualification": "A670QS",
+          "status": "targeted_live_replay_passed",
+          "evidence": "Film choice lists and scheme targets"
+        },
+        {
+          "subject_id": "AQA_GCSE_RS_8062",
+          "qualification": "8062",
+          "status": "targeted_live_replay_passed",
+          "evidence": "Next across pages and immediate duration"
+        },
+        {
+          "subject_id": "AQA_GCSE_PSYCH_8182",
+          "qualification": "8182",
+          "status": "targeted_live_replay_passed",
+          "evidence": "Both June 2019 archive reports"
+        },
+        {
+          "subject_id": "OCR_GCSE_PE_J587",
+          "qualification": "J587",
+          "status": "targeted_live_replay_passed",
+          "evidence": "Independent Q22 parts and all six archived reports"
+        }
+      ]
+    },
+    "ocr_pe_reports_pr": 162,
+    "ocr_pe_reports_pr_head": "5ff9a0340d7ccb221eefd80186acfd3f0d4ab634",
+    "ocr_pe_reports_merge": "532009842c175e407b6678b8a2624556088ddc80",
+    "checked_source_content_tree": "ce84ef2a88a680b0033eb25fe7d5687b5c39ddd0"
   },
   "coverage": {
     "registered_subjects": 40,
@@ -79,10 +149,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "targeted_live_replay_passed",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)"
+      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)",
+      "catalogue_records": 62,
+      "visible_papers": 35,
+      "official_sample_papers": 3,
+      "eligible_units": 733,
+      "eligible_units_with_scheme": 733,
+      "administered_report_papers": 32,
+      "verified_public_reports": 32,
+      "production_evidence": "Separate Q11(a) and Q11(b) feedback"
     },
     {
       "subject_id": "EDX_ALEVEL_MATH_9MA0",
@@ -93,10 +171,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)"
+      "notes": "Pure (Papers 1 & 2), Statistics & Mechanics (Paper 3)",
+      "catalogue_records": 25,
+      "visible_papers": 25,
+      "official_sample_papers": 2,
+      "eligible_units": 377,
+      "eligible_units_with_scheme": 377,
+      "administered_report_papers": 23,
+      "verified_public_reports": 23,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_FMATH_9FM0",
@@ -107,10 +193,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)"
+      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)",
+      "catalogue_records": 81,
+      "visible_papers": 80,
+      "official_sample_papers": 10,
+      "eligible_units": 1733,
+      "eligible_units_with_scheme": 1733,
+      "administered_report_papers": 70,
+      "verified_public_reports": 62,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_FMATH_9FM0",
@@ -121,10 +215,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)"
+      "notes": "A-Level 9FM0: Core Pure 1 & 2 plus two optional papers; AS 8FM0: Core Pure plus one Paper 2 option route (Further Pure, Statistics, Mechanics, Decision)",
+      "catalogue_records": 72,
+      "visible_papers": 72,
+      "official_sample_papers": 9,
+      "eligible_units": 1030,
+      "eligible_units_with_scheme": 1030,
+      "administered_report_papers": 63,
+      "verified_public_reports": 59,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_BIOL_9BN0",
@@ -135,10 +237,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8"
+      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8",
+      "catalogue_records": 58,
+      "visible_papers": 30,
+      "official_sample_papers": 3,
+      "eligible_units": 1167,
+      "eligible_units_with_scheme": 1167,
+      "administered_report_papers": 27,
+      "verified_public_reports": 27,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_BIOL_9BN0",
@@ -149,10 +259,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8"
+      "notes": "Biology A (Salters-Nuffield) — Topics 1 to 8",
+      "catalogue_records": 22,
+      "visible_papers": 22,
+      "official_sample_papers": 2,
+      "eligible_units": 773,
+      "eligible_units_with_scheme": 773,
+      "administered_report_papers": 20,
+      "verified_public_reports": 17,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_ALEVEL_CHEM_H432",
@@ -163,10 +281,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Chemistry A — Modules 1 to 6"
+      "notes": "Chemistry A — Modules 1 to 6",
+      "catalogue_records": 58,
+      "visible_papers": 30,
+      "official_sample_papers": 3,
+      "eligible_units": 1218,
+      "eligible_units_with_scheme": 1218,
+      "administered_report_papers": 27,
+      "verified_public_reports": 27,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_ALEVEL_CHEM_H432",
@@ -177,10 +303,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Chemistry A — Modules 1 to 6"
+      "notes": "Chemistry A — Modules 1 to 6",
+      "catalogue_records": 22,
+      "visible_papers": 22,
+      "official_sample_papers": 2,
+      "eligible_units": 797,
+      "eligible_units_with_scheme": 797,
+      "administered_report_papers": 20,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_PHYS_9PH0",
@@ -191,10 +325,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Physics — Topics 1 to 13 (Issue 3)"
+      "notes": "Physics — Topics 1 to 13 (Issue 3)",
+      "catalogue_records": 59,
+      "visible_papers": 30,
+      "official_sample_papers": 3,
+      "eligible_units": 1102,
+      "eligible_units_with_scheme": 1102,
+      "administered_report_papers": 27,
+      "verified_public_reports": 27,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_PHYS_9PH0",
@@ -205,10 +347,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Physics — Topics 1 to 13 (Issue 3)"
+      "notes": "Physics — Topics 1 to 13 (Issue 3)",
+      "catalogue_records": 22,
+      "visible_papers": 22,
+      "official_sample_papers": 2,
+      "eligible_units": 692,
+      "eligible_units_with_scheme": 692,
+      "administered_report_papers": 20,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_ALEVEL_CS_H446",
@@ -219,10 +369,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Computer Systems (40%), Algorithms & Programming (40%)"
+      "notes": "Computer Systems (40%), Algorithms & Programming (40%)",
+      "catalogue_records": 31,
+      "visible_papers": 12,
+      "official_sample_papers": 2,
+      "eligible_units": 491,
+      "eligible_units_with_scheme": 491,
+      "administered_report_papers": 10,
+      "verified_public_reports": 10,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_ALEVEL_CS_H446",
@@ -233,10 +391,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Computer Systems (40%), Algorithms & Programming (40%)"
+      "notes": "Computer Systems (40%), Algorithms & Programming (40%)",
+      "catalogue_records": 10,
+      "visible_papers": 10,
+      "official_sample_papers": 2,
+      "eligible_units": 233,
+      "eligible_units_with_scheme": 233,
+      "administered_report_papers": 8,
+      "verified_public_reports": 8,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_GEOG_7037",
@@ -247,10 +413,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included"
+      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included",
+      "catalogue_records": 32,
+      "visible_papers": 14,
+      "official_sample_papers": 2,
+      "eligible_units": 318,
+      "eligible_units_with_scheme": 318,
+      "administered_report_papers": 12,
+      "verified_public_reports": 10,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_GEOG_7037",
@@ -261,10 +435,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included"
+      "notes": "Paper 1 Physical (options: deserts, coasts or glaciers; hazards or ecosystems), Paper 2 Human (options: urban, population or resources); AS 7036 included",
+      "catalogue_records": 12,
+      "visible_papers": 12,
+      "official_sample_papers": 2,
+      "eligible_units": 287,
+      "eligible_units_with_scheme": 287,
+      "administered_report_papers": 10,
+      "verified_public_reports": 8,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_HIST_9HI0",
@@ -275,10 +457,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Route H: Britain Transformed (1H), USA 1955–92 (2H.2), Witch Craze (33)"
+      "notes": "Route H: Britain Transformed (1H), USA 1955–92 (2H.2), Witch Craze (33)",
+      "catalogue_records": 56,
+      "visible_papers": 27,
+      "official_sample_papers": 0,
+      "eligible_units": 117,
+      "eligible_units_with_scheme": 117,
+      "administered_report_papers": 27,
+      "verified_public_reports": 23,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_POL_7152",
@@ -289,10 +479,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "UK Politics (Paper 1), US & Comparative (Paper 2), Political Ideas (Paper 3)"
+      "notes": "UK Politics (Paper 1), US & Comparative (Paper 2), Political Ideas (Paper 3)",
+      "catalogue_records": 42,
+      "visible_papers": 20,
+      "official_sample_papers": 3,
+      "eligible_units": 137,
+      "eligible_units_with_scheme": 137,
+      "administered_report_papers": 17,
+      "verified_public_reports": 11,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_ENGLIT_9ET0",
@@ -303,10 +501,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included"
+      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included",
+      "catalogue_records": 55,
+      "visible_papers": 27,
+      "official_sample_papers": 0,
+      "eligible_units": 89,
+      "eligible_units_with_scheme": 89,
+      "administered_report_papers": 27,
+      "verified_public_reports": 27,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_ALEVEL_ENGLIT_9ET0",
@@ -317,10 +523,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included"
+      "notes": "Drama (Othello, A Streetcar Named Desire), Prose (Science and Society: Frankenstein, The Handmaid's Tale), Poetry (Poems of the Decade, The Romantics); AS 8ET0 included",
+      "catalogue_records": 18,
+      "visible_papers": 18,
+      "official_sample_papers": 0,
+      "eligible_units": 53,
+      "eligible_units_with_scheme": 53,
+      "administered_report_papers": 18,
+      "verified_public_reports": 16,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_PSYCH_7182",
@@ -331,10 +545,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4"
+      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4",
+      "catalogue_records": 52,
+      "visible_papers": 24,
+      "official_sample_papers": 6,
+      "eligible_units": 447,
+      "eligible_units_with_scheme": 447,
+      "administered_report_papers": 18,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_PSYCH_7182",
@@ -345,10 +567,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4"
+      "notes": "Paper 1 Introductory topics, Paper 2 Psychology in context, Paper 3 Issues and options (options: Cognition and development, Schizophrenia, Forensic psychology); AS 7181 included; specification Version 1.4",
+      "catalogue_records": 11,
+      "visible_papers": 11,
+      "official_sample_papers": 2,
+      "eligible_units": 206,
+      "eligible_units_with_scheme": 206,
+      "administered_report_papers": 9,
+      "verified_public_reports": 7,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_SOC_7192",
@@ -359,10 +589,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included"
+      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included",
+      "catalogue_records": 49,
+      "visible_papers": 21,
+      "official_sample_papers": 3,
+      "eligible_units": 126,
+      "eligible_units_with_scheme": 126,
+      "administered_report_papers": 18,
+      "verified_public_reports": 17,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_SOC_7192",
@@ -373,10 +611,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included"
+      "notes": "Paper 1 Education with theory and methods, Paper 2 Topics (options: Families and households, Beliefs in society), Paper 3 Crime and deviance with theory and methods; AS 7191 included",
+      "catalogue_records": 10,
+      "visible_papers": 10,
+      "official_sample_papers": 0,
+      "eligible_units": 65,
+      "eligible_units_with_scheme": 65,
+      "administered_report_papers": 10,
+      "verified_public_reports": 8,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDUQAS_ALEVEL_FILM_A670QS",
@@ -387,10 +633,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "targeted_live_replay_passed",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Component 1: Varieties of Film, Component 2: Global Filmmaking"
+      "notes": "Component 1: Varieties of Film, Component 2: Global Filmmaking",
+      "catalogue_records": 19,
+      "visible_papers": 18,
+      "official_sample_papers": 4,
+      "eligible_units": 126,
+      "eligible_units_with_scheme": 126,
+      "administered_report_papers": 14,
+      "verified_public_reports": 12,
+      "production_evidence": "Film choice lists and scheme targets"
     },
     {
       "subject_id": "EDUQAS_ALEVEL_DRAMA_A690QS",
@@ -401,10 +655,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Component 3: Text in Performance (Trojan Women, Saved, Curious Incident)"
+      "notes": "Component 3: Text in Performance (Trojan Women, Saved, Curious Incident)",
+      "catalogue_records": 11,
+      "visible_papers": 10,
+      "official_sample_papers": 2,
+      "eligible_units": 163,
+      "eligible_units_with_scheme": 163,
+      "administered_report_papers": 8,
+      "verified_public_reports": 6,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_SPAN_7692",
@@ -415,10 +677,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Social Issues, Political/Artistic Culture, Literary Texts & Films"
+      "notes": "Social Issues, Political/Artistic Culture, Literary Texts & Films",
+      "catalogue_records": 24,
+      "visible_papers": 23,
+      "official_sample_papers": 3,
+      "eligible_units": 529,
+      "eligible_units_with_scheme": 529,
+      "administered_report_papers": 12,
+      "verified_public_reports": 7,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_ALEVEL_ART_7202",
@@ -429,10 +699,18 @@
       "local_individual": "inapplicable_no_written_exam",
       "local_builder": "inapplicable_no_written_exam",
       "local_paper": "inapplicable_no_written_exam",
-      "production_post_release": "pending",
+      "production_post_release": "no_written_exam",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Portfolio (60%) & Externally Set Assignment (40%)"
+      "notes": "Portfolio (60%) & Externally Set Assignment (40%)",
+      "catalogue_records": 0,
+      "visible_papers": 0,
+      "official_sample_papers": 0,
+      "eligible_units": 0,
+      "eligible_units_with_scheme": 0,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_BUS_CTEC",
@@ -443,10 +721,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business."
+      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 The business environment, 2 Working in business.",
+      "catalogue_records": 18,
+      "visible_papers": 18,
+      "official_sample_papers": 0,
+      "eligible_units": 427,
+      "eligible_units_with_scheme": 427,
+      "administered_report_papers": 18,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_IT_AAQ",
@@ -457,10 +743,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge Advanced National Extended Certificate (H119) and Certificate (H019)."
+      "notes": "Cambridge Advanced National Extended Certificate (H119) and Certificate (H019).",
+      "catalogue_records": 2,
+      "visible_papers": 2,
+      "official_sample_papers": 2,
+      "eligible_units": 49,
+      "eligible_units_with_scheme": 49,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_IT_AAQ",
@@ -471,10 +765,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Shares eligible F200 specimen with H119."
+      "notes": "Shares eligible F200 specimen with H119.",
+      "catalogue_records": 1,
+      "visible_papers": 1,
+      "official_sample_papers": 1,
+      "eligible_units": 26,
+      "eligible_units_with_scheme": 26,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_SPORT_CTEC",
@@ -485,10 +787,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development."
+      "notes": "Cambridge Technical Extended Certificate. Examined units: 1 Body systems and the effects of physical activity, 3 Sports organisation and development.",
+      "catalogue_records": 18,
+      "visible_papers": 18,
+      "official_sample_papers": 0,
+      "eligible_units": 400,
+      "eligible_units_with_scheme": 400,
+      "administered_report_papers": 18,
+      "verified_public_reports": 17,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_APPSCI_AAQ",
@@ -499,10 +809,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "partial_specimen_detail",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge Advanced National Extended Certificate: F180, F181, F182; school options F183 and F185."
+      "notes": "Cambridge Advanced National Extended Certificate: F180, F181, F182; school options F183 and F185.",
+      "catalogue_records": 2,
+      "visible_papers": 2,
+      "official_sample_papers": 2,
+      "eligible_units": 49,
+      "eligible_units_with_scheme": 49,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_L3_APPSCI_AAQ",
@@ -513,10 +831,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "partial_specimen_detail",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Shared F180 specimen; F181 belongs to H151."
+      "notes": "Shared F180 specimen; F181 belongs to H151.",
+      "catalogue_records": 1,
+      "visible_papers": 1,
+      "official_sample_papers": 1,
+      "eligible_units": 34,
+      "eligible_units_with_scheme": 34,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_MATH_1MA1",
@@ -527,10 +853,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Non-Calc), Papers 2 & 3 (Calc) — Foundation & Higher"
+      "notes": "Paper 1 (Non-Calc), Papers 2 & 3 (Calc) — Foundation & Higher",
+      "catalogue_records": 152,
+      "visible_papers": 60,
+      "official_sample_papers": 0,
+      "eligible_units": 2138,
+      "eligible_units_with_scheme": 2138,
+      "administered_report_papers": 60,
+      "verified_public_reports": 60,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_COMBSCI_1SC0",
@@ -541,10 +875,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Biology, Chemistry & Physics (6 Papers, Foundation & Higher)"
+      "notes": "Biology, Chemistry & Physics (6 Papers, Foundation & Higher)",
+      "catalogue_records": 121,
+      "visible_papers": 72,
+      "official_sample_papers": 0,
+      "eligible_units": 2221,
+      "eligible_units_with_scheme": 2221,
+      "administered_report_papers": 72,
+      "verified_public_reports": 72,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_BIOL_1BI0",
@@ -555,10 +897,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)"
+      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)",
+      "catalogue_records": 41,
+      "visible_papers": 24,
+      "official_sample_papers": 0,
+      "eligible_units": 1239,
+      "eligible_units_with_scheme": 1239,
+      "administered_report_papers": 24,
+      "verified_public_reports": 22,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_CHEM_1CH0",
@@ -569,10 +919,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)"
+      "notes": "Paper 1 (Topics 1–5) & Paper 2 (Topics 1, 6–9)",
+      "catalogue_records": 41,
+      "visible_papers": 24,
+      "official_sample_papers": 0,
+      "eligible_units": 1253,
+      "eligible_units_with_scheme": 1253,
+      "administered_report_papers": 24,
+      "verified_public_reports": 20,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_PHYS_1PH0",
@@ -583,10 +941,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Topics 1–7, incl. Astronomy) & Paper 2 (Topics 1, 8–15)"
+      "notes": "Paper 1 (Topics 1–7, incl. Astronomy) & Paper 2 (Topics 1, 8–15)",
+      "catalogue_records": 41,
+      "visible_papers": 24,
+      "official_sample_papers": 0,
+      "eligible_units": 1185,
+      "eligible_units_with_scheme": 1185,
+      "administered_report_papers": 24,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_GCSE_CS_J277",
@@ -597,10 +963,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Computer Systems) & Paper 2 (Computational Thinking & Algorithms)"
+      "notes": "Paper 1 (Computer Systems) & Paper 2 (Computational Thinking & Algorithms)",
+      "catalogue_records": 19,
+      "visible_papers": 10,
+      "official_sample_papers": 2,
+      "eligible_units": 282,
+      "eligible_units_with_scheme": 282,
+      "administered_report_papers": 8,
+      "verified_public_reports": 8,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_GCSE_ENGLANG_8700",
@@ -611,10 +985,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Creative Reading & Writing), Paper 2 (Writers' Viewpoints)"
+      "notes": "Paper 1 (Creative Reading & Writing), Paper 2 (Writers' Viewpoints)",
+      "catalogue_records": 35,
+      "visible_papers": 34,
+      "official_sample_papers": 2,
+      "eligible_units": 85,
+      "eligible_units_with_scheme": 85,
+      "administered_report_papers": 19,
+      "verified_public_reports": 19,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDUQAS_GCSE_ENGLIT_C720QS",
@@ -625,10 +1007,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Macbeth, An Inspector Calls, A Christmas Carol, Poetry Anthology (from 2027), Unseen Poetry"
+      "notes": "Macbeth, An Inspector Calls, A Christmas Carol, Poetry Anthology (from 2027), Unseen Poetry",
+      "catalogue_records": 35,
+      "visible_papers": 18,
+      "official_sample_papers": 0,
+      "eligible_units": 48,
+      "eligible_units_with_scheme": 48,
+      "administered_report_papers": 18,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_GCSE_GEOG_8035",
@@ -639,10 +1029,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Paper 1 (Physical), Paper 2 (Human), Paper 3 (Geographical Applications)"
+      "notes": "Paper 1 (Physical), Paper 2 (Human), Paper 3 (Geographical Applications)",
+      "catalogue_records": 46,
+      "visible_papers": 21,
+      "official_sample_papers": 3,
+      "eligible_units": 676,
+      "eligible_units_with_scheme": 676,
+      "administered_report_papers": 18,
+      "verified_public_reports": 18,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_GCSE_HIST_J411",
@@ -653,10 +1051,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "History B (Schools History Project): Crime and Punishment with The Norman Conquest (J411/14), History Around Us (J411/21), Viking Expansion with Living under Nazi Rule (J411/33)"
+      "notes": "History B (Schools History Project): Crime and Punishment with The Norman Conquest (J411/14), History Around Us (J411/21), Viking Expansion with Living under Nazi Rule (J411/33)",
+      "catalogue_records": 38,
+      "visible_papers": 22,
+      "official_sample_papers": 3,
+      "eligible_units": 153,
+      "eligible_units_with_scheme": 153,
+      "administered_report_papers": 19,
+      "verified_public_reports": 14,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_GCSE_RS_8062",
@@ -667,10 +1073,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "targeted_live_replay_passed",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Specification A — Christianity, Islam & Four Religious/Ethical Themes"
+      "notes": "Specification A — Christianity, Islam & Four Religious/Ethical Themes",
+      "catalogue_records": 44,
+      "visible_papers": 43,
+      "official_sample_papers": 9,
+      "eligible_units": 450,
+      "eligible_units_with_scheme": 450,
+      "administered_report_papers": 18,
+      "verified_public_reports": 18,
+      "production_evidence": "Next across pages and immediate duration"
     },
     {
       "subject_id": "EDX_GCSE_SPAN_1SP1",
@@ -681,10 +1095,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Listening, Speaking, Reading & Writing across six thematic contexts (2024 specification, first exams June 2026)"
+      "notes": "Listening, Speaking, Reading & Writing across six thematic contexts (2024 specification, first exams June 2026)",
+      "catalogue_records": 9,
+      "visible_papers": 8,
+      "official_sample_papers": 8,
+      "eligible_units": 52,
+      "eligible_units_with_scheme": 52,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDX_GCSE_BUS_1BS0",
@@ -695,10 +1117,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Theme 1 (Investigating Small Business) & Theme 2 (Building a Business)"
+      "notes": "Theme 1 (Investigating Small Business) & Theme 2 (Building a Business)",
+      "catalogue_records": 17,
+      "visible_papers": 16,
+      "official_sample_papers": 2,
+      "eligible_units": 414,
+      "eligible_units_with_scheme": 414,
+      "administered_report_papers": 14,
+      "verified_public_reports": 14,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_GCSE_PSYCH_8182",
@@ -709,10 +1139,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "targeted_live_replay_passed",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cognition & Behaviour (Paper 1), Social Context & Behaviour (Paper 2)"
+      "notes": "Cognition & Behaviour (Paper 1), Social Context & Behaviour (Paper 2)",
+      "catalogue_records": 16,
+      "visible_papers": 5,
+      "official_sample_papers": 1,
+      "eligible_units": 86,
+      "eligible_units_with_scheme": 86,
+      "administered_report_papers": 4,
+      "verified_public_reports": 4,
+      "production_evidence": "Both June 2019 archive reports"
     },
     {
       "subject_id": "EDUQAS_GCSE_DRAMA_C690QS",
@@ -723,10 +1161,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Component 3: Interpreting Theatre (Written Exam)"
+      "notes": "Component 3: Interpreting Theatre (Written Exam)",
+      "catalogue_records": 11,
+      "visible_papers": 10,
+      "official_sample_papers": 2,
+      "eligible_units": 76,
+      "eligible_units_with_scheme": 76,
+      "administered_report_papers": 8,
+      "verified_public_reports": 7,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_GCSE_PE_J587",
@@ -737,10 +1183,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "targeted_live_replay_passed",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Physical Factors Affecting Performance & Socio-Cultural Issues"
+      "notes": "Physical Factors Affecting Performance & Socio-Cultural Issues",
+      "catalogue_records": 19,
+      "visible_papers": 18,
+      "official_sample_papers": 2,
+      "eligible_units": 603,
+      "eligible_units_with_scheme": 603,
+      "administered_report_papers": 16,
+      "verified_public_reports": 14,
+      "production_evidence": "Independent Q22 parts and all six archived reports"
     },
     {
       "subject_id": "OCR_GCSE_SPORT_J829",
@@ -751,10 +1205,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework)."
+      "notes": "Cambridge National Level 1/Level 2. Examined unit R184: Contemporary issues in sport (NEA units R185-R187 are coursework).",
+      "catalogue_records": 5,
+      "visible_papers": 5,
+      "official_sample_papers": 1,
+      "eligible_units": 133,
+      "eligible_units_with_scheme": 133,
+      "administered_report_papers": 4,
+      "verified_public_reports": 4,
+      "production_evidence": ""
     },
     {
       "subject_id": "OCR_GCSE_SPORT_J828",
@@ -765,10 +1227,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework)."
+      "notes": "Cambridge National Level 1/Level 2. Examined unit R180: Reducing the risk of sports injuries and dealing with common medical conditions (NEA units R181-R183 are coursework).",
+      "catalogue_records": 5,
+      "visible_papers": 5,
+      "official_sample_papers": 1,
+      "eligible_units": 124,
+      "eligible_units_with_scheme": 124,
+      "administered_report_papers": 4,
+      "verified_public_reports": 4,
+      "production_evidence": ""
     },
     {
       "subject_id": "EDUQAS_GCSE_FOOD_C560P1",
@@ -779,10 +1249,18 @@
       "local_individual": "scored",
       "local_builder": "scored_review_reopened",
       "local_paper": "scored_review_reopened",
-      "production_post_release": "pending",
+      "production_post_release": "no_targeted_live_replay",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Principles of Food Preparation and Nutrition (Written Exam)"
+      "notes": "Principles of Food Preparation and Nutrition (Written Exam)",
+      "catalogue_records": 11,
+      "visible_papers": 8,
+      "official_sample_papers": 0,
+      "eligible_units": 206,
+      "eligible_units_with_scheme": 206,
+      "administered_report_papers": 8,
+      "verified_public_reports": 7,
+      "production_evidence": ""
     },
     {
       "subject_id": "AQA_GCSE_ART_8201",
@@ -793,10 +1271,18 @@
       "local_individual": "inapplicable_no_written_exam",
       "local_builder": "inapplicable_no_written_exam",
       "local_paper": "inapplicable_no_written_exam",
-      "production_post_release": "pending",
+      "production_post_release": "no_written_exam",
       "device_evidence": "desktop, phone-sized and iPad-sized Chromium emulation across the catalogue",
       "scope": "named example in each applicable route",
-      "notes": "Portfolio (60%) & Externally Set Assignment (40%)"
+      "notes": "Portfolio (60%) & Externally Set Assignment (40%)",
+      "catalogue_records": 0,
+      "visible_papers": 0,
+      "official_sample_papers": 0,
+      "eligible_units": 0,
+      "eligible_units_with_scheme": 0,
+      "administered_report_papers": 0,
+      "verified_public_reports": 0,
+      "production_evidence": ""
     }
   ],
   "findings": [
@@ -831,7 +1317,8 @@
         "Q11(a)",
         "Q11(b)"
       ],
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F02",
@@ -854,7 +1341,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/engine/filter-engine.js"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F03",
@@ -875,7 +1363,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/practice-layout.test.mjs"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F04",
@@ -912,7 +1401,8 @@
       "whole_question_scheme_fallbacks": 130,
       "changed_pack_files": [
         "data/packs/jpe-scored-parts.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F05",
@@ -937,7 +1427,8 @@
       ],
       "pr": 155,
       "pe_published_snapshot_checks": 202,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F06",
@@ -984,7 +1475,8 @@
         "data/packs/film/EDUQAS_A670QS_SAM2017_C2.json",
         "data/packs/film/EDUQAS_A670QS_SAM2023_C1.json",
         "data/packs/film/EDUQAS_A670QS_SAM2023_C2.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F07",
@@ -1023,7 +1515,8 @@
         "data/packs/drama/EDUQAS_A690QS_2025_JUNE_C3.json",
         "data/packs/drama/EDUQAS_A690QS_2027_AEMS_C3.json",
         "data/packs/drama/EDUQAS_A690QS_SAM_C3.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F08",
@@ -1054,7 +1547,8 @@
       "pr": 155,
       "changed_pack_files": [
         "data/packs/gcsefood/EDUQAS_C560P1_2018_JUNE_C1.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F09",
@@ -1098,7 +1592,8 @@
         "data/packs/gcsers/AQA_8062_SAM2026_15.json",
         "data/packs/gcsers/AQA_8062_SAM2_13.json",
         "data/packs/gcsers/AQA_8062_SAM2_15.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F10",
@@ -1123,7 +1618,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/content-paper-order.test.mjs"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F11",
@@ -1154,7 +1650,8 @@
       "changed_pack_files": [
         "data/packs/itbank/OCR_F200_SAMPLE.json",
         "data/packs/itbank/OCR_F201_SAMPLE.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F12",
@@ -1190,7 +1687,8 @@
         "data/packs/geography/AQA_7037_2023_JUNE_02.json",
         "data/packs/geography/AQA_7037_SAMPLE_01.json",
         "data/packs/geography/AQA_7037_SAMPLE_02.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F13",
@@ -1223,7 +1721,8 @@
         "data/packs/biology/EDX_9BN0_2017_JUNE_02.json",
         "data/packs/biology/EDX_9BN0_2018_JUNE_01.json",
         "data/packs/biology/EDX_9BN0_SAMPLE_01.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F14",
@@ -1255,7 +1754,8 @@
       "changed_pack_files": [
         "data/packs/physics/EDX_8PH0_2019_JUNE_01.json",
         "data/packs/physics/EDX_9PH0_2019_JUNE_01.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F15",
@@ -1368,7 +1868,8 @@
         "data/packs/fmaths/EDX_9FM0_SAMPLE_4E.json",
         "data/packs/fmaths/EDX_9FM0_SAMPLE_4F.json",
         "data/packs/fmaths/EDX_9FM0_SAMPLE_4G.json"
-      ]
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F16",
@@ -1392,7 +1893,8 @@
       ],
       "pr": 155,
       "count_precision": "approximately",
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F17",
@@ -1415,7 +1917,8 @@
       ],
       "pr": 155,
       "partial_records_reviewed": 11,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F18",
@@ -1443,7 +1946,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/paper-choice.test.mjs"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F19",
@@ -1464,7 +1968,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/builder-duration-browser.test.mjs"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F20",
@@ -1486,7 +1991,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/js/ui/question-fit.js"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F21",
@@ -1508,7 +2014,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tests/public-pages.test.mjs"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F22",
@@ -1537,7 +2044,8 @@
         "https://github.com/PurePastPapers/Purepastpapers/blob/59ea6b89fe2d390a42fe07b023cd1487e7d7e316/tools/reports/ocr_chemistry_archives.py"
       ],
       "pr": 155,
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/155/files"
     },
     {
       "id": "F23",
@@ -1567,7 +2075,8 @@
       ],
       "pr": 159,
       "merge_commit": "59ea6b89fe2d390a42fe07b023cd1487e7d7e316",
-      "changed_pack_files": []
+      "changed_pack_files": [],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/159/files"
     },
     {
       "id": "C01",
@@ -1697,7 +2206,6 @@
     {
       "id": "B01",
       "kind": "confirmed_availability_gap",
-      "status": "prepared_local_commit_blocked_by_workspace",
       "title": "Six archived OCR PE examiner reports",
       "subject_ids": [
         "OCR_GCSE_PE_J587"
@@ -1718,17 +2226,40 @@
         "650901",
         "650902"
       ],
-      "prepared_commits": [
-        "faebdca8",
-        "2cf9b289"
+      "verification": "Six OCR-authored PDF identities, hashes and component records were verified. The generated reports pass deterministic regeneration and 27 focused tests. A separate release replay verified all six public paper views and the individual question report controls. The archive source label on the paper-wide PDF fallback has a regression test.",
+      "scope": "Four June reports provide 109 scoped sections. 104 units have a question or part target and 17 have a section overview. The two Autumn 2020 reports contain paper-wide feedback for 72 units. Eleven June 2018 Paper 2 units have no question comment.",
+      "original_workspace_attempt": {
+        "status": "prepared_local_commit_blocked_by_workspace",
+        "prepared_commits": [
+          "faebdca8",
+          "2cf9b289"
+        ],
+        "local_integration_commit": "de8e175ccacbf9271e3356dc448d7ef93e44ef6d",
+        "blocker": "The execution environment is unavailable, and the local commits have not been pushed.",
+        "changed_pack_files": [
+          "data/packs/jpe-scored-parts.json"
+        ]
+      },
+      "status": "merged_verified_in_release",
+      "pr": 162,
+      "integration_head": "5ff9a0340d7ccb221eefd80186acfd3f0d4ab634",
+      "merge_commit": "532009842c175e407b6678b8a2624556088ddc80",
+      "affected_count": 204,
+      "affected_count_unit": "eligible scored units",
+      "source_evidence": "pe/ocr-pe-archive-source-evidence.json",
+      "verification_paths": [
+        "https://github.com/PurePastPapers/Purepastpapers/pull/162",
+        "https://github.com/PurePastPapers/Purepastpapers/blob/5ff9a0340d7ccb221eefd80186acfd3f0d4ab634/tests/examiner-report-ocr-pe-archives.test.mjs"
       ],
-      "local_integration_commit": "de8e175ccacbf9271e3356dc448d7ef93e44ef6d",
-      "verification": "Six OCR-authored archive PDFs and QP/MS identities were checked in the completed source lane. Sixteen combined archive regression tests passed locally. The final source files cannot be retrieved while the workspace is unavailable.",
-      "scope": "109 question or shared sections across June 2018 and 2019; Autumn 2020 uses paper-wide feedback.",
-      "blocker": "The execution environment is unavailable, and the local commits have not been pushed.",
-      "changed_pack_files": [
-        "data/packs/jpe-scored-parts.json"
-      ]
+      "changed_report_files": [
+        "data/reports/jpe/OCR_J587_2018_JUNE_P1.json",
+        "data/reports/jpe/OCR_J587_2018_JUNE_P2.json",
+        "data/reports/jpe/OCR_J587_2019_JUNE_P1.json",
+        "data/reports/jpe/OCR_J587_2019_JUNE_P2.json",
+        "data/reports/jpe/OCR_J587_2020_AUTUMN_P1.json",
+        "data/reports/jpe/OCR_J587_2020_AUTUMN_P2.json"
+      ],
+      "change_diff": "https://github.com/PurePastPapers/Purepastpapers/pull/162/files"
     },
     {
       "id": "B02",
@@ -1796,18 +2327,19 @@
     }
   ],
   "limitations": [
-    "The full original per-record inventory, screenshots, workbook and evidence ZIP were generated in the workspace. They could not be exported after the environment became unavailable. This release ledger preserves the recorded verification results and committed regression/source references.",
-    "Post-release production browser replay remains pending. Cloudflare deployment history required a sign-in in the observed browser session.",
-    "The main report integration retains searched-but-unlocated public sources. An unsuccessful search establishes unresolved availability. The six recovered PE sources are specifically tracked in B01."
+    "The original workspace exports were unavailable. This delivery rebuilds the corpus evidence from the identified Git revision and preserves the recorded 52-row walkthrough results separately.",
+    "The 52 qualification walkthrough results describe one representative local example in each applicable route. Fresh live browser evidence applies to the named examples and devices in its replay log.",
+    "The fresh URL inventory enumerates stored source links. The earlier audit recorded the full external URL HTTP pass. The fresh document probes apply to the named sources in their respective results.",
+    "Unlocated public documents remain classified as searched without a verified integrated source. Four ambiguous feedback targets retain full-PDF fallback."
   ],
-  "bank_evidence": "Qualification rows and labels were reread from the published data/subjects.json. The additional H051 row follows its documented F180 shared qualification. Route outcomes preserve the completed local browser ledger from the audit. Each route outcome concerns a named representative sample.",
+  "bank_evidence": "Bank labels and route outcomes come from the preserved audit ledger. Bank-level corpus counts use the current content loader and eligibility rules. Shared qualifications can count the same F180 data in two rows.",
   "report_source_availability": {
     "administered_papers": 945,
-    "verified_public_reports": 868,
+    "verified_public_reports": 874,
     "publisher_confirmed_unpublished": 34,
-    "searched_without_verified_integrated_report": 43,
+    "searched_without_verified_integrated_report": 37,
     "unsearched_administered_papers": 0,
-    "source_gaps_in_main": [
+    "recorded_source_gaps_on_1275cb21": [
       "EDX_8BN0_2022_JUNE_02",
       "OCR_H032_2021_NOVEMBER_01",
       "OCR_H032_2021_NOVEMBER_02",
@@ -1852,6 +2384,212 @@
       "OCR_J587_2021_AUTUMN_P1",
       "OCR_J587_2021_AUTUMN_P2"
     ],
-    "additional_verified_report_papers_prepared": 6
+    "source_gaps_in_main": [
+      "AQA_7036_2020_NOVEMBER_01",
+      "AQA_7036_2020_NOVEMBER_02",
+      "AQA_7037_2021_NOVEMBER_01",
+      "AQA_7037_2021_NOVEMBER_02",
+      "AQA_7152_2020_NOVEMBER_01",
+      "AQA_7152_2020_NOVEMBER_02",
+      "AQA_7152_2020_NOVEMBER_03",
+      "AQA_7152_2021_NOVEMBER_01",
+      "AQA_7152_2021_NOVEMBER_02",
+      "AQA_7152_2021_NOVEMBER_03",
+      "AQA_7181_2020_NOVEMBER_01",
+      "AQA_7181_2020_NOVEMBER_02",
+      "AQA_7191_2020_NOVEMBER_01",
+      "AQA_7191_2020_NOVEMBER_02",
+      "AQA_7192_2025_JUNE_01",
+      "AQA_7692_2020_AUTUMN_P1",
+      "AQA_7692_2020_AUTUMN_P2",
+      "AQA_7692_2021_AUTUMN_P1",
+      "AQA_7692_2021_AUTUMN_P2",
+      "AQA_7692_2025_JUNE_P2",
+      "EDX_8BN0_2022_JUNE_02",
+      "OCR_H032_2021_NOVEMBER_01",
+      "OCR_H032_2021_NOVEMBER_02",
+      "EDUQAS_A690QS_2020_AUTUMN_C3",
+      "EDUQAS_A690QS_2021_AUTUMN_C3",
+      "EDUQAS_A670QS_2021_AUTUMN_C1",
+      "EDUQAS_A670QS_2021_AUTUMN_C2",
+      "OCR_J411_2021_NOVEMBER_41",
+      "OCR_J411_2021_NOVEMBER_52",
+      "OCR_J411_2021_NOVEMBER_61",
+      "OCR_J411_2021_NOVEMBER_71",
+      "OCR_J411_2021_NOVEMBER_83",
+      "OCR_J587_2021_AUTUMN_P1",
+      "OCR_J587_2021_AUTUMN_P2",
+      "EDUQAS_C690QS_2021_AUTUMN_C3",
+      "EDUQAS_C560P1_2021_NOVEMBER_C1",
+      "OCR_CTECSPORT_2021_JANUARY_U3"
+    ],
+    "newly_integrated_pe_report_papers": 6
+  },
+  "evidence_exported_utc": "2026-12-01T22:27:59.750880+00:00",
+  "recorded_audit_ledger_revision": "1275cb214e8ca2f49d6c67f0bf6e500a932940b8",
+  "ci_follow_up": {
+    "head": "5ff9a0340d7ccb221eefd80186acfd3f0d4ab634",
+    "run_id": 46757301679,
+    "job_id": 143036246858,
+    "url": "https://github.com/PurePastPapers/Purepastpapers/actions/runs/46757301679",
+    "conclusion": "success",
+    "tests": 825,
+    "passed": 823,
+    "failed": 0,
+    "skipped": 2,
+    "local_focused_tests_passed": 27,
+    "local_full_suite": {
+      "tests": 825,
+      "passed": 824,
+      "failed": 0,
+      "skipped": 1
+    },
+    "validator_errors": 0,
+    "validator_warnings": 83
+  },
+  "fresh_coverage": {
+    "registered_subjects": 40,
+    "qualification_board_rows": 52,
+    "enabled_packs": 1053,
+    "paper_catalogue_records": 1659,
+    "visible_paper_records": 1092,
+    "indexed_question_lookup_records": 25711,
+    "active_practice_units": 25358,
+    "active_units_with_scheme_representation": 25358,
+    "active_practice_cards": 24093,
+    "retained_old_pe_parent_ids": 101,
+    "noneligible_by_reason": {
+      "hidden_demo_or_sample": 239,
+      "not_scorable_by_runtime": 13,
+      "retained_historical_lookup": 101
+    },
+    "active_scheme_scope": {
+      "full_question": 2752,
+      "part": 21063,
+      "parent_part": 5,
+      "undeclared": 365,
+      "whole_question": 1173
+    },
+    "active_scheme_representation": {
+      "image": 23247,
+      "inline_and_image": 240,
+      "official_source_required": 1871
+    }
+  },
+  "fresh_report_coverage": {
+    "revision": "68c3c00e974f5a5c839e795a419e0fa8ec657e9f",
+    "paper_populations": {
+      "practice": {
+        "papers": 945,
+        "practice_units": 23141,
+        "availability": {
+          "searched_not_found": 37,
+          "verified_published": 874,
+          "verified_unpublished": 34
+        },
+        "feedback": {
+          "availability_unverified": 673,
+          "exact_inline": 3279,
+          "shared_inline": 231,
+          "section_inline": 24,
+          "paper_inline": 559,
+          "question_inline": 1144,
+          "targeted_page": 14972,
+          "unmentioned": 1159,
+          "parent_inline": 78,
+          "verified_unpublished": 1018,
+          "full_pdf": 4
+        }
+      },
+      "samples": {
+        "papers": 110,
+        "practice_units": 2217,
+        "availability": {
+          "searched_not_found": 75,
+          "verified_published": 35
+        },
+        "feedback": {
+          "availability_unverified": 1575,
+          "unmentioned": 336,
+          "targeted_page": 306
+        }
+      },
+      "catalogue": {
+        "papers": 37,
+        "practice_units": 0,
+        "availability": {
+          "unverified": 32,
+          "verified_published": 5
+        },
+        "feedback": {}
+      }
+    },
+    "strongest_feedback_all_eligible_units": {
+      "availability_unverified": 2248,
+      "exact_inline": 3279,
+      "shared_inline": 231,
+      "unmentioned": 1495,
+      "targeted_page": 15278,
+      "section_inline": 24,
+      "paper_inline": 559,
+      "question_inline": 1144,
+      "parent_inline": 78,
+      "verified_unpublished": 1018,
+      "full_pdf": 4
+    },
+    "report_index_or_match_issues": 0,
+    "unresolved_unit_ids": [
+      "OCR_H432_2020_NOVEMBER_01_Q16_a",
+      "AQA_8035_2020_NOVEMBER_02_Q01_P03",
+      "AQA_8035_2021_NOVEMBER_02_Q01_P08",
+      "AQA_8035_2021_NOVEMBER_02_Q01_P09"
+    ]
+  },
+  "fresh_asset_checks": {
+    "revision": "68c3c00e974f5a5c839e795a419e0fa8ec657e9f",
+    "counts": {
+      "catalogues": 1048,
+      "assets": 70682,
+      "decoded_assets": 70682,
+      "assets_with_issues": 0,
+      "static_report_images": 1173,
+      "static_report_images_with_issues": 0,
+      "resolved_in_catalogue": 70665,
+      "resolved_as_static_file": 4
+    },
+    "geometry": {
+      "coordinate_field_observations": 120844,
+      "distinct_source_field_page_bbox": 81425,
+      "geometry_status_counts": {
+        "valid_normalized_bbox": 119550,
+        "valid_pdf_point_rect": 1252,
+        "valid_pdf_point_band": 42
+      },
+      "geometry_fields": {
+        "source_regions": 29027,
+        "scheme_regions": 48263,
+        "part_scheme_regions": 21444,
+        "context_regions": 9931,
+        "context_regions_refined": 8510,
+        "lead_in_regions": 6,
+        "scheme_levels_regions": 858,
+        "scheme_indicative_regions": 807,
+        "booklet_regions": 78,
+        "display_context_regions": 13,
+        "scheme_grid_regions": 275,
+        "rubric_regions": 53,
+        "full_question_regions": 264,
+        "extract_regions": 8,
+        "source_lead_in_regions": 251,
+        "required_insert_regions": 92,
+        "resource_regions": 267,
+        "figure_regions": 42,
+        "material_regions": 41,
+        "inline_source_regions": 537,
+        "inline_question_regions": 77
+      },
+      "scope": "Declared source regions in the listed fields of all enabled packs. Checks cover shape, coordinate order, normalized bounds, zero-based Business rectangles in PDF points, one-based Psychology boxes in PDF points and one-based Cambridge Technical figure bands. Original PDF page extents are outside this scan."
+    },
+    "evidence": "audit/regenerated/asset-and-geometry-summary.json"
   }
 }
