@@ -1077,8 +1077,14 @@ export const deleteClassGroup = id => terminalRpc('teacher_delete_group', { p_gr
 export const sharedStudySummary = (id, student) => terminalRpc('teacher_student_summary', { p_class_id: id, p_student_id: student });
 
 export const teacherCreateHomework = params => terminalRpc('teacher_create_homework', params);
-export const teacherListHomework = params => terminalRpc('teacher_list_homework', params);
-export const studentListHomework = () => terminalRpc('student_list_homework');
+export async function teacherListHomework(params) {
+  const [fixed, personalised] = await Promise.all([terminalRpc('teacher_list_homework', params), teacherListPersonalisedHomework(params)]);
+  return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+}
+export async function studentListHomework() {
+  const [fixed, personalised] = await Promise.all([terminalRpc('student_list_homework'), studentListPersonalisedHomework()]);
+  return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+}
 export const studentStartHomework = params => terminalRpc('student_start_homework', params);
 export const studentRevealHomeworkAnswer = params => terminalRpc('student_reveal_homework_answer', params);
 export const studentSubmitHomework = params => terminalRpc('student_submit_homework', params);
@@ -1097,3 +1103,11 @@ async function homeworkDraft(operation, id, value) {
 export const homeworkDraftLoad = id => homeworkDraft('load', id);
 export const homeworkDraftSave = (id, value) => homeworkDraft('save', id, value);
 export const homeworkDraftClear = id => homeworkDraft('clear', id);
+
+export const teacherCreatePersonalisedHomework = params => terminalRpc('teacher_create_personalised_homework', params);
+export const teacherListPersonalisedHomework = params => terminalRpc('teacher_list_personalised_homework', params);
+export const teacherPersonalisedResults = params => terminalRpc('teacher_personalised_results', params);
+export const studentListPersonalisedHomework = () => terminalRpc('student_list_personalised_homework');
+export const studentPinPersonalisedHomework = params => terminalRpc('student_pin_personalised_homework', params);
+export const studentRevealPersonalisedAnswer = params => terminalRpc('student_reveal_personalised_answer', params);
+export const studentSubmitPersonalisedHomework = params => terminalRpc('student_submit_personalised_homework', params);

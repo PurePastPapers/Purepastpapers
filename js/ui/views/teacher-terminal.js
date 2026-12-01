@@ -36,8 +36,8 @@ function classDetails(c, homework) {
     ${roster(c)}
     <div data-summary-panel aria-live="polite"></div>
   </div><div class="account-col">
-    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a></div>
-      ${homework.map(h => html`<a href="#/teacher/results/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
+    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a><a class="btn" href="${classUrl(c.id)}/personalised">Set personalised homework</a></div>
+      ${homework.map(h => html`<a href="#/teacher/${['topic', 'mistakes'].includes(h.kind) ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
     ${card('Groups', html`${c.groups.map(g => html`<fieldset class="stack">
       <legend>${g.name}</legend>
       ${c.members.map(m => html`<label><input type="checkbox" data-group="${g.id}" data-student="${m.student_id}" ${g.student_ids.includes(m.student_id) ? 'checked' : ''} /> ${m.display_name}</label>`)}

@@ -22,8 +22,9 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
-const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-2');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-3');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2'))[name] });
+const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=teacher-3'))[name] });
 const papersView = () => import('./ui/views/papers.js');
 const comingSoonView = () => import('./ui/views/coming-soon.js');
 let flashcardsStyles;
@@ -76,6 +77,9 @@ const ROUTES = [
   { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },
   { path: '/homework', load: homeworkView('mountStudentHomework'), auth: true, member: true },
   { path: '/homework/:homeworkId', load: homeworkView('mountHomeworkSession'), auth: true, member: true },
+  { path: '/teacher/class/:classId/personalised', load: personalisedView('mountTeacherPersonalisedHomework'), auth: true, staff: true },
+  { path: '/teacher/personalised/:homeworkId', load: personalisedView('mountTeacherPersonalisedResults'), auth: true, staff: true },
+  { path: '/homework/personalised/:homeworkId', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
   { path: '/classes', load: terminalView, auth: true, member: true },
   { path: '/join', load: terminalView, auth: true },
   { path: '/join/:code', load: terminalView, auth: true },
