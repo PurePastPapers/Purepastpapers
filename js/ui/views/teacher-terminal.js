@@ -27,7 +27,7 @@ function roster(c) {
     </div></div>`) : html`<p>Students appear here after they join with your code.</p>`);
 }
 
-function classDetails(c) {
+function classDetails(c, homework) {
   const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
   return html`<div class="account-grid"><div class="account-col">
     ${card('Invite students', html`<i class="tape tape--l" aria-hidden="true"></i><p>Class join code <strong data-join-code>${c.join_code}</strong></p>
@@ -36,6 +36,8 @@ function classDetails(c) {
     ${roster(c)}
     <div data-summary-panel aria-live="polite"></div>
   </div><div class="account-col">
+    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a></div>
+      ${homework.map(h => html`<a href="#/teacher/results/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
     ${card('Groups', html`${c.groups.map(g => html`<fieldset class="stack">
       <legend>${g.name}</legend>
       ${c.members.map(m => html`<label><input type="checkbox" data-group="${g.id}" data-student="${m.student_id}" ${g.student_ids.includes(m.student_id) ? 'checked' : ''} /> ${m.display_name}</label>`)}
@@ -50,7 +52,7 @@ function pupilClasses(classes) {
       Share my Data Hub with my teacher</label>
       <p class="small muted">Your teacher can see your revision activity and marks while this is on. You can turn it off at any time. Your submitted homework results are shared separately.</p>
       <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>`))}
-    <div><a class="btn" href="#/join">Join a class</a></div></div>`;
+    <div class="row"><a class="btn" href="#/homework">My homework</a><a class="btn" href="#/join">Join a class</a></div></div>`;
 }
 
 function joinForm(code) {
@@ -78,7 +80,7 @@ export async function mount(element, context) {
   let content;
   if (joining) content = joinForm(code);
   else if (pupil) content = pupilClasses(await api.myClasses());
-  else if (detail) content = classDetails(detail);
+  else if (detail) content = classDetails(detail, await api.teacherListHomework({ p_class_id: classId }));
   else content = teacherHome(await api.teacherClasses());
   setHtml(element, html`${pageHead({ title, crumbs: detail ? [{label:'Teacher terminal', href:'#/teacher'}, {label:title}] : [] })}
     <p role="alert" data-error></p>${content}`);

@@ -1,10 +1,15 @@
 # Teacher terminal plan and implementation
 
-**Phase 1 is implemented on the review branch.** The public launch flag is off.
+**Phases 1 and 2 are implemented on the review branch.** The public launch flag is off.
 Approved staff open `#/teacher`. Invited testers use `#/join/<code>` or enter a
 code at `#/join`. Their memberships and revocable sharing controls live at
 `#/classes`. Operator provisioning, revocation and rollback are in
 [the phase 1 runbook](teacher-phase1-admin.md).
+
+Teachers can set a fixed paper or built test with a deadline for a class, group or individual.
+Each assigned pupil gets a subject-specific snapshot. Opening a scheme first saves a locked
+copy of the typed answer and handwriting. Submitted results include self marks, time
+from start to submission (including breaks), late status and topic/spec-point losses.
 
 ## Who decides
 

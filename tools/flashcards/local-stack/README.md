@@ -22,6 +22,7 @@ node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-c
 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-fsrs.mjs
 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-catalogue.mjs
 PPP_TEACHER_QA=1 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-teacher-phase1.mjs
+PPP_TEACHER_QA=1 node tools/flashcards/local-stack/run-browser-check.mjs tools/flashcards/check-teacher-homework.mjs
 ```
 
 Each run recreates the `ppp_fc_browser` database (or a fresh `ppp_fc_*` database per

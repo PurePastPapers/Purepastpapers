@@ -594,6 +594,7 @@ export const changePassword = (currentPassword, newPassword) => activeAdapter.ch
 export async function deleteAccount() {
   const owner = user.user_id;
   await activeAdapter.deleteUser(owner, user.email);
+  if (globalThis.indexedDB) await import('./homework-drafts.js').then(store => store.clearOwner(owner)).catch(() => {});
   if (globalThis.indexedDB) await ink.deleteInkOwnerData(owner).catch(() => {});
   user = null;
   setLegacyMode(false);
@@ -1074,3 +1075,25 @@ export const createClassGroup = (id, name) => terminalRpc('teacher_create_group'
 export const setGroupMember = (id, student, enabled) => terminalRpc('teacher_set_group_member', { p_group_id: id, p_student_id: student, p_enabled: enabled });
 export const deleteClassGroup = id => terminalRpc('teacher_delete_group', { p_group_id: id });
 export const sharedStudySummary = (id, student) => terminalRpc('teacher_student_summary', { p_class_id: id, p_student_id: student });
+
+export const teacherCreateHomework = params => terminalRpc('teacher_create_homework', params);
+export const teacherListHomework = params => terminalRpc('teacher_list_homework', params);
+export const studentListHomework = () => terminalRpc('student_list_homework');
+export const studentStartHomework = params => terminalRpc('student_start_homework', params);
+export const studentRevealHomeworkAnswer = params => terminalRpc('student_reveal_homework_answer', params);
+export const studentSubmitHomework = params => terminalRpc('student_submit_homework', params);
+export const teacherHomeworkResults = params => terminalRpc('teacher_homework_results', params);
+
+async function homeworkDraft(operation, id, value) {
+  const owner = cloudAccountId();
+  if (!owner) throw new Error('Your cloud account is required for this draft.');
+  const store = await import('./homework-drafts.js');
+  if (owner !== cloudAccountId()) throw new Error('Your account changed.');
+  const result = await store[operation](owner, id, value);
+  if (owner !== cloudAccountId()) throw new Error('Your account changed.');
+  return result;
+}
+
+export const homeworkDraftLoad = id => homeworkDraft('load', id);
+export const homeworkDraftSave = (id, value) => homeworkDraft('save', id, value);
+export const homeworkDraftClear = id => homeworkDraft('clear', id);

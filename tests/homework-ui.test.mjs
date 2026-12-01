@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { homeworkSnapshot } from '../js/ui/views/homework.js';
+
+test('homework freezes an ordered fixed selection and reporting information', () => {
+  const subject = { subject_id: 'fixture' };
+  const paper = { paper_id: 'paper', title: 'Example paper', board: 'Board' };
+  const question = id => ({ question_id: id, subject_id: 'fixture', paper_id: 'paper', source_type: 'real_past_paper', question_number: id, marks: 2, difficulty: 'medium', content: { question_html: '<p>Question</p>' }, primary_spec_points: ['fixture-point'] });
+  const questionsById = new Map(['1', '2'].map(id => [id, question(id)]));
+  const bundle = { subject, questionsById, papersById: new Map([['paper', paper]]) };
+  const snapshot = homeworkSnapshot(bundle, ['2', '1'], 'Homework');
+  assert.equal(snapshot.subjectId, 'fixture');
+  assert.deepEqual(snapshot.groups.flatMap(g => g.parts.map(p => p.id)), ['2', '1']);
+  assert.equal(snapshot.totalMarks, 4);
+  assert.deepEqual(snapshot.groups[0].parts[0].specPoints, [{ id: 'fixture-point', label: 'fixture-point' }]);
+  assert.deepEqual(snapshot.choices, []);
+  questionsById.get('2').marks = 10;
+  assert.equal(snapshot.groups[0].parts[0].maxMarks, 2);
+});
