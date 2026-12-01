@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {createSpecIndex} from '../js/engine/spec-index.js';
 import {validateBundle} from '../js/data/schema.js';
 import {testPool} from '../js/engine/practice-modes.js';
@@ -69,4 +69,23 @@ for (const sample of ['SAM1','SAM2','SAM2026']) test(`${sample} 2A: specimen the
   assert.equal(selection.reduce((sum,id)=>sum+byId.get(id).marks,0),96);
   assert.equal(paper.official_maximum_marks,99);
   assert.deepEqual(validateBundle({subject:{subject_id:'AQA_GCSE_RS_8062'},papers,questions,questionsById:byId},index),[]);
+});
+
+test('all RS parts contain full visible prompts with printed choices and evaluation instructions', () => {
+  const paths = readdirSync(new URL('../data/packs/gcsers/', import.meta.url)).filter(name => name.endsWith('.json'));
+  assert.equal(paths.length, 27);
+  let count = 0;
+  for (const name of paths) {
+    const {questions} = read(`../data/packs/gcsers/${name}`);
+    for (const q of questions) {
+      const prompt = q.content.question_html;
+      assert.ok(prompt?.startsWith('<p>'), q.question_id);
+      assert.doesNotMatch(prompt, /\bbox<\/p>|[\uE000-\uF8FF]/, q.question_id);
+      if (q.multiple_choice) for (const option of ['A.', 'B.', 'C.', 'D.']) assert.ok(prompt.includes(`<li>${option} `), `${q.question_id} ${option}`);
+      if (q.extended_response) { assert.match(prompt, /Evaluate this statement/); assert.ok((prompt.match(/<li>/g) || []).length >= 4); }
+      assert.ok(q.provenance.scheme_source_url && q.context.official_resources[0].url);
+      count++;
+    }
+  }
+  assert.equal(count, 450);
 });
