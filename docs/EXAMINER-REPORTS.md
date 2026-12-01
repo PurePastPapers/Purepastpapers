@@ -155,3 +155,12 @@ printed question heading. To regenerate, supply both `WRE` reports and matching
 `QP` papers under their AQA filenames, run
 `python3 tools/reports/aqa_gcsepsych_archives.py --pdf-dir /path/to/pdfs`, and
 rebuild the report index with `python3 tools/reports/extract.py --index-only`.
+
+The archived OCR GCSE Physical Education reports link to printed question and
+section headings for June 2018 and June 2019. Both Autumn 2020 components link
+to their paper-wide feedback on PDF pages 3–6. The Paper 2 cover and overview
+body identify J587/02 despite the running header’s Paper 1 label. Supply the six
+reports under their OCR filenames with the matching question and mark scheme PDFs
+as `PAPER_ID-paper.pdf` and `PAPER_ID-scheme.pdf`. Then run
+`python3 tools/reports/ocr_pe_archives.py --pdf-dir /path/to/pdfs` and
+`python3 tools/reports/extract.py --index-only`.
