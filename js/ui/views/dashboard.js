@@ -2,7 +2,7 @@
 // short "at a glance". Deliberately not suggestive: no "do this next" plans or nudges.
 
 import { CONTENT } from '../../config/app.config.js';
-import { FEATURES } from '../../config/phases.js';
+import { FEATURES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { html, on, setHtml } from '../../core/dom.js';
 import { fmtDuration, fmtRelative } from '../../core/utils.js';
 import * as api from '../../data/api.js';
@@ -29,7 +29,6 @@ const SECTIONS = [
 const SOON = [
   { href: links.aiPapers(), label: 'AI practice questions', feature: 'aiPastPapers' },
   { href: links.predicted(), label: 'AI predicted papers', feature: 'predictedPapers' },
-  { href: links.aiMarking(), label: 'AI marking', feature: 'aiMarking' },
 ];
 
 export async function mount(element, context) {
@@ -127,7 +126,9 @@ export async function mount(element, context) {
         </section>
         <section class="card tilt-2" aria-labelledby="later-title">
           <i class="tape tape--r" aria-hidden="true"></i>
-          <h2 id="later-title">Coming later</h2>
+          <h2 id="later-title">Site updates</h2>
+          <p class="small"><a href="${links.aiMarking()}">AI marking school pilot</a></p>
+          <h3>Coming later</h3>
           <div class="soon-list">
             ${SOON.filter((item) => !FEATURES[item.feature]?.enabled).map((item) => html`<a class="tag tag--soon" href="${item.href}">${item.label}</a>`)}
           </div>

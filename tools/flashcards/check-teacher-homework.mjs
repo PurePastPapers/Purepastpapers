@@ -56,6 +56,7 @@ try {
   await ordinary.goto('http://localhost:5173/#/homework');
   await ordinary.getByRole('heading', {name:'That page does not exist'}).waitFor();
   console.log('ok - ordinary account has no teacher or homework entry points');
+  await ordinary.context().close();
   const pupil = await signIn('school');
   await pupil.goto('http://localhost:5173/#/teacher');
   await pupil.getByRole('heading', {name:'That page does not exist'}).waitFor();

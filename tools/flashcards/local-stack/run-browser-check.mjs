@@ -45,7 +45,9 @@ try {
       PPP_LOCAL_STACK_ORIGIN: origin,
     },
   });
-  [code] = await once(child, 'exit');
+  const [status, signal] = await once(child, 'exit');
+  if (signal) throw new Error(`Browser check stopped by ${signal}`);
+  code = status;
 } finally {
   server.close();
   await rm(directory, { recursive: true, force: true });

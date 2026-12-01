@@ -17,7 +17,7 @@ export function bindInkPreviews(root) {
       body.textContent = 'Loading handwriting…';
       try {
         const [record, editor] = await Promise.all([
-          api.loadInk(node.dataset.inkPreview, node.dataset.inkPart), import('./ink-editor.js'),
+          api.loadInk(node.dataset.inkPreview, node.dataset.inkPart), import('./ink-editor.js?v=marking-ink-2'),
         ]);
         if (!node.isConnected || api.currentUser()?.user_id !== owner) return;
         if (record) {
