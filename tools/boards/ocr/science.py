@@ -31,7 +31,7 @@ INSERT_PAGES = {
     'OCR_H420_2018_JUNE_02': {'16': (2,)},
     'OCR_H420_2019_JUNE_01': {'17': (2,)},
     'OCR_H420_2021_NOVEMBER_01': {'17': (2,), '18': (3,)},
-    'OCR_H420_2022_JUNE_01': {'16': (2,)},
+    'OCR_H420_2022_JUNE_01': {'16(c)': (2,)},
 }
 ERRATA = {
     'OCR_H420_2017_JUNE_01': {'20(a)': (1,)},
@@ -246,7 +246,7 @@ def build_one(config, paper, sources, *, review=None):
                                          'sha256': documents[resource]['sha256'], 'regions': regions})
             intro_text = '\n'.join(candidate['context'][key]['text'] for key in intro_keys)
             for key in intro_keys:
-                src = candidate['context'][key]['regions']
+                src = review.get('context_regions', {}).get(key, candidate['context'][key]['regions'])
                 if '+' in key:
                     heading = 'Questions ' + key.replace('+', ' and ')
                     context_asset = key.replace('+', '_')
@@ -267,8 +267,9 @@ def build_one(config, paper, sources, *, review=None):
                 add_intro(f'Source figure or table from {earlier}', 'question_paper',
                           ('FIG_' if figure_regions else '') + asset_name(earlier),
                           figure_regions or by_label[earlier]['regions'])
-            if q in INSERT_PAGES.get(pid, {}) and 'insert' in pdfs:
-                for n in INSERT_PAGES[pid][q]:
+            if 'insert' in pdfs:
+                insert_pages = INSERT_PAGES.get(pid, {})
+                for n in insert_pages.get(label, insert_pages.get(q, ())):
                     add_intro(f'Official insert, page {n}', 'insert', f'INSERT_{n}', full_pages(pdfs['insert'], (n,)))
             for corrected, pages in ERRATA.get(pid, {}).items():
                 if 'erratum' in pdfs and (label == corrected or label.startswith(corrected+'(')):

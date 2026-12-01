@@ -19,8 +19,12 @@ STOP = re.compile(r"^END OF QUESTIONS|^Additional (?:answer )?(?:page|space)", r
 RUBRIC = re.compile(r"^(?:Answer all questions|Do not write\b|outside the\b|box$|Turn over\b|"
                     r"Question \d+ continues|There (?:are no questions|is no question)|"
                     r"ANSWER IN THE SPACES PROVIDED|BLANK PAGE|DO NOT WRITE ON THIS PAGE|"
-                    r"Copyright information|Section [AB](?:\b|$)|"
+                    r"Copyright information|(?:End of )?Section [AB](?:\b|$)|"
                     r"Answer (?:all of |all )?questions?\b|[_\.]{8,})", re.I)
+# Newer editions encode an answer-space rule as a control glyph and replacement characters.
+ANSWER_RULE = re.compile(r"\x08\ufffd{85}")
+# Some older PDFs extract the top stroke of a radical as repeated ligatures.
+RADICAL_BAR = re.compile(r"ﬃ{8,}")
 SCHEME_TOTAL = re.compile(r"^Question\s+(\d{1,2})\s+Total\b", re.I)
 SUBTOTAL = re.compile(r"^Sub[- ]?total\b", re.I)
 PAPER_TOTAL = re.compile(r"^(?:Question Paper Total|Total for Paper)\b", re.I)
@@ -111,6 +115,9 @@ def question_pages(doc):
             x, y, x1, _ = line.box
             if x1 < left or x >= right or not 44 < y < page.rect.height - 70:
                 continue
+            # Some booklet editions place a centered folio just inside the text scan's top edge.
+            if y < 52 and abs(x + x1 - page.rect.width) < 20 and line.text == str(page.number + 1):
+                continue
             if STOP.match(line.text):
                 anchors.append((page.number, y, '', ''))
                 stopped = True
@@ -125,10 +132,12 @@ def question_pages(doc):
                 number, part = str(int(label.group(1))), re.sub(r'\s+', '', label.group(2))
                 has_prompt = bool(line.text[label.end():].strip())
                 nearby = [other for other in lines if 101 <= other.box[0] < right and
-                          other.box[1] <= y + 8 and other.box[3] >= y - 2 and
+                          other.box[1] <= y + 8 and
+                          (other.box[3] >= y - 2 or
+                           (other.box[3] >= y - 5 and RADICAL_BAR.fullmatch(other.text))) and
                           not RUBRIC.match(other.text)]
                 if has_prompt or part or nearby:
-                    # Large integral signs can extend well above the printed question number.
+                    # Large integrals and radicals can extend above the printed question number.
                     low = min([y] + [other.box[1] for other in nearby if other.box[1] >= 44])
                     anchors.append((page.number, low, number, part))
             body.append(line)
@@ -200,8 +209,9 @@ def extract_questions(doc):
                 bands.append(make_band(doc, pi, left, right, own_boxes))
                 texts.extend(item.text for item in own)
             if tail:
-                bridge.append(make_band(doc, pi, left, right, [line.box for line in tail] +
-                                        [box for box in images if box[1] > limit]))
+                tail_graphics = [box for box in images if box[1] > limit]
+                if tail_graphics or any(not ANSWER_RULE.fullmatch(line.text) for line in tail):
+                    bridge.append(make_band(doc, pi, left, right, [line.box for line in tail] + tail_graphics))
         if bands:
             segments.append(Segment(number, part, mark, bands, ' '.join(texts), bridge, found_mc))
     units = [s for s in segments if s.marks is not None]
