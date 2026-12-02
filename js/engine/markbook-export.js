@@ -7,10 +7,13 @@ const list = (value) => (Array.isArray(value) ? value : []);
 const partsOf = (snapshot) => list(snapshot?.groups).flatMap((group) => list(group.parts));
 const dateOnly = (iso) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
 const pct = (mark, max) => (max > 0 ? Math.round((mark / max) * 1000) / 10 : null);
+// Unmarked answers (mark null: teacher or AI marking still to do) leave the cell blank and stay out of totals.
+const marked = (answers) => answers.filter((a) => a.mark != null && Number.isFinite(Number(a.mark)));
 const byName = (names) => (a, b) => (names.get(a.student_id) || '').localeCompare(names.get(b.student_id) || '');
 
 /** Who gave the marks in a submitted row (rows come from withTeacherMarks). */
 export function markedBy(answers) {
+  if (marked(answers).length < answers.length) return 'Waiting for marking';
   const teacher = answers.filter((a) => a.source === 'teacher_marked').length;
   if (!teacher) return 'Self-marked';
   return teacher === answers.length ? 'Teacher' : 'Teacher and self';
@@ -31,11 +34,12 @@ export function homeworkTable(result, names, { now = Date.now() } = {}) {
     if (!row.submitted_at) return [name, status, '', '', ...parts.map(() => null), null, null, null, ''];
     const answers = list(row.answers);
     const byId = new Map(answers.map((a) => [a.question_id, a]));
-    const total = answers.reduce((sum, a) => sum + (Number(a.mark) || 0), 0);
-    const outOf = answers.reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0);
+    const done = marked(answers);
+    const total = done.reduce((sum, a) => sum + Number(a.mark), 0);
+    const outOf = done.reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0);
     const seconds = row.elapsed_seconds ?? homeworkElapsedSeconds(row);
     return [name, status, dateOnly(row.submitted_at), seconds == null ? '' : Math.round(seconds / 60),
-      ...parts.map((part) => (byId.has(part.id) ? Number(byId.get(part.id).mark) : null)),
+      ...parts.map((part) => (byId.get(part.id)?.mark != null ? Number(byId.get(part.id).mark) : null)),
       total, outOf, pct(total, outOf), markedBy(answers)];
   });
   return { name: result.title || 'Homework', headers, rows };
@@ -51,8 +55,10 @@ export function classMarkbook(homeworks, names, { as = 'marks' } = {}) {
     for (const h of ordered) {
       const row = list(h.result?.students || h.result?.recipients).find((r) => r.student_id === id);
       if (!row?.submitted_at) { cells.push(null); continue; }
-      const mark = list(row.answers).reduce((s, a) => s + (Number(a.mark) || 0), 0);
-      const max = list(row.answers).reduce((s, a) => s + (Number(a.max_marks) || 0), 0);
+      const done = marked(list(row.answers));
+      if (!done.length) { cells.push(null); continue; }
+      const mark = done.reduce((s, a) => s + Number(a.mark), 0);
+      const max = done.reduce((s, a) => s + (Number(a.max_marks) || 0), 0);
       percents.push(pct(mark, max));
       cells.push(as === 'marks' ? mark : pct(mark, max));
     }

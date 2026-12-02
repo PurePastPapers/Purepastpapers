@@ -39,3 +39,10 @@ test('xlsx is a zip holding the sheet', () => {
   assert.match(text, /<v>3<\/v>/);
   assert.equal(fileName('Memory: check!', 'xlsx'), 'Memory-check.xlsx');
 });
+
+test('answers still waiting for a teacher or AI mark are blank and left out of totals', () => {
+  const pending = { ...result, students: [{ student_id: 's2', started_at: '2026-12-03T10:00:00Z', submitted_at: '2026-12-03T10:30:00Z', answers: [
+    { question_id: 'q1', mark: 2, max_marks: 2, source: 'teacher_marked' }, { question_id: 'q2', mark: null, max_marks: 16, source: 'unmarked' }] }] };
+  const row = homeworkTable(pending, names, { now: Date.parse('2026-12-05T00:00:00Z') }).rows[0];
+  assert.deepEqual(row.slice(4), [2, null, 2, 2, 100, 'Waiting for marking']);
+});

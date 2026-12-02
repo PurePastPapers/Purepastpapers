@@ -84,11 +84,11 @@ export async function mount(element, context) {
               <span class="mbq__score">${review.mark} / ${part.maxMarks}</span>
               <button class="btn btn--sm" type="button" data-edit="${s.student_id}">Change</button></article>`;
             return html`<article class="card stack mbq__answer" data-pupil="${s.student_id}">
-              <header class="mbq__who"><h2>${who(s)}</h2><span class="small muted">Self mark: ${a.mark == null ? 'not marked' : `${a.mark} / ${part.maxMarks}`}</span></header>
+              <header class="mbq__who"><h2>${who(s)}</h2><span class="small muted">${a.ai_mark != null ? `AI mark: ${a.ai_mark} / ${part.maxMarks}, check it` : a.mark == null ? 'Not self-marked' : `Self mark: ${a.mark} / ${part.maxMarks}`}</span></header>
               ${a.typed_answer ? html`<p class="mbq__typed">${a.typed_answer}</p>` : hasInk(a.ink) ? '' : html`<p class="muted">No answer written.</p>`}
               ${hasInk(a.ink) ? html`<div data-ink="${s.student_id}"></div>` : ''}
               <form class="stack" data-mark-form="${s.student_id}">
-                ${markPicker({ id: s.student_id, max: part.maxMarks, value: review?.mark ?? '', attr: 'teacher-mark', label: `Your mark out of ${part.maxMarks}` })}
+                ${markPicker({ id: s.student_id, max: part.maxMarks, value: review?.mark ?? a.ai_mark ?? '', attr: 'teacher-mark', label: `Your mark out of ${part.maxMarks}` })}
                 <label class="field"><span class="field__label">Short feedback (optional)</span><textarea class="input" name="feedback" maxlength="1000" rows="2">${review?.feedback || ''}</textarea></label>
                 <div class="row"><button class="btn btn--primary" type="submit">Save and go to the next answer</button><p role="status" class="small" data-status></p></div>
               </form></article>`;
