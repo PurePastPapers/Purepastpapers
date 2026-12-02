@@ -65,6 +65,8 @@ export function describe(n) {
       return { icon: 'user', tone: 'warn', text: html`New teacher request from <b>${d.applicant_name || 'someone'}</b>${d.school ? html` at ${d.school}` : ''}.`, cta: 'Review request', href: '#/teacher-requests', group: 'other' };
     case 'teacher_approved':
       return { icon: 'checkCircle', tone: 'good', text: html`Your teacher request was approved. The Teacher terminal is ready for you.`, cta: 'Open', href: '#/teacher-signup', group: 'other' };
+    case 'teacher_removed':
+      return { icon: 'info', tone: '', text: html`Your teacher access was removed by the PurePastPapers team.${d.note ? html` "${d.note}"` : ''}`, cta: 'See details', href: '#/teacher-signup', group: 'other' };
     case 'teacher_declined':
       return { icon: 'info', tone: '', text: html`Your teacher request wasn't approved.${d.note ? html` "${d.note}"` : ''}`, cta: 'See details', href: '#/teacher-signup', group: 'other' };
     default:

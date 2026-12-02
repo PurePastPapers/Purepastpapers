@@ -1,5 +1,6 @@
 // Teacher requests: where site owners (Supabase site_owners) approve or decline teacher sign-ups.
 // Approving adds the account to ppp_teacher_private.staff and sends the teacher a notification.
+// The Teachers list lets an administrator take teacher access away again (owner_remove_teacher).
 import * as api from '../../data/api.js';
 import { html, on, raw, setHtml } from '../../core/dom.js';
 import { openModal, pageHead, toast } from '../ui.js';
@@ -38,6 +39,11 @@ function requestCard(r) {
 }
 
 function decidedRow(r) {
+  if (r.status === 'removed') return html`<li class="treq-done__row">
+    <span class="tag">Removed</span>
+    <span><b>${r.name}</b>${r.note ? html` · <span class="muted">“${r.note}”</span>` : ''}</span>
+    <span class="small muted">${r.removed_by_name || 'Administrator'} · ${day(r.removed_at)}</span>
+  </li>`;
   return html`<li class="treq-done__row">
     <span class="tag ${r.status === 'approved' ? 'tag--good' : 'tag--warn'}">${r.status === 'approved' ? 'Approved' : 'Declined'}</span>
     <span><b>${r.full_name}</b> · ${r.school}</span>
@@ -45,11 +51,28 @@ function decidedRow(r) {
   </li>`;
 }
 
-function view(list) {
+function teacherRow(t) {
+  const classes = Number(t.classes) || 0;
+  return html`<li class="tlist__row" data-teacher="${t.user_id}">
+    <div class="tlist__who">
+      <span><b>${t.name}</b>${t.is_me ? html` <span class="small muted">(you)</span>` : ''}</span>
+      <span class="small muted tlist__meta">${t.email}${t.school ? html` · ${t.school}` : ''}</span>
+    </div>
+    <span class="small muted tlist__classes">${classes} ${classes === 1 ? 'class' : 'classes'}</span>
+    ${t.is_admin
+      ? html`<span class="tag tag--good tlist__end" title="Administrators have every teacher and pupil feature">Administrator</span>`
+      : html`<button type="button" class="btn btn--sm tlist__end" data-remove="${t.user_id}">Remove access</button>`}
+  </li>`;
+}
+
+function view(list, staff) {
   const pending = list.filter(r => r.status === 'pending');
-  const decided = list.filter(r => r.status !== 'pending' && r.status !== 'unverified');
+  const removed = (staff?.removed || []).map(r => ({ ...r, status: 'removed', decided_at: r.removed_at }));
+  const decided = [...list.filter(r => r.status !== 'pending' && r.status !== 'unverified'), ...removed]
+    .sort((a, b) => new Date(b.decided_at) - new Date(a.decided_at));
+  const teachers = staff?.teachers || [];
   return html`${pageHead({ crumbs: [{ label: 'Home', href: links.home() }, { label: 'Account', href: links.account() }, { label: 'Teacher requests' }],
-      title: 'Teacher requests', sub: 'for site owners · William, Aaron and Mimanshak see the same list' })}
+      title: 'Teacher requests', sub: 'for administrators · William, Aaron and Mimanshak see the same list' })}
     <div class="treq-page">
       <section class="stack">
         <h2 class="treq-page__h">Waiting for you <span class="count">${pending.length}</span></h2>
@@ -62,8 +85,14 @@ function view(list) {
           <li><b>Their log-in email</b> means they asked from an account made with that school email and confirmed it, so the inbox is theirs.</li>
           <li><b>Partner school address</b> means the email is on a partner school’s domain, such as @reachfree.co.uk. Only partner schools can ask.</li>
           <li>Approving gives them the Teacher terminal straight away.</li>
+          <li><b>Remove access</b> takes the Teacher terminal away. Their classes and homework are kept but closed, and they come back if you approve them again.</li>
         </ul>
       </aside>
+      ${staff ? html`<section class="card ruled tlist">
+        <h2 class="card__title">Teachers <span class="count count--quiet">${teachers.length}</span></h2>
+        <p class="small muted">Everyone who can open the Teacher terminal. Administrators always keep access.</p>
+        <ul class="tlist__list">${teachers.map(teacherRow)}</ul>
+      </section>` : ''}
       <section class="card ruled treq-done">
         <h2 class="card__title">Recently decided</h2>
         <ul class="treq-done__list">${decided.map(decidedRow)}</ul>
@@ -79,16 +108,42 @@ export async function mount(element, context) {
     return;
   }
   let list = await api.ownerTeacherRequests();
-  const draw = () => setHtml(element, view(list));
+  // Older api.js (open tab before a deploy) has no ownerTeachers: the page still works without the list.
+  let staff = typeof api.ownerTeachers === 'function' ? await api.ownerTeachers().catch(() => null) : null;
+  const draw = () => setHtml(element, view(list, staff));
   draw();
   on(element, 'click', '[data-approve]', async (_, button) => {
     const r = list.find(x => x.id === button.dataset.approve);
     if (await decide(r, 'approved')) toast(`${r.full_name} is now a teacher. They’ve been sent a notification.`, { type: 'success' });
   });
   on(element, 'click', '[data-decline]', (_, button) => openDecline(list.find(x => x.id === button.dataset.decline)));
+  on(element, 'click', '[data-remove]', (_, button) => openRemove(staff.teachers.find(t => t.user_id === button.dataset.remove)));
+  async function openRemove(t) {
+    const classes = Number(t.classes) || 0;
+    const answer = await openModal({
+      title: `Remove teacher access from ${t.name}?`,
+      body: html`<p>They lose the Teacher tab straight away and become a normal pupil account.
+        ${classes ? html`Their ${classes === 1 ? 'class is' : `${classes} classes are`} kept with all pupils and homework, but closed: new pupils can’t join and nothing new can be set.` : ''}
+        If you approve them again later, everything comes back.</p>
+        <label class="field"><span class="field__label">Note to them (optional)</span>
+        <textarea class="input" name="note" rows="3" maxlength="300" placeholder="e.g. You’ve left Reach Free School."></textarea></label>`,
+      actions: [{ label: 'Cancel', cancel: true }, { label: 'Remove access', variant: 'danger', collect: dialog => ({ note: dialog.querySelector('[name=note]').value }) }],
+    });
+    if (!answer) return;
+    try {
+      staff = await api.ownerRemoveTeacher(t.user_id, answer.note);
+      draw();
+      toast(`${t.name} is no longer a teacher. They’ve been sent a notification.`, { type: 'success' });
+    } catch (error) {
+      toast(error.message || 'Please try again.', { type: 'error' });
+      staff = await api.ownerTeachers().catch(() => staff);
+      draw();
+    }
+  }
   async function decide(r, decision, reason = '') {
     try {
       list = await api.ownerDecideTeacherRequest(r.id, decision, reason);
+      if (staff) staff = await api.ownerTeachers().catch(() => staff);
       draw();
       return true;
     } catch (error) {
