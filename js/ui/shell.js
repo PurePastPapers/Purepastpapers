@@ -100,6 +100,7 @@ function frame() {
                     <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${member ? homeworkTab('menu__item') : ''}${staff ? teacherTab('menu__item') : ''}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
                     ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
+                    ${api.cloudAccountId() ? html`<a class="menu__item" href="#/join" data-nav="/join">Join a class</a>` : ''}
                     <a class="menu__item" href="${links.account()}" data-nav="/account">Account and settings</a>
                   </nav>
                   <div class="menu__foot">
