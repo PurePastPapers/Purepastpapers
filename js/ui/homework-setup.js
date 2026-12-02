@@ -4,6 +4,8 @@ import { html, on } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { specIndex } from '../data/content-repository.js';
 import { createTestSnapshot } from '../engine/test-snapshot.js?v=20261127-pdf3';
+import { fmtMinutes } from '../core/utils.js';
+import { withExtraTime } from '../engine/extra-time.js';
 import { openModal } from './ui.js';
 
 const list = value => Array.isArray(value) ? value : [];
@@ -34,7 +36,7 @@ export function classDefaults(klass) {
 const dateValue = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 /** Markup for title, pupils, due date, instructions, marking and mark scheme access. */
-export function homeworkDetails({ klass, title = '', minutes = null }) {
+export function homeworkDetails({ klass, title = '', minutes = null, timeLimit = false, limitMinutes = null }) {
   const members = list(klass?.members);
   const { marking, scheme, aiAllowed } = classDefaults(klass);
   const due = new Date(Date.now() + 7 * 86400000);
@@ -51,7 +53,7 @@ export function homeworkDetails({ klass, title = '', minutes = null }) {
         </div>
         <p class="small muted" data-hw-all>${members.length ? `All ${members.length} pupils get it.` : 'Nobody has joined this class yet.'}</p>
         <div data-hw-some hidden>
-          <div class="hw-pupils">${members.map(m => html`<label class="check checkpoint hw-pupil"><input type="checkbox" data-hw-pupil="${m.student_id}" checked><span>${m.display_name || 'Pupil'}</span></label>`)}</div>
+          <div class="hw-pupils">${members.map(m => html`<label class="check checkpoint hw-pupil"><input type="checkbox" data-hw-pupil="${m.student_id}" data-hw-extra="${Number(m.extra_time_pct) || 0}" data-hw-name="${m.display_name || 'Pupil'}" checked><span>${m.display_name || 'Pupil'}</span></label>`)}</div>
           <div class="row row--tight"><button type="button" class="btn btn--sm" data-hw-all-on>Select all</button><button type="button" class="btn btn--sm btn--ghost" data-hw-all-off>Clear</button><span class="small muted">Tip: tick everyone, then untick the pupils who are away.</span></div>
         </div>
       </div></div>
@@ -69,6 +71,17 @@ export function homeworkDetails({ klass, title = '', minutes = null }) {
       <label class="field"><span class="field__label">Time</span><input class="input" type="time" name="hw-time" required value="09:00"></label>
     </div>
     <label class="check hw-late-joiners"><input type="checkbox" name="hw-late-joiners" checked><span>Pupils who join the class later get it too <span class="small muted">(only while it isn't past the deadline)</span></span></label>
+    ${timeLimit ? html`<div class="field hw-limit" data-hw-limit>
+      <span class="field__label" id="hw-limit-label">Time limit <span class="muted">(optional)</span></span>
+      <div class="row row--tight hw-limit__row">
+        <div class="seg" role="radiogroup" aria-labelledby="hw-limit-label">
+          <button type="button" class="seg__opt" role="radio" aria-checked="true" data-hw-timed="off">No time limit</button>
+          <button type="button" class="seg__opt" role="radio" aria-checked="false" data-hw-timed="on">Timed</button>
+        </div>
+        <label class="row row--tight hw-limit__minutes" data-hw-limit-minutes hidden><input class="input input--sm input--num" type="number" name="hw-limit" min="1" max="600" value="${limitMinutes || minutes || 30}" aria-label="Time limit in minutes"> minutes</label>
+      </div>
+      <p class="small hw-limit__note" data-hw-limit-note data-class-href="#${classUrl(klass?.id || '')}" hidden></p>
+    </div>` : ''}
     ${minutes ? html`<label class="field hw-minutes"><span class="field__label">Suggested time in minutes</span><input class="input" type="number" name="hw-minutes" min="1" max="600" value="${minutes}"></label>` : ''}
     <label class="field"><span class="field__label">Instructions for pupils <span class="muted">(optional)</span></span><textarea class="textarea" name="hw-instructions" rows="2" maxlength="2000" placeholder="For example: Use your notes from Tuesday. Write the 16 marker in full."></textarea></label>
     <fieldset class="field hw-fieldset"><legend class="field__label">How is it marked?</legend>
@@ -110,6 +123,25 @@ export function wireHomeworkDetails(root) {
     note.textContent = selfMarked ? 'Self-marking needs the mark scheme' : note.dataset.text;
     if (selfMarked && never.checked) box.querySelector('[name="hw-scheme"][value="each"]').checked = true;
     for (const input of box.querySelectorAll('.hw-opt input')) input.closest('label').classList.toggle('is-on', input.checked);
+    syncLimit(some, boxes);
+  };
+  // Time limit: show who gets longer, from each pupil's extra time on the class page.
+  const syncLimit = (some, boxes) => {
+    const limit = box.querySelector('[data-hw-limit]');
+    if (!limit) return;
+    const timed = limit.querySelector('[data-hw-timed="on"]').getAttribute('aria-checked') === 'true';
+    limit.querySelector('[data-hw-limit-minutes]').hidden = !timed;
+    const note = limit.querySelector('[data-hw-limit-note]');
+    note.hidden = !timed;
+    const minutes = Number(limit.querySelector('[name="hw-limit"]').value);
+    if (!timed || !Number.isInteger(minutes) || minutes < 1) { note.textContent = ''; return; }
+    const chosen = boxes.filter(input => !some || input.checked);
+    const extra = chosen.filter(input => Number(input.dataset.hwExtra) > 0);
+    const link = `<a href="${note.dataset.classHref}">Set extra time on the class page</a>`;
+    const esc = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    note.innerHTML = extra.length
+      ? `<b>Extra time:</b> ${extra.map(input => `${esc(input.dataset.hwName)} gets ${fmtMinutes(withExtraTime(minutes, Number(input.dataset.hwExtra)))} (${Number(input.dataset.hwExtra)}%)`).join(', ')}.${extra.length < chosen.length ? ` Everyone else gets ${fmtMinutes(minutes)}.` : ''} ${link}`
+      : `Everyone gets ${fmtMinutes(minutes)}. Nobody chosen has extra time. ${link}`;
   };
   const offs = [
     on(box, 'click', '[data-hw-who]', (_event, button) => {
@@ -126,7 +158,12 @@ export function wireHomeworkDetails(root) {
       for (const input of box.querySelectorAll('[data-hw-pupil]')) input.checked = value;
       sync();
     }),
+    on(box, 'click', '[data-hw-timed]', (_event, button) => {
+      for (const b of box.querySelectorAll('[data-hw-timed]')) b.setAttribute('aria-checked', String(b === button));
+      sync();
+    }),
     on(box, 'change', 'input', sync),
+    on(box, 'input', '[name="hw-limit"]', sync),
   ];
   sync();
   return () => offs.forEach(off => off());
@@ -159,7 +196,13 @@ export function readHomeworkDetails(root) {
   const minutesInput = box.querySelector('[name="hw-minutes"]');
   const minutes = minutesInput?.value ? Number(minutesInput.value) : null;
   if (minutes != null && (!Number.isInteger(minutes) || minutes < 1 || minutes > 600)) throw new Error('Choose a suggested time from 1 to 600 minutes.');
-  return { title, wholeClass, students, due, visibleAt, lateJoiners, marking, scheme, minutes, instructions: box.querySelector('[name="hw-instructions"]').value.trim() || null };
+  const limitBox = box.querySelector('[data-hw-limit]');
+  let timeLimit = null;
+  if (limitBox?.querySelector('[data-hw-timed="on"]').getAttribute('aria-checked') === 'true') {
+    timeLimit = Number(limitBox.querySelector('[name="hw-limit"]').value);
+    if (!Number.isInteger(timeLimit) || timeLimit < 1 || timeLimit > 600) throw new Error('Choose a time limit from 1 to 600 minutes.');
+  }
+  return { title, wholeClass, students, due, visibleAt, lateJoiners, marking, scheme, minutes, timeLimit, instructions: box.querySelector('[name="hw-instructions"]').value.trim() || null };
 }
 
 /** Freeze the exact selected IDs and their reporting labels at assignment time. */
@@ -175,13 +218,18 @@ export function homeworkSnapshot(bundle, ids, title) {
 }
 
 /** Create fixed homework (paper, built test or question set) from a frozen snapshot. */
-export function createFixedHomework(classId, kind, snapshot, details) {
-  return api.teacherCreateHomeworkScheduled({
+export async function createFixedHomework(classId, kind, snapshot, details) {
+  const id = await api.teacherCreateHomeworkScheduled({
     p_class_id: classId, p_title: details.title, p_kind: kind, p_due_at: details.due.toISOString(), p_snapshot: { ...snapshot, title: details.title },
     p_whole_class: details.wholeClass, p_students: details.students, p_marking: details.marking, p_scheme_visibility: details.scheme,
     p_instructions: details.instructions, p_suggested_minutes: details.minutes,
     p_visible_at: details.visibleAt ? details.visibleAt.toISOString() : null, p_late_joiners: details.lateJoiners,
   });
+  if (details.timeLimit) {
+    try { await api.teacherSetHomeworkTimeLimit(id, details.timeLimit); }
+    catch { throw new Error('The homework was set, but its time limit could not be saved. Pupils will see it without a time limit.'); }
+  }
+  return id;
 }
 
 /**
@@ -193,7 +241,7 @@ export function openSetHomeworkDialog({ klass, summary, title, kind, minutes = n
   let dispose = () => {};
   return openModal({
     title: 'Set as homework', wide: true,
-    body: html`<div class="stack"><p class="hw-summary">${summary}</p>${homeworkDetails({ klass, title, minutes })}</div>`,
+    body: html`<div class="stack"><p class="hw-summary">${summary}</p>${homeworkDetails({ klass, title, minutes, timeLimit: true })}</div>`,
     onOpen: dialog => { dispose = wireHomeworkDetails(dialog); },
     actions: [
       { label: 'Keep choosing', cancel: true },

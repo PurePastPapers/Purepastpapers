@@ -2,7 +2,8 @@
 // How homework is marked (self, AI with teacher checks, teacher) and when pupils may see the
 // mark scheme (after each answer, after handing in, never) are chosen by the teacher.
 import { html, setHtml, on } from '../../core/dom.js';
-import { fmtMinutes, plural } from '../../core/utils.js';
+import { fmtClock, fmtMinutes, plural } from '../../core/utils.js';
+import { withExtraTime } from '../../engine/extra-time.js';
 import * as api from '../../data/api.js';
 import * as accountDrafts from '../../data/account-drafts.js';
 import { getBundle, getSubjects } from '../../data/content-repository.js';
@@ -117,6 +118,20 @@ export async function mountStudentHomework(element, context) {
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
 
+/** A pupil's own time limit: the homework's limit plus their extra time. Null when untimed. */
+export function pupilTimeLimit(timing) {
+  const base = Number(timing?.time_limit_minutes);
+  if (!Number.isInteger(base) || base < 1) return null;
+  const pct = Number(timing.extra_time_pct) || 0;
+  return { base, pct, minutes: withExtraTime(base, pct) };
+}
+
+function timedNote(limit) {
+  return html`<div class="hw-timed"><b>This homework is timed: ${fmtMinutes(limit.minutes)}.</b>
+    ${limit.pct ? html` That's ${fmtMinutes(limit.base)} plus the <b>${limit.pct}% extra time</b> your teacher has given you.` : ''}
+    The clock starts when you press Start and keeps running, as in an exam, even if you close the page. If you go over, you can still finish: your teacher sees how long you took.</div>`;
+}
+
 /** The pupil's list entry for one homework: the start page and the doing page read their settings from it. */
 async function findRow(context) {
   const personalised = context.path?.startsWith('/homework/personalised/') || Boolean(context.homeworkAdapter?.draftPrefix);
@@ -135,6 +150,7 @@ export async function mountHomeworkStart(element, context) {
   const settings = settingsOf(row), subject = subjects.get(row.subject_id);
   const fact = (value, label) => html`<div><b>${value}</b><span>${label}</span></div>`;
   const done = Boolean(row.submitted_at);
+  const limit = isPersonalised(row) ? null : pupilTimeLimit(await api.homeworkTiming(row.homework_id));
   setHtml(element, html`<div class="stack stack--lg hw-start">
     ${pageHead({ title: row.title, crumbs: [{ label: 'Homework', href: '#/homework' }, { label: row.title }], sub: row.class_name ? html`<span class="hand">set by ${row.class_name}</span>` : '' })}
     <div class="card hw-intro" style="${subject ? scStyle(subject) : ''}">
@@ -142,13 +158,14 @@ export async function mountHomeworkStart(element, context) {
         ${fact(dueText(row.due_at), Date.parse(row.due_at) < Date.now() && !done ? 'was due' : 'due')}
         ${fact(row.question_count ?? '?', Number(row.question_count) === 1 ? 'question' : 'questions')}
         ${isPersonalised(row) ? fact(KIND[row.kind], row.kind === 'mistakes' ? 'from your mistakes' : 'picked for you') : fact(row.total_marks ?? '?', 'marks')}
-        ${row.suggested_minutes ? fact(`~${fmtMinutes(Number(row.suggested_minutes))}`, 'suggested') : fact(settings.marking === 'self' ? 'Self' : settings.marking === 'ai' ? 'AI + teacher' : 'Teacher', 'marked')}
+        ${limit ? fact(fmtMinutes(limit.minutes), limit.pct ? `time limit (with ${limit.pct}% extra)` : 'time limit') : row.suggested_minutes ? fact(`~${fmtMinutes(Number(row.suggested_minutes))}`, 'suggested') : fact(settings.marking === 'self' ? 'Self' : settings.marking === 'ai' ? 'AI + teacher' : 'Teacher', 'marked')}
       </div>
       ${row.instructions ? html`<div class="hw-instr"><span class="field__label">From your teacher</span><p>${row.instructions}</p></div>` : ''}
+      ${limit && !done ? timedNote(limit) : ''}
       <div><span class="field__label">How this homework works</span>${howItWorks(settings)}</div>
       ${row.empty ? html`<p role="alert">There are no matching questions for you in this homework. Please let your teacher know.</p>`
-        : html`<div class="row"><a class="btn btn--primary btn--lg" href="${rowHref(row, '/do')}">${done ? 'See your answers' : row.started_at ? 'Carry on' : 'Start homework'}</a>
-          <span class="small muted">${done ? statusOf(row).text : 'You can stop and come back before the due date.'}</span></div>`}
+        : html`<div class="row"><a class="btn btn--primary btn--lg" href="${rowHref(row, '/do')}">${done ? 'See your answers' : row.started_at ? 'Carry on' : limit ? 'Start timed homework' : 'Start homework'}</a>
+          <span class="small muted">${done ? statusOf(row).text : limit ? 'The clock starts when you press Start.' : 'You can stop and come back before the due date.'}</span></div>`}
     </div></div>`);
 }
 
@@ -156,9 +173,12 @@ export async function mountHomeworkSession(element, context) {
   context.setTitle('Homework');
   const adapter = context.homeworkAdapter || { start: api.studentStartHomework, reveal: api.studentRevealHomeworkAnswer, submit: api.studentSubmitHomework };
   const personalised = Boolean(adapter.draftPrefix);
-  let state, bundle, row = null;
+  let state, bundle, row = null, limit = null;
   try {
-    [state, row] = await Promise.all([adapter.start({ p_homework_id: context.params.homeworkId }), findRow({ ...context, homeworkAdapter: adapter }).catch(() => null)]);
+    let timing;
+    [state, row, timing] = await Promise.all([adapter.start({ p_homework_id: context.params.homeworkId }), findRow({ ...context, homeworkAdapter: adapter }).catch(() => null),
+      personalised ? null : api.homeworkTiming(context.params.homeworkId)]);
+    limit = pupilTimeLimit(timing);
     bundle = await getBundle(state.snapshot.subjectId);
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); return; }
   const { marking, scheme } = settingsOf(row);
@@ -221,7 +241,24 @@ export async function mountHomeworkSession(element, context) {
     draftWrites.catch(() => { saveNote = 'not saved'; const status = element.querySelector('[data-status]'); if (status && !disposed) status.textContent = 'Could not save this draft on this device. Keep this page open and try again.'; updateBar(); });
     return draftWrites;
   }
+  // The countdown runs from the server's start time, so it keeps going while the page is closed.
+  const startedAt = Date.parse(state.started_at);
+  const timed = Boolean(limit) && Number.isFinite(startedAt) && !state.submitted_at;
+  let overNoted = false;
+  function updateClock() {
+    const clock = element.querySelector('[data-hw-clock]');
+    if (!clock) return;
+    if (!timed || state.submitted_at) { clock.hidden = true; return; }
+    const left = limit.minutes * 60 - (Date.now() - startedAt) / 1000;
+    clock.querySelector('[data-hw-clock-value]').textContent = left >= 0 ? `${fmtClock(left)} left` : `${fmtClock(-left)} over`;
+    clock.classList.toggle('is-warn', left > 0 && left <= 300);
+    clock.classList.toggle('is-over', left <= 0);
+    if (left <= 0 && !overNoted) { overNoted = true; toast('Time is up. You can still finish: your teacher will see how long you took.', { type: 'info', timeout: 7000 }); }
+  }
+  const clockTimer = timed ? setInterval(updateClock, 1000) : null;
+  if (timed && limit.minutes * 60 - (Date.now() - startedAt) / 1000 <= 0) overNoted = true; // no toast when reopening late
   function updateBar() {
+    updateClock();
     const done = parts.filter(part => hasWork(part.id)).length;
     for (const dot of element.querySelectorAll('[data-jump]')) dot.classList.toggle('is-done', hasWork(parts[Number(dot.dataset.jump)].id));
     const progress = element.querySelector('[data-progress]');
@@ -258,6 +295,7 @@ export async function mountHomeworkSession(element, context) {
     setHtml(element, html`<div class="stack hw-doing">
       <div class="hw-doing__bar"><a class="btn btn--sm btn--ghost" href="${startHref}">‹ Details</a><b class="hw-doing__title">${state.title}</b>
         <div class="hw-qnav">${parts.map((_part, i) => html`<button type="button" class="hw-qdot" data-jump="${i}" aria-label="Go to question ${i + 1}">${i + 1}</button>`)}</div>
+        ${timed ? html`<span class="hw-clock" data-hw-clock role="timer" aria-label="Time left${limit.pct ? `, including ${limit.pct}% extra time` : ''}"><span data-hw-clock-value></span>${limit.pct ? html` <span class="small">+${limit.pct}%</span>` : ''}</span>` : ''}
         <span class="small muted" data-progress></span></div>
       ${parts.map(partCard)}
       ${state.submitted_at
@@ -358,7 +396,7 @@ export async function mountHomeworkSession(element, context) {
     } catch (e) { if (!disposed) { draw(); status(errorText(e)); } }
     finally { busy = false; }
   });
-  return () => { disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
+  return () => { clearInterval(clockTimer); disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
 }
 
 const markText = a => a.mark == null ? 'not marked yet' : `${a.mark} / ${a.max_marks}`;
@@ -369,9 +407,18 @@ export async function mountHomeworkResults(element, context) {
   try {
     const result = await (context.homeworkAdapter?.results || api.teacherHomeworkResults)({ p_homework_id: context.params.homeworkId });
     const personalised = Boolean(context.path?.startsWith('/teacher/personalised/'));
-    const [klass, info] = await Promise.all([api.teacherClass({ class_id: result.class_id }),
-      api.teacherHomeworkManageInfo(result.homework_id || context.params.homeworkId, personalised).catch(() => null)]);
+    const [klass, info, timing] = await Promise.all([api.teacherClass({ class_id: result.class_id }),
+      api.teacherHomeworkManageInfo(result.homework_id || context.params.homeworkId, personalised).catch(() => null),
+      api.homeworkTiming(context.params.homeworkId)]);
     const dueOf = row => extensionOf(info, row.student_id) || result.due_at;
+    const baseLimit = Number(timing?.time_limit_minutes) || null;
+    const limitFor = id => baseLimit ? pupilTimeLimit({ time_limit_minutes: baseLimit, extra_time_pct: timing?.extra?.[id] }) : null;
+    const timeText = row => {
+      const limit = limitFor(row.student_id);
+      if (!limit) return '';
+      const over = row.elapsed_seconds != null ? Math.ceil(row.elapsed_seconds / 60) - limit.minutes : 0;
+      return ` Time limit ${fmtMinutes(limit.minutes)}${limit.pct ? ` (with ${limit.pct}% extra time)` : ''}${over > 0 ? `: ${fmtMinutes(over)} over.` : '.'}`;
+    };
     const { marking, scheme } = settingsOf(result);
     const names = new Map(listOf(klass.members).map(member => [member.student_id, member.display_name]));
     const rows = listOf(result.students).map(row => ({
@@ -392,11 +439,11 @@ export async function mountHomeworkResults(element, context) {
     const waiting = rows.filter(row => row.submitted_at && listOf(row.answers).some(a => a.mark == null)).length;
     const total = (row, key) => listOf(row.answers).reduce((sum, a) => sum + (Number(a[key]) || 0), 0);
     setHtml(element, html`<main class="stack"><h1>${result.title}</h1>${manageHead(info, listOf(klass.members).length)}
-      <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}. Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
+      <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}.${baseLimit ? ` Time limit ${fmtMinutes(baseLimit)}, plus any extra time.` : ''} Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
       ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}
       <div data-chase></div>
       <h2>Lost marks across marked work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
-      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${pupilExtras(info, { ...row, name: names.get(row.student_id) })}${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}
+      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${pupilExtras(info, { ...row, name: names.get(row.student_id) })}${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.${timeText(row)}</p>` : ''}
         <p>${listOf(row.answers).some(a => a.mark == null) ? `Marked so far: ${total(row, 'mark')}` : `Total: ${total(row, 'mark')}`} / ${total(row, 'max_marks')}</p>
         <ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${sourceText(a, marking)}${a.mark == null ? '' : ` ${markText(a)}, ${a.lost_marks} lost`}</li>`)}</ul>
         ${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">${listOf(row.answers).some(a => a.mark == null) ? 'Mark answers' : 'Review answers'}</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);

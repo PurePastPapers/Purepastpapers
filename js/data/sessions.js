@@ -5,6 +5,7 @@
 import { percent, round1, sum, uid } from '../core/utils.js';
 import { gradeFor } from '../engine/analytics.js';
 import { getMarkingProvider } from '../engine/marking.js';
+import { normaliseExtraTime, withExtraTime } from '../engine/extra-time.js';
 import * as api from './api.js';
 
 /**
@@ -24,7 +25,10 @@ export function createSession({
   timer = 'off',
   mark_mode = 'each',
   total_marks = null,
+  extra_time_pct = 0,
 }) {
+  // A countdown with extra time keeps the exam's own length for display and runs for the longer time.
+  const extra = timer === 'countdown' && time_limit_minutes ? normaliseExtraTime(extra_time_pct) : 0;
   return {
     session_id: uid('ses'),
     kind,
@@ -34,7 +38,9 @@ export function createSession({
     paper_type,
     question_ids,
     total_marks, // only used for papers with no extracted questions (marks entered as one total)
-    time_limit_minutes,
+    time_limit_minutes: extra ? withExtraTime(time_limit_minutes, extra) : time_limit_minutes,
+    base_minutes: extra ? time_limit_minutes : null,
+    extra_time_pct: extra,
     timer: { mode: timer, elapsed_ms: 0, running_since: null },
     mark_mode,
     answers: {}, // question_id → typed answer (kept for review now, AI marking in Phase 4)
@@ -57,7 +63,8 @@ export function retrySession(session) {
     question_ids: [...session.question_ids],
     paper_id: session.paper_id,
     paper_type: session.paper_type,
-    time_limit_minutes: session.time_limit_minutes,
+    time_limit_minutes: session.base_minutes || session.time_limit_minutes,
+    extra_time_pct: session.extra_time_pct || 0,
     timer: session.timer.mode,
     mark_mode: session.mark_mode,
     total_marks: session.total_marks,
