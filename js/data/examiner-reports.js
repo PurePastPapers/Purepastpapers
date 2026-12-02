@@ -180,10 +180,10 @@ function sectionBlock(section, report, { relation = 'own', showSource = false } 
     ${examples.length
       ? html`<details class="er-ex"><summary>Comments on example responses</summary>
           <ul>${examples.map((example) => html`<li>${example.img?.length ? crops(example.img, example.t) : example.t}</li>`)}</ul>
-          ${responseLinks.length ? html`<p class="small muted">${responseLabel} in the official PDF · ${responseLinks}</p>` : ''}
+          ${responseLinks.length ? html`<p class="small muted">${responseLabel} in the ${sourceAdjective} PDF · ${responseLinks}</p>` : ''}
         </details>`
-      : figurePages.length ? html`<p class="small er-sec__fig">${icon('file', { size: 13 })} ${responseLabel} in the official PDF · ${responseLinks}</p>` : ''}
-    ${diagramLinks.length ? html`<p class="small er-sec__fig">Examiner diagram in the official PDF · ${diagramLinks}</p>` : ''}
+      : figurePages.length ? html`<p class="small er-sec__fig">${icon('file', { size: 13 })} ${responseLabel} in the ${sourceAdjective} PDF · ${responseLinks}</p>` : ''}
+    ${diagramLinks.length ? html`<p class="small er-sec__fig">Examiner diagram in the ${sourceAdjective} PDF · ${diagramLinks}</p>` : ''}
     ${exemplars.length ? html`<p class="small muted">Sample-answer commentary · ${exemplars.map((entry, i) => html`${i ? ' · ' : ''}<a href="${entry.url}" target="_blank" rel="noopener">Page ${entry.page}</a>`)}</p>` : ''}
     ${page && source && !pageOnly && (relation === 'section' || showSource) ? html`<p class="small muted">Official source · ${links(section.pages)}</p>` : ''}
   </article>`;
@@ -196,7 +196,8 @@ function sourceLine(report, paper, section) {
   const label = report?.source_kind === 'qualification_summary' ? 'qualification-wide examiner summary' : reportLabel(paper, report).toLowerCase();
   const who = [board, label].filter(Boolean).join(' ');
   const fullLabel = reportLabel(paper, report) === 'Sample-answer commentary' ? 'Open the full commentary' : 'Open the full report';
-  const reproduced = report && !['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
+  const reproduced = Boolean(section?.img?.length || section?.paras?.length)
+    && !['page_only', 'pdf_only', 'unreadable'].includes(report?.coverage_status);
   const archived = report?.source_host === 'public_archive';
   const publisherSummary = pageLink(report?.publisher_summary_url);
   return html`<p class="erpanel__src small muted">From the ${archived ? 'archived' : 'official'} ${who}${paper.year ? `, ${paper.series && paper.series !== 'Demo' ? `${paper.series} ` : ''}${paper.year}` : ''}${reproduced ? ', reproduced as printed' : ''}.
@@ -217,7 +218,7 @@ function noComment(report, paper, units) {
     : report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
     : report.coverage_status === 'pdf_only' ? 'The report is available as a full PDF.'
     : units.every((unit) => reportScopeReviewedFor(unit, report)) ? omission
-    : 'Open the official PDF for any further feedback on this question.';
+    : `Open the ${report.source_host === 'public_archive' ? 'archived' : 'official'} PDF for any further feedback on this question.`;
   return html`<p>${message}</p>${general}${sourceLine(report, paper, paperOnly ? null : report.general)}`;
 }
 

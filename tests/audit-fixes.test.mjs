@@ -49,3 +49,35 @@ test('a failed examiner report catalogue is retried, not cached as "no comments"
     globalThis.fetch = realFetch;
   }
 });
+
+test('an archived paper overview identifies its source and only claims reproduced content when shown', async () => {
+  const { reportPanel } = await import('../js/data/examiner-reports.js');
+  const paper = { paper_id: 'OVERVIEW', subject_id: 'OCR_GCSE_PE_J587', board: 'OCR' };
+  const report = {
+    paper_id: paper.paper_id,
+    source_url: 'https://archive.example/report.pdf',
+    source_host: 'public_archive',
+    coverage_status: 'general_only',
+    sections: [],
+    general: { pages: [3, 4, 5, 6], paras: [] },
+  };
+  const panel = {
+    key: 'archived-overview',
+    units: [{ question_id: 'OVERVIEW_Q1', paper_id: paper.paper_id, question_number: '1' }],
+    paper,
+    verifiedReport: report,
+  };
+  const linked = String(reportPanel(panel));
+  assert.match(linked, /general feedback on the paper/);
+  assert.match(linked, /From the archived OCR/);
+  assert.match(linked, /https:\/\/archive\.example\/report\.pdf#page=3/);
+  assert.doesNotMatch(linked, /reproduced as printed/);
+
+  const inline = String(reportPanel({
+    ...panel,
+    key: 'archived-inline-overview',
+    verifiedReport: { ...report, general: { ...report.general, paras: [{ k: 'p', t: 'Published overview text.' }] } },
+  }));
+  assert.match(inline, /Published overview text\./);
+  assert.match(inline, /reproduced as printed/);
+});

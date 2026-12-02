@@ -6,7 +6,7 @@ Changed figures show before → after.
 
 40 registered subjects cover 945 administered Practice papers and 22,965 scored units. The official sample inventory covers 110 papers and 2,204 scored units.
 
-Exact inline feedback covers 3,279 units, broader inline feedback covers 2,036, page-specific links cover 14,165 → 14,743, and 1,453 → 4 units have a full-PDF link as their strongest available feedback.
+Exact inline feedback covers 3,279 units, broader inline feedback covers 2,036, page-specific links cover 14,165 → 14,762, and 1,453 → 4 units have a full-PDF link as their strongest available feedback.
 
 Papers are unique administered Practice paper IDs. Units are individual scored question IDs. Linked parts can appear on one card and each scored part counts once.
 Sample papers and scored units are included in the separate specimen columns. Catalogue-only entries have no eligible scored units.
@@ -35,7 +35,7 @@ Unresolved scope counts units without a scoped match on incomplete reports. It c
 | AQA GCSE Art & Design (8201) (no written bank) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | AQA GCSE English Language (8700) | 19 | 75 | 0 | 0 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 10 | 13 |
 | AQA GCSE Geography (8035) | 18 | 586 | 0 | 0 | 517 → 542 | 69 → 3 | 0 → 41 | 0 | 0 | 0 | 69 → 3 | 3 | 90 | 0 |
-| AQA GCSE Psychology (8182) | 4 | 84 | 0 | 0 | 55 | 6 → 0 | 0 → 6 | 0 | 0 | 23 | 6 → 0 | 1 | 2 | 0 |
+| AQA GCSE Psychology (8182) | 4 | 84 | 0 | 0 | 55 → 74 | 6 → 0 | 0 → 10 | 0 | 0 | 23 → 0 | 6 → 0 | 1 | 2 | 0 |
 | AQA GCSE Religious Studies (RE) (8062) | 18 | 300 | 0 | 0 | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 150 | 16 |
 | Edexcel GCSE Biology (Triple / Separate Science) (1BI0) | 24 | 1239 | 0 | 0 | 951 → 967 | 181 → 0 | 0 → 165 | 0 | 107 | 0 | 181 → 0 | 0 | 0 | 0 |
 | Edexcel GCSE Business (1BS0) | 14 | 359 | 0 | 0 | 280 → 281 | 79 → 0 | 0 → 78 | 0 | 0 | 0 | 79 → 0 | 2 | 55 | 0 |
@@ -92,7 +92,7 @@ Units without scoped commentary counts units from reports marked complete, inclu
 | WJEC Eduqas A-Level Film Studies (A670QS) | 12 | 0 | 2 | 0 | 0 | 0 |
 | AQA GCSE English Language (8700) | 19 | 0 | 0 | 0 | 0 | 0 |
 | AQA GCSE Geography (8035) | 18 | 0 | 0 | 0 | 0 | 0 → 41 |
-| AQA GCSE Psychology (8182) | 2 | 0 | 0 | 0 | 2 | 0 → 6 |
+| AQA GCSE Psychology (8182) | 2 → 4 | 0 | 0 | 0 | 2 → 0 | 0 → 10 |
 | AQA GCSE Religious Studies (RE) (8062) | 18 | 0 | 0 | 0 | 0 | 0 |
 | Edexcel GCSE Biology (Triple / Separate Science) (1BI0) | 22 | 2 | 0 | 0 | 0 | 0 → 165 |
 | Edexcel GCSE Business (1BS0) | 14 | 0 | 0 | 0 | 0 | 0 → 78 |
@@ -158,7 +158,7 @@ The four full-PDF fallbacks have ambiguous question references. The archived OCR
 
 ### Papers without a verified publisher source
 
-Of the 945 administered Practice papers, 866 have verified public sources, 34 carry a publisher notice confirming no report, and 43 searches found no public report. Two June 2019 GCSE Psychology reports survive in third-party archives. Their public AQA URLs could not be verified.
+Of the 945 administered Practice papers, 868 have verified public sources, 34 carry a publisher notice confirming no report, and 43 searches found no public report. The two June 2019 GCSE Psychology papers link to archived AQA reports. The archives provide 19 exact page links, and four Paper 2 units have confirmed omissions.
 
 | Bank | Publisher source gaps |
 | --- | --- |
@@ -175,7 +175,6 @@ Of the 945 administered Practice papers, 866 have verified public sources, 34 ca
 | OCR Chemistry (H432) | 2 papers searched without finding a report (H032 November 2021, 01/02) |
 | WJEC Eduqas Drama and Theatre (A690QS) | 2 papers searched without finding an official source (A690QS Autumn 2020, C3 · A690QS Autumn 2021, C3) |
 | WJEC Eduqas Film Studies (A670QS) | 2 papers searched without finding an official source (A670QS Autumn 2021, C1/C2) |
-| AQA Psychology (8182) | 2 papers pending availability verification (8182 June 2019, P1/P2) |
 | Edexcel Biology (Triple / Separate Science) (1BI0) | 2 papers confirmed unpublished (1BI0 November 2021, 1F/2F) |
 | Edexcel Chemistry (Triple / Separate Science) (1CH0) | 4 papers confirmed unpublished (1CH0 November 2020, 1F/2F · 1CH0 November 2021, 1F/2F) |
 | Edexcel Physics (Triple / Separate Science) (1PH0) | 6 papers confirmed unpublished (1PH0 November 2020, 1F/2F · 1PH0 November 2021, 1F/1H/2F/2H) |
