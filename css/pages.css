@@ -2747,6 +2747,7 @@ input[type='checkbox']:not([role='switch']):disabled {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
+}
 
 /* Whole-class data hub (js/ui/views/class-hub.js) */
 .classhub-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
@@ -2865,3 +2866,4 @@ input[type='checkbox']:not([role='switch']):disabled {
 }
 
 .tt-archived { margin-top: 28px; padding: 16px 20px; } .tt-archived summary { cursor: pointer; } .tt-archived .tt-classlist { margin-top: 12px; } .tt-archived li { justify-content: space-between; align-items: center; }
+.classhub-title { margin: 18px 0 12px; }

@@ -185,6 +185,18 @@ a {
   .app:has(.topnav__tab--staff) .tag.topnav__count { display: none; }
   .app:has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
+/* A pupil's Homework tab is wider than the Teacher tab's short label. */
+@media (min-width: 1081px) and (max-width: 1340px) {
+  .app:has([data-homework-tab]) .topnav__tabs,
+  .app:has([data-homework-tab]) .tag.topnav__count { display: none; }
+  .app:has([data-homework-tab]) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+}
+/* Seven tabs (a teacher who is also in a class as a pupil) fold a little earlier still. */
+@media (min-width: 1081px) and (max-width: 1440px) {
+  .app:has(.topnav__tab--staff):has([data-homework-tab]) .topnav__tabs,
+  .app:has(.topnav__tab--staff):has([data-homework-tab]) .tag.topnav__count { display: none; }
+  .app:has(.topnav__tab--staff):has([data-homework-tab]) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+}
 .topnav__links {
   display: flex;
   gap: 26px;
