@@ -23,3 +23,16 @@ test('personalised snapshot supplies maximum and all-teacher or all-self source'
   assert.equal(actual.recipients[0].marks_source, 'teacher_marked');
   assert.equal(withTeacherMarks(result, []).recipients[0].marks_source, 'self_marked');
 });
+
+test('teacher- and AI-marked answers stay unmarked until the teacher saves a mark', () => {
+  const result = { homework_id: 'h', students: [{ student_id: 's', submitted_at: 'now', marks_source: 'teacher_pending',
+    snapshot: { groups: [{ parts: [{ id: 'a', maxMarks: 3 }, { id: 'b', maxMarks: 2 }] }] },
+    answers: [{ question_id: 'a', mark: null, max_marks: 3 }, { question_id: 'b', mark: null, max_marks: 2 }] }] };
+  const pending = withTeacherMarks(result, []).students[0];
+  assert.equal(pending.marks_source, 'teacher_pending');
+  assert.deepEqual(pending.answers.map(a => [a.source, a.lost_marks]), [['unmarked', null], ['unmarked', null]]);
+  const half = withTeacherMarks(result, [{ student_id: 's', question_id: 'a', mark: 2 }]).students[0];
+  assert.deepEqual(half.answers.map(a => [a.source, a.mark, a.lost_marks]), [['teacher_marked', 2, 1], ['unmarked', null, null]]);
+  const done = withTeacherMarks(result, [{ student_id: 's', question_id: 'a', mark: 2 }, { student_id: 's', question_id: 'b', mark: 0 }]).students[0];
+  assert.equal(done.marks_source, 'teacher_marked');
+});

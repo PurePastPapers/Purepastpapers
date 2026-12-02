@@ -47,6 +47,7 @@ export async function mount(element, context) {
         <h1 tabindex="-1">Hello, ${user.is_demo ? 'Demo' : firstName}</h1>
         <p class="hand">where would you like to go?</p>
       </header>
+      <div data-homework-strip></div>
 
       ${user.is_demo || (CONTENT.showSampleContent && !progress.preferences.hideDemoNotice)
         ? html`<p class="banner banner--info small" data-demo-notice style="margin-top:22px">
@@ -156,6 +157,7 @@ export async function mount(element, context) {
     await api.deleteSession(button.dataset.discard);
     context.refresh();
   });
+  void homeworkStrip(element.querySelector('[data-homework-strip]'), user);
   const stopWaitlist = wireBoardWaitlist(element);
   const stopFeedback = wireSiteFeedback(element);
   const stopPicker = wireColourPicker(element);
@@ -164,4 +166,20 @@ export async function mount(element, context) {
     stopFeedback();
     stopPicker?.();
   };
+}
+
+/** "3 to do. Next: …" for pupils in a class. Stays empty for everyone else or if it can't load. */
+async function homeworkStrip(slot, user) {
+  if (!slot || user.is_demo || !api.cloudAccountId()) return;
+  try {
+    const rows = (await api.studentListHomework()).filter((row) => !row.submitted_at && !row.empty);
+    if (!rows.length || !slot.isConnected) return;
+    const { dueText } = await import('./homework.js?v=homework-rework-1');
+    const next = rows[0], overdue = rows.filter((row) => Date.parse(row.due_at) < Date.now()).length;
+    setHtml(slot, html`<a class="card card--link hw-strip" href="#/homework"><i class="tape tape--c" aria-hidden="true"></i>
+      <div><span class="field__label">Homework</span><p><b>${rows.length} to do.</b> Next: <b>${next.title}</b>, due ${dueText(next.due_at).replace(/^./, (c) => c.toLowerCase())}. ${overdue ? html`<span class="tag hw-late">${overdue} overdue</span>` : ''}</p></div>
+      <span class="btn btn--primary btn--sm">Open homework</span></a>`);
+  } catch {
+    /* The home page works without the homework strip. */
+  }
 }

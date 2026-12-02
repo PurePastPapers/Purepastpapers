@@ -61,13 +61,7 @@ do $$ declare g uuid; s jsonb; begin
  begin perform public.teacher_student_summary('20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000004'); raise exception 'other class summary read'; exception when sqlstate 'PT404' then null; end;
  begin perform public.teacher_remove_member('20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000004'); raise exception 'other class changed'; exception when sqlstate 'PT404' then null; end;
  begin perform public.teacher_set_ai('20000000-0000-4000-8000-000000000002',true); raise exception 'other class changed'; exception when sqlstate 'PT404' then null; end;
- g := (public.teacher_create_group('20000000-0000-4000-8000-000000000001','Group A')->>'id')::uuid;
- perform public.teacher_set_group_member(g,'10000000-0000-4000-8000-000000000003',true);
- begin perform public.teacher_set_group_member(g,'10000000-0000-4000-8000-000000000004',true); raise exception 'cross-class member added'; exception when sqlstate 'PT400' then null; end;
- assert jsonb_array_length(public.teacher_class('20000000-0000-4000-8000-000000000001')->'groups'->0->'student_ids')=1;
- perform public.teacher_set_group_member(g,'10000000-0000-4000-8000-000000000003',false);
- assert jsonb_array_length(public.teacher_class('20000000-0000-4000-8000-000000000001')->'groups'->0->'student_ids')=0;
- perform public.teacher_delete_group(g);
+ assert not (public.teacher_class('20000000-0000-4000-8000-000000000001') ? 'groups');
  perform public.teacher_set_ai('20000000-0000-4000-8000-000000000001',true);
  assert (public.teacher_class('20000000-0000-4000-8000-000000000001')->>'ai_enabled')::boolean;
  s := public.teacher_create_class('Created');

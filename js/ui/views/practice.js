@@ -39,6 +39,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
+import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-rework-1';
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
@@ -130,6 +131,14 @@ export async function mount(element, context) {
     return starter.mount(element, context.query.subject);
   }
   const requested = context.query.subject;
+  // Teacher mode (?homework=<class id>): a staff account builds a test or picks questions
+  // for a class. The teacher's own progress filters are hidden, and starting becomes
+  // "Set as homework". Anyone else gets ordinary Practice.
+  let teacherClass = null;
+  if (context.query.homework && user && requested) {
+    try { if (await api.isTeacher()) teacherClass = await api.teacherClass({ class_id: context.query.homework }); } catch { teacherClass = null; }
+  }
+  const teaching = Boolean(teacherClass);
   const subjectIds = api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
@@ -144,7 +153,15 @@ export async function mount(element, context) {
     : !user && requested
       ? null
       : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
-  const head = (crumb) => html`${pageHead({
+  const teacherHref = (path = '') => `#/teacher/class/${encodeURIComponent(teacherClass.id)}${path}`;
+  const head = (crumb) => teaching ? html`<div class="hw-banner" role="note"><div><b>Teacher mode:</b> setting homework for <b>${teacherClass.name}</b>.
+      ${context.query.mode === 'timed_test' ? html`Build the test, then press <b>Set as homework</b>.` : html`Tick the questions you want, then press <b>Set as homework</b>.`} Nothing here counts towards your own progress.</div>
+      <a class="btn btn--sm" href="${teacherHref('/homework')}">Back to Set homework</a></div>
+    ${pageHead({
+      title: context.query.mode === 'timed_test' ? 'Build a test' : 'Pick questions',
+      sub: html`<span class="hand">for ${teacherClass.name} homework</span>`,
+      crumbs: [{ label: 'Teacher terminal', href: '#/teacher' }, { label: teacherClass.name, href: teacherHref() }, { label: 'Set homework', href: teacherHref('/homework') }],
+    })}` : html`${pageHead({
       title: 'Find questions',
       sub: 'Browse questions or build a test',
       crumbs: [{ label: 'Home', href: links.home() }, { label: 'Practice', href: links.practice() }, ...(crumb ? [{ label: crumb }] : [])],
@@ -251,7 +268,7 @@ export async function mount(element, context) {
   };
 
   // ── state (kept for the browser tab, so filters survive opening a question and coming back) ──
-  const storageKey = `${APP.storageNamespace}:practice:${user?.user_id || 'guest'}:${subjectId}`;
+  const storageKey = `${APP.storageNamespace}:practice:${user?.user_id || 'guest'}:${subjectId}${teaching ? ':teacher' : ''}`;
   let state = { ...defaults(), mode };
   const storage = user ? localStorage : sessionStorage;
   try {
@@ -310,6 +327,10 @@ export async function mount(element, context) {
   if (!Array.isArray(state.markStatuses)) state.markStatuses = [];
   if (state.markStatus && PROGRESS_FILTERS[state.markStatus] && !state.markStatuses.length) state.markStatuses = [state.markStatus];
   state.markStatuses = [...new Set(state.markStatuses)].filter((id) => PROGRESS_FILTERS[id]);
+  if (teaching) {
+    // Homework is built from the whole bank, never from the teacher's own history.
+    Object.assign(state, { markStatuses: [], learnedOnly: false, preferUnseen: false, prioritiseWeak: false, stopwatch: false });
+  }
   delete state.markStatus;
   if (!state.drafts || typeof state.drafts !== 'object') state.drafts = {};
   if (!state.inkOpen || typeof state.inkOpen !== 'object') state.inkOpen = {};
@@ -1197,6 +1218,7 @@ export async function mount(element, context) {
 
   // The "Only topics I've covered" switch shown on the filter bar and the test builder.
   function coveredSwitch(builder) {
+    if (teaching) return '';
     const on = coveredOnly();
     const ticked = hasLearning(textbookMode());
     const hint = !ticked
@@ -1346,15 +1368,15 @@ export async function mount(element, context) {
         <h2 class="builder__title">Topics</h2>
         <button type="button" class="btn btn--sm filter-reset" data-reset-filters>Reset filters</button>
         ${coveredSwitch(true)}
-        <p class="hand builder__note">${coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
+        <p class="hand builder__note">${teaching ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
         <div class="stack">${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
       </div>
-      <fieldset class="card ruled builder__card tilt-1">
+      ${teaching ? '' : html`<fieldset class="card ruled builder__card tilt-1">
         <i class="tape tape--c" aria-hidden="true"></i>
         <legend class="builder__title">Question choice</legend>
         <label class="check"><input type="checkbox" data-flag="preferUnseen" ${state.preferUnseen ? 'checked' : ''} /><span>Prefer questions I haven’t done yet</span></label>
         <label class="check"><input type="checkbox" data-flag="prioritiseWeak" ${state.prioritiseWeak ? 'checked' : ''} /><span>Bring back questions I scored below 70% on</span></label>
-      </fieldset>
+      </fieldset>`}
     </div>`;
   }
 
@@ -1388,7 +1410,7 @@ export async function mount(element, context) {
     }
     return html`<div class="card testpreview tilt-2">
       ${doodle('paperclip', 'testpreview__clip')}
-      <header class="testpreview__band"><h2>Your test</h2><span class="hand">ready when you are</span></header>
+      <header class="testpreview__band"><h2>${teaching ? 'This homework' : 'Your test'}</h2><span class="hand">${teaching ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
@@ -1427,12 +1449,12 @@ export async function mount(element, context) {
         <div class="testpreview__actions">
           <button type="button" class="btn btn--lg" data-shuffle>Shuffle</button>
           <button type="button" class="btn btn--lg" data-export-test="built">Export PDF</button>
-          <button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>
+          ${teaching ? html`<button type="button" class="btn btn--primary btn--lg" data-set-homework="test">Set as homework</button>` : html`<button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>`}
         </div>
-        <p class="hand testpreview__luck">good luck! you’ve got this</p>
-        <p class="hand testpreview__note">the clock starts when you press start</p>
+        ${teaching ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
+        <p class="hand testpreview__note">the clock starts when you press start</p>`}
         <p class="small muted">
-          ${user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
+          ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
       </div>
@@ -1470,7 +1492,7 @@ export async function mount(element, context) {
           <div class="filter-grid filter-grid--two">${[['markMin', 'Minimum'], ['markMax', 'Maximum']].map(([key, label]) => html`<label class="field"><span class="field__label">${label}</span><input type="number" class="input" min="0" step="1" value="${state[key]}" data-filter="${key}" /></label>`)}</div>
           ${state.markMin !== '' && state.markMax !== '' && Number(state.markMin) > Number(state.markMax) ? html`<p class="form-error" role="status">Minimum must not exceed maximum. No questions match this range.</p>` : ''}
         </fieldset>`)}
-        ${pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
+        ${teaching ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
           ${Object.entries(PROGRESS_FILTERS).map(([value, label]) => html`<label class="check checkpoint"><input type="checkbox" data-progress="${value}" ${state.markStatuses.includes(value) ? 'checked' : ''} /><span>${label}</span></label>`)}
         </div><p class="field__hint">Leave all unticked to see every question.</p></fieldset>`)}
         ${pop('more', 'More', moreCount ? `${moreCount} set` : 'Year, paper', html`<div class="stack">${metadataControls(true)}</div>`, true)}
@@ -1744,15 +1766,17 @@ export async function mount(element, context) {
             </p>
             <details><summary>Review selected questions</summary><ul>${chosen.map((q) => html`<li>${q.is_linked_group ? linkedRef(q, bundle.papersById) : questionRef(q, bundle.papersById)} · ${q.marks} marks <button type="button" class="linkbtn small" data-remove-selected="${q.question_id}">Remove</button></li>`)}</ul></details>
             <div class="row row--tight">
-              <label class="check small"><input type="checkbox" data-flag="stopwatch" ${state.stopwatch ? 'checked' : ''} /><span>Run a stopwatch</span></label>
+              ${teaching ? '' : html`<label class="check small"><input type="checkbox" data-flag="stopwatch" ${state.stopwatch ? 'checked' : ''} /><span>Run a stopwatch</span></label>`}
               <button type="button" class="btn btn--sm btn--ghost" data-clear-selection>Clear</button>
               <button type="button" class="btn btn--sm" data-export-test="selection">Export PDF</button>
-              <button type="button" class="btn btn--sm btn--primary" data-start-set>${icon('play', { size: 15 })} Start ${chosen.length === 1 ? 'question' : 'these'}</button>
+              ${teaching
+                ? html`<button type="button" class="btn btn--sm btn--primary" data-set-homework="pick">Set as homework</button>`
+                : html`<button type="button" class="btn btn--sm btn--primary" data-start-set>${icon('play', { size: 15 })} Start ${chosen.length === 1 ? 'question' : 'these'}</button>`}
             </div>
           </div>`
         : sorted.length
           ? html`<p class="small muted">
-              ${picker ? 'Tick the questions you want, then start. There is no time limit.' : 'Answer a question, then show its mark scheme to check your work. Tick questions to add them to a set.'}
+              ${teaching ? 'Tick the questions you want to set, then choose Set as homework.' : picker ? 'Tick the questions you want, then start. There is no time limit.' : 'Answer a question, then show its mark scheme to check your work. Tick questions to add them to a set.'}
             </p>`
           : ''}
       ${sorted.length
@@ -2004,10 +2028,10 @@ export async function mount(element, context) {
       ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
-        ${subjectPills(subjects, subjectId, switchSubject)}
+        ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}
         ${tiered ? tierBar() : ''}
         ${sciences.length ? scienceBar() : ''}
-        ${moduleScopeBanner(bundle)}${setTextBanner(bundle)}
+        ${moduleScopeBanner(bundle)}${teaching ? '' : setTextBanner(bundle)}
         <div class="row" data-practice-modes>
           ${modes.length > 1
             ? html`<div class="seg mode-switch" role="tablist" aria-label="Practice mode">
@@ -2706,6 +2730,37 @@ export async function mount(element, context) {
       if (exportedTests && element.isConnected) {
         exportedTests.hidden = !hasExports();
       }
+    }
+  });
+
+  on(element, 'click', '[data-set-homework]', async (event, button) => {
+    if (!teaching) return;
+    const built = button.dataset.setHomework === 'test';
+    if (built) {
+      if (!minutesInputValid()) return refuseLength();
+      updateCustomLength.flush();
+    }
+    const ids = built
+      ? currentTest?.question_ids
+      : expandLinkedIds(state.selected.flatMap((id) => entryOf(id)?.part_ids || (entryOf(id) ? [id] : [])), bundle.questionsById);
+    if (!ids?.length) return;
+    const marks = sum(ids.map((id) => bundle.questionsById.get(id)).filter(Boolean), (q) => q.marks);
+    const minutes = built ? currentTest.time_limit_minutes : null;
+    const summary = built
+      ? `A ${fmtMinutes(minutes)} test: ${plural(ids.length, 'question')}, ${marks} marks.`
+      : `${plural(ids.length, 'question')}, ${marks} marks.`;
+    try {
+      const saved = await openSetHomeworkDialog({
+        klass: teacherClass, summary, kind: built ? 'test' : 'questions', minutes,
+        title: built ? `${fmtMinutes(minutes)} test · ${subject.subject}` : `Questions · ${subject.subject}`,
+        build: (title) => homeworkSnapshot(bundle, ids, title),
+      });
+      if (!saved) return;
+      if (!built) { state.selected = []; save(); }
+      toast('Homework set.', { type: 'success' });
+      context.navigate(classUrl(teacherClass.id));
+    } catch (error) {
+      toast(error?.message || 'Could not set this homework.', { type: 'error' });
     }
   });
 
