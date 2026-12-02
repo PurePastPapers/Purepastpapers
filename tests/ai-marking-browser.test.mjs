@@ -95,15 +95,6 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
   }));
 }
 
-async function previewAqaMaths(page) {
-  const registry = JSON.parse(readFileSync(new URL('../data/subjects.json', import.meta.url)));
-  const board = JSON.parse(readFileSync(new URL('../data/imports/aqamaths/subject.json', import.meta.url)));
-  await page.route('**/data/subjects.json', route => route.fulfill({ json: [...registry, board] }));
-  for (const directory of ['questions', 'papers']) {
-    await page.route('**/data/' + directory + '/' + board.subject_id + '.json', route => route.fulfill({ json: [] }));
-  }
-}
-
 async function writeWithPen(container) {
   const canvas = container.locator('.ink-editor__canvas');
   await canvas.evaluate(element => {
@@ -357,7 +348,6 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
     const page = await browser.newPage();
     await page.route('https://**', route => route.abort());
-    await previewAqaMaths(page);
     await mockAccount(page, aqaPaper, alternative, 'aqamaths', {
       initialProgress, otherPacks: [{ subject_id: subject, file: 'maths/' + paper + '.json' }],
     });
@@ -439,7 +429,6 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.route('https://**', route => route.abort());
-  await previewAqaMaths(page);
   await mockAccount(page, paperId, subjectId, 'aqamaths');
   await page.goto(base + '/#/paper/' + subjectId + '/' + paperId);
   await page.getByRole('button', { name: /Sit timed/ }).click();

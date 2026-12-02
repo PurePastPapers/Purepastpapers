@@ -9,9 +9,6 @@ const banks = [
   ['EDX', 'physics', 'EDX_ALEVEL_PHYS_9PH0', '9PH0', '8PH0'],
   ['OCR', 'chem', 'OCR_ALEVEL_CHEM_H432', 'H432', 'H032'],
   ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
-] as const;
-
-const stagedBanks = [
   ['AQA', 'aqamaths', 'AQA_ALEVEL_MATH_7357', '7357'],
   ['AQA', 'aqabiology', 'AQA_ALEVEL_BIO_7402', '7402'],
   ['AQA', 'aqachem', 'AQA_ALEVEL_CHEM_7405', '7405'],
@@ -44,9 +41,6 @@ officialBanks.set('OCR_CTECBUS', {
   slug: 'ctecbus', subject: 'OCR_L3_BUS_CTEC', code: 'Cambridge Technical', level: 'Level 3', humanities: true,
 });
 export const officialQualifications = [...officialBanks.values()].map(({ code }) => code);
-
-// The production catalogue is captured before adding the banks used in private QA.
-registerBanks(stagedBanks, false);
 
 type Reference = { role: string; name: string };
 type Question = {
@@ -96,15 +90,12 @@ export type OfficialQuestion = {
 const site = 'https://purepastpapers.com';
 const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
 
-export async function resolveOfficialQuestion(
-  id: string, partId: string | null, fetcher: typeof fetch,
-  qualifications: readonly string[] = officialQualifications,
-): Promise<OfficialQuestion | null> {
+export async function resolveOfficialQuestion(id: string, partId: string | null, fetcher: typeof fetch): Promise<OfficialQuestion | null> {
   const match = canonicalId.exec(id);
   if (!match) return null;
   const [, paper, key] = match;
   const bank = officialBanks.get(key);
-  if (!bank || !qualifications.includes(bank.code)) return null;
+  if (!bank) return null;
   const { slug, code, subject, level, humanities } = bank;
   const pack = await publishedJson(`${site}/data/packs/${slug}/${paper}.json`, fetcher, 8_000_000) as { questions?: Question[] } | null;
   const q = pack?.questions?.find(question => question.question_id === id);

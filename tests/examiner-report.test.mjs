@@ -18,11 +18,21 @@ test('part labels normalise like the extractor', () => {
   assert.equal(normPart('a(ii)'), '(a)(ii)');
   assert.equal(normPart('(ii)'), '(ii)');
   assert.equal(normPart('ii'), '(ii)');
+  assert.equal(normPart('17 (b)(ii)(1)'), '(b)(ii)(1)');
   assert.equal(normPart(''), '');
   assert.deepEqual(unitParts(unit('4', '(b)(i)–(ii)')), ['(b)(i)', '(b)(ii)']);
   assert.deepEqual(unitParts(unit('4', '(a)–(b)', ['(a)', '(b)'])), ['(a)', '(b)']);
   assert.deepEqual(unitParts(unit('4', null, [''])), []);
   assert.deepEqual(unitParts(unit('4', '(d)(iii) + (d)(iii)')), ['(d)(iii)']);
+});
+
+test('OCR numbered subparts only show the matching examiner comments', () => {
+  const feedback = { sections: [
+    section('first', ['17', '(b)(ii)(1)']),
+    section('second', ['17', '(b)(ii)(2)']),
+  ] };
+  const question = unit('17', '(b)(ii)(1)', ['17(b)(ii)(1)']);
+  assert.deepEqual(sectionsFor(question, feedback).matches.map(({ section }) => section.id), ['first']);
 });
 
 const report = {

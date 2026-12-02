@@ -1,0 +1,756 @@
+{
+  "format": "examiner-report-text-v1",
+  "extractor_version": 1,
+  "paper_id": "AQA_7517_2023_JUNE_01",
+  "subject_id": "AQA_ALEVEL_CS_7517",
+  "source_url": "https://cdn.sanity.io/files/p28bar15/green/fe78305fec81b8ef0ce7aed84a482800a29e439b.pdf",
+  "source_sha256": "d6c3cf0382d8f0f59f854b022624feed76a3556d2fb4dbc741ea4ef2bcc727b0",
+  "source_pages": 9,
+  "review_status": "unreviewed",
+  "coverage_status": "scoped",
+  "general": {
+    "heading": "General comments",
+    "targets": [],
+    "pages": [
+      3
+    ],
+    "paras": [
+      {
+        "k": "p",
+        "t": "General"
+      },
+      {
+        "k": "p",
+        "t": "Most students were well prepared for this exam and had made good use of the time available between the release of the Preliminary Material and the day of the exam."
+      },
+      {
+        "k": "p",
+        "t": "The Preliminary Material is released on 1 September and centres should give students access to it as soon as possible after that date so that they have time to study it. Centres must test the Skeleton Program on the computers to be used for the exam and ensure everything will go smoothly in advance of the exam."
+      },
+      {
+        "k": "p",
+        "t": "There were still many students who provided screen captures that were not produced by their code: students will not receive marks for such screen captures and their time would have been better spent trying to get their program code working correctly."
+      },
+      {
+        "k": "p",
+        "t": "A copy of the Skeleton Program used by the centre should be included alongside the scripts sent to the examiner, whether or not the Skeleton Program was modified. A significant number of centres did not do this. A few centres attached a copy of the Skeleton Program to each student’s Electronic Answer Document and sometimes also the exam paper, which is not required."
+      },
+      {
+        "k": "p",
+        "t": "Some students took screen captures of code rather than copying the code out of the program editor and pasting as text into the EAD. Whilst this is allowed, it must be discouraged as it makes the code difficult to read, particularly if a dark background colour has been used. Screen captures of code may result in long lines of code being only partially visible and so prevent some students from gaining marks."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Question 1",
+      "targets": [
+        {
+          "q": "1",
+          "part": ""
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 1 was about adding an item to a circular queue implemented as a static data structure."
+        },
+        {
+          "k": "p",
+          "t": "Most students were aware that a queue is a FIFO data structure and could describe the idea of adding the new item to the position in the array indicated by a rear pointer."
+        },
+        {
+          "k": "p",
+          "t": "A number of students omitted the check for a full array. Another common error was to confuse the start of the array and the start of the queue when checking if the new item needed to be inserted at the start of the array (rather than at the next position in the array)."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "heading": "Question 2",
+      "targets": [
+        {
+          "q": "2",
+          "part": ""
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 2 was a logic puzzle."
+        },
+        {
+          "k": "p",
+          "t": "All three question parts were generally well-answered by students. There was no requirement for students to explain their answers to this question; students who did this were not making effective use of their time in the exam."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "heading": "Question 3",
+      "targets": [
+        {
+          "q": "3",
+          "part": ""
+        }
+      ],
+      "pages": [
+        3
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 3 was about binary trees, binary search and time complexity."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "heading": "Question 3.1",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.1"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 3.1 required students to state two characteristics of binary trees. The most common error was to give properties of trees in general that did not differentiate binary trees from other trees."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "heading": "Question 3.2",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 3.2 students had to complete the gaps in a binary tree search algorithm. Students found it harder to give code for the parts labelled 4 and 5 than for the other parts."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "heading": "Question 3.3, 3.4",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.3"
+        },
+        {
+          "q": "3",
+          "part": "3.4"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question parts 3.3 and 3.4 were generally well-answered."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "heading": "Question 3.5",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.5"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 3.5 asked students to explain why searching in a list is always a tractable problem. Many students were able to explain clearly the idea that there were algorithms that could do this in a polynomial time complexity meaning that the problem was tractable. An equally valid answer was that it was solvable by algorithms that had a better than exponential time complexity."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "heading": "Question 3.6",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.6"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Answers for question part 3.6 were often vague and lacked the detail needed for two marks. Some answers were clearly describing decomposition rather than the use of heuristics."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "heading": "Question 3.7",
+      "targets": [
+        {
+          "q": "3",
+          "part": "3.7"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Many students gave answers for question part 3.7 stating that constant time complexity meant that the time complexity for the algorithm, rather than the time taken by the algorithm, did not change."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "heading": "Question 4",
+      "targets": [
+        {
+          "q": "4",
+          "part": ""
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 4 was about regular languages and sets."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "heading": "Question 4.1",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.1"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 4.1 gave examples of languages represented using syntax diagrams, a regular expression, set notation and Backus-Naur Form (BNF)."
+        },
+        {
+          "k": "p",
+          "t": "Most students recognised that Language B, represented by a regular expression, was a regular language but the other languages were more challenging to categorise correctly."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "heading": "Question 4.2",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.2"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 4.2 asked students to represent a language represented by the union of two given sets as a regular expression. Not many students were able to give a fully correct answer but a number of students were able to describe one of the two sets using a regular expression. Some students gave their answers in either set notation or BNF rather than as a regular expression as asked for in the question."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "heading": "Question 4.3",
+      "targets": [
+        {
+          "q": "4",
+          "part": "4.3"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 4.3 was generally well-answered. A common misconception was to state in answers that an infinite set cannot have a cardinality (countable infinite sets do have a cardinality, uncountable infinite sets do not)."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "heading": "Question 5",
+      "targets": [
+        {
+          "q": "5",
+          "part": ""
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 5 was about Turing machines."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "heading": "Question 5.1",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.1"
+        }
+      ],
+      "pages": [
+        4
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 5.1 students were required to trace the operation of a Turing machine and many students did well on this question. Some students did not include the current state in their answers and some made mistakes when indicating the position of the read/write head."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "heading": "Question 5.2",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.2"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Not many students were able to give a good answer to question part 5.2. A common error was not to read the question carefully and give one or more answers that had already been provided in the question."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "heading": "Question 5.3, 5.4",
+      "targets": [
+        {
+          "q": "5",
+          "part": "5.3"
+        },
+        {
+          "q": "5",
+          "part": "5.4"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question parts 5.3 and 5.4 were about theoretical concepts related to Turing machines. Answers for question part 5.3 were not always very precise, and while many students were able to demonstrate some understanding of the topic few were able to give a two mark description of a Universal Turing Machine. For question part 5.4 a higher proportion of students could describe why a UTM could be considered more powerful than any computer, recognising that a UTM has infinite memory which is impossible for a real computer."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "heading": "Question 6.1",
+      "targets": [
+        {
+          "q": "6",
+          "part": "6.1"
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Most students were able to get some marks on this programming question, with many students producing fully-working code – consistent with achievement on past section B questions."
+        },
+        {
+          "k": "p",
+          "t": "Many students were able to get about half of the marks on this question by writing program code that got a string from the user, checked the length of the string, set up iteration to repeat until the string was valid, iterate through every character in the entered string and check if two characters in the string were the same."
+        },
+        {
+          "k": "p",
+          "t": "Some students wrote programs that had incorrect conditions for checking the length, often by using AND instead of OR to combine the two conditions or by excluding lengths of 5 and 7."
+        },
+        {
+          "k": "p",
+          "t": "Other common errors were: • not using the correct function to get the ASCII code for a character • not resetting variables used with validation checks at the start of the loop meaning the program would only work correctly for the first iteration • only checking if consecutive characters were the same as each other instead of checking if a character was the same as any other character in the string • checking if all letters were upper case instead of checking that all characters were upper case letters"
+        },
+        {
+          "k": "p",
+          "t": "Some creative answers to this question were seen that showed good problem solving and programming skills. One of the more frequently seen examples of this was using dictionaries when checking for duplicate characters."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "heading": "Question 7",
+      "targets": [
+        {
+          "q": "7",
+          "part": ""
+        }
+      ],
+      "pages": [
+        5
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 7 was about the PlayGame method. Both question parts were answered well by many students."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "heading": "Question 8",
+      "targets": [
+        {
+          "q": "8",
+          "part": ""
+        }
+      ],
+      "pages": [
+        5,
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 8 asked about the difference between virtual and abstract methods. This topic has not been asked before and very few students were able to demonstrate any understanding of it. Many students either did not attempt this question or gave answers related to abstraction rather than abstract methods."
+        },
+        {
+          "k": "p",
+          "t": "There were a number of students who got the two types of method the wrong way round and gave answers such as \"Virtual methods must be overridden whereas abstract methods can be overridden\"."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "heading": "Question 9",
+      "targets": [
+        {
+          "q": "9",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 9 was about the MoveOptionQueue class."
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "heading": "Question 9.1",
+      "targets": [
+        {
+          "q": "9",
+          "part": "9.1"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 9.1 the most commonly-seen correct answer was to state that the Queue attribute had been made private."
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "heading": "Question 9.2, 9.3",
+      "targets": [
+        {
+          "q": "9",
+          "part": "9.2"
+        },
+        {
+          "q": "9",
+          "part": "9.3"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Many students were able to answer both question parts 9.2 and 9.3 correctly. A common misconception for question part 9.2 was to state it was not being used as a FIFO data structure because an item would be added to the end of the queue after it had been removed."
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "heading": "Question 10",
+      "targets": [
+        {
+          "q": "10",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 10 was about the CheckIfGameOver method."
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "heading": "Question 10.1",
+      "targets": [
+        {
+          "q": "10",
+          "part": "10.1"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "For question part 10.1 students were required to explain why the first selection structure was needed. Many good answers were seen for this question part but some students explained larger parts of the method and did not make clear the purpose of that particular selection structure."
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "heading": "Question 10.2",
+      "targets": [
+        {
+          "q": "10",
+          "part": "10.2"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question part 10.2 was also well-answered. A number of students did not read the question carefully and gave answers that used AND, NAND or XOR."
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "heading": "Question 11",
+      "targets": [
+        {
+          "q": "11",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 11 asked students to state the names of identifiers from the Skeleton Program."
+        },
+        {
+          "k": "p",
+          "t": "Many students got both parts correct. The most common error was to include additional code and not just the identifier."
+        }
+      ]
+    },
+    {
+      "id": "s28",
+      "heading": "Question 12",
+      "targets": [
+        {
+          "q": "12",
+          "part": ""
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 12 was about the CreateMoveOptions method."
+        },
+        {
+          "k": "p",
+          "t": "Many students were able to explain the reason why -1 was used but some answers were too vague to get the one mark available."
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "heading": "Question 13.1",
+      "targets": [
+        {
+          "q": "13",
+          "part": "13.1"
+        }
+      ],
+      "pages": [
+        6
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 13 required students to write a validation routine to check that data entered by the user met specified criteria. It was the first of the questions that required students to modify the Skeleton Program."
+        },
+        {
+          "k": "p",
+          "t": "Almost all students got some marks for this question with many getting full marks. The most common mistakes were to incorrectly combine the two conditions, not to include an error message, to use selection instead of iteration or only to check the upper boundary."
+        },
+        {
+          "k": "p",
+          "t": "Some students got full marks for developing correctly working solutions that used recursion instead of iteration and some used exception handling instead of setting up validation checks."
+        }
+      ]
+    },
+    {
+      "id": "s30",
+      "heading": "Question 14.1",
+      "targets": [
+        {
+          "q": "14",
+          "part": "14.1"
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 14 required students to write a new method that randomly swapped the locations of five pairs of squares in the game."
+        },
+        {
+          "k": "p",
+          "t": "The most common mistakes made were:"
+        },
+        {
+          "k": "p",
+          "t": "• generating random numbers in an incorrect range (often a range of 35, rather than 36, values) • omitting the check that the two random numbers were not the same • changing the pieces in the two selected squares instead of changing the positions of the two squares within Board"
+        },
+        {
+          "k": "p",
+          "t": "A number of ways of generating the random numbers were seen including getting four numbers between 1 and 6 then combining them into square references, generating random indexes between 0 and 35 and selecting random items from the Board data structure."
+        }
+      ]
+    },
+    {
+      "id": "s31",
+      "heading": "Question 15.1",
+      "targets": [
+        {
+          "q": "15",
+          "part": "15.1"
+        }
+      ],
+      "pages": [
+        7
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 15 required students to write a new class that inherited from the Square class."
+        },
+        {
+          "k": "p",
+          "t": "A significant number of students did not attempt this question even though a number of marks could be obtained by writing relatively simple bits of code, eg creating a new class that inherited from Square was worth a mark and is something already done for the Kotla class in the Skeleton Program."
+        },
+        {
+          "k": "p",
+          "t": "The most common issues that prevented students who made good attempts at this question from getting full marks were:"
+        },
+        {
+          "k": "p",
+          "t": "• not returning the correct value from GetPointsForOccupancy under the correct circumstances • adding the new Gacaka square to Board as an additional square instead of as a replacement for one of the other squares (ie having 37 items in Board)"
+        }
+      ]
+    },
+    {
+      "id": "s32",
+      "heading": "Question 16.1",
+      "targets": [
+        {
+          "q": "16",
+          "part": "16.1"
+        }
+      ],
+      "pages": [
+        7,
+        8
+      ],
+      "paras": [
+        {
+          "k": "p",
+          "t": "Question 16 required students to write a new method that calculated how many possible moves there are for any given state of the game."
+        },
+        {
+          "k": "p",
+          "t": "As with question 15 a significant number of students did not attempt this question even though a number of marks could be obtained by writing relatively simple bits of code, eg creating a new method with the specified identifier and specified parameter and then calling that method would get two marks. Having the method return an integer and ensuring that the returned value was displayed would get a third mark."
+        },
+        {
+          "k": "p",
+          "t": "The most common issues that prevented students who made good attempts at this question from getting full marks were:"
+        },
+        {
+          "k": "p",
+          "t": "• not checking if the square a piece could be moved to contained a piece belonging to the current player • having conditions on iterative structures which meant that moves involving the last position in Board would not be included"
+        }
+      ]
+    }
+  ]
+}

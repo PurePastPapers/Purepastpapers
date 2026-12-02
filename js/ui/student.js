@@ -210,11 +210,18 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
 
 /** Target grade box with the last paper's grade judged against it. */
 export function targetLine(subject, progress) {
-  if (subject.grade_policy === 'raw_marks_only') return html`<div class="target">
-    <span class="target__grade" title="Raw marks">Marks</span>
-    <span><span class="target__label">Score tracking</span>Paper results use raw marks until official grade boundaries are available.</span>
-  </div>`;
   const target = targetGrade(subject);
+  if (subject.grade_policy === 'raw_marks_only') {
+    // No official boundaries, so papers stay in marks; the target is still shown (owner request 2026-12-02).
+    const lastRaw = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id })[0];
+    return html`<div class="target">
+      <span class="target__grade" title="Target grade">${target || '–'}</span>
+      <span>
+        <span class="target__label">Target grade${target ? '' : ': not set'}</span>
+        Last paper: <b>${lastRaw ? fmtPercent(lastRaw.percentage) : 'none yet'}</b>${lastRaw ? html` <span class="small muted">(marks only)</span>` : ''}
+      </span>
+    </div>`;
+  }
   const last = paperHistory(progress.paper_attempts, { subjectId: subject.subject_id }).find((attempt) => attempt.grade);
   const band = last && target ? targetBand(last.grade, target, subject.grade_scheme) : null;
   return html`<div class="target">
