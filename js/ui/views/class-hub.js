@@ -8,7 +8,8 @@ import { RAG } from '../../config/app.config.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { observeExaminerReports, reportFold, reportQuestionLabel } from '../../data/examiner-reports.js';
 import { classMastery, classSummary, filterRecords, gaps, latestPerPupil, questionStats } from '../../engine/class-hub.js';
-import { emptyState, fmtPercent, meter, pageHead, ragBadge } from '../ui.js';
+import { emptyState, fmtPercent, meter, ragBadge } from '../ui.js';
+import { coverHeader } from './terminal-book.js';
 import { icon } from '../icons.js';
 
 const TABS = [
@@ -229,8 +230,10 @@ export async function mount(element, context) {
       ? html`<div class="stack stack--lg">${stats()}${mistakesTab()}<h2>Spec points</h2>${specTab()}${pupilsTab()}${questionsTab()}</div>`
       : SECTIONS[tab]();
 
-  setHtml(element, html`${pageHead({ title, sub: `${data.name} · ${bundle.subject.level} ${bundle.subject.subject}`,
-      crumbs: [{ label: 'Teacher terminal', href: '#/teacher' }, { label: data.name, href: classHref }, { label: title }] })}
+  // Same exercise-book cover as the class page, so the hub reads as part of the class.
+  setHtml(element, html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/teacher">Teacher terminal</a><span aria-hidden="true">/</span><a href="${classHref}">${data.name}</a><span aria-hidden="true">/</span><span>${title}</span></nav>
+    ${coverHeader({ id: classId, name: data.name, teachers: data.teachers }, bundle.subject, html`<a class="btn btn--primary" href="${classHref}/homework">${icon('plus', { size: 16 })}<span>Set homework</span></a><a class="btn" href="${classHref}">Back to class</a>`)}
+    <h1 class="classhub-title">${title}</h1>
     <div class="classhub-filters">
       <nav class="seg" aria-label="Which marks to include">
         <a class="seg__opt ${includePractice ? '' : 'is-on'}" href="${href({ from: 'homework' })}">Homework only</a>
