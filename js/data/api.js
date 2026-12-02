@@ -1150,6 +1150,7 @@ export async function signUpWithClassCode({ code, displayName, email, password, 
 export const setClassSharing = (id, enabled) => terminalRpc('teacher_set_sharing', { p_class_id: id, p_enabled: enabled });
 export const leaveClass = id => terminalRpc('teacher_leave_class', { p_class_id: id });
 export const removeClassMember = (id, student) => terminalRpc('teacher_remove_member', { p_class_id: id, p_student_id: student });
+export const teacherPupilProgress = params => terminalRpc('teacher_pupil_progress', params);
 export const sharedStudySummary = (id, student) => terminalRpc('teacher_student_summary', { p_class_id: id, p_student_id: student });
 
 export const teacherCreateHomework = params => terminalRpc('teacher_create_homework', params);

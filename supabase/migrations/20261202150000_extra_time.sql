@@ -30,7 +30,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
  if p_minutes is not null and p_minutes not between 1 and 600 then raise exception 'Time limit must be 1 to 600 minutes' using errcode='22023'; end if;
  update ppp_homework_private.homework h set time_limit_minutes=p_minutes
- where h.id=p_homework_id and h.teacher_id=auth.uid() and coalesce(ppp_teacher_private.is_teacher(h.class_id),false);
+ where h.id=p_homework_id and coalesce(ppp_teacher_private.is_teacher(h.class_id),false);
  if not found then raise exception 'Homework unavailable' using errcode='42501'; end if;
 end $$;
 
@@ -42,7 +42,7 @@ begin
  if auth.uid() is null then raise exception 'Authentication required' using errcode='28000'; end if;
  select * into h from ppp_homework_private.homework where id=p_homework_id;
  if not found then raise exception 'Homework unavailable' using errcode='42501'; end if;
- if h.teacher_id=auth.uid() and coalesce(ppp_teacher_private.is_teacher(h.class_id),false) then
+ if coalesce(ppp_teacher_private.is_teacher(h.class_id),false) then
   return jsonb_build_object('time_limit_minutes',h.time_limit_minutes,'extra',coalesce((select jsonb_object_agg(m.student_id::text,m.extra_time_pct)
    from ppp_teacher_private.members m join ppp_homework_private.recipient r on r.student_id=m.student_id and r.homework_id=h.id where m.class_id=h.class_id),'{}'::jsonb));
  end if;

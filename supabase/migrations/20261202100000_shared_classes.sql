@@ -55,12 +55,8 @@ language sql stable security definer set search_path = '' as $$
   select ppp_teacher_private.is_teacher(p_class) and exists (
     select 1 from ppp_teacher_private.class_teachers where class_id = p_class and teacher_id = auth.uid() and role = 'owner')
 $$;
-create function ppp_teacher_private.teacher_name(p_user uuid) returns text
-language sql stable security definer set search_path = '' as $$
-  select coalesce(nullif(left(btrim(u.raw_user_meta_data->>'display_name'),100),''), nullif(left(btrim(u.raw_user_meta_data->>'name'),100),''), 'Teacher')
-  from auth.users u where u.id = p_user
-$$;
-revoke all on function ppp_teacher_private.is_class_owner(uuid), ppp_teacher_private.teacher_name(uuid) from public, anon, authenticated;
+-- ppp_teacher_private.teacher_name(uuid) comes from the class-join migration (20261202093000).
+revoke all on function ppp_teacher_private.is_class_owner(uuid) from public, anon, authenticated;
 
 -- A teacher of the class cannot also join it as a pupil.
 create or replace function public.teacher_join_class(p_code text) returns jsonb
@@ -68,10 +64,12 @@ language plpgsql security definer set search_path = '' as $$
 declare c ppp_teacher_private.classes%rowtype;
 begin
  if auth.uid() is null then raise sqlstate 'PT403' using message = 'Not available'; end if;
- select * into c from ppp_teacher_private.classes where join_code = upper(btrim(p_code));
- if not found or exists (select 1 from ppp_teacher_private.class_teachers where class_id = c.id and teacher_id = auth.uid())
-    or not exists (select 1 from ppp_teacher_private.staff where user_id = c.teacher_id) then
+ -- class_for_code (class-join migration) checks the code format, a staff owner and archiving.
+ c := ppp_teacher_private.class_for_code(p_code);
+ if c.id is null or exists (select 1 from ppp_teacher_private.class_teachers where class_id = c.id and teacher_id = auth.uid()) then
    raise sqlstate 'PT404' using message = 'Class unavailable'; end if;
+ if not c.joining_open and not exists (select 1 from ppp_teacher_private.members where class_id = c.id and student_id = auth.uid()) then
+   raise sqlstate 'PT409' using message = 'This class isn’t taking new pupils'; end if;
  insert into ppp_teacher_private.members(class_id,student_id) values(c.id,auth.uid()) on conflict do nothing;
  return jsonb_build_object('id',c.id,'name',c.name,'sharing', (select sharing from ppp_teacher_private.members where class_id=c.id and student_id=auth.uid()));
 end $$;
