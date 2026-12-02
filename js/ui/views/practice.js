@@ -18,6 +18,7 @@ import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/
 import { latestByQuestion } from '../../engine/analytics.js';
 import { resolvePracticeMode, testEntries, testPool } from '../../engine/practice-modes.js';
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
+import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
@@ -1433,6 +1434,9 @@ export async function mount(element, context) {
           <div><b>${test.total_marks}</b><span>marks</span></div>
           <div><b>${test.total_minutes}</b><span>minutes</span></div>
         </div>
+        ${extraTimeOf(api.getProgress().preferences)
+          ? html`<p class="small muted">${icon('clock', { size: 14 })} With your ${extraTimeOf(api.getProgress().preferences)}% extra time, the clock gives you <strong class="nowrap">${fmtMinutes(withExtraTime(test.time_limit_minutes, extraTimeOf(api.getProgress().preferences)))}</strong>. <a href="${links.account()}">Change</a></p>`
+          : ''}
         ${test.time_limit_minutes > test.target_minutes
           ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give you.`)
           : ''}
@@ -2827,6 +2831,7 @@ export async function mount(element, context) {
       paper_type: 'user_custom_test',
       time_limit_minutes: minutes,
       timer: 'countdown',
+      extra_time_pct: extraTimeOf(api.getProgress().preferences),
       mark_mode: 'end',
       total_marks: paper.total_marks,
     });

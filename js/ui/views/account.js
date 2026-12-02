@@ -3,13 +3,14 @@
 
 import { APP, LIMITS } from '../../config/app.config.js';
 import { $, download, html, on, readFileText, setHtml } from '../../core/dom.js';
-import { plural } from '../../core/utils.js';
+import { fmtMinutes, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { getDisplayPref, getThemePreference, setDisplayPref, setThemePreference } from '../theme.js';
 import { SUBJECT_SWATCHES } from '../subject-colours.js';
 import { banner, confirmDialog, pageHead, toast } from '../ui.js';
 import { PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { links } from '../../core/links.js';
+import { EXTRA_TIME_MAX, extraTimeOf, normaliseExtraTime, withExtraTime } from '../../engine/extra-time.js';
 
 export async function mount(element, context) {
   context.setTitle('Account');
@@ -22,6 +23,8 @@ export async function mount(element, context) {
 
   const avatarColour = progress.preferences.avatarColour || 'yellow';
   const studying = progress.preferences.studyLevel || '';
+  const extraPct = extraTimeOf(progress.preferences);
+  const EXTRA_PRESETS = [0, 10, 25, 50];
   const toggle = (name, label, hint) =>
     html`<div class="setting">
       <div><p>${label}</p><p class="small muted">${hint}</p></div>
@@ -105,6 +108,23 @@ export async function mount(element, context) {
               <a class="btn btn--sm" href="${links.subjects()}">Open My subjects</a>
             </div>
             <p class="small muted" style="margin-top:10px">These display settings are saved on this device.</p>
+          </section>
+          <section class="card ruled tilt-3" data-extra-time-card>
+            <i class="tape tape--r" aria-hidden="true"></i>
+            <h2 class="card__title">Extra time</h2>
+            <p class="small muted" style="margin-top:6px">If you get extra time in exams (an access arrangement), set it here. Every timed paper and timed test on the site will give you that much longer.</p>
+            <div class="setting">
+              <div><p>Extra time on timed papers and tests</p><p class="small muted" data-extra-time-example>${extraPct ? `A 1 h 30 min paper becomes ${fmtMinutes(withExtraTime(90, extraPct))}.` : 'You get the normal exam time.'}</p></div>
+              <div class="row row--tight" style="flex-wrap:wrap;gap:8px">
+                <div class="seg" role="radiogroup" aria-label="Extra time">
+                  ${EXTRA_PRESETS.map((pct) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${extraPct === pct}" data-extra-time="${pct}">${pct ? `${pct}%` : 'None'}</button>`)}
+                </div>
+                <label class="row row--tight small" style="gap:6px">Other
+                  <input class="input input--sm input--num" type="number" min="0" max="${EXTRA_TIME_MAX}" step="5" style="width:72px" value="${extraPct && !EXTRA_PRESETS.includes(extraPct) ? extraPct : ''}" data-extra-time-other aria-label="Other extra time, as a percentage" />%
+                </label>
+              </div>
+            </div>
+            <p class="small muted" style="margin-top:10px">Saved to your account. Only you can see it. Timed homework uses the extra time your teacher sets for you.</p>
           </section>
         </div>
         <div class="account-col">
@@ -207,6 +227,17 @@ export async function mount(element, context) {
     $('[data-bigav]', element).style.setProperty('--sc', hex);
     document.querySelector('.topnav .avatar')?.style.setProperty('--sc', hex);
   });
+  async function saveExtraTime(value) {
+    const pct = normaliseExtraTime(value);
+    await api.setPreference('extraTimePct', pct);
+    for (const option of element.querySelectorAll('[data-extra-time]')) option.setAttribute('aria-checked', String(Number(option.dataset.extraTime) === pct));
+    const other = $('[data-extra-time-other]', element);
+    if (EXTRA_PRESETS.includes(pct)) other.value = '';
+    $('[data-extra-time-example]', element).textContent = pct ? `A 1 h 30 min paper becomes ${fmtMinutes(withExtraTime(90, pct))}.` : 'You get the normal exam time.';
+    toast(pct ? `Extra time set to ${pct}%.` : 'Extra time turned off.', { type: 'success' });
+  }
+  on(element, 'click', '[data-extra-time]', (event, button) => saveExtraTime(button.dataset.extraTime));
+  on(element, 'change', '[data-extra-time-other]', (event, input) => saveExtraTime(input.value));
   on(element, 'click', '[data-studying]', async (event, button) => {
     await api.setPreference('studyLevel', button.dataset.studying);
     for (const option of element.querySelectorAll('[data-studying]')) option.setAttribute('aria-checked', String(option === button));

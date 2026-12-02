@@ -65,7 +65,7 @@ export async function mountSetHomework(element, context) {
     return html`<section class="stack"><h2 class="hw-step"><span>2</span> Choose the paper</h2><div class="card stack">
         <label class="field"><span class="field__label">Paper</span><select class="select" data-paper><option value="">Choose a paper</option>${papers().map(p => html`<option value="${p.paper_id}">${p.title || p.paper_code || p.paper_id}</option>`)}</select></label>
         <div data-paper-info><p class="small muted">Incomplete papers cannot be set. You choose any optional sections after picking the paper.</p></div></div></section>
-      <section class="stack"><h2 class="hw-step"><span>3</span> Who and when</h2><form class="card stack" data-set="paper">${homeworkDetails({ klass })}
+      <section class="stack"><h2 class="hw-step"><span>3</span> Who and when</h2><form class="card stack" data-set="paper">${homeworkDetails({ klass, timeLimit: true, limitMinutes: 60 })}
         <div class="row"><button type="submit" class="btn btn--primary btn--lg">Set homework</button><p role="status" class="small" data-status></p></div></form></section>`;
   }
   function personalStep() {
@@ -124,6 +124,8 @@ export async function mountSetHomework(element, context) {
         })}</fieldset>`)}` : html`<p class="small muted">Choose a paper.</p>`);
       const minutes = element.querySelector('[name="hw-minutes"]');
       if (minutes && paper?.duration_minutes) minutes.value = paper.duration_minutes;
+      const limit = element.querySelector('[name="hw-limit"]');
+      if (limit && paper?.duration_minutes) { limit.value = paper.duration_minutes; limit.dispatchEvent(new Event('input', { bubbles: true })); }
     }),
     on(element, 'submit', '[data-set]', async (event, form) => {
       event.preventDefault();

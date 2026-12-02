@@ -9,6 +9,7 @@ import * as api from '../../data/api.js';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { loadReportIndex, reportArchiveDetails, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { createSession } from '../../data/sessions.js';
+import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { expandLinkedIds } from '../../engine/linked-parts.js';
@@ -116,6 +117,8 @@ export async function mount(element, context) {
   }
 
   const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
+  const extraPct = extraTimeOf(progress.preferences);
+  const timedLabel = extraPct && paper.duration_minutes ? `${fmtMinutes(withExtraTime(paper.duration_minutes, extraPct))}, with ${extraPct}% extra time` : time;
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
   const incomplete = !isCompletePaper(paper);
   const canSit = canSitPaper(paper, {
@@ -139,7 +142,7 @@ export async function mount(element, context) {
         actions: openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
-          : paper.resources_only ? '' : html`${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${time})</button>
+          : paper.resources_only ? '' : html`${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${timedLabel})</button>
               <button type="button" class="btn" data-start="untimed">Sit untimed</button>` : ''}
               <button type="button" class="btn" data-log>Log a score</button>`,
       })}
@@ -294,6 +297,7 @@ export async function mount(element, context) {
       paper_type: paper.paper_type,
       time_limit_minutes: timed ? paper.duration_minutes : null,
       timer: timed ? 'countdown' : 'off',
+      extra_time_pct: timed ? extraTimeOf(progress.preferences) : 0,
       mark_mode: 'end',
       total_marks: paper.total_marks,
     });

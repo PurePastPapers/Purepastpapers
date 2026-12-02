@@ -157,7 +157,7 @@ export async function mount(element, context) {
     if (remaining !== null && remaining <= 0 && !session.time_up_noted) {
       session.time_up_noted = true;
       persist();
-      toast('Time is up. Finish when you are ready: the extra time is recorded.', { type: 'info', timeout: 7000 });
+      toast('Time is up. Finish when you are ready: any time over is recorded.', { type: 'info', timeout: 7000 });
     }
   }
 
@@ -203,6 +203,7 @@ export async function mount(element, context) {
             ${icon(session.timer.mode === 'countdown' ? 'clock' : 'stopwatch')}
             <span class="timer__value" data-timer aria-label="${session.timer.mode === 'countdown' ? 'Time remaining' : 'Time elapsed'}">${timerText()}</span>
             ${session.timer.mode === 'countdown' || !running ? html`<span class="timer__left">${running ? 'left' : 'paused'}</span>` : ''}
+            ${session.extra_time_pct ? html`<span class="timer__extra" title="Includes ${session.extra_time_pct}% extra time">+${session.extra_time_pct}%</span>` : ''}
             <button type="button" class="btn btn--icon btn--sm btn--ghost" data-pause aria-label="${running ? 'Pause the clock' : 'Resume the clock'}">
               ${icon(running ? 'pause' : 'play', { size: 16 })}
             </button>
@@ -1102,7 +1103,7 @@ export async function mount(element, context) {
         <article class="card stack">
           <h1 class="h2" tabindex="-1">Sit the paper</h1>
           <p class="muted">
-            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? `You have ${fmtMinutes(session.time_limit_minutes)}, as in the exam.` : 'There is no time limit.'}
+            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? (session.extra_time_pct ? `You have ${fmtMinutes(session.time_limit_minutes)}: the exam's ${fmtMinutes(session.base_minutes)} plus your ${session.extra_time_pct}% extra time.` : `You have ${fmtMinutes(session.time_limit_minutes)}, as in the exam.`) : 'There is no time limit.'}
             When you finish, mark it with the mark scheme and enter your total out of ${session.total_marks}.
           </p>
           <div class="row">
@@ -1136,7 +1137,7 @@ export async function mount(element, context) {
         ${bar({ stage: 'mark' })}
         <header class="mark-head">
           <h1 tabindex="-1">${wholePaper ? 'Mark your paper' : 'Mark your answers'}</h1>
-          <span class="hand">you took ${fmtDuration(elapsedMs(session) / 1000)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}</span>
+          <span class="hand">you took ${fmtDuration(elapsedMs(session) / 1000)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}${session.extra_time_pct ? ` (with ${session.extra_time_pct}% extra time)` : ''}` : ''}</span>
           ${wholePaper
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
@@ -1278,7 +1279,7 @@ export async function mount(element, context) {
                   ${[
                     result.grade ? `grade ${result.grade} on ${paper?.grade_boundaries?.length ? 'this paper’s boundaries' : 'indicative boundaries'}` : '',
                     band ? TARGET_BANDS[band].label.toLowerCase() + ` (target ${target})` : '',
-                    result.duration_seconds ? `${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}` : ''}` : '',
+                    result.duration_seconds ? `${fmtDuration(result.duration_seconds)}${session.time_limit_minutes ? ` of ${fmtMinutes(session.time_limit_minutes)}${session.extra_time_pct ? ` (${session.extra_time_pct}% extra time)` : ''}` : ''}` : '',
                   ].filter(Boolean).join(' · ')}
                 </p>
               </div>
