@@ -1168,3 +1168,17 @@ export const setNotificationPref = (kind, enabled) => terminalRpc('notification_
 export const homeworkChase = (homeworkId, personalised = false) => terminalRpc('teacher_homework_chase', { p_homework_id: homeworkId, p_personalised: personalised });
 export const remindHomework = (homeworkId, personalised = false, studentIds = null) =>
   terminalRpc('teacher_remind_homework', { p_homework_id: homeworkId, p_personalised: personalised, p_student_ids: studentIds });
+
+export const teacherClassHub = classId => terminalRpc('teacher_class_hub', { p_class_id: classId });
+export const teacherClassHubSummary = classId => terminalRpc('teacher_class_hub_summary', { p_class_id: classId });
+/** AI summary of common mistakes in a class's typed homework answers. Resolves to { status, ... }. */
+export async function teacherClassMistakes(classId, questions) {
+  try {
+    const client = await getClient();
+    const { data, error } = await client.functions.invoke('class-mistakes', { body: { classId, questions } });
+    if (!error) return data || { status: 'unavailable' };
+    return await error.context.json();
+  } catch {
+    return { status: 'unavailable' };
+  }
+}

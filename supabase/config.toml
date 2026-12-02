@@ -13,3 +13,6 @@ verify_jwt = true
 [functions.class-signup]
 # Called signed out from a class invitation. The join code is checked inside the function.
 verify_jwt = false
+
+[functions.class-mistakes]
+verify_jwt = true
