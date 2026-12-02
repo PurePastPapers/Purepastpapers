@@ -53,7 +53,7 @@ function rememberMember(member) {
   } catch { /* the tab then appears once the check returns */ }
 }
 const homeworkTab = (className) =>
-  html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>${icon('book', { size: 16 })}<span>Homework</span></a>`;
+  html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>Homework</a>`;
 
 const teacherTab = (className) =>
   html`<a class="${className} ${className}--staff" href="#${TEACHER_TAB.path}" data-nav="${TEACHER_TAB.path}" data-staff-tab>${icon('cap', { size: 16 })}<span>Teacher<span class="staff-tab__more"> terminal</span></span></a>`;
