@@ -163,7 +163,11 @@ export function render() {
   const drawn = rememberedStaff();
   api.isTeacher().then(staff => {
     rememberStaff(staff);
-    if (staff === drawn || !root.isConnected) return;
+    if (!root.isConnected) return;
+    // Accounts that are not staff can ask to become a teacher from the account menu.
+    $('[data-teacher-signup]', root)?.remove();
+    if (!staff) $('.menu__links', root)?.insertAdjacentHTML('beforeend', '<a class="menu__item" href="#/teacher-signup" data-teacher-signup>I\u2019m a teacher</a>');
+    if (staff === drawn) return;
     // Add or take away only the tab, so the page below is left alone.
     for (const tab of $$('[data-staff-tab]', root)) tab.remove();
     if (staff) {
@@ -173,6 +177,20 @@ export function render() {
       setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
     }
   }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+  // Site owners approve teacher requests.
+  api.isSiteOwner?.().then(owner => {
+    const menu = $('.menu__links', root);
+    if (!owner || !menu?.isConnected) return;
+    api.ownerTeacherRequests().then(list => {
+      if (!menu.isConnected) return;
+      const waiting = list.filter(r => r.status === 'pending').length;
+      const link = document.createElement('a');
+      link.className = 'menu__item';
+      link.href = '#/teacher-requests';
+      link.innerHTML = `Teacher requests${waiting ? ` <span class="count">${waiting}</span>` : ''}`;
+      menu.append(link);
+    }).catch(() => {});
+  }).catch(() => {});
 }
 
 export const outlet = () => $('#outlet', root);

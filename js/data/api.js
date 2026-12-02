@@ -1051,7 +1051,13 @@ export async function resetProgress() {
 
 // Homework uses the current cloud identity. Discard responses if the account
 // changed while a request was in flight, including responses containing pupil data.
+// The Teacher terminal preview (js/teacher/preview.js) answers every terminal call itself.
+let teacherPreview = null;
+export function setTeacherPreview(handler) { teacherPreview = handler; }
+export const inTeacherPreview = () => Boolean(teacherPreview);
+
 async function terminalRpc(name, params = {}) {
+  if (teacherPreview) return teacherPreview(name, params);
   const owner = cloudAccountId();
   if (!owner) throw new Error('Sign in with a cloud account to open this page.');
   const client = await getClient();
@@ -1062,7 +1068,7 @@ async function terminalRpc(name, params = {}) {
   return data;
 }
 
-export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
+export const isTeacher = async () => Boolean((teacherPreview || cloudAccountId()) && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
 export const teacherCreateClass = (name, subjectId) => terminalRpc('teacher_create_class', { p_name: name, p_subject_id: subjectId });
 export const teacherUpdateClass = (id, fields) => terminalRpc('teacher_update_class', { p_class_id: id, ...fields });
@@ -1093,6 +1099,12 @@ export const teacherSetExtraTime = (classId, student, pct) => terminalRpc('teach
 export const teacherSetHomeworkTimeLimit = (homeworkId, minutes) => terminalRpc('teacher_set_homework_time_limit', { p_homework_id: homeworkId, p_minutes: minutes });
 /** Time limit and extra time for one homework; null when it has none or the functions are not deployed. */
 export const homeworkTiming = homeworkId => terminalRpc('homework_timing', { p_homework_id: homeworkId }).catch(() => null);
+// Teacher sign-up (#/teacher-signup) and the owners' approval list (#/teacher-requests).
+export const teacherApplicationStatus = () => terminalRpc('teacher_application_status');
+export const teacherApply = details => terminalRpc('teacher_apply', { p_details: details });
+export const teacherWithdrawApplication = () => terminalRpc('teacher_withdraw_application');
+export const ownerTeacherRequests = () => terminalRpc('owner_teacher_requests');
+export const ownerDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('owner_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
 
