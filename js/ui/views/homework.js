@@ -1,6 +1,7 @@
 // Teacher homework and the separate pupil runner. Homework is always self-marked.
 import { html, setHtml, on } from '../../core/dom.js';
 import * as api from '../../data/api.js';
+import * as accountDrafts from '../../data/account-drafts.js';
 import { getSubjects, getBundle, specIndex } from '../../data/content-repository.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js';
 import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
@@ -158,18 +159,40 @@ export async function mountHomeworkSession(element, context) {
   const storageId = `${context.homeworkAdapter?.draftPrefix || 'fixed'}:${state.homework_id}`;
   let savedDrafts = {};
   try { savedDrafts = await api.homeworkDraftLoad(storageId) || {}; } catch { /* Draft saving errors are reported when an edit is made. */ }
+  // The account copy wins when another device saved more recently.
+  const accountKey = `homework:${storageId}`;
+  let pickedUpAt = null;
+  try {
+    const remote = (await accountDrafts.load(accountKey))[accountKey];
+    if (remote?.payload && remote.savedAt > (savedDrafts.__saved_at || '')) {
+      const differs = JSON.stringify({ ...remote.payload, __saved_at: 0 }) !== JSON.stringify({ ...savedDrafts, __saved_at: 0 });
+      savedDrafts = remote.payload;
+      if (differs) pickedUpAt = remote.savedAt;
+    }
+  } catch { /* the device copy is still used */ }
   const drafts = new Map(Object.entries(savedDrafts).filter(([id]) => parts.some(part => part.id === id)).map(([id, draft]) => [id, answers.has(id) ? { mark: draft?.mark } : draft])), editors = new Map();
-  let busy = false, disposed = false, draftTimer = null, draftWrites = Promise.resolve();
+  let busy = false, disposed = false, draftTimer = null, draftWrites = Promise.resolve(), lastTyped = null, draftStatus = { state: 'idle' };
+  const draftStatusText = id => id === lastTyped ? accountDrafts.statusText(draftStatus) : '';
+  function refreshDraftStatus() {
+    for (const line of element.querySelectorAll('[data-draft-status]')) {
+      const text = draftStatusText(line.dataset.draftStatus);
+      line.textContent = text; line.hidden = !text;
+      line.classList.toggle('draft-status--local', ['offline', 'error'].includes(draftStatus.state));
+    }
+  }
+  const stopDraftStatus = accountDrafts.onStatus(next => { draftStatus = next; if (!disposed) refreshDraftStatus(); });
   function queueDraftSave() {
     clearTimeout(draftTimer);
     draftTimer = setTimeout(() => { void flushDrafts(); }, 350);
   }
   function flushDrafts() {
     clearTimeout(draftTimer);
-    const snapshot = Object.fromEntries(drafts);
+    const savedAt = new Date().toISOString();
+    const snapshot = { ...Object.fromEntries(drafts), __saved_at: savedAt };
     draftWrites = draftWrites.catch(() => {}).then(async () => {
       if (api.cloudAccountId() !== owner) throw new Error('Account changed; the draft was not saved.');
       await api.homeworkDraftSave(storageId, snapshot);
+      if (!state.submitted_at) accountDrafts.save(accountKey, snapshot, savedAt);
     });
     draftWrites.catch(() => { const status = element.querySelector('[data-status]'); if (status && !disposed) status.textContent = 'Could not save this draft on this device. Keep this page open and try again.'; });
     return draftWrites;
@@ -178,11 +201,12 @@ export async function mountHomeworkSession(element, context) {
   function draw() {
     disposeEditors();
     setHtml(element, html`<main class="stack"><a href="#/homework">Back to homework</a><h1>${state.title}</h1><p>Due ${dateText(state.due_at)}. This homework is self-marked.</p>
-      <p>Opening a mark scheme saves and locks your typed and handwritten answer. Unopened answers are saved on this device. Opening a mark scheme saves the answer to your homework.</p>
+      <p>Opening a mark scheme saves and locks your typed and handwritten answer. Until then, unfinished answers are saved to your account, so you can carry on from any device.</p>
+      ${pickedUpAt && !state.submitted_at ? html`<p class="draft-status">Carried on from another device · saved ${new Date(pickedUpAt).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>` : ''}
       ${parts.map((part, i) => {
         const q = resolved.get(part.id).question, answer = answers.get(part.id), draft = drafts.get(part.id) || {};
         return html`<article class="card stack" style="min-width:0;overflow-wrap:anywhere" data-part="${part.id}"><h2>Question ${i + 1} <span class="small">${part.maxMarks} marks</span></h2>${questionBody(q)}
-          <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${part.id}" ${answer ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>
+          <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${part.id}" ${answer ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>${answer ? '' : html`<p class="draft-status small" data-draft-status="${part.id}" aria-live="polite" hidden></p>`}
           <details><summary>Handwritten answer${answer?.ink || draft.ink ? ' (saved)' : ''}</summary><div data-ink="${part.id}"></div></details>
           ${answer ? html`<p class="small">Answer locked when the mark scheme was opened.</p><h3>Mark scheme</h3>${markSchemeBody(q, { wholeQuestion: false })}${feedback.has(part.id) ? html`<p><b>Teacher mark: ${feedback.get(part.id).mark} / ${part.maxMarks}</b></p><p>${feedback.get(part.id).feedback}</p>` : ''}<label class="field"><span class="field__label">Your self-mark out of ${part.maxMarks}</span><input class="input" type="number" min="0" max="${part.maxMarks}" step="1" data-mark="${part.id}" value="${answer.mark ?? draft.mark ?? ''}" ${state.submitted_at ? 'disabled' : ''}></label>` : html`<button type="button" class="btn" data-reveal="${part.id}">Save answer and open mark scheme</button>`}
         </article>`;
@@ -197,7 +221,7 @@ export async function mountHomeworkSession(element, context) {
     if (!target || !details.open || editors.has(target.dataset.ink)) return;
     const id = target.dataset.ink, answer = answers.get(id), draft = drafts.get(id) || {};
     const editor = createInkEditor(target, { value: answer?.ink ?? draft.ink, readOnly: Boolean(answer), controlsBelow: true,
-      onChange: value => { const previous = drafts.get(id) || {}; drafts.set(id, { ...previous, ink: value }); queueDraftSave(); } });
+      onChange: value => { const previous = drafts.get(id) || {}; drafts.set(id, { ...previous, ink: value }); lastTyped = id; queueDraftSave(); } });
     editors.set(id, editor);
   }
   element.addEventListener('toggle', event => {
@@ -207,7 +231,7 @@ export async function mountHomeworkSession(element, context) {
   on(element, 'input', '[data-answer]', (_event, input) => {
     if (answers.has(input.dataset.answer) || busy) return;
     const draft = drafts.get(input.dataset.answer) || {};
-    drafts.set(input.dataset.answer, { ...draft, text: input.value }); queueDraftSave();
+    drafts.set(input.dataset.answer, { ...draft, text: input.value }); lastTyped = input.dataset.answer; queueDraftSave();
   });
   on(element, 'input', '[data-mark]', (_event, input) => {
     const draft = drafts.get(input.dataset.mark) || {};
@@ -245,12 +269,13 @@ export async function mountHomeworkSession(element, context) {
       clearTimeout(draftTimer);
       await draftWrites.catch(() => {});
       if (api.cloudAccountId() === owner) await api.homeworkDraftClear(storageId).catch(() => {});
+      accountDrafts.remove([accountKey]);
       for (const answer of listOf(result.answers)) answers.set(answer.question_id, { ...answers.get(answer.question_id), ...answer });
       if (!disposed) { draw(); toast('Homework submitted.'); }
     } catch (e) { if (!disposed) { element.querySelector('[data-status]').textContent = errorText(e); element.querySelector('[data-submit]').disabled = false; } }
     finally { busy = false; }
   });
-  return () => { disposeEditors(); if (!state.submitted_at) void flushDrafts(); disposed = true; };
+  return () => { disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
 }
 
 export async function mountHomeworkResults(element, context) {

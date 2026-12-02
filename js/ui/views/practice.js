@@ -10,6 +10,7 @@ import { FEATURES, enabledSourceTypes, isEnabled } from '../../config/phases.js'
 import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import * as accountDrafts from '../../data/account-drafts.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
@@ -321,21 +322,37 @@ export async function mount(element, context) {
     } catch { state.inkAttempts = {}; }
   }
   if (!state.inkGroups || typeof state.inkGroups !== 'object') state.inkGroups = {};
+  // Which handwriting record belongs to which box is also kept on the account, so another
+  // device opens the same handwriting instead of starting a blank page.
+  const persistInkIds = () => {
+    const ids = { attempts: state.inkAttempts, groups: state.inkGroups };
+    localStorage.setItem(inkIdentityKey, JSON.stringify(ids));
+    accountDrafts.save(`${draftPrefix}~ink`, ids);
+  };
   if (!state.inkSaved || typeof state.inkSaved !== 'object') state.inkSaved = {};
   // Which go is open on each question is chosen fresh on each visit (the "done this before?" popup).
   state.goes = {};
   // A draft already saved into an attempt is dropped, so the box starts empty for a new go. A draft
   // typed after the newest attempt (not saved yet) is kept: leaving the page and coming back, for
   // example after opening the mark scheme PDF, must not lose it.
+  const newestAttemptAt = (id) => api.attemptsFor(id.includes(':') ? id.slice(id.lastIndexOf(':') + 1) : id).reduce((latest, attempt) => {
+    const times = [attempt.edited_at, attempt.updated_at, attempt.answered_at, attempt.timestamp].filter(Boolean);
+    return times.reduce((most, time) => (time > most ? time : most), latest);
+  }, '');
+  // Unfinished typed answers also live on the account (signed-in cloud accounts), one row per box.
+  const draftPrefix = `practice:${subjectId}:`;
+  const accountDraftKey = (id) => `${draftPrefix}${id}`;
+  const spentDrafts = [];
   if (user) for (const [id, draft] of Object.entries(state.drafts)) {
-    const attempts = api.attemptsFor(id.includes(':') ? id.slice(id.lastIndexOf(':') + 1) : id);
-    if (!attempts.length) continue;
-    const newest = attempts.reduce((latest, attempt) => {
-      const times = [attempt.edited_at, attempt.updated_at, attempt.answered_at, attempt.timestamp].filter(Boolean);
-      return times.reduce((most, time) => (time > most ? time : most), latest);
-    }, '');
-    if (!draft?.typed_at || draft.typed_at <= newest) delete state.drafts[id];
+    const newest = newestAttemptAt(id);
+    if (!newest) continue;
+    if (!draft?.typed_at || draft.typed_at <= newest) { delete state.drafts[id]; spentDrafts.push([id, newest]); }
   }
+  for (const [id, newest] of spentDrafts) accountDrafts.remove([accountDraftKey(id)], { olderThan: newest });
+  // Boxes whose answer was carried over from another device on this visit.
+  const pickedUp = new Map();
+  let lastTyped = null;
+  let draftStatus = { state: 'idle' };
   if (!state.branchDraftVersion) {
     restoreBranchDrafts(state.drafts, bundle.questionsById);
     state.branchDraftVersion = 1;
@@ -535,7 +552,7 @@ export async function mount(element, context) {
     if (!byCard[partId]) {
       byCard[partId] = uid('att');
       save();
-      try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* local draft still saves */ }
+      try { persistInkIds(); } catch { /* local draft still saves */ }
     }
     return byCard[partId];
   }
@@ -547,7 +564,7 @@ export async function mount(element, context) {
     if (!groupAttempts[cardId]) {
       groupAttempts[cardId] = uid('go');
       save();
-      try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* local draft still saves */ }
+      try { persistInkIds(); } catch { /* local draft still saves */ }
     }
     return groupAttempts[cardId];
   }
@@ -707,7 +724,7 @@ export async function mount(element, context) {
           resume.addEventListener('click', () => {
             const byCard = (state.inkAttempts[cardId] ||= {});
             byCard[partId] = draft.responseId;
-            try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* current session still has the chosen draft */ }
+            try { persistInkIds(); } catch { /* current session still has the chosen draft */ }
             save();
             update({ keepControls: true, keepPage: true });
           });
@@ -1564,6 +1581,7 @@ export async function mount(element, context) {
           <div class="qsplit__side stack stack--sm">
             ${goLine(qid)}
             <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            ${draftStatusLine(qid)}
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
@@ -1658,7 +1676,7 @@ export async function mount(element, context) {
                     ${linkedPartBody(part, entry)}
                   </div>`}
                 <div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
@@ -2272,6 +2290,10 @@ export async function mount(element, context) {
     draft.typed_at = new Date().toISOString();
     invalidatePracticeAi(input.dataset.answer, 'Your answer changed. Request a new suggestion for the current answer.');
     save();
+    const key = partStateKey(cardOf(input), input.dataset.answer);
+    pickedUp.delete(key);
+    lastTyped = key;
+    accountDrafts.save(accountDraftKey(key), { answer: draft.answer, typed_at: draft.typed_at }, draft.typed_at);
   });
   on(element, 'click', '[data-ai-catalogue-retry]', () => { void refreshPracticeAiCapabilities(true); });
   on(element, 'click', '[data-ai-practice-mark]', (event, button) => { void startPracticeAi(button.dataset.aiPracticeMark); });
@@ -2471,7 +2493,7 @@ export async function mount(element, context) {
       if (choice === 'new') {
         delete state.inkAttempts[cardId];
         delete state.inkGroups[cardId];
-        try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* session state still has the new go */ }
+        try { persistInkIds(); } catch { /* session state still has the new go */ }
       }
       const go = choice === 'new' ? null : options.find((option) => option.key === choice);
       for (const part of parts) {
@@ -2493,7 +2515,7 @@ export async function mount(element, context) {
     state.goes[cardId] = 'new';
     delete state.inkAttempts[cardId];
     delete state.inkGroups[cardId];
-    try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* current session still has the new go */ }
+    try { persistInkIds(); } catch { /* current session still has the new go */ }
   };
   on(element, 'focusin', '[data-answer]', (event, input) => {
     const cardId = cardOf(input);
@@ -2759,7 +2781,68 @@ export async function mount(element, context) {
     context.navigate(routeOf(links.session(session.session_id)));
   });
 
+  // ── unfinished answers on the account ──
+  function draftStatusText(key) {
+    const picked = pickedUp.get(key);
+    if (picked) return `Carried on from another device · typed ${new Date(picked).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}`;
+    if (key === lastTyped) return accountDrafts.statusText(draftStatus);
+    return '';
+  }
+  function draftStatusLine(key) {
+    if (!accountDrafts.enabled()) return '';
+    const text = draftStatusText(key);
+    return html`<p class="draft-status small${draftStatus.state === 'offline' || draftStatus.state === 'error' ? ' draft-status--local' : ''}" data-draft-status="${key}" aria-live="polite" ${text ? '' : 'hidden'}>${text}</p>`;
+  }
+  function refreshDraftStatus() {
+    for (const line of element.querySelectorAll('[data-draft-status]')) {
+      const text = draftStatusText(line.dataset.draftStatus);
+      line.textContent = text;
+      line.hidden = !text;
+      line.classList.toggle('draft-status--local', !pickedUp.has(line.dataset.draftStatus) && ['offline', 'error'].includes(draftStatus.state));
+    }
+  }
+  const stopDraftStatus = accountDrafts.onStatus((next) => { draftStatus = next; refreshDraftStatus(); });
+  // Bring in answers typed on another device. The newest copy of each box wins; a copy older than
+  // the newest attempt was already used, so it is tidied away.
+  async function mergeAccountDrafts() {
+    if (!accountDrafts.enabled()) return;
+    const remote = await accountDrafts.load(draftPrefix);
+    if (!element.isConnected) return;
+    let changed = false;
+    for (const [key, { payload }] of Object.entries(remote)) {
+      const id = key.slice(draftPrefix.length);
+      if (id === '~ink') {
+        for (const [cardId, parts] of Object.entries(payload?.attempts || {})) {
+          const mine = (state.inkAttempts[cardId] ||= {});
+          for (const [partId, responseId] of Object.entries(parts || {})) if (!mine[partId]) { mine[partId] = responseId; changed = true; }
+        }
+        for (const [cardId, goId] of Object.entries(payload?.groups || {})) if (!state.inkGroups[cardId]) { state.inkGroups[cardId] = goId; changed = true; }
+        continue;
+      }
+      const typedAt = payload?.typed_at;
+      if (typeof payload?.answer !== 'string' || !typedAt) continue;
+      const newest = newestAttemptAt(id);
+      if (newest && typedAt <= newest) { accountDrafts.remove([key], { olderThan: newest }); continue; }
+      const local = state.drafts[id];
+      if (local?.typed_at && local.typed_at >= typedAt) continue;
+      state.drafts[id] = { ...(local || {}), answer: payload.answer, typed_at: typedAt };
+      if ((local?.answer || '') !== payload.answer) pickedUp.set(id, typedAt);
+      changed = true;
+    }
+    if (!changed) return;
+    save();
+    try { localStorage.setItem(inkIdentityKey, JSON.stringify({ attempts: state.inkAttempts, groups: state.inkGroups })); } catch { /* not essential */ }
+    for (const area of element.querySelectorAll('textarea[data-answer]')) {
+      const id = partStateKey(cardOf(area), area.dataset.answer);
+      if (pickedUp.has(id) && document.activeElement !== area) area.value = state.drafts[id].answer;
+    }
+    refreshDraftStatus();
+  }
+  void mergeAccountDrafts();
+
   return () => {
+    stopDraftStatus();
+    void accountDrafts.flush();
     window.removeEventListener('resize', onResize);
     layoutObserver?.disconnect();
     stopHolding?.();
