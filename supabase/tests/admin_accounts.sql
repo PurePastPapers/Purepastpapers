@@ -52,4 +52,40 @@ do $$ begin
  begin perform public.teacher_create_class('Nope', 'GCSE_MATHS'); raise exception 'pupil made a class'; exception when sqlstate 'PT403' then null; end;
  assert public.teacher_join_class(current_setting('test.admin_code'))->>'name' = 'Admin test class';
 end $$;
+
+-- A pupil and an ordinary teacher cannot see or remove teachers.
+do $$ begin
+ begin perform public.owner_teachers(); raise exception 'pupil listed teachers'; exception when sqlstate 'PT403' then null; end;
+end $$;
+select pg_temp.claim('12000000-0000-4000-8000-000000000002');
+do $$ begin
+ begin perform public.owner_remove_teacher('12000000-0000-4000-8000-000000000001'); raise exception 'teacher removed admin'; exception when sqlstate 'PT403' then null; end;
+end $$;
+
+-- The admin sees both teachers, can't remove an admin, and removes the teacher.
+select pg_temp.claim('12000000-0000-4000-8000-000000000001');
+do $$ declare r jsonb; begin
+ r := public.owner_teachers();
+ assert jsonb_array_length(r->'teachers') = 2, r::text;
+ assert (r->'teachers'->0->>'is_admin')::boolean and (r->'teachers'->0->>'is_me')::boolean;
+ assert (r->'teachers'->1->>'classes')::int = 1;
+ begin perform public.owner_remove_teacher('12000000-0000-4000-8000-000000000001'); raise exception 'admin removed'; exception when sqlstate 'PT400' then null; end;
+ r := public.owner_remove_teacher('12000000-0000-4000-8000-000000000002', '  Left the school  ');
+ assert jsonb_array_length(r->'teachers') = 1 and r->'removed'->0->>'note' = 'Left the school', r::text;
+ assert r->'removed'->0->>'removed_by_name' = 'Admin';
+ begin perform public.owner_remove_teacher('12000000-0000-4000-8000-000000000002'); raise exception 'removed twice'; exception when sqlstate 'PT409' then null; end;
+end $$;
+
+-- The removed teacher is a pupil again: no teacher features, their class is closed to new pupils.
+select pg_temp.claim('12000000-0000-4000-8000-000000000002');
+do $$ begin
+ assert not (public.teacher_status()->>'is_teacher')::boolean;
+ assert public.teacher_classes() = '[]'::jsonb;
+ assert public.class_join_preview(current_setting('test.teacher_code')) is null;
+end $$;
+reset role;
+do $$ begin
+ assert exists (select 1 from ppp_notify_private.notification where user_id = '12000000-0000-4000-8000-000000000002' and kind = 'teacher_removed');
+ assert exists (select 1 from ppp_teacher_private.classes where teacher_id = '12000000-0000-4000-8000-000000000002');
+end $$;
 rollback;

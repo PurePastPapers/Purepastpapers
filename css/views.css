@@ -1474,6 +1474,14 @@
 .treq__actions { border-top: 1px dashed var(--line-strong); padding-top: 12px; }
 .treq-help { padding: 24px 24px 18px; }
 .treq-done { grid-column: 1; padding: 20px 22px; }
+.tlist { grid-column: 1; padding: 20px 22px; }
+.tlist .card__title { display: flex; align-items: center; gap: 10px; }
+.treq-page .count--quiet { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); }
+.tlist__list { list-style: none; margin: 8px 0 0; padding: 0; }
+.tlist__row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
+.tlist__who { display: flex; flex-direction: column; min-width: 0; }
+.tlist__meta { overflow-wrap: anywhere; }
+.tlist__end { justify-self: end; }
 .treq-done__list { list-style: none; margin: 8px 0 0; padding: 0; }
 .treq-done__row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line-strong); }
 .treq-done__row .tag { justify-self: start; }
@@ -1483,6 +1491,8 @@
   .tapply__summary > div, .treq__facts > div { grid-template-columns: 1fr; gap: 2px; }
   .treq-done__row { grid-template-columns: auto 1fr; }
   .treq-done__row > .small { grid-column: 2; }
+  .tlist__row { grid-template-columns: 1fr auto; }
+  .tlist__classes { grid-column: 1; grid-row: 2; }
   .tapply__foot { flex-direction: column-reverse; align-items: stretch; }
   .tapply__foot .btn { justify-content: center; }
 }
