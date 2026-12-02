@@ -4,7 +4,7 @@ import * as api from '../../data/api.js';
 import { $, html, on, raw, setHtml } from '../../core/dom.js';
 import { openModal, pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
-import { isSchoolEmail } from './teacher-apply.js';
+import { isSchoolEmail, teachingLabel } from './teacher-apply.js';
 
 const TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ago = iso => {
@@ -15,7 +15,7 @@ const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', m
 
 function emailTags(r) {
   return html`${r.email_checked ? html`<span class="tag tag--good">${raw(TICK)} Code confirmed</span>` : html`<span class="tag tag--warn">Code not confirmed</span>`}
-    ${isSchoolEmail(r.school_email) ? html`<span class="tag tag--good">${raw(TICK)} School address</span>` : html`<span class="tag tag--warn">Not a known school address</span>`}`;
+    ${isSchoolEmail(r.school_email) ? html`<span class="tag tag--good">${raw(TICK)} Partner school address</span>` : html`<span class="tag tag--warn">Not a partner school address</span>`}`;
 }
 
 function requestCard(r) {
@@ -27,7 +27,7 @@ function requestCard(r) {
     <dl class="treq__facts">
       <div><dt>School</dt><dd>${r.school}</dd></div>
       <div><dt>School email</dt><dd><span class="treq__email">${r.school_email}</span> ${emailTags(r)}</dd></div>
-      <div><dt>Teaches</dt><dd>${[...(r.levels || []), r.subjects].filter(Boolean).join(' · ') || '—'}</dd></div>
+      <div><dt>Teaches</dt><dd>${teachingLabel(r.teaching) || '—'}</dd></div>
       ${r.same_school ? html`<div><dt>Same school</dt><dd>${r.same_school}</dd></div>` : ''}
     </dl>
     <div class="row treq__actions">
@@ -60,7 +60,7 @@ function view(list) {
         <h2 class="card__title">What to check</h2>
         <ul class="tapply__list">
           <li><b>Code confirmed</b> means they typed the code we sent, so they can open that inbox.</li>
-          <li><b>School address</b> means it ends in .sch.uk or a school domain we know. A personal email is a reason to look harder.</li>
+          <li><b>Partner school address</b> means the email is on a partner school’s domain, such as @reachfree.co.uk. Only partner schools can ask.</li>
           <li>Approving gives them the Teacher terminal straight away. You can remove a teacher later from this page.</li>
         </ul>
       </aside>
