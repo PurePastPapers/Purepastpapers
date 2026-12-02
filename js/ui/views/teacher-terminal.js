@@ -4,15 +4,10 @@ import { html, setHtml } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast, fmtPercent } from '../ui.js';
 import { icon } from '../icons.js';
 import { getSubjects } from '../../data/content-repository.js';
+import { classHomework, classSubject, openBook, shelf } from './terminal-book.js';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
-const dateLabel = value => value ? new Date(value).toLocaleDateString('en-GB') : 'No activity recorded';
 const card = (title, body) => html`<section class="card ruled stack"><h2 class="card__title">${title}</h2>${body}</section>`;
-const nameForm = (action, label, button) => html`<form class="stack" data-action="${action}">
-  <label class="field"><span class="field__label">${label}</span>
-  <input class="input" name="name" required maxlength="100" pattern=".*[^ ].*" /></label>
-  <div><button class="btn btn--primary">${button}</button></div></form>`;
-
 const subjectLabel = s => s ? `${s.level} ${s.subject} (${s.board} ${s.spec_code})` : 'Subject not set';
 const LEVEL_ORDER = ['A-Level', 'Level 3', 'GCSE', 'Level 1/2'];
 // Subject picker for a new class, grouped by level. One class is for one subject.
@@ -35,24 +30,12 @@ function newClassForm(subjects, classes) {
     <div><button class="btn btn--primary">Create class</button></div></form>`;
 }
 
-function teacherHome(classes, subjects) {
-  const byId = new Map(subjects.map(s => [s.subject_id, s]));
-  return html`<div class="account-grid">
-    ${card('Your classes', classes.length ? html`<ul class="tt-classlist">${classes.map(c => html`<li><a href="${classUrl(c.id)}"><strong>${c.name}</strong>
-      <span class="small muted">${c.subject_id ? subjectLabel(byId.get(c.subject_id)) : 'No subject yet: choose one in Settings'}</span>
-      ${(c.teachers || []).length > 1 ? html`<span class="small tt-shared">${icon('user')} Shared with ${teacherNames(c.teachers.filter(t => !t.is_me))}</span>` : ''}</a></li>`)}</ul>`
-      : html`<p>Create your first class to get its join code.</p>`)}
-    ${card('New class', newClassForm(subjects, classes))}
-  </div>`;
-}
-
-function roster(c) {
-  return card('Class members', c.members.length ? c.members.map(m => html`<div class="stack stack--sm">
-    <div class="row"><strong>${m.display_name}</strong><span class="small muted">${m.sharing ? 'Data Hub shared' : 'Data Hub private'}</span></div>
-    <div class="row">
-      ${m.sharing ? html`<button type="button" class="btn btn--sm" data-summary="${m.student_id}">View shared activity</button>` : ''}
-      <button type="button" class="btn btn--sm btn--ghost" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class">Remove from class</button>
-    </div></div>`) : html`<p>Students appear here after they join with your code.</p>`);
+async function teacherHome(classes, subjects) {
+  const perClass = await Promise.all(classes.map(async c => {
+    const { homework } = await classHomework(c.id).catch(() => ({ homework: [] }));
+    return { c, subject: classSubject(c, subjects, homework), homework };
+  }));
+  return shelf(perClass, newClassForm(subjects, classes));
 }
 
 const DAY = 86400000;
@@ -100,37 +83,13 @@ export function classOverview(c, homework, hub) {
   </section>`;
 }
 
-function classDetails(c, homework) {
-  const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
-  return html`<div class="account-grid"><div class="account-col">
-    ${card('Invite students', html`<i class="tape tape--l" aria-hidden="true"></i><p>Class join code <strong data-join-code>${c.join_code}</strong></p>
-      <label class="field"><span class="field__label">Join link</span><input class="input" readonly value="${invitation}" /></label>
-      <div><button type="button" class="btn btn--sm" data-copy="${invitation}">Copy join link</button></div>`)}
-    ${roster(c)}
-    <div data-summary-panel aria-live="polite"></div>
-  </div><div class="account-col">
-    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a><a class="btn" href="${classUrl(c.id)}/personalised">Set personalised homework</a></div>
-      ${homework.map(h => html`<a href="#/teacher/${['topic', 'mistakes'].includes(h.kind) ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
-    ${card('Groups', html`${c.groups.map(g => html`<fieldset class="stack">
-      <legend>${g.name}</legend>
-      ${c.members.map(m => html`<label><input type="checkbox" data-group="${g.id}" data-student="${m.student_id}" ${g.student_ids.includes(m.student_id) ? 'checked' : ''} /> ${m.display_name}</label>`)}
-      <div><button type="button" class="btn btn--sm btn--ghost" data-delete-group="${g.id}">Delete group</button></div>
-    </fieldset>`)}${nameForm('create-group', 'Group name', 'Create group')}`)}
-  </div></div>`;
-}
-
-// Shared classes: names list like "you and Mr Patel".
-const teacherNames = (teachers = []) => {
-  const names = [...teachers].sort((a, b) => b.is_me - a.is_me).map(t => t.is_me ? 'you' : t.display_name);
-  return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
-};
 const initials = name => (name || '?').replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
 // Teachers of one class: everyone listed can see pupils, set and mark homework and change settings.
 export function classTeachers(c) {
   const owner = c.my_role === 'owner';
   const teachers = c.teachers || [], invites = c.teacher_invites || [];
-  return card('Teachers', html`
+  return html`<div id="teachers">${card('Teachers', html`
     <p class="small muted">Every teacher here sees all the pupils, can set and mark homework and can change these settings.</p>
     <ul class="tt-teachers">
       ${teachers.map(t => html`<li>
@@ -152,7 +111,7 @@ export function classTeachers(c) {
         <span class="tt-addteacher"><input class="input" type="email" name="email" required placeholder="Their PurePastPapers email" value="${c.__draftEmail || ''}" />
         <button class="btn btn--primary">Send invite</button></span></label>
       <p class="small muted">They need a teacher account. The invite appears in their Teacher terminal and they choose to accept it.</p>
-    </form>`);
+    </form>`)}</div>`;
 }
 
 // Invitations to teach someone else's class, shown at the top of the Teacher terminal.
@@ -221,14 +180,6 @@ function joinForm(code) {
     <div><button class="btn btn--primary">Join class</button></div></form>`);
 }
 
-function summaryPanel(summary) {
-  return card('Shared revision activity', html`<p>${summary.question_attempts} question attempts · ${summary.paper_attempts} paper attempts · ${summary.flashcard_reviews} flashcard reviews</p>
-    <p>${summary.activity_last_7_days} activities in the last seven days. Last practised ${dateLabel(summary.last_practised)}.</p>
-    ${summary.subjects.map(s => html`<div><strong>${s.subject_id}</strong><p>${s.activity_count} activities · Last practised ${dateLabel(s.last_practised)}</p>
-      ${s.scores.map(score => html`<p>${score.provenance} · ${score.marks_awarded}/${score.max_marks} marks · ${score.marks_lost} lost</p>`)}</div>`)}
-    <div><button type="button" class="btn btn--sm" data-close-summary>Close activity</button></div>`);
-}
-
 export async function mount(element, context) {
   const { classId, code } = context.params;
   const joining = context.path.startsWith('/join');
@@ -240,28 +191,27 @@ export async function mount(element, context) {
   const title = settings ? 'Classroom settings' : detail?.name || (joining ? 'Join a class' : pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
   let content;
-  let overview = null;
   if (joining) content = joinForm(code);
   else if (pupil) content = pupilClasses(await api.myClasses());
   else if (settings) content = classSettings(detail, subject, subjects, (await api.teacherClassOverview(classId)).homework.length);
   else if (detail) {
-    const [o, hub] = await Promise.all([api.teacherClassOverview(classId), api.teacherClassHubSummary(classId).catch(() => null)]);
-    overview = classOverview(detail, o.homework, hub);
-    content = classDetails(detail, await api.teacherListHomework({ p_class_id: classId }));
+    const [hw, hub] = await Promise.all([classHomework(classId), api.teacherClassHubSummary(classId).catch(() => null)]);
+    content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
     const [classes, invites] = await Promise.all([api.teacherClasses(), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites)}${teacherHome(classes, subjects)}`;
+    content = html`${teacherInvitesCard(invites)}${await teacherHome(classes, subjects)}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
-  const actions = detail && !settings ? html`<a class="btn" href="${classUrl(classId)}/settings">${icon('sliders')} Classroom settings</a>` : '';
-  const taught = (detail?.teachers || []).length > 1 ? html` · Taught by ${teacherNames(detail.teachers)}` : '';
-  const sub = detail && !settings ? (subject ? html`${subjectLabel(subject)}${taught}` : html`No subject yet. <a href="${classUrl(classId)}/settings">Choose one in Classroom settings</a>.`) : settings ? detail.name : '';
-  setHtml(element, html`${pageHead({ title, crumbs, actions, sub })}
-    <p role="alert" data-error></p>${overview || ''}${overview ? html`<h2 class="tt-section">Manage the class</h2>` : ''}${content}`);
+  const sub = settings ? detail.name : '';
+  const book = Boolean(detail) && !settings;
+  // The class page's open book carries its own title on the cover, so the page heading is only the crumbs.
+  setHtml(element, html`<div class="tb${book ? ' tb--class' : ''}${!detail && !joining && !pupil ? ' tb--home' : ''}">
+    ${book ? html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/teacher">Teacher terminal</a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 class="sr-only" tabindex="-1">${title}</h1>`
+      : pageHead({ title, crumbs, sub })}
+    <p role="alert" data-error></p>${content}</div>`);
 
   const errorBox = element.querySelector('[data-error]');
-  const panel = element.querySelector('[data-summary-panel]');
   let busy = false;
   const act = async (control, task, { refresh = true, undo } = {}) => {
     if (busy) { undo?.(); return; }
@@ -328,19 +278,13 @@ export async function mount(element, context) {
   element.addEventListener('click', event => {
     const el = event.target.closest('button');
     if (!el) return;
-    const { remove, leave, deleteGroup, summary } = el.dataset;
+    const { remove, leave, deleteGroup } = el.dataset;
     if (remove && confirm('Remove this student from the class?')) act(el, () => api.removeClassMember(classId, remove));
     if (deleteGroup && confirm('Delete this group?')) act(el, () => api.deleteClassGroup(deleteGroup));
     if (leave && confirm('Leave this class and revoke access to shared activity?')) act(el, async () => {
       await api.leaveClass(leave);
       if (element.isConnected) context.navigate('/join');
     }, { refresh:false });
-    if (summary) act(el, async () => {
-      panel.replaceChildren();
-      const result = await api.sharedStudySummary(classId, summary);
-      setHtml(panel, summaryPanel(result));
-    }, { refresh:false });
-    if (el.hasAttribute('data-close-summary')) panel.replaceChildren();
     const name = el.dataset.name;
     if (el.dataset.acceptInvite) act(el, async () => { await api.teacherAnswerInvite(el.dataset.acceptInvite, true); context.navigate(classUrl(el.dataset.acceptInvite).slice(1)); }, { refresh:false });
     if (el.dataset.declineInvite) act(el, () => api.teacherAnswerInvite(el.dataset.declineInvite, false));
@@ -354,6 +298,13 @@ export async function mount(element, context) {
     if (el.hasAttribute('data-leave-teaching')) confirmDialog({ title: 'Leave this class?', confirmLabel: 'Leave class',
       message: 'You stop teaching it. Pupils, homework and marks stay with the other teachers. The owner can invite you back.' })
       .then(ok => ok && act(el, async () => { await api.teacherLeaveClass(classId); context.navigate('/teacher'); }, { refresh:false }));
+    if (el.hasAttribute('data-new-class')) {
+      const form = element.querySelector('#tb-new-class');
+      form.hidden = !form.hidden;
+      el.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.querySelector('select, input')?.focus();
+    }
+    if (el.hasAttribute('data-export')) act(el, () => import('../markbook-export.js').then(m => m.exportClassMarkbook(classId), () => { throw new Error('Export is not ready yet.'); }), { refresh:false });
     if (el.dataset.copy) navigator.clipboard?.writeText(el.dataset.copy).then(() => toast('Join link copied'), () => toast('Copy failed: select the link and copy it'));
     if (el.hasAttribute('data-new-code')) confirmDialog({ title: 'Make a new join code?', message: 'The old code and link will stop working. Pupils already in the class stay in it.', confirmLabel: 'Make a new code' })
       .then(ok => ok && act(el, () => api.teacherNewJoinCode(classId)));

@@ -1,0 +1,209 @@
+// Exercise-book look for the teacher terminal: a shelf of class books on the terminal home and an
+// open book (overview + mark book) on each class page.
+import * as api from '../../data/api.js';
+import { html } from '../../core/dom.js';
+import { icon } from '../icons.js';
+import { patternMark } from '../patterns.js';
+import { SUBJECT_SWATCHES } from '../subject-colours.js';
+import { fmtPercent } from '../ui.js';
+
+const DAY = 86400000;
+const PERSONALISED = ['topic', 'mistakes'];
+const MARKBOOK_COLUMNS = 5;
+export const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
+export const pupilUrl = (classId, studentId) => classUrl(classId) + '/pupil/' + encodeURIComponent(studentId);
+const homeworkHref = h => '#/teacher/' + (PERSONALISED.includes(h.kind) ? 'personalised' : 'results') + '/' + encodeURIComponent(h.homework_id);
+const kindLabel = kind => ({ paper: 'Past paper', test: 'Test', questions: 'Questions', topic: 'Personalised: new topic', mistakes: 'Personalised: mistakes' })[kind] || 'Homework';
+const dayLabel = d => new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const subjectLine = s => s ? `${s.level} ${s.subject}` : 'No subject yet';
+const specLine = s => s ? `${s.board} ${s.spec_code}` : 'Choose one in Settings';
+// Each class book keeps one colour, picked from its id, so two classes in one subject still look different.
+const classColour = c => {
+  let h = 0;
+  for (const ch of String(c?.id ?? '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return SUBJECT_SWATCHES[h % SUBJECT_SWATCHES.length].hex;
+};
+const coverStyle = c => `--sc:${classColour(c)}`;
+const ragOf = pct => pct == null ? 'none' : pct >= 70 ? 'green' : pct >= 50 ? 'amber' : 'red';
+const partsOf = snapshot => (snapshot?.groups || []).flatMap(g => g.parts || []);
+// Shared classes: "you and Ms Hart".
+export const teacherNames = (teachers = []) => {
+  const names = [...teachers].sort((a, b) => b.is_me - a.is_me).map(t => t.is_me ? 'you' : t.display_name);
+  return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+};
+const shared = c => (c.teachers || []).length > 1;
+const isCurrent = h => new Date(h.due_at) >= Date.now() - DAY;
+
+/** The subject a class is for: its own setting, else the subject of its homework. */
+export function classSubject(c, subjects, homework = []) {
+  const id = c.subject_id || homework.find(h => h.subject_id)?.subject_id;
+  return id ? subjects.find(s => s.subject_id === id) || null : null;
+}
+
+const resultsFor = h => PERSONALISED.includes(h.kind)
+  ? api.teacherPersonalisedResults({ p_homework_id: h.homework_id })
+  : api.teacherHomeworkResults({ p_homework_id: h.homework_id });
+const rowsOf = r => r?.students || r?.recipients || [];
+
+/**
+ * A class's homework with hand-in counts. Uses the class overview RPC; while that is not
+ * deployed, counts come from each homework's results.
+ * @returns {Promise<{homework: object[], results: Map}>}
+ */
+export async function classHomework(classId) {
+  try {
+    const overview = await api.teacherClassOverview(classId);
+    if (Array.isArray(overview?.homework)) return { homework: overview.homework, results: new Map() };
+  } catch { /* fall back below */ }
+  const list = await api.teacherListHomework({ p_class_id: classId });
+  const results = new Map();
+  const homework = await Promise.all(list.map(async h => {
+    const r = await resultsFor(h).catch(() => null);
+    results.set(h.homework_id, r);
+    const rows = rowsOf(r).filter(s => !s.empty);
+    return { ...h, recipients: rows.length, submitted: rows.filter(s => s.submitted_at).length,
+      started: rows.filter(s => s.started_at && !s.submitted_at).length, to_review: h.to_review ?? 0 };
+  }));
+  return { homework, results };
+}
+
+// ── Terminal home: the shelf ────────────────────────────────────────────────
+
+function book(c, subject, homework, tilt) {
+  const toMark = homework.reduce((n, h) => n + (h.to_review || 0), 0);
+  const live = homework.filter(isCurrent).length;
+  return html`<a class="tb-book tilt-${tilt}" href="${classUrl(c.id)}" style="${coverStyle(c)}">
+    ${subject ? patternMark(subject) : ''}
+    <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span><span class="tb-label__line">${specLine(subject)}</span>${shared(c) ? html`<span class="tb-label__with">with ${teacherNames(c.teachers.filter(t => !t.is_me))}</span>` : ''}</span>
+    <span class="tb-book__foot"><span>${c.members.length} ${c.members.length === 1 ? 'pupil' : 'pupils'}${live ? ` · ${live} live` : ''}</span>${toMark ? html`<span class="tb-flag">${toMark} to mark</span>` : ''}</span>
+  </a>`;
+}
+
+function weekDays() {
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const dow = start.getDay();
+  start.setDate(start.getDate() + (dow === 6 ? 2 : dow === 0 ? 1 : 1 - dow)); // Monday of this school week
+  return Array.from({ length: 5 }, (_, i) => new Date(start.getTime() + i * DAY));
+}
+
+function weekPlanner(entries) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return html`<section class="card ruled tb-planner"><i class="tape tape--c" aria-hidden="true"></i>
+    <h2 class="card__title">This week’s hand-ins</h2>
+    <div class="tb-week">${weekDays().map(day => {
+      const due = entries.filter(e => { const d = new Date(e.h.due_at); d.setHours(0, 0, 0, 0); return d.getTime() === day.getTime(); });
+      const isToday = day.getTime() === today.getTime();
+      return html`<div class="tb-day${isToday ? ' is-today' : ''}${due.length ? '' : ' is-empty'}">
+        <span class="tb-day__d">${day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}${isToday ? ' · today' : ''}</span>
+        ${due.length ? due.map(({ h, c, subject }) => html`<a class="tb-chip" style="${coverStyle(c)}" href="${homeworkHref(h)}"><b>${h.title}</b>
+          <span>${c.name} · ${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`) : html`<span class="small muted">nothing due</span>`}
+      </div>`;
+    })}</div></section>`;
+}
+
+/** Terminal home. `perClass` is [{ c, subject, homework }]; `newClass` is the new-class form. */
+export function shelf(perClass, newClass) {
+  const entries = perClass.flatMap(({ c, subject, homework }) => homework.map(h => ({ h, c, subject })));
+  return html`<p class="hand tb-hand">${perClass.length ? 'pick up an exercise book' : 'make your first class to get its join code'}</p>
+    <div class="tb-shelf">
+      ${perClass.map(({ c, subject, homework }, i) => book(c, subject, homework, [1, 3, 2, 4][i % 4]))}
+      <button type="button" class="tb-book tb-book--new" data-new-class aria-expanded="${perClass.length ? 'false' : 'true'}" aria-controls="tb-new-class">
+        <span class="tb-plus" aria-hidden="true">+</span><b>New class</b><span class="small">choose a subject</span></button>
+    </div>
+    <section class="card ruled tb-newclass" id="tb-new-class" ${perClass.length ? 'hidden' : ''}><h2 class="card__title">New class</h2>${newClass}</section>
+    ${perClass.length ? weekPlanner(entries) : ''}`;
+}
+
+// ── Class page: the open book ──────────────────────────────────────────────
+
+async function markbookData(homework, results, members) {
+  const columns = [...homework].sort((a, b) => new Date(b.due_at) - new Date(a.due_at)).slice(0, MARKBOOK_COLUMNS).reverse();
+  const loaded = await Promise.all(columns.map(async h => {
+    const r = results.get(h.homework_id) ?? await resultsFor(h).catch(() => null);
+    const grades = PERSONALISED.includes(h.kind) ? [] : await api.teacherHomeworkReviewGrades({ p_homework_id: h.homework_id }).catch(() => []);
+    return { h, r, grades: grades || [] };
+  }));
+  const now = Date.now();
+  const cell = ({ h, r, grades }, studentId) => {
+    const row = rowsOf(r).find(s => s.student_id === studentId);
+    if (!row || row.empty) return { status: 'none' };
+    if (!row.submitted_at) return { status: row.started_at ? 'started' : new Date(h.due_at) < now ? 'missing' : 'waiting' };
+    const parts = partsOf(row.snapshot || r.snapshot);
+    const teacher = new Map(grades.filter(g => g.student_id === studentId).map(g => [g.question_id, g.mark]));
+    const mark = (row.answers || []).reduce((n, a) => n + (teacher.get(a.question_id) ?? a.mark ?? 0), 0);
+    const max = parts.reduce((n, p) => n + (p.maxMarks || 0), 0) || (row.answers || []).reduce((n, a) => n + (a.max_marks || 0), 0);
+    return { status: 'done', mark, max, pct: max ? Math.round(100 * mark / max) : null, late: new Date(row.submitted_at) > new Date(h.due_at) };
+  };
+  const rows = [...members].sort((a, b) => a.display_name.localeCompare(b.display_name)).map(m => {
+    const cells = loaded.map(col => cell(col, m.student_id));
+    const done = cells.filter(x => x.status === 'done' && x.pct != null);
+    return { m, cells, avg: done.length ? Math.round(done.reduce((n, x) => n + x.pct, 0) / done.length) : null };
+  });
+  const max = ({ h, r }) => PERSONALISED.includes(h.kind) ? null : partsOf(r?.snapshot).reduce((n, p) => n + (p.maxMarks || 0), 0) || null;
+  return { columns: loaded.map(col => ({ h: col.h, max: max(col) })), rows };
+}
+
+function markCell(x) {
+  if (x.status === 'done') return html`<td data-rag="${ragOf(x.pct)}" title="${x.pct}%">${x.mark}<span class="tb-mb__of">/${x.max}</span>${x.late ? html`<span class="tb-mb__late">late</span>` : ''}</td>`;
+  const text = { started: 'started', missing: 'missing', waiting: '–', none: 'n/a' }[x.status];
+  return html`<td class="tb-mb__${x.status}">${text}</td>`;
+}
+
+function markbook(classId, data) {
+  if (!data.rows.length) return html`<p>Pupils appear here after they join with your code.</p>`;
+  return html`<div class="tb-mb-wrap"><table class="tb-mb">
+    <thead><tr><th scope="col">Pupil</th>
+      ${data.columns.map(({ h, max }) => html`<th scope="col"><a href="${homeworkHref(h)}">${h.title}</a><span>${dayLabel(h.due_at)}${max ? ` · /${max}` : ''}</span></th>`)}
+      <th scope="col">Avg</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>${data.rows.map(({ m, cells, avg }) => html`<tr>
+      <th scope="row"><span class="tb-mb__who">${m.display_name}${m.sharing ? '' : html`<span class="tb-private" title="Their Data Hub is private">private</span>`}
+        <button type="button" class="tb-remove" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class" title="Remove from class">${icon('x', { size: 14 })}</button></span></th>
+      ${cells.map(markCell)}
+      <td class="tb-mb__avg">${avg == null ? '–' : fmtPercent(avg)}</td>
+      <td class="tb-mb__act"><a class="btn btn--sm" href="${pupilUrl(classId, m.student_id)}">Progress</a></td>
+    </tr>`)}</tbody></table></div>
+    <p class="small muted">The last ${MARKBOOK_COLUMNS} homework. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
+}
+
+/** Class page header (cover + actions) and the open book. */
+export async function openBook(c, subject, { homework, results }, hub) {
+  const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
+  const current = homework.filter(isCurrent).sort((a, b) => new Date(a.due_at) - new Date(b.due_at));
+  const finished = homework.filter(h => !isCurrent(h)).sort((a, b) => new Date(b.due_at) - new Date(a.due_at)).slice(0, 2);
+  const toMark = homework.reduce((n, h) => n + (h.to_review || 0), 0);
+  const data = await markbookData(homework, results, c.members);
+  const classAvg = hub?.average_pct ?? (() => { const a = data.rows.filter(r => r.avg != null); return a.length ? a.reduce((n, r) => n + r.avg, 0) / a.length : null; })();
+  const hwRow = h => html`<a class="tb-hw" href="${homeworkHref(h)}"><span class="tb-due">${dayLabel(h.due_at)}</span>
+    <span class="tb-grow"><b>${h.title}</b><span class="small muted">${kindLabel(h.kind)}${h.average_pct != null ? ` · average ${fmtPercent(h.average_pct)}` : ''}${h.set_by ? ` · set by ${h.set_by}` : ''}</span></span>
+    <span class="tb-count">${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`;
+  return html`<header class="tb-head" style="${coverStyle(c)}">
+      <div class="tb-cover">${subject ? patternMark(subject) : ''}
+        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : html`No subject yet. <a href="${classUrl(c.id)}/settings">Choose one in Settings</a>`}</span>
+          ${shared(c) ? html`<span class="tb-label__with">Taught by ${teacherNames(c.teachers)}</span>` : ''}</div></div>
+      <div class="tb-actions">
+        <a class="btn btn--primary" href="${classUrl(c.id)}/homework">${icon('plus', { size: 16 })}<span>Set homework</span></a>
+        <a class="btn" href="${classUrl(c.id)}/hub">Class data hub</a>
+        <a class="btn" href="${classUrl(c.id)}/settings">${icon('sliders', { size: 16 })}<span>Settings</span></a>
+      </div></header>
+    <div class="tb-spread">
+      <section class="tb-page ruled" aria-labelledby="tb-overview">
+        <h2 class="card__title" id="tb-overview">Overview</h2>
+        <div class="tb-facts"><p><b>${c.members.length}</b> ${c.members.length === 1 ? 'pupil' : 'pupils'}</p><p><b>${classAvg == null ? '–' : fmtPercent(classAvg)}</b> class average</p><p><b>${toMark}</b> answers to mark</p></div>
+        <h3 class="tb-h">Live homework</h3>
+        ${current.length ? current.map(hwRow) : html`<p class="muted">Nothing is due. Set some with the button above.</p>`}
+        ${finished.length ? html`<h3 class="tb-h">Recently finished</h3>${finished.map(hwRow)}` : ''}
+        ${hub?.weakest ? html`<p class="small">Weakest spec point: <b>${hub.weakest}</b> · <a href="${classUrl(c.id)}/hub">Class data hub</a></p>` : ''}
+        ${toMark ? html`<p class="hand tb-note">${toMark} long ${toMark === 1 ? 'answer is' : 'answers are'} waiting for your mark →</p>` : ''}
+        <div class="tb-join"><span class="small muted">Join code</span> <b data-join-code>${c.join_code}</b>
+          <button type="button" class="btn btn--sm" data-copy="${invitation}">Copy join link</button></div>
+        ${c.teachers ? html`<div class="tb-teachers"><span class="small muted">Teachers</span>
+          <span class="tb-teachers__names">${[...c.teachers].sort((a, b) => b.is_me - a.is_me).map(t => html`<span class="tb-teacher">${t.is_me ? 'You' : t.display_name}${t.role === 'owner' ? html` <span class="small muted">(owner)</span>` : ''}</span>`)}</span>
+          <a class="small" href="${classUrl(c.id)}/settings#teachers">${shared(c) ? 'Add or remove' : 'Add a teacher'}</a></div>` : ''}
+      </section>
+      <section class="tb-page tb-page--r" aria-labelledby="tb-markbook">
+        <div class="tb-row"><h2 class="card__title" id="tb-markbook">Mark book</h2>
+          ${data.rows.length && data.columns.length ? html`<button type="button" class="btn btn--sm" data-export>${icon('download', { size: 16 })}<span>Export</span></button>` : ''}</div>
+        ${markbook(c.id, data)}
+      </section>
+    </div>`;
+}
