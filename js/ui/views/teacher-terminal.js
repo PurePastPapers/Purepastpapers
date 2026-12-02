@@ -1,7 +1,7 @@
 // Class management is reachable by approved staff or through a pupil's class invitation.
 import * as api from '../../data/api.js';
 import { html, setHtml } from '../../core/dom.js';
-import { pageHead, confirmDialog, toast, fmtPercent } from '../ui.js';
+import { pageHead, confirmDialog, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { getSubject, getSubjects } from '../../data/content-repository.js';
 import { teacherCanSee } from './join-class.js?v=join-1';
@@ -45,51 +45,6 @@ async function teacherHome(classes, subjects) {
     return { c, subject: classSubject(c, subjects, homework), homework };
   }));
   return shelf(perClass, newClassForm(subjects, classes));
-}
-
-const DAY = 86400000;
-const dueLabel = due => {
-  const d = new Date(due), days = Math.ceil((d - Date.now()) / DAY);
-  const when = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  if (d < Date.now()) return html`<span class="tt-due tt-due--late">Was due ${when}</span>`;
-  return html`<span class="tt-due${days <= 2 ? ' tt-due--soon' : ''}">Due ${days <= 1 ? 'tomorrow' : when}</span>`;
-};
-const kindLabel = kind => ({ paper: 'Past paper', test: 'Test', questions: 'Questions', topic: 'Personalised: new topic', mistakes: 'Personalised: mistakes' })[kind] || 'Homework';
-const homeworkHref = h => '#/teacher/' + (['topic', 'mistakes'].includes(h.kind) ? 'personalised' : 'results') + '/' + encodeURIComponent(h.homework_id);
-
-function handedIn(h, finished = false) {
-  const total = h.recipients || 0, done = h.submitted || 0;
-  const pct = total ? Math.round(100 * done / total) : 0;
-  return html`<span class="tt-handin"><span class="meter" aria-hidden="true"><span class="meter__fill" style="width:${pct}%" data-rag="${!finished ? 'none' : pct >= 75 ? 'green' : pct >= 40 ? 'amber' : 'red'}"></span></span>
-    <span class="small">${done}/${total} handed in${h.started ? html` · ${h.started} started` : ''}</span></span>`;
-}
-
-// The classroom home overview: who is here, what is set, and what needs the teacher.
-export function classOverview(c, homework, hub) {
-  const now = Date.now();
-  const current = homework.filter(h => new Date(h.due_at) >= now - DAY).sort((a, b) => new Date(a.due_at) - new Date(b.due_at));
-  const finished = homework.filter(h => new Date(h.due_at) < now - DAY).sort((a, b) => new Date(b.due_at) - new Date(a.due_at)).slice(0, 2);
-  const sharing = c.members.filter(m => m.sharing).length;
-  const toMark = homework.reduce((n, h) => n + (h.to_review || 0), 0);
-  const next = current.find(h => new Date(h.due_at) >= now);
-  return html`<section class="stack stack--lg tt-overview" aria-label="Class overview">
-    <div class="grid grid--stats">
-      <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Pupils</span><span class="stat__value">${c.members.length}</span><span class="stat__note">${sharing} share their Data Hub</span></div>
-      <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Current homework</span><span class="stat__value">${current.length}</span><span class="stat__note">${next ? html`Next due ${new Date(next.due_at).toLocaleDateString('en-GB', { weekday: 'long' })}` : 'Nothing due'}</span></div>
-      <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Answers to mark</span><span class="stat__value">${toMark}</span><span class="stat__note">long answers pupils self-marked</span></div>
-      <a class="stat ruled tt-hubtile" href="${classUrl(c.id)}/hub"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Class data hub</span><span class="stat__value">${fmtPercent(hub?.average_pct)}</span><span class="stat__note">${hub?.weakest ? html`Weakest: ${hub.weakest}` : 'class average'} →</span></a>
-    </div>
-    <div class="grid grid--2">
-      ${card('Current homework', current.length ? html`<ul class="tt-hwlist">${current.map(h => html`<li>
-        <a href="${homeworkHref(h)}"><strong>${h.title}</strong></a>
-        <span class="small muted">${kindLabel(h.kind)} · ${dueLabel(h.due_at)}${h.set_by ? html` · set by ${h.set_by}` : ''}</span>
-        ${handedIn(h)}</li>`)}</ul>` : html`<p>No homework is due. Set some with the button below.</p>`)}
-      ${card('Recently finished', finished.length ? html`<ul class="tt-hwlist">${finished.map(h => html`<li>
-        <a href="${homeworkHref(h)}"><strong>${h.title}</strong></a>
-        <span class="small muted">${kindLabel(h.kind)} · ${dueLabel(h.due_at)}${h.average_pct != null ? html` · class average ${fmtPercent(h.average_pct)}` : ''}</span>
-        ${handedIn(h, true)}</li>`)}</ul>` : html`<p class="muted">Homework moves here a day after it is due.</p>`)}
-    </div>
-  </section>`;
 }
 
 const initials = name => (name || '?').replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -170,9 +125,11 @@ export function classSettings(c, subject, subjects, homeworkCount) {
       ${toggle('mark_by_question', 'Mark one question across the class', 'See every pupil\'s answer to one question, one after another.', !!c.mark_by_question)}
       ${toggle('accept_late', 'Accept late hand-ins', 'Late work is still handed in and labelled late. Turn off to close homework at its due time.', c.accept_late !== false)}
       ${toggle('show_class_average', 'Show pupils the class average', 'After the due date, pupils see the class average next to their own score.', !!c.show_class_average)}`)}
-    ${card('Archive or delete', html`
-      <div class="setting"><div><p>Archive class</p><p class="small muted">Hides it from your list and stops new homework. Pupils keep their past homework and marks. You can bring it back.</p></div>
-        <button type="button" class="btn btn--sm" data-archive>Archive</button></div>
+    ${card(c.my_role && c.my_role !== 'owner' ? 'Archive or leave' : 'Archive or delete', html`
+      ${c.archived ? html`<div class="setting"><div><p>This class is archived</p><p class="small muted">No new homework can be set and new pupils cannot join. Restore it to use it again.</p></div>
+        <button type="button" class="btn btn--sm btn--primary" data-restore="${c.id}">Restore</button></div>`
+      : html`<div class="setting"><div><p>Archive class</p><p class="small muted">Hides it from your list and stops new homework. Pupils keep their past homework and marks. You can bring it back.</p></div>
+        <button type="button" class="btn btn--sm" data-archive>Archive</button></div>`}
       ${c.my_role && c.my_role !== 'owner' ? html`<div class="setting"><div><p>Leave this class</p><p class="small muted">You stop teaching it. The pupils, homework and marks stay with the other teachers. Only the class owner, ${(c.teachers || []).find(t => t.role === 'owner')?.display_name || 'who made it'}, can delete the class.</p></div>
         <button type="button" class="btn btn--sm" data-leave-teaching>Leave</button></div>`
       : html`<div class="setting"><div><p>Delete class</p><p class="small muted">Removes every pupil, all homework and all marks for this class${(c.teachers || []).length > 1 ? ', for every teacher' : ''}. This cannot be undone.</p></div>
@@ -180,6 +137,14 @@ export function classSettings(c, subject, subjects, homeworkCount) {
     ${card('Extra time', c.members.length ? html`<p class="small muted">For pupils with exam access arrangements. It lengthens the clock on every timed homework you set this class.</p>
       ${c.members.map(m => html`<div class="row row--between"><strong>${m.display_name}</strong>${extraTimeSelect(m)}</div>`)}` : html`<p>Pupils appear here after they join with your code.</p>`)}
   </div></div>`;
+}
+
+// Archived classes sit in a closed list under the shelf, each with Restore.
+function archivedClasses(classes) {
+  if (!classes.length) return '';
+  return html`<details class="card ruled tt-archived"><summary><strong>Archived classes (${classes.length})</strong></summary>
+    <ul class="tt-classlist">${classes.map(c => html`<li class="row"><a href="${classUrl(c.id)}/settings"><strong>${c.name}</strong></a>
+      <button type="button" class="btn btn--sm" data-restore="${c.id}">Restore</button></li>`)}</ul></details>`;
 }
 
 function pupilClasses(classes, subjects) {
@@ -221,8 +186,8 @@ export async function mount(element, context) {
     hw.homework = hw.homework.map(h => ({ ...h, visible_at: extra.get(h.homework_id)?.visible_at ?? h.visible_at, extensions: extra.get(h.homework_id)?.extensions ?? h.extensions }));
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
-    const [classes, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(classes, subjects)}`;
+    const [all, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
+    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects)}${archivedClasses(all.filter(c => c.archived))}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
@@ -287,8 +252,9 @@ export async function mount(element, context) {
     }
     if (el.dataset.setting) {
       const enabled = el.checked;
+      // AI changes which default-marking choices exist, so that one redraws the page.
       act(el, () => el.dataset.setting === 'ai_enabled' ? api.teacherSetAi(classId, enabled)
-        : api.teacherUpdateClass(classId, { ['p_' + el.dataset.setting]: enabled }), { refresh:false, undo:() => { el.checked = !enabled; } });
+        : api.teacherUpdateClass(classId, { ['p_' + el.dataset.setting]: enabled }), { refresh: el.dataset.setting === 'ai_enabled', undo:() => { el.checked = !enabled; } });
       return;
     }
     const { extraTime } = el.dataset;
@@ -340,7 +306,8 @@ export async function mount(element, context) {
     if (el.dataset.copy) navigator.clipboard?.writeText(el.dataset.copy).then(() => toast('Join link copied'), () => toast('Copy failed: select the link and copy it'));
     if (el.hasAttribute('data-new-code')) confirmDialog({ title: 'Make a new join code?', message: 'The old code and link will stop working. Pupils already in the class stay in it.', confirmLabel: 'Make a new code' })
       .then(ok => ok && act(el, () => api.teacherNewJoinCode(classId)));
-    if (el.hasAttribute('data-archive')) confirmDialog({ title: 'Archive this class?', message: 'It leaves your class list and no new homework can be set. Pupils keep their past work. You can bring it back from Archived classes.', confirmLabel: 'Archive' })
+    if (el.dataset.restore) act(el, () => api.teacherArchiveClass(el.dataset.restore, false));
+    if (el.hasAttribute('data-archive')) confirmDialog({ title: 'Archive this class?', message: 'It leaves your class list and no new homework can be set. Pupils keep their past work. You can bring it back from Archived classes on the Teacher terminal page.', confirmLabel: 'Archive' })
       .then(ok => ok && act(el, async () => { await api.teacherArchiveClass(classId, true); context.navigate('/teacher'); }, { refresh:false }));
     if (el.hasAttribute('data-delete-class')) confirmDialog({ title: 'Delete this class for good?', danger: true, confirmLabel: 'Delete class',
       message: 'Every pupil is removed and all homework and marks for this class are deleted. This cannot be undone.' })
