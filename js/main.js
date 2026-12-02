@@ -86,6 +86,7 @@ const ROUTES = [
   { path: '/join', load: terminalView, auth: true },
   { path: '/join/:code', load: terminalView, auth: true },
   { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
+  { path: '/teacher-preview', load: () => import('./teacher/preview.js?v=teacher-signup-1'), auth: true },
   { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=teacher-signup-1'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
@@ -189,6 +190,9 @@ async function handleRoute() {
   }
   cleanup = null;
 
+  if (api.inTeacherPreview?.() && !path.startsWith('/teacher')) {
+    (await import('./teacher/preview.js?v=teacher-signup-1')).endPreview(); // leaving the terminal ends the preview
+  }
   shell.setRoute(path, route?.layout || null, full);
   tintPage(null); // subject pages set their own tint once they know the subject
   // Each navigation renders into its own element, so a slow view can never paint over a newer one.

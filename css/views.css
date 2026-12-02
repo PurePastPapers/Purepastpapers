@@ -1497,3 +1497,6 @@
 .tapply__level .chip { justify-content: center; cursor: pointer; }
 .tapply__level .input:disabled { opacity: 0.45; border-style: dashed; }
 @media (max-width: 520px) { .tapply__level { grid-template-columns: 1fr; gap: 6px; } .tapply__level:not(.is-on) .input { display: none; } }
+/* Teacher terminal preview bar (js/teacher/preview.js) */
+.preview-bar { position: sticky; top: 0; z-index: 60; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px 16px; background: var(--warn-wash); color: var(--warn-ink); border-bottom: 2px solid var(--warn-ink); font-size: 14.5px; text-align: center; }
+.preview-bar b { font-weight: 700; }

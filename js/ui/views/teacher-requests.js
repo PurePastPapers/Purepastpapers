@@ -1,7 +1,7 @@
 // Teacher requests: where site owners (Supabase site_owners) approve or decline teacher sign-ups.
 // Approving adds the account to ppp_teacher_private.staff and sends the teacher a notification.
 import * as api from '../../data/api.js';
-import { $, html, on, raw, setHtml } from '../../core/dom.js';
+import { html, on, raw, setHtml } from '../../core/dom.js';
 import { openModal, pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
 import { isSchoolEmail, teachingLabel } from './teacher-apply.js';
@@ -14,7 +14,7 @@ const ago = iso => {
 const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 function emailTags(r) {
-  return html`${r.email_checked ? html`<span class="tag tag--good">${raw(TICK)} Code confirmed</span>` : html`<span class="tag tag--warn">Code not confirmed</span>`}
+  return html`${r.email_checked ? html`<span class="tag tag--good">${raw(TICK)} Their log-in email</span>` : html`<span class="tag tag--warn">Not their log-in email</span>`}
     ${isSchoolEmail(r.school_email) ? html`<span class="tag tag--good">${raw(TICK)} Partner school address</span>` : html`<span class="tag tag--warn">Not a partner school address</span>`}`;
 }
 
@@ -59,9 +59,9 @@ function view(list) {
         <i class="tape tape--l" aria-hidden="true"></i>
         <h2 class="card__title">What to check</h2>
         <ul class="tapply__list">
-          <li><b>Code confirmed</b> means they typed the code we sent, so they can open that inbox.</li>
+          <li><b>Their log-in email</b> means they asked from an account made with that school email and confirmed it, so the inbox is theirs.</li>
           <li><b>Partner school address</b> means the email is on a partner school’s domain, such as @reachfree.co.uk. Only partner schools can ask.</li>
-          <li>Approving gives them the Teacher terminal straight away. You can remove a teacher later from this page.</li>
+          <li>Approving gives them the Teacher terminal straight away.</li>
         </ul>
       </aside>
       <section class="card ruled treq-done">
@@ -83,21 +83,30 @@ export async function mount(element, context) {
   draw();
   on(element, 'click', '[data-approve]', async (_, button) => {
     const r = list.find(x => x.id === button.dataset.approve);
-    list = await api.ownerDecideTeacherRequest(r.id, 'approved');
-    draw();
-    toast(`${r.full_name} is now a teacher. They’ve been sent a notification.`, { type: 'success' });
+    if (await decide(r, 'approved')) toast(`${r.full_name} is now a teacher. They’ve been sent a notification.`, { type: 'success' });
   });
   on(element, 'click', '[data-decline]', (_, button) => openDecline(list.find(x => x.id === button.dataset.decline)));
+  async function decide(r, decision, reason = '') {
+    try {
+      list = await api.ownerDecideTeacherRequest(r.id, decision, reason);
+      draw();
+      return true;
+    } catch (error) {
+      toast(error.message || 'Please try again.', { type: 'error' });
+      list = await api.ownerTeacherRequests().catch(() => list); // someone else may have answered it
+      draw();
+      return false;
+    }
+  }
   async function openDecline(r) {
     const answer = await openModal({
       title: `Decline ${r.full_name}?`,
       body: html`<p>They stay a normal pupil account. They’ll get a notification and can send a new request.</p>
         <label class="field"><span class="field__label">Note to them (optional)</span>
         <textarea class="input" name="reason" rows="3" maxlength="300" placeholder="e.g. Please use your school email address so we can check you work there."></textarea></label>`,
-      actions: [{ label: 'Cancel', cancel: true }, { label: 'Decline request', value: true, variant: 'danger' }],
+      actions: [{ label: 'Cancel', cancel: true }, { label: 'Decline request', variant: 'danger', collect: dialog => ({ reason: dialog.querySelector('[name=reason]').value }) }],
     });
-    if (answer !== true) return;
-    list = await api.ownerDecideTeacherRequest(r.id, 'declined', $('[name=reason]')?.value || '');
-    draw();
+    if (!answer) return;
+    await decide(r, 'declined', answer.reason);
   }
 }

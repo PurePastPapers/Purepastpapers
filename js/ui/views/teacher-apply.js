@@ -1,12 +1,11 @@
 // Teacher sign-up. Anyone with a cloud account can ask to become a teacher from the account menu.
-// Steps: their details → a code sent to their school email → a site owner approves the request.
+// Steps: their details → a site owner approves the request. Only partner-school staff can ask, and they
+// must be logged in with their school email (confirmed when the account was made), so no code is needed.
 // Site owners (Supabase site_owners) answer requests on #/teacher-requests.
 import * as api from '../../data/api.js';
-import { $, $$, html, on, raw, setHtml } from '../../core/dom.js';
+import { $, html, on, raw, setHtml } from '../../core/dom.js';
 import { pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
-
-export const TEACHER_CODE_LENGTH = 6;
 
 /** True when the address is on a partner school's staff domain. */
 export function isSchoolEmail(email = '') {
@@ -18,7 +17,7 @@ const TICK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 const INFO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 
 function steps(current) {
-  const names = ['Your details', 'Check school email', 'Approval'];
+  const names = ['Your details', 'Approval'];
   return raw(`<ol class="signup-steps" aria-label="Teacher sign-up steps">${names.map((name, index) => {
     const step = index + 1;
     const state = step < current ? 'done' : step === current ? 'on' : '';
@@ -38,7 +37,7 @@ function whyCard() {
       <li><b>Review and feedback.</b> Check pupils’ marks and leave a comment on each answer.</li>
     </ul>
     <h3 class="tapply__sub">Why we check</h3>
-    <p class="small">Teachers can see pupils’ names and homework, so a person from PurePastPapers looks at every request. We check your school email so we know you work there. It usually takes a day.</p>
+    <p class="small">Teachers can see pupils’ names and homework, so a person from PurePastPapers looks at every request. You ask from your school email account, so we know you work there. It usually takes a day.</p>
   </aside>`;
 }
 
@@ -72,11 +71,13 @@ function formView(user, draft = {}) {
           <label class="field"><span class="field__label">Your name, as pupils know you</span>
             <input class="input" name="name" required maxlength="80" placeholder="e.g. Ms Patel" value="${draft.name || ''}" />
             <span class="field__hint">Pupils see this on their classes and homework.</span></label>
-          <label class="field"><span class="field__label">School email</span>
-            <input class="input" type="email" name="email" required inputmode="email" value="${draft.email ?? (accountSchool ? user.email : '')}" placeholder="name@${school?.domain || 'yourschool.sch.uk'}" />
+          <div class="field"><span class="field__label">School email</span>
             ${accountSchool
-              ? html`<span class="tapply__ok">${raw(TICK)} This is the email you log in with, so you won’t need a code.</span>`
-              : html`<span class="field__hint">We send a ${TEACHER_CODE_LENGTH}-digit code here. Your log-in email stays the same.</span>`}</label>
+              ? html`<input class="input" readonly value="${user.email}" aria-label="School email" />
+                <span class="tapply__ok">${raw(TICK)} You’re logged in with your ${school.name} email, so we know it’s yours.</span>`
+              : school ? html`<div class="auth-notice tapply__switch"><span>${raw(INFO)}</span><div><b>Ask from your ${school.name} account</b>
+                  You’re logged in as ${user.email || 'a pupil account'}. To check you work at ${school.name}, teacher requests come from an account made with your @${school.domain} email.
+                  <div class="auth-notice__actions"><button type="button" class="btn btn--primary" data-switch>Log out and switch account</button></div></div></div>` : html`<span class="field__hint">Pick your school first.</span>`}</div>
           <fieldset class="field tapply__teach"><legend class="field__label">What do you teach? <span class="tapply__any">Tick every level you teach</span></legend>
             ${LEVELS.map(level => html`<div class="tapply__level${taught.has(level) ? ' is-on' : ''}">
               <label class="chip chip--sm${taught.has(level) ? ' is-on' : ''}"><input type="checkbox" name="level" value="${level}" ${taught.has(level) ? 'checked' : ''} hidden />${taught.has(level) ? '✓ ' : ''}${level}</label>
@@ -84,28 +85,9 @@ function formView(user, draft = {}) {
             </div>`)}
           </fieldset>
           <p class="form-error" role="alert" data-error hidden></p>
-          <button type="submit" class="btn btn--primary btn--lg btn--block" ${school ? '' : 'disabled'}>${accountSchool ? 'Send request' : 'Send me a code'}</button>`}
+          <button type="submit" class="btn btn--primary btn--lg btn--block" ${accountSchool ? '' : 'disabled'}>Send request</button>`}
         </form>
         <p class="hand auth__note">Pupil accounts stay exactly as they are.</p>
-      </section>
-      ${whyCard()}
-    </div>`;
-}
-
-function codeView(app) {
-  return html`${head('ask for a teacher account · we check every request')}
-    <div class="tapply">
-      <section class="card ruled tilt-2 tapply__card">
-        <i class="tape tape--c" aria-hidden="true"></i>
-        ${steps(2)}
-        <h2 class="auth__title">Check your school email</h2>
-        <p class="verify__lead">We’ve sent a ${TEACHER_CODE_LENGTH}-digit code to</p><span class="verify__email">${app.school_email}</span>
-        <div class="otp" role="group" aria-label="${TEACHER_CODE_LENGTH}-digit code" data-otp>
-          ${Array.from({ length: TEACHER_CODE_LENGTH }, (_, i) => html`${i === TEACHER_CODE_LENGTH / 2 ? raw('<i aria-hidden="true"></i>') : ''}<input class="otp__box" inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}" value="${app.typed?.[i] || ''}" />`)}
-        </div>
-        <p class="verify__text verify__text--tight">The email comes from PurePastPapers. You can open it on your phone, the code still works here.</p>
-        <p class="verify__hint">${raw(INFO)}<span><b>Can’t see it?</b> School email filters can hold messages for a few minutes. Check your junk or quarantine folder, or ask IT to allow purepastpapers.com.</span></p>
-        <div class="row tapply__foot"><button type="button" class="btn btn--ghost" data-change>Wrong email? Change it</button><button type="button" class="btn" data-resend>Resend code</button></div>
       </section>
       ${whyCard()}
     </div>`;
@@ -116,7 +98,7 @@ function statusCard(app) {
   return html`<dl class="tapply__summary">
     <div><dt>Name</dt><dd>${app.full_name}</dd></div>
     <div><dt>School</dt><dd>${app.school}</dd></div>
-    <div><dt>School email</dt><dd>${app.school_email} ${app.email_checked ? html`<span class="tag tag--good">${raw(TICK)} checked</span>` : ''}</dd></div>
+    <div><dt>School email</dt><dd>${app.school_email} ${app.email_checked ? html`<span class="tag tag--good">${raw(TICK)} your log-in email</span>` : ''}</dd></div>
     <div><dt>Teaches</dt><dd>${teachingLabel(app.teaching)}</dd></div>
     <div><dt>Sent</dt><dd>${sent}</dd></div>
   </dl>`;
@@ -127,7 +109,7 @@ function waitingView(app) {
     <div class="tapply">
       <section class="card ruled tilt-2 tapply__card">
         <i class="tape tape--c" aria-hidden="true"></i>
-        ${steps(3)}
+        ${steps(2)}
         <div class="tapply__state"><span class="tapply__stamp tapply__stamp--wait" aria-hidden="true">⧗</span>
           <div><h2 class="auth__title">Request sent</h2>
           <p>We’ll look at it soon, usually within a day. You’ll get a notification on the bell when it’s done. Keep using the site as normal in the meantime.</p></div></div>
@@ -143,7 +125,7 @@ function approvedView(app) {
     <div class="tapply tapply--single">
       <section class="card ruled tilt-2 tapply__card tapply__card--done">
         <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
-        ${steps(4)}
+        ${steps(3)}
         <div class="tapply__state"><span class="tapply__stamp tapply__stamp--good" aria-hidden="true">${raw(TICK)}</span>
           <div><h2 class="auth__title">You’re approved</h2>
           <p>${app.decided_by_name || 'The PurePastPapers team'} approved your request on ${new Date(app.decided_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. The <b>Teacher terminal</b> tab is now at the top of every page.</p></div></div>
@@ -183,7 +165,6 @@ export async function mount(element, context) {
     if (status === 'approved') setHtml(element, approvedView(app));
     else if (status === 'declined') setHtml(element, declinedView(app));
     else if (status === 'pending') setHtml(element, waitingView(app));
-    else if (status === 'unverified') setHtml(element, codeView(app));
     else setHtml(element, formView(user, draft || {}));
   };
   draw(context.query.again ? {} : null);
@@ -203,24 +184,23 @@ export async function mount(element, context) {
     const draft = readForm(form);
     const school = PARTNER_SCHOOLS.find(s => s.id === draft.school);
     const error = $('[data-error]', form);
-    const email = String(draft.email || '').trim().toLowerCase();
+    const email = String(user.email || '').trim().toLowerCase();
     const missing = !school ? 'Choose your school.' : !draft.name.trim() ? 'Add your name.'
-      : !email.endsWith('@' + school.domain) ? `Use your ${school.name} email, ending @${school.domain}.`
+      : !email.endsWith('@' + school.domain) ? `Log in with your ${school.name} email, ending @${school.domain}.`
       : !draft.teaching.length ? 'Tick at least one level you teach.' : '';
     error.hidden = !missing; error.textContent = missing;
     if (missing) return;
-    app = await api.teacherApply({ full_name: draft.name.trim(), school_id: school.id, school: school.name, school_email: email, teaching: draft.teaching });
-    draw();
+    const button = $('[type=submit]', form);
+    button.disabled = true;
+    try {
+      app = await api.teacherApply({ full_name: draft.name.trim(), school_id: school.id, school_email: email, teaching: draft.teaching });
+      draw();
+    } catch (failure) {
+      error.hidden = false; error.textContent = failure.message || 'Please try again.';
+      button.disabled = false;
+    }
   });
-  on(element, 'input', '[data-otp] .otp__box', async (_, box) => {
-    const boxes = $$('.otp__box', element);
-    box.value = box.value.replace(/\D/g, '').slice(-1);
-    if (box.value) boxes[boxes.indexOf(box) + 1]?.focus();
-    const code = boxes.map(b => b.value).join('');
-    if (code.length === TEACHER_CODE_LENGTH) { app = await api.teacherVerifyApplication(code); draw(); }
-  });
-  on(element, 'click', '[data-resend]', async () => { await api.teacherResendApplicationCode(); toast('We’ve sent a new code.', { type: 'success' }); });
-  on(element, 'click', '[data-change]', () => draw({ school: app.school_id, name: app.full_name, email: app.school_email, teaching: app.teaching }));
+  on(element, 'click', '[data-switch]', () => api.signOut());
   on(element, 'click', '[data-again]', () => draw({}));
   on(element, 'click', '[data-withdraw]', async () => { await api.teacherWithdrawApplication(); app = null; draw(); toast('Request cancelled.'); });
 }
