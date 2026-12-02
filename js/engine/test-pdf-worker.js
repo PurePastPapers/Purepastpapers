@@ -1,4 +1,4 @@
-import { createCombinedPdf, createMarkSchemePdf, createQuestionPdf } from './test-pdf-render.js?v=20261127-pdf3';
+import { createCombinedPdf, createMarkSchemePdf, createQuestionPdf } from './test-pdf-render.js?v=20261202-pdfsrc';
 
 const generators = { question: createQuestionPdf, scheme: createMarkSchemePdf, combined: createCombinedPdf };
 

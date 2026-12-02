@@ -419,3 +419,22 @@ test('duplicate lead-in metadata matches the exact stem and ignores a superseded
   const revised = { ...question, context: { ...question.context, lead_in_image_url: 'replacement.webp' } };
   assert.ok(!leadInStems(revised).includes(stem));
 });
+
+test('each exported question names the paper and number it came from', async () => {
+  const groups = [{
+    localNumber: '1', marks: 4,
+    sourceReference: 'Edexcel · 9PH0 · June 2019 · A-Level Paper 2: Advanced Physics II · Q7(a)',
+    blocks: [
+      { type: 'text', text: '1(a)', role: 'subheading', caption: 'Edexcel · 9PH0 · June 2019 · A-Level Paper 2: Advanced Physics II · Q7(a) · 2 marks' },
+      { type: 'text', text: 'Part a prompt' },
+      { type: 'text', text: '1(b)', role: 'subheading', caption: 'Edexcel · 9PH0 · June 2019 · A-Level Paper 2: Advanced Physics II · Q7(b) · 2 marks' },
+      { type: 'text', text: 'Part b prompt' },
+    ],
+  }];
+  for (const pdf of [await createQuestionPdf({ title: 'T', totalMarks: 4, groups }), await createMarkSchemePdf({ title: 'T', totalMarks: 4, groups })]) {
+    const text = extractHexText(new Uint8Array(await pdf.arrayBuffer()));
+    assert.match(text, /Edexcel 9PH0, June 2019, A-Level Paper 2: Advanced Physics II, Question 7/);
+    assert.match(text, /Q7\(a\) on the paper/);
+    assert.match(text, /Q7\(b\) on the paper/);
+  }
+});

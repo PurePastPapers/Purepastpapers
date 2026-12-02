@@ -233,45 +233,50 @@ class PdfLayout {
     this.y -= 34 + 22;
   }
 
-  /** Tags for a question's source: the kind of material, then where it comes from. */
-  groupTags(group, blocks) {
-    const tags = [];
-    for (const block of blocks) {
-      if (block.role === 'meta') tags.push(cleanText(block.text || '').replace(/^Source:\s*/i, ''));
-    }
-    let pieces = splitReference(group.sourceReference);
-    pieces = pieces.slice(Math.min(this.prefix.length, Math.max(0, pieces.length - 1)));
+  /** The kind of material (e.g. "Past paper"), shown as a small tag before the source line. */
+  groupKind(blocks) {
+    const meta = blocks.find(block => block.role === 'meta');
+    return meta ? cleanText(meta.text || '').replace(/^Source:\s*/i, '') : '';
+  }
+
+  /** Where the question came from, in full: "Edexcel 9PH0, June 2022, A-Level Paper 1: …, Question 3". */
+  groupSource(group, blocks) {
+    const pieces = splitReference(group.sourceReference);
+    if (!pieces.length) return '';
     const multiPart = blocks.filter(block => block.role === 'subheading').length > 1;
-    if (multiPart && pieces.length > 1 && /^Q\S/.test(pieces.at(-1))) pieces = pieces.slice(0, -1);
-    return [...tags, ...pieces].filter(Boolean);
-  }
-
-  tagRowsHeight(tags) {
-    return this.layoutTags(tags).length * 19;
-  }
-
-  layoutTags(tags) {
-    const rows = [[]];
-    let x = 0;
-    for (const tag of tags) {
-      const label = tag.length > 70 ? `${tag.slice(0, 68)}…` : tag;
-      const width = textWidth(label, 7.6) + 14;
-      if (x && x + width > TEXT_WIDTH) { rows.push([]); x = 0; }
-      rows.at(-1).push({ label, width, x });
-      x += width + 5;
+    const last = pieces.at(-1);
+    if (/^Q\S/.test(last)) {
+      const number = multiPart ? last.slice(1).replace(/^(\d+(?:\.\d+)?).*$/, '$1') : last.slice(1);
+      pieces[pieces.length - 1] = `Question ${number}`;
     }
-    return rows.filter(row => row.length);
+    if (pieces.length > 2 && /^[A-Z0-9/-]{3,}$/i.test(pieces[1]) && !/\s/.test(pieces[1])) pieces.splice(0, 2, `${pieces[0]} ${pieces[1]}`);
+    return pieces.join(', ');
   }
 
-  drawTags(tags, firstTag) {
-    for (const row of this.layoutTags(tags)) {
-      for (const tag of row) {
-        const primary = tag.label === firstTag;
-        this.roundedRect(MARGIN + tag.x, this.y - 15, tag.width, 15, 7.5, primary ? { stroke: INK, lineWidth: 0.7 } : { fill: WASH });
-        this.textAt(tag.label, MARGIN + tag.x + 7, this.y - 10.4, { size: 7.6, bold: primary, color: primary ? INK : MUTED });
-      }
-      this.y -= 19;
+  sourceRows(kind, source) {
+    const kindWidth = kind ? textWidth(kind, 7.4, true) + 14 : 0;
+    const label = 'From';
+    const offset = (kind ? kindWidth + 7 : 0) + textWidth(label, 8.6) + 5;
+    if (!source) return { kindWidth, label, offset, rows: [] };
+    const rows = wrapText(source, TEXT_WIDTH - offset, 8.6, true);
+    return { kindWidth, label, offset, rows };
+  }
+
+  sourceHeight(kind, source) {
+    const { rows } = this.sourceRows(kind, source);
+    return rows.length ? rows.length * 12 + 7 : kind ? 19 : 0;
+  }
+
+  drawSource(kind, source) {
+    const { kindWidth, label, offset, rows } = this.sourceRows(kind, source);
+    if (kind) {
+      this.roundedRect(MARGIN, this.y - 13.5, kindWidth, 13.5, 6.75, { fill: WASH });
+      this.textAt(kind, MARGIN + 7, this.y - 9.4, { size: 7.4, bold: true, color: MUTED });
     }
+    if (!rows.length) { if (kind) this.y -= 19; return; }
+    this.textAt(label, MARGIN + (kind ? kindWidth + 7 : 0), this.y - 9.6, { size: 8.6, color: MUTED });
+    rows.forEach((row, index) => this.textAt(row, MARGIN + offset, this.y - 9.6 - index * 12, { size: 8.6, bold: true }));
+    this.y -= rows.length * 12 + 7;
   }
 
   async addGroups(groups, role, controls) {
@@ -279,10 +284,11 @@ class PdfLayout {
       checkAbort(controls.signal);
       controls.onProgress?.({ completed: index, total: groups.length });
       const blocks = group.blocks || [];
-      const tags = this.groupTags(group, blocks);
+      const kind = role === 'scheme' ? '' : this.groupKind(blocks);
+      const source = this.groupSource(group, blocks);
       const firstContent = blocks.findIndex(block => !['meta', 'subheading', 'notice'].includes(block.role) && !['rule', 'answer', 'link'].includes(block.type));
       const leading = firstContent < 0 ? [] : blocks.slice(0, firstContent + 1).filter(block => block.role !== 'meta');
-      let space = 34 + this.tagRowsHeight(tags) + 8;
+      let space = 34 + this.sourceHeight(kind, source) + 8;
       for (const [position, block] of leading.entries()) space += await this.blockHeight(block, position === leading.length - 1);
       this.ensure(space);
 
@@ -301,7 +307,7 @@ class PdfLayout {
         this.textAt(marks, PAGE_WIDTH - MARGIN - width + 8, top - 13.8, { size: 8.5, bold: true });
       }
       this.y = top - 30;
-      this.drawTags(tags, tags[0]);
+      this.drawSource(kind, source);
       this.y -= 6;
 
       const explicitAnswerAreas = blocks.some((block) => block.type === 'answer');
@@ -355,10 +361,12 @@ class PdfLayout {
   partHeading(block) {
     const label = cleanText(block.text || '');
     const marks = /(\d+)\s+marks?\s*$/.exec(block.caption || '');
+    const original = splitReference(block.caption).find(piece => /^Q\S/.test(piece));
+    const note = [original ? `Q${original.slice(1)} on the paper` : '', marks ? plural(Number(marks[1]), 'mark') : ''].filter(Boolean).join('  ·  ');
     this.y -= 4;
     this.ensure(18);
     this.textAt(label, MARGIN, this.y - 10, { size: 10.5, bold: true });
-    if (marks) this.textAt(plural(Number(marks[1]), 'mark'), MARGIN + textWidth(label, 10.5, true) + 8, this.y - 10, { size: 8.5, color: MUTED });
+    if (note) this.textAt(note, MARGIN + textWidth(label, 10.5, true) + 8, this.y - 10, { size: 8.5, color: MUTED });
     this.y -= 18;
   }
 

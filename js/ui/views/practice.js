@@ -40,7 +40,7 @@ import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
-import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
+import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 
@@ -2690,7 +2690,7 @@ export async function mount(element, context) {
     button.disabled = true;
     try {
       const snapshot = createTestSnapshot({ bundle, ids, title });
-      const { offerTestPdf } = await import('../test-pdf.js?v=20261127-pdf3');
+      const { offerTestPdf } = await import('../test-pdf.js?v=20261202-pdfsrc');
       await offerTestPdf({
         snapshot, questions: resolveTestSnapshot(snapshot, bundle), existing: Boolean(api.getCustomTest(snapshot.id)),
       });
