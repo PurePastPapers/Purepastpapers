@@ -44,3 +44,16 @@ test('partial papers are not treated as complete sittings', () => {
   assert.equal(isCompletePaper({ total_marks: 70, available_marks: 70 }), true);
   assert.equal(isCompletePaper({ total_marks: 70, coverage_status: 'partial' }), false);
 });
+
+test('every subject has a target grade scale the student can pick from (owner request 2026-12-02)', () => {
+  const subjects = JSON.parse(readFileSync(new URL('../data/subjects.json', import.meta.url), 'utf8'));
+  const expected = { 'A-Level': 'alevel', 'Level 3': 'level3' };
+  for (const subject of subjects) {
+    const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
+    assert.ok(grades.length >= 4, `${subject.subject_id} has no target grade scale`);
+    if (expected[subject.level]) assert.equal(subject.grade_scheme, expected[subject.level], subject.subject_id);
+    if (/Cambridge National/.test(subject.subject)) assert.equal(subject.grade_scheme, 'cnat', subject.subject_id);
+  }
+  const dialog = readFileSync(new URL('../js/ui/subject-dialog.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(dialog, /raw_marks_only' \? '' : html`<fieldset/, 'the target step must not be hidden for raw-mark subjects');
+});

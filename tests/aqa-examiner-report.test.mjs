@@ -65,3 +65,31 @@ test('GCSE Geography distinguishes recovered narrative and named section feedbac
   assert.equal(summer.feedback('Q05_P02').matches[0].section.id, 'section-c');
   assert.ok(summer.report.verified_undiscussed_question_ids.includes(summer.unit('Q02_P07').question_id));
 });
+
+test('archived GCSE Psychology reports keep all reviewed June 2019 question scopes', () => {
+  const index = read('reports/index.json');
+  const published = [
+    ['P1', 10, { Q01: 4, Q02: 4, Q03: 4, Q04_P1: 4, Q04_P2: 4, Q05: 5, Q06: 5, Q07: 5, Q08: 5, Q09: 5, Q10: 5 }, []],
+    ['P2', 9, { Q02_P1: 4, Q02_P2: 4, Q03: 4, Q04: 4, Q05_P1: 4, Q05_P2: 5, Q05_P3: 5, Q07: 5 },
+      ['Q01_P1', 'Q01_P2', 'Q01_P3', 'Q06']],
+  ];
+  for (const [component, pageCount, expectedPages, omitted] of published) {
+    const paperId = `AQA_8182_2019_JUNE_${component}`;
+    const { report, unit, feedback } = paper('gcsepsych', paperId);
+    assert.equal(report.source_pages, pageCount);
+    assert.equal(report.source_host, 'public_archive');
+    assert.equal(index.papers[paperId].source_host, 'public_archive');
+    assert.equal(index.papers[paperId].source_url, report.source_url);
+    assert.ok(report.sections.every(section => !section.paras.length && !section.figures.length));
+    assert.deepEqual(report.general.pages, [3]);
+    for (const [id, page] of Object.entries(expectedPages)) {
+      const { matches } = feedback(id);
+      assert.equal(matches.length, 1);
+      assert.equal(matches[0].section.heading, `Question ${unit(id).question_number}`);
+      assert.equal(matches[0].relation, 'whole');
+      assert.deepEqual(matches[0].section.pages, [page]);
+    }
+    assert.deepEqual(report.verified_undiscussed_question_ids || [], omitted.map(id => `${paperId}_${id}`));
+    for (const id of omitted) assert.equal(feedback(id).scope, 'none');
+  }
+});

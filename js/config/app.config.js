@@ -53,13 +53,19 @@ export const GRADE_SCHEMES = {
     bands: [['9-9', 85], ['9-8', 80], ['8-8', 75], ['8-7', 70], ['7-7', 65], ['7-6', 60], ['6-6', 55], ['6-5', 50], ['5-5', 45],
       ['5-4', 40], ['4-4', 35], ['4-3', 30], ['3-3', 25], ['3-2', 20], ['2-2', 15], ['2-1', 11], ['1-1', 8]],
   },
-  level3: { label: 'Level 3 D*–P', fail: 'U', bands: [['D*', 85], ['D', 70], ['M', 55], ['P', 40]] },
+  level3: {
+    label: 'Level 3 D*–P',
+    fail: 'U',
+    bands: [['D*', 85], ['D', 70], ['M', 55], ['P', 40]],
+    key: 'D* is Distinction*, D Distinction, M Merit and P Pass.',
+  },
   // Cambridge Nationals (Level 1/Level 2) award Level 2 Distinction* down to Level 1 Pass.
   // Bands are indicative only; OCR sets boundaries for each series.
   cnat: {
     label: 'Cambridge National L2 D* to L1 P',
     fail: 'U',
     bands: [['L2 D*', 85], ['L2 D', 75], ['L2 M', 65], ['L2 P', 55], ['L1 D', 45], ['L1 M', 35], ['L1 P', 25]],
+    key: 'L2 is Level 2 and L1 Level 1. D* is Distinction*, D Distinction, M Merit and P Pass.',
   },
 };
 
