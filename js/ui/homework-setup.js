@@ -55,10 +55,20 @@ export function homeworkDetails({ klass, title = '', minutes = null }) {
           <div class="row row--tight"><button type="button" class="btn btn--sm" data-hw-all-on>Select all</button><button type="button" class="btn btn--sm btn--ghost" data-hw-all-off>Clear</button><span class="small muted">Tip: tick everyone, then untick the pupils who are away.</span></div>
         </div>
       </div></div>
+    <div class="field"><span class="field__label" id="hw-when-label">When pupils see it</span>
+      <div class="seg" role="radiogroup" aria-labelledby="hw-when-label">
+        <button type="button" class="seg__opt" role="radio" aria-checked="true" data-hw-when="now">Straight away</button>
+        <button type="button" class="seg__opt" role="radio" aria-checked="false" data-hw-when="later">On a later date</button>
+      </div></div>
+    <div class="hw-due" data-hw-appear hidden>
+      <label class="field"><span class="field__label">Appears on</span><input class="input" type="date" name="hw-appear-date" value="${dateValue(new Date(Date.now() + 86400000))}"></label>
+      <label class="field"><span class="field__label">Time</span><input class="input" type="time" name="hw-appear-time" value="08:00"></label>
+    </div>
     <div class="hw-due">
       <label class="field"><span class="field__label">Due date</span><input class="input" type="date" name="hw-date" required value="${dateValue(due)}"></label>
       <label class="field"><span class="field__label">Time</span><input class="input" type="time" name="hw-time" required value="09:00"></label>
     </div>
+    <label class="check hw-late-joiners"><input type="checkbox" name="hw-late-joiners" checked><span>Pupils who join the class later get it too <span class="small muted">(only while it isn't past the deadline)</span></span></label>
     ${minutes ? html`<label class="field hw-minutes"><span class="field__label">Suggested time in minutes</span><input class="input" type="number" name="hw-minutes" min="1" max="600" value="${minutes}"></label>` : ''}
     <label class="field"><span class="field__label">Instructions for pupils <span class="muted">(optional)</span></span><textarea class="textarea" name="hw-instructions" rows="2" maxlength="2000" placeholder="For example: Use your notes from Tuesday. Write the 16 marker in full."></textarea></label>
     <fieldset class="field hw-fieldset"><legend class="field__label">How is it marked?</legend>
@@ -75,8 +85,15 @@ export function homeworkDetails({ klass, title = '', minutes = null }) {
 /** Wire the pupil picker and the marking rules. Returns a disposer. */
 export function wireHomeworkDetails(root) {
   const box = root.querySelector('[data-hw-details]');
+  const late = box.querySelector('[name="hw-late-joiners"]');
+  let lateTouched = false;
   const sync = () => {
     const some = box.querySelector('[data-hw-who="some"]').getAttribute('aria-checked') === 'true';
+    // Late joiners follow "Whole class" until the teacher changes the box themselves.
+    if (late && !lateTouched) late.checked = !some;
+    const later = box.querySelector('[data-hw-when="later"]')?.getAttribute('aria-checked') === 'true';
+    const appear = box.querySelector('[data-hw-appear]');
+    if (appear) appear.hidden = !later;
     box.querySelector('[data-hw-some]').hidden = !some;
     box.querySelector('[data-hw-all]').hidden = some;
     const boxes = [...box.querySelectorAll('[data-hw-pupil]')];
@@ -99,6 +116,11 @@ export function wireHomeworkDetails(root) {
       for (const b of box.querySelectorAll('[data-hw-who]')) b.setAttribute('aria-checked', String(b === button));
       sync();
     }),
+    on(box, 'click', '[data-hw-when]', (_event, button) => {
+      for (const b of box.querySelectorAll('[data-hw-when]')) b.setAttribute('aria-checked', String(b === button));
+      sync();
+    }),
+    on(box, 'change', '[name="hw-late-joiners"]', () => { lateTouched = true; }),
     on(box, 'click', '[data-hw-all-on], [data-hw-all-off]', (_event, button) => {
       const value = button.hasAttribute('data-hw-all-on');
       for (const input of box.querySelectorAll('[data-hw-pupil]')) input.checked = value;
@@ -123,12 +145,21 @@ export function readHomeworkDetails(root) {
   const due = new Date(`${date}T${time}`);
   if (!date || !Number.isFinite(due.valueOf())) throw new Error('Choose a due date.');
   if (due.valueOf() < Date.now()) throw new Error('Choose a due date in the future.');
+  let visibleAt = null;
+  if (box.querySelector('[data-hw-when="later"]')?.getAttribute('aria-checked') === 'true') {
+    const appearDate = box.querySelector('[name="hw-appear-date"]').value, appearTime = box.querySelector('[name="hw-appear-time"]').value || '08:00';
+    visibleAt = new Date(`${appearDate}T${appearTime}`);
+    if (!appearDate || !Number.isFinite(visibleAt.valueOf())) throw new Error('Choose the date it appears.');
+    if (visibleAt.valueOf() <= Date.now()) throw new Error('Choose an appear date in the future, or pick Straight away.');
+    if (visibleAt.valueOf() >= due.valueOf()) throw new Error('The homework must appear before it is due.');
+  }
+  const lateJoiners = box.querySelector('[name="hw-late-joiners"]')?.checked ?? wholeClass;
   const marking = box.querySelector('[name="hw-marking"]:checked')?.value || 'self';
   const scheme = box.querySelector('[name="hw-scheme"]:checked')?.value || 'each';
   const minutesInput = box.querySelector('[name="hw-minutes"]');
   const minutes = minutesInput?.value ? Number(minutesInput.value) : null;
   if (minutes != null && (!Number.isInteger(minutes) || minutes < 1 || minutes > 600)) throw new Error('Choose a suggested time from 1 to 600 minutes.');
-  return { title, wholeClass, students, due, marking, scheme, minutes, instructions: box.querySelector('[name="hw-instructions"]').value.trim() || null };
+  return { title, wholeClass, students, due, visibleAt, lateJoiners, marking, scheme, minutes, instructions: box.querySelector('[name="hw-instructions"]').value.trim() || null };
 }
 
 /** Freeze the exact selected IDs and their reporting labels at assignment time. */
@@ -145,10 +176,11 @@ export function homeworkSnapshot(bundle, ids, title) {
 
 /** Create fixed homework (paper, built test or question set) from a frozen snapshot. */
 export function createFixedHomework(classId, kind, snapshot, details) {
-  return api.teacherCreateHomework({
+  return api.teacherCreateHomeworkScheduled({
     p_class_id: classId, p_title: details.title, p_kind: kind, p_due_at: details.due.toISOString(), p_snapshot: { ...snapshot, title: details.title },
     p_whole_class: details.wholeClass, p_students: details.students, p_marking: details.marking, p_scheme_visibility: details.scheme,
     p_instructions: details.instructions, p_suggested_minutes: details.minutes,
+    p_visible_at: details.visibleAt ? details.visibleAt.toISOString() : null, p_late_joiners: details.lateJoiners,
   });
 }
 
