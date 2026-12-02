@@ -55,12 +55,8 @@ language sql stable security definer set search_path = '' as $$
   select ppp_teacher_private.is_teacher(p_class) and exists (
     select 1 from ppp_teacher_private.class_teachers where class_id = p_class and teacher_id = auth.uid() and role = 'owner')
 $$;
-create function ppp_teacher_private.teacher_name(p_user uuid) returns text
-language sql stable security definer set search_path = '' as $$
-  select coalesce(nullif(left(btrim(u.raw_user_meta_data->>'display_name'),100),''), nullif(left(btrim(u.raw_user_meta_data->>'name'),100),''), 'Teacher')
-  from auth.users u where u.id = p_user
-$$;
-revoke all on function ppp_teacher_private.is_class_owner(uuid), ppp_teacher_private.teacher_name(uuid) from public, anon, authenticated;
+-- ppp_teacher_private.teacher_name(uuid) comes from the class-join migration (20261202093000).
+revoke all on function ppp_teacher_private.is_class_owner(uuid) from public, anon, authenticated;
 
 -- A teacher of the class cannot also join it as a pupil.
 create or replace function public.teacher_join_class(p_code text) returns jsonb
