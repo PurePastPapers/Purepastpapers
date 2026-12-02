@@ -41,7 +41,10 @@ function newClassForm(subjects, classes) {
 
 async function teacherHome(classes, subjects) {
   const perClass = await Promise.all(classes.map(async c => {
-    const { homework } = await classHomework(c.id).catch(() => ({ homework: [] }));
+    // The class list has no pupils, so each book fetches its own class for the pupil count.
+    const [{ homework }, full] = await Promise.all([classHomework(c.id).catch(() => ({ homework: [] })),
+      c.members ? null : api.teacherClass({ class_id: c.id }).catch(() => null)]);
+    c = { ...c, members: c.members || full?.members || [] };
     return { c, subject: classSubject(c, subjects, homework), homework };
   }));
   return shelf(perClass, newClassForm(subjects, classes));

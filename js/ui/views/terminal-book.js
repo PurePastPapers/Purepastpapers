@@ -76,7 +76,7 @@ function book(c, subject, homework, tilt) {
   return html`<a class="tb-book tilt-${tilt}" href="${classUrl(c.id)}" style="${coverStyle(c)}">
     ${subject ? patternMark(subject) : ''}
     <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span><span class="tb-label__line">${specLine(subject)}</span>${shared(c) ? html`<span class="tb-label__with">with ${teacherNames(c.teachers.filter(t => !t.is_me))}</span>` : ''}</span>
-    <span class="tb-book__foot"><span>${c.members.length} ${c.members.length === 1 ? 'pupil' : 'pupils'}${live ? ` · ${live} live` : ''}</span>${toMark ? html`<span class="tb-flag">${toMark} to mark</span>` : ''}</span>
+    <span class="tb-book__foot"><span>${(c.members || []).length} ${(c.members || []).length === 1 ? 'pupil' : 'pupils'}${live ? ` · ${live} live` : ''}</span>${toMark ? html`<span class="tb-flag">${toMark} to mark</span>` : ''}</span>
   </a>`;
 }
 
