@@ -10,7 +10,7 @@ import { officialResourceUrl } from '../../engine/question-resources.js';
 import { personalisedCandidates } from '../../engine/homework-personalised.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { pageHead, toast } from '../ui.js';
-import { homeworkDetails, wireHomeworkDetails, readHomeworkDetails, createFixedHomework, classUrl, homeworkSnapshot } from '../homework-setup.js?v=homework-rework-1';
+import { homeworkDetails, wireHomeworkDetails, readHomeworkDetails, createFixedHomework, classUrl, homeworkSnapshot } from '../homework-setup.js?v=homework-manage-1';
 
 const TYPES = [
   ['paper', 'Past paper', 'A real past paper, question for question. Everyone gets the same paper.', 'Choose it here'],
@@ -152,11 +152,12 @@ export async function mountSetHomework(element, context) {
           if (!entries.length) throw new Error('No questions match these spec points yet.');
           const candidates = entries.map(q => homeworkSnapshot(bundle, [q.question_id], details.title));
           const personal = element.querySelector('[data-personal][aria-checked="true"]')?.dataset.personal || 'topic';
-          await api.teacherCreatePersonalisedHomework({ p_class_id: classId, p_title: details.title, p_kind: personal, p_subject_id: bundle.subject.subject_id,
+          await api.teacherCreatePersonalisedHomeworkScheduled({ p_class_id: classId, p_title: details.title, p_kind: personal, p_subject_id: bundle.subject.subject_id,
             p_spec_points: chosen, p_count: count, p_due_at: details.due.toISOString(), p_whole_class: details.wholeClass, p_students: details.students,
-            p_candidates: candidates, p_marking: details.marking, p_scheme_visibility: details.scheme, p_instructions: details.instructions });
+            p_candidates: candidates, p_marking: details.marking, p_scheme_visibility: details.scheme, p_instructions: details.instructions,
+            p_visible_at: details.visibleAt ? details.visibleAt.toISOString() : null, p_late_joiners: details.lateJoiners });
         }
-        toast('Homework set.');
+        toast(details.visibleAt ? 'Homework scheduled.' : 'Homework set.');
         context.navigate(classUrl(classId));
       } catch (error) { status.textContent = errorText(error); button.disabled = false; }
       finally { busy = false; }

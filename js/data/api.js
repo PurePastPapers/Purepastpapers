@@ -1102,6 +1102,16 @@ export const homeworkDraftSave = (id, value) => homeworkDraft('save', id, value)
 export const homeworkDraftClear = id => homeworkDraft('clear', id);
 
 export const teacherCreatePersonalisedHomework = params => terminalRpc('teacher_create_personalised_homework', params);
+// Managing homework after it is set: scheduling, late joiners, edit, extend and delete.
+export const teacherCreateHomeworkScheduled = params => terminalRpc('teacher_create_homework_scheduled', params);
+export const teacherCreatePersonalisedHomeworkScheduled = params => terminalRpc('teacher_create_personalised_homework_scheduled', params);
+export const teacherHomeworkManageInfo = (id, personalised) => terminalRpc('teacher_homework_manage_info', { p_homework_id: id, p_personalised: Boolean(personalised) });
+export const teacherHomeworkOverview = classId => terminalRpc('teacher_homework_overview', { p_class_id: classId });
+export const teacherUpdateHomework = params => terminalRpc('teacher_update_homework', params);
+export const teacherExtendHomework = (id, personalised, students, dueAt) => terminalRpc('teacher_extend_homework', {
+  p_homework_id: id, p_personalised: Boolean(personalised), p_students: students, p_due_at: dueAt,
+});
+export const teacherDeleteHomework = (id, personalised) => terminalRpc('teacher_delete_homework', { p_homework_id: id, p_personalised: Boolean(personalised) });
 export const teacherListPersonalisedHomework = params => terminalRpc('teacher_list_personalised_homework', params);
 export const teacherPersonalisedResults = params => terminalRpc('teacher_personalised_results', params);
 export const studentListPersonalisedHomework = () => terminalRpc('student_list_personalised_homework');

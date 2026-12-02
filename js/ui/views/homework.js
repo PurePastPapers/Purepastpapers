@@ -11,7 +11,8 @@ import { questionBody, markSchemeBody } from '../question-view.js';
 import { createInkEditor } from '../ink-editor.js';
 import { openModal, pageHead, toast } from '../ui.js';
 import { scStyle } from '../subject-colours.js';
-import { homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-rework-1';
+import { homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-manage-1';
+import { manageHead, pupilExtras, extensionOf, wireManage } from '../homework-manage.js?v=homework-manage-1';
 
 export { homeworkSnapshot };
 
@@ -86,7 +87,7 @@ function homeworkCard(row, subjects) {
   const status = statusOf(row), subject = subjects.get(row.subject_id);
   const late = done && Date.parse(row.submitted_at) > Date.parse(row.due_at);
   return html`<article class="card hw-card ${done ? 'hw-card--done' : ''}" style="${subject ? scStyle(subject) : ''}">
-    <div class="hw-card__top"><span class="tag hw-tag">${KIND[row.kind] || 'Homework'}</span><span class="small muted">${row.class_name || ''}</span>${overdue ? html`<span class="tag hw-late">Overdue</span>` : ''}</div>
+    <div class="hw-card__top"><span class="tag hw-tag">${KIND[row.kind] || 'Homework'}</span><span class="small muted">${row.class_name || ''}</span>${overdue ? html`<span class="tag hw-late">Overdue</span>` : ''}${row.extended && !done ? html`<span class="tag hm-tag hm-tag--ext">Deadline extended</span>` : ''}</div>
     <h3 class="hw-card__title">${row.title}</h3>
     ${isPersonalised(row) ? html`<p class="small muted">${row.kind === 'mistakes' ? 'Questions picked for you: ones you lost marks on before.' : 'Questions picked for you on the topics your teacher chose.'}</p>` : ''}
     ${row.instructions ? html`<p class="hw-instr">“${row.instructions}”</p>` : ''}
@@ -340,7 +341,10 @@ export async function mountHomeworkResults(element, context) {
   context.setTitle('Homework results');
   try {
     const result = await (context.homeworkAdapter?.results || api.teacherHomeworkResults)({ p_homework_id: context.params.homeworkId });
-    const klass = await api.teacherClass({ class_id: result.class_id });
+    const personalised = Boolean(context.path?.startsWith('/teacher/personalised/'));
+    const [klass, info] = await Promise.all([api.teacherClass({ class_id: result.class_id }),
+      api.teacherHomeworkManageInfo(result.homework_id || context.params.homeworkId, personalised).catch(() => null)]);
+    const dueOf = row => extensionOf(info, row.student_id) || result.due_at;
     const { marking, scheme } = settingsOf(result);
     const names = new Map(listOf(klass.members).map(member => [member.student_id, member.display_name]));
     const rows = listOf(result.students).map(row => ({
@@ -360,14 +364,19 @@ export async function mountHomeworkResults(element, context) {
     const losses = [...lost.values()].filter(item => item.marks > 0).sort((a, b) => b.marks - a.marks);
     const waiting = rows.filter(row => row.submitted_at && listOf(row.answers).some(a => a.mark == null)).length;
     const total = (row, key) => listOf(row.answers).reduce((sum, a) => sum + (Number(a[key]) || 0), 0);
-    setHtml(element, html`<main class="stack"><h1>${result.title}</h1>
+    setHtml(element, html`<main class="stack"><h1>${result.title}</h1>${manageHead(info, listOf(klass.members).length)}
       <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}. Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
       ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}
       <div data-chase></div>
       <h2>Lost marks across marked work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
-      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}
+      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${pupilExtras(info, { ...row, name: names.get(row.student_id) })}${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}
         <p>${listOf(row.answers).some(a => a.mark == null) ? `Marked so far: ${total(row, 'mark')}` : `Total: ${total(row, 'mark')}`} / ${total(row, 'max_marks')}</p>
         <ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${sourceText(a, marking)}${a.mark == null ? '' : ` ${markText(a)}, ${a.lost_marks} lost`}</li>`)}</ul>
         ${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">${listOf(row.answers).some(a => a.mark == null) ? 'Mark answers' : 'Review answers'}</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
+    if (info) {
+      const offs = wireManage(element, { info, members: listOf(klass.members), personalised,
+        after: kind => kind === 'delete' ? context.navigate(`/teacher/class/${encodeURIComponent(result.class_id)}`) : context.refresh() });
+      return () => offs.forEach(off => off());
+    }
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
