@@ -77,6 +77,7 @@ const ROUTES = [
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-1'), auth: true, staff: true },
+  { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
   { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },
   { path: '/homework', load: homeworkView('mountStudentHomework'), auth: true, member: true },

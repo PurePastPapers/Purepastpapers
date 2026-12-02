@@ -1064,7 +1064,13 @@ async function terminalRpc(name, params = {}) {
 
 export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
-export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
+export const teacherCreateClass = (name, subjectId) => terminalRpc('teacher_create_class', { p_name: name, p_subject_id: subjectId });
+export const teacherUpdateClass = (id, fields) => terminalRpc('teacher_update_class', { p_class_id: id, ...fields });
+export const teacherSetAi = (id, enabled) => terminalRpc('teacher_set_ai', { p_class_id: id, p_enabled: enabled });
+export const teacherNewJoinCode = id => terminalRpc('teacher_new_join_code', { p_class_id: id });
+export const teacherArchiveClass = (id, archived) => terminalRpc('teacher_archive_class', { p_class_id: id, p_archived: archived });
+export const teacherDeleteClass = id => terminalRpc('teacher_delete_class', { p_class_id: id });
+export const teacherClassOverview = id => terminalRpc('teacher_class_overview', { p_class_id: id });
 /** The class, with each member's extra time (0 if the extra-time functions are not deployed yet). */
 export async function teacherClass({ class_id }) {
   const [klass, extra] = await Promise.all([
