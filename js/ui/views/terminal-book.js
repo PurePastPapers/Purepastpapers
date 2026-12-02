@@ -101,10 +101,10 @@ export function shelf(perClass, newClass) {
   return html`<p class="hand tb-hand">${perClass.length ? 'pick up an exercise book' : 'make your first class to get its join code'}</p>
     <div class="tb-shelf">
       ${perClass.map(({ c, subject, homework }, i) => book(c, subject, homework, [1, 3, 2, 4][i % 4]))}
-      <button type="button" class="tb-book tb-book--new" data-new-class aria-expanded="false" aria-controls="tb-new-class">
+      <button type="button" class="tb-book tb-book--new" data-new-class aria-expanded="${perClass.length ? 'false' : 'true'}" aria-controls="tb-new-class">
         <span class="tb-plus" aria-hidden="true">+</span><b>New class</b><span class="small">choose a subject</span></button>
     </div>
-    <section class="card ruled tb-newclass" id="tb-new-class" hidden><h2 class="card__title">New class</h2>${newClass}</section>
+    <section class="card ruled tb-newclass" id="tb-new-class" ${perClass.length ? 'hidden' : ''}><h2 class="card__title">New class</h2>${newClass}</section>
     ${perClass.length ? weekPlanner(entries) : ''}`;
 }
 
@@ -150,11 +150,11 @@ function markbook(classId, data) {
       ${data.columns.map(({ h, max }) => html`<th scope="col"><a href="${homeworkHref(h)}">${h.title}</a><span>${dayLabel(h.due_at)}${max ? ` · /${max}` : ''}</span></th>`)}
       <th scope="col">Avg</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>${data.rows.map(({ m, cells, avg }) => html`<tr>
-      <th scope="row">${m.display_name}${m.sharing ? '' : html`<span class="tb-private" title="Their Data Hub is private">private</span>`}</th>
+      <th scope="row"><span class="tb-mb__who">${m.display_name}${m.sharing ? '' : html`<span class="tb-private" title="Their Data Hub is private">private</span>`}
+        <button type="button" class="tb-remove" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class" title="Remove from class">${icon('x', { size: 14 })}</button></span></th>
       ${cells.map(markCell)}
       <td class="tb-mb__avg">${avg == null ? '–' : fmtPercent(avg)}</td>
-      <td class="tb-mb__act"><a class="btn btn--sm" href="${pupilUrl(classId, m.student_id)}">Progress</a>
-        <button type="button" class="iconbtn tb-remove" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class" title="Remove from class">${icon('x', { size: 16 })}</button></td>
+      <td class="tb-mb__act"><a class="btn btn--sm" href="${pupilUrl(classId, m.student_id)}">Progress</a></td>
     </tr>`)}</tbody></table></div>
     <p class="small muted">The last ${MARKBOOK_COLUMNS} homework. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
 }
