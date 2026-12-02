@@ -159,6 +159,14 @@ function markbook(classId, data) {
     <p class="small muted">The last ${MARKBOOK_COLUMNS} homework. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
 }
 
+/** A class's exercise-book cover header, for any class page (class home, data hub, homework). */
+export function coverHeader(c, subject, actions = '') {
+  return html`<header class="tb-head" style="${coverStyle(c)}">
+      <div class="tb-cover">${subject ? patternMark(subject) : ''}
+        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : html`No subject yet. <a href="${classUrl(c.id)}/settings">Choose one in Settings</a>`}</span></div></div>
+      ${actions ? html`<div class="tb-actions">${actions}</div>` : ''}</header>`;
+}
+
 /** Class page header (cover + actions) and the open book. */
 export async function openBook(c, subject, { homework, results }, hub) {
   const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
@@ -170,14 +178,10 @@ export async function openBook(c, subject, { homework, results }, hub) {
   const hwRow = h => html`<a class="tb-hw" href="${homeworkHref(h)}"><span class="tb-due">${dayLabel(h.due_at)}</span>
     <span class="tb-grow"><b>${h.title}</b><span class="small muted">${kindLabel(h.kind)}${h.average_pct != null ? ` · average ${fmtPercent(h.average_pct)}` : ''}</span></span>
     <span class="tb-count">${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`;
-  return html`<header class="tb-head" style="${coverStyle(c)}">
-      <div class="tb-cover">${subject ? patternMark(subject) : ''}
-        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : html`No subject yet. <a href="${classUrl(c.id)}/settings">Choose one in Settings</a>`}</span></div></div>
-      <div class="tb-actions">
+  return html`${coverHeader(c, subject, html`
         <a class="btn btn--primary" href="${classUrl(c.id)}/homework">${icon('plus', { size: 16 })}<span>Set homework</span></a>
         <a class="btn" href="${classUrl(c.id)}/hub">Class data hub</a>
-        <a class="btn" href="${classUrl(c.id)}/settings">${icon('sliders', { size: 16 })}<span>Settings</span></a>
-      </div></header>
+        <a class="btn" href="${classUrl(c.id)}/settings">${icon('sliders', { size: 16 })}<span>Settings</span></a>`)}
     <div class="tb-spread">
       <section class="tb-page ruled" aria-labelledby="tb-overview">
         <h2 class="card__title" id="tb-overview">Overview</h2>
