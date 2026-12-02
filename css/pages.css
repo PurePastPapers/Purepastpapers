@@ -2594,3 +2594,5 @@ input[type='checkbox']:not([role='switch']):disabled {
   .tt-overview .stat__value { font-size: 24px; }
   .tt-handin { grid-template-columns: 90px 1fr; }
 }
+.tt-choice { width: auto; min-width: 190px; flex: none; }
+@media (max-width: 640px) { .setting:has(.tt-choice) { flex-wrap: wrap; } .tt-choice { width: 100%; } }

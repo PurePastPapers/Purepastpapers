@@ -87,6 +87,11 @@ const toggle = (name, label, hint, on) => html`<div class="setting">
   <div><p>${label}</p><p class="small muted">${hint}</p></div>
   <label class="switch"><input type="checkbox" role="switch" data-setting="${name}" ${on ? 'checked' : ''} /><span aria-hidden="true"></span><span class="sr-only">${label}</span></label></div>`;
 
+const choice = (name, label, hint, options, value) => html`<div class="setting">
+  <div><p>${label}</p><p class="small muted">${hint}</p></div>
+  <select class="input tt-choice" data-setting-choice="${name}" aria-label="${label}">${options.map(([v, text, off]) =>
+    html`<option value="${v}" ${v === value ? 'selected' : ''} ${off ? 'disabled' : ''}>${text}</option>`)}</select></div>`;
+
 // Classroom settings: details, joining, marking, and archive or delete.
 export function classSettings(c, subject, subjects, homeworkCount) {
   const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
@@ -105,7 +110,9 @@ export function classSettings(c, subject, subjects, homeworkCount) {
       <p class="small muted">A new code stops the old code and link working. Pupils already in the class stay in it.</p>`)}
   </div><div class="account-col">
     ${card('Marking and homework', html`
-      ${toggle('ai_enabled', 'AI marking for homework', 'AI suggests a mark for each written answer. You can change any mark.', c.ai_enabled)}
+      ${toggle('ai_enabled', 'Allow AI marking', 'Lets you choose "AI marked" when you set homework. You check every AI mark.', c.ai_enabled)}
+      ${choice('default_marking', 'Default marking', 'Picked first when you set homework.', [['self', 'Self-marked'], ['ai', 'AI marked, teacher checks', !c.ai_enabled], ['teacher', 'Teacher marked']], c.default_marking || 'self')}
+      ${choice('default_scheme_visibility', 'Pupils see the mark scheme', 'The default for new homework.', [['each', 'After each answer'], ['after_submit', 'After handing in'], ['never', 'Not at all']], c.default_scheme_visibility || 'each')}
       ${toggle('mark_by_question', 'Mark one question across the class', 'See every pupil\'s answer to one question, one after another.', !!c.mark_by_question)}
       ${toggle('accept_late', 'Accept late hand-ins', 'Late work is still handed in and labelled late. Turn off to close homework at its due time.', c.accept_late !== false)}
       ${toggle('show_class_average', 'Show pupils the class average', 'After the due date, pupils see the class average next to their own score.', !!c.show_class_average)}`)}
@@ -209,6 +216,11 @@ export async function mount(element, context) {
     if (el.name === 'subject' && el.form?.dataset.action === 'create-class') {
       const name = el.form.elements.name;
       if (!name.value || name.dataset.auto) { name.value = el.selectedOptions[0]?.dataset.name || ''; name.dataset.auto = '1'; }
+      return;
+    }
+    if (el.dataset.settingChoice) {
+      const before = [...el.options].find(o => o.defaultSelected)?.value;
+      act(el, () => api.teacherUpdateClass(classId, { ['p_' + el.dataset.settingChoice]: el.value }), { refresh:false, undo:() => { el.value = before; } });
       return;
     }
     if (el.dataset.setting) {
