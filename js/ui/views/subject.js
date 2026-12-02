@@ -191,12 +191,16 @@ export async function mount(element, context) {
   }
 
   function targetCard() {
+    const target = targetGrade(subject);
     if (subject.grade_policy === 'raw_marks_only') return html`<section class="card ruled tilt-2">
       <i class="tape tape--r" aria-hidden="true"></i>
-      <h2 class="card__title">Raw mark tracking</h2>
-      <p class="muted">Available sample papers are tracked by marks and percentage. Grade boundaries are not available for these samples.</p>
+      <h2 class="card__title">Your target</h2>
+      <div class="target" style="margin:12px 0 14px">
+        <span class="target__grade">${target || '–'}</span>
+        <span class="small muted">${target ? 'Saved for this subject.' : 'No target grade yet.'}<br /><button type="button" class="linkbtn" data-settings-edit>${target ? 'Change target' : 'Set a target'}</button></span>
+      </div>
+      <p class="small muted">Official grade boundaries are not published for these papers yet, so papers are tracked by marks and percentage rather than rated against your target.</p>
     </section>`;
-    const target = targetGrade(subject);
     const grades = gradesIn(subject.grade_scheme).filter((grade) => grade !== 'U');
     const at = grades.indexOf(target);
     const recent = paperHistory(progress.paper_attempts, { subjectId }).filter((attempt) => attempt.grade).slice(0, 5);
