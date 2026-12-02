@@ -23,7 +23,7 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
-const terminalView = () => import('./ui/views/teacher-terminal.js?v=homework-manage-1');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=release-fix-1');
 const joinView = () => import('./ui/views/join-class.js?v=join-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=homework-manage-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=homework-manage-1'))[name] });
