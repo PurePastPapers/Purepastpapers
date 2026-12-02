@@ -189,13 +189,16 @@ grant execute on function public.class_teachers(), public.teacher_add_teacher(uu
   public.teacher_make_owner(uuid,uuid), public.teacher_stop_teaching(uuid) to authenticated;
 
 -- Personalised homework: every teacher of the class sees all of it, not just what they set.
+-- These follow the homework rework (20261202090000_homework_rework.sql, PR #173) and only drop
+-- its "set by me" filters and add set_by, so this migration must run after it.
 create or replace function public.teacher_list_personalised_homework(p_class_id uuid) returns jsonb
 language plpgsql security definer set search_path=pg_catalog,ppp_homework_private,ppp_teacher_private as $$
 begin
  if not coalesce(ppp_teacher_private.is_teacher(p_class_id),false) then raise exception 'Class unavailable' using errcode='42501'; end if;
  return coalesce((select jsonb_agg(jsonb_build_object('homework_id',h.id,'title',h.title,'kind',h.kind,'subject_id',h.subject_id,'due_at',h.due_at,
-   'set_by',case when h.teacher_id is distinct from auth.uid() then ppp_teacher_private.teacher_name(h.teacher_id) end) order by h.created_at desc)
-   from ppp_homework_private.personalised h where h.class_id=p_class_id),'[]'::jsonb);
+  'whole_class',h.whole_class,'marking',h.marking,'scheme_visibility',h.scheme_visibility,
+  'set_by',case when h.teacher_id is distinct from auth.uid() then ppp_teacher_private.teacher_name(h.teacher_id) end) order by h.created_at desc)
+  from ppp_homework_private.personalised h where h.class_id=p_class_id),'[]'::jsonb);
 end $$;
 create or replace function public.teacher_personalised_results(p_homework_id uuid) returns jsonb
 language plpgsql security definer set search_path=pg_catalog,ppp_homework_private,ppp_teacher_private as $$
@@ -206,8 +209,9 @@ begin
  return jsonb_build_object('homework_id',h.id,'class_id',h.class_id,'title',h.title,'kind',h.kind,'subject_id',h.subject_id,'due_at',h.due_at,'recipients',coalesce((
  select jsonb_agg(jsonb_build_object('student_id',r.student_id,'started_at',r.started_at,'submitted_at',r.submitted_at,'empty',r.pinned_at is not null and r.snapshot is null,
  'snapshot',case when r.submitted_at is not null then r.snapshot else null end,
- 'answers',case when r.submitted_at is not null then coalesce((select jsonb_agg(jsonb_build_object('question_id',a.question_id,'mark',a.mark)) from ppp_homework_private.personalised_answer a where a.homework_id=r.homework_id and a.student_id=r.student_id),'[]'::jsonb) else null end) order by r.student_id)
- from ppp_homework_private.personalised_recipient r join ppp_teacher_private.members m on m.class_id=r.class_id and m.student_id=r.student_id where r.homework_id=h.id),'[]'::jsonb),'marking','self-marked');
+ 'answers',case when r.submitted_at is not null then coalesce((select jsonb_agg(jsonb_build_object('question_id',a.question_id,'mark',a.mark,'ai_mark',null,'needs_check',h.marking='ai')) from ppp_homework_private.personalised_answer a where a.homework_id=r.homework_id and a.student_id=r.student_id),'[]'::jsonb) else null end) order by r.student_id)
+ from ppp_homework_private.personalised_recipient r join ppp_teacher_private.members m on m.class_id=r.class_id and m.student_id=r.student_id where r.homework_id=h.id),'[]'::jsonb),
+ 'marking',h.marking,'scheme_visibility',h.scheme_visibility,'instructions',h.instructions,'whole_class',h.whole_class);
 end $$;
 
 -- A second teacher deleting their account must not delete the homework they set or the marks
