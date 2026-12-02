@@ -85,6 +85,8 @@ const ROUTES = [
   { path: '/classes', load: terminalView, auth: true, member: true },
   { path: '/join', load: terminalView, auth: true },
   { path: '/join/:code', load: terminalView, auth: true },
+  { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
+  { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=teacher-signup-1'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
   const keys = [];

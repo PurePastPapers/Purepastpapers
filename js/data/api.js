@@ -1064,6 +1064,14 @@ async function terminalRpc(name, params = {}) {
 
 export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
+// Teacher sign-up (#/teacher-signup) and the owners' approval list (#/teacher-requests).
+export const teacherApplicationStatus = () => terminalRpc('teacher_application_status');
+export const teacherApply = details => terminalRpc('teacher_apply', { p_details: details });
+export const teacherVerifyApplication = code => terminalRpc('teacher_verify_application', { p_code: code });
+export const teacherResendApplicationCode = () => terminalRpc('teacher_resend_application_code');
+export const teacherWithdrawApplication = () => terminalRpc('teacher_withdraw_application');
+export const ownerTeacherRequests = () => terminalRpc('owner_teacher_requests');
+export const ownerDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('owner_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
 export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
 export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
 export const myClasses = () => terminalRpc('teacher_my_classes');

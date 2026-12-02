@@ -137,14 +137,24 @@ export function render() {
   const menu = $('.menu__links', root);
   if (menu && api.cloudAccountId()) {
     api.isTeacher().then(staff => {
-      if (staff && menu.isConnected) {
+      if (!menu.isConnected) return;
+      const link = document.createElement('a');
+      link.className = 'menu__item';
+      link.href = staff ? '#/teacher' : '#/teacher-signup';
+      link.textContent = staff ? 'Teacher terminal' : 'I\u2019m a teacher';
+      menu.append(link);
+    }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+    api.isSiteOwner?.().then(owner => {
+      if (!owner || !menu.isConnected) return;
+      api.ownerTeacherRequests().then(list => {
+        const waiting = list.filter(r => r.status === 'pending').length;
         const link = document.createElement('a');
         link.className = 'menu__item';
-        link.href = '#/teacher';
-        link.textContent = 'Teacher terminal';
+        link.href = '#/teacher-requests';
+        link.innerHTML = `Teacher requests${waiting ? ` <span class="count">${waiting}</span>` : ''}`;
         menu.append(link);
-      }
-    }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+      }).catch(() => {});
+    }).catch(() => {});
   }
 }
 
