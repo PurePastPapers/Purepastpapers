@@ -134,3 +134,19 @@ locking typed answers and handwriting when a pupil opens a homework mark scheme.
   either binding.
 - Other students on the live site are paying clients. Changes that affect every student need
   the owner's explicit go-ahead before merging.
+
+## Class data hub
+
+`#/teacher/class/<id>/hub` (js/ui/views/class-hub.js, maths in js/engine/class-hub.js). Tabs: Overview,
+Mistakes, Spec points, Questions, Pupils. Data comes from `teacher_class_hub(class)`
+(supabase/migrations/20261202090000_class_data_hub.sql): submitted homework marks for current members
+(teacher review marks replace self marks) and, only while a pupil shares their Data Hub with the class,
+their revision marks in the class subject. No answer text is returned. The class average is the mean of
+each pupil's score on their latest attempt at each question. `teacher_class_hub_summary` feeds the
+classroom overview tile.
+
+The AI summary of common mistakes is the `class-mistakes` Edge Function. It runs only when the teacher
+presses the button, only while the class AI setting is on, and at most once every 10 minutes per class.
+It reads typed homework answers on the lowest-scoring questions (never revision answers), labels pupils
+P1, P2 and never sends names. It uses the same OpenAI key as AI marking (`PPP_AI_MARKING_OPENAI_API_KEY`)
+and must be deployed by hand after merging, like the other functions.
