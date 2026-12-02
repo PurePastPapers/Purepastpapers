@@ -174,7 +174,7 @@ async function homeworkStrip(slot, user) {
   try {
     const rows = (await api.studentListHomework()).filter((row) => !row.submitted_at && !row.empty);
     if (!rows.length || !slot.isConnected) return;
-    const { dueText } = await import('./homework.js?v=homework-rework-1');
+    const { dueText } = await import('./homework.js?v=homework-manage-1');
     const next = rows[0], overdue = rows.filter((row) => Date.parse(row.due_at) < Date.now()).length;
     setHtml(slot, html`<a class="card card--link hw-strip" href="#/homework"><i class="tape tape--c" aria-hidden="true"></i>
       <div><span class="field__label">Homework</span><p><b>${rows.length} to do.</b> Next: <b>${next.title}</b>, due ${dueText(next.due_at).replace(/^./, (c) => c.toLowerCase())}. ${overdue ? html`<span class="tag hw-late">${overdue} overdue</span>` : ''}</p></div>

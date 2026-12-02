@@ -29,7 +29,18 @@ function roster(c) {
     </div></div>`) : html`<p>Students appear here after they join with your code.</p>`);
 }
 
-function classDetails(c, homework) {
+const shortDate = iso => new Date(iso).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+function homeworkItem(h, overview) {
+  const personalised = ['topic', 'mistakes'].includes(h.kind);
+  const o = overview.get(h.homework_id) || {};
+  const scheduled = o.visible_at && Date.parse(o.visible_at) > Date.now();
+  const bits = [scheduled ? `Appears ${shortDate(o.visible_at)}` : '', `due ${shortDate(h.due_at)}`, o.recipients != null ? `${o.submitted} of ${o.recipients} handed in` : ''].filter(Boolean);
+  return html`<a class="hm-item" href="#/teacher/${personalised ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">
+    <span><strong>${h.title}</strong><br><span class="small muted">${bits.join(' · ').replace(/^due/, 'Due')}</span></span>
+    <span class="hm-item__tags">${scheduled ? html`<span class="tag hm-tag hm-tag--sched">Scheduled</span>` : ''}${personalised ? html`<span class="tag hm-tag">Personalised</span>` : ''}${o.extensions ? html`<span class="tag hm-tag hm-tag--ext">${o.extensions} ${o.extensions === 1 ? 'extension' : 'extensions'}</span>` : ''}</span></a>`;
+}
+
+function classDetails(c, homework, overview = new Map()) {
   const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
   return html`<div class="account-grid"><div class="account-col">
     ${card('Invite students', html`<i class="tape tape--l" aria-hidden="true"></i><p>Class join code <strong data-join-code>${c.join_code}</strong></p>
@@ -39,7 +50,7 @@ function classDetails(c, homework) {
     <div data-summary-panel aria-live="polite"></div>
   </div><div class="account-col">
     ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a></div>
-      ${homework.map(h => html`<a href="#/teacher/${['topic', 'mistakes'].includes(h.kind) ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
+      <div class="hm-list">${homework.map(h => homeworkItem(h, overview))}</div>`)}
   </div></div>`;
 }
 
@@ -75,7 +86,11 @@ export async function mount(element, context) {
     const subjects = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
     content = pupilClasses(classes, subjects);
   }
-  else if (detail) content = classDetails(detail, await api.teacherListHomework({ p_class_id: classId }));
+  else if (detail) {
+    const [homework, overview] = await Promise.all([api.teacherListHomework({ p_class_id: classId }),
+      api.teacherHomeworkOverview(classId).then(rows => new Map((rows || []).map(o => [o.homework_id, o]))).catch(() => new Map())]);
+    content = classDetails(detail, homework, overview);
+  }
   else content = teacherHome(await api.teacherClasses());
   setHtml(element, html`${pageHead({ title, crumbs: detail ? [{label:'Teacher terminal', href:'#/teacher'}, {label:title}] : [] })}
     <p role="alert" data-error></p>${content}`);
