@@ -36,13 +36,8 @@ function classDetails(c, homework) {
     ${roster(c)}
     <div data-summary-panel aria-live="polite"></div>
   </div><div class="account-col">
-    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a><a class="btn" href="${classUrl(c.id)}/personalised">Set personalised homework</a></div>
+    ${card('Homework', html`<div class="row"><a class="btn btn--primary" href="${classUrl(c.id)}/homework">Set homework</a></div>
       ${homework.map(h => html`<a href="#/teacher/${['topic', 'mistakes'].includes(h.kind) ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">${h.title}</a>`)}`)}
-    ${card('Groups', html`${c.groups.map(g => html`<fieldset class="stack">
-      <legend>${g.name}</legend>
-      ${c.members.map(m => html`<label><input type="checkbox" data-group="${g.id}" data-student="${m.student_id}" ${g.student_ids.includes(m.student_id) ? 'checked' : ''} /> ${m.display_name}</label>`)}
-      <div><button type="button" class="btn btn--sm btn--ghost" data-delete-group="${g.id}">Delete group</button></div>
-    </fieldset>`)}${nameForm('create-group', 'Group name', 'Create group')}`)}
   </div></div>`;
 }
 
@@ -119,24 +114,21 @@ export async function mount(element, context) {
         await api.joinClass(values.get('code').trim());
         if (element.isConnected) context.navigate('/classes');
       }, { refresh:false });
-    } else if (form.dataset.action === 'create-group') {
-      act(submit, () => api.createClassGroup(classId, values.get('name')));
     }
   });
   element.addEventListener('change', event => {
     const el = event.target;
-    const { sharing, group, student } = el.dataset;
-    if (!sharing && !group) return;
+    const { sharing } = el.dataset;
+    if (!sharing) return;
     const enabled = el.checked;
-    act(el, () => sharing ? api.setClassSharing(sharing, enabled) : api.setGroupMember(group, student, enabled),
+    act(el, () => api.setClassSharing(sharing, enabled),
       { refresh:false, undo:() => { el.checked = !enabled; } });
   });
   element.addEventListener('click', event => {
     const el = event.target.closest('button');
     if (!el) return;
-    const { remove, leave, deleteGroup, summary } = el.dataset;
+    const { remove, leave, summary } = el.dataset;
     if (remove && confirm('Remove this student from the class?')) act(el, () => api.removeClassMember(classId, remove));
-    if (deleteGroup && confirm('Delete this group?')) act(el, () => api.deleteClassGroup(deleteGroup));
     if (leave && confirm('Leave this class and revoke access to shared activity?')) act(el, async () => {
       await api.leaveClass(leave);
       if (element.isConnected) context.navigate('/join');

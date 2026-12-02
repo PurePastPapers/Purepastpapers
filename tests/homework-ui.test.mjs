@@ -17,3 +17,15 @@ test('homework freezes an ordered fixed selection and reporting information', ()
   questionsById.get('2').marks = 10;
   assert.equal(snapshot.groups[0].parts[0].maxMarks, 2);
 });
+
+test('homework settings fall back to self-marked with the scheme after each answer', async () => {
+  const { settingsOf, dueText } = await import('../js/ui/views/homework.js');
+  assert.deepEqual(settingsOf({}), { marking: 'self', scheme: 'each' });
+  assert.deepEqual(settingsOf({ marking: 'teacher', scheme_visibility: 'never' }), { marking: 'teacher', scheme: 'never' });
+  // Self-marking needs the mark scheme, so "never" is not kept for it.
+  assert.deepEqual(settingsOf({ marking: 'self', scheme_visibility: 'never' }), { marking: 'self', scheme: 'each' });
+  const now = new Date(2026, 11, 2, 12, 0);
+  assert.match(dueText(new Date(2026, 11, 3, 9, 0).toISOString(), now), /^Tomorrow, /);
+  assert.match(dueText(new Date(2026, 11, 1, 9, 0).toISOString(), now), /^Yesterday, /);
+  assert.equal(dueText('not a date', now), 'No due date');
+});
