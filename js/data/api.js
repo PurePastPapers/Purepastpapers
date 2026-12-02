@@ -1103,7 +1103,7 @@ async function classSignupFunction(body) {
   return data;
 }
 export async function signUpWithClassCode({ code, displayName, email, password, sharing }) {
-  const made = await classSignupFunction({ code, display_name: displayName, email, password, sharing: Boolean(sharing), privacy_agreed: true });
+  const made = await classSignupFunction({ code, display_name: displayName, email, password, sharing: Boolean(sharing), privacy_agreed: true, privacy_version: PRIVACY_POLICY_VERSION });
   await signIn({ email, password });
   return made;
 }

@@ -60,13 +60,6 @@ function pupilClasses(classes, subjects) {
     <div class="row"><a class="btn" href="#/homework">My homework</a><a class="btn" href="#/join">Join a class</a></div></div>`;
 }
 
-function joinForm(code) {
-  return card('Class invitation', html`<form class="stack" data-action="join">
-    <label class="field"><span class="field__label">Class join code</span><input class="input" name="code" value="${code || ''}" maxlength="10" pattern="[a-fA-F0-9]{10}" autocapitalize="characters" spellcheck="false" required /></label>
-    <p>Your teacher will see your name and submitted homework. Your wider revision activity stays private unless you switch on sharing.</p>
-    <div><button class="btn btn--primary">Join class</button></div></form>`);
-}
-
 function summaryPanel(summary) {
   return card('Shared revision activity', html`<p>${summary.question_attempts} question attempts · ${summary.paper_attempts} paper attempts · ${summary.flashcard_reviews} flashcard reviews</p>
     <p>${summary.activity_last_7_days} activities in the last seven days. Last practised ${dateLabel(summary.last_practised)}.</p>
@@ -76,15 +69,13 @@ function summaryPanel(summary) {
 }
 
 export async function mount(element, context) {
-  const { classId, code } = context.params;
-  const joining = context.path.startsWith('/join');
+  const { classId } = context.params;
   const pupil = context.path === '/classes';
   const detail = classId ? await api.teacherClass({ class_id: classId }) : null;
-  const title = detail?.name || (joining ? 'Join a class' : pupil ? 'My classes' : 'Teacher terminal');
+  const title = detail?.name || (pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(title);
   let content;
-  if (joining) content = joinForm(code);
-  else if (pupil) {
+  if (pupil) {
     const classes = await api.myClasses();
     const subjects = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
     content = pupilClasses(classes, subjects);
@@ -122,11 +113,6 @@ export async function mount(element, context) {
       act(submit, async () => {
         const c = await api.teacherCreateClass(values.get('name'));
         if (element.isConnected) context.navigate(classUrl(c.id).slice(1));
-      }, { refresh:false });
-    } else if (form.dataset.action === 'join') {
-      act(submit, async () => {
-        await api.joinClass(values.get('code').trim());
-        if (element.isConnected) context.navigate('/classes');
       }, { refresh:false });
     } else if (form.dataset.action === 'create-group') {
       act(submit, () => api.createClassGroup(classId, values.get('name')));

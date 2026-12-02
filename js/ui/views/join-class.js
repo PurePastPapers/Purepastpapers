@@ -178,6 +178,9 @@ export async function mount(element, context) {
     return wireFind(element, context);
   }
   const subject = preview.subject_id ? await getSubject(preview.subject_id).catch(() => null) : null;
+  // Already in the class: also how a new pupil lands here, since logging in after the class
+  // sign-up redraws this page.
+  if (preview.member_sharing != null) return void setHtml(element, joined({ sharing: preview.member_sharing }, preview, subject));
   const me = api.isSignedIn() && api.cloudAccountId() ? api.currentUser() : null;
   const action = !preview.joining_open ? closed(preview) : me ? signedInAction(preview, subject, me) : signUpAction(preview, subject, code);
   setHtml(element, html`<div class="join-page">
