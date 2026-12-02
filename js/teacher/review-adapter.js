@@ -16,11 +16,15 @@ export function withTeacherMarks(result, grades) {
       const max = answer.max_marks ?? parts.get(answer.question_id)?.maxMarks;
       const reviewed = marks.has(answer.question_id);
       const mark = reviewed ? marks.get(answer.question_id) : answer.mark;
+      // AI- and teacher-marked homework has no mark until the teacher saves one.
+      const unmarked = mark == null;
       return { ...answer, ...(reviewed ? { self_mark: answer.mark } : {}), mark,
-        source: reviewed ? 'teacher_marked' : 'self_marked',
-        ...(Number.isFinite(max) ? { max_marks: max, lost_marks: max - mark } : {}) };
+        source: reviewed ? 'teacher_marked' : unmarked ? 'unmarked' : 'self_marked',
+        ...(Number.isFinite(max) ? { max_marks: max, lost_marks: unmarked ? null : max - mark } : {}) };
     });
     const teacherCount = answers.filter(answer => answer.source === 'teacher_marked').length;
+    const unmarkedCount = answers.filter(answer => answer.source === 'unmarked').length;
+    if (unmarkedCount) return { ...row, answers, marks_source: row.marks_source && row.marks_source !== 'self_marked' ? row.marks_source : 'teacher_pending' };
     return { ...row, answers, marks_source: !teacherCount ? 'self_marked' : teacherCount === answers.length ? 'teacher_marked' : 'mixed' };
   });
   return { ...result, [key]: revised };

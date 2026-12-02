@@ -50,13 +50,13 @@ do $$ begin
 end $$;
 select pg_temp.claim('31000000-0000-4000-8000-000000000001');
 do $$ declare created uuid; begin
- created:=public.teacher_create_personalised_homework('32000000-0000-4000-8000-000000000001','New','topic','s','["point"]',1,now(),array['31000000-0000-4000-8000-000000000003'::uuid], '[{"subjectId":"s","groups":[{"parts":[{"id":"a","maxMarks":4}]}]}]');
+ created:=public.teacher_create_personalised_homework('32000000-0000-4000-8000-000000000001','New','topic','s','["point"]',1,now(),false,array['31000000-0000-4000-8000-000000000003'::uuid], '[{"subjectId":"s","groups":[{"parts":[{"id":"a","maxMarks":4}]}]}]','self','each');
  assert created is not null;
- begin perform public.teacher_create_personalised_homework('32000000-0000-4000-8000-000000000001','Bad','topic','s','["point"]',1,now(),array['31000000-0000-4000-8000-000000000003'::uuid], '[{"subjectId":"other","groups":[{"parts":[{"id":"a","maxMarks":4}]}]}]'); raise exception 'foreign subject accepted'; exception when invalid_parameter_value then null; end;
+ begin perform public.teacher_create_personalised_homework('32000000-0000-4000-8000-000000000001','Bad','topic','s','["point"]',1,now(),false,array['31000000-0000-4000-8000-000000000003'::uuid], '[{"subjectId":"other","groups":[{"parts":[{"id":"a","maxMarks":4}]}]}]','self','each'); raise exception 'foreign subject accepted'; exception when invalid_parameter_value then null; end;
 end $$;
 do $$ declare r jsonb; begin
  r:=public.teacher_personalised_results('33000000-0000-4000-8000-000000000001');
- assert r->>'marking'='self-marked';
+ assert r->>'marking'='self';
  assert r::text not like '%typed_answer%';
  assert r->'recipients'->0->'answers'->0->>'mark'='2';
  assert r->'recipients'->1->'snapshot'='null'::jsonb;

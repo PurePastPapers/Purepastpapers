@@ -25,8 +25,8 @@ import { links } from './core/links.js';
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-3');
 const joinView = () => import('./ui/views/join-class.js?v=join-1');
-const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=teacher-2-status'))[name] });
-const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=teacher-3'))[name] });
+const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=homework-rework-1'))[name] });
+const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=homework-rework-1'))[name] });
 const papersView = () => import('./ui/views/papers.js');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
 let flashcardsStyles;
@@ -77,13 +77,15 @@ const ROUTES = [
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-1'), auth: true, staff: true },
-  { path: '/teacher/class/:classId/homework', load: homeworkView('mountTeacherHomework'), auth: true, staff: true },
+  { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-rework-1'), auth: true, staff: true },
   { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },
   { path: '/homework', load: homeworkView('mountStudentHomework'), auth: true, member: true },
-  { path: '/homework/:homeworkId', load: homeworkView('mountHomeworkSession'), auth: true, member: true },
-  { path: '/teacher/class/:classId/personalised', load: personalisedView('mountTeacherPersonalisedHomework'), auth: true, staff: true },
+  { path: '/homework/personalised/:homeworkId', load: homeworkView('mountHomeworkStart'), auth: true, member: true },
+  { path: '/homework/personalised/:homeworkId/do', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
+  { path: '/homework/:homeworkId', load: homeworkView('mountHomeworkStart'), auth: true, member: true },
+  { path: '/homework/:homeworkId/do', load: homeworkView('mountHomeworkSession'), auth: true, member: true },
+  { path: '/teacher/class/:classId/personalised', load: () => import('./ui/views/set-homework.js?v=homework-rework-1'), auth: true, staff: true },
   { path: '/teacher/personalised/:homeworkId', load: personalisedView('mountTeacherPersonalisedResults'), auth: true, staff: true },
-  { path: '/homework/personalised/:homeworkId', load: personalisedView('mountStudentPersonalisedSession'), auth: true, member: true },
   { path: '/teacher/review/:homeworkId/:studentId', load: () => import('./ui/views/homework-review.js?v=teacher-4'), auth: true, staff: true },
   { path: '/classes', load: terminalView, auth: true, member: true },
   { path: '/join', load: joinView },
