@@ -19,6 +19,26 @@ export const brand = () =>
 const navLink = (item, className) =>
   html`<a class="${className}" href="#${item.path}" aria-label="${item.label}" data-nav="${item.path}" data-match="${(item.match || []).join(' ')}">${item.label}${item.feature && !item.pilot && !isEnabled(item.feature) ? html`<span class="badge badge--soon">Soon</span>` : ''}</a>`;
 
+// Staff accounts get a "Teacher terminal" tab after the student tabs. The staff check is a
+// network call, so the last answer is remembered per account to draw the tab without a flicker.
+const TEACHER_TAB = { path: '/teacher', label: 'Teacher terminal', staff: true };
+const staffKey = () => `ppp.staff.${api.cloudAccountId()}`;
+function rememberedStaff() {
+  try {
+    return Boolean(api.cloudAccountId()) && localStorage.getItem(staffKey()) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberStaff(staff) {
+  try {
+    if (staff) localStorage.setItem(staffKey(), '1');
+    else localStorage.removeItem(staffKey());
+  } catch { /* storage can be blocked; the tab then appears once the check returns */ }
+}
+const teacherTab = (className) =>
+  html`<a class="${className} ${className}--staff" href="#${TEACHER_TAB.path}" data-nav="${TEACHER_TAB.path}" data-staff-tab>${icon('cap', { size: 16 })}<span>Teacher<span class="staff-tab__more"> terminal</span></span></a>`;
+
 const themeLabel = () => (activeTheme() === 'dark' ? 'Light mode' : 'Dark mode');
 
 function answeredCount() {
@@ -42,11 +62,12 @@ function frame() {
   const user = api.currentUser();
   const initials = user ? user.display_name.trim().slice(0, 1).toUpperCase() : '';
   const { main, more } = navGroups();
+  const staff = Boolean(user) && rememberedStaff();
   return html`<div class="app" data-layout="${user ? 'app' : 'public'}">
     <header class="topnav">
       ${brand()}
       ${user
-        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}</nav>
+        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${staff ? teacherTab('topnav__tab') : ''}</nav>
             <div class="topnav__right">
               ${user.is_demo ? html`<button type="button" class="btn btn--sm topnav__leave" data-logout>${icon('logout', { size: 15 })} Sign out of demo</button>` : ''}
               <a class="tag topnav__count" href="${links.hub()}" data-answered>${answeredCount()} answered</a>
@@ -55,7 +76,7 @@ function frame() {
                 <div class="menu__panel card">
                   <p class="menu__who"><strong>${user.display_name}</strong><span class="small muted">${user.is_demo ? 'Demo account' : user.email || 'Your account'}</span></p>
                   <nav class="menu__links" aria-label="More">
-                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}</span>
+                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${staff ? teacherTab('menu__item') : ''}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
                     ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
                     <a class="menu__item" href="${links.account()}" data-nav="/account">Account and settings</a>
@@ -134,18 +155,20 @@ export function mountShell(container) {
 /** Redraws the frame (call when the signed-in user changes). */
 export function render() {
   setHtml(root, frame());
-  const menu = $('.menu__links', root);
-  if (menu && api.cloudAccountId()) {
-    api.isTeacher().then(staff => {
-      if (staff && menu.isConnected) {
-        const link = document.createElement('a');
-        link.className = 'menu__item';
-        link.href = '#/teacher';
-        link.textContent = 'Teacher terminal';
-        menu.append(link);
+  if (!api.cloudAccountId()) return;
+  const drawn = rememberedStaff();
+  api.isTeacher().then(staff => {
+    rememberStaff(staff);
+    if (staff === drawn || !root.isConnected) return;
+    // Add or take away only the tab, so the page below is left alone.
+    for (const tab of $$('[data-staff-tab]', root)) tab.remove();
+    if (staff) {
+      for (const [selector, className] of [['.topnav__tabs', 'topnav__tab'], ['.menu__tabs', 'menu__item']]) {
+        $(selector, root)?.insertAdjacentHTML('beforeend', String(teacherTab(className)));
       }
-    }).catch(() => {}); // A staff lookup must never interrupt the student shell.
-  }
+      setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
+    }
+  }).catch(() => {}); // A staff lookup must never interrupt the student shell.
 }
 
 export const outlet = () => $('#outlet', root);
