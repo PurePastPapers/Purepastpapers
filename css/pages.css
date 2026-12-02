@@ -2596,3 +2596,4 @@ input[type='checkbox']:not([role='switch']):disabled {
 }
 .tt-choice { width: auto; min-width: 190px; flex: none; }
 @media (max-width: 640px) { .setting:has(.tt-choice) { flex-wrap: wrap; } .tt-choice { width: 100%; } }
+.tt-archived { margin-top: 28px; padding: 16px 20px; } .tt-archived summary { cursor: pointer; } .tt-archived .tt-classlist { margin-top: 12px; } .tt-archived li { justify-content: space-between; align-items: center; }

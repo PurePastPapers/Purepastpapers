@@ -1071,6 +1071,7 @@ export const teacherNewJoinCode = id => terminalRpc('teacher_new_join_code', { p
 export const teacherArchiveClass = (id, archived) => terminalRpc('teacher_archive_class', { p_class_id: id, p_archived: archived });
 export const teacherDeleteClass = id => terminalRpc('teacher_delete_class', { p_class_id: id });
 export const teacherClassOverview = id => terminalRpc('teacher_class_overview', { p_class_id: id });
+export const studentClassAverage = id => terminalRpc('student_class_average', { p_homework_id: id });
 export const teacherClassHubSummary = id => terminalRpc('teacher_class_hub_summary', { p_class_id: id });
 export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
