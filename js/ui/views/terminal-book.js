@@ -27,6 +27,12 @@ const classColour = c => {
 const coverStyle = c => `--sc:${classColour(c)}`;
 const ragOf = pct => pct == null ? 'none' : pct >= 70 ? 'green' : pct >= 50 ? 'amber' : 'red';
 const partsOf = snapshot => (snapshot?.groups || []).flatMap(g => g.parts || []);
+// Shared classes: "you and Ms Hart".
+export const teacherNames = (teachers = []) => {
+  const names = [...teachers].sort((a, b) => b.is_me - a.is_me).map(t => t.is_me ? 'you' : t.display_name);
+  return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+};
+const shared = c => (c.teachers || []).length > 1;
 const isCurrent = h => new Date(h.due_at) >= Date.now() - DAY;
 
 /** The subject a class is for: its own setting, else the subject of its homework. */
@@ -69,7 +75,7 @@ function book(c, subject, homework, tilt) {
   const live = homework.filter(isCurrent).length;
   return html`<a class="tb-book tilt-${tilt}" href="${classUrl(c.id)}" style="${coverStyle(c)}">
     ${subject ? patternMark(subject) : ''}
-    <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span><span class="tb-label__line">${specLine(subject)}</span></span>
+    <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span><span class="tb-label__line">${specLine(subject)}</span>${shared(c) ? html`<span class="tb-label__with">with ${teacherNames(c.teachers.filter(t => !t.is_me))}</span>` : ''}</span>
     <span class="tb-book__foot"><span>${c.members.length} ${c.members.length === 1 ? 'pupil' : 'pupils'}${live ? ` · ${live} live` : ''}</span>${toMark ? html`<span class="tb-flag">${toMark} to mark</span>` : ''}</span>
   </a>`;
 }
@@ -164,7 +170,8 @@ function markbook(classId, data) {
 export function coverHeader(c, subject, actions = '') {
   return html`<header class="tb-head" style="${coverStyle(c)}">
       <div class="tb-cover">${subject ? patternMark(subject) : ''}
-        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : html`No subject yet. <a href="${classUrl(c.id)}/settings">Choose one in Settings</a>`}</span></div></div>
+        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : html`No subject yet. <a href="${classUrl(c.id)}/settings">Choose one in Settings</a>`}</span>
+          ${shared(c) ? html`<span class="tb-label__with">Taught by ${teacherNames(c.teachers)}</span>` : ''}</div></div>
       ${actions ? html`<div class="tb-actions">${actions}</div>` : ''}</header>`;
 }
 
@@ -179,7 +186,7 @@ export async function openBook(c, subject, { homework, results }, hub) {
   const data = await markbookData(homework, results, c.members);
   const classAvg = hub?.average_pct ?? (() => { const a = data.rows.filter(r => r.avg != null); return a.length ? a.reduce((n, r) => n + r.avg, 0) / a.length : null; })();
   const hwRow = h => html`<a class="tb-hw" href="${homeworkHref(h)}"><span class="tb-due">${dayLabel(h.due_at)}</span>
-    <span class="tb-grow"><b>${h.title}</b><span class="small muted">${kindLabel(h.kind)}${h.average_pct != null ? ` · average ${fmtPercent(h.average_pct)}` : ''}</span>
+    <span class="tb-grow"><b>${h.title}</b><span class="small muted">${kindLabel(h.kind)}${h.average_pct != null ? ` · average ${fmtPercent(h.average_pct)}` : ''}${h.set_by ? ` · set by ${h.set_by}` : ''}</span>
       ${scheduled(h) || h.extensions ? html`<span class="hm-item__tags">${scheduled(h) ? html`<span class="tag hm-tag hm-tag--sched">Appears ${dayLabel(h.visible_at)}</span>` : ''}${h.extensions ? html`<span class="tag hm-tag hm-tag--ext">${h.extensions} ${h.extensions === 1 ? 'extension' : 'extensions'}</span>` : ''}</span>` : ''}</span>
     <span class="tb-count">${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`;
   return html`${coverHeader(c, subject, html`
@@ -197,6 +204,9 @@ export async function openBook(c, subject, { homework, results }, hub) {
         ${toMark ? html`<p class="hand tb-note">${toMark} long ${toMark === 1 ? 'answer is' : 'answers are'} waiting for your mark →</p>` : ''}
         <div class="tb-join"><span class="small muted">Join code</span> <b data-join-code>${c.join_code}</b>
           <button type="button" class="btn btn--sm" data-copy="${invitation}">Copy join link</button></div>
+        ${c.teachers ? html`<div class="tb-teachers"><span class="small muted">Teachers</span>
+          <span class="tb-teachers__names">${[...c.teachers].sort((a, b) => b.is_me - a.is_me).map(t => html`<span class="tb-teacher">${t.is_me ? 'You' : t.display_name}${t.role === 'owner' ? html` <span class="small muted">(owner)</span>` : ''}</span>`)}</span>
+          <a class="small" href="${classUrl(c.id)}/settings#teachers">${shared(c) ? 'Add or remove' : 'Add a teacher'}</a></div>` : ''}
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="tb-markbook">
         <div class="tb-row"><h2 class="card__title" id="tb-markbook">Mark book</h2>

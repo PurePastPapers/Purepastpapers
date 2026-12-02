@@ -1070,6 +1070,15 @@ export const teacherSetAi = (id, enabled) => terminalRpc('teacher_set_ai', { p_c
 export const teacherNewJoinCode = id => terminalRpc('teacher_new_join_code', { p_class_id: id });
 export const teacherArchiveClass = (id, archived) => terminalRpc('teacher_archive_class', { p_class_id: id, p_archived: archived });
 export const teacherDeleteClass = id => terminalRpc('teacher_delete_class', { p_class_id: id });
+// Shared classes: more than one teacher can teach a class. The owner is the teacher who made it (or was handed it).
+export const classTeachers = () => terminalRpc('class_teachers');
+export const teacherInvites = () => terminalRpc('teacher_invites');
+export const teacherAddTeacher = (id, email) => terminalRpc('teacher_add_teacher', { p_class_id: id, p_email: email });
+export const teacherCancelInvite = (id, email) => terminalRpc('teacher_cancel_invite', { p_class_id: id, p_email: email });
+export const teacherAnswerInvite = (id, accept) => terminalRpc('teacher_answer_invite', { p_class_id: id, p_accept: accept });
+export const teacherRemoveTeacher = (id, teacherId) => terminalRpc('teacher_remove_teacher', { p_class_id: id, p_teacher_id: teacherId });
+export const teacherMakeOwner = (id, teacherId) => terminalRpc('teacher_make_owner', { p_class_id: id, p_teacher_id: teacherId });
+export const teacherStopTeaching = id => terminalRpc('teacher_stop_teaching', { p_class_id: id });
 export const teacherClassOverview = id => terminalRpc('teacher_class_overview', { p_class_id: id });
 /** The class, with each member's extra time (0 if the extra-time functions are not deployed yet). */
 export async function teacherClass({ class_id }) {

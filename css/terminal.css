@@ -151,6 +151,11 @@
 .tb-mb tbody th, .tb-mb thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .tb-mb thead th:first-child { background: var(--surface-2); }
 
+/* Shared classes */
+.tb-label__with { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.tb-teachers { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.tb-teachers__names { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.tb-teacher { font-weight: 600; }
 /* Sideways scroll: pupil names stay on the left, average and Progress stay on the right */
 .tb-mb-wrap { scroll-behavior: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .tb-mb-wrap:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

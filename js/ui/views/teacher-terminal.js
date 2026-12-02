@@ -82,13 +82,57 @@ export function classOverview(c, homework, hub) {
     <div class="grid grid--2">
       ${card('Current homework', current.length ? html`<ul class="tt-hwlist">${current.map(h => html`<li>
         <a href="${homeworkHref(h)}"><strong>${h.title}</strong></a>
-        <span class="small muted">${kindLabel(h.kind)} · ${dueLabel(h.due_at)}</span>
+        <span class="small muted">${kindLabel(h.kind)} · ${dueLabel(h.due_at)}${h.set_by ? html` · set by ${h.set_by}` : ''}</span>
         ${handedIn(h)}</li>`)}</ul>` : html`<p>No homework is due. Set some with the button below.</p>`)}
       ${card('Recently finished', finished.length ? html`<ul class="tt-hwlist">${finished.map(h => html`<li>
         <a href="${homeworkHref(h)}"><strong>${h.title}</strong></a>
         <span class="small muted">${kindLabel(h.kind)} · ${dueLabel(h.due_at)}${h.average_pct != null ? html` · class average ${fmtPercent(h.average_pct)}` : ''}</span>
         ${handedIn(h, true)}</li>`)}</ul>` : html`<p class="muted">Homework moves here a day after it is due.</p>`)}
     </div>
+  </section>`;
+}
+
+const initials = name => (name || '?').replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+// Teachers of one class: everyone listed can see pupils, set and mark homework and change settings.
+export function classTeachers(c) {
+  const owner = c.my_role === 'owner';
+  const teachers = c.teachers || [], invites = c.teacher_invites || [];
+  return html`<div id="teachers">${card('Teachers', html`
+    <p class="small muted">Every teacher here sees all the pupils, can set and mark homework and can change these settings.</p>
+    <ul class="tt-teachers">
+      ${teachers.map(t => html`<li>
+        <span class="tt-avatar" aria-hidden="true">${initials(t.display_name)}</span>
+        <span class="tt-teachers__who"><strong>${t.is_me ? 'You' : t.display_name}</strong>
+          <span class="small muted">${t.role === 'owner' ? 'Class owner' : 'Teacher'}${t.is_me ? '' : html` · ${t.email}`}</span></span>
+        ${owner && !t.is_me ? html`<span class="row tt-teachers__act">
+          <button type="button" class="btn btn--sm btn--ghost" data-make-owner="${t.teacher_id}" data-name="${t.display_name}">Make owner</button>
+          <button type="button" class="btn btn--sm btn--ghost" data-remove-teacher="${t.teacher_id}" data-name="${t.display_name}">Remove</button></span>` : ''}
+      </li>`)}
+      ${invites.map(i => html`<li class="tt-teachers__invite">
+        <span class="tt-avatar tt-avatar--wait" aria-hidden="true">?</span>
+        <span class="tt-teachers__who"><strong>${i.email}</strong><span class="small muted">Invited ${new Date(i.invited_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · waiting for them to accept</span></span>
+        <span class="row tt-teachers__act"><button type="button" class="btn btn--sm btn--ghost" data-cancel-invite="${i.email}">Cancel invite</button></span>
+      </li>`)}
+    </ul>
+    <form class="stack stack--sm" data-action="add-teacher">
+      <label class="field"><span class="field__label">Add a teacher</span>
+        <span class="tt-addteacher"><input class="input" type="email" name="email" required placeholder="Their PurePastPapers email" value="${c.__draftEmail || ''}" />
+        <button class="btn btn--primary">Send invite</button></span></label>
+      <p class="small muted">They need a teacher account. The invite appears in their Teacher terminal and they choose to accept it.</p>
+    </form>`)}</div>`;
+}
+
+// Invitations to teach someone else's class, shown at the top of the Teacher terminal.
+export function teacherInvitesCard(invites, subjects = []) {
+  if (!invites?.length) return '';
+  return html`<section class="card ruled stack tt-invites"><i class="tape tape--l" aria-hidden="true"></i>
+    <h2 class="card__title">${invites.length === 1 ? 'You have been invited to a class' : `You have been invited to ${invites.length} classes`}</h2>
+    ${invites.map(i => html`<div class="setting">
+      <div><p><strong>${i.invited_by}</strong> invited you to teach <strong>${i.class_name}</strong></p>
+        <p class="small muted">${i.subject_label || subjectLabel(subjects.find(s => s.subject_id === i.subject_id))} · ${i.pupils} pupils · ${i.homework} homework set. You will see every pupil and can set and mark homework.</p></div>
+      <span class="row"><button type="button" class="btn btn--primary btn--sm" data-accept-invite="${i.class_id}">Accept</button>
+      <button type="button" class="btn btn--sm btn--ghost" data-decline-invite="${i.class_id}">Decline</button></span></div>`)}
   </section>`;
 }
 
@@ -117,6 +161,7 @@ export function classSettings(c, subject, subjects, homeworkCount) {
       <div class="row"><button type="button" class="btn btn--sm" data-copy="${invitation}">Copy join link</button>
       <button type="button" class="btn btn--sm btn--ghost" data-new-code>Make a new code</button></div>
       <p class="small muted">A new code stops the old code and link working. Pupils already in the class stay in it.</p>`)}
+    ${classTeachers(c)}
   </div><div class="account-col">
     ${card('Marking and homework', html`
       ${toggle('ai_enabled', 'Allow AI marking', 'Lets you choose "AI marked" when you set homework. You check every AI mark.', c.ai_enabled)}
@@ -128,8 +173,10 @@ export function classSettings(c, subject, subjects, homeworkCount) {
     ${card('Archive or delete', html`
       <div class="setting"><div><p>Archive class</p><p class="small muted">Hides it from your list and stops new homework. Pupils keep their past homework and marks. You can bring it back.</p></div>
         <button type="button" class="btn btn--sm" data-archive>Archive</button></div>
-      <div class="setting"><div><p>Delete class</p><p class="small muted">Removes every pupil, all homework and all marks for this class. This cannot be undone.</p></div>
-        <button type="button" class="btn btn--sm btn--danger" data-delete-class>Delete</button></div>`)}
+      ${c.my_role && c.my_role !== 'owner' ? html`<div class="setting"><div><p>Leave this class</p><p class="small muted">You stop teaching it. The pupils, homework and marks stay with the other teachers. Only the class owner, ${(c.teachers || []).find(t => t.role === 'owner')?.display_name || 'who made it'}, can delete the class.</p></div>
+        <button type="button" class="btn btn--sm" data-leave-teaching>Leave</button></div>`
+      : html`<div class="setting"><div><p>Delete class</p><p class="small muted">Removes every pupil, all homework and all marks for this class${(c.teachers || []).length > 1 ? ', for every teacher' : ''}. This cannot be undone.</p></div>
+        <button type="button" class="btn btn--sm btn--danger" data-delete-class>Delete</button></div>`}`)}
     ${card('Extra time', c.members.length ? html`<p class="small muted">For pupils with exam access arrangements. It lengthens the clock on every timed homework you set this class.</p>
       ${c.members.map(m => html`<div class="row row--between"><strong>${m.display_name}</strong>${extraTimeSelect(m)}</div>`)}` : html`<p>Pupils appear here after they join with your code.</p>`)}
   </div></div>`;
@@ -137,10 +184,10 @@ export function classSettings(c, subject, subjects, homeworkCount) {
 
 function pupilClasses(classes, subjects) {
   return html`<div class="stack">
-    ${classes.map(c => card(c.name, html`<p class="small muted">${c.teacher_name ? html`${c.teacher_name} · ` : ''}${subjects.get(c.id)?.subject || ''}</p>
+    ${classes.map(c => card(c.name, html`<p class="small muted">${c.teachers?.length ? `${c.teachers.length > 1 ? 'Teachers' : 'Teacher'}: ${c.teachers.join(c.teachers.length > 2 ? ', ' : ' and ')} · ` : c.teacher_name ? `${c.teacher_name} · ` : ''}${subjects.get(c.id)?.subject || ''}</p>
       <label class="join-share">
         <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
-        <span><b>Share my ${subjects.get(c.id)?.subject || ''} Data Hub with my teacher</b><span class="small muted">You can turn this off at any time.</span></span>
+        <span><b>Share my ${subjects.get(c.id)?.subject || ''} Data Hub with my ${c.teachers?.length > 1 ? 'teachers' : 'teacher'}</b><span class="small muted">You can turn this off at any time.</span></span>
       </label>
       <details class="join-details"><summary>What your teacher can see</summary>${teacherCanSee({ subject: subjects.get(c.id), sharing: c.sharing, compact: true })}</details>
       <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>`))}
@@ -151,14 +198,17 @@ export async function mount(element, context) {
   const { classId } = context.params;
   const pupil = context.path === '/classes';
   const settings = Boolean(classId) && context.path.endsWith('/settings');
-  const detail = classId ? await api.teacherClass({ class_id: classId }) : null;
+  // Who teaches each class (shared classes). Older api.js or a missing RPC just means one teacher.
+  const teacherInfo = typeof api.classTeachers === 'function' ? api.classTeachers().then(rows => new Map(rows.map(r => [r.class_id, r])), () => new Map()) : Promise.resolve(new Map());
+  const withTeachers = async c => c && Object.assign(c, (await teacherInfo).get(c.id) || {});
+  const detail = classId ? await withTeachers(await api.teacherClass({ class_id: classId })) : null;
   const subjects = pupil ? [] : await getSubjects();
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
   const title = settings ? 'Classroom settings' : detail?.name || (pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
   let content;
   if (pupil) {
-    const classes = await api.myClasses();
+    const classes = await Promise.all((await api.myClasses()).map(withTeachers));
     const subjectsById = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
     content = pupilClasses(classes, subjectsById);
   }
@@ -170,7 +220,10 @@ export async function mount(element, context) {
     const extra = new Map((overview || []).map(o => [o.homework_id, o]));
     hw.homework = hw.homework.map(h => ({ ...h, visible_at: extra.get(h.homework_id)?.visible_at ?? h.visible_at, extensions: extra.get(h.homework_id)?.extensions ?? h.extensions }));
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
-  } else content = await teacherHome(await api.teacherClasses(), subjects);
+  } else {
+    const [classes, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
+    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(classes, subjects)}`;
+  }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
   const sub = settings ? detail.name : '';
@@ -215,6 +268,8 @@ export async function mount(element, context) {
         await api.teacherUpdateClass(classId, { p_name: values.get('name'), p_subject_id: values.get('subject') || null });
         toast('Saved');
       });
+    } else if (form.dataset.action === 'add-teacher') {
+      act(submit, async () => { await api.teacherAddTeacher(classId, values.get('email').trim()); toast('Invite sent'); });
     }
   });
   element.addEventListener('change', event => {
@@ -262,6 +317,19 @@ export async function mount(element, context) {
       await api.leaveClass(leave);
       if (element.isConnected) context.navigate('/join');
     }, { refresh:false });
+    const name = el.dataset.name;
+    if (el.dataset.acceptInvite) act(el, async () => { await api.teacherAnswerInvite(el.dataset.acceptInvite, true); context.navigate(classUrl(el.dataset.acceptInvite).slice(1)); }, { refresh:false });
+    if (el.dataset.declineInvite) act(el, () => api.teacherAnswerInvite(el.dataset.declineInvite, false));
+    if (el.dataset.cancelInvite) act(el, () => api.teacherCancelInvite(classId, el.dataset.cancelInvite));
+    if (el.dataset.removeTeacher) confirmDialog({ title: `Remove ${name} from this class?`, confirmLabel: 'Remove',
+      message: `${name} will no longer see the class. Homework they set and marks they gave stay in the class.` })
+      .then(ok => ok && act(el, () => api.teacherRemoveTeacher(classId, el.dataset.removeTeacher)));
+    if (el.dataset.makeOwner) confirmDialog({ title: `Make ${name} the class owner?`, confirmLabel: 'Make owner',
+      message: `${name} will be able to remove teachers and delete the class. You stay in the class as a teacher.` })
+      .then(ok => ok && act(el, () => api.teacherMakeOwner(classId, el.dataset.makeOwner)));
+    if (el.hasAttribute('data-leave-teaching')) confirmDialog({ title: 'Leave this class?', confirmLabel: 'Leave class',
+      message: 'You stop teaching it. Pupils, homework and marks stay with the other teachers. The owner can invite you back.' })
+      .then(ok => ok && act(el, async () => { await api.teacherStopTeaching(classId); context.navigate('/teacher'); }, { refresh:false }));
     if (el.hasAttribute('data-new-class')) {
       const form = element.querySelector('#tb-new-class');
       form.hidden = !form.hidden;
