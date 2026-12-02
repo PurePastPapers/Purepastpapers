@@ -76,7 +76,7 @@ const ROUTES = [
   { path: '/account', load: () => import('./ui/views/account.js?v=ai-marking-pilot-1'), auth: true },
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
-  { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-1'), auth: true, staff: true },
+  { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },
   { path: '/teacher/class/:classId/pupil/:studentId', load: () => import('./ui/views/teacher-pupil.js?v=pupil-progress-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
