@@ -39,7 +39,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { banner, difficultyBadge, emptyState, openModal, pageHead, soonBadge, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
-import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-rework-1';
+import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-rework-2';
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';

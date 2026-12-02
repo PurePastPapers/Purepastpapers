@@ -10,7 +10,7 @@ import { officialResourceUrl } from '../../engine/question-resources.js';
 import { personalisedCandidates } from '../../engine/homework-personalised.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { pageHead, toast } from '../ui.js';
-import { homeworkDetails, wireHomeworkDetails, readHomeworkDetails, createFixedHomework, classUrl, homeworkSnapshot } from '../homework-setup.js?v=homework-rework-1';
+import { homeworkDetails, wireHomeworkDetails, readHomeworkDetails, createFixedHomework, classUrl, homeworkSnapshot } from '../homework-setup.js?v=homework-rework-2';
 
 const TYPES = [
   ['paper', 'Past paper', 'A real past paper, question for question. Everyone gets the same paper.', 'Choose it here'],
@@ -65,7 +65,7 @@ export async function mountSetHomework(element, context) {
     return html`<section class="stack"><h2 class="hw-step"><span>2</span> Choose the paper</h2><div class="card stack">
         <label class="field"><span class="field__label">Paper</span><select class="select" data-paper><option value="">Choose a paper</option>${papers().map(p => html`<option value="${p.paper_id}">${p.title || p.paper_code || p.paper_id}</option>`)}</select></label>
         <div data-paper-info><p class="small muted">Incomplete papers cannot be set. You choose any optional sections after picking the paper.</p></div></div></section>
-      <section class="stack"><h2 class="hw-step"><span>3</span> Who and when</h2><form class="card stack" data-set="paper">${homeworkDetails({ klass })}
+      <section class="stack"><h2 class="hw-step"><span>3</span> Who and when</h2><form class="card stack" data-set="paper">${homeworkDetails({ klass, timeLimit: true, limitMinutes: 60 })}
         <div class="row"><button type="submit" class="btn btn--primary btn--lg">Set homework</button><p role="status" class="small" data-status></p></div></form></section>`;
   }
   function personalStep() {
@@ -124,6 +124,8 @@ export async function mountSetHomework(element, context) {
         })}</fieldset>`)}` : html`<p class="small muted">Choose a paper.</p>`);
       const minutes = element.querySelector('[name="hw-minutes"]');
       if (minutes && paper?.duration_minutes) minutes.value = paper.duration_minutes;
+      const limit = element.querySelector('[name="hw-limit"]');
+      if (limit && paper?.duration_minutes) { limit.value = paper.duration_minutes; limit.dispatchEvent(new Event('input', { bubbles: true })); }
     }),
     on(element, 'submit', '[data-set]', async (event, form) => {
       event.preventDefault();

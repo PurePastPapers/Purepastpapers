@@ -1065,7 +1065,19 @@ async function terminalRpc(name, params = {}) {
 export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
 export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
-export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
+/** The class, with each member's extra time (0 if the extra-time functions are not deployed yet). */
+export async function teacherClass({ class_id }) {
+  const [klass, extra] = await Promise.all([
+    terminalRpc('teacher_class', { p_class_id: class_id }),
+    terminalRpc('teacher_class_extra_time', { p_class_id: class_id }).catch(() => ({})),
+  ]);
+  for (const member of klass?.members || []) member.extra_time_pct = Number(extra?.[member.student_id]) || 0;
+  return klass;
+}
+export const teacherSetExtraTime = (classId, student, pct) => terminalRpc('teacher_set_extra_time', { p_class_id: classId, p_student_id: student, p_pct: pct });
+export const teacherSetHomeworkTimeLimit = (homeworkId, minutes) => terminalRpc('teacher_set_homework_time_limit', { p_homework_id: homeworkId, p_minutes: minutes });
+/** Time limit and extra time for one homework; null when it has none or the functions are not deployed. */
+export const homeworkTiming = homeworkId => terminalRpc('homework_timing', { p_homework_id: homeworkId }).catch(() => null);
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
 export const setClassSharing = (id, enabled) => terminalRpc('teacher_set_sharing', { p_class_id: id, p_enabled: enabled });

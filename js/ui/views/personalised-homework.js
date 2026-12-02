@@ -1,7 +1,7 @@
 // Personalised homework uses a teacher-frozen eligible pool and the pupil's own progress.
 // Teachers set it from the one Set homework page (set-homework.js).
 import * as api from '../../data/api.js';
-import { mountHomeworkSession, mountHomeworkResults } from './homework.js?v=homework-rework-1';
+import { mountHomeworkSession, mountHomeworkResults } from './homework.js?v=homework-rework-2';
 
 const list = value => Array.isArray(value) ? value : [];
 
