@@ -81,7 +81,7 @@
 .hw-limit__minutes input { width: 84px; }
 .hw-limit__note { margin-top: 8px; padding: 8px 12px; border: 1.5px dashed var(--ink); border-radius: 6px; background: #f6efd6; }
 :root[data-theme='dark'] .hw-limit__note { background: transparent; }
-.tt-extra { margin-left: auto; gap: 6px; }
+.tt-extra { margin-left: auto; display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 6px; }
 .tt-extra select { min-width: 88px; }
 .tt-extra.is-set select { background: #f6e3a1; font-weight: 700; }
 :root[data-theme='dark'] .tt-extra.is-set select { background: #6b5a2a; color: inherit; }
