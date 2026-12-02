@@ -2836,3 +2836,30 @@ input[type='checkbox']:not([role='switch']):disabled {
 }
 .tt-choice { width: auto; min-width: 190px; flex: none; }
 @media (max-width: 640px) { .setting:has(.tt-choice) { flex-wrap: wrap; } .tt-choice { width: 100%; } }
+
+/* ── Mark one question across the class (#/teacher/mark/…) ── */
+.mbq__steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.mbq__step { display: grid; gap: 2px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); text-decoration: none; color: inherit; min-width: 84px; }
+.mbq__step span { font-size: .8rem; color: var(--ink-2); }
+.mbq__step.is-on { background: var(--ink); color: var(--surface); }
+.mbq__step.is-on span { color: inherit; opacity: .85; }
+.mbq__step.is-done:not(.is-on) { background: color-mix(in srgb, #4f9a6a 18%, var(--surface)); }
+.mbq__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.mbq__blind { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.mbq__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mbq__question { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; min-width: 0; }
+.mbq__scheme > summary { font-weight: 700; cursor: pointer; margin: 10px 0 6px; }
+.mbq__answer, .mbq__done { min-width: 0; overflow-wrap: anywhere; }
+.mbq__who { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.mbq__who h2 { margin: 0; font-size: 1.25rem; }
+.mbq__typed { white-space: pre-wrap; margin: 0; padding: 12px 14px; border-left: 4px solid var(--line-strong); background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.mbq__done { display: flex; align-items: center; gap: 14px; padding-block: 10px; }
+.mbq__done > span:first-child { flex: 1; }
+.mbq__score { font-weight: 700; font-size: 1.1rem; }
+.mbq__nav { justify-content: space-between; }
+.results-actions { gap: 10px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .mbq__grid { grid-template-columns: 1fr; }
+  .mbq__question { position: static; max-height: none; }
+  .mbq__scheme:not([open]) { margin-bottom: 0; }
+}
