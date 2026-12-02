@@ -31,7 +31,7 @@ do $$ begin
  assert public.teacher_my_classes()='[]';
  assert not has_schema_privilege(current_user,'ppp_teacher_private','usage');
  assert not has_table_privilege(current_user,(select c.oid from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='ppp_teacher_private' and c.relname='members'),'select');
- begin perform public.teacher_create_class('No'); raise exception 'nonstaff created class'; exception when sqlstate 'PT403' then null; end;
+ begin perform public.teacher_create_class('No', 'GCSE_MATHS'); raise exception 'nonstaff created class'; exception when sqlstate 'PT403' then null; end;
  begin perform public.teacher_join_class('INVALID'); raise exception 'invalid code accepted'; exception when sqlstate 'PT404' then null; end;
  begin perform public.teacher_class('20000000-0000-4000-8000-000000000001'); raise exception 'outsider read class'; exception when sqlstate 'PT404' then null; end;
 end $$;
@@ -64,7 +64,7 @@ do $$ declare g uuid; s jsonb; begin
  assert not (public.teacher_class('20000000-0000-4000-8000-000000000001') ? 'groups');
  perform public.teacher_set_ai('20000000-0000-4000-8000-000000000001',true);
  assert (public.teacher_class('20000000-0000-4000-8000-000000000001')->>'ai_enabled')::boolean;
- s := public.teacher_create_class('Created');
+ s := public.teacher_create_class('Created', 'GCSE_MATHS');
  assert s->>'join_code' ~ '^[A-F0-9]{10}$' and not (s->>'ai_enabled')::boolean;
 end $$;
 select pg_temp.claim('10000000-0000-4000-8000-000000000003');

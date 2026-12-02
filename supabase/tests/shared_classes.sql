@@ -28,7 +28,7 @@ do $$ declare t jsonb; begin
  t := public.class_teachers();
  assert jsonb_array_length(t) = 1 and t->0->>'my_role' = 'owner';
  assert t->0->'teachers'->0->>'display_name' = 'Ms Hart';
- assert (public.teacher_create_class('Second')->>'id') is not null;
+ assert (public.teacher_create_class('Second', 'GCSE_MATHS')->>'id') is not null;
  assert jsonb_array_length(public.class_teachers()) = 2;
 end $$;
 

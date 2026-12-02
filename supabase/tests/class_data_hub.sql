@@ -25,7 +25,7 @@ insert into public.user_progress(user_id,progress) values
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000501',true);
 select set_config('test.hw',public.teacher_create_homework('00000000-0000-4000-8000-000000000511','Hub','test',now()+interval '1 day',
- '{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2,"specPoints":[{"id":"A1","label":"A1 Algebra"}]},{"id":"q2","maxMarks":1,"specPoints":[{"id":"B1","label":"B1 Geometry"}]}]}],"choices":[]}'::jsonb,'class',null)::text,true);
+ '{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2,"specPoints":[{"id":"A1","label":"A1 Algebra"}]},{"id":"q2","maxMarks":1,"specPoints":[{"id":"B1","label":"B1 Geometry"}]}]}],"choices":[]}'::jsonb,true,null,'self','each')::text,true);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000503',true);
 select public.student_start_homework(current_setting('test.hw')::uuid);
 select public.student_reveal_homework_answer(current_setting('test.hw')::uuid,'q1','ann algebra answer',null);
