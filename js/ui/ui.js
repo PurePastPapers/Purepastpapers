@@ -133,6 +133,13 @@ export const fmtPercent = (percentage) => (percentage == null || Number.isNaN(pe
 /** "A-Level Mathematics", "GCSE Geography", "Level 3 Sport" */
 export const subjectName = (subject) => `${subject.level} ${subject.subject}`;
 
+/** Add board and code when a subject switcher contains multiple specifications for the same subject. */
+export function subjectChoiceLabel(subject, choices, name = `${subject.level === 'GCSE' ? 'GCSE ' : ''}${subject.subject}`) {
+  const shared = choices.some(other => other.subject_id !== subject.subject_id &&
+    other.level === subject.level && other.subject === subject.subject);
+  return shared ? `${name} · ${subject.board} ${subject.spec_code}` : name;
+}
+
 export function difficultyBadge(id) {
   const difficulty = DIFFICULTY_BY_ID[id];
   if (!difficulty) return '';

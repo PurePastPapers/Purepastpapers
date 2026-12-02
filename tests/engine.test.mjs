@@ -266,7 +266,7 @@ test('seed markup produces the expected HTML', () => {
 
 test('shipped data: every question is well formed and only references known spec points', async () => {
   const subjects = await json('subjects.json');
-  assert.equal(subjects.length, 40);
+  assert.equal(new Set(subjects.map(subject => subject.subject_id)).size, subjects.length);
   const index = createSpecIndex();
   for (const subject of subjects) index.add(await json(`specs/${subject.subject_id}.json`));
 

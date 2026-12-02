@@ -66,6 +66,14 @@ const STEM_MARKING_CODES = new Set([
   '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
 ]);
 
+// These board-specific packs contain A-level units only.
+const A_LEVEL_STEM_SUBJECTS = new Map([
+  ['7357', 'AQA_ALEVEL_MATH_7357'], ['7402', 'AQA_ALEVEL_BIO_7402'],
+  ['7405', 'AQA_ALEVEL_CHEM_7405'], ['7408', 'AQA_ALEVEL_PHYS_7408'],
+  ['7517', 'AQA_ALEVEL_CS_7517'], ['H420', 'OCR_ALEVEL_BIO_H420'],
+  ['H556', 'OCR_ALEVEL_PHYS_H556'], ['H645', 'OCR_ALEVEL_FMATH_H645'],
+]);
+
 const HUMANITIES_MARKING_CODES = new Set([
   '9HI0', '7182', '7181', '7192', '7191', '7152',
   '7037', '7036',
@@ -83,9 +91,12 @@ export function aiMarkingAnswerLimit(question) {
 export function aiMarkingCandidate(question) {
   const advanced = (question.level === 'AS' || question.level === 'A-Level')
     && (STEM_MARKING_CODES.has(question.qualification_code) || HUMANITIES_MARKING_CODES.has(question.qualification_code));
-  return (advanced || appliedBusiness(question))
+  const boardSubject = A_LEVEL_STEM_SUBJECTS.get(question.qualification_code);
+  const boardSpecific = boardSubject && question.level === 'A-Level' && question.subject_id === boardSubject;
+  return Boolean(advanced || boardSpecific || appliedBusiness(question))
     && question.source_type === 'real_past_paper'
     && question.provenance?.review_status === 'model_reviewed'
+    && question.response_type !== 'external_execution_evidence' && question.response_type !== 'automatic_credit'
     && !question.context?.required_stimulus_unavailable
     && Boolean(question.content?.question_image_url && question.content?.mark_scheme_image_url);
 }

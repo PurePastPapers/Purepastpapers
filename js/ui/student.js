@@ -18,7 +18,7 @@ import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from 
 import { icon } from './icons.js';
 import { patternMark } from './patterns.js';
 import { SUBJECT_SWATCHES, scStyle, setSubjectColour, subjectColour, subjectSwatchId, targetGrade } from './subject-colours.js';
-import { fmtPercent, groupDot } from './ui.js';
+import { fmtPercent, groupDot, subjectChoiceLabel } from './ui.js';
 import { links, routeOf } from '../core/links.js';
 
 /**
@@ -334,11 +334,12 @@ export function wireColourPicker(element, onChange = null) {
 
 /** Row of subject pills used to switch subject on the papers, practice and hub pages. */
 export function subjectPills(bundles, activeId, hrefFor) {
+  const choices = bundles.map(bundle => bundle.subject);
   return html`<nav class="chips subject-pills" aria-label="Subject">
     ${bundles.map(
       (bundle) =>
         html`<a class="chip ${bundle.subject.subject_id === activeId ? 'is-on' : ''}" href="${hrefFor(bundle.subject.subject_id)}" aria-current="${bundle.subject.subject_id === activeId ? 'true' : 'false'}">
-          ${groupDot(bundle.subject)}${bundle.subject.level === 'GCSE' ? 'GCSE ' : ''}${bundle.subject.subject}
+          ${groupDot(bundle.subject)}${subjectChoiceLabel(bundle.subject, choices)}
         </a>`,
     )}
     <a class="chip" href="${links.subjects()}">${icon('plus', { size: 15 })} Subjects</a>

@@ -9,6 +9,14 @@ const banks = [
   ['EDX', 'physics', 'EDX_ALEVEL_PHYS_9PH0', '9PH0', '8PH0'],
   ['OCR', 'chem', 'OCR_ALEVEL_CHEM_H432', 'H432', 'H032'],
   ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
+  ['AQA', 'aqamaths', 'AQA_ALEVEL_MATH_7357', '7357'],
+  ['AQA', 'aqabiology', 'AQA_ALEVEL_BIO_7402', '7402'],
+  ['AQA', 'aqachem', 'AQA_ALEVEL_CHEM_7405', '7405'],
+  ['AQA', 'aqaphysics', 'AQA_ALEVEL_PHYS_7408', '7408'],
+  ['AQA', 'aqacs', 'AQA_ALEVEL_CS_7517', '7517'],
+  ['OCR', 'ocrbiology', 'OCR_ALEVEL_BIO_H420', 'H420'],
+  ['OCR', 'ocrphysics', 'OCR_ALEVEL_PHYS_H556', 'H556'],
+  ['OCR', 'ocrfmaths', 'OCR_ALEVEL_FMATH_H645', 'H645'],
 ] as const;
 
 const humanitiesBanks = [
@@ -42,6 +50,7 @@ type Question = {
   level: string;
   qualification_code: string;
   source_type: string;
+  response_type?: string;
   marks: number;
   question_number: string;
   part_label?: string;
@@ -92,6 +101,7 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const q = pack?.questions?.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
+      q.response_type === 'external_execution_evidence' || q.response_type === 'automatic_credit' ||
       q.context?.required_stimulus_unavailable ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;

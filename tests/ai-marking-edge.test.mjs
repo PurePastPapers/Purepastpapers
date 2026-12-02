@@ -32,8 +32,8 @@ function mockedEdge(options = {}) {
   const cache = new Map();
   const pending = new Set();
   const providerResponses = [...(options.providerResponses || [])];
+  let assetFailures = options.assetFailures || 0;
   const access = options.access ?? true;
-  let assetFailures = options.assetFailures ?? 0;
   const handler = createMarkingHandler(name => Object.hasOwn(options.config ?? {}, name) ? options.config[name] : config[name], async (url, request) => {
     const parsed = new URL(url);
     const endpoint = parsed.pathname.split('/').at(-1);
@@ -46,7 +46,15 @@ function mockedEdge(options = {}) {
         assetFailures--;
         return new Response(null, { status: 503 });
       }
-      try { return new Response(await readFile(new URL('..' + parsed.pathname, import.meta.url))); }
+      try {
+        const bytes = await readFile(new URL('..' + parsed.pathname, import.meta.url));
+        if (options.omitAsset && parsed.pathname.includes('-assets/')) {
+          const bundle = JSON.parse(bytes);
+          delete bundle.assets[options.omitAsset];
+          return Response.json(bundle);
+        }
+        return new Response(bytes);
+      }
       catch { return new Response(null, { status: 404 }); }
     }
     if (endpoint === 'user') {
@@ -246,6 +254,7 @@ test('official A-level scope includes June 2023 Statistics Q2(d) and loads the s
   assert.deepEqual(new Set(catalogue.qualifications), new Set([
     '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
     '9HI0', '7182', '7181', '7192', '7191', '7152', '7037', '7036', 'Cambridge Technical',
+    '7357', '7402', '7405', '7408', '7517', 'H420', 'H556', 'H645',
   ]));
   const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
   assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
@@ -410,6 +419,36 @@ test('a temporary official image outage is a retryable failure with no cached ve
   assert.equal(completion.body.p_outcome, 'failed');
   assert.equal(completion.body.p_payload, null);
   assert.equal((await edge.send(input)).marks, 2);
+});
+
+test('school marking sends the selected AQA and OCR Maths part and its exact published scheme image', async () => {
+  for (const [slug, paperId, unitId, number, maxMarks] of [
+    ['aqamaths', 'AQA_7357_2023_JUNE_01', 'Q05_U02', 5, 1],
+    ['ocrfmaths', 'OCR_H645_2019_JUNE_Y434', 'Q01_U02', 1, 2],
+  ]) {
+    const edge = mockedEdge({
+      official: { label: `Question ${number}, part (b)`, maxMarks },
+      providerResponses: [mark(...Array.from({ length: maxMarks }, (_, i) => point(String(i + 1), 0)))],
+    });
+    const questionId = paperId + '_' + unitId;
+    const request = { ...snapshot, action: 'score', questionId, answerText: 'Synthetic unanswered computation' };
+    assert.equal((await edge.send({ ...request, partId: '(a)' })).status, 'unavailable');
+    const result = await edge.send({ ...request, partId: '(b)' });
+    assert.equal(result.status, 'marked');
+    assert.equal(result.maxMarks, maxMarks);
+    const [{ body }] = edge.calls.filter(call => call.endpoint === 'responses');
+    const content = body.input[0].content;
+    const scheme = content.findIndex(item => item.text === 'Official marking scheme');
+    const selected = content.findIndex(item => item.text === 'Selected question crop (only this unit is scored)');
+    const bundle = JSON.parse(await readFile(new URL(`../data/${slug}-assets/${paperId}.json`, import.meta.url)));
+    assert.equal(content[scheme + 1].image_url, 'data:image/webp;base64,' + bundle.assets[unitId + '_scheme.webp'].base64);
+    assert.equal(content[selected + 1].image_url, 'data:image/webp;base64,' + bundle.assets[unitId + '.webp'].base64);
+    const sibling = bundle.assets[unitId.replace('U02', 'U01') + '_scheme.webp'];
+    assert.ok(content.every(item => item.image_url !== 'data:image/webp;base64,' + sibling.base64));
+    const absent = mockedEdge({ official: { label: 'unused', maxMarks }, omitAsset: unitId + '_scheme.webp' });
+    assert.equal(Object.hasOwn(await absent.send({ ...request, partId: '(b)' }), 'marks'), false);
+    assert.ok(absent.calls.every(call => call.endpoint !== 'responses'));
+  }
 });
 
 test('questions with a missing required stimulus are ineligible for AI marking', async () => {

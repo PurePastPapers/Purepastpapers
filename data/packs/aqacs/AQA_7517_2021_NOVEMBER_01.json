@@ -1,0 +1,3352 @@
+{
+  "pack_id": "aqa_7517_2021_november_01",
+  "papers": [
+    {
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "paper_type": "real_past_paper",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "year": 2021,
+      "series": "November",
+      "paper_code": "01",
+      "title": "November 2021 · Paper 1",
+      "total_marks": 100,
+      "duration_minutes": 150,
+      "full_paper_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+      "full_mark_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+      "official_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+      "assessment_resources": [
+        {
+          "kind": "preliminary_material",
+          "label": "Official preliminary material (PDF)",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+          "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+        },
+        {
+          "kind": "supplementary_archive",
+          "label": "Official skeleton programs and supplementary files (ZIP)",
+          "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+          "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+        }
+      ],
+      "choice_note": "Use one of the paper’s programming languages. Run the programming tasks in a local environment and use the official mark scheme to assess the required screenshots.",
+      "programming_materials": {
+        "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+        "sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97",
+        "languages": {
+          "C#": [
+            "Paper1_ALvl_2021_CS_pub_0_0.cs"
+          ],
+          "Java": [
+            "Paper1_ALvl_2021_JAVA_pub_0_0.java"
+          ],
+          "Pascal/Delphi": [
+            "Paper1_ALvl_2021_PAS_pub_0_0.pas"
+          ],
+          "Python 3": [
+            "Paper1_ALvl_2021_Python3_pub_0_0.py"
+          ],
+          "VB.NET": [
+            "Paper1_ALvl_2021_VB_pub_0_0.vb"
+          ]
+        },
+        "data_files": [
+          "game1.txt"
+        ]
+      },
+      "question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q01_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U03",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U04",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U05",
+        "AQA_7517_2021_NOVEMBER_01_Q02_U06",
+        "AQA_7517_2021_NOVEMBER_01_Q03_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q04_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q05_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q05_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q06_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q06_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q07_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q07_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q08_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q08_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q08_U03",
+        "AQA_7517_2021_NOVEMBER_01_Q09_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q09_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q09_U03",
+        "AQA_7517_2021_NOVEMBER_01_Q10_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q10_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q11_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q12_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q12_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q13_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q13_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q14_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q14_U02",
+        "AQA_7517_2021_NOVEMBER_01_Q15_U01",
+        "AQA_7517_2021_NOVEMBER_01_Q15_U02"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q01_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q01",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "1",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.3.5.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "preview_text": "Complete the table after three passes of bubble sort.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "01",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q01_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q01_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.078529,
+              0.211238,
+              0.902036,
+              0.582773
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.5406452
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "01"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Complete the table after three passes of bubble sort.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.2.5.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Define a binary tree.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.078529,
+              0.650662,
+              0.902036,
+              0.697155
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.2158162
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "02.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Define a binary tree.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.1",
+      "scheme_part": "02.1",
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.3.2.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.5.1"
+      ],
+      "preview_text": "Give the in-order traversal of the pictured binary tree.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.078529,
+              0.717153,
+              0.902036,
+              0.81346
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0713902,
+              0.2149848,
+              0.9490694,
+              0.3680397
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.4038389
+            ]
+          }
+        ],
+        "original_parts": [
+          "02.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Give the in-order traversal of the pictured binary tree.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.2",
+      "scheme_part": "02.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U02_context.webp"
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 7,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.2.3.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.1.2",
+        "AQA_CS_4.3.2.1"
+      ],
+      "preview_text": "Trace the supplied tree traversal with the given arrays and stack.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.078529,
+              0.448196,
+              0.902036,
+              0.908542
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.7541572
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0705503,
+              0.4299696,
+              0.915474,
+              0.6330768
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.0705503,
+              0.0724534,
+              0.915474,
+              0.4489738
+            ]
+          }
+        ],
+        "original_parts": [
+          "02.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Trace the supplied tree traversal with the given arrays and stack.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.3",
+      "scheme_part": "02.3",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U03_context.webp"
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U04",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.1.16"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Define a recursive subroutine.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.4",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U04.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U04_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.078529,
+              0.422184,
+              0.902036,
+              0.517351
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.1995677
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0705503,
+              0.0724534,
+              0.915474,
+              0.4204675
+            ]
+          }
+        ],
+        "original_parts": [
+          "02.4"
+        ],
+        "original_tariff_indices": [
+          3
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Define a recursive subroutine.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.4",
+      "scheme_part": "02.4",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U04_context.webp"
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U05",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.1.16"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explain the base case of a recursive subroutine.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.5",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U05.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U05_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.078529,
+              0.537421,
+              0.902036,
+              0.58149
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.1987362,
+              0.9490694,
+              0.2674126
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "02.5"
+        ],
+        "original_tariff_indices": [
+          4
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain the base case of a recursive subroutine.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.5",
+      "scheme_part": "02.5",
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q02_U06",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "2",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.1.15"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.16"
+      ],
+      "preview_text": "Name two items kept in a stack frame.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "02.6",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U06.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q02_U06_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.078529,
+              0.60156,
+              0.902036,
+              0.694375
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.2665812,
+              0.9490694,
+              0.3962609
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "02.6"
+        ],
+        "original_tariff_indices": [
+          5
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Name two items kept in a stack frame.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "02.6",
+      "scheme_part": "02.6",
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q03_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q03",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "3",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.9"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.2.2"
+      ],
+      "preview_text": "Explain procedural decomposition.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "03",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q03_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q03_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.078529,
+              0.075619,
+              0.902036,
+              0.119261
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.3954295,
+              0.9490694,
+              0.5879656
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "03"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain procedural decomposition.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q04_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q04",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "4",
+      "marks": 5,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.2.6.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.1.3"
+      ],
+      "preview_text": "Describe how to insert a record into a hash table.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "04",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q04_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q04_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.078529,
+              0.13933,
+              0.902036,
+              0.185396
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.5871342,
+              0.9490694,
+              0.7608562
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "04"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe how to insert a record into a hash table.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q05_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "5",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.3.3.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Give two advantages of reverse Polish notation over infix.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q05_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q05_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.078529,
+              0.204966,
+              0.902036,
+              0.263717
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.3848584
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "05.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Give two advantages of reverse Polish notation over infix.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.1",
+      "scheme_part": "05.1",
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q05_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "5",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.3.3.1",
+        "AQA_CS_4.2.3.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "preview_text": "Describe how to evaluate a reverse Polish expression using one stack.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q05_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q05_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.078529,
+              0.283715,
+              0.902036,
+              0.327856
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0713902,
+              0.384027,
+              0.9490694,
+              0.7156737
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "05.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe how to evaluate a reverse Polish expression using one stack.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.2",
+      "scheme_part": "05.2",
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q06_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q06",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "6",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Complete the state-transition table for the transitions involving S2.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "06.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.078529,
+              0.47435,
+              0.902036,
+              0.765926
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.3837182
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.467978
+            ]
+          }
+        ],
+        "original_parts": [
+          "06.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Complete the state-transition table for the transitions involving S2.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "06.1",
+      "scheme_part": "06.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U01_context.webp"
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q06_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q06",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "6",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.2.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.2.1",
+        "AQA_CS_4.4.2.4"
+      ],
+      "preview_text": "Write a regular expression for the language accepted by the given state machine.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "06.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.078529,
+              0.770459,
+              0.902036,
+              0.879025
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0713902,
+              0.3828867,
+              0.9490694,
+              0.7089747
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.467978
+            ]
+          }
+        ],
+        "original_parts": [
+          "06.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Write a regular expression for the language accepted by the given state machine.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "06.2",
+      "scheme_part": "06.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q06_U02_context.webp"
+      },
+      "section": "A"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q07_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q07",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "7",
+      "marks": 12,
+      "estimated_minutes": 18,
+      "difficulty": "hard",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.2",
+        "AQA_CS_4.1.1.7",
+        "AQA_CS_4.13.1.3"
+      ],
+      "preview_text": "Write a program to find the nth Harshad number for a given positive input.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "07.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0705503,
+              0.7542284,
+              0.915474,
+              0.8029267
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.9234844
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9119394
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0705503,
+              0.288626,
+              0.915474,
+              0.7031547
+            ]
+          }
+        ],
+        "original_parts": [
+          "07.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Write a program to find the nth Harshad number for a given positive input.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "07.1",
+      "scheme_part": "07.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U01_context.webp",
+        "mark_scheme_resources": [
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=22",
+            "label": "VB.NET example (PDF page 22)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=27",
+            "label": "Python 2 example (PDF page 27)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=31",
+            "label": "Python 3 example (PDF page 31)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=35",
+            "label": "C# example (PDF page 35)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=41",
+            "label": "Pascal/Delphi example (PDF page 41)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=49",
+            "label": "Java example (PDF page 49)"
+          }
+        ]
+      },
+      "section": "B",
+      "response_type": "source_code"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q07_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q07",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "7",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.13.1.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.3"
+      ],
+      "preview_text": "Test the Harshad-number program using 600 and capture the result.",
+      "include_in_custom_pool": false,
+      "scheme_scope": "part",
+      "scheme_question_number": "07.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U02_scheme.webp",
+        "question_html": "<p>Run the specified test in your local programming environment. Keep the screen capture and self-mark it using the official scheme.</p>"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.078529,
+              0.805878,
+              0.902036,
+              0.865484
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.2972016
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0705503,
+              0.288626,
+              0.915474,
+              0.7031547
+            ]
+          }
+        ],
+        "original_parts": [
+          "07.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Test the Harshad-number program using 600 and capture the result.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "07.2",
+      "scheme_part": "07.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q07_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q07_U02_context.webp"
+      },
+      "section": "B",
+      "response_type": "external_execution_evidence"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q08_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q08",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "8",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.1.4"
+      ],
+      "preview_text": "Use tile coordinates to explain how to recognise two tiles on a straight line.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "08.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.078529,
+              0.783644,
+              0.902036,
+              0.907246
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.1841743
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0705503,
+              0.288626,
+              0.915474,
+              0.7435386
+            ]
+          }
+        ],
+        "original_parts": [
+          "08.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Use tile coordinates to explain how to recognise two tiles on a straight line.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "08.1",
+      "scheme_part": "08.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U01_context.webp"
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q08_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q08",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "8",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.1.4"
+      ],
+      "preview_text": "Complete the coordinate-to-index formula used for the hexagonal tiles.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "08.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.075619,
+              0.902036,
+              0.265926
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.1833428,
+              0.9490694,
+              0.2524468
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0705503,
+              0.288626,
+              0.915474,
+              0.7435386
+            ]
+          }
+        ],
+        "original_parts": [
+          "08.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Complete the coordinate-to-index formula used for the hexagonal tiles.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "08.2",
+      "scheme_part": "08.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U02_context.webp"
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q08_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q08",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "8",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.7"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.4",
+        "AQA_CS_4.1.1.10"
+      ],
+      "preview_text": "Describe changes to validate a move command that uses tile coordinates.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "08.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.286209,
+              0.902036,
+              0.361493
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.2516154,
+              0.9490694,
+              0.4250523
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0705503,
+              0.288626,
+              0.915474,
+              0.3492018
+            ]
+          }
+        ],
+        "original_parts": [
+          "08.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe changes to validate a move command that uses tile coordinates.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "08.3",
+      "scheme_part": "08.3",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q08_U03_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q09_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q09",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "9",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.2.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.1.4"
+      ],
+      "preview_text": "Explain why the move-cost attribute in Piece must be accessible to a subclass.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "09.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.415417,
+              0.902036,
+              0.476374
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.4242208,
+              0.9490694,
+              0.5695791
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.381491,
+              0.902036,
+              0.409669
+            ]
+          }
+        ],
+        "original_parts": [
+          "09.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain why the move-cost attribute in Piece must be accessible to a subclass.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "09.1",
+      "scheme_part": "09.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_intro.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q09_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q09",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "9",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.2",
+        "AQA_CS_4.1.2.3"
+      ],
+      "preview_text": "Identify when the game can still ask for commands after both barons are gone.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "09.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.496372,
+              0.902036,
+              0.555122
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.5687476,
+              0.9490694,
+              0.6521047
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.381491,
+              0.902036,
+              0.409669
+            ]
+          }
+        ],
+        "original_parts": [
+          "09.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify when the game can still ask for commands after both barons are gone.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "09.2",
+      "scheme_part": "09.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_intro.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q09_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q09",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "9",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.2.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Define polymorphism in object-oriented programming.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "09.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q09_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.078529,
+              0.57512,
+              0.902036,
+              0.618834
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.6512733,
+              0.9490694,
+              0.8697501
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "09.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Define polymorphism in object-oriented programming.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "09.3",
+      "scheme_part": "09.3",
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q10_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "10",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.1.1.9"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.2.1.3"
+      ],
+      "preview_text": "Give another cause of a runtime error in the loading routine.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078529,
+              0.141896,
+              0.902036,
+              0.202143
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.3644764
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078529,
+              0.07491,
+              0.902036,
+              0.140655
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Give another cause of a runtime error in the loading routine.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.1",
+      "scheme_part": "10.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_intro.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q10_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "10",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.1.1.9"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.10"
+      ],
+      "preview_text": "Identify another subroutine that uses exception handling.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078529,
+              0.222141,
+              0.902036,
+              0.265855
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0713902,
+              0.363645,
+              0.9490694,
+              0.6066372
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078529,
+              0.07491,
+              0.902036,
+              0.140655
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify another subroutine that uses exception handling.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.2",
+      "scheme_part": "10.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q10_intro.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "C"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q11_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "11",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.2.3"
+      ],
+      "preview_text": "Explain the skeleton program’s tile-distance calculation.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "11",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q11_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q11_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.078529,
+              0.285215,
+              0.902036,
+              0.361565
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0713902,
+              0.6058058,
+              0.9490694,
+              0.7349154
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "11"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain the skeleton program’s tile-distance calculation.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "section": "C",
+      "context": {
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q12_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q12",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "12",
+      "marks": 5,
+      "estimated_minutes": 8,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.4",
+        "AQA_CS_4.1.2.3"
+      ],
+      "preview_text": "Modify the game’s routine for destroying pieces and counting victory points.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "12.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0705503,
+              0.7162201,
+              0.915474,
+              0.7791714
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.3039006
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0705503,
+              0.2577442,
+              0.915474,
+              0.4869821
+            ]
+          }
+        ],
+        "original_parts": [
+          "12.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Modify the game’s routine for destroying pieces and counting victory points.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "12.1",
+      "scheme_part": "12.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U01_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ],
+        "mark_scheme_resources": [
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=23",
+            "label": "VB.NET example (PDF page 23)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=27",
+            "label": "Python 2 example (PDF page 27)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=31",
+            "label": "Python 3 example (PDF page 31)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=36",
+            "label": "C# example (PDF page 36)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=42",
+            "label": "Pascal/Delphi example (PDF page 42)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=50",
+            "label": "Java example (PDF page 50)"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "source_code"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q12_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q12",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "12",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.13.1.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.2"
+      ],
+      "preview_text": "Run and capture the prescribed test of the victory-point changes.",
+      "include_in_custom_pool": false,
+      "scheme_scope": "part",
+      "scheme_question_number": "12.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U02_scheme.webp",
+        "question_html": "<p>Run the specified test in your local programming environment. Keep the screen capture and self-mark it using the official scheme.</p>"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.078529,
+              0.783358,
+              0.902036,
+              0.8275
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0713902,
+              0.3030692,
+              0.9490694,
+              0.7524468
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0705503,
+              0.4869821,
+              0.915474,
+              0.6639586
+            ]
+          }
+        ],
+        "original_parts": [
+          "12.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Run and capture the prescribed test of the victory-point changes.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "12.2",
+      "scheme_part": "12.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q12_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q12_U02_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "external_execution_evidence"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q13_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q13",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "13",
+      "marks": 7,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.1.2.3",
+        "AQA_CS_4.4.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.10",
+        "AQA_CS_4.1.1.4"
+      ],
+      "preview_text": "Create the ranger piece subclass and integrate it with AddPiece.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "13.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0705503,
+              0.7601673,
+              0.915474,
+              0.8266819
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.4937524
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.5202395
+            ]
+          }
+        ],
+        "original_parts": [
+          "13.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Create the ranger piece subclass and integrate it with AddPiece.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "13.1",
+      "scheme_part": "13.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U01_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ],
+        "mark_scheme_resources": [
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=24",
+            "label": "VB.NET example (PDF page 24)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=28",
+            "label": "Python 2 example (PDF page 28)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=32",
+            "label": "Python 3 example (PDF page 32)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=38",
+            "label": "C# example (PDF page 38)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=43",
+            "label": "Pascal/Delphi example (PDF page 43)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=51",
+            "label": "Java example (PDF page 51)"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "source_code"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q13_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q13",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "13",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.13.1.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.2.3"
+      ],
+      "preview_text": "Run and capture the prescribed ranger test.",
+      "include_in_custom_pool": false,
+      "scheme_scope": "part",
+      "scheme_question_number": "13.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U02_scheme.webp",
+        "question_html": "<p>Run the specified test in your local programming environment. Keep the screen capture and self-mark it using the official scheme.</p>"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.078529,
+              0.828897,
+              0.902036,
+              0.872967
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0713902,
+              0.492921,
+              0.9490694,
+              0.9192085
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0705503,
+              0.5202395,
+              0.915474,
+              0.7079058
+            ]
+          }
+        ],
+        "original_parts": [
+          "13.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Run and capture the prescribed ranger test.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "13.2",
+      "scheme_part": "13.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q13_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q13_U02_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "external_execution_evidence"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q14_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q14",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "14",
+      "marks": 8,
+      "estimated_minutes": 12,
+      "difficulty": "hard",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.4",
+        "AQA_CS_4.1.1.7",
+        "AQA_CS_4.1.1.10"
+      ],
+      "preview_text": "Implement the new game command and its validation in the skeleton program.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "14.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0705503,
+              0.7435386,
+              0.915474,
+              0.8076777
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.4290431
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.5641866
+            ]
+          }
+        ],
+        "original_parts": [
+          "14.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Implement the new game command and its validation in the skeleton program.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "14.1",
+      "scheme_part": "14.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U01_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ],
+        "mark_scheme_resources": [
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=25",
+            "label": "VB.NET example (PDF page 25)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=29",
+            "label": "Python 2 example (PDF page 29)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=33",
+            "label": "Python 3 example (PDF page 33)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=39",
+            "label": "C# example (PDF page 39)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=45",
+            "label": "Pascal/Delphi example (PDF page 45)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=52",
+            "label": "Java example (PDF page 52)"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "source_code"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q14_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q14",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "14",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.13.1.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.2"
+      ],
+      "preview_text": "Run and capture the prescribed test of the new command.",
+      "include_in_custom_pool": false,
+      "scheme_scope": "part",
+      "scheme_question_number": "14.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U02_scheme.webp",
+        "question_html": "<p>Run the specified test in your local programming environment. Keep the screen capture and self-mark it using the official scheme.</p>"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.078529,
+              0.810867,
+              0.902036,
+              0.855008
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.0713902,
+              0.4282117,
+              0.9490694,
+              0.8821503
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0705503,
+              0.5653744,
+              0.915474,
+              0.6912771
+            ]
+          }
+        ],
+        "original_parts": [
+          "14.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Run and capture the prescribed test of the new command.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "14.2",
+      "scheme_part": "14.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q14_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q14_U02_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "external_execution_evidence"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q15_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q15",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "15",
+      "marks": 13,
+      "estimated_minutes": 20,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.4.1.2",
+        "AQA_CS_4.1.2.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.1.1.4",
+        "AQA_CS_4.1.1.10",
+        "AQA_CS_4.1.1.12"
+      ],
+      "preview_text": "Implement the game’s fog-of-war logic and update how each tile is displayed.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "15.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0705503,
+              0.6211992,
+              0.915474,
+              0.6829628
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0713902,
+              0.1304637,
+              0.9490694,
+              0.7997672
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0705503,
+              0.0890821,
+              0.915474,
+              0.8064899
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.0705503,
+              0.0724534,
+              0.915474,
+              0.5249905
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.0705503,
+              0.074829,
+              0.915474,
+              0.4062144
+            ]
+          }
+        ],
+        "original_parts": [
+          "15.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Implement the game’s fog-of-war logic and update how each tile is displayed.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "15.1",
+      "scheme_part": "15.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U01_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ],
+        "mark_scheme_resources": [
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=25",
+            "label": "VB.NET example (PDF page 25)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=29",
+            "label": "Python 2 example (PDF page 29)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=33",
+            "label": "Python 3 example (PDF page 33)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=40",
+            "label": "C# example (PDF page 40)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=46",
+            "label": "Pascal/Delphi example (PDF page 46)"
+          },
+          {
+            "url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf#page=53",
+            "label": "Java example (PDF page 53)"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "source_code"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_01_Q15_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_01_Q15",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_01",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "01",
+      "question_number": "15",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.13.1.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "preview_text": "Load the specified game and capture the displayed grid at both players’ turns.",
+      "include_in_custom_pool": false,
+      "scheme_scope": "part",
+      "scheme_question_number": "15.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U02_scheme.webp",
+        "question_html": "<p>Run the specified test in your local programming environment. Keep the screen capture and self-mark it using the official scheme.</p>"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "edfb71e3e90e593adb94c4b16fbcea3f83e5e529ee3ec0c39fda3f8a4e0ef2bf",
+        "scheme_source_sha256": "ab830f38594fb417d2b61ee15dddc27e31793f3b1c817d2a52bfa22b1e6f79e4",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7b1096dcd8fac808f67ff4dc494a2aa3c74bbaf7.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c55995729340aed79354f38449d7c9c6dd182af3.pdf",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.078529,
+              0.68886,
+              0.902036,
+              0.748395
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0713902,
+              0.7989358,
+              0.9490694,
+              0.912367
+            ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.6331481
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0705503,
+              0.4062144,
+              0.915474,
+              0.5451825
+            ]
+          }
+        ],
+        "original_parts": [
+          "15.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Load the specified game and capture the displayed grid at both players’ turns.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "15.2",
+      "scheme_part": "15.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_01_Q15_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_01/Q15_U02_context.webp",
+        "official_resources": [
+          {
+            "kind": "preliminary_material",
+            "label": "Official preliminary material (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/710faca972b9788daefabaf75583b48dec0ddc86.pdf",
+            "source_sha256": "df593307ef5b2fe33017969c78925854881b237608ad069635d551e35855b1df"
+          },
+          {
+            "kind": "supplementary_archive",
+            "label": "Official skeleton programs and supplementary files (ZIP)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/b6d52a8965f45d89866abb950b1b199dabb8f538.zip",
+            "source_sha256": "c971b1fbbe7a5656ebf14a5d2fc0c8c760b2a5b340f2336acca18c0f122a6c97"
+          }
+        ]
+      },
+      "section": "D",
+      "response_type": "external_execution_evidence"
+    }
+  ]
+}

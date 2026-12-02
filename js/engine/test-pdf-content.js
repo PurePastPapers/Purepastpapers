@@ -1,5 +1,5 @@
 import { sanitizeHtml } from '../core/dom.js';
-import { leadInStems, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
+import { leadInStems, linkedPartStem, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
 import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261202-pdfsrc';
 import { displayedPartLabel } from './test-snapshot.js?v=20261202-pdfsrc';
 import { decodePdfImage } from './test-pdf-render.js?v=20261202-pdfsrc';
@@ -33,6 +33,7 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
     const schemeBlocks = [];
     const seenContext = new Set();
     const seenParents = new Set();
+    const earlierParts = [];
     let sourceLabelAdded = false;
 
     for (const part of parts) {
@@ -91,6 +92,9 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         seenParents.add(parent);
         if (showSharedStem) await appendSharedStem(questionBlocks, context, part.reference, missing, assetOptions, seenContext);
         await appendContextAsset(questionBlocks, context.booklet_image_url, `Source booklet extract for ${part.reference}`, missing, assetOptions, seenContext);
+        const partStem = linkedPartStem(question, earlierParts);
+        earlierParts.push(question);
+        await appendContextAsset(questionBlocks, partStem, `Required context for ${part.reference}`, missing, assetOptions, seenContext);
         const leadAlreadyShown = leadInStems(question).some(url => seenContext.has(url));
         if (!leadAlreadyShown) {
           await appendContextAsset(questionBlocks, context.lead_in_image_url, `Printed lead-in for ${part.reference}`, missing, assetOptions, seenContext);
@@ -111,7 +115,10 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         await appendBooklets(questionBlocks, question, paper, part.reference, missing, assetOptions, seenBooklets);
         if (parts.length > 1) questionBlocks.push(partHeading);
         await appendHtml(questionBlocks, question.content?.question_html, `Question ${part.reference}`, missing, assetOptions, 'question');
-        if (question.content?.question_image_url) await appendImage(questionBlocks, question.content.question_image_url, '', missing, assetOptions, 'question');
+        if (question.content?.question_image_url) {
+          await appendImage(questionBlocks, question.content.question_image_url, '', missing, assetOptions, 'question');
+          seenContext.add(question.content.question_image_url);
+        }
         if (!question.content?.question_html?.trim() && !question.content?.question_image_url && !hasExternalQuestion) {
           missing.push({id: part.id, reference: part.reference, kind: 'question', reason: 'The question has no printable text or question crop.'});
         }

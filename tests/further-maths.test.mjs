@@ -34,9 +34,9 @@ const A_ROUTES = {
   '3B+3D': ['FS1', 'D1'], '3B+4B': ['FS1', 'FS2'], '3C+3D': ['FM1', 'D1'], '3C+4C': ['FM1', 'FM2'], '3D+4D': ['D1', 'D2'],
 };
 
-test('Further Mathematics is one subject record declaring A-Level 9FM0 and AS 8FM0', () => {
+test('Edexcel Further Mathematics is one subject record declaring A-Level 9FM0 and AS 8FM0', () => {
   assert.equal(subjects.filter((entry) => entry.subject_id === ID).length, 1);
-  assert.equal(subjects.filter((entry) => /Further Math/i.test(entry.subject)).length, 1, 'no separate AS or module subjects');
+  assert.equal(subjects.filter((entry) => entry.board === subject.board && /Further Math/i.test(entry.subject)).length, 1, 'no separate AS or module subjects');
   assert.deepEqual(subject.qualifications, [{ code: '9FM0', label: 'A-Level' }, { code: '8FM0', label: 'AS', is_as: true }]);
 });
 

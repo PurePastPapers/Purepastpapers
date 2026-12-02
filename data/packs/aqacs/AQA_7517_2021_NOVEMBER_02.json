@@ -1,0 +1,3272 @@
+{
+  "pack_id": "aqa_7517_2021_november_02",
+  "papers": [
+    {
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "paper_type": "real_past_paper",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "year": 2021,
+      "series": "November",
+      "paper_code": "02",
+      "title": "November 2021 · Paper 2",
+      "total_marks": 100,
+      "duration_minutes": 150,
+      "full_paper_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+      "full_mark_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+      "official_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+      "question_ids": [
+        "AQA_7517_2021_NOVEMBER_02_Q01_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q01_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q01_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q02_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q03_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q03_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q03_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q04_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q04_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q04_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q04_U04",
+        "AQA_7517_2021_NOVEMBER_02_Q05_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q05_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q05_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q05_U04",
+        "AQA_7517_2021_NOVEMBER_02_Q06_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q06_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q07_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q07_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q08_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q09_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q10_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q10_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q10_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q10_U04",
+        "AQA_7517_2021_NOVEMBER_02_Q10_U05",
+        "AQA_7517_2021_NOVEMBER_02_Q11_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q11_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q11_U03",
+        "AQA_7517_2021_NOVEMBER_02_Q11_U04",
+        "AQA_7517_2021_NOVEMBER_02_Q11_U05",
+        "AQA_7517_2021_NOVEMBER_02_Q12_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q13_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q13_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q14_U01",
+        "AQA_7517_2021_NOVEMBER_02_Q14_U02",
+        "AQA_7517_2021_NOVEMBER_02_Q14_U03"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q01_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q01",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "1",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.5.6.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.3.1",
+        "AQA_CS_4.5.3.2"
+      ],
+      "preview_text": "Calculate the largest colour palette possible for a bitmap with the supplied dimensions and size.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "01.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.07008,
+              0.117808,
+              0.903079,
+              0.544907
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.4646047
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "01.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Calculate the largest colour palette possible for a bitmap with the supplied dimensions and size.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "01.1",
+      "scheme_part": "01.1"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q01_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q01",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "1",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.6.5",
+        "AQA_CS_4.5.6.6"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.6.4"
+      ],
+      "preview_text": "Explain why the vector image takes less space than the bitmap.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "01.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.212192
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0713902,
+              0.4637733,
+              0.9490694,
+              0.9127946
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "01.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain why the vector image takes less space than the bitmap.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "01.2",
+      "scheme_part": "01.2"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q01_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q01",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "1",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.6.6"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.6.5"
+      ],
+      "preview_text": "State two other advantages of vector over bitmap graphics.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "01.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q01_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.07008,
+              0.505346,
+              0.903079,
+              0.715232
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0713902,
+              0.115783,
+              0.9490694,
+              0.4568368
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "01.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "State two other advantages of vector over bitmap graphics.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "01.3",
+      "scheme_part": "01.3"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q02_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q02",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "2",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.9.4.11"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.9.4.10"
+      ],
+      "preview_text": "Describe thin-client computing and explain why it might be preferred in the given comparison.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "02",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q02_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q02_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.135011
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0713902,
+              0.4560053,
+              0.9490694,
+              0.8220734
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "02"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe thin-client computing and explain why it might be preferred in the given comparison.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q03_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q03",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "3",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.9.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "State the exact relationship between bit rate and baud rate in the described system.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "03.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.505066,
+              0.903079,
+              0.567594
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.2415431
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.446486,
+              0.903079,
+              0.490532
+            ]
+          }
+        ],
+        "original_parts": [
+          "03.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "State the exact relationship between bit rate and baud rate in the described system.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "03.1",
+      "scheme_part": "03.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q03_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q03",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "3",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.9.1.2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Relate bit rate to the bandwidth of the transmission medium.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "03.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.678812,
+              0.903079,
+              0.738988
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0713902,
+              0.2407117,
+              0.9490694,
+              0.3814377
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.07008,
+              0.446486,
+              0.903079,
+              0.490532
+            ]
+          }
+        ],
+        "original_parts": [
+          "03.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Relate bit rate to the bandwidth of the transmission medium.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "03.2",
+      "scheme_part": "03.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q03_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q03",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "3",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.9.1.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Describe how serial and parallel transmission differ.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "03.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q03_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.155179
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0713902,
+              0.3806062,
+              0.9490694,
+              0.5980141
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "03.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe how serial and parallel transmission differ.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "03.3",
+      "scheme_part": "03.3"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q04_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q04",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "4",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.5.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.6.4.1"
+      ],
+      "preview_text": "Write a Boolean expression for output Q1 of the circuit.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "04.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.07008,
+              0.803527,
+              0.903079,
+              0.896342
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.2332051
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.805718
+            ]
+          }
+        ],
+        "original_parts": [
+          "04.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Write a Boolean expression for output Q1 of the circuit.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "04.1",
+      "scheme_part": "04.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q04_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q04",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "4",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.4.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.1"
+      ],
+      "preview_text": "Complete the truth table for the circuit in Figure 1.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "04.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.406011
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.2323736,
+              0.9490694,
+              0.668282
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.805718
+            ]
+          }
+        ],
+        "original_parts": [
+          "04.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Complete the truth table for the circuit in Figure 1.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "04.2",
+      "scheme_part": "04.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q04_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q04",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "4",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.4.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.1"
+      ],
+      "preview_text": "Explain the purpose of the circuit in Figure 1.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "04.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.07008,
+              0.434085,
+              0.903079,
+              0.529894
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0713902,
+              0.6674506,
+              0.9490694,
+              0.9311811
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.805718
+            ]
+          }
+        ],
+        "original_parts": [
+          "04.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain the purpose of the circuit in Figure 1.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "04.3",
+      "scheme_part": "04.3",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q04_U04",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q04",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "4",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.5.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.6.4.1"
+      ],
+      "preview_text": "Identify which output of the first circuit matches the second circuit.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "04.4",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U04.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U04_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.31852
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0713902,
+              0.1162106,
+              0.9490694,
+              0.2260785
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0705503,
+              0.0712657,
+              0.9053954,
+              0.8148043
+            ]
+          }
+        ],
+        "original_parts": [
+          "04.4"
+        ],
+        "original_tariff_indices": [
+          3
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify which output of the first circuit matches the second circuit.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "04.4",
+      "scheme_part": "04.4",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q04_U04_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q05_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "5",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.10.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.10.3"
+      ],
+      "preview_text": "Select an alternative composite primary key for the booking relation.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.07008,
+              0.563646,
+              0.903079,
+              0.893135
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0713902,
+              0.2252471,
+              0.9490694,
+              0.3656167
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.551892
+            ]
+          }
+        ],
+        "original_parts": [
+          "05.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Select an alternative composite primary key for the booking relation.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.1",
+      "scheme_part": "05.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q05_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "5",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.10.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.10.2"
+      ],
+      "preview_text": "Explain why a booking design without a separate customer relation would be worse.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.237135
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0713902,
+              0.3647853,
+              0.9490694,
+              0.8420278
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.551892
+            ]
+          }
+        ],
+        "original_parts": [
+          "05.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain why a booking design without a separate customer relation would be worse.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.2",
+      "scheme_part": "05.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q05_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "5",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.10.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.10.2"
+      ],
+      "preview_text": "Complete the SQL statement to create the facility relation and its primary key.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.07008,
+              0.501218,
+              0.903079,
+              0.839628
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.6382079
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.551892
+            ]
+          }
+        ],
+        "original_parts": [
+          "05.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Complete the SQL statement to create the facility relation and its primary key.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.3",
+      "scheme_part": "05.3",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q05_U04",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q05",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "5",
+      "marks": 7,
+      "estimated_minutes": 10,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.10.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.10.2",
+        "AQA_CS_4.1.1.4"
+      ],
+      "preview_text": "Write an SQL query to find existing bookings that overlap the proposed basketball booking.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "05.4",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U04.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U04_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.07008,
+              0.266041,
+              0.903079,
+              0.49248
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9244822
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9318225
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.5675836
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0705503,
+              0.0724534,
+              0.9053954,
+              0.2470544
+            ]
+          }
+        ],
+        "original_parts": [
+          "05.4"
+        ],
+        "original_tariff_indices": [
+          3
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Write an SQL query to find existing bookings that overlap the proposed basketball booking.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "05.4",
+      "scheme_part": "05.4",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q05_U04_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q06_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q06",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "6",
+      "marks": 6,
+      "estimated_minutes": 9,
+      "difficulty": "hard",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.3.5"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.7.3.3",
+        "AQA_CS_4.5.4.1"
+      ],
+      "preview_text": "Trace the assembly program with the specified starting register values.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "06.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0705503,
+              0.0736412,
+              0.9053954,
+              0.7162201
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.7596446
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.07008,
+              0.073125,
+              0.903079,
+              0.908542
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.69667
+            ]
+          }
+        ],
+        "original_parts": [
+          "06.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Trace the assembly program with the specified starting register values.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "06.1",
+      "scheme_part": "06.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q06_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q06",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "6",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.3.5"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.4.1.2"
+      ],
+      "preview_text": "Identify the purpose of the assembly program from its input and output registers.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "06.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.074696,
+              0.903079,
+              0.183472
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0713902,
+              0.7588132,
+              0.9490694,
+              0.9320363
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.07008,
+              0.073125,
+              0.903079,
+              0.908542
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.69667
+            ]
+          }
+        ],
+        "original_parts": [
+          "06.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify the purpose of the assembly program from its input and output registers.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "06.2",
+      "scheme_part": "06.2",
+      "depends_on_question_ids": [
+        "AQA_7517_2021_NOVEMBER_02_Q06_U01"
+      ],
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q06_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q07_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q07",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "7",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.4.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.9.2.3"
+      ],
+      "preview_text": "Explain why an office might choose a laser printer with a wireless network adapter.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "07.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q07_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q07_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.07008,
+              0.385334,
+              0.903079,
+              0.444233
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.4571218
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "07.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain why an office might choose a laser printer with a wireless network adapter.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "07.1",
+      "scheme_part": "07.1"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q07_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q07",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "7",
+      "marks": 6,
+      "estimated_minutes": 9,
+      "difficulty": "hard",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.4.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Describe the stages of laser printing.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "07.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q07_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q07_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.121898
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.728359
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "07.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe the stages of laser printing.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "07.2",
+      "scheme_part": "07.2"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q08_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q08",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "8",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.2"
+      ],
+      "preview_text": "Subtract 72 from 18 using binary addition in 8-bit two’s complement.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "08",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q08_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q08_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.186037
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0713902,
+              0.7275276,
+              0.9490694,
+              0.8966885
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "08"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Subtract 72 from 18 using binary addition in 8-bit two’s complement.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q09_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q09",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "9",
+      "marks": 12,
+      "estimated_minutes": 18,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.11.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.12.2.1",
+        "AQA_CS_4.8.1"
+      ],
+      "preview_text": "Describe big data, its challenges and approaches for handling them.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "09",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q09_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q09_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.244475
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9266201
+            ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9098727
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.4230568
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "09"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe big data, its challenges and approaches for handling them.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q10_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "10",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.8"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.3",
+        "AQA_CS_4.5.4.7"
+      ],
+      "preview_text": "Match the normalised floating-point patterns to the requested properties.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.07008,
+              0.123509,
+              0.903079,
+              0.795501
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.3866401
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.119546
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Match the normalised floating-point patterns to the requested properties.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.1",
+      "scheme_part": "10.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q10_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "10",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.7"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.3",
+        "AQA_CS_4.5.4.4"
+      ],
+      "preview_text": "Decode the printed floating-point value as a decimal.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.07008,
+              0.074407,
+              0.903079,
+              0.461099
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.0713902,
+              0.3858086,
+              0.9490694,
+              0.6882364
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.119546
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Decode the printed floating-point value as a decimal.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.2",
+      "scheme_part": "10.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_intro.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q10_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "10",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.6"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.5"
+      ],
+      "preview_text": "Calculate the absolute error in the printed representation of 104.7.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.07008,
+              0.672825,
+              0.903079,
+              0.807735
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.0713902,
+              0.687405,
+              0.9490694,
+              0.8276321
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.0705503,
+              0.4774801,
+              0.9053954,
+              0.6651463
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Calculate the absolute error in the printed representation of 104.7.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.3",
+      "scheme_part": "10.3",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U03_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q10_U04",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "10",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.6"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.5.4.5"
+      ],
+      "preview_text": "Calculate the percentage relative error in the printed representation of 104.7.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.4",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U04.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U04_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.240603
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.2878658
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.0705503,
+              0.4774801,
+              0.9053954,
+              0.6651463
+            ]
+          }
+        ],
+        "original_parts": [
+          "10.4"
+        ],
+        "original_tariff_indices": [
+          3
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Calculate the percentage relative error in the printed representation of 104.7.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.4",
+      "scheme_part": "10.4",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U04_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q10_U05",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q10",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "10",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.5.4.6"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explain why relative error can be more informative than absolute error.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "10.5",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U05.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q10_U05_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.07008,
+              0.260981,
+              0.903079,
+              0.321157
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0713902,
+              0.2870344,
+              0.9490694,
+              0.4426549
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "10.5"
+        ],
+        "original_tariff_indices": [
+          4
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain why relative error can be more informative than absolute error.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "10.5",
+      "scheme_part": "10.5"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q11_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "11",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.9.4.3",
+        "AQA_CS_4.9.4.4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Assign suitable IP addresses to the two router ports and the labelled computer.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "11.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.588518,
+              0.903079,
+              0.726991
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.5079343
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0705503,
+              0.0736412,
+              0.9053954,
+              0.5451825
+            ]
+          }
+        ],
+        "original_parts": [
+          "11.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Assign suitable IP addresses to the two router ports and the labelled computer.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "11.1",
+      "scheme_part": "11.1",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U01_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q11_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "11",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.9.4.4"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.9.4.3"
+      ],
+      "preview_text": "Identify the subnet mask that fits the depicted network.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "11.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.264144
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 23,
+            "bbox": [
+              0.0713902,
+              0.5071028,
+              0.9490694,
+              0.6318653
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0705503,
+              0.0736412,
+              0.9053954,
+              0.5451825
+            ]
+          }
+        ],
+        "original_parts": [
+          "11.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify the subnet mask that fits the depicted network.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "11.2",
+      "scheme_part": "11.2",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U02_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q11_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "11",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "AQA_CS_4.9.4.5"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "State why IPv6 was introduced.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "11.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.290984,
+              0.903079,
+              0.368976
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.472729
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "11.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "State why IPv6 was introduced.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "11.3",
+      "scheme_part": "11.3"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q11_U04",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "11",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.9.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Name the depicted physical network topology.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "11.4",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U04.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U04_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.07008,
+              0.481477,
+              0.903079,
+              0.52626
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.0713902,
+              0.4718976,
+              0.9490694,
+              0.5811954
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0705503,
+              0.0736412,
+              0.9053954,
+              0.5451825
+            ]
+          }
+        ],
+        "original_parts": [
+          "11.4"
+        ],
+        "original_tariff_indices": [
+          3
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Name the depicted physical network topology.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "11.4",
+      "scheme_part": "11.4",
+      "context": {
+        "stem_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U04_context.webp"
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q11_U05",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q11",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "11",
+      "marks": 6,
+      "estimated_minutes": 9,
+      "difficulty": "hard",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.9.2.3"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.9.1.2"
+      ],
+      "preview_text": "Explain how the laptop uses CSMA/CA with RTS/CTS to send data over Wi-Fi.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "11.5",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U05.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q11_U05_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 29,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.24305
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 25,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.9307535
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "11.5"
+        ],
+        "original_tariff_indices": [
+          4
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain how the laptop uses CSMA/CA with RTS/CTS to send data over Wi-Fi.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "11.5",
+      "scheme_part": "11.5"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q12_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q12",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "12",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.5.6.8"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Describe how MIDI represents digital music.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "full_question",
+      "scheme_question_number": "12",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q12_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q12_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.119546
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.6022188
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "12"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe how MIDI represents digital music.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      }
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q13_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q13",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "13",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.1.2"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.6.1.3"
+      ],
+      "preview_text": "Differentiate application software from system software.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "13.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q13_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q13_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.07008,
+              0.322483,
+              0.903079,
+              0.367195
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.0713902,
+              0.6013873,
+              0.9490694,
+              0.8496532
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "13.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Differentiate application software from system software.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "13.1",
+      "scheme_part": "13.1"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q13_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q13",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "13",
+      "marks": 2,
+      "estimated_minutes": 3,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.6.1.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Describe utility software and give an example.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "13.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q13_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q13_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 30,
+            "bbox": [
+              0.07008,
+              0.570131,
+              0.903079,
+              0.645701
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.3959046
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "13.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe utility software and give an example.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "13.2",
+      "scheme_part": "13.2"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q14_U01",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q14",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "14",
+      "marks": 1,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.2.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Identify the false statement about the stored-program concept.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "14.1",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U01.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U01_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 31,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.264144
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0713902,
+              0.3950732,
+              0.9490694,
+              0.5204057
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "14.1"
+        ],
+        "original_tariff_indices": [
+          0
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Identify the false statement about the stored-program concept.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "14.1",
+      "scheme_part": "14.1"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q14_U02",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q14",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "14",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.3.1"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.7.3.2"
+      ],
+      "preview_text": "Describe the role of the control unit.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "14.2",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U02.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 31,
+            "bbox": [
+              0.07008,
+              0.290984,
+              0.903079,
+              0.366624
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0713902,
+              0.5195743,
+              0.9490694,
+              0.7369822
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "14.2"
+        ],
+        "original_tariff_indices": [
+          1
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Describe the role of the control unit.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "14.2",
+      "scheme_part": "14.2"
+    },
+    {
+      "question_id": "AQA_7517_2021_NOVEMBER_02_Q14_U03",
+      "parent_question_id": "AQA_7517_2021_NOVEMBER_02_Q14",
+      "source_type": "real_past_paper",
+      "paper_id": "AQA_7517_2021_NOVEMBER_02",
+      "subject_id": "AQA_ALEVEL_CS_7517",
+      "board": "AQA",
+      "level": "A-Level",
+      "subject": "Computer Science",
+      "spec_code": "7517",
+      "qualification_code": "7517",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "14",
+      "marks": 4,
+      "estimated_minutes": 6,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "AQA_CS_4.7.3.7"
+      ],
+      "crossover_spec_points": [
+        "AQA_CS_4.7.3.1"
+      ],
+      "preview_text": "Explain what cache memory does and how more cache can improve performance.",
+      "include_in_custom_pool": true,
+      "scheme_scope": "part",
+      "scheme_question_number": "14.3",
+      "content": {
+        "question_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U03.webp",
+        "mark_scheme_image_url": "assets/aqacs/AQA_7517_2021_NOVEMBER_02/Q14_U03_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "717239554dbd94959cf23af4057ad38b4d905ef318cbc3ad300c4f26b16a1d4c",
+        "scheme_source_sha256": "d608e3447022df97416db2f08f18436d08e6f8cda861f40917dace72b1900b12",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/958d8caef57fdc4be3bc93975a5677d2ef1b91f6.pdf",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4e77ced33456b81789f55fb44aae48920097cd01.pdf",
+        "source_regions": [
+          {
+            "page": 32,
+            "bbox": [
+              0.07008,
+              0.074835,
+              0.903079,
+              0.244475
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 28,
+            "bbox": [
+              0.0713902,
+              0.1008172,
+              0.9490694,
+              0.5343026
+            ]
+          }
+        ],
+        "context_regions": [],
+        "original_parts": [
+          "14.3"
+        ],
+        "original_tariff_indices": [
+          2
+        ],
+        "part_scheme_check": "verified",
+        "difficulty_basis": "Explain what cache memory does and how more cache can improve performance.",
+        "year_basis": "Latest year among reviewed skills, using the AS overlap."
+      },
+      "part_label": "14.3",
+      "scheme_part": "14.3"
+    }
+  ]
+}

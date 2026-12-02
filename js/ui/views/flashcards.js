@@ -1,6 +1,6 @@
 // Private flashcards. The data adapter keeps content and scheduling in the account backend.
 import { $, html, on, raw, setHtml } from '../../core/dom.js';
-import { confirmDialog, openModal, toast } from '../ui.js';
+import { confirmDialog, openModal, subjectChoiceLabel, toast } from '../ui.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';
 import { icon } from '../icons.js';
 import { pppMark } from '../logo.js';
@@ -270,6 +270,8 @@ export function mount(element, context) {
         };
       }));
       subjects = loaded.filter(Boolean);
+      const choices = subjects.map(item => item.subject);
+      for (const item of subjects) item.choiceLabel = subjectChoiceLabel(item.subject, choices);
     } catch { subjects = []; }
     subjectsStatus = 'ready';
     if (homeTab !== 'all' && !subjectById(homeTab)) homeTab = 'all';
@@ -977,7 +979,7 @@ export function mount(element, context) {
     if (!deck) return (await makeSetDialog())?.deck || null;
     const isOwn = !deck?.catalogue_id;
     const currentSubject = deck ? deckSubjectId(deck) : (homeTab !== 'all' ? homeTab : '');
-    const subjectField = isOwn && subjects.length ? html`<label class="field"><span class="field__label">Subject (optional)</span><select class="input" name="subject"><option value="">No subject</option>${subjects.map((item) => html`<option value="${item.id}" ${item.id === currentSubject ? raw('selected') : ''}>${item.name}</option>`)}</select><span class="field__hint">The set shows on this subject’s tab.</span></label>` : '';
+    const subjectField = isOwn && subjects.length ? html`<label class="field"><span class="field__label">Subject (optional)</span><select class="input" name="subject"><option value="">No subject</option>${subjects.map((item) => html`<option value="${item.id}" ${item.id === currentSubject ? raw('selected') : ''}>${item.choiceLabel}</option>`)}</select><span class="field__hint">The set shows on this subject’s tab.</span></label>` : '';
     const result = await openModal({
       onOpen: (dialog) => {
         dialog.classList.add('flashcards-dialog');

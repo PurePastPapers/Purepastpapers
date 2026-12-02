@@ -179,7 +179,7 @@ export function homePage(model) {
       <button class="btn btn--primary" data-action="create-deck" ${model.cloud ? '' : raw('disabled')}>${icon('plus', { size: 16 })} Make a set</button></div></header>
     ${model.cloud ? '' : html`<p class="banner banner--warn">Sign in to make, import and sync your own sets.</p>`}
     <nav class="fc-tabs" aria-label="Subjects">${tabs.map((item) => html`<button type="button" class="fc-tab ${model.hasSets(item.id) ? '' : 'is-empty'}" data-action="home-tab" data-id="${item.id}"
-      aria-current="${item.id === (subject?.id || 'all') ? 'page' : 'false'}" style="--sc:${item.colour || 'var(--surface)'}">${item.name}</button>`)}</nav>
+      aria-current="${item.id === (subject?.id || 'all') ? 'page' : 'false'}" style="--sc:${item.colour || 'var(--surface)'}">${item.choiceLabel || item.name}</button>`)}</nav>
     <section class="fc-panel" style="--sc:${subject?.colour || 'var(--plane)'}">
       <div class="fc-panel__main">
         <section class="fc-block" aria-labelledby="fc-ppp-title">

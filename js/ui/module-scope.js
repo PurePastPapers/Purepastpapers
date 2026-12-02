@@ -1,7 +1,7 @@
-// Module routes UI for subjects with optional modules (Edexcel Further Mathematics).
+// Module routes UI for subjects with optional modules.
 //
 // Students choose (1) which qualification(s) they study, (2) one official route per
-// qualification, shown as route cards so only Pearson's permitted combinations can be
+// qualification, shown as route cards so only the board’s permitted combinations can be
 // picked, and optionally (3) extra modules for practice that do not change the grade
 // route. The topic tree and question/paper pools then show Core Pure plus the chosen
 // modules only. Ticks in hidden modules are kept, never cleared.
@@ -99,7 +99,7 @@ export function wireRouteFields(root, subject, spec, onChange = () => {}) {
     const summary = fields.querySelector('[data-route-summary]');
     if (summary) {
       summary.textContent = !choice.levels.length
-        ? 'Tick A-Level, AS or both.'
+        ? 'Select the qualification you study.'
         : `${describeScope(subject, scope)}. Your topic list will show ${count} specification points.`;
     }
     onChange(choice, scope, count);

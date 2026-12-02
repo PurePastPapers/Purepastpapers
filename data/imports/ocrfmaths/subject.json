@@ -1,0 +1,439 @@
+{
+  "subject_id": "OCR_ALEVEL_FMATH_H645",
+  "level": "A-Level",
+  "subject": "Further Mathematics",
+  "board": "OCR",
+  "spec_code": "H645",
+  "spec_notes": "Further Mathematics B (MEI): Core Pure and a permitted combination of major and minor options",
+  "subject_category": "STEM",
+  "sp_prefix": "OCR_FMATH_H645",
+  "id_stem": "OCR_H645",
+  "extra_hard": true,
+  "official_url": "https://www.ocr.org.uk/qualifications/as-and-a-level/further-mathematics-b-mei-h635-h645-from-2017/assessment/",
+  "category_group": "stem",
+  "practice_modes": [
+    "timed_test",
+    "individual"
+  ],
+  "grade_scheme": "alevel",
+  "has_written_exam": true,
+  "has_catalogue": true,
+  "qualifications": [
+    {
+      "code": "H645",
+      "label": "A-Level"
+    }
+  ],
+  "module_routes": {
+    "source": "https://www.ocr.org.uk/Images/308768-specification-accredited-a-level-gce-further-mathematics-b-mei-h645.pdf",
+    "modules": [
+      {
+        "id": "Y420",
+        "title": "Core Pure",
+        "papers": {
+          "H645": [
+            "Y420"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y420"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "Y421",
+        "title": "Mechanics Major",
+        "papers": {
+          "H645": [
+            "Y421"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y421"
+        }
+      },
+      {
+        "id": "Y422",
+        "title": "Statistics Major",
+        "papers": {
+          "H645": [
+            "Y422"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y422"
+        }
+      },
+      {
+        "id": "Y431",
+        "title": "Mechanics Minor",
+        "papers": {
+          "H645": [
+            "Y431"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y431"
+        }
+      },
+      {
+        "id": "Y432",
+        "title": "Statistics Minor",
+        "papers": {
+          "H645": [
+            "Y432"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y432"
+        }
+      },
+      {
+        "id": "Y433",
+        "title": "Modelling with Algorithms",
+        "papers": {
+          "H645": [
+            "Y433"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y433"
+        }
+      },
+      {
+        "id": "Y434",
+        "title": "Numerical Methods",
+        "papers": {
+          "H645": [
+            "Y434"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y434"
+        }
+      },
+      {
+        "id": "Y435",
+        "title": "Extra Pure",
+        "papers": {
+          "H645": [
+            "Y435"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y435"
+        }
+      },
+      {
+        "id": "Y436",
+        "title": "Further Pure with Technology",
+        "papers": {
+          "H645": [
+            "Y436"
+          ]
+        },
+        "sections": {
+          "H645": "OCR_FMATH_H645_SEC_Y436"
+        },
+        "last_assessment": "June 2028"
+      }
+    ],
+    "routes": {
+      "H645": [
+        {
+          "code": "Y421+Y432",
+          "official_route": "A",
+          "modules": [
+            "Y421",
+            "Y432"
+          ],
+          "label": "Route A: Y421 + Y432"
+        },
+        {
+          "code": "Y421+Y433",
+          "official_route": "A",
+          "modules": [
+            "Y421",
+            "Y433"
+          ],
+          "label": "Route A: Y421 + Y433"
+        },
+        {
+          "code": "Y421+Y434",
+          "official_route": "A",
+          "modules": [
+            "Y421",
+            "Y434"
+          ],
+          "label": "Route A: Y421 + Y434"
+        },
+        {
+          "code": "Y421+Y435",
+          "official_route": "A",
+          "modules": [
+            "Y421",
+            "Y435"
+          ],
+          "label": "Route A: Y421 + Y435"
+        },
+        {
+          "code": "Y421+Y436",
+          "official_route": "A",
+          "modules": [
+            "Y421",
+            "Y436"
+          ],
+          "label": "Route A: Y421 + Y436"
+        },
+        {
+          "code": "Y422+Y431",
+          "official_route": "B",
+          "modules": [
+            "Y422",
+            "Y431"
+          ],
+          "label": "Route B: Y422 + Y431"
+        },
+        {
+          "code": "Y422+Y433",
+          "official_route": "B",
+          "modules": [
+            "Y422",
+            "Y433"
+          ],
+          "label": "Route B: Y422 + Y433"
+        },
+        {
+          "code": "Y422+Y434",
+          "official_route": "B",
+          "modules": [
+            "Y422",
+            "Y434"
+          ],
+          "label": "Route B: Y422 + Y434"
+        },
+        {
+          "code": "Y422+Y435",
+          "official_route": "B",
+          "modules": [
+            "Y422",
+            "Y435"
+          ],
+          "label": "Route B: Y422 + Y435"
+        },
+        {
+          "code": "Y422+Y436",
+          "official_route": "B",
+          "modules": [
+            "Y422",
+            "Y436"
+          ],
+          "label": "Route B: Y422 + Y436"
+        },
+        {
+          "code": "Y431+Y432+Y433",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y432",
+            "Y433"
+          ],
+          "label": "Route C: Y431 + Y432 + Y433"
+        },
+        {
+          "code": "Y431+Y432+Y434",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y432",
+            "Y434"
+          ],
+          "label": "Route C: Y431 + Y432 + Y434"
+        },
+        {
+          "code": "Y431+Y432+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y432",
+            "Y435"
+          ],
+          "label": "Route C: Y431 + Y432 + Y435"
+        },
+        {
+          "code": "Y431+Y432+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y432",
+            "Y436"
+          ],
+          "label": "Route C: Y431 + Y432 + Y436"
+        },
+        {
+          "code": "Y431+Y433+Y434",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y433",
+            "Y434"
+          ],
+          "label": "Route C: Y431 + Y433 + Y434"
+        },
+        {
+          "code": "Y431+Y433+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y433",
+            "Y435"
+          ],
+          "label": "Route C: Y431 + Y433 + Y435"
+        },
+        {
+          "code": "Y431+Y433+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y433",
+            "Y436"
+          ],
+          "label": "Route C: Y431 + Y433 + Y436"
+        },
+        {
+          "code": "Y431+Y434+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y434",
+            "Y435"
+          ],
+          "label": "Route C: Y431 + Y434 + Y435"
+        },
+        {
+          "code": "Y431+Y434+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y434",
+            "Y436"
+          ],
+          "label": "Route C: Y431 + Y434 + Y436"
+        },
+        {
+          "code": "Y431+Y435+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y431",
+            "Y435",
+            "Y436"
+          ],
+          "label": "Route C: Y431 + Y435 + Y436"
+        },
+        {
+          "code": "Y432+Y433+Y434",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y433",
+            "Y434"
+          ],
+          "label": "Route C: Y432 + Y433 + Y434"
+        },
+        {
+          "code": "Y432+Y433+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y433",
+            "Y435"
+          ],
+          "label": "Route C: Y432 + Y433 + Y435"
+        },
+        {
+          "code": "Y432+Y433+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y433",
+            "Y436"
+          ],
+          "label": "Route C: Y432 + Y433 + Y436"
+        },
+        {
+          "code": "Y432+Y434+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y434",
+            "Y435"
+          ],
+          "label": "Route C: Y432 + Y434 + Y435"
+        },
+        {
+          "code": "Y432+Y434+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y434",
+            "Y436"
+          ],
+          "label": "Route C: Y432 + Y434 + Y436"
+        },
+        {
+          "code": "Y432+Y435+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y432",
+            "Y435",
+            "Y436"
+          ],
+          "label": "Route C: Y432 + Y435 + Y436"
+        },
+        {
+          "code": "Y433+Y434+Y435",
+          "official_route": "C",
+          "modules": [
+            "Y433",
+            "Y434",
+            "Y435"
+          ],
+          "label": "Route C: Y433 + Y434 + Y435"
+        },
+        {
+          "code": "Y433+Y434+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y433",
+            "Y434",
+            "Y436"
+          ],
+          "label": "Route C: Y433 + Y434 + Y436"
+        },
+        {
+          "code": "Y433+Y435+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y433",
+            "Y435",
+            "Y436"
+          ],
+          "label": "Route C: Y433 + Y435 + Y436"
+        },
+        {
+          "code": "Y434+Y435+Y436",
+          "official_route": "C",
+          "modules": [
+            "Y434",
+            "Y435",
+            "Y436"
+          ],
+          "label": "Route C: Y434 + Y435 + Y436"
+        }
+      ]
+    },
+    "rules": {
+      "H645": "Choose a major plus a compatible minor, or three minors. Further Pure with Technology ends after June 2028."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# label|primary|crossover|difficulty|earlier results|preview
+01.1|4.2.6.1|4.4.4.3|medium||Explain why lookup in a hash table is usually faster than search in a sorted list.
+01.2|4.2.6.1|4.2.1.3|medium||Describe how to insert a new record into a hash table.
+01.3|4.2.6.1|4.4.4.3|medium||Explain why lookup can get slower as a hash table fills.
+01.4|4.3.4.1|4.4.4.3|easy||Explain the linear time complexity of linear search.
+01.5|4.3.4.2|4.4.4.3|medium||Explain the logarithmic time complexity of binary search.
+01.6|4.3.4.1,4.3.4.2||easy||Give an advantage of linear search over binary search.
+01.7|4.4.4.5|4.4.4.3,4.3.5.1,4.3.5.2|medium||Explain why bubble sort and merge sort are tractable.
+01.8|4.3.5.1|4.4.4.3|easy||State the maximum number of bubble-sort passes required for a list of the stated length.
+02|4.4.1.9||easy||Define decomposition.
+03.1|4.3.6.1|4.2.4.1|easy||State the purpose of Dijkstra’s algorithm.
+03.2|4.2.5.1|4.2.4.1|medium||State two reasons that the graph in Figure 1 fails to be a tree.
+03.3|4.2.4.1|4.2.1.2|medium||Represent the given seven-node graph as an adjacency matrix.
+03.4|4.1.1.16|4.3.1.1|easy||Identify a base case of the supplied recursive graph routine.
+03.5|4.3.1.1,4.4.1.2|4.1.1.16,4.2.4.1|hard||Trace the path-checking algorithm for the given adjacency list and starting call.
+04.1|4.5.6.10,4.4.1.2|4.1.1.2,4.1.1.7,4.2.1.2|hard||Write a program to encrypt alphabetic characters using the described transposition grid.
+04.2|4.13.1.4|4.5.6.10|easy||Run the transposition program with the given text and column count and capture the result.
+05.1|4.3.3.1||easy||State two advantages of reverse Polish notation over infix notation.
+05.2|4.2.7.1||easy||Explain the concept of a dictionary data structure.
+05.3|4.2.1.4,4.3.3.1|4.2.3.1|easy||Identify the data structure represented by the Operators list.
+06.1|4.4.2.1||medium||Represent the supplied finite state machine as a state transition table.
+06.2|4.4.2.1|4.4.2.4|medium||Describe strings accepted by Figure 5 but rejected by Figure 6.
+06.3|4.4.2.1|4.4.2.4|medium||Describe strings accepted by Figure 7 but rejected by Figure 5.
+06.4|4.4.2.3||easy||Explain the role of the dollar-sign metacharacter in the number check.
+06.5|4.4.2.3||easy||Differentiate the asterisk and question-mark metacharacters.
+06.6|4.4.2.2|4.2.1.4|easy||Give two properties of sets that do not necessarily hold for lists.
+06.7|4.4.2.4|4.4.2.3,4.4.3.1|medium||Explain why a regular expression cannot validate infix expressions with arbitrary nesting.
+06.8|4.4.3.1|4.4.2.4,4.3.3.1|hard||Extend the supplied BNF grammar to support infix expressions with brackets.
+07.1|4.3.3.1,4.4.1.2|4.1.1.7|medium||Identify an expression that passes validation and conversion but fails the calculation.
+07.2|4.4.1.2,4.1.1.12|4.3.3.1,4.1.1.2|medium||Explain the final selection and return values in EvaluateRPN.
+08|4.2.8.1|4.2.1.4|easy||Name a variable from the skeleton program that could represent a vector.
+09.1|4.4.1.2,4.1.1.2|4.1.1.3,4.2.1.4|medium||Amend PlayGame to use penalty positions and update the score.
+09.2|4.13.1.4|4.4.1.2|easy||Run and capture the prescribed penalty-position test.
+10.1|4.3.3.1,4.4.1.2|4.1.1.3,4.1.1.10|hard||Support right-associative exponentiation in validation, conversion and evaluation.
+10.2|4.13.1.4|4.3.3.1|easy||Run and capture the prescribed exponentiation test.
+11.1|4.4.1.2,4.1.1.10|4.1.1.2,4.1.1.4,4.2.1.4|hard||Identify repeated target values and display each repeated value once.
+11.2|4.13.1.4|4.4.1.2|easy||Run and capture the training-game output showing repeated targets.
+12.1|4.4.1.2,4.3.3.1|4.1.1.2,4.1.1.10,4.1.1.12|hard||Detect whether exactly three allowed numbers can form a target expression and display the result.
+12.2|4.13.1.4|4.4.1.2|easy||Run the prescribed three-number target test and capture the changed message.
+12.3|4.4.4.2|4.4.2.2,4.3.3.1|medium||Count the possible valid three-number expressions under the stated assumptions.

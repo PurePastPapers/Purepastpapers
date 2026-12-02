@@ -13,15 +13,15 @@
 
 const ROMAN = /^(?:i{1,3}|iv|vi{0,3}|ix|x)$/;
 
-/** '(a) (ii)' / 'aii' / 'a(ii)' -> '(a)(ii)'. Mirrors norm_part in tools/reports/extract.py. */
+/** Normalise letters, Roman numerals and OCR's parenthesised numeric subparts. */
 export function normPart(text) {
   const clean = String(text ?? '').toLowerCase().replace(/\s+/g, '');
   const decimal = clean.match(/^(\d+)\.(\d+)$/);
   if (decimal) return `${Number(decimal[1])}.${Number(decimal[2])}`;
   const textPart = clean.replace(/^\d+/, '');
-  if (!/^(?:[a-z]+|\([a-z]+\))+$/.test(textPart)) return '';
+  if (!/^(?:[a-z]+|\((?:[a-z]+|\d+)\))+$/.test(textPart)) return '';
   const out = [];
-  for (const [, paren, bare] of textPart.matchAll(/\(([a-z]+)\)|([a-z]+)/g)) {
+  for (const [, paren, bare] of textPart.matchAll(/\(([a-z]+|\d+)\)|([a-z]+)/g)) {
     if (paren) out.push(`(${paren})`);
     else if (!out.length && bare.length > 1 && !ROMAN.test(bare) && ROMAN.test(bare.slice(1))) out.push(`(${bare[0]})`, `(${bare.slice(1)})`);
     else out.push(`(${bare})`);
@@ -29,7 +29,7 @@ export function normPart(text) {
   return out.join('');
 }
 
-const tokens = (part) => part.match(/\([a-z]+\)/g) || [];
+const tokens = (part) => part.match(/\((?:[a-z]+|\d+)\)/g) || [];
 const isRoman = (token) => ROMAN.test(token.slice(1, -1));
 
 /**
