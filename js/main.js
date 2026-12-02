@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=teacher-tab-1';
+import * as shell from './ui/shell.js?v=teacher-bell-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -71,6 +71,7 @@ const ROUTES = [
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
+  { path: '/notifications', load: () => import('./ui/views/notifications.js?v=bell-1'), auth: true },
   { path: '/account', load: () => import('./ui/views/account.js?v=ai-marking-pilot-1'), auth: true },
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },

@@ -12,6 +12,7 @@ import { officialResourceUrl } from '../../engine/question-resources.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { createInkEditor } from '../ink-editor.js';
 import { toast } from '../ui.js';
+import { mountChaseList } from '../chase-list.js?v=bell-1';
 
 const href = (path) => `#${path}`;
 const errorText = (error) => error?.message || 'Please try again.';
@@ -300,6 +301,9 @@ export async function mountHomeworkResults(element, context) {
     const losses = [...lost.values()].filter(item => item.marks > 0).sort((a, b) => b.marks - a.marks);
     setHtml(element, html`<main class="stack"><h1>${result.title}</h1><p>Due ${dateText(result.due_at)}. ${context.homeworkAdapter?.effectiveScores ? 'Scores show teacher marks where reviewed and self marks otherwise.' : 'Scores are self-marked by pupils.'}</p>
       <h2>Lost marks across submitted work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
+      <div data-chase></div>
       <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dateText(row.submitted_at)}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}<p>${context.homeworkAdapter?.effectiveScores ? (listOf(row.answers).every(a => a.source === 'teacher_marked') ? 'Teacher marked total' : listOf(row.answers).every(a => a.source !== 'teacher_marked') ? 'Self-marked total' : 'Total (teacher and self marks)') : 'Self-marked'}: ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.mark) || 0), 0)} / ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0)}</p><ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${context.homeworkAdapter?.effectiveScores && a.source === 'teacher_marked' ? 'Teacher marked' : 'Self-marked'} ${a.mark} / ${a.max_marks}, ${a.lost_marks} lost</li>`)}</ul>${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">Review answers</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
+    void mountChaseList(element.querySelector('[data-chase]'), { homeworkId: result.homework_id || context.params.homeworkId,
+      personalised: String(context.path || '').startsWith('/teacher/personalised/'), names, dueAt: result.due_at });
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }

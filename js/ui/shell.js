@@ -10,6 +10,7 @@ import { pppMark } from './logo.js';
 import { SUBJECT_SWATCHES } from './subject-colours.js';
 import { activeTheme, toggleTheme } from './theme.js';
 import { links } from '../core/links.js';
+import { installBellHandlers, mountBell, refreshBell } from './notifications.js?v=bell-1';
 
 let root = null;
 
@@ -71,6 +72,7 @@ function frame() {
             <div class="topnav__right">
               ${user.is_demo ? html`<button type="button" class="btn btn--sm topnav__leave" data-logout>${icon('logout', { size: 15 })} Sign out of demo</button>` : ''}
               <a class="tag topnav__count" href="${links.hub()}" data-answered>${answeredCount()} answered</a>
+              ${api.cloudAccountId() ? html`<span class="bell-slot" data-bell-slot></span>` : ''}
               <details class="menu" data-menu>
                 <summary class="avatar" style="--sc:${avatarHex()}" aria-label="Account menu for ${user.display_name}">${initials}</summary>
                 <div class="menu__panel card">
@@ -135,6 +137,7 @@ export function mountShell(container) {
     }
   });
   on(root, 'click', '[data-logout]', () => api.signOut());
+  installBellHandlers(root);
   on(root, 'click', '[data-jump]', (event, link) => {
     const target = document.getElementById(link.dataset.jump);
     if (!target) return; // not on the landing page: the link goes home and scrolls there
@@ -155,6 +158,7 @@ export function mountShell(container) {
 /** Redraws the frame (call when the signed-in user changes). */
 export function render() {
   setHtml(root, frame());
+  mountBell(root);
   if (!api.cloudAccountId()) return;
   const drawn = rememberedStaff();
   api.isTeacher().then(staff => {
@@ -200,5 +204,6 @@ export function setRoute(path, layout = null, full = path) {
   const count = $('[data-answered]', root);
   if (count) count.textContent = `${answeredCount()} answered`;
   setActive(path);
+  refreshBell();
 }
 
