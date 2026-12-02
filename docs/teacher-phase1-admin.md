@@ -63,3 +63,7 @@ drop table ppp_teacher_private.classes;
 drop table ppp_teacher_private.staff;
 commit;
 ```
+
+## Joining a class (pupil join page)
+
+`#/join/<code>` works signed out. It shows the class, teacher and subject (`class_join_preview`) and exactly what the teacher can see, and lets the pupil choose Data Hub sharing before joining. Pupils without an account sign up on that page through the `class-signup` Edge Function, which makes an already-confirmed account (no confirmation email) only for a live class code with joining switched on. Limits: 60 class-link accounts per class per day, 150 per network per hour (`class_signup_check`). Deploy with `supabase functions deploy class-signup` after the migration (`verify_jwt = false` is set in config.toml because pupils are signed out). Optional secret `CLASS_SIGNUP_SALT` salts the network hash; without it the service key is used. Emails from this route are not verified, so a mistyped email cannot reset its password.
