@@ -13,26 +13,24 @@ insert into ppp_teacher_private.members(class_id,student_id) values
  ('00000000-0000-4000-8000-000000000211','00000000-0000-4000-8000-000000000203'),
  ('00000000-0000-4000-8000-000000000211','00000000-0000-4000-8000-000000000204'),
  ('00000000-0000-4000-8000-000000000212','00000000-0000-4000-8000-000000000204');
-insert into ppp_teacher_private.groups(id,class_id,name) values ('00000000-0000-4000-8000-000000000221','00000000-0000-4000-8000-000000000211','Group');
-insert into ppp_teacher_private.group_members(group_id,class_id,student_id) values ('00000000-0000-4000-8000-000000000221','00000000-0000-4000-8000-000000000211','00000000-0000-4000-8000-000000000203');
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000201',true);
-select set_config('test.homework_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Test','test',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2,"topics":["algebra"],"specPoints":["A1"]},{"id":"q2","maxMarks":1}]}],"choices":[]}'::jsonb,'group','00000000-0000-4000-8000-000000000221')::text,true);
-select set_config('test.class_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Class','paper',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2}]}]}'::jsonb,'class',null)::text,true);
-select set_config('test.student_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Individual','test',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2}]}]}'::jsonb,'student','00000000-0000-4000-8000-000000000203')::text,true);
+select set_config('test.homework_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Test','test',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2,"topics":["algebra"],"specPoints":["A1"]},{"id":"q2","maxMarks":1}]}],"choices":[]}'::jsonb,false,array['00000000-0000-4000-8000-000000000203'::uuid],'self','each')::text,true);
+select set_config('test.class_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Class','paper',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2}]}]}'::jsonb,true,null,'self','each')::text,true);
+select set_config('test.student_id',public.teacher_create_homework('00000000-0000-4000-8000-000000000211','Individual','questions',now()+interval '1 day','{"subjectId":"maths","groups":[{"parts":[{"id":"q1","maxMarks":2}]}]}'::jsonb,false,array['00000000-0000-4000-8000-000000000203'::uuid],'teacher','never','Read the source first.',20)::text,true);
 do $$ begin
  if jsonb_array_length(public.teacher_homework_results(current_setting('test.class_id')::uuid)->'students') <> 2 or jsonb_array_length(public.teacher_homework_results(current_setting('test.student_id')::uuid)->'students') <> 1 then raise exception 'Class or individual target incorrect'; end if;
- if jsonb_array_length(public.teacher_homework_results(current_setting('test.homework_id')::uuid)->'students') <> 1 then raise exception 'Group target incorrect'; end if;
+ if jsonb_array_length(public.teacher_homework_results(current_setting('test.homework_id')::uuid)->'students') <> 1 then raise exception 'Chosen pupils target incorrect'; end if;
  begin perform * from ppp_homework_private.answer; raise exception 'Private answers exposed'; exception when insufficient_privilege then null; end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000202',true);
 do $$ begin
  begin perform public.teacher_homework_results(current_setting('test.homework_id')::uuid); raise exception 'Other teacher can view results'; exception when insufficient_privilege then null; end;
- begin perform public.teacher_create_homework('00000000-0000-4000-8000-000000000211','X','test',now(),'{}','class',null); raise exception 'Other teacher can assign'; exception when insufficient_privilege then null; end;
+ begin perform public.teacher_create_homework('00000000-0000-4000-8000-000000000211','X','test',now(),'{}',true,null,'self','each'); raise exception 'Other teacher can assign'; exception when insufficient_privilege then null; end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000204',true);
 do $$ begin
- if jsonb_array_length(public.student_list_homework()) <> 1 then raise exception 'Untargeted student sees group or individual assignment'; end if;
+ if jsonb_array_length(public.student_list_homework()) <> 1 then raise exception 'Untargeted student sees an assignment for chosen pupils'; end if;
  begin perform public.student_start_homework(current_setting('test.homework_id')::uuid); raise exception 'Untargeted student started assignment'; exception when insufficient_privilege then null; end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000203',true);
