@@ -1,163 +1,180 @@
-// Teacher homework and the separate pupil runner. Homework is always self-marked.
+// Pupil homework (list, start page and the page where they do it) and the teacher results page.
+// How homework is marked (self, AI with teacher checks, teacher) and when pupils may see the
+// mark scheme (after each answer, after handing in, never) are chosen by the teacher.
 import { html, setHtml, on } from '../../core/dom.js';
+import { fmtMinutes, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import * as accountDrafts from '../../data/account-drafts.js';
-import { getSubjects, getBundle, specIndex } from '../../data/content-repository.js';
-import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js';
+import { getBundle, getSubjects } from '../../data/content-repository.js';
+import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
 import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
-import { buildTest } from '../../engine/test-builder.js';
-import { collapseLinked } from '../../engine/linked-parts.js';
-import { paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds } from '../../engine/paper-choice.js';
-import { officialResourceUrl } from '../../engine/question-resources.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { createInkEditor } from '../ink-editor.js';
-import { toast } from '../ui.js';
+import { openModal, pageHead, toast } from '../ui.js';
+import { scStyle } from '../subject-colours.js';
+import { homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-rework-1';
 import { mountChaseList } from '../chase-list.js?v=bell-1';
+
+export { homeworkSnapshot };
 
 const href = (path) => `#${path}`;
 const errorText = (error) => error?.message || 'Please try again.';
-const dateText = (date) => date ? new Date(date).toLocaleString() : 'No due date';
 const partsOf = (snapshot) => (snapshot?.groups || []).flatMap(group => group.parts || []);
 const listOf = (value) => Array.isArray(value) ? value : [];
+const isPersonalised = row => row.kind === 'topic' || row.kind === 'mistakes';
+const KIND = { paper: 'Past paper', test: 'Test', questions: 'Question set', topic: 'Personalised', mistakes: 'Personalised' };
+const SCHEME_LABEL = { each: 'after each answer', after_submit: 'after handing in', never: 'not shown' };
 
-/** Freeze the exact selected IDs and their reporting labels at assignment time. */
-export function homeworkSnapshot(bundle, ids, title) {
-  const snapshot = createTestSnapshot({ bundle, ids, title });
-  // createTestSnapshot freezes its result: produce a new JSON value for reporting metadata.
-  return { ...snapshot, groups: snapshot.groups.map(group => ({ ...group, parts: group.parts.map(part => {
-    const q = bundle.questionsById.get(part.id);
-    const specPoints = (q?.primary_spec_points || []).map(id => ({ id, label: specIndex.label(id) }));
-    const topics = [...new Map((q?.primary_spec_points || []).map(id => specIndex.topicOf(id)).filter(Boolean).map(topic => [topic.id, { id: topic.id, label: topic.title }])).values()];
-    return { ...part, topics, specPoints };
-  }) })) };
+/** "Tomorrow, 09:00", "Friday, 09:00" or "12 Dec, 09:00" in the pupil's own time zone. */
+export function dueText(iso, now = new Date()) {
+  const date = new Date(iso);
+  if (!Number.isFinite(date.valueOf())) return 'No due date';
+  const time = date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).valueOf();
+  const days = Math.round((day(date) - day(now)) / 86400000);
+  const name = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days === -1 ? 'Yesterday'
+    : days > 1 && days < 7 ? date.toLocaleDateString(undefined, { weekday: 'long' })
+      : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+  return `${name}, ${time}`;
 }
 
-export async function mountTeacherHomework(element, context) {
-  context.setTitle('Set homework');
-  let klass, subjects, bundle = null, snapshot = null;
-  try {
-    [klass, subjects] = await Promise.all([api.teacherClass({ class_id: context.params.classId }), getSubjects()]);
-  } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); return; }
-  const members = listOf(klass?.members), groups = listOf(klass?.groups);
-  setHtml(element, html`<main class="stack"><a href="${href(`/teacher/class/${encodeURIComponent(context.params.classId)}`)}">Back to class</a><h1>Set homework</h1><p>Everyone assigned this homework receives the same questions. Marks are self-marked.</p>
-    <form data-compose class="card stack">
-      <label class="field"><span class="field__label">Title</span><input class="input" name="title" required maxlength="120"></label>
-      <label class="field"><span class="field__label">Subject</span><select class="select" name="subject" required><option value="">Choose a subject</option>${subjects.map(s => html`<option value="${s.subject_id}">${s.level} ${s.subject}</option>`)}</select></label>
-      <label class="field"><span class="field__label">Homework type</span><select class="select" name="kind"><option value="paper">Past paper</option><option value="test">Built test</option></select></label>
-      <div data-selection></div>
-      <label class="field"><span class="field__label">Assign to</span><select class="select" name="target"><option value="class:">Whole class</option>${groups.map(g => html`<option value="group:${g.group_id || g.id}">Group: ${g.name || g.title}</option>`)}${members.map(m => html`<option value="student:${m.student_id || m.user_id || m.id}">Pupil: ${m.display_name || m.name || m.email || 'Pupil'}</option>`)}</select></label>
-      <label class="field"><span class="field__label">Due date and time</span><input class="input" type="datetime-local" name="due" required></label>
-      <button class="btn btn--primary" type="submit">Set homework</button><p data-message role="status"></p>
-    </form></main>`);
-  const form = element.querySelector('form');
-  const selection = element.querySelector('[data-selection]');
-  function drawSelection() {
-    snapshot = null;
-    if (!bundle) { setHtml(selection, html`<p>Choose a subject to select questions.</p>`); return; }
-    if (form.elements.kind.value === 'paper') {
-      const papers = bundle.papers.filter(p => p.question_ids?.length && (paperChoiceGroups(p).length || (!p.choice_rule && paperSessionQuestionIds(p, p.question_ids, bundle.questionsById).length)));
-      setHtml(selection, html`<label class="field"><span class="field__label">Paper</span><select class="select" name="paper" required><option value="">Choose a paper</option>${papers.map(p => html`<option value="${p.paper_id}">${p.title || p.paper_code || p.paper_id}</option>`)}</select></label><p class="small muted">Choose any optional sections after selecting the paper. Incomplete papers cannot be set.</p><div data-paper-choices></div>`);
-    } else {
-      const saved = api.getProgress().custom_tests.filter(test => !test.export_deleted && (test.snapshot?.subjectId === bundle.subject.subject_id && !test.snapshot.choices?.length || test.subject_id === bundle.subject.subject_id && test.question_ids?.length));
-      setHtml(selection, html`${saved.length ? html`<label class="field"><span class="field__label">Saved built test</span><select class="select" name="savedTest"><option value="">Build a new test</option>${saved.map(test => html`<option value="${test.paper_id}">${test.snapshot?.title || test.title}</option>`)}</select></label>` : ''}<label class="field"><span class="field__label">Test length in minutes</span><input class="input" name="minutes" type="number" min="5" max="180" value="30" required></label><button type="button" class="btn" data-build>Build test</button><div data-built>Build a test to preview its fixed question selection.</div>`);
-    }
-  }
-  on(form, 'change', '[name=subject]', async () => {
-    bundle = null; drawSelection();
-    const id = form.elements.subject.value;
-    if (!id) return;
-    try { const loaded = await getBundle(id); if (form.elements.subject.value === id) { bundle = loaded; drawSelection(); } }
-    catch (e) { element.querySelector('[data-message]').textContent = errorText(e); }
-  });
-  on(form, 'change', '[name=kind]', drawSelection);
-  on(form, 'change', '[name=paper]', (_event, input) => {
-    const paper = bundle.papersById.get(input.value), groups = paper ? paperChoiceGroups(paper) : [];
-    setHtml(selection.querySelector('[data-paper-choices]'), html`${officialResourceUrl(paper?.full_paper_pdf_url) ? html`<a href="${officialResourceUrl(paper.full_paper_pdf_url)}" target="_blank" rel="noopener">Open the original paper</a>` : ''}${paper?.choice_note ? html`<p>${paper.choice_note}</p>` : ''}${groups.map((group, index) => html`<fieldset class="stack"><legend>Choice ${index + 1}: choose ${group.count}</legend>${group.options.map((ids, optionIndex) => {
-      const questions = ids.map(id => bundle.questionsById.get(id)).filter(Boolean);
-      const label = questions.map(q => `Question ${q.question_number}${q.part_label || ''}${q.work?.title ? `, ${q.work.title} (${q.work.type})` : ''}`).join(', ') || `Option ${optionIndex + 1}`;
-      return html`<label class="check"><input type="${group.count === 1 ? 'radio' : 'checkbox'}" name="choice-${index}" value="${optionIndex}"><span>${label}</span></label>`;
-    })}</fieldset>`)}`);
-  });
+/** The homework settings, with the old self-marked defaults for rows saved before the rework. */
+export function settingsOf(row) {
+  const marking = ['self', 'ai', 'teacher'].includes(row?.marking) ? row.marking : 'self';
+  let scheme = ['each', 'after_submit', 'never'].includes(row?.scheme_visibility) ? row.scheme_visibility : 'each';
+  if (marking === 'self' && scheme === 'never') scheme = 'each';
+  return { marking, scheme };
+}
 
-  on(form, 'click', '[data-build]', () => {
-    try {
-      const minutes = Number(form.elements.minutes.value);
-      if (!Number.isFinite(minutes) || minutes < 5 || minutes > 180) throw new Error('Choose a test length from 5 to 180 minutes.');
-      const result = buildTest(collapseLinked(bundle.questions, bundle.questionsById), { minutes, seed: Math.floor(Math.random() * 0xffffffff), preferUnseen: false });
-      snapshot = homeworkSnapshot(bundle, result.question_ids, form.elements.title.value || 'Built test');
-      setHtml(element.querySelector('[data-built]'), html`${partsOf(snapshot).length} question parts, ${snapshot.totalMarks} marks. Every pupil receives this selection.<ul>${partsOf(snapshot).map(part => html`<li>${part.reference} (${part.maxMarks} marks)</li>`)}</ul>`);
-    } catch (e) { element.querySelector('[data-built]').textContent = errorText(e); }
-  });
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const button = form.querySelector('[type=submit]');
-    const message = element.querySelector('[data-message]');
-    try {
-      if (!bundle) throw new Error('Choose a subject first.');
-      const title = form.elements.title.value.trim();
-      if (!title) throw new Error('Enter a title.');
-      if (form.elements.kind.value === 'paper') {
-        const paper = bundle.papersById.get(form.elements.paper.value);
-        if (!paper?.question_ids?.length) throw new Error('Choose a paper with questions.');
-        const groups = paperChoiceGroups(paper);
-        const selected = groups.map((group, index) => [...form.querySelectorAll(`[name=choice-${index}]:checked`)].map(input => Number(input.value)));
-        const ids = paperQuestionSelection(paper, groups, selected, bundle.questionsById);
-        if (!ids || !paperSessionQuestionIds(paper, ids, bundle.questionsById).length) throw new Error('Choose the required options. The selected paper must have all required questions and resources available.');
-        snapshot = homeworkSnapshot(bundle, ids, title);
-        if (partsOf(snapshot).some(part => !ids.includes(part.id))) throw new Error('The selected options need additional linked questions. Please choose another paper.');
-      }
-      if (form.elements.kind.value === 'test' && form.elements.savedTest?.value) {
-        const saved = api.getCustomTest(form.elements.savedTest.value);
-        if (!saved || saved.snapshot?.choices?.length) throw new Error('This saved test has changed or contains unsupported choices.');
-        let ids = saved.question_ids;
-        if (saved.snapshot) {
-          const resolvedSaved = resolveTestSnapshot(saved.snapshot, bundle);
-          if (partsOf(saved.snapshot).some(part => !resolvedSaved.has(part.id))) throw new Error('This saved test has changed or contains unavailable questions.');
-          ids = partsOf(saved.snapshot).map(part => resolvedSaved.get(part.id).question.question_id);
-        }
-        if (!ids?.length || ids.some(id => !bundle.questionsById.has(id))) throw new Error('Some saved questions are unavailable.');
-        snapshot = homeworkSnapshot(bundle, ids, title);
-      }
-      if (!snapshot) throw new Error('Build the test first or choose a saved test.');
-      const [targetKind, targetId] = form.elements.target.value.split(':');
-      const due = new Date(form.elements.due.value);
-      if (!Number.isFinite(due.valueOf())) throw new Error('Choose a due date.');
-      button.disabled = true;
-      await api.teacherCreateHomework({ p_class_id: context.params.classId, p_title: title, p_kind: form.elements.kind.value, p_due_at: due.toISOString(), p_snapshot: { ...snapshot, title }, p_target_kind: targetKind, p_target_id: targetId || null });
-      message.textContent = 'Homework set.';
-      context.navigate(`/teacher/class/${encodeURIComponent(context.params.classId)}`);
-    } catch (e) { message.textContent = errorText(e); button.disabled = false; }
-  });
+/** The three "how this homework works" steps for a marking method and mark scheme access. */
+export function howItWorks({ marking, scheme }) {
+  const steps = [html`<li><b>Answer</b> every question. Type it or write it by hand. Your answers save on this device as you go.</li>`];
+  if (scheme === 'each') steps.push(html`<li><b>Open the mark scheme</b> for a question when you are ready. Opening it saves and locks that answer.</li>`);
+  else if (scheme === 'after_submit' && marking === 'self') steps.push(html`<li><b>Lock your answers.</b> The mark scheme opens once your answers are locked.</li>`);
+  else if (scheme === 'after_submit') steps.push(html`<li><b>Hand it in.</b> The mark scheme opens after you hand in.</li>`);
+  else steps.push(html`<li><b>Hand it in.</b> You won't see the mark scheme for this homework.</li>`);
+  if (marking === 'self') steps.push(html`<li><b>Mark each answer</b> against the mark scheme, then hand it in. Your teacher can change any mark.</li>`);
+  else if (marking === 'ai') steps.push(html`<li><b>AI marks it and your teacher checks it.</b> You see your marks and feedback once your teacher has checked them.</li>`);
+  else steps.push(html`<li><b>Your teacher marks it.</b> You see your marks and feedback once they have marked it.</li>`);
+  return html`<ol class="hw-steps">${steps}</ol>`;
+}
+
+const rowHref = (row, suffix = '') => href(`${isPersonalised(row) ? '/homework/personalised/' : '/homework/'}${encodeURIComponent(row.homework_id)}${suffix}`);
+
+function sizeText(row, { marking = true } = {}) {
+  const bits = [];
+  if (row.question_count) bits.push(plural(Number(row.question_count), 'question'));
+  if (row.total_marks != null && !isPersonalised(row)) bits.push(plural(Number(row.total_marks), 'mark'));
+  if (row.suggested_minutes) bits.push(`about ${fmtMinutes(Number(row.suggested_minutes))}`);
+  if (marking) bits.push(markingLabel(settingsOf(row).marking).replace('AI marked, you check', 'AI marked, teacher checks').toLowerCase());
+  return bits.join(' · ');
+}
+
+function statusOf(row) {
+  const { marking } = settingsOf(row);
+  const total = Number(row.question_count) || 0, answered = Number(row.answered) || 0;
+  if (row.empty) return { text: 'No matching questions. Let your teacher know.', pct: 0 };
+  if (!row.submitted_at) return { text: row.started_at ? `${answered} of ${total} saved` : 'Not started', pct: total ? Math.round(answered / total * 100) : 0 };
+  if (marking !== 'self' && Number(row.reviewed || 0) < total) return { text: 'Waiting for your teacher to mark', pct: 0 };
+  return { text: Number(row.reviewed) ? 'Marked. See your marks and feedback' : 'Handed in', pct: 100 };
+}
+
+async function subjectMap() {
+  try { return new Map((await getSubjects()).map(subject => [subject.subject_id, subject])); } catch { return new Map(); }
+}
+
+function homeworkCard(row, subjects) {
+  const done = Boolean(row.submitted_at), overdue = !done && Date.parse(row.due_at) < Date.now();
+  const status = statusOf(row), subject = subjects.get(row.subject_id);
+  const late = done && Date.parse(row.submitted_at) > Date.parse(row.due_at);
+  return html`<article class="card hw-card ${done ? 'hw-card--done' : ''}" style="${subject ? scStyle(subject) : ''}">
+    <div class="hw-card__top"><span class="tag hw-tag">${KIND[row.kind] || 'Homework'}</span><span class="small muted">${row.class_name || ''}</span>${overdue ? html`<span class="tag hw-late">Overdue</span>` : ''}</div>
+    <h3 class="hw-card__title">${row.title}</h3>
+    ${isPersonalised(row) ? html`<p class="small muted">${row.kind === 'mistakes' ? 'Questions picked for you: ones you lost marks on before.' : 'Questions picked for you on the topics your teacher chose.'}</p>` : ''}
+    ${row.instructions ? html`<p class="hw-instr">“${row.instructions}”</p>` : ''}
+    <p class="hw-card__due">${done ? `Handed in ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}${late ? ', late' : ', on time'}` : `${overdue ? 'Was due' : 'Due'} ${dueText(row.due_at).replace(/^./, c => c.toLowerCase())}`}</p>
+    <p class="small">${sizeText(row)}</p>
+    <div class="hw-card__status"><span class="hw-bar" aria-hidden="true"><i style="width:${status.pct}%"></i></span><span class="small">${status.text}</span></div>
+    <a class="btn btn--sm ${done ? '' : 'btn--primary'}" href="${rowHref(row)}">${done ? 'See your answers' : row.started_at ? 'Carry on' : 'Start'}</a>
+  </article>`;
 }
 
 export async function mountStudentHomework(element, context) {
   context.setTitle('Homework');
   try {
-    const rows = listOf(await api.studentListHomework());
-    setHtml(element, html`<main class="stack"><a href="#/classes">Back to classes</a><h1>Homework</h1>${rows.length ? html`<div class="stack">${rows.map(row => html`<article class="card"><h2>${row.title}</h2><p>Due ${dateText(row.due_at)}</p><p>${homeworkStatus(row)}</p><a class="btn" href="${href(`${row.kind === 'topic' || row.kind === 'mistakes' ? '/homework/personalised/' : '/homework/'}${encodeURIComponent(row.homework_id)}`)}">${row.submitted_at ? 'View homework' : 'Open homework'}</a></article>`)}</div>` : html`<p>No homework assigned yet.</p>`}</main>`);
+    const [rows, subjects] = await Promise.all([api.studentListHomework().then(listOf), subjectMap()]);
+    const todo = rows.filter(row => !row.submitted_at), done = rows.filter(row => row.submitted_at).reverse();
+    const classes = [...new Set(rows.map(row => row.class_name).filter(Boolean))];
+    setHtml(element, html`<div class="stack stack--lg">
+      ${pageHead({ title: 'Homework', sub: classes.length ? html`<span class="hand">from ${classes.join(', ')}</span>` : '', actions: html`<a class="btn btn--sm" href="#/classes">My classes</a>` })}
+      ${rows.length ? html`
+        <section class="stack"><h2 class="hw-section">To do <span class="muted">${todo.length}</span></h2>
+          ${todo.length ? html`<div class="hw-cards">${todo.map(row => homeworkCard(row, subjects))}</div>` : html`<p class="muted">Nothing to do. Well done.</p>`}</section>
+        ${done.length ? html`<section class="stack"><h2 class="hw-section">Handed in <span class="muted">${done.length}</span></h2><div class="hw-cards">${done.map(row => homeworkCard(row, subjects))}</div></section>` : ''}`
+        : html`<p class="muted">No homework yet. When your teacher sets some, it appears here.</p>`}
+    </div>`);
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
+}
+
+/** The pupil's list entry for one homework: the start page and the doing page read their settings from it. */
+async function findRow(context) {
+  const personalised = context.path?.startsWith('/homework/personalised/') || Boolean(context.homeworkAdapter?.draftPrefix);
+  const rows = listOf(await (personalised ? api.studentListPersonalisedHomework() : api.studentListHomework()));
+  return rows.find(row => row.homework_id === context.params.homeworkId) || null;
+}
+
+/** Separate start page: details, the teacher's instructions and how it is marked. */
+export async function mountHomeworkStart(element, context) {
+  context.setTitle('Homework');
+  let row, subjects;
+  try { [row, subjects] = await Promise.all([findRow(context), subjectMap()]); }
+  catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); return; }
+  if (!row) { setHtml(element, html`<p role="alert">This homework is not available. It may have been removed, or you may have left the class.</p><p><a class="btn" href="#/homework">Back to homework</a></p>`); return; }
+  context.setTitle(row.title);
+  const settings = settingsOf(row), subject = subjects.get(row.subject_id);
+  const fact = (value, label) => html`<div><b>${value}</b><span>${label}</span></div>`;
+  const done = Boolean(row.submitted_at);
+  setHtml(element, html`<div class="stack stack--lg hw-start">
+    ${pageHead({ title: row.title, crumbs: [{ label: 'Homework', href: '#/homework' }, { label: row.title }], sub: row.class_name ? html`<span class="hand">set by ${row.class_name}</span>` : '' })}
+    <div class="card hw-intro" style="${subject ? scStyle(subject) : ''}">
+      <div class="hw-intro__facts">
+        ${fact(dueText(row.due_at), Date.parse(row.due_at) < Date.now() && !done ? 'was due' : 'due')}
+        ${fact(row.question_count ?? '?', Number(row.question_count) === 1 ? 'question' : 'questions')}
+        ${isPersonalised(row) ? fact(KIND[row.kind], row.kind === 'mistakes' ? 'from your mistakes' : 'picked for you') : fact(row.total_marks ?? '?', 'marks')}
+        ${row.suggested_minutes ? fact(`~${fmtMinutes(Number(row.suggested_minutes))}`, 'suggested') : fact(settings.marking === 'self' ? 'Self' : settings.marking === 'ai' ? 'AI + teacher' : 'Teacher', 'marked')}
+      </div>
+      ${row.instructions ? html`<div class="hw-instr"><span class="field__label">From your teacher</span><p>${row.instructions}</p></div>` : ''}
+      <div><span class="field__label">How this homework works</span>${howItWorks(settings)}</div>
+      ${row.empty ? html`<p role="alert">There are no matching questions for you in this homework. Please let your teacher know.</p>`
+        : html`<div class="row"><a class="btn btn--primary btn--lg" href="${rowHref(row, '/do')}">${done ? 'See your answers' : row.started_at ? 'Carry on' : 'Start homework'}</a>
+          <span class="small muted">${done ? statusOf(row).text : 'You can stop and come back before the due date.'}</span></div>`}
+    </div></div>`);
 }
 
 export async function mountHomeworkSession(element, context) {
   context.setTitle('Homework');
   const adapter = context.homeworkAdapter || { start: api.studentStartHomework, reveal: api.studentRevealHomeworkAnswer, submit: api.studentSubmitHomework };
-  let state, bundle;
+  const personalised = Boolean(adapter.draftPrefix);
+  let state, bundle, row = null;
   try {
-    state = await adapter.start({ p_homework_id: context.params.homeworkId });
+    [state, row] = await Promise.all([adapter.start({ p_homework_id: context.params.homeworkId }), findRow({ ...context, homeworkAdapter: adapter }).catch(() => null)]);
     bundle = await getBundle(state.snapshot.subjectId);
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); return; }
+  const { marking, scheme } = settingsOf(row);
+  const startHref = href(`${personalised ? '/homework/personalised/' : '/homework/'}${encodeURIComponent(state.homework_id)}`);
   const parts = partsOf(state.snapshot);
   const resolved = resolveTestSnapshot(state.snapshot, bundle);
   if (!parts.length || parts.some(p => !resolved.has(p.id))) {
     setHtml(element, html`<p role="alert">Some homework questions have changed or are unavailable. Please ask your teacher for help.</p>`); return;
   }
+  context.setTitle(state.title);
   const answers = new Map(listOf(state.answers).map(a => [a.question_id, a]));
   let feedback = new Map();
   if (state.submitted_at && adapter.reviews) {
     try { feedback = new Map(listOf(await adapter.reviews({ p_homework_id: state.homework_id })).map(r => [r.question_id, r])); } catch { /* Homework remains accessible if feedback is unavailable. */ }
   }
   const owner = api.cloudAccountId();
-  const storageId = `${context.homeworkAdapter?.draftPrefix || 'fixed'}:${state.homework_id}`;
+  const storageId = `${adapter.draftPrefix || 'fixed'}:${state.homework_id}`;
   let savedDrafts = {};
   try { savedDrafts = await api.homeworkDraftLoad(storageId) || {}; } catch { /* Draft saving errors are reported when an edit is made. */ }
   // The account copy wins when another device saved more recently.
@@ -172,7 +189,10 @@ export async function mountHomeworkSession(element, context) {
     }
   } catch { /* the device copy is still used */ }
   const drafts = new Map(Object.entries(savedDrafts).filter(([id]) => parts.some(part => part.id === id)).map(([id, draft]) => [id, answers.has(id) ? { mark: draft?.mark } : draft])), editors = new Map();
-  let busy = false, disposed = false, draftTimer = null, draftWrites = Promise.resolve(), lastTyped = null, draftStatus = { state: 'idle' };
+  let busy = false, disposed = false, draftTimer = null, draftWrites = Promise.resolve(), saveNote = 'saved', lastTyped = null, draftStatus = { state: 'idle' };
+  const allLocked = () => parts.every(part => answers.has(part.id));
+  const showsScheme = id => answers.has(id) && (scheme === 'each' || (scheme === 'after_submit' && (Boolean(state.submitted_at) || (marking === 'self' && allLocked()))));
+  const hasWork = id => answers.has(id) || Boolean(drafts.get(id)?.text?.trim() || drafts.get(id)?.ink);
   const draftStatusText = id => id === lastTyped ? accountDrafts.statusText(draftStatus) : '';
   function refreshDraftStatus() {
     for (const line of element.querySelectorAll('[data-draft-status]')) {
@@ -184,6 +204,7 @@ export async function mountHomeworkSession(element, context) {
   const stopDraftStatus = accountDrafts.onStatus(next => { draftStatus = next; if (!disposed) refreshDraftStatus(); });
   function queueDraftSave() {
     clearTimeout(draftTimer);
+    saveNote = 'saving…'; updateBar();
     draftTimer = setTimeout(() => { void flushDrafts(); }, 350);
   }
   function flushDrafts() {
@@ -194,25 +215,57 @@ export async function mountHomeworkSession(element, context) {
       if (api.cloudAccountId() !== owner) throw new Error('Account changed; the draft was not saved.');
       await api.homeworkDraftSave(storageId, snapshot);
       if (!state.submitted_at) accountDrafts.save(accountKey, snapshot, savedAt);
+      saveNote = 'saved'; if (!disposed) updateBar();
     });
-    draftWrites.catch(() => { const status = element.querySelector('[data-status]'); if (status && !disposed) status.textContent = 'Could not save this draft on this device. Keep this page open and try again.'; });
+    draftWrites.catch(() => { saveNote = 'not saved'; const status = element.querySelector('[data-status]'); if (status && !disposed) status.textContent = 'Could not save this draft on this device. Keep this page open and try again.'; updateBar(); });
     return draftWrites;
   }
+  function updateBar() {
+    const done = parts.filter(part => hasWork(part.id)).length;
+    for (const dot of element.querySelectorAll('[data-jump]')) dot.classList.toggle('is-done', hasWork(parts[Number(dot.dataset.jump)].id));
+    const progress = element.querySelector('[data-progress]');
+    if (progress) progress.textContent = state.submitted_at ? 'Handed in' : `${done} of ${parts.length} answered · ${saveNote}`;
+  }
   function disposeEditors() { for (const editor of editors.values()) editor.destroy(); editors.clear(); }
+  function handInLabel() {
+    if (marking === 'self' && scheme === 'after_submit' && !allLocked()) return 'Lock answers and open mark scheme';
+    return 'Hand in homework';
+  }
+  function footNote() {
+    if (scheme === 'after_submit' && marking === 'self') return allLocked() ? 'Mark each answer, then hand in.' : 'The mark scheme opens once your answers are locked.';
+    if (scheme === 'after_submit') return 'The mark scheme opens after you hand in.';
+    if (scheme === 'never') return "Handing in locks your answers. You won't see the mark scheme for this homework.";
+    return marking === 'self' ? 'Open each mark scheme and mark your answer, then hand in.' : 'Handing in locks any answers you have not checked yet.';
+  }
+  function partCard(part, i) {
+    const id = part.id, q = resolved.get(id).question, answer = answers.get(id), draft = drafts.get(id) || {};
+    const locked = Boolean(answer) || Boolean(state.submitted_at), review = feedback.get(id);
+    return html`<article class="card stack" style="min-width:0;overflow-wrap:anywhere" id="hw-q-${i}" data-part="${id}">
+      <h2>Question ${i + 1} <span class="small muted">· ${plural(part.maxMarks, 'mark')}</span></h2>${questionBody(q)}
+      <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${id}" ${locked ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>${locked ? '' : html`<p class="draft-status small" data-draft-status="${id}" aria-live="polite" hidden></p>`}
+      <details><summary>Handwritten answer${answer?.ink || draft.ink ? ' (saved)' : ''}</summary><div data-ink="${id}"></div></details>
+      ${answer ? html`<p class="small muted">Answer saved and locked.</p>` : ''}
+      ${showsScheme(id) ? html`<h3>Mark scheme</h3>${markSchemeBody(q, { wholeQuestion: false })}` : ''}
+      ${answer && marking === 'self' && showsScheme(id) ? html`<label class="field"><span class="field__label">Your mark out of ${part.maxMarks}</span><input class="input" type="number" min="0" max="${part.maxMarks}" step="1" data-mark="${id}" value="${answer.mark ?? draft.mark ?? ''}" ${state.submitted_at ? 'disabled' : ''}></label>` : ''}
+      ${review ? html`<div class="hw-instr"><span class="field__label">Your teacher</span><p><b>${review.mark} / ${part.maxMarks}</b>${review.feedback ? html`. ${review.feedback}` : ''}</p></div>`
+        : state.submitted_at && marking !== 'self' ? html`<p class="small muted">Waiting for your teacher to mark this.</p>` : ''}
+      ${!answer && !state.submitted_at && scheme === 'each' ? html`<div class="row row--tight"><button type="button" class="btn btn--sm" data-reveal="${id}">Save answer and open mark scheme</button></div>` : ''}
+    </article>`;
+  }
   function draw() {
     disposeEditors();
-    setHtml(element, html`<main class="stack"><a href="#/homework">Back to homework</a><h1>${state.title}</h1><p>Due ${dateText(state.due_at)}. This homework is self-marked.</p>
-      <p>Opening a mark scheme saves and locks your typed and handwritten answer. Until then, unfinished answers are saved to your account, so you can carry on from any device.</p>
-      ${pickedUpAt && !state.submitted_at ? html`<p class="draft-status">Carried on from another device · saved ${new Date(pickedUpAt).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>` : ''}
-      ${parts.map((part, i) => {
-        const q = resolved.get(part.id).question, answer = answers.get(part.id), draft = drafts.get(part.id) || {};
-        return html`<article class="card stack" style="min-width:0;overflow-wrap:anywhere" data-part="${part.id}"><h2>Question ${i + 1} <span class="small">${part.maxMarks} marks</span></h2>${questionBody(q)}
-          <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${part.id}" ${answer ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>${answer ? '' : html`<p class="draft-status small" data-draft-status="${part.id}" aria-live="polite" hidden></p>`}
-          <details><summary>Handwritten answer${answer?.ink || draft.ink ? ' (saved)' : ''}</summary><div data-ink="${part.id}"></div></details>
-          ${answer ? html`<p class="small">Answer locked when the mark scheme was opened.</p><h3>Mark scheme</h3>${markSchemeBody(q, { wholeQuestion: false })}${feedback.has(part.id) ? html`<p><b>Teacher mark: ${feedback.get(part.id).mark} / ${part.maxMarks}</b></p><p>${feedback.get(part.id).feedback}</p>` : ''}<label class="field"><span class="field__label">Your self-mark out of ${part.maxMarks}</span><input class="input" type="number" min="0" max="${part.maxMarks}" step="1" data-mark="${part.id}" value="${answer.mark ?? draft.mark ?? ''}" ${state.submitted_at ? 'disabled' : ''}></label>` : html`<button type="button" class="btn" data-reveal="${part.id}">Save answer and open mark scheme</button>`}
-        </article>`;
-      })}
-      ${state.submitted_at ? html`<p>Submitted ${dateText(state.submitted_at)}</p>` : html`<button type="button" class="btn btn--primary" data-submit>Submit homework</button>`}<p role="status" data-status></p></main>`);
+    setHtml(element, html`<div class="stack hw-doing">
+      <div class="hw-doing__bar"><a class="btn btn--sm btn--ghost" href="${startHref}">‹ Details</a><b class="hw-doing__title">${state.title}</b>
+        <div class="hw-qnav">${parts.map((_part, i) => html`<button type="button" class="hw-qdot" data-jump="${i}" aria-label="Go to question ${i + 1}">${i + 1}</button>`)}</div>
+        <span class="small muted" data-progress></span></div>
+      ${parts.map(partCard)}
+      ${state.submitted_at
+        ? html`<p>Handed in ${dueText(state.submitted_at).replace(/^./, c => c.toLowerCase())}.${marking !== 'self' && feedback.size < parts.length ? ' Your teacher has not finished marking it yet.' : ''}</p>`
+        : html`<div class="row row--between"><span class="small muted">${footNote()}</span><button type="button" class="btn btn--primary btn--lg" data-submit>${handInLabel()}</button></div>`}
+      <p role="status" data-status></p></div>`);
+    updateBar();
+    if (pickedUpAt && !state.submitted_at) element.querySelector('.hw-doing__bar')?.insertAdjacentHTML('afterend', String(html`<p class="draft-status">Carried on from another device · saved ${new Date(pickedUpAt).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>`));
+    refreshDraftStatus();
     for (const details of element.querySelectorAll('details')) {
       if (details.open && details.querySelector('[data-ink]')) mountEditor(details);
     }
@@ -221,16 +274,28 @@ export async function mountHomeworkSession(element, context) {
     const target = details.querySelector('[data-ink]');
     if (!target || !details.open || editors.has(target.dataset.ink)) return;
     const id = target.dataset.ink, answer = answers.get(id), draft = drafts.get(id) || {};
-    const editor = createInkEditor(target, { value: answer?.ink ?? draft.ink, readOnly: Boolean(answer), controlsBelow: true,
+    const editor = createInkEditor(target, { value: answer?.ink ?? draft.ink, readOnly: Boolean(answer) || Boolean(state.submitted_at), controlsBelow: true,
       onChange: value => { const previous = drafts.get(id) || {}; drafts.set(id, { ...previous, ink: value }); lastTyped = id; queueDraftSave(); } });
     editors.set(id, editor);
   }
+  async function lock(id) {
+    editors.get(id)?.finishStroke();
+    const draft = drafts.get(id) || {};
+    const answer = await adapter.reveal({ p_homework_id: state.homework_id, p_question_id: id, p_typed_answer: draft.text || '', p_ink: draft.ink || null });
+    if (!answer?.opened_at || answer.question_id !== id) throw new Error('The saved answer could not be confirmed. Try again.');
+    answers.set(id, answer); drafts.delete(id);
+  }
+  function freeze() { busy = true; for (const editor of editors.values()) editor.finishStroke(); element.querySelectorAll('button, textarea, input').forEach(el => { el.disabled = true; }); }
+  const status = text => { const line = element.querySelector('[data-status]'); if (line) line.textContent = text; };
   element.addEventListener('toggle', event => {
     if (event.target.matches?.('details') && !busy) mountEditor(event.target);
   }, true);
   draw();
+  on(element, 'click', '[data-jump]', (_event, button) => {
+    element.querySelector(`#hw-q-${button.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   on(element, 'input', '[data-answer]', (_event, input) => {
-    if (answers.has(input.dataset.answer) || busy) return;
+    if (answers.has(input.dataset.answer) || busy || state.submitted_at) return;
     const draft = drafts.get(input.dataset.answer) || {};
     drafts.set(input.dataset.answer, { ...draft, text: input.value }); lastTyped = input.dataset.answer; queueDraftSave();
   });
@@ -240,50 +305,70 @@ export async function mountHomeworkSession(element, context) {
   });
   on(element, 'click', '[data-reveal]', async (_event, button) => {
     if (busy) return;
-    const id = button.dataset.reveal;
-    editors.get(id)?.finishStroke();
-    const draft = drafts.get(id) || {};
-    // Freeze the entire page while the server commits the answer. On failure, no scheme is rendered.
-    busy = true; disposeEditors(); element.querySelectorAll('button, textarea, input').forEach(el => { el.disabled = true; });
-    try {
-      const answer = await adapter.reveal({ p_homework_id: state.homework_id, p_question_id: id, p_typed_answer: draft.text || '', p_ink: draft.ink || null });
-      if (!answer?.opened_at || answer.question_id !== id) throw new Error('The saved answer could not be confirmed. Try again.');
-      answers.set(id, answer); drafts.delete(id); void flushDrafts();
-      if (!disposed) draw();
-    } catch (e) { if (!disposed) { draw(); element.querySelector('[data-status]').textContent = errorText(e); } }
+    // Freeze the page while the server commits the answer. On failure, no scheme is shown.
+    freeze();
+    try { await lock(button.dataset.reveal); void flushDrafts(); if (!disposed) draw(); }
+    catch (e) { if (!disposed) { draw(); status(errorText(e)); } }
     finally { busy = false; }
   });
   on(element, 'click', '[data-submit]', async () => {
     if (busy) return;
-    const marks = {};
-    for (const part of parts) {
-      const answer = answers.get(part.id), raw = drafts.get(part.id)?.mark ?? answer?.mark;
-      if (!answer || raw === '' || raw == null || !Number.isInteger(Number(raw)) || Number(raw) < 0 || Number(raw) > part.maxMarks) {
-        element.querySelector('[data-status]').textContent = 'Open each mark scheme and enter a self-mark for every part before submitting.'; return;
-      }
-      marks[part.id] = Number(raw);
+    const pending = parts.filter(part => !answers.has(part.id));
+    if (pending.length) {
+      const blank = pending.filter(part => !hasWork(part.id)).length;
+      const lockOnly = marking === 'self' && scheme !== 'never';
+      const ok = await openModal({
+        title: lockOnly && scheme === 'after_submit' ? 'Lock your answers?' : 'Hand in homework?',
+        body: html`<p>${lockOnly ? "Your answers will be locked and you can't change them. The mark scheme then opens so you can mark them." : "Your answers will be locked and you can't change them after this."}</p>
+          ${blank ? html`<p><b>${plural(blank, 'question')} ${blank === 1 ? 'has' : 'have'} no answer.</b></p>` : ''}`,
+        actions: [{ label: 'Keep working', cancel: true }, { label: lockOnly ? 'Lock answers' : 'Hand in', variant: 'primary', collect: () => true }],
+      });
+      if (!ok || disposed) return;
+      freeze();
+      try { for (const part of pending) await lock(part.id); void flushDrafts(); }
+      catch (e) { busy = false; if (!disposed) { draw(); status(errorText(e)); } return; }
+      busy = false;
     }
-    busy = true; element.querySelector('[data-submit]').disabled = true;
+    const marks = {};
+    if (marking === 'self') {
+      for (const part of parts) {
+        const raw = drafts.get(part.id)?.mark ?? answers.get(part.id)?.mark;
+        if (raw === '' || raw == null || !Number.isInteger(Number(raw)) || Number(raw) < 0 || Number(raw) > part.maxMarks) {
+          if (!disposed) {
+            draw();
+            status('Mark every answer against the mark scheme, then hand in.');
+            element.querySelector(`[data-mark="${CSS.escape(part.id)}"]`)?.focus();
+          }
+          return;
+        }
+        marks[part.id] = Number(raw);
+      }
+    }
+    freeze();
     try {
-      const result = await adapter.submit({ p_homework_id: state.homework_id, p_marks: marks });
+      const result = await adapter.submit({ p_homework_id: state.homework_id, p_marks: marking === 'self' ? marks : null });
       state.submitted_at = result.submitted_at;
       clearTimeout(draftTimer);
       await draftWrites.catch(() => {});
       if (api.cloudAccountId() === owner) await api.homeworkDraftClear(storageId).catch(() => {});
       accountDrafts.remove([accountKey]);
       for (const answer of listOf(result.answers)) answers.set(answer.question_id, { ...answers.get(answer.question_id), ...answer });
-      if (!disposed) { draw(); toast('Homework submitted.'); }
-    } catch (e) { if (!disposed) { element.querySelector('[data-status]').textContent = errorText(e); element.querySelector('[data-submit]').disabled = false; } }
+      if (!disposed) { draw(); toast('Homework handed in.'); }
+    } catch (e) { if (!disposed) { draw(); status(errorText(e)); } }
     finally { busy = false; }
   });
   return () => { disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
 }
+
+const markText = a => a.mark == null ? 'not marked yet' : `${a.mark} / ${a.max_marks}`;
+const sourceText = (a, marking) => a.source === 'teacher_marked' ? 'Teacher marked' : a.mark == null ? (marking === 'ai' ? 'Waiting for AI and your check' : 'Waiting for your marking') : 'Self-marked';
 
 export async function mountHomeworkResults(element, context) {
   context.setTitle('Homework results');
   try {
     const result = await (context.homeworkAdapter?.results || api.teacherHomeworkResults)({ p_homework_id: context.params.homeworkId });
     const klass = await api.teacherClass({ class_id: result.class_id });
+    const { marking, scheme } = settingsOf(result);
     const names = new Map(listOf(klass.members).map(member => [member.student_id, member.display_name]));
     const rows = listOf(result.students).map(row => ({
       ...row, elapsed_seconds: row.elapsed_seconds ?? homeworkElapsedSeconds(row),
@@ -291,6 +376,7 @@ export async function mountHomeworkResults(element, context) {
     const partLabel = (row, id) => partsOf(row.snapshot || result.snapshot).find(part => part.id === id)?.reference || id;
     const lost = new Map();
     for (const row of rows.filter(row => row.submitted_at)) for (const answer of listOf(row.answers)) {
+      if (!Number.isFinite(Number(answer.lost_marks)) || answer.mark == null) continue;
       for (const item of [...listOf(answer.topics).map(t => ({ ...t, kind: 'Topic' })), ...listOf(answer.spec_points).map(t => ({ ...t, kind: 'Specification point' }))]) {
         const key = `${item.kind}:${item.id}`;
         const entry = lost.get(key) || { ...item, marks: 0, teacher: 0, self: 0 };
@@ -299,10 +385,17 @@ export async function mountHomeworkResults(element, context) {
       }
     }
     const losses = [...lost.values()].filter(item => item.marks > 0).sort((a, b) => b.marks - a.marks);
-    setHtml(element, html`<main class="stack"><h1>${result.title}</h1><p>Due ${dateText(result.due_at)}. ${context.homeworkAdapter?.effectiveScores ? 'Scores show teacher marks where reviewed and self marks otherwise.' : 'Scores are self-marked by pupils.'}</p>
-      <h2>Lost marks across submitted work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
+    const waiting = rows.filter(row => row.submitted_at && listOf(row.answers).some(a => a.mark == null)).length;
+    const total = (row, key) => listOf(row.answers).reduce((sum, a) => sum + (Number(a[key]) || 0), 0);
+    setHtml(element, html`<main class="stack"><h1>${result.title}</h1>
+      <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}. Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
+      ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}
       <div data-chase></div>
-      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dateText(row.submitted_at)}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}<p>${context.homeworkAdapter?.effectiveScores ? (listOf(row.answers).every(a => a.source === 'teacher_marked') ? 'Teacher marked total' : listOf(row.answers).every(a => a.source !== 'teacher_marked') ? 'Self-marked total' : 'Total (teacher and self marks)') : 'Self-marked'}: ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.mark) || 0), 0)} / ${listOf(row.answers).reduce((sum, a) => sum + (Number(a.max_marks) || 0), 0)}</p><ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${context.homeworkAdapter?.effectiveScores && a.source === 'teacher_marked' ? 'Teacher marked' : 'Self-marked'} ${a.mark} / ${a.max_marks}, ${a.lost_marks} lost</li>`)}</ul>${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">Review answers</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
+      <h2>Lost marks across marked work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
+      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: result.due_at })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.</p>` : ''}
+        <p>${listOf(row.answers).some(a => a.mark == null) ? `Marked so far: ${total(row, 'mark')}` : `Total: ${total(row, 'mark')}`} / ${total(row, 'max_marks')}</p>
+        <ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${sourceText(a, marking)}${a.mark == null ? '' : ` ${markText(a)}, ${a.lost_marks} lost`}</li>`)}</ul>
+        ${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">${listOf(row.answers).some(a => a.mark == null) ? 'Mark answers' : 'Review answers'}</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
     void mountChaseList(element.querySelector('[data-chase]'), { homeworkId: result.homework_id || context.params.homeworkId,
       personalised: String(context.path || '').startsWith('/teacher/personalised/'), names, dueAt: result.due_at });
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
