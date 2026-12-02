@@ -37,6 +37,24 @@ function rememberStaff(staff) {
     else localStorage.removeItem(staffKey());
   } catch { /* storage can be blocked; the tab then appears once the check returns */ }
 }
+// Pupils in a class get a Homework tab (after Data Hub, before the staff tab). Remembered like the staff check.
+const memberKey = () => `ppp.member.${api.cloudAccountId()}`;
+function rememberedMember() {
+  try {
+    return Boolean(api.cloudAccountId()) && localStorage.getItem(memberKey()) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberMember(member) {
+  try {
+    if (member) localStorage.setItem(memberKey(), '1');
+    else localStorage.removeItem(memberKey());
+  } catch { /* the tab then appears once the check returns */ }
+}
+const homeworkTab = (className) =>
+  html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>${icon('book', { size: 16 })}<span>Homework</span></a>`;
+
 const teacherTab = (className) =>
   html`<a class="${className} ${className}--staff" href="#${TEACHER_TAB.path}" data-nav="${TEACHER_TAB.path}" data-staff-tab>${icon('cap', { size: 16 })}<span>Teacher<span class="staff-tab__more"> terminal</span></span></a>`;
 
@@ -64,11 +82,12 @@ function frame() {
   const initials = user ? user.display_name.trim().slice(0, 1).toUpperCase() : '';
   const { main, more } = navGroups();
   const staff = Boolean(user) && rememberedStaff();
+  const member = Boolean(user) && rememberedMember();
   return html`<div class="app" data-layout="${user ? 'app' : 'public'}">
     <header class="topnav">
       ${brand()}
       ${user
-        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${staff ? teacherTab('topnav__tab') : ''}</nav>
+        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${member ? homeworkTab('topnav__tab') : ''}${staff ? teacherTab('topnav__tab') : ''}</nav>
             <div class="topnav__right">
               ${user.is_demo ? html`<button type="button" class="btn btn--sm topnav__leave" data-logout>${icon('logout', { size: 15 })} Sign out of demo</button>` : ''}
               <a class="tag topnav__count" href="${links.hub()}" data-answered>${answeredCount()} answered</a>
@@ -78,7 +97,7 @@ function frame() {
                 <div class="menu__panel card">
                   <p class="menu__who"><strong>${user.display_name}</strong><span class="small muted">${user.is_demo ? 'Demo account' : user.email || 'Your account'}</span></p>
                   <nav class="menu__links" aria-label="More">
-                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${staff ? teacherTab('menu__item') : ''}</span>
+                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${member ? homeworkTab('menu__item') : ''}${staff ? teacherTab('menu__item') : ''}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
                     ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
                     <a class="menu__item" href="${links.account()}" data-nav="/account">Account and settings</a>
@@ -160,7 +179,22 @@ export function render() {
   setHtml(root, frame());
   mountBell(root);
   if (!api.cloudAccountId()) return;
-  const drawn = rememberedStaff();
+  const drawn = rememberedStaff(), drawnMember = rememberedMember();
+  api.myClasses().then(classes => {
+    const member = Array.isArray(classes) && classes.length > 0;
+    rememberMember(member);
+    if (member === drawnMember || !root.isConnected) return;
+    for (const tab of $$('[data-homework-tab]', root)) tab.remove();
+    if (member) {
+      for (const [selector, className] of [['.topnav__tabs', 'topnav__tab'], ['.menu__tabs', 'menu__item']]) {
+        const bar = $(selector, root), staffTab = bar?.querySelector('[data-staff-tab]');
+        if (staffTab) staffTab.insertAdjacentHTML('beforebegin', String(homeworkTab(className)));
+        else bar?.insertAdjacentHTML('beforeend', String(homeworkTab(className)));
+      }
+      setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
+      refreshBell({ force: true });
+    }
+  }).catch(() => {}); // Class lookups must never interrupt the shell.
   api.isTeacher().then(staff => {
     rememberStaff(staff);
     if (!root.isConnected) return;
