@@ -287,18 +287,6 @@ a.tag {
 .menu__item:hover {
   background: var(--surface-2);
 }
-/* Join a class: a code box that opens in place inside the account menu. */
-.menu__join > summary { cursor: pointer; list-style: none; }
-.menu__join > summary::-webkit-details-marker { display: none; }
-.menu__join > summary::after { content: "+"; font-weight: 700; color: var(--ink-soft, inherit); }
-.menu__join[open] > summary { background: var(--surface-2); }
-.menu__join[open] > summary::after { content: "\2212"; }
-.menu__join-form { display: grid; gap: 8px; padding: 10px 8px 12px; }
-.menu__join-form .field { gap: 4px; }
-.menu__join-form .input--code { font-size: 17px; letter-spacing: 0.12em; padding-block: 8px; }
-.menu__join-form .input--code::placeholder { letter-spacing: 0.12em; opacity: 0.35; }
-.menu__join-form .form-error { margin: 0; }
-.menu__join-form .btn { justify-self: start; }
 .menu__item.is-active {
   background: var(--ink);
   color: var(--surface);

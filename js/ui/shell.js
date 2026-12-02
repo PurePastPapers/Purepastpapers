@@ -77,19 +77,6 @@ function avatarHex() {
   }
 }
 
-// "Join a class" in the account menu: opens a code box in place; Join goes to the normal
-// join page (#/join/<code>), which shows the class and what the teacher can see first.
-const JOIN_CODE = /^[A-F0-9]{10}$/;
-const joinClassItem = () => html`<details class="menu__join" data-join-menu>
-    <summary class="menu__item">Join a class</summary>
-    <form class="menu__join-form" data-join-menu-form novalidate>
-      <label class="field"><span class="field__label">Class code</span>
-        <input class="input input--code" name="code" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="3F9A0C71B2" /></label>
-      <p class="form-error small" role="alert" data-join-menu-error hidden></p>
-      <button class="btn btn--sm btn--primary">Join</button>
-    </form>
-  </details>`;
-
 function frame() {
   const user = api.currentUser();
   const initials = user ? user.display_name.trim().slice(0, 1).toUpperCase() : '';
@@ -113,7 +100,7 @@ function frame() {
                     <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${member ? homeworkTab('menu__item') : ''}${staff ? teacherTab('menu__item') : ''}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
                     ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
-                    ${api.cloudAccountId() ? joinClassItem() : ''}
+                    ${api.cloudAccountId() ? html`<a class="menu__item" href="#/join" data-nav="/join">Join a class</a>` : ''}
                     <a class="menu__item" href="${links.account()}" data-nav="/account">Account and settings</a>
                   </nav>
                   <div class="menu__foot">
@@ -178,28 +165,7 @@ export function mountShell(container) {
     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     focusSection(target);
   });
-  on(root, 'click', '.menu__item', (event, item) => {
-    if (item.closest('[data-join-menu]')) {
-      setTimeout(() => $('[data-join-menu]', root)?.open && $('[data-join-menu] input', root)?.focus());
-      return;
-    }
-    $('[data-menu]', root)?.removeAttribute('open');
-  });
-  on(root, 'submit', '[data-join-menu-form]', (event, form) => {
-    event.preventDefault();
-    const code = String(new FormData(form).get('code') || '').replace(/\s+/g, '').toUpperCase();
-    const error = $('[data-join-menu-error]', form);
-    if (!JOIN_CODE.test(code)) {
-      error.textContent = code ? 'Codes are 10 letters and numbers, A to F and 0 to 9.' : 'Type the code your teacher gave you.';
-      error.hidden = false;
-      return;
-    }
-    error.hidden = true;
-    form.reset();
-    $('[data-join-menu]', root)?.removeAttribute('open');
-    $('[data-menu]', root)?.removeAttribute('open');
-    location.hash = '#/join/' + code;
-  });
+  on(root, 'click', '.menu__item', () => $('[data-menu]', root)?.removeAttribute('open'));
   document.addEventListener('click', (event) => {
     const menu = $('[data-menu]', root);
     if (menu?.open && !menu.contains(event.target)) menu.removeAttribute('open');
