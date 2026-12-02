@@ -4,7 +4,7 @@ import { html, setHtml } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast, fmtPercent } from '../ui.js';
 import { icon } from '../icons.js';
 import { getSubjects } from '../../data/content-repository.js';
-import { classHomework, classSubject, openBook, shelf } from './terminal-book.js';
+import { classHomework, classSubject, initMarkbook, openBook, shelf } from './terminal-book.js';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
 const card = (title, body) => html`<section class="card ruled stack"><h2 class="card__title">${title}</h2>${body}</section>`;
@@ -167,6 +167,7 @@ export async function mount(element, context) {
     ${book ? html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/teacher">Teacher terminal</a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 class="sr-only" tabindex="-1">${title}</h1>`
       : pageHead({ title, crumbs, sub })}
     <p role="alert" data-error></p>${content}</div>`);
+  initMarkbook(element);
 
   const errorBox = element.querySelector('[data-error]');
   let busy = false;

@@ -9,7 +9,8 @@ import { fmtPercent } from '../ui.js';
 
 const DAY = 86400000;
 const PERSONALISED = ['topic', 'mistakes'];
-const MARKBOOK_COLUMNS = 5;
+// The mark book shows this many of the latest homework and scrolls sideways when they do not fit.
+const MARKBOOK_COLUMNS = 30;
 export const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
 export const pupilUrl = (classId, studentId) => classUrl(classId) + '/pupil/' + encodeURIComponent(studentId);
 const homeworkHref = h => '#/teacher/' + (PERSONALISED.includes(h.kind) ? 'personalised' : 'results') + '/' + encodeURIComponent(h.homework_id);
@@ -145,10 +146,10 @@ function markCell(x) {
 
 function markbook(classId, data) {
   if (!data.rows.length) return html`<p>Pupils appear here after they join with your code.</p>`;
-  return html`<div class="tb-mb-wrap"><table class="tb-mb">
+  return html`<div class="tb-mb-wrap" data-markbook tabindex="0" role="region" aria-label="Mark book, scrolls sideways"><table class="tb-mb">
     <thead><tr><th scope="col">Pupil</th>
       ${data.columns.map(({ h, max }) => html`<th scope="col"><a href="${homeworkHref(h)}">${h.title}</a><span>${dayLabel(h.due_at)}${max ? ` · /${max}` : ''}</span></th>`)}
-      <th scope="col">Avg</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <th scope="col" class="tb-mb__avg">Avg</th><th scope="col" class="tb-mb__act"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>${data.rows.map(({ m, cells, avg }) => html`<tr>
       <th scope="row"><span class="tb-mb__who">${m.display_name}${m.sharing ? '' : html`<span class="tb-private" title="Their Data Hub is private">private</span>`}
         <button type="button" class="tb-remove" data-remove="${m.student_id}" aria-label="Remove ${m.display_name} from this class" title="Remove from class">${icon('x', { size: 14 })}</button></span></th>
@@ -156,7 +157,7 @@ function markbook(classId, data) {
       <td class="tb-mb__avg">${avg == null ? '–' : fmtPercent(avg)}</td>
       <td class="tb-mb__act"><a class="btn btn--sm" href="${pupilUrl(classId, m.student_id)}">Progress</a></td>
     </tr>`)}</tbody></table></div>
-    <p class="small muted">The last ${MARKBOOK_COLUMNS} homework. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
+    <p class="small muted">Newest homework on the right${data.columns.length >= MARKBOOK_COLUMNS ? html`, up to the last ${MARKBOOK_COLUMNS} (Export has the rest)` : ''}. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
 }
 
 /** A class's exercise-book cover header, for any class page (class home, data hub, homework). */
@@ -196,8 +197,46 @@ export async function openBook(c, subject, { homework, results }, hub) {
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="tb-markbook">
         <div class="tb-row"><h2 class="card__title" id="tb-markbook">Mark book</h2>
+          ${data.rows.length && data.columns.length ? html`<span class="tb-mb-nav" data-markbook-nav hidden>
+            <button type="button" class="btn btn--sm" data-scroll-markbook="-1" aria-label="Show older homework">← Older</button>
+            <button type="button" class="btn btn--sm" data-scroll-markbook="1" aria-label="Show newer homework">Newer →</button></span>` : ''}
           ${data.rows.length && data.columns.length ? html`<button type="button" class="btn btn--sm" data-export>${icon('download', { size: 16 })}<span>Export</span></button>` : ''}</div>
         ${markbook(c.id, data)}
       </section>
     </div>`;
+}
+
+/**
+ * Wires the mark book's sideways scroll: starts at the newest homework (right end), shows the
+ * Older/Newer buttons only when the grid is wider than the page, and keeps them in step with scrolling.
+ */
+export function initMarkbook(root) {
+  const wrap = root.querySelector('[data-markbook]');
+  const nav = root.querySelector('[data-markbook-nav]');
+  if (!wrap) return;
+  const [older, newer] = nav ? nav.querySelectorAll('button') : [];
+  const update = () => {
+    const overflow = wrap.scrollWidth - wrap.clientWidth > 2;
+    wrap.classList.toggle('is-scrollable', overflow);
+    wrap.classList.toggle('at-start', wrap.scrollLeft <= 2);
+    wrap.classList.toggle('at-end', wrap.scrollLeft >= wrap.scrollWidth - wrap.clientWidth - 2);
+    if (nav) nav.hidden = !overflow;
+    if (older) older.disabled = wrap.scrollLeft <= 2;
+    if (newer) newer.disabled = wrap.scrollLeft >= wrap.scrollWidth - wrap.clientWidth - 2;
+  };
+  // Start on the newest homework. On phones the average and Progress columns scroll with the grid,
+  // so stop with the newest homework at the right edge rather than at the very end.
+  const heads = wrap.querySelectorAll('thead th');
+  const newest = heads[heads.length - 3];
+  const avgSticky = getComputedStyle(heads[heads.length - 2]).position === 'sticky';
+  wrap.scrollLeft = avgSticky || !newest ? wrap.scrollWidth : newest.offsetLeft + newest.offsetWidth - wrap.clientWidth;
+  wrap.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(wrap);
+  nav?.addEventListener('click', event => {
+    const button = event.target.closest('[data-scroll-markbook]');
+    if (!button) return;
+    const column = wrap.querySelector('thead th:nth-child(2)')?.offsetWidth || 120;
+    wrap.scrollBy({ left: Number(button.dataset.scrollMarkbook) * column * 3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  update();
 }
