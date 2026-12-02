@@ -2572,3 +2572,27 @@ input[type='checkbox']:not([role='switch']):disabled {
 .text-slot__hint {
   margin: 0 0 8px;
 }
+
+/* ── teacher terminal: class list, overview, settings ── */
+.tt-classlist, .tt-hwlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.tt-classlist a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); }
+.tt-classlist a:hover { background: var(--paper-2, var(--surface)); }
+.tt-hwlist li { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.tt-hwlist li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tt-handin { display: grid; grid-template-columns: minmax(80px, 160px) auto; gap: 10px; align-items: center; }
+.tt-handin .meter { margin: 0; }
+.tt-due--soon { font-weight: 650; color: var(--ink); }
+.tt-due--late { color: var(--bad, #b3261e); }
+.tt-hubtile { text-decoration: none; color: inherit; }
+.tt-hubtile:hover { border-color: var(--ink); }
+.tt-overview { margin-bottom: 34px; }
+.tt-section { font-family: var(--font-display, inherit); font-size: 22px; margin: 0 0 16px; }
+.tt-code { font-family: ui-monospace, monospace; letter-spacing: 0.08em; font-size: 18px; }
+.page-head__actions .btn svg { vertical-align: -3px; margin-right: 4px; }
+@media (max-width: 640px) {
+  .tt-overview .grid--stats { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tt-overview .stat__value { font-size: 24px; }
+  .tt-handin { grid-template-columns: 90px 1fr; }
+}
+.tt-choice { width: auto; min-width: 190px; flex: none; }
+@media (max-width: 640px) { .setting:has(.tt-choice) { flex-wrap: wrap; } .tt-choice { width: 100%; } }

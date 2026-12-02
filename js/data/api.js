@@ -1064,7 +1064,14 @@ async function terminalRpc(name, params = {}) {
 
 export const isTeacher = async () => Boolean(cloudAccountId() && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
-export const teacherCreateClass = name => terminalRpc('teacher_create_class', { p_name: name });
+export const teacherCreateClass = (name, subjectId) => terminalRpc('teacher_create_class', { p_name: name, p_subject_id: subjectId });
+export const teacherUpdateClass = (id, fields) => terminalRpc('teacher_update_class', { p_class_id: id, ...fields });
+export const teacherSetAi = (id, enabled) => terminalRpc('teacher_set_ai', { p_class_id: id, p_enabled: enabled });
+export const teacherNewJoinCode = id => terminalRpc('teacher_new_join_code', { p_class_id: id });
+export const teacherArchiveClass = (id, archived) => terminalRpc('teacher_archive_class', { p_class_id: id, p_archived: archived });
+export const teacherDeleteClass = id => terminalRpc('teacher_delete_class', { p_class_id: id });
+export const teacherClassOverview = id => terminalRpc('teacher_class_overview', { p_class_id: id });
+export const teacherClassHubSummary = id => terminalRpc('teacher_class_hub_summary', { p_class_id: id });
 export const teacherClass = ({ class_id }) => terminalRpc('teacher_class', { p_class_id: class_id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
