@@ -21,6 +21,15 @@ const TABS = [
 ];
 const MARKED_BY = { 'ai-suggested': 'AI marked', self: 'Self marked' };
 const STATUS = { submitted: 'Handed in', late: 'Handed in late', in_progress: 'In progress', not_started: 'Not started', overdue: 'Overdue' };
+const DAY_MS = 86400000;
+
+function homeworkStatus(h, now = Date.now()) {
+  if (h.status) return h.status;
+  const due = h.due_at ? Date.parse(h.due_at) : Infinity;
+  if (h.submitted_at) return Date.parse(h.submitted_at) > due ? 'late' : 'submitted';
+  if (now > due) return 'overdue';
+  return h.started_at ? 'in_progress' : 'not_started';
+}
 const n = value => Number(value || 0).toLocaleString('en-GB');
 
 const stat = (label, value, note = '') => html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
@@ -31,6 +40,12 @@ const card = (title, body, extra = '') => html`<section class="card ruled"><i cl
 export async function mount(element, context) {
   const { classId, studentId } = context.params;
   const data = await api.teacherPupilProgress({ p_class_id: classId, p_student_id: studentId });
+  if (!data.subject_id) {
+    context.setTitle(`${data.display_name}: progress`);
+    setHtml(element, html`${pageHead({ title: data.display_name, crumbs: [{ label: 'Teacher terminal', href: '#/teacher' }, { label: data.class_name, href: `#/teacher/class/${encodeURIComponent(classId)}` }, { label: 'Progress' }] })}
+      ${emptyState({ title: 'Choose a subject for this class first', text: 'Progress shows what a pupil knows in the class subject. Set it in the classroom settings.' })}`);
+    return;
+  }
   const bundle = await getBundle(data.subject_id);
   const base = `#/teacher/class/${encodeURIComponent(classId)}/pupil/${encodeURIComponent(studentId)}`;
   const tab = TABS.some(t => t.id === context.query.tab) ? context.query.tab : 'overview';
@@ -41,7 +56,11 @@ export async function mount(element, context) {
   const latest = latestByQuestion(attempts);
   const latestList = [...latest.values()].sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1));
   const mastery = masteryByNode(latest, bundle.questionsById, specIndex);
-  const learned = new Set(data.learned_spec_points || []);
+  const subjectPoints = new Set(bundle.spec.sections.flatMap(s => s.topics.flatMap(t => t.points.map(p => p.id))));
+  const learned = new Set((data.learned_spec_points || []).filter(id => subjectPoints.has(id)));
+  const times = [...attempts, ...(data.paper_attempts || [])].map(a => Date.parse(a.timestamp)).filter(Number.isFinite);
+  const lastPractised = data.last_practised || (times.length ? new Date(Math.max(...times)).toISOString() : null);
+  const thisWeek = data.activity_last_7_days ?? times.filter(t => t >= Date.now() - 7 * DAY_MS).length;
   const papers = paperHistory(data.paper_attempts || [], { subjectId: data.subject_id });
   const score = totals(latestList);
   const points = bundle.spec.sections.flatMap(s => s.topics.flatMap(t => t.points));
@@ -63,7 +82,7 @@ export async function mount(element, context) {
         ${stat('Questions answered', n(latest.size), plural(attempts.length, 'attempt'))}
         ${stat('Spec covered', html`${covered}<span class="stat__of"> / ${points.length}</span>`, `${learned.size} marked as learned`)}
         ${stat('Flashcards known', n(data.flashcards?.known), `${n(data.flashcards?.reviews)} reviews`)}
-        ${stat('Last practised', data.last_practised ? fmtRelative(data.last_practised) : 'Never', `${plural(data.activity_last_7_days || 0, 'activity', 'activities')} this week`)}
+        ${stat('Last practised', lastPractised ? fmtRelative(lastPractised) : 'Never', `${plural(thisWeek, 'activity', 'activities')} this week`)}
       </section>
       <div class="grid grid--2">
         ${card('Needs most help', weakest.length
@@ -157,10 +176,10 @@ export async function mount(element, context) {
 
   function homeworkList(items) {
     if (!items.length) return html`<p class="muted small">No homework set yet.</p>`;
-    return html`<ul class="activity">${items.map(h => html`<li><span class="small muted nowrap" style="margin-right:.6em">Due ${fmtDate(h.due_at)}</span>
-      <span class="activity__what"><a href="#/teacher/results/${encodeURIComponent(h.homework_id)}">${h.title}</a></span>
-      <span class="small ${['overdue', 'late'].includes(h.status) ? '' : 'muted'} nowrap">${STATUS[h.status]}</span>
-      ${h.max_marks ? html`${ragBadge(ragFor(100 * h.marks / h.max_marks), null, { label: false })}<span class="num small">${h.marks}/${h.max_marks}</span>` : ''}</li>`)}</ul>`;
+    return html`<ul class="activity">${items.map(h => html`<li>
+      <span class="activity__what" style="flex:1;width:auto;white-space:normal"><a href="#/teacher/${h.personalised ? 'personalised' : 'results'}/${encodeURIComponent(h.homework_id)}">${h.title}</a>
+        <br /><span class="small muted">Due ${fmtDate(h.due_at)} · <span>${STATUS[homeworkStatus(h)]}</span></span></span>
+      ${h.max_marks && h.marks != null ? html`${ragBadge(ragFor(100 * h.marks / h.max_marks), null, { label: false })}<span class="num small">${h.marks}/${h.max_marks}</span>` : ''}</li>`)}</ul>`;
   }
 
   const body = !shared && tab !== 'homework'
