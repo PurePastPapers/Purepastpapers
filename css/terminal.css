@@ -98,7 +98,7 @@
 .tb-join b { font-family: var(--font-mono); letter-spacing: 0.08em; }
 
 /* Mark book grid */
-.tb-mb-wrap { overflow-x: auto; margin: 10px 0; padding: 0 0 8px; }
+.tb-mb-wrap { position: relative; overflow-x: auto; margin: 10px 0; padding: 0 0 8px; }
 .tb-mb { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 14px; background: var(--surface); }
 .tb-mb th, .tb-mb td { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 6px 8px; text-align: center; white-space: nowrap; }
 .tb-mb tr > :first-child { border-left: 1.5px solid var(--ink); }
