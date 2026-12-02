@@ -1118,3 +1118,14 @@ export const teacherSaveHomeworkReview = (id, student, question, mark, feedback)
 });
 export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
 export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);
+
+// On-site notifications (the bell), the pupil homework badge and teacher reminders.
+// Only cloud accounts have notifications; callers check cloudAccountId() first.
+export const notificationsSummary = () => terminalRpc('notifications_summary');
+export const notificationsList = (limit = 30, beforeId = null) => terminalRpc('notifications_list', { p_limit: limit, p_before_id: beforeId });
+export const markNotificationsRead = (ids = null) => terminalRpc('notifications_mark_read', { p_ids: ids });
+export const notificationPrefs = () => terminalRpc('notification_prefs');
+export const setNotificationPref = (kind, enabled) => terminalRpc('notification_set_pref', { p_kind: kind, p_enabled: enabled });
+export const homeworkChase = (homeworkId, personalised = false) => terminalRpc('teacher_homework_chase', { p_homework_id: homeworkId, p_personalised: personalised });
+export const remindHomework = (homeworkId, personalised = false, studentIds = null) =>
+  terminalRpc('teacher_remind_homework', { p_homework_id: homeworkId, p_personalised: personalised, p_student_ids: studentIds });

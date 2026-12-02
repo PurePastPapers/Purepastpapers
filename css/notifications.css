@@ -1,0 +1,80 @@
+/* Notification bell, its dropdown, the See all page, the homework badge and the
+   "Not handed in" list on homework results. */
+.bell-slot { display: contents; }
+.bellmenu { position: relative; flex: none; }
+.bell {
+  position: relative; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); color: var(--ink);
+  cursor: pointer; list-style: none;
+}
+.bell::-webkit-details-marker { display: none; }
+.bell:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+.bell__count {
+  position: absolute; top: -6px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 999px; background: var(--crit); color: #fff; border: 2px solid var(--surface);
+  font: 800 12px/18px var(--font); text-align: center;
+}
+.bellmenu > .bellmenu__panel.card {
+  position: absolute; right: -4px; top: 56px; width: 400px; z-index: 60; margin: 0;
+  padding: 0; transform: none; text-align: left;
+}
+.bellmenu__head { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 10px; border-bottom: 1px solid var(--line); }
+.bellmenu__head h2 { font: 400 20px/1.2 var(--font-display); margin: 0; }
+.nlink { background: none; border: 0; color: var(--ink-2); font: 600 13px var(--font); text-decoration: underline; cursor: pointer; padding: 0; }
+.bellmenu__foot { padding: 12px 20px 16px; display: flex; justify-content: center; }
+
+.nlist { list-style: none; margin: 0; padding: 0; }
+.nitem { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: start; padding: 13px 20px; border-bottom: 1px solid var(--line); }
+.nitem--empty { display: block; padding: 18px 20px; }
+.nitem.is-unread { background: color-mix(in srgb, var(--highlight) 32%, var(--surface)); }
+.nitem__ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); border: 1.5px solid var(--line-strong); }
+.nitem__ic.good { background: var(--good-wash); color: var(--good-ink); border-color: var(--good); }
+.nitem__ic.warn { background: var(--warn-wash); color: var(--warn-ink); border-color: var(--warn); }
+.nitem__ic.crit { background: var(--crit-wash); color: var(--crit-ink); border-color: var(--crit); }
+.nitem__t { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.nitem__meta { display: flex; gap: 10px; align-items: center; margin: 5px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.nitem__meta a { color: var(--ink); font-weight: 700; }
+.nitem__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--crit); margin-top: 6px; }
+
+.npage { max-width: 760px; margin: 0 auto; padding: 28px 24px 64px; }
+.npage h1 { font: 400 34px/1.15 var(--font-display); margin: 0 0 6px; }
+.npage .nhead p { margin: 0; }
+.nhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.nfilters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }
+.nday { font: 400 21px/1 var(--font-hand); color: var(--ink-2); margin: 22px 0 6px; }
+.nlist--page { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.nlist--page .nitem:last-child { border-bottom: 0; }
+.nempty { margin: 22px 0; }
+.nprefs { margin-top: 28px; }
+.nprefs__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+
+/* Pupil homework badge (on the Homework tab and its menu copy). */
+.hwcount {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px;
+  border-radius: 999px; background: var(--ink); color: var(--surface); font: 800 11.5px/1 var(--font); vertical-align: 2px;
+}
+.is-active > .hwcount, [aria-current='page'] > .hwcount { background: var(--surface); color: var(--ink); }
+.hwcount.late, .is-active > .hwcount.late { background: var(--crit); color: #fff; }
+.menu__item .hwcount { margin-left: auto; }
+.avatar.has-dot { position: relative; }
+@media (max-width: 820px) {
+  .avatar.has-dot::after { content: ''; position: absolute; top: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--crit); border: 2px solid var(--surface); }
+  .bellmenu > .bellmenu__panel.card { position: fixed; left: 10px; right: 10px; top: 70px; width: auto; max-height: calc(100vh - 90px); overflow-y: auto; }
+}
+
+/* "Not handed in" list on homework results. */
+.chase { margin: 8px 0 22px; }
+.chase__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.chase__head .card__title { margin: 0; }
+.chase__row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.chase__row:last-of-type { border-bottom: 0; }
+.chase__who { font-weight: 700; }
+.chase__sent { font-size: 13px; color: var(--good-ink); font-weight: 700; }
+.chase__note { margin: 10px 0 0; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 700 12.5px/1.6 var(--font); border: 1.5px solid; }
+.pill.crit { background: var(--crit-wash); color: var(--crit-ink); border-color: var(--crit); }
+.pill.warn { background: var(--warn-wash); color: var(--warn-ink); border-color: var(--warn); }
+@media (max-width: 600px) {
+  .chase__row { grid-template-columns: 1fr auto; }
+  .chase__row > :last-child { grid-column: 1 / -1; justify-self: start; }
+}
