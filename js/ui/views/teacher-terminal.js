@@ -115,13 +115,13 @@ export function classTeachers(c) {
 }
 
 // Invitations to teach someone else's class, shown at the top of the Teacher terminal.
-export function teacherInvitesCard(invites) {
+export function teacherInvitesCard(invites, subjects = []) {
   if (!invites?.length) return '';
   return html`<section class="card ruled stack tt-invites"><i class="tape tape--l" aria-hidden="true"></i>
     <h2 class="card__title">${invites.length === 1 ? 'You have been invited to a class' : `You have been invited to ${invites.length} classes`}</h2>
     ${invites.map(i => html`<div class="setting">
       <div><p><strong>${i.invited_by}</strong> invited you to teach <strong>${i.class_name}</strong></p>
-        <p class="small muted">${i.subject_label} · ${i.pupils} pupils · ${i.homework} homework set. You will see every pupil and can set and mark homework.</p></div>
+        <p class="small muted">${i.subject_label || subjectLabel(subjects.find(s => s.subject_id === i.subject_id))} · ${i.pupils} pupils · ${i.homework} homework set. You will see every pupil and can set and mark homework.</p></div>
       <span class="row"><button type="button" class="btn btn--primary btn--sm" data-accept-invite="${i.class_id}">Accept</button>
       <button type="button" class="btn btn--sm btn--ghost" data-decline-invite="${i.class_id}">Decline</button></span></div>`)}
   </section>`;
@@ -185,21 +185,24 @@ export async function mount(element, context) {
   const joining = context.path.startsWith('/join');
   const pupil = context.path === '/classes';
   const settings = Boolean(classId) && context.path.endsWith('/settings');
-  const detail = classId ? await api.teacherClass({ class_id: classId }) : null;
+  // Who teaches each class (shared classes). Older api.js or a missing RPC just means one teacher.
+  const teacherInfo = typeof api.classTeachers === 'function' ? api.classTeachers().then(rows => new Map(rows.map(r => [r.class_id, r])), () => new Map()) : Promise.resolve(new Map());
+  const withTeachers = async c => c && Object.assign(c, (await teacherInfo).get(c.id) || {});
+  const detail = classId ? await withTeachers(await api.teacherClass({ class_id: classId })) : null;
   const subjects = joining || pupil ? [] : await getSubjects();
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
   const title = settings ? 'Classroom settings' : detail?.name || (joining ? 'Join a class' : pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
   let content;
   if (joining) content = joinForm(code);
-  else if (pupil) content = pupilClasses(await api.myClasses());
+  else if (pupil) content = pupilClasses(await Promise.all((await api.myClasses()).map(withTeachers)));
   else if (settings) content = classSettings(detail, subject, subjects, (await api.teacherClassOverview(classId)).homework.length);
   else if (detail) {
     const [hw, hub] = await Promise.all([classHomework(classId), api.teacherClassHubSummary(classId).catch(() => null)]);
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
-    const [classes, invites] = await Promise.all([api.teacherClasses(), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites)}${await teacherHome(classes, subjects)}`;
+    const [classes, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
+    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(classes, subjects)}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
@@ -297,7 +300,7 @@ export async function mount(element, context) {
       .then(ok => ok && act(el, () => api.teacherMakeOwner(classId, el.dataset.makeOwner)));
     if (el.hasAttribute('data-leave-teaching')) confirmDialog({ title: 'Leave this class?', confirmLabel: 'Leave class',
       message: 'You stop teaching it. Pupils, homework and marks stay with the other teachers. The owner can invite you back.' })
-      .then(ok => ok && act(el, async () => { await api.teacherLeaveClass(classId); context.navigate('/teacher'); }, { refresh:false }));
+      .then(ok => ok && act(el, async () => { await api.teacherStopTeaching(classId); context.navigate('/teacher'); }, { refresh:false }));
     if (el.hasAttribute('data-new-class')) {
       const form = element.querySelector('#tb-new-class');
       form.hidden = !form.hidden;
