@@ -438,9 +438,11 @@ export async function mountHomeworkResults(element, context) {
     const losses = [...lost.values()].filter(item => item.marks > 0).sort((a, b) => b.marks - a.marks);
     const waiting = rows.filter(row => row.submitted_at && listOf(row.answers).some(a => a.mark == null)).length;
     const total = (row, key) => listOf(row.answers).reduce((sum, a) => sum + (Number(a[key]) || 0), 0);
+    const byQuestion = Boolean(klass.mark_by_question) && !result.recipients && rows.some(row => row.submitted_at);
     setHtml(element, html`<main class="stack"><h1>${result.title}</h1>${manageHead(info, listOf(klass.members).length)}
       <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}.${baseLimit ? ` Time limit ${fmtMinutes(baseLimit)}, plus any extra time.` : ''} Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
       ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}
+      <div class="row results-actions">${byQuestion ? html`<a class="btn btn--primary" href="#/teacher/mark/${encodeURIComponent(result.homework_id)}/1">Mark question by question</a>` : ''}<button class="btn" type="button" data-export>Export to spreadsheet</button></div>
       <div data-chase></div>
       <h2>Lost marks across marked work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
       <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${pupilExtras(info, { ...row, name: names.get(row.student_id) })}${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.${timeText(row)}</p>` : ''}
@@ -449,10 +451,15 @@ export async function mountHomeworkResults(element, context) {
         ${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">${listOf(row.answers).some(a => a.mark == null) ? 'Mark answers' : 'Review answers'}</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
     void mountChaseList(element.querySelector('[data-chase]'), { homeworkId: result.homework_id || context.params.homeworkId,
       personalised: String(context.path || '').startsWith('/teacher/personalised/'), names, dueAt: result.due_at });
+    const offExport = on(element, 'click', '[data-export]', async () => {
+      const { exportHomework } = await import('../markbook-export.js');
+      exportHomework({ result: { ...result, students: rows }, names, classId: result.class_id, homeworkKind: result.recipients ? 'personalised' : 'fixed' });
+    });
     if (info) {
       const offs = wireManage(element, { info, members: listOf(klass.members), personalised,
         after: kind => kind === 'delete' ? context.navigate(`/teacher/class/${encodeURIComponent(result.class_id)}`) : context.refresh() });
-      return () => offs.forEach(off => off());
+      return () => { offExport(); offs.forEach(off => off()); };
     }
+    return offExport;
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
