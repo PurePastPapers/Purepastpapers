@@ -1119,3 +1119,15 @@ export const teacherSaveHomeworkReview = (id, student, question, mark, feedback)
 export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
 export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);
 export const teacherClassHub = classId => terminalRpc('teacher_class_hub', { p_class_id: classId });
+export const teacherClassHubSummary = classId => terminalRpc('teacher_class_hub_summary', { p_class_id: classId });
+/** AI summary of common mistakes in a class's typed homework answers. Resolves to { status, ... }. */
+export async function teacherClassMistakes(classId, questions) {
+  try {
+    const client = await getClient();
+    const { data, error } = await client.functions.invoke('class-mistakes', { body: { classId, questions } });
+    if (!error) return data || { status: 'unavailable' };
+    return await error.context.json();
+  } catch {
+    return { status: 'unavailable' };
+  }
+}

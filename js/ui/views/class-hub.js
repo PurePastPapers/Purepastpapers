@@ -68,6 +68,7 @@ export async function mount(element, context) {
     const paper = bundle.papersById.get(q?.paper_id);
     return { label: q ? reportQuestionLabel(q) : id, paper: paper?.title || paper?.paper_code || '', q, paperRecord: paper };
   };
+  const shortName = (id) => { const { label, q } = questionName(id); return q?.year ? `${label} ${q.series || ''} ${q.year}`.replace(/\s+/g, ' ') : label; };
   const pointsOf = (id) => (bundle.questionsById.get(id)?.primary_spec_points || []);
   const questionsOn = (pointId) => questions.filter((q) => pointsOf(q.question_id).some((p) => specIndex.lineage(p).some((n) => n.id === pointId)));
 
@@ -99,7 +100,7 @@ export async function mount(element, context) {
       <div class="classhub-gap__head"><span class="pointlist__title">${specIndex.label(gap.id)}</span>${ragBadge(gap.rag, gap.average, { label: false })}</div>
       <div class="classhub-gap__meta small muted">${dots(gap.byPupil, names)} ${spreadText(gap)}</div>
       ${showNames ? html`<p class="small">Struggling: ${gap.struggling.map((id, i) => html`${i ? ', ' : ''}<a href="${pupilHref(id)}">${names.get(id)}</a>`)}</p>` : ''}
-      ${worst.length ? html`<p class="small muted">Lowest: ${worst.map((q, i) => html`${i ? ' · ' : ''}${questionName(q.question_id).label} (${fmtPercent(q.average)})`)}</p>` : ''}
+      ${worst.length ? html`<p class="small muted">Lowest: ${worst.map((q, i) => html`${i ? ' · ' : ''}${shortName(q.question_id)} (${fmtPercent(q.average)})`)}</p>` : ''}
     </li>`;
   };
 
@@ -190,15 +191,19 @@ export async function mount(element, context) {
     </section>`;
   };
 
-  const aiCard = () => data.ai_enabled
-    ? html`<section class="card ruled classhub-ai"><i class="tape tape--l" aria-hidden="true"></i>
-        <div class="card__head"><h2 class="card__title">${icon('sparkle', { size: 18 })} Patterns in written answers</h2><span class="tag">AI summary · ${data.ai_summary?.answers || 0} answers read</span></div>
-        ${data.ai_summary ? html`<ol class="classhub-ai__list">${data.ai_summary.points.map((p) => html`<li><strong>${p.title}</strong><p class="small">${p.detail}</p><p class="small muted">${p.pupils} pupils · ${p.questions.map((id) => questionName(id).label).join(', ')}</p></li>`)}</ol>
-          <p class="small muted">Written by AI from pupils' typed answers. Check it against the answers before reteaching. Updated ${new Date(data.ai_summary.updated_at).toLocaleDateString('en-GB')}.</p>`
-          : html`<p><button class="btn btn--sm" type="button">Summarise mistakes in written answers</button></p>`}
-      </section>`
-    : html`<section class="card ruled classhub-ai"><div class="card__head"><h2 class="card__title">${icon('sparkle', { size: 18 })} Patterns in written answers</h2></div>
-        <p class="small muted">Turn on AI marking in <a href="${classHref}/settings">classroom settings</a> to get a short summary of the mistakes that keep coming up in pupils' written answers.</p></section>`;
+  const aiCard = () => {
+    const summary = data.ai_summary;
+    if (!data.ai_enabled) return html`<section class="card ruled classhub-ai"><div class="card__head"><h2 class="card__title">${icon('sparkle', { size: 18 })} Patterns in written answers</h2></div>
+      <p class="small muted">Turn on AI marking in <a href="${classHref}/settings">classroom settings</a> to get a short summary of the mistakes that keep coming up in pupils' written answers.</p></section>`;
+    return html`<section class="card ruled classhub-ai" data-ai-card><i class="tape tape--l" aria-hidden="true"></i>
+      <div class="card__head"><h2 class="card__title">${icon('sparkle', { size: 18 })} Patterns in written answers</h2>${summary ? html`<span class="tag">AI summary · ${plural(summary.answers || 0, 'answer')} read</span>` : ''}</div>
+      ${summary?.points?.length ? html`<ol class="classhub-ai__list">${summary.points.map((p) => html`<li><strong>${p.title}</strong><p class="small">${p.detail}</p><p class="small muted">${plural(p.pupils, 'pupil')} · ${(p.question_ids || []).map(shortName).join(', ')}</p></li>`)}</ol>`
+        : summary ? html`<p class="small">No mistake came up in more than one pupil's answers.</p>`
+          : html`<p class="small muted">AI reads the typed homework answers on the questions the class scored lowest on and lists the mistakes that come up more than once. Pupils' names are not sent.</p>`}
+      ${summary ? html`<p class="small muted">Written by AI from pupils' typed homework answers. Check it against the answers before reteaching. Made ${new Date(summary.updated_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.</p>` : ''}
+      <p class="row"><button class="btn btn--sm ${summary ? 'btn--ghost' : 'btn--primary'}" type="button" data-summarise>${summary ? 'Make a new summary' : 'Summarise mistakes in written answers'}</button><span class="small muted" data-ai-status role="status"></span></p>
+    </section>`;
+  };
 
   const mistakesTab = () => {
     const all = [...found.wholeClass.map((g) => ({ ...g, scope: 'whole' })), ...found.somePupils.map((g) => ({ ...g, scope: 'some' }))];
@@ -237,5 +242,26 @@ export async function mount(element, context) {
     ${layout === 'tabs' && hasData ? html`<nav class="seg hub-tabs classhub-tabs" aria-label="Class data hub sections">${TABS.map((t) => html`<a class="seg__opt ${t.id === tab ? 'is-on' : ''}" href="${href({ tab: t.id })}" aria-current="${t.id === tab ? 'page' : 'false'}">${t.label}</a>`)}</nav>` : ''}
     ${body}`);
   observeExaminerReports(element);
+
+  element.querySelector('[data-summarise]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const status = element.querySelector('[data-ai-status]');
+    button.disabled = true;
+    status.textContent = 'Reading answers. This can take up to a minute.';
+    // Short, public descriptions of each question help the model read the answers.
+    const questionsAbout = Object.fromEntries(questions.slice(0, 40).map((q) => {
+      const { label, paper, q: question } = questionName(q.question_id);
+      return [q.question_id, { label: `${label} ${paper}`, about: question?.preview_text || '', spec: pointsOf(q.question_id).map((id) => specIndex.label(id)).join('; ') }];
+    }));
+    const result = await api.teacherClassMistakes(classId, questionsAbout);
+    if (!element.isConnected) return;
+    if (result.status === 'ok') { await context.refresh(); return; }
+    button.disabled = false;
+    status.textContent = {
+      too_soon: 'A summary was made in the last 10 minutes. Try again shortly.',
+      ai_off: 'AI marking is off for this class.',
+      not_enough: 'There are not enough typed homework answers yet. At least two pupils need to have answered the same low-scoring question.',
+    }[result.status] || 'The summary could not be made. Please try again later.';
+  });
 }
 
