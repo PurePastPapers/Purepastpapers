@@ -17,7 +17,7 @@ import { attemptInSubject, practicePool, questionAvailability, scopeBundle } fro
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { saveSubjectSettings, scStyle, targetGrade, tintPage } from '../subject-colours.js';
-import { addSubject, editSubject } from '../enrol.js';
+import { addSubject, editSubject, schoolBoardRefusal } from '../enrol.js';
 import { isTiered, questionsForTier, savedTier, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { banner, confirmDialog, emptyState, fmtPercent, meter, pageHead, ragBadge, subjectName, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js';
@@ -371,6 +371,8 @@ export async function mount(element, context) {
       context.refresh();
       return;
     }
+    const refusal = await schoolBoardRefusal(subject);
+    if (refusal) return void toast(refusal, { type: 'error', timeout: 7000 });
     await api.setEnrolled(subjectId, true);
     drawSettings();
     drawSide();

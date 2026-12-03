@@ -1478,10 +1478,12 @@
 .tlist .card__title { display: flex; align-items: center; gap: 10px; }
 .treq-page .count--quiet { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); }
 .tlist__list { list-style: none; margin: 8px 0 0; padding: 0; }
-.tlist__row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
+.tlist__row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
 .tlist__who { display: flex; flex-direction: column; min-width: 0; }
 .tlist__meta { overflow-wrap: anywhere; }
-.tlist__end { justify-self: end; }
+.tlist__end { justify-self: end; grid-column: 4; }
+.tlist__role { grid-column: 2; grid-row: 1; justify-self: end; }
+.tlist__classes { grid-column: 3; grid-row: 1; }
 .treq-done__list { list-style: none; margin: 8px 0 0; padding: 0; }
 .treq-done__row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line-strong); }
 .treq-done__row .tag { justify-self: start; }
@@ -1493,6 +1495,8 @@
   .treq-done__row > .small { grid-column: 2; }
   .tlist__row { grid-template-columns: 1fr auto; }
   .tlist__classes { grid-column: 1; grid-row: 2; }
+  .tlist__role { grid-column: 2; grid-row: 2; justify-self: end; }
+  .tlist__end { grid-column: 2; grid-row: 1; }
   .tapply__foot { flex-direction: column-reverse; align-items: stretch; }
   .tapply__foot .btn { justify-content: center; }
 }
@@ -1510,3 +1514,12 @@
 /* Teacher terminal preview bar (js/teacher/preview.js) */
 .preview-bar { position: sticky; top: 0; z-index: 60; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px 16px; background: var(--warn-wash); color: var(--warn-ink); border-bottom: 2px solid var(--warn-ink); font-size: 14.5px; text-align: center; }
 .preview-bar b { font-weight: 700; }
+
+/* Exam boards (#/teacher/school), schools step 3 */
+.tt-school { margin: 0 0 12px; }
+.sb-school { max-width: 320px; margin-bottom: 12px; }
+.sb-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.sb-course { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 8px 20px; padding: 12px 0; border-top: 1px dashed var(--line-strong); }
+.sb-course__name { display: flex; flex-direction: column; gap: 2px; }
+.sb-course__options { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 640px) { .sb-course { grid-template-columns: 1fr; } }

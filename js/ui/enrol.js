@@ -14,6 +14,22 @@ import { saveTextChoice } from './set-text-scope.js';
 import { scopeBundle, tierLearningCounts } from './student.js';
 import { saveSubjectSettings } from './subject-colours.js';
 import { subjectDialog } from './subject-dialog.js';
+import { getSubjects } from '../data/content-repository.js';
+import { allowedSpecs, boardAllowed, schoolBoards } from '../data/school-boards.js';
+import { toast } from './ui.js';
+
+/**
+ * Null when the pupil's school allows this subject; otherwise the sentence to show them, naming
+ * the board(s) their school's senior leaders chose for the course (schools step 4).
+ */
+export async function schoolBoardRefusal(subject) {
+  const rules = await schoolBoards();
+  if (boardAllowed(rules, subject)) return null;
+  const all = await getSubjects();
+  const names = [...allowedSpecs(rules, subject)].map((id) => all.find((s) => s.subject_id === id))
+    .filter(Boolean).map((s) => `${s.board} ${s.spec_code}`);
+  return `${rules.school} uses ${names.join(' or ') || 'a different exam board'} for ${subject.level} ${subject.subject.replace(/\s+[A-Z]$/, '')}. Add that instead.`;
+}
 
 /**
  * Opens the "Add <subject>" window and, when confirmed, enrols the student and saves colour,
@@ -21,6 +37,8 @@ import { subjectDialog } from './subject-dialog.js';
  * @returns {Promise<boolean>} whether the subject was added
  */
 export async function addSubject(subject, { initialTier = null } = {}) {
+  const refusal = await schoolBoardRefusal(subject);
+  if (refusal) { toast(refusal, { type: 'error', timeout: 7000 }); return false; }
   const bundle = subject.has_written_exam ? await getBundle(subject.subject_id) : null;
   const learned = api.learnedSet();
   const textbookMode = Boolean(bundle?.textbooks && api.getProgress().preferences[`coveredView:${subject.subject_id}`] !== 'official');
