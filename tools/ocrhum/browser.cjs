@@ -83,6 +83,10 @@ async function loadImage(locator) {
         if (!existsSync(stagedFile)) return route.fulfill({ json: { subject_id: id, sections: [] } });
       }
       if (existsSync(stagedFile)) return route.fulfill({ path: stagedFile, contentType: 'application/json' });
+      if (relative.startsWith('data/reports/ocrpsychology/')) {
+        const candidateFile = path.join(staged, 'data/imports/ocrpsychology/reports', path.basename(relative));
+        if (existsSync(candidateFile)) return route.fulfill({ path: candidateFile, contentType: 'application/json' });
+      }
       return route.continue();
     });
     await page.goto(base);
