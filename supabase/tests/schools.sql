@@ -49,15 +49,17 @@ do $$ declare c jsonb; begin
  c := public.teacher_create_class('Oak class', 'GCSE_MATHS');
  perform set_config('test.oak_code', c->>'join_code', true);
  perform set_config('test.oak_class', c->>'id', true);
- -- A teacher joining another school's class as a tester is not made a pupil there.
- perform public.teacher_join_class(current_setting('test.reach_code'));
+ -- A teacher cannot join another school's class (school isolation, step 2).
+ begin perform public.teacher_join_class(current_setting('test.reach_code')); raise exception 'teacher joined another school''s class';
+   exception when sqlstate 'PT409' then null; end;
 end $$;
 
--- A pupil's first class sets their school. A second school's class does not move them (yet).
+-- A pupil's first class sets their school. A second school's class is refused (step 2).
 select pg_temp.claim('13000000-0000-4000-8000-000000000004');
 do $$ begin
  perform public.teacher_join_class(current_setting('test.reach_code'));
- perform public.teacher_join_class(current_setting('test.oak_code'));
+ begin perform public.teacher_join_class(current_setting('test.oak_code')); raise exception 'pupil joined a second school';
+   exception when sqlstate 'PT409' then null; end;
 end $$;
 
 -- Browser roles cannot read the tables or call the private helpers.

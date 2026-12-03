@@ -37,6 +37,16 @@ insert into ppp_teacher_private.schools (id, name, domain) values ('<school-id>'
 
 Only site owners make someone SLT (senior leadership), through `public.owner_set_staff_role(user_id, 'slt')`, and `'teacher'` changes them back. Removing a teacher's staff row also removes their SLT role.
 
+Since the school isolation migration (`20261203130000_school_isolation.sql`), a teacher only works with classes at their own school, and a pupil belongs to the school of the first class they join. Joining a class at another school is refused. Site owners work across all schools. To move a pupil to another school, take them out of their old school's classes, then change their school:
+
+```sql
+delete from ppp_teacher_private.members m using ppp_teacher_private.classes c
+  where m.class_id = c.id and m.student_id = '<pupil-user-uuid>'::uuid and c.school_id is distinct from '<new-school-id>';
+update ppp_teacher_private.school_pupils set school_id = '<new-school-id>' where user_id = '<pupil-user-uuid>'::uuid;
+```
+
+Changing a teacher's `school_id` moves them too: they lose their old school's classes at once (the classes and pupils stay for the other teachers).
+
 Revoke teacher access immediately by deleting its staff row (classes and membership persist for possible restoration; all teacher-class operations require current staff status):
 
 ```sql
