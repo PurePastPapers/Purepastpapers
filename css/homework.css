@@ -105,3 +105,19 @@
 .hw-clock.is-warn { background: #f6e3a1; }
 .hw-clock.is-over { background: #f4c7c3; }
 :root[data-theme='dark'] .hw-clock { background: #4a5c70; }
+/* Set homework from Practice / Past papers (teacher accounts) */
+.hw-step--done span { background: #93cfa6; }
+.hw-chosen { position: relative; display: grid; gap: 12px; }
+.hw-chosen__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.hw-chosen__kind { margin: 0; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.hw-chosen__title { margin: 2px 0 0; font-size: 1.3rem; }
+.hw-chosen__facts { margin: 4px 0 0; }
+.hw-chosen__list ol { margin: 8px 0 0; padding-left: 1.4em; display: grid; gap: 3px; }
+.hw-classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hw-class { display: grid; gap: 3px; text-align: left; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 6px; background: var(--surface, #fffdf7); font: inherit; color: inherit; cursor: pointer; }
+.hw-class b { font-size: 1.05rem; }
+.hw-class[aria-checked='true'] { background: color-mix(in srgb, #93cfa6 55%, var(--surface, #fffdf7)); outline: 3px solid var(--ink); outline-offset: 2px; }
+.hw-class.is-off { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
+.hw-classes__more { justify-self: start; align-self: flex-start; }
+.paper-card__hw { padding-top: 8px; display: flex; justify-content: flex-end; }
+@media (max-width: 760px) { .hw-chosen__head { flex-direction: column; } .hw-classes { grid-template-columns: 1fr; } }
