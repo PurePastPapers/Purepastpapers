@@ -1,6 +1,6 @@
 # Pearson Edexcel A-level Geography and Spanish
 
-Draft integration branch `alevel-edexcel-geography-spanish`, [PR #196](https://github.com/PurePastPapers/Purepastpapers/pull/196). These subjects need catalogue, pack and report index integration before they appear in the deployed site.
+Draft integration branch `alevel-edexcel-geography-spanish`, [PR #196](https://github.com/PurePastPapers/Purepastpapers/pull/196). The review branch registers both qualifications, their verified publisher links, eligible Practice and question-scoped reports. It preserves the current AQA Geography and Spanish registrations.
 
 ## Board selection
 
@@ -38,7 +38,7 @@ The eight live series are June 2018, June 2019, October 2020, November 2021 and 
 ### 9SP0 Spanish
 
 - Paper 1 is 80 marks, made up of 30 listening, 30 reading and 20 translation into English. All eight public series have verified source audio. The sample includes a browser-playable MP3 made from Pearson’s WAV in its original ZIP. Its archival media, original and converted checksums, and provenance are recorded on the paper. Transcripts are review resources. Some link into the relevant transcript pages of the official scheme. Full live recordings are available for all series. June 2022 and June 2023 include verified passage offsets. Other sittings offer the complete recording. Sample listening questions offer the official WAV download in Individual Questions and the MP3 in the paper view. Source reading and translation passages stay in the question or its unscored source context.
-- Paper 2 is 120 marks. It requires the compulsory 20-mark translation into Spanish and two 50-mark essays on different works. The two allowed routes are two texts or one text and one film. Nine sets contain 459 practice candidates, including 450 essay alternatives. The branch uses the 120-mark source-PDF sitting under the existing engine. The scoped compatibility patch and choice declarations under `data/imports/edexcel-spanish/paper-two-choice.*` enable the interactive route for integration. The isolated browser preview retained the translation, rejected two essays on one work or on two films, and accepted a valid 120-mark route. The patch is kept separate for integration review.
+- Paper 2 is 120 marks. It requires the compulsory 20-mark translation into Spanish and two 50-mark essays on different works. The two allowed routes are two texts or one text and one film. Nine sets contain 459 practice candidates, including 450 essay alternatives. The registered interactive sitting retains the translation and both selected essay parts. Across all nine booklets, the regression checks every essay pair and rejects repeated works or two films. Publisher PDFs remain available from the archive and choice dialog.
 - Paper 3 is a 72-mark speaking assessment with five minutes of preparation during a 21–23 minute session. The resource rows preserve the candidate and examiner materials separately wherever Pearson issued them separately, and link to the independent research project form. The learner develops their own research project. No synthetic speaking questions or coursework scores are created.
 - Examiner comments follow the publisher’s heading scope. Some reports only discuss the whole question or a broader part. Spanish extracts also capture sentences that explicitly identify the printed part number. Where scope is unresolved, the original report link is the available fallback. [Pearson Spanish specification and source links](https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/spanish-2016.html).
 
@@ -52,6 +52,18 @@ The eight live series are June 2018, June 2019, October 2020, November 2021 and 
 ## Acceptance evidence and remaining work
 
 - `node --test tests/edexcel-humanities.test.mjs` checks native paper and asset IDs, source PDF coverage, secure scope, transcript gating, official tags, asset hashes, dependency and choice totals, and a scoped examiner report.
-- `node tools/edexcel-humanities/browser.cjs` runs Chromium against an isolated local instance of the actual app. It overlays the proposed catalogue and indexes without integrating them globally. Passed Individual Questions and Build a Test rendering, self-marking and review for both subjects. The sample Spanish question PDF and playable audio both loaded through the paper view. Also passed the Geography June 2018 Paper 2 option routes with 105 total marks, Spanish June 2018 Paper 1 with 80 marks and a transcript link during marking only, and Spanish June 2018 Paper 2 with its 120-mark source-PDF sitting. The compatibility patch also passed a separate Chromium preview that checked valid and invalid essay choices.
+- `node tools/edexcel-humanities/browser.cjs` runs Chromium against an isolated local instance of the actual app. It uses the actual registered catalogue and indexes. Passed Individual Questions and Build a Test rendering, self-marking and review for both subjects. The sample Spanish question PDF and playable audio both loaded through the paper view. Also passed the Geography June 2018 Paper 2 option routes with 105 total marks, Spanish June 2018 Paper 1 with 80 marks and a transcript link during marking only, and Spanish June 2018 Paper 2 with its 120-mark interactive sitting and invalid essay-pair checks.
 - Sampled visual checks reproduced original prompt boundaries, including the two-page Geography 2018 Paper 2 Question 3(a)(ii) scheme and its complete level descriptors, and the Spanish 2025 Paper 2 Question 26(b) indicative scheme without 26(a). The per-paper review inputs record additional samples and judgement calls. Browser tests exercise representative paths.
 - `coverage.json` lists every paper and exact counts. All released written booklets have packs. Spanish’s three-bullet listening summaries and one shared reading scheme are grouped at their published tariff. Some Geography tables also group their printed joint tariff. The archive includes scoped comments where the extract matches published question headings and original report links for the remaining written components. Figure and literary extract reuse remains subject to the owner’s applicable permission. The Spanish speaking and Geography coursework resources remain independent assessment guidance.
+
+### Geography figure reuse checkpoint
+
+The recorded board-wide Pearson permission covers public Pearson source material. The source reviews identify seven papers whose embedded third-party photographs, maps or figures require a separate scope check. Keep the publisher question papers, schemes and any available examiner reports linked. This branch keeps their local crop and pack files outside the deployment asset list and keeps their packs out of Practice:
+
+- 2019 June Paper 1 and 2022 June Paper 1 (resource-booklet photographs and figures).
+- 2021 November Paper 1 (credited figures and photographs 2b and 3b).
+- 2022 June Paper 2 (third-party and public data figure credits).
+- 2024 June Papers 1 and 2 (photograph, Crown and Ordnance Survey credits).
+- 2025 June Paper 1 (Figures 2a, 2b, 3a and 3b).
+
+This leaves all 27 written Geography booklets in the catalogue and 20 indexed Practice packs with 288 scored units. The 18 Spanish written packs retain all 830 units. Speaking and fieldwork resources remain separate.

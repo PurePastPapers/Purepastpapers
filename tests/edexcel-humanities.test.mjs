@@ -121,7 +121,7 @@ test('2018 Geography Paper 2 chooses exactly two routes and keeps the prerequisi
   assert.ok(comment.matches.every(({ section }) => section.targets.some(target => target.q === '2' && target.part !== '(a)(i)')));
 });
 
-test('Spanish translation and essay alternatives keep 120 raw marks in a source-PDF sitting', () => {
+test('each Spanish Paper 2 requires the translation and two different works for 120 raw marks', () => {
   for (const pack of banks('spanish').filter(pack => pack.papers[0].paper_code === 'P2')) {
     const [paper] = pack.papers;
     const byId = new Map(pack.questions.map(question => [question.question_id, question]));
@@ -129,8 +129,25 @@ test('Spanish translation and essay alternatives keep 120 raw marks in a source-
     assert.equal(pack.questions.length, 51);
     assert.equal(pack.questions[0].marks, 20);
     assert.ok(pack.questions.slice(1).every(question => question.marks === 50));
+    const [translation] = paper.question_ids;
+    const groups = paperChoiceGroups(paper);
+    const [group] = groups;
+    assert.equal(groups.length, 1);
+    assert.equal(group.count, 2);
+    assert.equal(group.options.length, 50);
     assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, byId), []);
     assert.ok(paper.full_paper_pdf_url);
+    group.options.forEach(([first], i) => {
+      group.options.slice(i + 1).forEach(([second], offset) => {
+        const workA = byId.get(first).work;
+        const workB = byId.get(second).work;
+        const valid = workA.id !== workB.id && [workA.type, workB.type].includes('text');
+        const expected = valid ? [translation, first, second] : null;
+        assert.deepEqual(paperQuestionSelection(paper, groups, [[i, i + offset + 1]], byId), expected);
+        assert.deepEqual(paperSessionQuestionIds(paper, [translation, first, second], byId), expected || []);
+        assert.deepEqual(paperSessionQuestionIds(paper, [first, second], byId), []);
+      });
+    });
   }
 });
 
@@ -168,5 +185,23 @@ test('every released written booklet has a staged pack and legal Geography route
         assert.equal(chosen.reduce((marks, id) => marks + byId.get(id).marks, 0), paper.total_marks, paper.paper_id);
       }
     }
+  }
+});
+
+
+test('only reviewed Pearson packs are available in Practice while the publisher archive stays visible', () => {
+  const registered = read('data/packs/index.json').packs;
+  const ignore = readFileSync(new URL('../.assetsignore', import.meta.url), 'utf8').split('\n');
+  const geography = registered.filter(row => row.subject_id === ids.geography);
+  const spanish = registered.filter(row => row.subject_id === ids.spanish);
+  assert.equal(geography.length, 20);
+  assert.equal(spanish.length, 18);
+  const included = new Set(geography.map(row => row.file.split('/').at(-1)));
+  const deferred = paperRows('geography').filter(paper => !paper.resources_only && !included.has(paper.paper_id + '.json'));
+  assert.equal(deferred.length, 7);
+  for (const paper of deferred) {
+    assert.ok(paper.full_paper_pdf_url && !paper.question_ids.length, paper.paper_id);
+    assert.ok(ignore.includes('/data/edexcelgeography-assets/' + paper.paper_id + '.json'));
+    assert.ok(ignore.includes('/data/packs/edexcelgeography/' + paper.paper_id + '.json'));
   }
 });

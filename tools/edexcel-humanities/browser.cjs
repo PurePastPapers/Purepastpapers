@@ -1,4 +1,4 @@
-/* Smoke the real routes with this branch's proposed data in an isolated browser. */
+/* Replay the registered Pearson qualifications in an isolated browser. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,30 +6,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { pickMark } = require('../browser-results.cjs');
 
 const root = path.join(__dirname, '../..');
-const choicePreview = process.env.PPP_EDX_CHOICE_PREVIEW;
-const choiceFragment = choicePreview ? readChoiceFragment() : null;
-
-function readChoiceFragment() {
-  return JSON.parse(fs.readFileSync(path.join(root, 'data/imports/edexcel-spanish/paper-two-choice.json'), 'utf8')).papers;
-}
 let base = process.env.AUDIT_URL;
 const folders = ['edexcel-geography', 'edexcel-spanish'];
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const additions = folders.map(folder => read(`data/imports/${folder}/subject.json`));
-const subjects = read('data/subjects.json').filter(row => !additions.some(added => added.subject_id === row.subject_id));
-const reports = { format: 'examiner-report-index-v1', papers: {} };
-const packs = [];
-
-for (const [index, folder] of folders.entries()) {
-  const slug = folder.replace('-', '');
-  const directory = path.join(root, 'data/packs', slug);
-  if (fs.existsSync(directory)) {
-    for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.json'))) {
-      packs.push({ file: `${slug}/${file}`, subject_id: additions[index].subject_id });
-    }
-  }
-  Object.assign(reports.papers, read(`data/imports/${folder}/report-index.json`).papers);
-}
+const { packs } = read('data/packs/index.json');
 
 async function loadPixels(locator) {
   const image = locator.first();
@@ -107,21 +88,6 @@ async function smokePractice(page, sid) {
         errors.push(`${response.status()} ${pathname}`);
       }
     });
-    await page.route('**/data/subjects.json', route => route.fulfill({ json: [...subjects, ...additions] }));
-    await page.route('**/data/packs/index.json', route => route.fulfill({ json: { packs } }));
-    await page.route('**/data/reports/index.json', route => route.fulfill({ json: reports }));
-    if (choicePreview) {
-      for (const file of ['js/engine/paper-choice.js', 'js/data/schema.js']) {
-        await page.route(url => url.pathname === '/' + file, route =>
-          route.fulfill({ path: path.join(choicePreview, file), contentType: 'text/javascript' }));
-      }
-      await page.route('**/data/packs/edexcelspanish/*_02.json', route => {
-        const pathname = new URL(route.request().url()).pathname.slice(1);
-        const pack = read(pathname);
-        Object.assign(pack.papers[0], choiceFragment[pack.papers[0].paper_id]);
-        return route.fulfill({ json: pack });
-      });
-    }
     await page.goto(base);
     const geography = additions[0].subject_id;
     const spanish = additions[1].subject_id;
@@ -167,6 +133,9 @@ async function smokePractice(page, sid) {
     assert.equal(await page.getByRole('link', { name: /transcript/i }).count(), 0);
     await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
     await page.locator('textarea[data-answer]').first().waitFor();
+    const availableAudio = page.getByRole('link', { name: 'Listening audio', exact: true });
+    await availableAudio.first().waitFor();
+    assert.match(await availableAudio.first().getAttribute('href'), /^https:\/\/qualifications\.pearson\.com\/.*\.mp3$/i);
     assert.equal(await page.getByRole('link', { name: /transcript/i }).count(), 0);
     await page.locator('.runner__bar [data-finish]').click();
     await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
@@ -176,41 +145,44 @@ async function smokePractice(page, sid) {
 
     await paperRoute(page, spanish, 'EDX_9SP0_2018_JUNE_02');
     await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
-    if (choicePreview) {
-      const dialogue = page.getByRole('dialog');
-      const essay2a = dialogue.getByRole('checkbox', { name: /2\(a\).*Bodas de sangre/i });
-      const essay2b = dialogue.getByRole('checkbox', { name: /2\(b\).*Bodas de sangre/i });
-      const film15 = dialogue.getByRole('checkbox', { name: /15\(a\).*Diarios de motocicleta/i });
-      const film16 = dialogue.getByRole('checkbox', { name: /16\(a\).*El laberinto del fauno/i });
-      const next = dialogue.getByRole('button', { name: 'Continue', exact: true });
-      await essay2a.check();
-      await essay2b.check();
-      await next.click();
-      await dialogue.getByText('Choose two different texts, or one text and one film.', { exact: true }).waitFor();
-      await essay2a.uncheck();
-      await essay2b.uncheck();
-      await film15.check();
-      await film16.check();
-      await next.click();
-      await dialogue.getByText('Choose two different texts, or one text and one film.', { exact: true }).waitFor();
-      await film16.uncheck();
-      await essay2a.check();
-      await next.click();
-      const answers = page.locator('textarea[data-answer]');
-      await answers.first().waitFor();
-      assert.deepEqual(await answers.evaluateAll(areas => areas.map(area => area.dataset.answer)),
-        ['Q1', 'Q2_a', 'Q15_a'].map(suffix => `EDX_9SP0_2018_JUNE_02_${suffix}`));
-      await page.locator('.runner__bar [data-finish]').click();
-      await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
-      assert.match(await page.locator('[data-markbar]').textContent(), /120/);
-      console.log('9SP0 June 2018 Paper 2 integration preview: compulsory translation, exact essay choices and a 120-mark review.');
-    } else {
-      await page.getByRole('dialog').getByRole('button', { name: 'Sit from source' }).click();
-      await page.getByRole('heading', { name: 'Sit the paper' }).waitFor();
-      assert.match(await page.locator('.runner').textContent(), /out of 120/);
-      await page.getByRole('link', { name: 'Open the question paper' }).waitFor();
-      console.log('9SP0 June 2018 Paper 2: complete 120-mark source sitting.');
-    }
+    const dialogue = page.getByRole('dialog');
+    const essay2a = dialogue.getByRole('checkbox', { name: /2\(a\).*Bodas de sangre/i });
+    const essay2b = dialogue.getByRole('checkbox', { name: /2\(b\).*Bodas de sangre/i });
+    const film15 = dialogue.getByRole('checkbox', { name: /15\(a\).*Diarios de motocicleta/i });
+    const film16 = dialogue.getByRole('checkbox', { name: /16\(a\).*El laberinto del fauno/i });
+    const next = dialogue.getByRole('button', { name: 'Continue', exact: true });
+    await essay2a.check();
+    await essay2b.check();
+    await next.click();
+    await dialogue.getByText('Choose two different texts, or one text and one film.', { exact: true }).waitFor();
+    await essay2a.uncheck();
+    await essay2b.uncheck();
+    await film15.check();
+    await film16.check();
+    await next.click();
+    await dialogue.getByText('Choose two different texts, or one text and one film.', { exact: true }).waitFor();
+    await film16.uncheck();
+    await essay2a.check();
+    await next.click();
+    const answers = page.locator('textarea[data-answer]');
+    await answers.first().waitFor();
+    assert.deepEqual(await answers.evaluateAll(areas => areas.map(area => area.dataset.answer)),
+      ['Q1', 'Q2_a', 'Q15_a'].map(suffix => `EDX_9SP0_2018_JUNE_02_${suffix}`));
+    await page.locator('.runner__bar [data-finish]').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    assert.match(await page.locator('[data-markbar]').textContent(), /120/);
+    console.log('9SP0 June 2018 Paper 2 registered sitting: compulsory translation, exact essay choices and a 120-mark review.');
+
+    await paperRoute(page, geography, 'EDX_9GE0_2025_JUNE_01');
+    await page.getByRole('link', { name: 'Question paper (PDF)', exact: true }).waitFor();
+    assert.equal(await page.locator('[data-questions] img').count(), 0);
+    await paperRoute(page, geography, 'EDX_9GE0_2025_JUNE_04');
+    await page.getByRole('link', { name: 'Pearson fieldwork guide (PDF)' }).waitFor();
+    assert.equal(await page.getByRole('button', { name: /^Sit/ }).count(), 0);
+    await paperRoute(page, spanish, 'EDX_9SP0_2025_JUNE_03');
+    await page.getByRole('link', { name: 'Candidate cards and examiner instructions (ZIP)' }).waitFor();
+    assert.equal(await page.getByRole('button', { name: /^Sit/ }).count(), 0);
+    console.log('Official fallback, fieldwork and speaking resources stay accessible without fabricated written sessions.');
 
     await smokePractice(page, geography);
     await smokePractice(page, spanish);
