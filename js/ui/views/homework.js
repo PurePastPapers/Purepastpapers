@@ -189,10 +189,25 @@ export async function mountHomeworkSession(element, context) {
     setHtml(element, html`<p role="alert">Some homework questions have changed or are unavailable. Please ask your teacher for help.</p>`); return;
   }
   context.setTitle(state.title);
+  // "Your score 7/10 (70%) · class average 64%", using the teacher's mark where there is one.
+  const averageLine = () => {
+    if (classAverage?.average_pct == null) return '';
+    let got = 0, max = 0;
+    for (const part of parts) {
+      const mark = feedback.get(part.id)?.mark ?? answers.get(part.id)?.mark;
+      if (Number.isFinite(mark)) { got += mark; max += part.maxMarks; }
+    }
+    return html`<p class="hw-average">${max ? `Your score ${got}/${max} (${Math.round(100 * got / max)}%) · ` : ''}Class average ${Math.round(classAverage.average_pct)}%</p>`;
+  };
   const answers = new Map(listOf(state.answers).map(a => [a.question_id, a]));
   let feedback = new Map();
   if (state.submitted_at && adapter.reviews) {
     try { feedback = new Map(listOf(await adapter.reviews({ p_homework_id: state.homework_id })).map(r => [r.question_id, r])); } catch { /* Homework remains accessible if feedback is unavailable. */ }
+  }
+  // The class average shows after the due date when the teacher allows it (Classroom settings).
+  let classAverage = null;
+  if (state.submitted_at && !personalised && api.studentClassAverage) {
+    try { classAverage = await api.studentClassAverage(state.homework_id); } catch { /* Optional extra. */ }
   }
   const owner = api.cloudAccountId();
   const storageId = `${adapter.draftPrefix || 'fixed'}:${state.homework_id}`;
@@ -299,7 +314,7 @@ export async function mountHomeworkSession(element, context) {
         <span class="small muted" data-progress></span></div>
       ${parts.map(partCard)}
       ${state.submitted_at
-        ? html`<p>Handed in ${dueText(state.submitted_at).replace(/^./, c => c.toLowerCase())}.${marking !== 'self' && feedback.size < parts.length ? ' Your teacher has not finished marking it yet.' : ''}</p>`
+        ? html`<p>Handed in ${dueText(state.submitted_at).replace(/^./, c => c.toLowerCase())}.${marking !== 'self' && feedback.size < parts.length ? ' Your teacher has not finished marking it yet.' : ''}</p>${averageLine()}`
         : html`<div class="row row--between"><span class="small muted">${footNote()}</span><button type="button" class="btn btn--primary btn--lg" data-submit>${handInLabel()}</button></div>`}
       <p role="status" data-status></p></div>`);
     updateBar();
