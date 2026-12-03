@@ -150,7 +150,16 @@ def build(candidate, source_dir, repo):
                     'question_source_sha256':data['question_source']['sha256'],'scheme_source_sha256':data['scheme_source']['sha256'],
                     'question_source_url':q_url,'scheme_source_url':ms_url,'source_regions':qregions,'scheme_regions':mregions,
                     'credit':'Pearson and its licensors.'}}
-            if work: item['work']=work
+            if work:
+                parent, part = number.split('(', 1)
+                item.update(
+                    work=work,
+                    question_number=parent,
+                    parent_question_id=f'{pid}_Q{parent}',
+                    part_label=f'({part}',
+                    scheme_scope='part',
+                )
+                item['provenance']['original_parts'] = [number]
             return item
         questions.append(record('1',20,None,qrgn,trans_scheme,'EDX_SPAN_9SP0_SPANISH'))
         for label, unit in data['prompts'].items():
