@@ -15,7 +15,8 @@ from tools.ocrhum.psychology_schemes import choice_key
 from tools.ocrhum.schemes import END, crop, is_page_number, lines_of, locate_schemes
 from tools.ocrhum.sources import CHECKED_AT, read_json, sha256
 
-REVIEW_SCOPE = read_json(Path(__file__).with_name("h567-reviewed-papers.json"))
+REVIEW_SCOPE = (read_json(Path(__file__).with_name("h567-reviewed-papers.json"))
+                | read_json(Path(__file__).with_name("h567-follow-on-papers.json")))
 
 
 SLUG = "ocrpsychology"
@@ -32,8 +33,12 @@ def applied_rubrics(path):
     positions, pages = [], {}
     with fitz.open(path) as doc:
         for page in doc:
+            if len(positions) == 3 and "OCR Customer Contact Centre" in page.get_text():
+                break
             lines = lines_of(page)
-            if any(END.search(" ".join(w[4] for w in line)) and line[0][1] < 135 for line in lines):
+            if any((END.search(text) or re.search(r"assessment objectives?\s*\(ao\)\s+grid", text, re.I))
+                   and line[0][1] < 135
+                   for line in lines if (text := " ".join(w[4] for w in line))):
                 break
             pages[page.number] = [line for line in lines if not is_page_number(page, line)]
             for index, line in enumerate(lines):
@@ -162,6 +167,86 @@ def preflight(cache, paper, catalogue):
             guidance["bbox"][0] = .65
             schemes["33(a)"] = {"regions": [answer_a, guidance], "scope": "unit"}
             schemes["33(b)"] = {"regions": [answer_b], "scope": "unit"}
+    if pid == "OCR_H567_2021_NOVEMBER_01":
+        shared = layout["gaps"]["25"]["regions"][-1]
+        if shared["page"] != 12:
+            raise ValueError(f"{pid}: shared results table moved")
+        shared["bbox"][3] = .718
+        schemes["24(a)"]["regions"] = [area for area in schemes["24(a)"]["regions"]
+                                         if area["page"] == 9]
+        for label, bottom in (("20", .6502), ("21(b)", .6905), ("23", .4822), ("26", .5528)):
+            schemes[label]["regions"][-1]["bbox"][3] = bottom
+
+    if pid == "OCR_H567_2021_NOVEMBER_02":
+        for label in ("5", "6(a)(i)", "6(a)(ii)", "6(b)"):
+            schemes[label]["regions"][0]["bbox"][2] = .966
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, page, left, bottom in (("6(b)", 13, .151, 320),
+                                               ("7(d)", 20, .557, 250),
+                                               ("7(e)", 21, .557, 225)):
+                area = crop(doc[page-1], 54, bottom)
+                area["bbox"][0] = left
+                schemes[label]["regions"].append(area)
+
+    if pid == "OCR_H567_2022_JUNE_01":
+        # Keep the numerical rows and complete bottom borders of three source tables.
+        for source, label, page, bottom in ((layout["gaps"], "27", 12, .479),
+                                            (layout["stems"], "30", 14, .282),
+                                            (layout["gaps"], "30(e)", 15, .511)):
+            region = source[label]["regions"][-1]
+            if region["page"] != page:
+                raise ValueError(f"{pid} {label}: official table page changed")
+            region["bbox"][3] = bottom
+
+        # The source prints guidance across merged table cells. Use full
+        # contiguous table areas, with OCR's genuine continuations only.
+        tables = {
+            "21": [(9, 110, 488)], "23(a)": [(13, 85, 495)],
+            "23(b)": [(14, 88, 236.5)], "25": [(15, 85, 280)],
+            "26": [(16, 90, 382)], "27": [(18, 109, 374)],
+            "28": [(19, 85, 554), (20, 58, 246), (21, 57, 390)],
+            "29": [(21, 429, 559), (22, 58, 362)],
+            "30(b)": [(24, 85, 428)], "31(a)": [(27, 88, 276)],
+            "32": [(28, 100, 379)],
+            "33(b)": [(29, 195, 231)],
+        }
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, areas in tables.items():
+                schemes[label] = {"regions": [crop(doc[page - 1], top, bottom)
+                                               for page, top, bottom in areas], "scope": "unit"}
+            schemes["22"]["regions"].insert(0, crop(doc[9], 205, 313))
+
+    if pid == "OCR_H567_2022_JUNE_02":
+        with fitz.open(paths["mark_scheme"]) as doc:
+            continuation = crop(doc[20], 59, 424)
+            schemes["6(e)"]["regions"].append(continuation)
+            application = crop(doc[22], 59, 223)
+            application["bbox"][0] = .565
+            schemes["7(b)"]["regions"].append(application)
+            # The publisher places the separate scores and common notes
+            # in one guidance column beside the first subpart.
+            schemes["7(c)(i)"]["regions"][0]["bbox"][2] = .564
+            common = crop(doc[22], 389, 524)
+            common["bbox"][0] = .565
+            for label, top, bottom in (("7(c)(i)", 237, 309), ("7(c)(ii)", 312, 385)):
+                guidance = crop(doc[22], top, bottom)
+                guidance["bbox"][0] = .565
+                schemes[label]["regions"].extend([guidance, common])
+
+    if pid == "OCR_H567_2023_JUNE_01":
+        # The table's numerical rows follow the column headings in the shared source.
+        shared = layout["gaps"]["26"]["regions"][-1]
+        if shared["page"] != 12:
+            raise ValueError(f"{pid}: rating and rank table source has changed")
+        shared["bbox"][3] = .675
+        # Next-page regions here consist of repeated prompts. The primary
+        # regions contain the complete mark scheme rows for these labels.
+        for label in ("21", "23(b)", "24(a)", "24(b)", "25", "27", "28(a)",
+                      "28(b)", "29", "30(b)", "30(c)", "31"):
+            schemes[label]["regions"] = schemes[label]["regions"][:1]
+        for label, bottom in {"23(a)": .49, "26(a)": .347, "26(b)": .555, "30(a)": .646}.items():
+            schemes[label]["regions"][0]["bbox"][3] = bottom
+
     if pid == "OCR_H567_2025_JUNE_01":
         # The next page starts by repeating the next task. Such a prompt is
         # not a continuation of the preceding marking table.

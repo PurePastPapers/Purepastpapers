@@ -58,7 +58,8 @@ def revised_report(path, report, units):
                 image_pages.add(number)
             for line in lines:
                 title = " ".join(line.text.split())
-                if title in END and line.size > 20:
+                if (title in END and line.size > 20
+                        or title == "Copyright information" and line.y < 85 and line.size >= 13):
                     end = (number, line.y, title)
                     break
                 if line.x < 100 and (line.size >= 12.4 or (number, title) in entries) and is_heading(title):
@@ -123,6 +124,16 @@ def revised_report(path, report, units):
         question_b["heading"] = "Questions 19 (a) and (b)"
         question_b["targets"] = question_a["targets"] + question_b["targets"]
         result.remove(question_a)
+    if report["paper_id"] == "OCR_H567_2022_JUNE_02":
+        section = next(block for block in result if block["heading"] == "Question 6 (e)*")
+        continuation = {18, 19}
+        if continuation - image_pages or max(continuation) >= next(
+                block["pages"][0] for block in result if block["heading"] == "Section C overview"):
+            raise ValueError(f"{path.name}: Q6(e) exemplar scope needs review")
+        section["pages"] = sorted(set(section["pages"]) | continuation)
+        figures = {figure["page"] for figure in section.get("figures", [])}
+        section["figures"] = [{"kind": "candidate_response", "page": page}
+                              for page in sorted(figures | continuation)]
     if report["paper_id"] == "OCR_H567_2024_JUNE_01":
         question = next(block for block in result if block["heading"] == "Question 20*")
         if 10 not in image_pages:
