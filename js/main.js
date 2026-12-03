@@ -23,7 +23,7 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
-const terminalView = () => import('./ui/views/teacher-terminal.js?v=release-fix-1');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=teacher-subjects-1');
 const joinView = () => import('./ui/views/join-class.js?v=join-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=homework-manage-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=homework-manage-1'))[name] });
@@ -73,7 +73,7 @@ const ROUTES = [
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
   { path: '/notifications', load: () => import('./ui/views/notifications.js?v=bell-1'), auth: true },
-  { path: '/account', load: () => import('./ui/views/account.js?v=ai-marking-pilot-1'), auth: true },
+  { path: '/account', load: () => import('./ui/views/account.js?v=teacher-subjects-1'), auth: true },
   { path: '/teacher', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId', load: terminalView, auth: true, staff: true },
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },

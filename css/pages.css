@@ -2867,3 +2867,8 @@ input[type='checkbox']:not([role='switch']):disabled {
 
 .tt-archived { margin-top: 28px; padding: 16px 20px; } .tt-archived summary { cursor: pointer; } .tt-archived .tt-classlist { margin-top: 12px; } .tt-archived li { justify-content: space-between; align-items: center; }
 .classhub-title { margin: 18px 0 12px; }
+
+/* Account > Subjects I teach (teachers only) */
+.ts-level legend { margin-bottom: 6px; }
+.ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; }
+.ts-chips .chip:hover { background: var(--surface); border-color: var(--line-strong); }

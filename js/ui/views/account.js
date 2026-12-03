@@ -10,6 +10,7 @@ import { SUBJECT_SWATCHES } from '../subject-colours.js';
 import { banner, confirmDialog, pageHead, toast } from '../ui.js';
 import { PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { links } from '../../core/links.js';
+import { mountTeacherSubjects } from '../teacher-subjects.js';
 import { EXTRA_TIME_MAX, extraTimeOf, normaliseExtraTime, withExtraTime } from '../../engine/extra-time.js';
 
 export async function mount(element, context) {
@@ -128,6 +129,7 @@ export async function mount(element, context) {
           </section>
         </div>
         <div class="account-col">
+          <section class="card ruled tilt-1" data-teacher-subjects hidden></section>
           <section class="card ruled tilt-2">
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">Your data</h2>
@@ -185,6 +187,10 @@ export async function mount(element, context) {
         </div>
       </div>`,
   );
+
+  // Teachers only: filled in after the page shows, so pupils never wait on the staff check.
+  const teacherCard = $('[data-teacher-subjects]', element);
+  mountTeacherSubjects(teacherCard).then(() => { teacherCard.hidden = !teacherCard.childElementCount; }).catch(() => {});
 
   const showError = (selector, message) => {
     const line = $(selector, element);
