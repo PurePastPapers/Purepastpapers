@@ -89,7 +89,7 @@ for (const entry of index.packs) {
 
   if (reportIndex.papers[pid]) {
     test(`${pid} examiner feedback matches the printed prompt or labelled section`, () => {
-      const report = read('reports/' + reportIndex.papers[pid].file);
+      const report = read(`imports/edxdrama/reports/${pid}.json`);
       assert.equal(report.source_url, paper.examiner_report_url);
       for (const unit of questions) {
         const { scope, matches } = sectionsFor(unit, report);

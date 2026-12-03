@@ -8,7 +8,7 @@ import re
 
 import fitz
 
-from tools.boards.common.packs import ROOT, write_json
+from tools.boards.common.packs import write_json
 from tools.drama.edexcel_build import IMPORTS, SID, norm, open_source
 from tools.drama.edexcel_sources import SLUG
 
@@ -91,6 +91,9 @@ def report_sections(pdf, year):
             key = section[1].upper()
             current = []
             buckets.append((f"Section {key} feedback", [{"section": key}], row, current))
+        elif year == 2025 and row.text.startswith("Overall comments from examiners for successful Section B"):
+            current = [row]
+            buckets.append(("Section B feedback", [{"section": "B"}], row, current))
         elif SUMMARY.fullmatch(row.text):
             current = []
             buckets.append((row.text, [], row, current))
@@ -142,8 +145,9 @@ def main():
                 "sections": sections,
             }
         file = f"{SLUG}/{pid}.json"
-        write_json(ROOT / "data/reports" / file, report)
-        index["papers"][pid] = {"file": file, "sections": len(sections), "source_url": source["url"]}
+        write_json(IMPORTS / "reports" / f"{pid}.json", report)
+        index["papers"][pid] = {"file": file, "sections": len(sections),
+                                "source_url": source["url"], "source_kind": report["source_kind"]}
         print(pid, len(sections), flush=True)
     write_json(IMPORTS / "report-index.json", index)
 
