@@ -1,4 +1,4 @@
-import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
+import { loadOfficialImages, officialQualifications, officialRoutes, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, isLongEssay, LONG_ESSAY_OUTPUT_TOKENS, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, sessionIdFromVerifiedToken, uuid } from './security.ts';
@@ -74,7 +74,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (!auth.ok) return reply(unavailable, auth.status === 401 || auth.status === 403 ? 401 : 503);
       const user = await auth.json();
       const sessionId = sessionIdFromVerifiedToken(authorization);
-      const email = typeof user?.email === 'string' ? user.email.toLowerCase() : '';
+      const email = typeof user?.email === 'string' ? user.email.trim().toLowerCase() : '';
       if (!sessionId || !uuid.test(user?.id || '') || !email || !user.email_confirmed_at || user.is_anonymous) {
         return reply(unavailable, 403);
       }
@@ -108,7 +108,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
       const { action, questionId, partId = null, attemptId, revision } = input;
       if (action === 'catalogue') return reply({
-        status: 'available', privacyUrl, qualifications: officialQualifications,
+        status: 'available', privacyUrl, qualifications: officialQualifications, routes: officialRoutes,
         questions: evidenceFixtures.map(({ questionId: id, requiresAnswerImage }) => ({ id, requiresAnswerImage })),
       });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||
@@ -137,7 +137,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
 
       const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, official ? PROMPT_VERSION : '1'];
       // Version the new image-based scoring separately so cached typed marks can still be reused.
-      const scoreKey = image ? [...snapshot, 'score-image-v1', image.dataUrl] : [...snapshot, 'score', answer, ''];
+      const scoreKey = image ? [...snapshot, 'score-image-v2', image.dataUrl] : [...snapshot, 'score', answer, ''];
       const effort = scoreReasoningEffort(evidence, Boolean(image));
       if (effort !== 'low') scoreKey.push(effort);
       const extendedBudget = isLongEssay(evidence);

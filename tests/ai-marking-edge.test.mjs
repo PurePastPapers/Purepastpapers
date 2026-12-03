@@ -48,10 +48,19 @@ function mockedEdge(options = {}) {
       }
       try {
         const bytes = await readFile(new URL('..' + parsed.pathname, import.meta.url));
-        if (options.omitAsset && parsed.pathname.includes('-assets/')) {
+        if (parsed.pathname.includes('-assets/') && (options.omitAsset || options.replaceAsset)) {
           const bundle = JSON.parse(bytes);
-          delete bundle.assets[options.omitAsset];
+          if (options.omitAsset) delete bundle.assets[options.omitAsset];
+          if (options.replaceAsset) {
+            const [target, replacement] = options.replaceAsset;
+            if (bundle.assets[target]) bundle.assets[target] = bundle.assets[replacement];
+          }
           return Response.json(bundle);
+        }
+        if (options.rewritePack && parsed.pathname.startsWith('/data/packs/')) {
+          const pack = JSON.parse(bytes);
+          options.rewritePack(pack);
+          return Response.json(pack);
         }
         return new Response(bytes);
       }
@@ -242,7 +251,7 @@ test('database pilot requires a listed tester and keeps the switch off for other
   assert.equal((await accepted.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).marks, 1);
 });
 
-test('official A-level scope includes June 2023 Statistics Q2(d) and loads the server-selected scheme', async () => {
+test('qualification catalogue includes GCSE and rejects a part with a whole-question scheme', async () => {
   const answerText = 'H0 p=1/7, H1 p<1/7. X ~ B(110, 1/7). P(X≤9)=0.0383 < 0.05. There is evidence supporting Kamil’s claim.';
   const edge = mockedEdge({ official: { label: 'Question 2, part (d)', maxMarks: 4 }, providerResponses: [mark(
     point('1', 1, 'H0 p=1/7, H1 p<1/7'),
@@ -251,30 +260,23 @@ test('official A-level scope includes June 2023 Statistics Q2(d) and loads the s
     point('4', 1, 'There is evidence supporting Kamil’s claim.'),
   )] });
   const catalogue = await edge.send({ action: 'catalogue' });
-  assert.deepEqual(new Set(catalogue.qualifications), new Set([
-    '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
-    '9HI0', '7182', '7181', '7192', '7191', '7152', '7037', '7036', 'Cambridge Technical',
-    '7357', '7402', '7405', '7408', '7517', 'H420', 'H556', 'H645',
-  ]));
+  assert.ok(['9MA0', '8MA0', '1MA1', 'H645'].every(code => catalogue.qualifications.includes(code)));
+  // The published crop for Q2(d) is the full question's scheme.
   const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
-  assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
-  const result = await edge.send({ ...stats, partId: '(d)', scheme: 'Unofficial client scheme', maxMarks: 50 });
-  assert.equal(result.status, 'marked');
-  assert.equal(result.marks, 4);
-  assert.equal(result.maxMarks, 4);
-  assert.equal(edge.calls.filter(({ endpoint }) => endpoint === 'responses').length, 1);
+  assert.equal((await edge.send({ ...stats, partId: '(d)', scheme: 'client scheme', maxMarks: 50 })).status, 'unavailable');
+  assert.ok(edge.calls.every(call => call.endpoint !== 'responses'));
 });
 
 test('the reported AS Statistics part marks typed and handwritten answers against its official scheme', async () => {
   const answerText = 'Daily mean wind speed; light.';
-  const scored = mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'));
+  const scored = mark(point('1', 1, 'Daily mean wind speed'));
   const edge = mockedEdge({
-    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    official: { label: 'Question 3, part (c)', maxMarks: 1 },
     providerResponses: [scored, scored],
   });
-  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)' };
-  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 2);
-  assert.equal((await edge.send({ ...stats, action: 'score', image })).marks, 2);
+  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U03', partId: '(c)' };
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 1);
+  assert.equal((await edge.send({ ...stats, action: 'score', image })).marks, 1);
   const modelCalls = edge.calls.filter(call => call.endpoint === 'responses');
   assert.equal(modelCalls.length, 2);
   const content = modelCalls[1].body.input[0].content;
@@ -316,7 +318,7 @@ test('humanities marks apply medium to short answers and high to best-fit and ex
   const shortAnswer = 'Obedience fell when the study moved from the university to an office.';
   const longAnswer = 'The writer links tax reductions to the incentives for individual enterprise.';
   const historyMark = {
-    status: 'marked', marks: 12, band: { label: 'Level 3', min: 9, max: 12 },
+    status: 'marked', marks: 12, band: { label: 'Level 3', min: 8, max: 12 },
     strengths: [{ quote: 'incentives for individual enterprise', feedback: 'Identifies a relevant line of argument.' }],
     improvements: ['Compare how the second extract assesses the scope of that change.'],
   };
@@ -404,12 +406,12 @@ test('humanities marks survive minor slips in quotes, strength count and level l
 
 test('a temporary official image outage is a retryable failure with no cached verdict', async () => {
   const edge = mockedEdge({
-    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    official: { label: 'Question 3, part (c)', maxMarks: 1 },
     assetFailures: 1,
-    providerResponses: [mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'))],
+    providerResponses: [mark(point('1', 1, 'Daily mean wind speed'))],
   });
   const input = {
-    ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)',
+    ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U03', partId: '(c)',
     action: 'score', answerText: 'Daily mean wind speed; light.',
   };
   assert.equal((await edge.send(input)).status, 'failed');
@@ -418,7 +420,7 @@ test('a temporary official image outage is a retryable failure with no cached ve
   const completion = edge.calls.find(call => call.endpoint === 'ai_marking_complete');
   assert.equal(completion.body.p_outcome, 'failed');
   assert.equal(completion.body.p_payload, null);
-  assert.equal((await edge.send(input)).marks, 2);
+  assert.equal((await edge.send(input)).marks, 1);
 });
 
 test('school marking sends the selected AQA and OCR Maths part and its exact published scheme image', async () => {
@@ -499,4 +501,137 @@ test('a long official essay gets a larger metered budget and token exhaustion ca
   assert.ok(reservations.every(call => call.body.p_output_token_limit === 5000));
   const completions = edge.calls.filter(call => call.endpoint === 'ai_marking_complete');
   assert.deepEqual(completions.map(({ body }) => [body.p_outcome, body.p_output_tokens]), [['failed', 5000], ['marked', 3400]]);
+});
+
+test('known defective official parts never reach grading', async () => {
+  const { evidenceHolds } = await import('../js/data/ai-marking-evidence.js');
+  const edge = mockedEdge({ official: true });
+  for (const questionId of evidenceHolds) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'unavailable');
+    assert.equal((await edge.send({ ...snapshot, action: 'score', questionId, answerText: 'Synthetic' })).status, 'unavailable');
+  }
+  assert.ok(edge.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('Eduqas GCSE Literature resolves the official levelled scheme through the new route', async () => {
+  const edge = mockedEdge({ official: true });
+  const questionId = 'EDUQAS_C720QS_2017_SUMMER_C1_Q21_U01';
+  const result = await edge.send({ action: 'capability', questionId });
+  assert.equal(result.status, 'available');
+  assert.equal((await edge.send({ action: 'capability', questionId, partId: 'different-option' })).status, 'unavailable');
+});
+
+test('Chemistry uses the pinned selected crop without fetching the paper-wide data sheet', async () => {
+  const questionId = 'AQA_7405_2025_JUNE_01_Q02_5';
+  const answerText = '2900 kJ/mol';
+  const input = { ...snapshot, questionId, action: 'score', answerText,
+    context: { official_resources: [{ url: 'https://external.example/'}] } };
+  const evidence = { label: 'Question 2, part 02.5', maxMarks: 1 };
+  const good = mockedEdge({ official: evidence, providerResponses: [mark(point('1', 1, answerText))] });
+  assert.equal((await good.send(input)).marks, 1);
+  assert.ok(good.calls.some(call => call.endpoint === 'responses'));
+  const request = good.calls.find(call => call.endpoint === 'responses').body;
+  assert.equal(request.input[0].content.filter(item => item.type === 'input_image').length, 3);
+  assert.doesNotMatch(JSON.stringify(request), /external\.example|cdn\.sanity\.io/);
+
+  const needsDataSheet = { ...input, questionId: 'AQA_7405_2025_JUNE_03_Q01_2' };
+  assert.equal((await good.send(needsDataSheet)).status, 'unavailable');
+  assert.equal(good.calls.filter(call => call.endpoint === 'responses').length, 1);
+
+  const changed = mockedEdge({ official: evidence, replaceAsset: ['Q02_5_scheme.webp', 'Q02_4_scheme.webp'] });
+  assert.equal((await changed.send(input)).status, 'failed');
+  assert.ok(changed.calls.every(call => call.endpoint !== 'responses'));
+
+  const missingContext = mockedEdge({ official: evidence, rewritePack: pack => {
+    delete pack.questions.find(q => q.question_id === questionId).context.stem_image_url;
+  } });
+  assert.equal((await missingContext.send(input)).status, 'unavailable');
+  assert.ok(missingContext.calls.every(call => call.endpoint !== 'responses'));
+
+  const changedLink = mockedEdge({ official: evidence, rewritePack: pack => {
+    pack.questions.find(q => q.question_id === questionId).context.official_resources[0].url = 'https://external.example/';
+  } });
+  assert.equal((await changedLink.send(input)).status, 'unavailable');
+  assert.ok(changedLink.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('OCR GCSE PE loads a separately published exact scheme for an overlaid part', async () => {
+  const paper = 'OCR_J587_2018_JUNE_P1';
+  const questionId = paper + '_Q11_a';
+  const input = { ...snapshot, action: 'score', questionId, partId: '(a)', answerText: 'Synthetic attempt' };
+  const edge = mockedEdge({
+    official: { label: 'Question 11, part (a)', maxMarks: 1 },
+    providerResponses: [mark(point('1', 0, '', 'State the required movement.'))],
+  });
+  const result = await edge.send(input);
+  assert.equal(result.status, 'marked');
+  assert.equal(result.maxMarks, 1);
+  assert.equal(result.marks, 0);
+  const request = edge.calls.find(call => call.endpoint === 'responses').body.input[0].content;
+  const [{ text }] = request;
+  assert.equal(JSON.parse(text).label, 'Question 11, part (a)');
+  const index = request.findIndex(item => item.text === 'Official marking scheme');
+  const bundle = JSON.parse(await readFile(new URL(`../data/jpepartscheme-assets/${paper}.json`, import.meta.url)));
+  assert.equal(request[index + 1].image_url, 'data:image/webp;base64,' + bundle.assets[questionId + '_scheme.webp'].base64);
+  assert.ok(edge.calls.some(call => call.endpoint === 'jpe-scored-parts.json'));
+
+  const invalid = mockedEdge({ official: true, rewritePack: pack => {
+    const part = pack.questions.find(q => q.question_id === questionId);
+    if (part) part.content.mark_scheme_image_url = part.content.mark_scheme_image_url.replace(paper, 'OCR_J587_2018_JUNE_P2');
+  } });
+  assert.equal((await invalid.send(input)).status, 'unavailable');
+  assert.ok(invalid.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('current catalogue resolves reviewed OCR Psychology, written Spanish and published Food text', async () => {
+  const edge = mockedEdge({ official: true });
+  const catalogue = await edge.send({ action: 'catalogue' });
+  for (const code of ['H567', '9SP0', 'C560P1']) assert.ok(catalogue.qualifications.includes(code));
+  for (const questionId of ['OCR_H567_2023_JUNE_02_Q01_a_U01', 'EDX_9SP0_2018_JUNE_01_Q05_P01', 'EDUQAS_C560P1_2025_JUNE_C1_Q2C']) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'available', questionId);
+  }
+  for (const questionId of ['EDX_9SP0_2018_JUNE_01_Q01_PI', 'EDX_9SP0_2018_JUNE_02_Q2_a']) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'unavailable', questionId);
+  }
+  const changed = mockedEdge({ official: true, rewritePack: pack => {
+    pack.questions.find(q => q.question_id === 'EDUQAS_C560P1_2025_JUNE_C1_Q2C').content.question_html =
+      '<p>Explain the table below.</p>';
+  } });
+  assert.equal((await changed.send({action:'capability',questionId:'EDUQAS_C560P1_2025_JUNE_C1_Q2C'})).status,'unavailable');
+});
+
+test('reviewed Politics can use its complete pinned stimulus and official essay scheme', async () => {
+  const questionId = 'EDX_9PL0_2024_JUNE_01_Q01A_U01';
+  const answerText = 'A synthetic judgement weighs both published arguments.';
+  const edge = mockedEdge({official:true, providerResponses:[{
+    status:'marked', marks:21, band:{label:'Level 4',min:19,max:23},
+    strengths:[{quote:'weighs both published arguments',feedback:'Compares the arguments.'}],
+    improvements:['Use more precise source evidence.'],
+  }]});
+  const result = await edge.send({...snapshot, action:'score', questionId, answerText});
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 21);
+  assert.equal(result.maxMarks, 30);
+  const provider = edge.calls.find(call => call.endpoint === 'responses');
+  assert.equal(provider.body.text.format.name, 'humanities_mark');
+  assert.equal(provider.body.input[0].content.filter(item => item.type === 'input_image').length, 2);
+});
+
+test('the H567 question requiring a shared table rejects missing and substituted evidence', async () => {
+  const questionId = 'OCR_H567_2024_JUNE_01_Q29_a_U01';
+  const plain = mockedEdge({ official:true });
+  assert.equal((await plain.send({action:'capability',questionId})).status,'available');
+  for (const substitute of [null, 'assets/ocrpsychology/OCR_H567_2024_JUNE_01/FULL_Q29.webp']) {
+    const edge = mockedEdge({official:true,rewritePack: pack => {
+      const q = pack.questions.find(item => item.question_id === questionId);
+      const [figure] = q.context.figures;
+      q.context.figures = substitute ? [{...figure,image_url:substitute}] : [];
+    }});
+    const result = await edge.send({action:'capability',questionId});
+    assert.equal(result.status, 'unavailable');
+  }
+  const tampered = mockedEdge({official:true,replaceAsset:['GAP_Q25.webp','FULL_Q29.webp']});
+  const result = await tampered.send({...snapshot,action:'score',questionId,answerText:'Synthetic table analysis'});
+  assert.equal(result.status,'failed');
+  assert.ok(tampered.calls.every(call => call.endpoint !== 'responses'));
 });

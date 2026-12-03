@@ -1,50 +1,15 @@
 import { publishedJson } from './official-cache.ts';
+import catalogue from './catalogue.json' with { type: 'json' };
+import { aiMarkingCandidate, reviewedOfficialCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
+const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
+export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
+export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
 
-// Resolve published PPP packs by canonical question ID. The client supplies no
-// asset paths, assessment text, mark scheme or mark totals.
-const banks = [
-  ['EDX', 'maths', 'EDX_ALEVEL_MATH_9MA0', '9MA0', '8MA0'],
-  ['EDX', 'fmaths', 'EDX_ALEVEL_FMATH_9FM0', '9FM0', '8FM0'],
-  ['EDX', 'biology', 'EDX_ALEVEL_BIOL_9BN0', '9BN0', '8BN0'],
-  ['EDX', 'physics', 'EDX_ALEVEL_PHYS_9PH0', '9PH0', '8PH0'],
-  ['OCR', 'chem', 'OCR_ALEVEL_CHEM_H432', 'H432', 'H032'],
-  ['OCR', 'cs', 'OCR_ALEVEL_CS_H446', 'H446', 'H046'],
-  ['AQA', 'aqamaths', 'AQA_ALEVEL_MATH_7357', '7357'],
-  ['AQA', 'aqabiology', 'AQA_ALEVEL_BIO_7402', '7402'],
-  ['AQA', 'aqachem', 'AQA_ALEVEL_CHEM_7405', '7405'],
-  ['AQA', 'aqaphysics', 'AQA_ALEVEL_PHYS_7408', '7408'],
-  ['AQA', 'aqacs', 'AQA_ALEVEL_CS_7517', '7517'],
-  ['OCR', 'ocrbiology', 'OCR_ALEVEL_BIO_H420', 'H420'],
-  ['OCR', 'ocrphysics', 'OCR_ALEVEL_PHYS_H556', 'H556'],
-  ['OCR', 'ocrfmaths', 'OCR_ALEVEL_FMATH_H645', 'H645'],
-] as const;
-
-const humanitiesBanks = [
-  ['EDX', 'history', 'EDX_ALEVEL_HIST_9HI0', '9HI0'],
-  ['AQA', 'psychology', 'AQA_ALEVEL_PSYCH_7182', '7182', '7181'],
-  ['AQA', 'sociology', 'AQA_ALEVEL_SOC_7192', '7192', '7191'],
-  ['AQA', 'politics', 'AQA_ALEVEL_POL_7152', '7152'],
-  ['AQA', 'geography', 'AQA_ALEVEL_GEOG_7037', '7037', '7036'],
-] as const;
-
-type Bank = { slug: string; subject: string; code: string; level: 'AS' | 'A-Level' | 'Level 3'; humanities: boolean };
-const officialBanks = new Map<string, Bank>();
-function registerBanks(rows: readonly (readonly [string, string, string, string, string?])[], humanities: boolean) {
-  for (const [board, slug, subject, aLevel, asLevel] of rows) {
-    officialBanks.set(`${board}_${aLevel}`, { slug, subject, code: aLevel, level: 'A-Level', humanities });
-    if (asLevel) officialBanks.set(`${board}_${asLevel}`, { slug, subject, code: asLevel, level: 'AS', humanities });
-  }
-}
-registerBanks(banks, false);
-registerBanks(humanitiesBanks, true);
-officialBanks.set('OCR_CTECBUS', {
-  slug: 'ctecbus', subject: 'OCR_L3_BUS_CTEC', code: 'Cambridge Technical', level: 'Level 3', humanities: true,
-});
-export const officialQualifications = [...officialBanks.values()].map(({ code }) => code);
-
-type Reference = { role: string; name: string };
+type Reference = { role: string; name: string; bundleUrl: string; sha256?: string };
+type Pack = { questions?: Question[] };
 type Question = {
   question_id: string;
+  depends_on_question_ids?: string[];
   paper_id: string;
   subject_id: string;
   level: string;
@@ -57,7 +22,7 @@ type Question = {
   scheme_scope?: string;
   scheme_part?: string;
   extended_response?: boolean;
-  content?: { question_image_url?: string; mark_scheme_image_url?: string };
+  content?: { question_image_url?: string; mark_scheme_image_url?: string; question_html?: string };
   context?: {
     required_stimulus_unavailable?: string;
     full_question_image_url?: string;
@@ -83,39 +48,75 @@ export type OfficialQuestion = {
   label: string;
   scope: string;
   references: Reference[];
-  bundleUrl: string;
   humanitiesRubric?: 'levels' | 'scheme';
 };
 
 const site = 'https://purepastpapers.com';
-const canonicalId = /^(([A-Z]+_[A-Z0-9]+)_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
+const canonicalId = /^([A-Z]+_[A-Z0-9]+_[A-Z0-9_]+)_Q\d[A-Za-z0-9_]*$/;
 
 export async function resolveOfficialQuestion(id: string, partId: string | null, fetcher: typeof fetch): Promise<OfficialQuestion | null> {
   const match = canonicalId.exec(id);
   if (!match) return null;
-  const [, paper, key] = match;
-  const bank = officialBanks.get(key);
+  const [, paper] = match;
+  const bank = papers.get(paper);
   if (!bank) return null;
   const { slug, code, subject, level, humanities } = bank;
-  const pack = await publishedJson(`${site}/data/packs/${slug}/${paper}.json`, fetcher, 8_000_000) as { questions?: Question[] } | null;
-  const q = pack?.questions?.find(question => question.question_id === id);
+  const files = [`${slug}/${paper}.json`];
+  if ('overlay' in bank && bank.overlay) files.push(String(bank.overlay));
+  const packs = await Promise.all(files.map(file => publishedJson(`${site}/data/packs/${file}`, fetcher, 8_000_000)));
+  if (packs.some(pack => !pack)) return null;
+  const ordered = mergePaperQuestions(paper, packs.map(pack => (pack as Pack).questions || []));
+  const q = ordered.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
-      q.source_type !== 'real_past_paper' || q.provenance?.review_status !== 'model_reviewed' ||
-      q.response_type === 'external_execution_evidence' || q.response_type === 'automatic_credit' ||
-      q.context?.required_stimulus_unavailable ||
-      !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60 ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
-  const prefix = `assets/${slug}/${paper}/`;
-  const asset = (path?: string) => {
-    if (typeof path !== 'string' || !path.startsWith(prefix)) return null;
-    const name = path.slice(prefix.length);
-    return /^[A-Za-z0-9_-]+\.webp$/.test(name) ? name : null;
+  return resolvePackQuestion(q, ordered, slug, humanities);
+}
+
+// Match the browser's pack precedence for replacements with the same ID.
+export function mergePaperQuestions(paper: string, packs: Question[][]) {
+  const questions = new Map<string, Question>();
+  for (const pack of packs) {
+    for (const q of pack) {
+      if (q.paper_id === paper) questions.set(q.question_id, q);
+    }
+  }
+  return [...questions.values()];
+}
+
+export function resolvePackQuestion(q: Question, ordered: Question[], slug: string, humanities: boolean): OfficialQuestion | null {
+  if (!aiMarkingCandidate(q) || !q.provenance || canonicalId.exec(q.question_id)?.[1] !== q.paper_id) return null;
+  const { question_id: id, paper_id: paper, subject_id: subject } = q;
+  const asset = (path?: string, scheme = false) => {
+    const [, bucket, assetPaper, name] = /^assets\/([a-z0-9-]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_-]+\.webp)$/.exec(path || '') || [];
+    const separatePEScheme = scheme && slug === 'jpe' && subject === 'OCR_GCSE_PE_J587'
+      && bucket === (q.scheme_scope === 'part' ? 'jpepartscheme' : 'jpescheme');
+    const separateFoodScheme = scheme && slug === 'gcsefood' && subject === 'EDUQAS_GCSE_FOOD_C560P1'
+      && bucket === 'foodscheme';
+    if (assetPaper !== paper || (bucket !== slug && !separatePEScheme && !separateFoodScheme)) return null;
+    return { name, bundleUrl: `${site}/data/${bucket}-assets/${paper}.json` };
   };
   const questionAsset = asset(q.content?.question_image_url);
-  const schemeAsset = asset(q.content?.mark_scheme_image_url);
-  if (!questionAsset || !schemeAsset) return null;
+  const schemeAsset = asset(q.content?.mark_scheme_image_url, true);
+  const questionText = !q.content?.question_image_url ? reviewedFoodPrompt(q) : '';
+  if ((!questionAsset && !questionText) || !schemeAsset) return null;
+  const needed = new Set<string>();
+  function collect(item: Question): boolean {
+    for (const id of item.depends_on_question_ids || []) {
+      const earlier = ordered.findIndex(candidate => candidate.question_id === id);
+      if (earlier < 0 || earlier >= ordered.indexOf(item)) return false;
+      const prerequisite = ordered[earlier];
+      if (prerequisite.paper_id !== paper || prerequisite.subject_id !== subject ||
+          prerequisite.context?.required_stimulus_unavailable || !asset(prerequisite.content?.question_image_url)) return false;
+      if (!needed.has(id)) {
+        needed.add(id);
+        if (!collect(prerequisite)) return false;
+      }
+    }
+    return true;
+  }
+  if (!collect(q)) return null;
   const context = q.context;
-  const contextPaths = [
+  const contextPathsOf = (context: Question['context']) => [
     context?.full_question_image_url,
     context?.stem_image_url,
     context?.lead_in_image_url,
@@ -125,39 +126,62 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
     ...(context?.figures || []).map(item => item.image_url),
     ...(context?.article?.page_image_urls || []),
   ].filter(Boolean);
+  const contextPaths = [
+    ...ordered.filter(item => needed.has(item.question_id))
+      .flatMap(item => [item.content?.question_image_url, ...contextPathsOf(item.context)]),
+    ...contextPathsOf(context),
+  ];
   const references: Reference[] = [];
   for (const path of contextPaths) {
-    const name = asset(path);
-    if (!name) return null;
-    if (name !== questionAsset && name !== schemeAsset && !references.some(reference => reference.name === name)) {
-      references.push({ role: 'Official question context or resource (unscored)', name });
+    const contextAsset = asset(path);
+    if (!contextAsset) return null;
+    if (contextAsset.name !== questionAsset?.name && contextAsset.name !== schemeAsset.name && !references.some(reference => reference.name === contextAsset.name)) {
+      references.push({ role: 'Official question context or resource (unscored)', ...contextAsset });
     }
   }
-  references.push({ role: 'Selected question crop (only this unit is scored)', name: questionAsset });
-  references.push({ role: 'Official marking scheme', name: schemeAsset });
+  if (questionAsset) references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
+  references.push({ role: 'Official marking scheme', ...schemeAsset });
+  const reviewedCrops = reviewedOfficialCrops(q);
+  if (reviewedCrops) {
+    if (Object.keys(reviewedCrops).length !== references.length) return null;
+    for (const reference of references) {
+      if (!Object.hasOwn(reviewedCrops, reference.name)) return null;
+      reference.sha256 = reviewedCrops[reference.name];
+    }
+  }
   // Geography's 6-mark evidence and fieldwork tasks use level descriptors too.
   const hasLevels = q.extended_response || q.provenance.scheme_levels_regions?.length || (slug === 'geography' && q.marks >= 6);
   return {
     questionId: id, partId: q.part_label || id, maxMarks: q.marks,
     revision: `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`,
     requiresAnswerImage: false,
-    stem: String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' ').slice(0, 3500),
+    stem: [String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' '), questionText].join(' ').trim().slice(0, 3500),
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,
     scope: [q.scheme_scope, q.scheme_part].filter(Boolean).join(' '),
     ...(humanities ? { humanitiesRubric: hasLevels ? 'levels' : 'scheme' } : {}),
-    references, bundleUrl: `${site}/data/${slug}-assets/${paper}.json`,
+    references,
   };
 }
 
 export async function loadOfficialImages(question: OfficialQuestion, fetcher: typeof fetch) {
-  const bundle = await publishedJson(question.bundleUrl, fetcher, 12_000_000) as { assets?: Record<string, { base64?: string }> } | null;
+  type Bundle = { assets?: Record<string, { base64?: string }> } | null;
+  const bundles = new Map<string, Bundle>();
   const images = [];
   let size = 0;
-  for (const { role, name } of question.references) {
-    const value = bundle?.assets?.[name]?.base64;
+  for (const { role, name, bundleUrl, sha256 } of question.references) {
+    if (!bundles.has(bundleUrl)) {
+      bundles.set(bundleUrl, await publishedJson(bundleUrl, fetcher, 12_000_000) as Bundle);
+    }
+    const value = bundles.get(bundleUrl)?.assets?.[name]?.base64;
     if (!value || value.length > 2_000_000 || !/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
     size += value.length;
     if (size > 6_500_000) return null;
+    if (sha256) {
+      const bytes = Uint8Array.from(atob(value), character => character.charCodeAt(0));
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hex !== sha256) return null;
+    }
     images.push({ role, dataUrl: `data:image/webp;base64,${value}` });
   }
   return images;
