@@ -33,6 +33,8 @@ def applied_rubrics(path):
     positions, pages = [], {}
     with fitz.open(path) as doc:
         for page in doc:
+            if len(positions) == 3 and "OCR Customer Contact Centre" in page.get_text():
+                break
             lines = lines_of(page)
             if any((END.search(text) or re.search(r"assessment objectives?\s*\(ao\)\s+grid", text, re.I))
                    and line[0][1] < 135
@@ -165,6 +167,27 @@ def preflight(cache, paper, catalogue):
             guidance["bbox"][0] = .65
             schemes["33(a)"] = {"regions": [answer_a, guidance], "scope": "unit"}
             schemes["33(b)"] = {"regions": [answer_b], "scope": "unit"}
+    if pid == "OCR_H567_2021_NOVEMBER_01":
+        shared = layout["gaps"]["25"]["regions"][-1]
+        if shared["page"] != 12:
+            raise ValueError(f"{pid}: shared results table moved")
+        shared["bbox"][3] = .718
+        schemes["24(a)"]["regions"] = [area for area in schemes["24(a)"]["regions"]
+                                         if area["page"] == 9]
+        for label, bottom in (("20", .6502), ("21(b)", .6905), ("23", .4822), ("26", .5528)):
+            schemes[label]["regions"][-1]["bbox"][3] = bottom
+
+    if pid == "OCR_H567_2021_NOVEMBER_02":
+        for label in ("5", "6(a)(i)", "6(a)(ii)", "6(b)"):
+            schemes[label]["regions"][0]["bbox"][2] = .966
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, page, left, bottom in (("6(b)", 13, .151, 320),
+                                               ("7(d)", 20, .557, 250),
+                                               ("7(e)", 21, .557, 225)):
+                area = crop(doc[page-1], 54, bottom)
+                area["bbox"][0] = left
+                schemes[label]["regions"].append(area)
+
     if pid == "OCR_H567_2022_JUNE_01":
         # Keep the numerical rows and complete bottom borders of three source tables.
         for source, label, page, bottom in ((layout["gaps"], "27", 12, .479),

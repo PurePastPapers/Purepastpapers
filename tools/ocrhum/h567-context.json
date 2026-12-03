@@ -3,7 +3,17 @@
     "ranges": {"20": [21, 23], "25": [25, 31]},
     "depends": {"24(b)": ["24(a)"], "29(b)": ["28", "29(a)"]}
   },
-  "2021_NOVEMBER_02": {"ranges": {"7": [7, 7]}, "depends": {"7(e)": ["7(d)"]}, "erratum": ["7(e)"]},
+  "2021_NOVEMBER_02": {
+    "ranges": {"7": [7, 7]},
+    "depends": {"6(a)(ii)": ["6(a)(i)"], "7(e)": ["7(d)"]},
+    "notes": {
+      "1(b)": "This part refers to the study by Maguire et al. (2000).",
+      "1(c)": "This part refers to the study by Maguire et al. (2000).",
+      "3(a)(ii)": "This part refers to the study by Grant et al. (1998).",
+      "3(b)(ii)": "This part refers to the study by Moray (1959)."
+    },
+    "erratum": ["7(e)"]
+  },
   "2022_JUNE_01": {
     "ranges": {"21": [21, 26], "27": [27, 32]},
     "gaps": {"30(b)": ["30(b)"], "30(e)": ["30(d)", "30(e)"]},

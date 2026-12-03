@@ -127,6 +127,23 @@ async function checkFollowOnIndividuals(page, questions) {
     assert.equal(await group.locator('[data-markpick]').count(), fields.length);
     await loadImage(group.locator('.ms img').last());
   }
+  const correctedPaper = 'OCR_H567_2021_NOVEMBER_02';
+  if (reviewedH567.paper_units[correctedPaper]) {
+    await selectPaperFilter(page, correctedPaper);
+    const group = page.locator('[data-group]').filter({
+      has: page.locator(`textarea[data-answer="${correctedPaper}_Q07_e_U01"]`),
+    });
+    await findPracticeCard(page, group);
+    await group.getByText('Official OCR correction. Read ‘issues’ in place of ‘themes’ in this question.',
+      { exact: true }).waitFor();
+    await group.getByRole('link', { name: 'Official correction (PDF)', exact: true }).waitFor();
+    assert.equal(await group.locator(`textarea[data-answer="${correctedPaper}_Q07_d_U01"]`).count(), 1);
+    const independent = page.locator(`[data-card="${correctedPaper}_Q01_b_U01"]`);
+    await selectPaperFilter(page, correctedPaper);
+    await findPracticeCard(page, independent);
+    await independent.getByText('This part refers to the study by Maguire et al. (2000).', { exact: true }).waitFor();
+    assert.equal(await independent.locator('textarea[data-answer]').count(), 1);
+  }
   console.log(`H567 follow-on Individual Questions: ${Object.keys(reviewedH567.paper_units).length} papers, linked source and exact schemes passed`);
 }
 
@@ -210,6 +227,9 @@ async function checkReviewedH567(page, subject, questions, archive) {
     const archived = archive.find(paper => paper.paper_id === pid);
     const { papers: [paper] } = read(path.join(staged, 'data/packs/ocrpsychology', `${pid}.json`));
     await exercisePaper(page, subject, archived);
+    if (pid.startsWith('OCR_H567_2021_NOVEMBER_')) {
+      await page.getByText(paper.duration_note, { exact: true }).waitFor();
+    }
     if (paper.coverage_status === 'partial') {
       assert.equal(await page.locator('[data-start="timed"]').count(), 0);
       assert.ok((await page.locator('.paper-qs').innerText()).includes(`${paper.available_marks} of ${paper.total_marks}`));

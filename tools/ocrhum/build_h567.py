@@ -20,6 +20,12 @@ REVIEWS = read_json(HERE / "h567-context.json")
 REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
 FOLLOW_ON_SCOPE = read_json(HERE / "h567-follow-on-papers.json")
 REVIEWED_POINTS = {
+    "OCR_H567_2021_NOVEMBER_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("7", "1.4"), ("9", "1.3"), ("10", "1.3"), ("18", "1.3"),
+            ("21(a)", "1.2"), ("27(a)", "1.3"),
+        )
+    },
     "OCR_H567_2022_JUNE_01": {
         label: [("RESEARCH", point)] for label, point in (
             ("2", "1.3"), ("3", "1.3"), ("4", "1.4"), ("13", "1.2"),
@@ -228,6 +234,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
                 raise ValueError(f"{pid} {label}: incompatible answer dependency")
             if deps:
                 ctx["shared_stem_html"] = f'<p>Use your answer to Question {", ".join(deps)}.</p>'
+            if note := review.get("notes", {}).get(label):
+                ctx["shared_stem_html"] = ctx.get("shared_stem_html", "") + f"<p>{note}</p>"
             stem_text = " ".join(layout["stems"][key]["text"] for key in unit["stems"])
             inferred = point_keys(unit, component, stem_text, option_topics, last_topic)
             primary = [points[key] for key in REVIEWED_POINTS.get(pid, {}).get(label, inferred)]
@@ -267,6 +275,9 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
                     "printed_mark": unit["tariff"],
                 },
             }
+            if label in review.get("erratum", []):
+                record["content"]["question_html"] = (
+                    "<p>Official OCR correction. Read ‘issues’ in place of ‘themes’ in this question.</p>")
             if label != number:
                 record["parent_question_id"] = f"{pid}_{asset_name(number)}"
                 record["part_label"] = label.removeprefix(number)
@@ -280,6 +291,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
             rows.append(record)
     runtime = {**paper, "resources_only": False, "coverage_status": "partial" if blocked else "complete",
                "question_ids": [u["question_id"] for u in rows]}
+    if pid.startswith("OCR_H567_2021_NOVEMBER_"):
+        runtime["duration_note"] = "OCR dates the original papers October 2021 in this autumn examination series."
     if blocked:
         runtime["available_marks"] = sum(u["marks"] for u in rows)
         runtime["practice_coverage_note"] = "The publisher's public PDF removes the Section C source. Section C is unavailable for scored practice."
