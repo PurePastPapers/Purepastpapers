@@ -10,6 +10,14 @@ const registered = process.env.OCR_REGISTERED === '1';
 const base = process.env.AUDIT_URL || 'http://localhost:5196';
 const codes = process.argv.slice(2);
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
+function stagedResource(relative) {
+  const runtime = path.join(staged, relative);
+  if (relative.startsWith('data/reports/ocrpsychology/') && !existsSync(runtime)) {
+    return path.join(staged, 'data/imports/ocrpsychology/reports', path.basename(relative));
+  }
+  return runtime;
+}
+
 const qualifications = read(path.join(__dirname, 'qualifications.json'));
 const runtimePacks = registered ? read(path.join(root, 'data/packs/index.json')).packs : null;
 const selected = Object.entries(qualifications).filter(([code]) => !codes.length || codes.includes(code));
@@ -70,7 +78,7 @@ async function loadImage(locator) {
       const pathname = new URL(route.request().url()).pathname;
       const relative = pathname.replace(/^\//, '');
       if (!relative.startsWith('data/')) return route.continue();
-      const stagedFile = path.join(staged, relative);
+      const stagedFile = stagedResource(relative);
       if (relative === 'data/subjects.json') return route.fulfill({ json: subjects });
       if (relative === 'data/packs/index.json') return route.fulfill({ json: packIndex });
       if (relative === 'data/reports/index.json') return route.fulfill({ json: reportIndex });
@@ -83,10 +91,6 @@ async function loadImage(locator) {
         if (!existsSync(stagedFile)) return route.fulfill({ json: { subject_id: id, sections: [] } });
       }
       if (existsSync(stagedFile)) return route.fulfill({ path: stagedFile, contentType: 'application/json' });
-      if (relative.startsWith('data/reports/ocrpsychology/')) {
-        const candidateFile = path.join(staged, 'data/imports/ocrpsychology/reports', path.basename(relative));
-        if (existsSync(candidateFile)) return route.fulfill({ path: candidateFile, contentType: 'application/json' });
-      }
       return route.continue();
     });
     await page.goto(base);
@@ -128,7 +132,7 @@ async function loadImage(locator) {
         await page.locator('[data-filter="paper"]').first().selectOption(paperId);
         const card = page.locator(`[data-card="${questionId}"]`);
         await card.locator('[data-report]').click();
-        const report = read(path.join(staged, 'data/reports', reportIndex.papers[paperId].file));
+        const report = read(stagedResource('data/reports/' + reportIndex.papers[paperId].file));
         const section = report.sections.find(entry => entry.targets.some(target =>
           target.q === '1' && (!psychology || target.part === '(a)')));
         const expected = `${report.source_url}#page=${section.pages[0]}`;
