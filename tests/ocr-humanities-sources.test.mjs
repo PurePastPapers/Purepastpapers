@@ -16,7 +16,7 @@ for (const [code, config] of Object.entries(qualifications)) {
     assert.equal(inventory.qualification, code);
     assert.equal(archive.length, config.first_exam === 2029 ? 3 : 18);
     assert.equal(new Set(archive.map(paper => paper.paper_id)).size, archive.length);
-    assert.equal(archive.filter(paper => paper.is_sample).length, 3);
+    assert.equal(archive.filter(paper => paper.is_official_sample).length, 3);
 
     for (const paper of archive) {
       const source = inventory.papers.find(row => row.paper_id === paper.paper_id);
@@ -24,6 +24,7 @@ for (const [code, config] of Object.entries(qualifications)) {
       assert.equal(paper.qualification_code, code);
       assert.equal(paper.spec_code, code);
       assert.equal(paper.resources_only, true);
+      assert.equal(paper.is_sample, false);
       assert.deepEqual(paper.question_ids, []);
       assert.equal(paper.total_marks, source.max_marks);
       const question = source.documents.question_paper;
@@ -34,7 +35,7 @@ for (const [code, config] of Object.entries(qualifications)) {
         assert.match(doc.url, /^https:\/\/www\.ocr\.org\.uk\/Images\//);
         assert.ok(doc.pages >= doc.cover_page);
       }
-      if (paper.is_sample) {
+      if (paper.is_official_sample) {
         assert.equal(paper.year, null);
         assert.equal(paper.examiner_report_url, undefined);
         assert.ok(question.cover_page < scheme.cover_page);

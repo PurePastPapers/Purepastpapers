@@ -14,11 +14,15 @@
   "has_written_exam": true,
   "grade_scheme": "alevel",
   "extra_hard": false,
-  "practice_modes": [],
+  "practice_modes": [
+    "picker",
+    "timed_test"
+  ],
   "qualifications": [
     {
       "code": "H583",
       "label": "A-Level"
     }
-  ]
+  ],
+  "grade_policy": "raw_marks_only"
 }

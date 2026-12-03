@@ -78,7 +78,7 @@ def download_paper(cfg, source):
         "paper_id": source["paper_id"], "subject_id": cfg["id"], "subject": cfg["subject"],
         "paper_type": "real_past_paper", "board": "OCR", "level": "A-Level",
         "spec_code": source["qualification_code"], "qualification_code": source["qualification_code"],
-        "is_as": False, "is_sample": source["is_sample"], "is_official_sample": source["is_sample"],
+        "is_as": False, "is_sample": False, "is_official_sample": source["is_sample"],
         "year": source["year"], "series": source["series"], "paper_code": component,
         "official_paper_code": f'{source["qualification_code"]}/{component}',
         "title": f'{suffix} · {source["component_title"]}',
@@ -92,11 +92,14 @@ def download_paper(cfg, source):
         paper["full_paper_pdf_url"] += f'#page={docs["question_paper"]["cover_page"]}'
         paper["full_mark_scheme_pdf_url"] += f'#page={docs["mark_scheme"]["cover_page"]}'
     for document, field in (("examiner_report", "examiner_report_url"),
-                            ("insert", "insert_url"),
-                            ("answer_booklet", "answer_booklet_url"),
-                            ("erratum", "erratum_url")):
+                            ("insert", "insert_pdf_url")):
         if docs.get(document, {}).get("sha256"):
             paper[field] = docs[document]["url"]
+    for document, label in (("answer_booklet", "Official answer booklet (PDF)"),
+                            ("erratum", "Official correction (PDF)")):
+        if docs.get(document, {}).get("sha256"):
+            paper.setdefault("assessment_resources", []).append(
+                {"kind": document, "url": docs[document]["url"], "label": label})
     return paper
 
 
@@ -160,6 +163,8 @@ def inventory(cache, code, cfg):
         "grade_scheme": "alevel", "extra_hard": False, "practice_modes": [],
         "qualifications": [{"code": code, "label": "A-Level"}],
     }
+    if cfg["first_exam"] > int(CHECKED_AT[:4]):
+        subject["grade_policy"] = "raw_marks_only"
     return register, subject, catalogue
 
 

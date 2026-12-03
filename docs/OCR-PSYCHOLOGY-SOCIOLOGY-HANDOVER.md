@@ -24,12 +24,31 @@ H567 ends with the June 2028 assessment. OCR published separate H569 and H583 sp
 
 [H567 transition announcement](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-psychology-update-757969/) · [H569 assessment](https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h569-from-2027/assessment/) · [H580 sample paper revision](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-sociology-question-papers-751898/) · [H583 qualification](https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h183-h583-from-2027/)
 
-Both active qualifications have all three September 2015 specification components for November 2021 and June 2022–2025. For each, OCR's current public assessment page has no complete June 2017–2019, autumn 2020 or June 2026 set. The summer 2020 and 2021 exam series were cancelled. No report is listed for the six November 2021 components. Public earlier publisher archives remain a source discovery gap. Accessibility ZIPs remain unverified for distinct questions. The H567 November 2021 component 02 post-exam correction is a separate source in the inventory. Every verified paper has its matching scheme. Sample paper and scheme downloads open their respective pages in the official combined document.
+Both active qualifications have all three September 2015 specification components for November 2021 and June 2022–2025. For each, OCR's current public assessment page has no complete June 2017–2019, autumn 2020 or June 2026 set. The summer 2020 and 2021 exam series were cancelled. No report is listed for the six November 2021 components. OCR still publicly serves the H567 June 2017 research-methods question paper and the June 2018 H567 schemes. Complete matched off-list sets remain a source discovery gap. Accessibility ZIPs remain unverified for distinct questions. The H567 November 2021 component 02 post-exam correction is a separate source in the inventory. Every verified paper has its matching scheme. Sample paper and scheme downloads open their respective pages in the official combined document.
 
 ## Integration
 
-Each of `data/imports/ocrpsychology`, `data/imports/ocrsociology`, `data/imports/ocrpsychologynew` and `data/imports/ocrsociologynew` has an `inventory.json`, `subject.json` and `archive-fragment.json`. The archive records are download-only. Keep them in the qualification paper list until the matching pack is accepted, then use the pack's paper record for that paper ID. The subject fragments leave Practice disabled at this checkpoint. No shared registry or school enrolment was modified.
+Each of `data/imports/ocrpsychology`, `data/imports/ocrsociology`, `data/imports/ocrpsychologynew` and `data/imports/ocrsociologynew` has an `inventory.json`, `subject.json` and `archive-fragment.json`. The archive records provide the PDF fallback. Keep them in the qualification paper list and load the corresponding scored packs through the pack index. The content repository takes the scored pack’s paper metadata when both share a paper ID. The Psychology fragments have Practice disabled. Integration owns registration of these fragments.
 
 Rebuild with `python -m tools.ocrhum.sources CACHE`. The script reuses OCR's assessment-page importer and checks downloaded PDF headers, cover scope, printed maximum and question/mark-scheme page offsets. The source inventory records the publisher URLs and SHA-256 values. The cache and source PDFs are external to the branch.
 
-Practice extraction, question tagging, scoped feedback and browser acceptance remain in progress.
+## Sociology Practice
+
+| Qualification | Scored papers | Individual questions | Reports | Scoped report entries |
+| --- | ---: | ---: | ---: | ---: |
+| H580 | 15 live, 3 specimens | 180 | 12 | 144 |
+| H583 | 3 specimens | 30 | 0 | 0 |
+
+The choice runner offers all three options on components 01 and 03. Every candidate sits the compulsory work and one complete option. Component 02 is compulsory. The approved source for each referenced A/B stimulus is cropped and attached without adding marks. Current-spec H580 essay evidence includes the exact assessment-objective appendix pages named by each option. H583 keeps its own qualification identity, eligibility, question numbering and raw-mark scale.
+
+- Packs and image catalogues live in `data/packs/ocrsociology{,new}/` and `data/ocrsociology{,new}-assets/`.
+- Specification trees live in `data/specs/OCR_ALEVEL_SOC_H580.json` and `data/specs/OCR_ALEVEL_SOC_H583.json`. Topic tags point to the matching OCR key question within its module. The paper/section prefix disambiguates OCR's locally numbered prompts.
+- The per-qualification `pack-index-fragment.json` and `report-index-fragment.json` live under `data/imports/ocrsociology{,new}/`. The report data in `data/reports/ocrsociology/` links to the relevant official report pages and preserves the publisher's question scope.
+- Rebuild from the verified public PDFs with `python -m tools.ocrhum.build_sociology CACHE/sources --code H580` and repeat for `H583`.
+- `node --test tests/ocr-humanities-sources.test.mjs tests/ocr-sociology-bank.test.mjs` validates official identity, all choice permutations, the question/paper schemas, lossless asset hashes, and report targets.
+- `tools/ocrhum/browser.cjs` loads the ordinary app with the staged catalogue and confirms source/scheme images, Build a Test marking and review, and the full-paper option total. The browser uses a local demo profile.
+- Manually compared H580 June 2022 Paper 2 Q1 Source A (axes, legend, values and attribution), June 2022 Paper 1 Q7 (number and tariff), June 2025 Paper 1 Q5 (indicative content and the three AO levels in Appendix 2), and June 2025 Paper 3 Q6 (continued answer row and Appendix 3) with the respective OCR originals.
+
+## Psychology Practice
+
+H567 and H569 retain the verified downloads while the question and part-level scheme alignment, context, correction and dependency review are in progress. The H567 November 2021 Paper 2 correction instructs candidates to read “issues” in place of “themes” on paper page 12 part (e). Keep the correction and the dependent earlier part attached to that question when reviewing it.
