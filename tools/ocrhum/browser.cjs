@@ -16,8 +16,10 @@ const packIndex = { packs: [] };
 const reportIndex = { papers: {} };
 const subjects = [];
 const lookup = new Map();
-const reviewedH567 = process.env.OCR_REVIEWED === '1'
-  ? read(path.join(staged, 'data/imports/ocrpsychology/reviewed-practice-fragment.json')) : null;
+const followOn = process.env.OCR_FOLLOW_ON === '1';
+const reviewFile = followOn ? 'reviewed-practice-follow-on-fragment.json' : 'reviewed-practice-fragment.json';
+const reviewedH567 = followOn || process.env.OCR_REVIEWED === '1'
+  ? read(path.join(staged, 'data/imports/ocrpsychology', reviewFile)) : null;
 
 for (const [code, config] of selected) {
   const dir = path.join(root, 'data/imports', config.slug);
@@ -82,6 +84,52 @@ async function finishAndReview(page, expectedUnits, savedAnswer, expectedMax) {
   return pickers.length;
 }
 
+async function selectPaperFilter(page, paperId) {
+  const advanced = page.locator('[data-section="fpop-more"]').first();
+  if (!(await advanced.evaluate(details => details.open))) await advanced.locator('summary').click();
+  await page.locator('[data-filter="paper"]:visible').first().selectOption(paperId);
+}
+
+async function findPracticeCard(page, card) {
+  const next = page.getByRole('navigation', { name: 'Question results pages' })
+    .getByRole('button', { name: 'Next', exact: true });
+  while (!(await card.count()) && await next.count() && await next.isEnabled()) {
+    await next.click();
+  }
+  await card.waitFor();
+}
+
+async function checkFollowOnIndividuals(page, questions) {
+  for (const pid of Object.keys(reviewedH567.paper_units)) {
+    await selectPaperFilter(page, pid);
+    const units = questions.filter(question => question.paper_id === pid);
+    const first = page.locator(`[data-card="${units[0].question_id}"]`);
+    await first.waitFor();
+    await loadImage(first.locator('.question-selected-part img'));
+    await first.locator('[data-scheme]').click();
+    await loadImage(first.locator('.ms img'));
+    assert.equal(await first.locator('[data-markpick]').count(), 1);
+    if (reviewedH567.reports[pid]) {
+      await first.locator('[data-report]').click();
+      await first.locator('[data-er-body] .er-sec__head').first().waitFor();
+    }
+
+    const dependent = units.find(unit => unit.depends_on_question_ids?.length);
+    if (!dependent) continue;
+    const group = page.locator('[data-group]').filter({
+      has: page.locator(`textarea[data-answer="${dependent.question_id}"]`),
+    });
+    await findPracticeCard(page, group);
+    const fields = await group.locator('textarea[data-answer]').evaluateAll(nodes => nodes.map(node => node.dataset.answer));
+    assert.ok(dependent.depends_on_question_ids.every(id => fields.includes(id)));
+    assert.ok(await group.getByText('uses your answer to', { exact: false }).count());
+    await group.locator('[data-scheme]').click();
+    assert.equal(await group.locator('[data-markpick]').count(), fields.length);
+    await loadImage(group.locator('.ms img').last());
+  }
+  console.log(`H567 follow-on Individual Questions: ${Object.keys(reviewedH567.paper_units).length} papers, linked source and exact schemes passed`);
+}
+
 async function checkReviewedH567(page, subject, questions, archive) {
   const sid = subject.subject_id;
   const byId = new Map(questions.map(question => [question.question_id, question]));
@@ -89,6 +137,7 @@ async function checkReviewedH567(page, subject, questions, archive) {
   await page.goto(`${base}/#/practice?subject=${sid}&mode=individual`);
   await page.locator('[data-reset-filters]').click();
   const advanced = page.locator('[data-section="fpop-more"]').first();
+  if (followOn) await checkFollowOnIndividuals(page, questions);
   const linkedChecks = [
     ['2025_JUNE_01', '26', ['(a)', '(b)'], 'Question 26 (b)'],
     ['2024_JUNE_03', '3', ['(a)', '(b)'], 'Question 3 (a) and (b)'],
@@ -96,6 +145,7 @@ async function checkReviewedH567(page, subject, questions, archive) {
   ];
   for (const [suffix, number, labels, heading] of linkedChecks) {
     const pid = `OCR_H567_${suffix}`;
+    if (!paperIds.includes(pid)) continue;
     if (!(await advanced.evaluate(details => details.open))) await advanced.locator('summary').click();
     await page.locator('[data-filter="paper"]:visible').first().selectOption(pid);
     const parts = questions.filter(q => q.paper_id === pid && q.question_number === number && labels.includes(q.part_label));
@@ -160,6 +210,12 @@ async function checkReviewedH567(page, subject, questions, archive) {
     const archived = archive.find(paper => paper.paper_id === pid);
     const { papers: [paper] } = read(path.join(staged, 'data/packs/ocrpsychology', `${pid}.json`));
     await exercisePaper(page, subject, archived);
+    if (paper.coverage_status === 'partial') {
+      assert.equal(await page.locator('[data-start="timed"]').count(), 0);
+      assert.ok((await page.locator('.paper-qs').innerText()).includes(`${paper.available_marks} of ${paper.total_marks}`));
+      console.log(`${pid}: ${paper.available_marks} verified marks with official PDF fallback`);
+      continue;
+    }
     await page.locator('[data-start="timed"]').click();
     let expectedIds = paper.question_ids;
     if (paper.choice_groups) {
@@ -187,7 +243,7 @@ async function checkReviewedH567(page, subject, questions, archive) {
 
   for (const suffix of ['2024_JUNE_02', '2025_JUNE_02']) {
     const pid = `OCR_H567_${suffix}`;
-    assert.equal(questions.some(question => question.paper_id === pid), false);
+    assert.ok(!questions.some(question => question.paper_id === pid && question.section === 'C'));
     await exercisePaper(page, subject, archive.find(paper => paper.paper_id === pid));
     assert.equal(await page.locator('[data-start="timed"]').count(), 0);
   }

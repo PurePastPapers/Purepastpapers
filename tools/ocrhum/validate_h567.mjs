@@ -22,18 +22,30 @@ const stagedIndex = 'data/imports/ocrpsychology/pack-index-fragment.json';
 const localPrivate = existsSync(resolve(stage, privateIndex));
 const index = stageFile(localPrivate ? privateIndex : stagedIndex);
 if (!localPrivate) assert.ok(index.packs.every(pack => pack.enabled === false));
-const fragmentPath = 'data/imports/ocrpsychology/reviewed-practice-fragment.json';
-const reviewManifest = read('tools/ocrhum/h567-reviewed-papers.json');
-const reviewed = existsSync(resolve(stage, fragmentPath)) ? stageFile(fragmentPath) : null;
-if (reviewed) {
-  assert.deepEqual(reviewed.paper_units, reviewManifest);
-  assert.deepEqual(reviewed.practice_modes, ['picker', 'timed_test']);
-  assert.equal(reviewed.subject_id, subject.subject_id);
-  assert.deepEqual(new Set(reviewed.packs.map(entry => entry.file)),
-    new Set(Object.keys(reviewManifest).map(id => `ocrpsychology/${id}.json`)));
-  assert.ok(reviewed.packs.every(entry => entry.enabled !== false && entry.subject_id === subject.subject_id));
-  assert.deepEqual(new Set(Object.keys(reviewed.reports)), new Set(Object.keys(reviewManifest)));
-  assert.equal(reviewed.units, Object.values(reviewManifest).reduce((sum, n) => sum + n, 0));
+const fragments = [
+  ['reviewed-practice-fragment.json', 'h567-reviewed-papers.json'],
+  ['reviewed-practice-follow-on-fragment.json', 'h567-follow-on-papers.json'],
+];
+const reviewed = { paper_units: {}, reports: {}, units: 0 };
+for (const [fragment, manifest] of fragments) {
+  const path = `data/imports/ocrpsychology/${fragment}`;
+  if (!existsSync(resolve(stage, path))) continue;
+  const release = stageFile(path);
+  const expected = read(`tools/ocrhum/${manifest}`);
+  assert.deepEqual(release.paper_units, expected);
+  assert.deepEqual(release.practice_modes, ['picker', 'timed_test']);
+  assert.equal(release.subject_id, subject.subject_id);
+  assert.deepEqual(new Set(release.packs.map(entry => entry.file)),
+    new Set(Object.keys(expected).map(id => `ocrpsychology/${id}.json`)));
+  assert.ok(release.packs.every(entry => entry.enabled !== false && entry.subject_id === subject.subject_id));
+  const withReport = inventory.papers.filter(source => expected[source.paper_id] &&
+    source.documents.examiner_report?.sha256).map(source => source.paper_id);
+  assert.deepEqual(new Set(Object.keys(release.reports)), new Set(withReport));
+  assert.equal(release.units, Object.values(expected).reduce((sum, n) => sum + n, 0));
+  assert.ok(Object.keys(expected).every(id => !(id in reviewed.paper_units)));
+  Object.assign(reviewed.paper_units, expected);
+  Object.assign(reviewed.reports, release.reports);
+  reviewed.units += release.units;
 }
 const specIndex = createSpecIndex();
 specIndex.add(stageFile(`data/specs/${subject.subject_id}.json`));
@@ -62,11 +74,19 @@ for (const entry of index.packs) {
   } else {
     assert.equal(paperQuestions.reduce((sum, q) => sum + q.marks, 0), paper.available_marks ?? paper.total_marks);
   }
-  if (reviewed?.paper_units[paper.paper_id]) {
+  if (reviewed.paper_units[paper.paper_id]) {
     assert.equal(paperQuestions.length, reviewed.paper_units[paper.paper_id]);
-    assert.equal(paper.coverage_status, 'complete');
     assert.equal(paper.total_marks, source.max_marks);
-    const indexEntry = reviewed.reports[paper.paper_id];
+    if (paper.coverage_status === 'partial') {
+      assert.equal(paper.available_marks, 70);
+      assert.ok(paperQuestions.every(question => question.section !== 'C'));
+      assert.deepEqual(paperSessionQuestionIds(paper, paper.question_ids, byId), []);
+    } else {
+      assert.equal(paper.coverage_status, 'complete');
+    }
+  }
+  const indexEntry = reviewed.reports[paper.paper_id];
+  if (indexEntry) {
     const report = stageFile(`data/reports/${indexEntry.file}`);
     assert.equal(report.paper_id, paper.paper_id);
     assert.equal(report.subject_id, subject.subject_id);
@@ -91,7 +111,7 @@ for (const entry of index.packs) {
   }
   const catalog = stageFile(`data/ocrpsychology-assets/${paper.paper_id}.json`);
   for (const question of paperQuestions) {
-    assert.equal(question.provenance.review_status, reviewed?.paper_units[paper.paper_id]
+    assert.equal(question.provenance.review_status, reviewed.paper_units[paper.paper_id]
       ? 'model_reviewed' : 'needs_review');
     assert.equal(question.scheme_question_number, `${question.question_number}${question.part_label || ''}`);
     assert.equal(question.provenance.question_source_sha256, source.documents.question_paper.sha256);
@@ -121,12 +141,13 @@ assert.equal(chart.linked_group, undefined);
 const corrections = byId.get('OCR_H567_2021_NOVEMBER_02_Q07_e_U01');
 assert.equal(corrections.linked_group.question_ids.length, 2);
 assert.equal(corrections.context.official_resources[0].kind, 'erratum');
-if (reviewed) {
+if (reviewed.units) {
   for (const [suffix, question, labels] of [
     ['2023_JUNE_02', '7', ['e', 'f']],
     ['2024_JUNE_03', '3', ['a', 'b']],
     ['2025_JUNE_01', '26', ['a', 'b']],
   ]) {
+    if (!reviewed.paper_units[`OCR_H567_${suffix}`]) continue;
     const prefix = `OCR_H567_${suffix}_Q${question.padStart(2, '0')}`;
     const ids = labels.map(label => `${prefix}_${label}_U01`);
     assert.deepEqual(byId.get(ids[1]).depends_on_question_ids, [ids[0]]);
@@ -134,7 +155,7 @@ if (reviewed) {
     assert.ok(questions.filter(unit => unit.question_id.startsWith(prefix) && !ids.includes(unit.question_id))
       .every(unit => !byId.get(unit.question_id).linked_group));
   }
-  console.log(`H567 reviewed release: ${reviewed.units} scored parts, ${Object.keys(reviewed.reports).length} integrated reports`);
+  console.log(`H567 reviewed releases: ${reviewed.units} scored parts, ${Object.keys(reviewed.reports).length} integrated reports`);
 }
 const reportIndex = stageFile('data/imports/ocrpsychology/report-index-fragment.json');
 assert.equal(Object.keys(reportIndex.papers).length, 12);

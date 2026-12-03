@@ -18,7 +18,24 @@ HERE = Path(__file__).parent
 TOPICS = read_json(HERE / "h567-topics.json")
 REVIEWS = read_json(HERE / "h567-context.json")
 REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
+FOLLOW_ON_SCOPE = read_json(HERE / "h567-follow-on-papers.json")
 REVIEWED_POINTS = {
+    "OCR_H567_2022_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.3"), ("3", "1.3"), ("4", "1.4"), ("13", "1.2"),
+            ("14", "1.3"), ("15", "1.3"), ("16", "1.2"), ("18", "1.3"),
+            ("22", "1.2"), ("23(b)", "1.2"), ("25", "1.3"),
+            ("33(a)", "1.4"), ("33(b)", "1.4"),
+        )
+    },
+    "OCR_H567_2023_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.3"), ("3", "1.3"), ("7", "1.3"), ("8", "1.1"),
+            ("11", "1.2"), ("15", "1.3"), ("16", "1.3"), ("22", "1.2"),
+            ("23(a)", "1.2"), ("23(b)", "1.2"), ("24(b)", "1.2"),
+            ("26(b)", "1.3"), ("28(b)", "1.3"),
+        )
+    },
     "OCR_H567_2024_JUNE_01": {
         label: [("RESEARCH", point)] for label, point in (
             ("2", "1.1"), ("3", "1.3"), ("9", "1.2"), ("10", "1.2"),
@@ -125,9 +142,13 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
     blocked = {record["label"] for record in audit["units_with_unavailable_stimulus"]}
     units = [u for u in layout["units"] if u["label"] not in blocked]
     choose = choice_count(CODE, component)
-    if reviewed and (blocked or len(units) != REVIEW_SCOPE[pid]
-                     or review_packet["report"]["review_status"] != "model_reviewed"):
-        raise ValueError(f"{pid}: review manifest differs from the verified paper and report")
+    if reviewed:
+        paper_units = REVIEW_SCOPE | FOLLOW_ON_SCOPE
+        report = review_packet["report"]
+        expected_report = bool(source["documents"].get("examiner_report", {}).get("sha256"))
+        if (len(units) != paper_units[pid] or bool(report) != expected_report
+                or (report and report["review_status"] != "model_reviewed")):
+            raise ValueError(f"{pid}: review manifest differs from the verified paper and report")
     ids = {u["label"]: f'{pid}_{asset_name(u["label"])}_U01' for u in units}
     option_by_id = {u["label"]: u["option"] for u in units}
     if not set(ids) <= scheme.keys():
@@ -277,8 +298,9 @@ def main():
     parser.add_argument("reviews", type=Path)
     parser.add_argument("--output", type=Path, required=True,
                         help="Use a private staging directory for unreviewed packs.")
-    parser.add_argument("--reviewed", action="store_true",
-                        help="Build only the complete papers in the reviewed Practice fragment.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--reviewed", action="store_true", help="Build the reviewed PR #204 fragment.")
+    selection.add_argument("--follow-on", action="store_true", help="Build the subsequent reviewed Practice fragment.")
     args = parser.parse_args()
     if args.output.resolve() == ROOT:
         parser.error("H567 source-review candidates must be built outside the release checkout")
@@ -288,14 +310,15 @@ def main():
     catalogue = {row["paper_id"]: row for row in read_json(directory / "archive-fragment.json")}
     cfg = read_json(CONFIG)[CODE]
     spec, points = build_spec(cfg, register["specification"])
+    scope = FOLLOW_ON_SCOPE if args.follow_on else REVIEW_SCOPE if args.reviewed else None
     index, unit_count, report_entries = [], 0, {}
     for source in register["papers"]:
         pid = source["paper_id"]
-        if args.reviewed and pid not in REVIEW_SCOPE:
+        if scope is not None and pid not in scope:
             continue
         packet = read_json(args.reviews / f"{pid}.json")
         entry, count = make_pack(source, audit[pid], packet, catalogue[pid], args.cache, points,
-                                 args.output, reviewed=args.reviewed)
+                                 args.output, reviewed=scope is not None)
         index.append(entry)
         unit_count += count
         if report := packet["report"]:
@@ -316,11 +339,12 @@ def main():
         print(f"{pid}: {count} scored candidates", flush=True)
     write_json(args.output / "data/specs" / f'{cfg["id"]}.json', spec)
     fragment_dir = args.output / "data/imports" / SLUG
-    if args.reviewed:
-        write_json(fragment_dir / "reviewed-practice-fragment.json", {
+    if scope is not None:
+        name = "reviewed-practice-follow-on-fragment.json" if args.follow_on else "reviewed-practice-fragment.json"
+        write_json(fragment_dir / name, {
             "subject_id": cfg["id"], "practice_modes": ["picker", "timed_test"],
             "packs": index, "reports": report_entries,
-            "paper_units": REVIEW_SCOPE, "units": unit_count,
+            "paper_units": scope, "units": unit_count,
         })
     else:
         write_json(args.output / "h567-candidate-index.json", {"packs": index, "units": unit_count,
