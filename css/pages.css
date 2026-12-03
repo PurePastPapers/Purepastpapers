@@ -362,6 +362,22 @@
 .hub-views .label {
   margin-right: 4px;
 }
+.hub-narrow {
+  max-width: 380px;
+}
+.hub-detail__big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.hub-detail__big .rag {
+  font-size: 17px;
+  padding: 4px 12px;
+}
+.topicrank--compact {
+  grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 1fr) auto auto;
+}
 .hub-view + .hub-view {
   margin-top: 18px;
 }
