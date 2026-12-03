@@ -98,21 +98,32 @@ async function loadImage(locator) {
       await loadImage(page.locator('.question-selected-part img').first());
       await page.locator('[data-scheme]').first().click();
       await loadImage(page.locator('.ms img').first());
-      if (subject.spec_code === 'H580') {
+      if (['H567', 'H580'].includes(subject.spec_code)) {
         const more = page.locator('[data-section="fpop-more"]').first();
         if (await more.count() && !(await more.evaluate(details => details.open))) {
           await more.locator('summary').click();
         }
-        const paperId = 'OCR_H580_2025_JUNE_02';
-        const questionId = `${paperId}_Q01`;
+        const psychology = subject.spec_code === 'H567';
+        const paperId = `OCR_${subject.spec_code}_2025_JUNE_02`;
+        const questionId = questions.find(q => q.paper_id === paperId &&
+          q.question_number === '1' && (!psychology || q.part_label === '(a)')).question_id;
         await page.locator('[data-filter="paper"]').first().selectOption(paperId);
         const card = page.locator(`[data-card="${questionId}"]`);
         await card.locator('[data-report]').click();
         const report = read(path.join(staged, 'data/reports', reportIndex.papers[paperId].file));
-        const section = report.sections.find(entry => entry.targets.some(target => target.q === '1'));
+        const section = report.sections.find(entry => entry.targets.some(target =>
+          target.q === '1' && (!psychology || target.part === '(a)')));
         const expected = `${report.source_url}#page=${section.pages[0]}`;
         await card.locator(`[data-er-body] a[href="${expected}"]`).first().waitFor();
-        assert.ok(await card.getByText('Question 1', { exact: true }).count());
+        const reportTitle = psychology ? 'Question 1 (a)' : 'Question 1';
+        assert.ok(await card.getByText(reportTitle, { exact: true }).count());
+        if (psychology) {
+          const sibling = report.sections.find(entry => entry.targets.some(target =>
+            target.q === '1' && target.part === '(b)'));
+          const siblingLink = `${report.source_url}#page=${sibling.pages[0]}`;
+          assert.notEqual(expected, siblingLink);
+          assert.equal(await card.locator(`[data-er-body] a[href="${siblingLink}"]`).count(), 0);
+        }
       }
 
       if (subject.spec_code === 'H569') {
