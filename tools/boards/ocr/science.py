@@ -182,7 +182,7 @@ def content_signature(question_hash, scheme_hash, question_regions, scheme_regio
     return hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def build_one(config, paper, sources, *, review=None):
+def build_one(config, paper, sources, *, review=None, output_repo=ROOT):
     review = review or {}
     pid, slug = paper['paper_id'], config['slug']
     documents = paper['documents']
@@ -273,7 +273,7 @@ def build_one(config, paper, sources, *, review=None):
                           ('FIG_' if figure_regions else '') + asset_name(earlier),
                           figure_regions or by_label[earlier]['regions'])
             if 'insert' in pdfs:
-                insert_pages = INSERT_PAGES.get(pid, {})
+                insert_pages = review.get('insert_pages', INSERT_PAGES.get(pid, {}))
                 for n in insert_pages.get(label, insert_pages.get(q, ())):
                     add_intro(f'Official insert, page {n}', 'insert', f'INSERT_{n}', full_pages(pdfs['insert'], (n,)))
             for corrected, pages in ERRATA.get(pid, {}).items():
@@ -355,11 +355,11 @@ def build_one(config, paper, sources, *, review=None):
                     'status': 'model_reviewed',
                     'basis': review.get('report_scope_observation', 'Checked published contents, printed headings, start pages and scored targets'),
                 }
-            write_json(ROOT / 'data/imports' / slug / 'reports' / f'{pid}.json', report)
+            write_json(output_repo / 'data/imports' / slug / 'reports' / f'{pid}.json', report)
             report_status = {'scopes': len(report['sections']), 'unmapped_headings': unresolved}
         except (OSError, ValueError) as error:
             report_status = {'error': str(error)}
-    entry = write_pack(slug, runtime, records, assets)
+    entry = write_pack(slug, runtime, records, assets, repo=output_repo)
     return {'paper_id': pid, 'status': 'built', **entry, 'units': len(records),
             'marks': sum(q['marks'] for q in records), 'linked_units': len(depends),
             'reviewed_topics': len(review.get('topics', {})),
