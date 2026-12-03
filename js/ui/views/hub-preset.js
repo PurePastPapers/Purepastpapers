@@ -10,7 +10,7 @@ import { icon } from '../icons.js';
 import { confirmDialog, pageHead, toast } from '../ui.js';
 import {
   BUILDER_GROUPS, BUILDER_LABELS, FLASHCARD_MODULES, HUB_PRESETS, MAX_CUSTOM_PRESETS, ORDER_DEFAULTS, customPresets, encodePreview, normaliseModules, normaliseOrder, orderOf,
-} from '../hub-presets.js?v=hub-builder-4';
+} from '../hub-presets.js?v=hub-builder-5';
 
 const NAME_MAX = 24;
 const RECENT_COUNTS = [3, 5, 8, 12];

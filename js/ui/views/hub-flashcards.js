@@ -2,7 +2,7 @@
 // the days the student studied, how they rate their answers and progress in each set.
 // The numbers come from the student's flashcard sets and review log in Supabase.
 
-import { orderOf } from '../hub-presets.js?v=hub-builder-4';
+import { orderOf } from '../hub-presets.js?v=hub-builder-5';
 import { html, setHtml } from '../../core/dom.js';
 import { fmtRelative, localDayKey, plural, startOfDay, startOfWeek } from '../../core/utils.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';

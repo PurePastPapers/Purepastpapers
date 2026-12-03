@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
-import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-4';
+import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-5';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
@@ -554,7 +554,7 @@ export async function mount(element, context) {
         ${limit ? html`<a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id, view: 'topics' })}">All topics</a>` : html`<span class="small muted">${plural(ranked.length, 'topic')} answered in</span>`}
       </div>
       ${rows.length
-        ? html`<div class="topicrank">
+        ? html`<div class="topicrank ${limit ? 'topicrank--short' : ''}">
             ${rows.map(({ topic, section, entry }) => html`<div class="topicrank__row">
               <span class="topicrank__name"><a href="${href({ subject: bundle.subject.subject_id, view: 'topics', topic: topic.id })}">${topic.title}</a><span class="small muted">${limit ? '' : ` · ${section.title}`} · ${plural(entry.count, 'question')}</span></span>
               ${meter(entry.percentage, entry.rag, `${topic.title}: ${fmtPercent(entry.percentage)}`)}
