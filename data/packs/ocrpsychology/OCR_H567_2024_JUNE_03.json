@@ -116,7 +116,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q01_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -216,7 +216,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q02_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -319,7 +319,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q02_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -422,7 +422,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q02_c_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -502,7 +502,6 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H567_MENTAL_HISTORY",
         "OCR_H567_MENTAL_ALTERNATIVES"
       ],
       "crossover_spec_points": [],
@@ -526,7 +525,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q03_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -622,14 +621,15 @@
             "image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/STEM_Q03.webp"
           }
         ],
-        "full_question_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/FULL_Q03.webp"
+        "full_question_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/FULL_Q03.webp",
+        "shared_stem_html": "<p>Use your answer to Question 3(a).</p>"
       },
       "content": {
         "question_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q03_b.webp",
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q03_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -684,7 +684,10 @@
         }
       },
       "parent_question_id": "OCR_H567_2024_JUNE_03_Q03",
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "OCR_H567_2024_JUNE_03_Q03_a_U01"
+      ]
     },
     {
       "question_id": "OCR_H567_2024_JUNE_03_Q04_U01",
@@ -709,7 +712,8 @@
       "estimated_minutes": 11,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_H567_MENTAL_HISTORY"
+        "OCR_H567_MENTAL_MODEL",
+        "OCR_H567_MENTAL_ALTERNATIVES"
       ],
       "crossover_spec_points": [],
       "include_in_custom_pool": true,
@@ -723,7 +727,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q04_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -807,7 +811,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q05_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -914,7 +918,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q05_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1021,7 +1025,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q05_c_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1128,7 +1132,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q06_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1235,7 +1239,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q06_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1342,7 +1346,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q06_c_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1449,7 +1453,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q07_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1556,7 +1560,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q07_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1663,7 +1667,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q07_c_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1770,7 +1774,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q08_a_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1877,7 +1881,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q08_b_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -1984,7 +1988,7 @@
         "mark_scheme_image_url": "assets/ocrpsychology/OCR_H567_2024_JUNE_03/Q08_c_scheme.webp"
       },
       "provenance": {
-        "review_status": "needs_review",
+        "review_status": "model_reviewed",
         "reviewer_type": "model",
         "qualification_code": "H567",
         "specification_version": "1.5 (April 2026)",
@@ -2011,33 +2015,6 @@
               0.1265121,
               0.9519487,
               0.7941868
-            ]
-          },
-          {
-            "page": 29,
-            "bbox": [
-              0.0480632,
-              0.1953965,
-              0.9519487,
-              0.2380712
-            ]
-          },
-          {
-            "page": 30,
-            "bbox": [
-              0.0480632,
-              0.1953965,
-              0.9519487,
-              0.2179099
-            ]
-          },
-          {
-            "page": 31,
-            "bbox": [
-              0.0480632,
-              0.1953965,
-              0.9519487,
-              0.2380712
             ]
           },
           {

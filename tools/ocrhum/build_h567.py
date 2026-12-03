@@ -17,6 +17,26 @@ CODE = "H567"
 HERE = Path(__file__).parent
 TOPICS = read_json(HERE / "h567-topics.json")
 REVIEWS = read_json(HERE / "h567-context.json")
+REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
+REVIEWED_POINTS = {
+    "OCR_H567_2024_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.1"), ("3", "1.3"), ("9", "1.2"), ("10", "1.2"),
+            ("15", "1.4"), ("17", "1.2"), ("20", "1.2"), ("21(b)", "1.2"),
+            ("32(a)", "1.2"), ("33(a)", "1.4"), ("33(b)", "1.4"),
+        )
+    },
+    "OCR_H567_2024_JUNE_03": {
+        "3(a)": [("MENTAL", "ALTERNATIVES")],
+        "4": [("MENTAL", "MODEL"), ("MENTAL", "ALTERNATIVES")],
+    },
+    "OCR_H567_2025_JUNE_01": {
+        "1": [("RESEARCH", "1.1")],
+        "3": [("RESEARCH", "1.3")],
+        "10": [("RESEARCH", "1.3")],
+        "21": [("RESEARCH", "1.2")],
+    },
+}
 RESEARCH = (
     ("1.4", r"section of the write.up|report writing|practical report|Harvard|referencing|references section|published research reference|purpose of the abstract"),
     ("1.5", r"your own practical|practical activity you|when you carried out|you conducted|one of your practical"),
@@ -97,7 +117,7 @@ def context_keys(unit, review):
     return list(dict.fromkeys([*values, *[key for key, labels in review.get("gaps", {}).items() if unit["label"] in labels]]))
 
 
-def make_pack(source, audit, review_packet, paper, cache, points, output):
+def make_pack(source, audit, review_packet, paper, cache, points, output, reviewed=False):
     pid, component = source["paper_id"], source["component"]
     layout = review_packet["layout"]
     scheme = review_packet["scheme_candidates"]
@@ -105,6 +125,9 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
     blocked = {record["label"] for record in audit["units_with_unavailable_stimulus"]}
     units = [u for u in layout["units"] if u["label"] not in blocked]
     choose = choice_count(CODE, component)
+    if reviewed and (blocked or len(units) != REVIEW_SCOPE[pid]
+                     or review_packet["report"]["review_status"] != "model_reviewed"):
+        raise ValueError(f"{pid}: review manifest differs from the verified paper and report")
     ids = {u["label"]: f'{pid}_{asset_name(u["label"])}_U01' for u in units}
     option_by_id = {u["label"]: u["option"] for u in units}
     if not set(ids) <= scheme.keys():
@@ -185,7 +208,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
             if deps:
                 ctx["shared_stem_html"] = f'<p>Use your answer to Question {", ".join(deps)}.</p>'
             stem_text = " ".join(layout["stems"][key]["text"] for key in unit["stems"])
-            primary = [points[key] for key in point_keys(unit, component, stem_text, option_topics, last_topic)]
+            inferred = point_keys(unit, component, stem_text, option_topics, last_topic)
+            primary = [points[key] for key in REVIEWED_POINTS.get(pid, {}).get(label, inferred)]
             scope = scheme[label]
             if not scope["regions"]:
                 raise ValueError(f"{pid} {label}: empty scheme region")
@@ -208,7 +232,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
                     "mark_scheme_image_url": image(f"{name}_scheme", "mark_scheme", scope["regions"]),
                 },
                 "provenance": {
-                    "review_status": "needs_review", "reviewer_type": "model",
+                    "review_status": "model_reviewed" if reviewed else "needs_review",
+                    "reviewer_type": "model",
                     "qualification_code": CODE, "specification_version": "1.5 (April 2026)",
                     "question_source_url": documents["question_paper"]["url"],
                     "question_source_sha256": documents["question_paper"]["sha256"],
@@ -252,6 +277,8 @@ def main():
     parser.add_argument("reviews", type=Path)
     parser.add_argument("--output", type=Path, required=True,
                         help="Use a private staging directory for unreviewed packs.")
+    parser.add_argument("--reviewed", action="store_true",
+                        help="Build only the complete papers in the reviewed Practice fragment.")
     args = parser.parse_args()
     if args.output.resolve() == ROOT:
         parser.error("H567 source-review candidates must be built outside the release checkout")
@@ -264,8 +291,11 @@ def main():
     index, unit_count, report_entries = [], 0, {}
     for source in register["papers"]:
         pid = source["paper_id"]
+        if args.reviewed and pid not in REVIEW_SCOPE:
+            continue
         packet = read_json(args.reviews / f"{pid}.json")
-        entry, count = make_pack(source, audit[pid], packet, catalogue[pid], args.cache, points, args.output)
+        entry, count = make_pack(source, audit[pid], packet, catalogue[pid], args.cache, points,
+                                 args.output, reviewed=args.reviewed)
         index.append(entry)
         unit_count += count
         if report := packet["report"]:
@@ -285,9 +315,17 @@ def main():
             report_entries[pid] = {"file": file, "sections": len(sections), "source_url": report["source_url"]}
         print(f"{pid}: {count} scored candidates", flush=True)
     write_json(args.output / "data/specs" / f'{cfg["id"]}.json', spec)
-    write_json(args.output / "h567-candidate-index.json", {"packs": index, "units": unit_count,
-                                                          "requires_source_review": True})
-    write_json(args.output / "data/imports" / SLUG / "report-index-fragment.json", {"papers": report_entries})
+    fragment_dir = args.output / "data/imports" / SLUG
+    if args.reviewed:
+        write_json(fragment_dir / "reviewed-practice-fragment.json", {
+            "subject_id": cfg["id"], "practice_modes": ["picker", "timed_test"],
+            "packs": index, "reports": report_entries,
+            "paper_units": REVIEW_SCOPE, "units": unit_count,
+        })
+    else:
+        write_json(args.output / "h567-candidate-index.json", {"packs": index, "units": unit_count,
+                                                              "requires_source_review": True})
+        write_json(fragment_dir / "report-index-fragment.json", {"papers": report_entries})
 
 
 if __name__ == "__main__":

@@ -9,10 +9,14 @@ import fitz
 from tools.boards.common.packs import ROOT, write_json
 from tools.boards.ocr.science_reports import report_data
 from tools.boards.ocr.science_schemes import align_rows, scheme_rows
+from tools.ocrhum.h567_reports import revised_report
 from tools.ocrhum.layout import choice_count, locate, marks_for_sitting
 from tools.ocrhum.psychology_schemes import choice_key
 from tools.ocrhum.schemes import END, crop, is_page_number, lines_of, locate_schemes
 from tools.ocrhum.sources import CHECKED_AT, read_json, sha256
+
+REVIEW_SCOPE = read_json(Path(__file__).with_name("h567-reviewed-papers.json"))
+
 
 SLUG = "ocrpsychology"
 CODE = "H567"
@@ -126,6 +130,25 @@ def preflight(cache, paper, catalogue):
         schemes[label] = {"regions": regions, "scope": "unit"}
 
     if pid == "OCR_H567_2024_JUNE_01":
+        # Q26's original blank plotting grid sits between its prompt and Q27.
+        graph = next(unit for unit in units if unit["label"] == "26")["regions"][-1]
+        if graph["page"] != 15:
+            raise ValueError(f"{pid}: bar chart source page changed")
+        graph["bbox"][3] = .679
+        # The publisher repeats each task immediately before its marking table.
+        # The exact table borders preserve guidance presented across multiple
+        # rows while leaving the next task outside the scheme.
+        tables = (
+            ("21(a)", 11, 63, 299.5), ("22", 12, 72, 262),
+            ("24", 13, 99, 339.5), ("25", 14, 100, 364.5),
+            ("26", 15, 99, 554), ("29(a)", 18, 228, 552.5),
+            ("29(b)", 19, 63, 147.5), ("30", 19, 196.5, 519),
+            ("31(a)", 20, 46, 287.5), ("32(a)", 21, 48, 314),
+            ("32(b)", 22, 72, 377),
+        )
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, page, top, bottom in tables:
+                schemes[label] = {"regions": [crop(doc[page - 1], top, bottom)], "scope": "unit"}
         # OCR prints a joint Q33 heading and separate answer rows without the
         # parent number. The separate guidance cell belongs only to Q33(a).
         with fitz.open(paths["mark_scheme"]) as doc:
@@ -139,6 +162,32 @@ def preflight(cache, paper, catalogue):
             guidance["bbox"][0] = .65
             schemes["33(a)"] = {"regions": [answer_a, guidance], "scope": "unit"}
             schemes["33(b)"] = {"regions": [answer_b], "scope": "unit"}
+    if pid == "OCR_H567_2025_JUNE_01":
+        # The next page starts by repeating the next task. Such a prompt is
+        # not a continuation of the preceding marking table.
+        prompt_bleed = ("20", "22", "23", "24", "26(a)", "26(b)",
+                        "28(a)", "28(b)", "28(c)", "29(a)", "29(b)")
+        for label in prompt_bleed:
+            regions = schemes[label]["regions"]
+            if len(regions) != 2:
+                raise ValueError(f"{pid} {label}: reviewed scheme boundary changed")
+            schemes[label]["regions"] = regions[:1]
+        schemes["27"]["regions"][0]["bbox"][3] = .535
+
+    if pid == "OCR_H567_2023_JUNE_02":
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, page, bottom in (("4(b)(i)", 12, 238), ("6(b)", 15, 134)):
+                area = crop(doc[page - 1], 49, bottom)
+                area["bbox"][0] = .565
+                schemes[label]["regions"].append(area)
+
+    if pid == "OCR_H567_2025_JUNE_03":
+        # Include the bottom rule of the shared Rosenhan data table.
+        region = layout["stems"]["3"]["regions"][-1]
+        if region["page"] != 2:
+            raise ValueError(f"{pid}: Rosenhan table source page changed")
+        region["bbox"][3] = .583
+
     if paper["component"] == "03":
         rubrics = applied_rubrics(paths["mark_scheme"])
         for unit in units:
@@ -147,7 +196,9 @@ def preflight(cache, paper, catalogue):
                 part = re.search(r"\(([abc])\)$", label)[1]
                 scope = schemes[label]
                 scope["shared_rubric"] = rubrics[part]
-                scope["regions"] = list(scope["regions"]) + rubrics[part]
+                appendix_start = rubrics["a"][0]["page"]
+                question_regions = [area for area in scope["regions"] if area["page"] < appendix_start]
+                scope["regions"] = question_regions + rubrics[part]
     unresolved = [u["label"] for u in units if u["label"] not in schemes]
     part_lookup = [{"question_number": u["question"], "part_label": u["label"].removeprefix(u["question"])}
                    for u in units]
@@ -156,6 +207,8 @@ def preflight(cache, paper, catalogue):
         section_a = max((int(u["question"]) for u in units if u["section"] == "A"), default=0)
         report, rejected = report_data(paths["examiner_report"], documents["examiner_report"],
                                        catalogue, part_lookup, CHECKED_AT, section_a)
+        if pid in REVIEW_SCOPE:
+            report = revised_report(paths["examiner_report"], report, units)
     return {
         "paper_id": pid,
         "question_source_sha256": documents["question_paper"]["sha256"],
