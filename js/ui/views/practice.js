@@ -450,6 +450,9 @@ export async function mount(element, context) {
     const wantedLeaves = specIndex.leavesOf(context.query.topic).filter((id) => subjectLeaves.includes(id));
     if (wantedLeaves.length) { state.focus = wantedLeaves; state.learnedOnly = false; state.topicOrganisation = 'official'; }
   }
+  // Links from the 100% page arrive with ?status=unmarked ("Not tried yet") or ?status=lost
+  // ("Lost marks"), which becomes the progress filter, like ticking that box.
+  if (PROGRESS_FILTERS[context.query.status]) state.markStatuses = [context.query.status];
   // Retire the second browser topic selector without leaving invisible saved
   // range constraints. Its inclusive points become the single topic selection.
   function migrateBrowserRange() {

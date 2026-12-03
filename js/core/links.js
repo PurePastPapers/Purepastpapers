@@ -26,6 +26,8 @@ export const links = {
   flashcards: (params) => `#/flashcards${query(params)}`,
   studySummary: () => '/study-summary/',
   hub: (params) => `#/hub${query(params)}`,
+  /** The 100% page: progress towards every past paper question. */
+  complete: (params) => `#/complete${query(params)}`,
   aiPapers: () => '#/ai-papers',
   predicted: () => '#/predicted',
   aiMarking: () => '#/ai-marking',
