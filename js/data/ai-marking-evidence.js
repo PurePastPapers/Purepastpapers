@@ -23,6 +23,26 @@ export function reviewedChemistryCrops(q) {
   return crop.assets;
 }
 
+// Some published Eduqas Food questions have a complete written prompt in the
+// pack and an official scheme crop in a separate bundle.
+export function reviewedFoodPrompt(q) {
+  if (q?.subject_id !== 'EDUQAS_GCSE_FOOD_C560P1' || q.scheme_scope !== 'part' ||
+      !Number.isSafeInteger(q.provenance?.inline_scheme_source_page)) return '';
+  const html = q.content?.question_html;
+  if (typeof html !== 'string' || !html || html.length > 2500) return '';
+  const text = html.replace(/<\/?(?:p|b|strong|em|i)>|<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
+  // Paragraph-only questions are self-contained. Leave diagrams and tables in
+  // the source view unless a complete question crop is available.
+  return /[<>]|\b(?:figure|diagram|table|photograph|picture|shown|below|above|insert)\b/i.test(text) ? '' : text;
+}
+
+function hasReviewedSource(q) {
+  if (q.provenance?.review_status === 'model_reviewed') return true;
+  return q.subject_id === 'EDX_ALEVEL_SPAN_9SP0' &&
+    q.provenance?.review_status === 'visually_reviewed' &&
+    q.provenance.reviewer === 'Codex source-region visual review';
+}
+
 export function aiMarkingEvidenceGap(q) {
   if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
   if (q?.source_type !== 'real_past_paper') return 'no official question source';
@@ -30,11 +50,11 @@ export function aiMarkingEvidenceGap(q) {
     return 'non-written evidence or automatic credit';
   }
   if (q.context?.required_stimulus_unavailable) return 'required stimulus unavailable';
-  if (!q.content?.question_image_url || !q.content?.mark_scheme_image_url) return 'question or scheme crop missing';
+  if ((!q.content?.question_image_url && !reviewedFoodPrompt(q)) || !q.content?.mark_scheme_image_url) return 'question or scheme crop missing';
   if (q.scheme_scope !== 'part' && (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
     return 'scheme scope does not establish the selected part';
   }
-  if (q.provenance?.review_status !== 'model_reviewed' || q.provenance.scheme_fallback ||
+  if (!hasReviewedSource(q) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
       !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {

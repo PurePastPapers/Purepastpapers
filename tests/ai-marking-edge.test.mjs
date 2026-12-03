@@ -318,7 +318,7 @@ test('humanities marks apply medium to short answers and high to best-fit and ex
   const shortAnswer = 'Obedience fell when the study moved from the university to an office.';
   const longAnswer = 'The writer links tax reductions to the incentives for individual enterprise.';
   const historyMark = {
-    status: 'marked', marks: 12, band: { label: 'Level 3', min: 9, max: 12 },
+    status: 'marked', marks: 12, band: { label: 'Level 3', min: 8, max: 12 },
     strengths: [{ quote: 'incentives for individual enterprise', feedback: 'Identifies a relevant line of argument.' }],
     improvements: ['Compare how the second extract assesses the scope of that change.'],
   };
@@ -581,4 +581,21 @@ test('OCR GCSE PE loads a separately published exact scheme for an overlaid part
   } });
   assert.equal((await invalid.send(input)).status, 'unavailable');
   assert.ok(invalid.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('current catalogue resolves reviewed OCR Psychology, written Spanish and published Food text', async () => {
+  const edge = mockedEdge({ official: true });
+  const catalogue = await edge.send({ action: 'catalogue' });
+  for (const code of ['H567', '9SP0', 'C560P1']) assert.ok(catalogue.qualifications.includes(code));
+  for (const questionId of ['OCR_H567_2023_JUNE_02_Q01_a_U01', 'EDX_9SP0_2018_JUNE_01_Q05_P01', 'EDUQAS_C560P1_2025_JUNE_C1_Q2C']) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'available', questionId);
+  }
+  for (const questionId of ['EDX_9SP0_2018_JUNE_01_Q01_PI', 'EDX_9SP0_2018_JUNE_02_Q2_a']) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'unavailable', questionId);
+  }
+  const changed = mockedEdge({ official: true, rewritePack: pack => {
+    pack.questions.find(q => q.question_id === 'EDUQAS_C560P1_2025_JUNE_C1_Q2C').content.question_html =
+      '<p>Explain the table below.</p>';
+  } });
+  assert.equal((await changed.send({action:'capability',questionId:'EDUQAS_C560P1_2025_JUNE_C1_Q2C'})).status,'unavailable');
 });

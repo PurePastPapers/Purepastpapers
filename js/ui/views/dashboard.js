@@ -106,7 +106,7 @@ export async function mount(element, context) {
           ${enrolled.length ? html`<span class="hand">tap the dot to change a subject’s colour</span>` : ''}
         </div>
         ${enrolled.length
-          ? html`<div class="dash-subjects">${enrolled.map((bundle, index) => subjectCard(bundle, subjectSummary(bundle, student), { tilt: [1, 2, 3, 4][index % 4] }))}${addSubjectTile(links.subjects({ add: 1 }), { tilt: [1, 2, 3, 4][enrolled.length % 4] })}</div>`
+          ? html`<div class="dash-subjects">${enrolled.map((bundle, index) => subjectCard(bundle, subjectSummary(bundle, student), { tilt: [1, 2, 3, 4][index % 4], progress: student.progress }))}${addSubjectTile(links.subjects({ add: 1 }), { tilt: [1, 2, 3, 4][enrolled.length % 4] })}</div>`
           : html`<div class="empty">
               <h3 class="empty__title">No subjects yet</h3>
               <p class="empty__text">Pick your subjects to see their papers, practice and progress here.</p>

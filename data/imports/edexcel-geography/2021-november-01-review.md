@@ -1,0 +1,9 @@
+# Pearson 9GE0/01 November 2021 source review
+
+Model-reviewed from publicly verified Pearson question paper `9ge0-01-que-20211122.pdf` (SHA-256 `ebab6d10d851811c0e429a3e580e3b7fc6bddb6f37af4b52d284692f5b339408`) and mark scheme `9GE0_01_rms_20211216.pdf` (SHA-256 `6e5349214be295aab637e957cc97c2942175b5437dfe7752ac5b8b6532d4c311`). Rebuild with the reviewed manifest `2021-november-01-review.json` and `geography_2023_p1.py QUESTION_PDF SCHEME_PDF --review MANIFEST`. The maintained builder verifies both files against the official inventory.
+
+Seventeen scored parts represent 145 printed option marks: Q1 (16) and Q4 (49) are compulsory; choose Q2 or Q3 (40). Both routes total 105. Seven original figures are supplied as unscored context, including inline figures 1a and 1b and appended-booklet figures 2a–4a. Original multipart labels and separate scheme crops are retained. Q1(a)(i) and (ii) are independent; Q1(a)(iii) depends on (ii), which plots F for the line of best fit.
+
+Model visual comparisons covered Q1(a)(i)–(iii), both inline figures and the three exact scheme sections, and resource-booklet figures 2b and 3b. The two routes, dependencies and all 46 asset hashes passed; the shared humanities test suite passed 6/6. Specification tags are provisional model mappings to the current Issue 6 specification for this historical paper. Question-specific examiner feedback is not yet attached; live browser smoke remains outstanding.
+
+Pearson's acknowledgements identify the US Geological Survey, US Environmental Protection Agency, Lambeck et al. and crudeoilpeak.info for figures 1a, 2a, 3a and 4a. Figures 2b and 3b contain photographs without separately identified photographers in the printed acknowledgements. Confirm embedded third-party figure and photograph permissions before release.

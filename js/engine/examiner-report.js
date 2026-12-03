@@ -134,23 +134,24 @@ export function pageLink(url, page) {
 
 /** How a linked group's parts share comments: whole-question ones once, part ones per part. */
 export function groupSections(parts, report) {
-  const whole = new Map();
-  const sectionWide = new Map();
+  const whole = new Set();
+  const sectionWide = new Set();
   const perPart = new Map();
-  const shownWith = new Map(); // section id -> label of the part it is first shown under
+  // Each match holds the original report section. Some older sections have no ID.
+  const shownWith = new Map(); // section object -> question ID of its first displayed part
   const results = parts.map((part) => ({ part, ...sectionsFor(part, report) }));
   for (const { part, matches, scope } of results) {
     const own = [];
     for (const match of matches) {
       const shared = match.relation === 'section' ? sectionWide : match.relation === 'whole' ? whole : null;
       if (shared && results.every((result) => result.matches.some((other) => other.section === match.section && other.relation === match.relation))) {
-        shared.set(match.section.id, match.section);
+        shared.add(match.section);
         continue;
       }
-      own.push({ ...match, firstShownWith: shownWith.get(match.section.id) || null });
-      if (!shownWith.has(match.section.id)) shownWith.set(match.section.id, part.question_id);
+      own.push({ ...match, firstShownWith: shownWith.get(match.section) || null });
+      if (!shownWith.has(match.section)) shownWith.set(match.section, part.question_id);
     }
     perPart.set(part.question_id, { scope, matches: own });
   }
-  return { whole: [...whole.values()], sectionWide: [...sectionWide.values()], perPart };
+  return { whole: [...whole], sectionWide: [...sectionWide], perPart };
 }

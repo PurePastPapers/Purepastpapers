@@ -1,6 +1,6 @@
 import { publishedJson } from './official-cache.ts';
 import catalogue from './catalogue.json' with { type: 'json' };
-import { aiMarkingCandidate, reviewedChemistryCrops } from '../../../js/data/ai-marking-evidence.js';
+import { aiMarkingCandidate, reviewedChemistryCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
 const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
 export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
 export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
@@ -22,7 +22,7 @@ type Question = {
   scheme_scope?: string;
   scheme_part?: string;
   extended_response?: boolean;
-  content?: { question_image_url?: string; mark_scheme_image_url?: string };
+  content?: { question_image_url?: string; mark_scheme_image_url?: string; question_html?: string };
   context?: {
     required_stimulus_unavailable?: string;
     full_question_image_url?: string;
@@ -90,12 +90,15 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     const [, bucket, assetPaper, name] = /^assets\/([a-z0-9-]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_-]+\.webp)$/.exec(path || '') || [];
     const separatePEScheme = scheme && slug === 'jpe' && subject === 'OCR_GCSE_PE_J587'
       && bucket === (q.scheme_scope === 'part' ? 'jpepartscheme' : 'jpescheme');
-    if (assetPaper !== paper || (bucket !== slug && !separatePEScheme)) return null;
+    const separateFoodScheme = scheme && slug === 'gcsefood' && subject === 'EDUQAS_GCSE_FOOD_C560P1'
+      && bucket === 'foodscheme';
+    if (assetPaper !== paper || (bucket !== slug && !separatePEScheme && !separateFoodScheme)) return null;
     return { name, bundleUrl: `${site}/data/${bucket}-assets/${paper}.json` };
   };
   const questionAsset = asset(q.content?.question_image_url);
   const schemeAsset = asset(q.content?.mark_scheme_image_url, true);
-  if (!questionAsset || !schemeAsset) return null;
+  const questionText = !q.content?.question_image_url ? reviewedFoodPrompt(q) : '';
+  if ((!questionAsset && !questionText) || !schemeAsset) return null;
   const needed = new Set<string>();
   function collect(item: Question): boolean {
     for (const id of item.depends_on_question_ids || []) {
@@ -132,11 +135,11 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   for (const path of contextPaths) {
     const contextAsset = asset(path);
     if (!contextAsset) return null;
-    if (contextAsset.name !== questionAsset.name && contextAsset.name !== schemeAsset.name && !references.some(reference => reference.name === contextAsset.name)) {
+    if (contextAsset.name !== questionAsset?.name && contextAsset.name !== schemeAsset.name && !references.some(reference => reference.name === contextAsset.name)) {
       references.push({ role: 'Official question context or resource (unscored)', ...contextAsset });
     }
   }
-  references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
+  if (questionAsset) references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
   references.push({ role: 'Official marking scheme', ...schemeAsset });
   const reviewedCrops = reviewedChemistryCrops(q);
   if (reviewedCrops) {
@@ -152,7 +155,7 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     questionId: id, partId: q.part_label || id, maxMarks: q.marks,
     revision: `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`,
     requiresAnswerImage: false,
-    stem: String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' ').slice(0, 3500),
+    stem: [String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' '), questionText].join(' ').trim().slice(0, 3500),
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,
     scope: [q.scheme_scope, q.scheme_part].filter(Boolean).join(' '),
     ...(humanities ? { humanitiesRubric: hasLevels ? 'levels' : 'scheme' } : {}),
