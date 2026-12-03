@@ -2,12 +2,13 @@
 """Preview staged exam boards through the normal PPP app on localhost.
 
 python tools/boards/preview.py aqamaths ocrfmaths
-This server lists the selected candidates and limits scored sessions to reviewed,
-source-complete questions.
+Use --fragments data/imports/<bank> for a worker handoff. Legacy STEM previews
+limit scored sessions to reviewed, source-complete questions.
 The source checkout and live catalogue are never rewritten.
 """
 import argparse
 import json
+import re
 from io import BytesIO
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -164,12 +165,94 @@ def preview_catalogues(slugs):
     return {path: json.dumps(value, ensure_ascii=False).encode() for path, value in overlays.items()}
 
 
+def add_fragments(overrides, folders):
+    """Layer worker registries onto loopback without changing tracked runtime indexes."""
+    keys = ("subjects.json", "packs/index.json", "reports/index.json")
+    subjects, packs, reports = (json.loads(overrides[f"/data/{key}"]) for key in keys)
+    subject_ids = {subject["subject_id"] for subject in subjects}
+    pack_names = {entry["file"] for entry in packs["packs"]}
+
+    mounts = {}
+    for folder in dict.fromkeys(folder.resolve() for folder in folders):
+        data = folder.parent.parent
+        if folder.parent.name != "imports" or data.name != "data":
+            raise ValueError(f"{folder}: expected a data/imports/<bank> fragment directory")
+        additions = read(folder / "catalogue-fragment.json")
+        if not isinstance(additions, list):
+            raise ValueError(f"{folder}: catalogue fragment must be an array")
+        new_ids = set()
+        for subject in additions:
+            sid = subject["subject_id"]
+            if not re.fullmatch(r"[A-Z0-9_]+", sid) or subject["level"] != "A-Level" or sid in subject_ids:
+                raise ValueError(f"{folder}: invalid or duplicate A-level subject {sid}")
+            spec = f"specs/{sid}.json"
+            if read(data / spec)["subject_id"] != sid:
+                raise ValueError(f"Specification identity mismatch for {sid}")
+            mounts[f"data/{spec}"] = data / spec
+            if subject["subject"] in ("English Literature A", "English Literature B"):
+                subject = {**subject, "subject_family": "English Literature"}
+            for kind in ("papers", "questions"):
+                path = f"{kind}/{sid}.json"
+                if (data / path).is_file():
+                    mounts[f"data/{path}"] = data / path
+                else:
+                    overrides[f"/data/{path}"] = b"[]"
+            subjects.append(subject)
+            subject_ids.add(sid)
+            new_ids.add(sid)
+
+        fragment = folder / "pack-index-fragment.json"
+        new_papers = {}
+        for entry in read(fragment)["packs"] if fragment.is_file() else []:
+            name = entry["file"]
+            sid = entry["subject_id"]
+            if not re.fullmatch(r"[a-z][a-z0-9-]*/[A-Z0-9_]+\.json", name) or name in pack_names or sid not in new_ids:
+                raise ValueError(f"{folder}: invalid pack registration {name}")
+            pack = read(data / "packs" / name)
+            mounts[f"data/packs/{name}"] = data / "packs" / name
+            slug = name.split("/", 1)[0]
+            mounts[f"data/{slug}-assets"] = data / f"{slug}-assets"
+            mounts[f"assets/{slug}"] = data.parent / "assets" / slug
+            for record in [*pack["papers"], *pack["questions"]]:
+                if record["subject_id"] != sid:
+                    raise ValueError(f"{name}: record belongs to another qualification")
+            for paper in pack["papers"]:
+                pid = paper["paper_id"]
+                if pid in new_papers:
+                    raise ValueError(f"{folder}: duplicate paper {pid}")
+                new_papers[pid] = paper
+            packs["packs"].append(entry)
+            pack_names.add(name)
+
+        fragment = folder / "report-index-fragment.json"
+        if not fragment.is_file():
+            continue
+        for pid, entry in read(fragment)["papers"].items():
+            name = entry["file"]
+            if not re.fullmatch(r"[a-z][a-z0-9]*/[A-Z0-9_]+\.json", name) or pid in reports["papers"] or pid not in new_papers:
+                raise ValueError(f"{folder}: invalid examiner report registration for {pid}")
+            report = read(data / "reports" / name)
+            mounts[f"data/reports/{name}"] = data / "reports" / name
+            slug = name.split("/", 1)[0]
+            mounts[f"data/reports/{slug}/img"] = data / "reports" / slug / "img"
+            if (report["paper_id"] != pid or report["subject_id"] != new_papers[pid]["subject_id"]
+                    or report["source_url"] != entry["source_url"]):
+                raise ValueError(f"{folder}: wrong examiner report for {pid}")
+            reports["papers"][pid] = entry
+    for key, document in zip(keys, (subjects, packs, reports)):
+        overrides[f"/data/{key}"] = json.dumps(document, ensure_ascii=False).encode()
+    return overrides, mounts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slugs", choices=CANDIDATES, nargs="+")
+    parser.add_argument("slugs", choices=CANDIDATES, nargs="*")
+    parser.add_argument("--fragments", type=Path, action="append", default=[], metavar="DIRECTORY")
     parser.add_argument("--port", type=int, default=5174)
     args = parser.parse_args()
-    overrides = preview_catalogues(args.slugs)
+    if not args.slugs and not args.fragments:
+        parser.error("supply a candidate slug or a fragment directory")
+    overrides, mounts = add_fragments(preview_catalogues(args.slugs), args.fragments)
 
     class Preview(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -177,6 +260,11 @@ def main():
 
         def translate_path(self, path):
             resolved = Path(super().translate_path(path))
+            relative = resolved.relative_to(ROOT)
+            for parent in (relative, *relative.parents):
+                mount = mounts.get(parent.as_posix())
+                if mount:
+                    return str(mount / relative.relative_to(parent))
             reports = ROOT / "data/reports"
             if resolved.is_relative_to(reports):
                 parts = resolved.relative_to(reports).parts
@@ -197,7 +285,8 @@ def main():
             return BytesIO(body)
 
     with ThreadingHTTPServer(("127.0.0.1", args.port), Preview) as server:
-        print(f"Previewing {', '.join(args.slugs)} at http://127.0.0.1:{server.server_port}", flush=True)
+        names = [*args.slugs, *(folder.name for folder in args.fragments)]
+        print(f"Previewing {', '.join(names)} at http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
 
 
