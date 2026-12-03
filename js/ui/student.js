@@ -180,7 +180,7 @@ export function subjectSummary(bundle, { progress, latest, learned }) {
 }
 
 /** A subject's card: a band in the student's colour (the dot changes it), learned count, topic segments and average. */
-export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) {
+export function subjectCard(bundle, summary, { actions = true, tilt = 0, progress = null } = {}) {
   const { subject } = bundle;
   const id = subject.subject_id;
   return html`<article class="card subject-card ${tilt ? `tilt-${tilt}` : ''}" style="${scStyle(subject)}" data-subject-card="${id}">
@@ -191,6 +191,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0 } = {}) 
     </header>
     <div class="subject-card__body">
       <p class="subject-card__meta">${subject.level} · ${subject.board} ${subject.spec_code}${tierLabel(subject)}${subject.has_written_exam ? ` · ${summary.learned}/${summary.leaves} learned` : ''}</p>
+      ${progress ? targetLine(subject, progress) : ''}
       ${subject.has_written_exam
         ? html`${summary.segments.length
               ? html`<span class="segbar" role="img" aria-label="Topic scores">${summary.segments.map((segment) => html`<i data-rag="${segment.rag}" title="${segment.title}"></i>`)}</span>`
