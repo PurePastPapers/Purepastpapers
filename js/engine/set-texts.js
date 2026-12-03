@@ -1,5 +1,5 @@
 // Set-text and option choices (Drama, English Literature, and option-based subjects such as
-// Geography, Spanish, Psychology). Config in js/config/set-texts.config.js.
+// Geography, Spanish, Psychology). Config comes from the subject or set-texts.config.js.
 //
 // A student's choice is stored under preferences.setTexts[subjectId] as { slotId: value }:
 //   ''        or missing  not decided yet: every option in the slot is shown
@@ -8,7 +8,7 @@
 //   'other'                (pick-one slots) an option we have no questions on: none are shown
 //
 // Options match questions by spec point (`points`), spec point id prefix (`prefixes`) or the
-// question's `route_title` (`route_titles`). Questions that match no option are always kept.
+// question's `route_title` (`route_titles`) or `work.id` (`work_ids`). Questions that match no option are always kept.
 // Choosing never changes learned ticks or attempts; hidden options come back when chosen
 // again. Everything here is pure.
 
@@ -17,7 +17,10 @@ import { SET_TEXTS } from '../config/set-texts.config.js';
 export const OTHER_TEXT = 'other';
 
 /** The subject's slots, or null when it has none. */
-export const setTextConfig = (subjectOrId) => SET_TEXTS[typeof subjectOrId === 'string' ? subjectOrId : subjectOrId?.subject_id] || null;
+export const setTextConfig = (subjectOrId) => {
+  if (typeof subjectOrId === 'string') return SET_TEXTS[subjectOrId] || null;
+  return subjectOrId?.set_texts || SET_TEXTS[subjectOrId?.subject_id] || null;
+};
 export const hasSetTexts = (subject) => Boolean(setTextConfig(subject)?.slots?.length);
 
 /** Words for the UI: { plural: 'set texts' | 'options', one: 'text' | 'option' }. */
@@ -58,7 +61,8 @@ export function questionOptions(subject, question) {
     for (const option of slot.options) {
       const byPoint = points.some((id) => optionHasPoint(option, id));
       const byRoute = question.route_title && (option.route_titles || []).includes(question.route_title);
-      if (byPoint || byRoute) found.push({ slot, option });
+      const byWork = question.work?.id && option.work_ids?.includes(question.work.id);
+      if (byPoint || byRoute || byWork) found.push({ slot, option });
     }
   }
   return found;

@@ -1,4 +1,4 @@
-// Serve the worktree with tools/serve.mjs and run this against a staged OCR data directory.
+// Serve the worktree with tools/serve.mjs. Set OCR_REGISTERED=1 to use the registered runtime.
 const assert = require('node:assert/strict');
 const { existsSync, readFileSync } = require('node:fs');
 const path = require('node:path');
@@ -6,10 +6,12 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '../..');
 const staged = path.resolve(process.env.OCR_PREVIEW || root);
+const registered = process.env.OCR_REGISTERED === '1';
 const base = process.env.AUDIT_URL || 'http://localhost:5196';
 const codes = process.argv.slice(2);
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const qualifications = read(path.join(__dirname, 'qualifications.json'));
+const runtimePacks = registered ? read(path.join(root, 'data/packs/index.json')).packs : null;
 const selected = Object.entries(qualifications).filter(([code]) => !codes.length || codes.includes(code));
 const archives = new Map();
 const packIndex = { packs: [] };
@@ -24,8 +26,10 @@ for (const [code, config] of selected) {
   archives.set(config.id, read(path.join(dir, 'archive-fragment.json')));
   const candidate = path.join(staged, 'h567-candidate-index.json');
   const index = code === 'H567' && existsSync(candidate) ? candidate : path.join(accepted, 'pack-index-fragment.json');
-  if (existsSync(index)) {
-    const packs = read(index).packs.map(({ enabled, ...pack }) => pack);
+  const packs = registered
+    ? runtimePacks.filter(pack => pack.subject_id === config.id && pack.enabled !== false)
+    : existsSync(index) ? read(index).packs.map(({ enabled, ...pack }) => pack) : [];
+  if (packs.length) {
     packIndex.packs.push(...packs);
     const reportPath = path.join(accepted, 'report-index-fragment.json');
     const reports = existsSync(reportPath) ? read(reportPath).papers : {};
@@ -46,7 +50,13 @@ async function exercisePaper(page, subject, paper) {
 
 async function loadImage(locator) {
   await locator.scrollIntoViewIfNeeded();
-  await locator.evaluate(image => image.decode());
+  await locator.evaluate(async image => {
+    const deadline = Date.now() + 10000;
+    while (!(image.complete && image.naturalWidth && image.src.startsWith('blob:'))) {
+      if (Date.now() >= deadline) throw new Error('Source crop did not finish loading');
+      await new Promise(resolve => setTimeout(resolve, 75));
+    }
+  });
   assert.ok(await locator.evaluate(image => image.naturalWidth > 0 && image.src.startsWith('blob:')));
 }
 
@@ -56,7 +66,7 @@ async function loadImage(locator) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.route('**/data/**', async route => {
+    if (!registered) await page.route('**/data/**', async route => {
       const pathname = new URL(route.request().url()).pathname;
       const relative = pathname.replace(/^\//, '');
       if (!relative.startsWith('data/')) return route.continue();
@@ -84,7 +94,11 @@ async function loadImage(locator) {
       await exercisePaper(page, subject, sample);
       const questions = lookup.get(sid);
       if (!questions?.length) {
-        console.log(`${sid} official specimen download path: PASS`);
+        const livePaper = archives.get(sid).find(paper => paper.examiner_report_url);
+        await exercisePaper(page, subject, livePaper);
+        assert.equal(await page.getByRole('link', { name: /examiner.*report/i }).first().getAttribute('href'), livePaper.examiner_report_url);
+        assert.equal(await page.getByRole('button', { name: /^Sit/ }).count(), 0);
+        console.log(`${sid} publisher archive and reports available, written Practice gated: PASS`);
         continue;
       }
       await page.evaluate(async ({ sid, points }) => {
