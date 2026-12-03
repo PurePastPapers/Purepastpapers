@@ -24,13 +24,22 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
+import { HUB_PRESETS, presetId, presetModules } from '../hub-presets.js';
+import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
-const TABS = [
+// The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
+const ALL_TABS = [
   { id: 'overview', label: 'Overview' },
-  { id: 'questions', label: 'Questions' },
-  { id: 'topics', label: 'Topics' },
-  { id: 'papers', label: 'Papers and tests' },
-  { id: 'flashcards', label: 'Flashcards' },
+  { id: 'questions', label: 'Questions', module: 'tab.questions' },
+  { id: 'topics', label: 'Breakdown', module: 'tab.breakdown' },
+  { id: 'papers', label: 'Papers and tests', module: 'tab.papers' },
+  { id: 'flashcards', label: 'Flashcards', module: 'tab.flashcards' },
+];
+
+const BREAKDOWN_VIEWS = [
+  { id: 'topics', label: 'By topic', module: 'breakdown.topics' },
+  { id: 'papers', label: 'By paper type', module: 'breakdown.papers' },
+  { id: 'spec', label: 'By spec point', module: 'breakdown.spec' },
 ];
 
 const HISTORY_TYPES = [
@@ -54,12 +63,26 @@ export async function mount(element, context) {
   const choices = [...bundles.values()].map(bundle => bundle.subject);
   const choiceLabel = (bundle, name) => subjectChoiceLabel(bundle.subject, choices, name);
 
+  // The preset (Light, Default or Advanced) decides which modules the page shows.
+  const preset = presetModules(presetId(progress.preferences));
+  const { has } = preset;
+  const TABS = has('tabs') ? ALL_TABS.filter((item) => !item.module || has(item.module)) : [];
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
   const subjectId = bundles.has(context.query.subject) ? context.query.subject : 'all';
   const scope = subjectId === 'all' ? [...bundles.values()] : [bundles.get(subjectId)];
+  const views = BREAKDOWN_VIEWS.filter((view) => has(view.module));
+  const view = has('breakdown.picker') && (context.query.view === 'all' || views.some((item) => item.id === context.query.view))
+    ? context.query.view
+    : preset.breakdownView || views[0]?.id;
   const href = (next) => {
-    const target = { tab, subject: subjectId, ...next };
-    return links.hub({ tab: target.tab, subject: target.subject === 'all' ? null : target.subject });
+    // A chosen paper type, topic or section belongs to one subject, so changing subject clears it.
+    const keep = 'subject' in next ? {} : { type: context.query.type, topic: context.query.topic, section: context.query.section };
+    const target = { tab, subject: subjectId, view: context.query.view, ...keep, ...next };
+    const onBreakdown = target.tab === 'topics';
+    return links.hub({
+      tab: target.tab, subject: target.subject === 'all' ? null : target.subject,
+      view: onBreakdown ? target.view : null, type: onBreakdown ? target.type : null, topic: onBreakdown ? target.topic : null, section: onBreakdown ? target.section : null,
+    });
   };
 
   const attempts = progress.question_attempts.filter((attempt) => scope.some((bundle) => attemptInSubject(attempt, bundle)));
@@ -159,29 +182,27 @@ export async function mount(element, context) {
 
   function overview() {
     const score = totals(latestList);
-    const levels = byDifficulty(latestList).filter((level) => level.count);
+    const levels = byMarks(latestList);
     const recent = [...attempts, ...waitingList.map((entry) => ({ ...entry, waiting: true, timestamp: entry.updated_at }))]
-      .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, 8);
-    return html`<div class="stack stack--lg">
-      <section class="grid grid--stats" aria-label="Summary">
-        <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>
-        <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
+      .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, preset.recentCount || 8);
+    const stats = [
+      has('stat.answered') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>`,
+      has('stat.average') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
           <span class="stat__label">Average score</span><span class="stat__value">${fmtPercent(score.percentage)}</span>
           <span class="stat__note">${score.count ? ragBadge(ragFor(score.percentage)) : 'latest attempt at each question'}</span>
-        </div>
-        <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Marks earned</span><span class="stat__value">${score.awarded}<span class="stat__of"> / ${score.max}</span></span></div>
-        <div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Papers and tests</span><span class="stat__value">${paperAttempts.length}</span></div>
-        <div class="stat ruled stat--streak"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Day streak</span><span class="stat__value">${currentStreak(attempts)}</span>${doodle('flame', 'streak-flame')}</div>
-      </section>
-      <div class="grid grid--2">
-        <section class="card ruled tilt-2">
+        </div>`,
+      has('stat.marks') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Marks earned</span><span class="stat__value">${score.awarded}<span class="stat__of"> / ${score.max}</span></span></div>`,
+      has('stat.papers') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Papers and tests</span><span class="stat__value">${paperAttempts.length}</span></div>`,
+      has('stat.streak') && html`<div class="stat ruled stat--streak"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Day streak</span><span class="stat__value">${currentStreak(attempts)}</span>${doodle('flame', 'streak-flame')}</div>`,
+    ].filter(Boolean);
+    const weekly = has('overview.weekly') && html`<section class="card ruled tilt-2">
           <i class="tape tape--l" aria-hidden="true"></i>
           <div class="card__head"><h2 class="card__title">Questions answered each week</h2><span class="small muted">Last 8 weeks</span></div>
           <div data-chart="activity"></div>
-        </section>
-        <section class="card ruled tilt-4">
+        </section>`;
+    const difficulty = has('overview.marks') && html`<section class="card ruled tilt-4">
           <i class="tape tape--c" aria-hidden="true"></i>
-          <div class="card__head"><h2 class="card__title">Accuracy by difficulty</h2><span class="small muted">Latest attempt at each question</span></div>
+          <div class="card__head"><h2 class="card__title">Accuracy by question marks</h2><span class="small muted">Latest attempt at each question</span></div>
           ${levels.length
             ? html`<div class="meterlist">
                 ${levels.map(
@@ -190,10 +211,18 @@ export async function mount(element, context) {
                       <span class="meterlist__value">${fmtPercent(level.percentage)} · ${plural(level.count, 'question')}</span>`,
                 )}
               </div>`
-            : html`<p class="muted small">Answer some questions to see how you do at each level.</p>`}
-        </section>
-      </div>
-      ${subjectId === 'all' && scope.length > 1
+            : html`<p class="muted small">Answer some questions to see how you do on short and long questions.</p>`}
+        </section>`;
+    const focus = has('overview.focus') && focusCard();
+    const papers = has('overview.recent-papers') && recentPapersCard();
+    // Cards that sit side by side in pairs; a lone card takes the full width.
+    const pair = [focus, weekly, difficulty, papers].filter(Boolean);
+    const rows = [];
+    for (let index = 0; index < pair.length; index += 2) rows.push(pair.slice(index, index + 2));
+    return html`<div class="stack stack--lg">
+      ${stats.length ? html`<section class="grid grid--stats ${stats.length < 4 ? 'grid--stats-few' : ''}" aria-label="Summary">${stats}</section>` : ''}
+      ${rows.map((row) => (row.length > 1 ? html`<div class="grid grid--2">${row}</div>` : row[0]))}
+      ${has('overview.by-subject') && subjectId === 'all' && scope.length > 1
         ? html`<section class="card ruled tilt-1">
           <i class="tape tape--r" aria-hidden="true"></i>
             <div class="card__head"><h2 class="card__title">By subject</h2></div>
@@ -209,7 +238,7 @@ export async function mount(element, context) {
                       <td class="num">${mine.length}</td>
                       <td>${mine.length ? ragBadge(ragFor(result.percentage), result.percentage) : html`<span class="muted small">No attempts</span>`}</td>
                       <td class="num">${progress.paper_attempts.filter((attempt) => attempt.subject_id === bundle.subject.subject_id).length}</td>
-                      <td class="right"><a class="btn btn--sm btn--ghost" href="${href({ tab: 'topics', subject: bundle.subject.subject_id })}">Topics</a></td>
+                      <td class="right"><a class="btn btn--sm btn--ghost" href="${href({ tab: 'topics', subject: bundle.subject.subject_id })}">Breakdown</a></td>
                     </tr>`;
                   })}
                 </tbody>
@@ -217,9 +246,9 @@ export async function mount(element, context) {
             </div>
           </section>`
         : ''}
-      <section class="card ruled tilt-3">
+      ${has('overview.recent') ? html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
-        <div class="card__head"><h2 class="card__title">Recent activity</h2><a class="small" href="${href({ tab: 'questions' })}">All questions</a></div>
+        <div class="card__head"><h2 class="card__title">Recent activity</h2>${has('tab.questions') ? html`<a class="small" href="${href({ tab: 'questions' })}">All questions</a>` : ''}</div>
         <ul class="activity">
           ${recent.map((attempt) => {
             const found = find(attempt.question_id);
@@ -234,8 +263,54 @@ export async function mount(element, context) {
             </li>`;
           })}
         </ul>
-      </section>
+      </section>` : ''}
+      ${has('overview.flashcards-link') ? html`<p class="hub-more small muted">
+          ${icon('flashcards', { size: 15 })} <a href="${links.flashcards()}">Your flashcards</a>
+          · Want more detail? <button type="button" class="linklike" data-hub-mode="default">Switch to Default</button> or <button type="button" class="linklike" data-hub-mode="advanced">Advanced</button>.
+        </p>` : ''}
     </div>`;
+  }
+
+  // Topics to work on and strongest topics, across the subjects in scope.
+  function focusCard() {
+    const rows = [];
+    for (const bundle of scope) {
+      const mastery = masteryByNode(latest, bundle.questionsById, specIndex);
+      for (const row of topicRanking(bundle, mastery)) if (row.entry.count >= 2) rows.push({ ...row, bundle });
+    }
+    rows.sort((a, b) => a.entry.percentage - b.entry.percentage);
+    const weak = rows.filter((row) => row.entry.rag !== 'green').slice(0, 3);
+    const strong = rows.slice().reverse().filter((row) => row.entry.rag === 'green').slice(0, 3);
+    const line = (row) => html`<li class="focus__row">
+        <span class="focus__name">${row.topic.title}${scope.length > 1 ? html`<span class="small muted"> · ${choiceLabel(row.bundle)}</span>` : ''}</span>
+        ${ragBadge(row.entry.rag, row.entry.percentage, { label: false })}
+        <a class="btn btn--sm btn--ghost" href="${links.practice({ subject: row.bundle.subject.subject_id, topic: row.topic.id, mode: 'individual' })}">Practise</a>
+      </li>`;
+    return html`<section class="card ruled tilt-2">
+      <i class="tape tape--l" aria-hidden="true"></i>
+      <div class="card__head"><h2 class="card__title">Your topics</h2><span class="small muted">Latest attempt at each question</span></div>
+      ${rows.length
+        ? html`<p class="label">To work on</p>
+          ${weak.length ? html`<ul class="focus">${weak.map(line)}</ul>` : html`<p class="small muted">Nothing below ${RAG.green}% right now.</p>`}
+          <p class="label" style="margin-top:12px">Strongest</p>
+          ${strong.length ? html`<ul class="focus">${strong.map(line)}</ul>` : html`<p class="small muted">No topic at ${RAG.green}% or more yet.</p>`}`
+        : html`<p class="muted small">Answer a few questions in a topic to see how you are doing in it.</p>`}
+    </section>`;
+  }
+
+  function recentPapersCard() {
+    const recentPapers = paperAttempts.slice().sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, 4);
+    return html`<section class="card ruled tilt-4">
+      <i class="tape tape--c" aria-hidden="true"></i>
+      <div class="card__head"><h2 class="card__title">Latest papers and tests</h2></div>
+      ${recentPapers.length
+        ? html`<ul class="focus">${recentPapers.map((attempt) => html`<li class="focus__row">
+            <span class="focus__name">${attempt.title || 'Test'}<span class="small muted"> · ${fmtRelative(attempt.timestamp)}</span></span>
+            ${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })}
+            ${attempt.grade ? html`<span class="tag">Grade ${attempt.grade}</span>` : html`<span></span>`}
+          </li>`)}</ul>`
+        : html`<p class="muted small">Sit a paper or a timed test and your score shows here.</p>`}
+    </section>`;
   }
 
   function mountOverviewCharts() {
@@ -257,7 +332,7 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── questions ─────────────────────────────────
 
-  const questionFilters = { status: context.query.show === 'waiting' && waitingList.length ? 'waiting' : 'all', difficulty: 'all' };
+  const questionFilters = { status: context.query.show === 'waiting' && waitingList.length ? 'waiting' : 'all', marks: 'all' };
 
   function questionsTable() {
     const counts = attemptCounts(attempts);
@@ -274,13 +349,13 @@ export async function mount(element, context) {
     const rows = all.filter(
       (attempt) =>
         (questionFilters.status === 'all' || (questionFilters.status === 'waiting' ? attempt.waiting : !attempt.waiting && ragFor(scoreOf(attempt)) === questionFilters.status)) &&
-        (questionFilters.difficulty === 'all' || attempt.difficulty === questionFilters.difficulty),
+        (questionFilters.marks === 'all' || markBandOf(attempt.max_marks ?? find(attempt.question_id)?.question.marks ?? 0).id === questionFilters.marks),
     );
     if (!rows.length) return html`<p class="muted" style="padding:16px 0">No questions match these filters.</p>`;
     return html`<div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th>Question</th><th>Topic</th><th>Difficulty</th><th>Latest score</th><th class="num">Tries</th><th>Last tried</th><th><span class="sr-only">Actions</span></th></tr>
+            <tr><th>Question</th><th>Topic</th><th>Latest score</th>${has('questions.tries-col') ? html`<th class="num">Tries</th>` : ''}<th>Last tried</th><th><span class="sr-only">Actions</span></th></tr>
           </thead>
           <tbody>
             ${rows.slice(0, 200).map((attempt) => {
@@ -294,11 +369,10 @@ export async function mount(element, context) {
                     : html`<span class="muted">Question no longer in the bank</span>`}
                 </td>
                 <td>${found ? html`<span class="tag">${specIndex.topicOf(found.question.primary_spec_points[0])?.title || '—'}</span>` : ''}</td>
-                <td>${difficultyBadge(attempt.difficulty)}</td>
                 <td class="nowrap">${attempt.waiting
                   ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
                   : html`${ragBadge(ragFor(score), score, { label: false })} <span class="small muted num">${attempt.marks_awarded}/${attempt.max_marks}</span>`}</td>
-                <td class="num">${(counts.get(attempt.question_id) || 0) + (waitingCounts.get(attempt.question_id) || 0)}</td>
+                ${has('questions.tries-col') ? html`<td class="num">${(counts.get(attempt.question_id) || 0) + (waitingCounts.get(attempt.question_id) || 0)}</td>` : ''}
                 <td class="nowrap small">${fmtRelative(attempt.timestamp)}</td>
                 <td class="right">${found ? (attempt.waiting
                   ? html`<span class="row row--tight" style="justify-content:flex-end;flex-wrap:nowrap"><button type="button" class="btn btn--sm btn--primary" data-mark-later="${attempt.attempt_id}">Mark it</button><button type="button" class="btn btn--sm" data-attempts="${attempt.question_id}">All attempts</button></span>`
@@ -319,7 +393,7 @@ export async function mount(element, context) {
           <i class="tape tape--l" aria-hidden="true"></i>
       <div class="card__head">
         <h2 class="card__title">Every question you have answered</h2>
-        ${subjectId === 'all'
+        ${!has('questions.retry-weak') ? '' : subjectId === 'all'
           ? html`<span class="small muted">Choose a subject above to retry its weak questions as a set.</span>`
           : html`<button type="button" class="btn btn--sm btn--primary" data-retry-weak ${weak.length ? '' : 'disabled'}>
               ${icon('refresh', { size: 15 })} Retry ${Math.min(weak.length, LIMITS.questionSetMax)} below ${RAG.green}%
@@ -329,9 +403,9 @@ export async function mount(element, context) {
         <div class="chips" role="group" aria-label="Filter by result">
           ${chip('status', 'all', 'All results')} ${waitingList.length ? chip('status', 'waiting', `Not marked yet (${waitingList.length})`) : ''} ${chip('status', 'red', RAG_LABELS.red)} ${chip('status', 'amber', RAG_LABELS.amber)} ${chip('status', 'green', RAG_LABELS.green)}
         </div>
-        <div class="chips" role="group" aria-label="Filter by difficulty">
-          ${chip('difficulty', 'all', 'All difficulties')} ${DIFFICULTIES.map((difficulty) => chip('difficulty', difficulty.id, difficulty.label))}
-        </div>
+        ${has('questions.marks-filter') ? html`<div class="chips" role="group" aria-label="Filter by marks">
+          ${chip('marks', 'all', 'Any number of marks')} ${byMarks(latestList).map((band) => chip('marks', band.id, band.label))}
+        </div>` : ''}
       </div>
       <div data-qtable>${questionsTable()}</div>
     </section>`;
@@ -339,18 +413,13 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── topics ─────────────────────────────────
 
-  function difficultyLine(entry) {
-    const parts = DIFFICULTIES.filter((difficulty) => entry.byDifficulty[difficulty.id]).map((difficulty) => {
-      const level = entry.byDifficulty[difficulty.id];
-      return `${difficulty.label} ${fmtPercent(percent(level.awarded, level.max))}`;
-    });
-    return parts.join(' · ');
-  }
+  const marksLine = (attempts) => byMarks(attempts || []).map((band) => `${band.label} ${fmtPercent(band.percentage)}`).join(' · ');
 
-  function topicsForSubject(bundle) {
+  function topicsForSubject(bundle, sectionId = null) {
     const mastery = masteryByNode(latest, bundle.questionsById, specIndex);
+    const byNode = attemptsByNode(latest, bundle.questionsById, specIndex);
     const learned = api.learnedSet();
-    return html`${bundle.spec.sections.map(
+    return html`${bundle.spec.sections.filter((section) => !sectionId || section.id === sectionId).map(
       (section) =>
         html`<section class="card ruled tilt-4">
           <i class="tape tape--c" aria-hidden="true"></i>
@@ -371,7 +440,7 @@ export async function mount(element, context) {
               </summary>
               <div class="stack stack--sm" style="padding:10px 0 4px">
                 ${entry
-                  ? html`<p class="small muted">${plural(entry.count, 'question')} answered · ${entry.awarded}/${entry.max} marks · ${difficultyLine(entry)}</p>`
+                  ? html`<p class="small muted">${plural(entry.count, 'question')} answered · ${entry.awarded}/${entry.max} marks · ${marksLine(byNode.get(topic.id))}</p>`
                   : html`<p class="small muted">No questions answered in this topic yet.</p>`}
                 <ul class="pointlist">
                   ${topic.points.map((point) => {
@@ -392,43 +461,260 @@ export async function mount(element, context) {
     )}`;
   }
 
-  function topicsTab() {
-    if (subjectId !== 'all') {
-      return html`<div class="stack">
-        <p class="muted">
-          ${ragBadge('green')} ${RAG.green}% or more &nbsp; ${ragBadge('amber')} ${RAG.amber}–${RAG.green - 1}% &nbsp; ${ragBadge('red')} below ${RAG.amber}%.
-          Ratings use your latest attempt at each question. <a href="${links.subject(subjectId)}">Edit what you have learned</a>
-        </p>
-        ${topicsForSubject(scope[0])}
-      </div>`;
-    }
-    return html`<div class="grid grid--2">
-      ${scope.map((bundle) => {
-        const mastery = masteryByNode(latest, bundle.questionsById, specIndex);
-        const rated = bundle.spec.sections
-          .flatMap((section) => section.topics)
-          .map((topic) => ({ topic, entry: mastery.get(topic.id) }))
-          .filter((item) => item.entry)
-          .sort((a, b) => a.entry.percentage - b.entry.percentage);
-        return html`<section class="card ruled tilt-1">
-          <i class="tape tape--r" aria-hidden="true"></i>
-          <div class="card__head">
-            <h2 class="card__title">${choiceLabel(bundle, subjectName(bundle.subject))}</h2>
-            <a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id })}">All topics</a>
-          </div>
-          ${rated.length
-            ? html`<p class="label" style="margin-bottom:8px">Lowest scoring topics</p>
-                <div class="meterlist">
-                  ${rated.slice(0, 4).map(
-                    ({ topic, entry }) =>
-                      html`<span class="meterlist__name">${topic.title}</span>${meter(entry.percentage, entry.rag, `${topic.title}: ${fmtPercent(entry.percentage)}`)}
-                        <span class="meterlist__value">${ragBadge(entry.rag, entry.percentage, { label: false })}</span>`,
-                  )}
-                </div>`
-            : html`<p class="muted small">No questions answered yet.</p>`}
-        </section>`;
-      })}
+  // Breakdown: by topic, by paper type and by spec point. A preset picks which views exist;
+  // the picker shows one of them or all of them. Each view has a dropdown to narrow it to
+  // one topic, one paper type or one section of the spec.
+  function breakdownTab() {
+    const shown = view === 'all' ? views : views.filter((item) => item.id === view);
+    const single = subjectId !== 'all';
+    const masteryFor = new Map(scope.map((bundle) => [bundle.subject.subject_id, masteryByNode(latest, bundle.questionsById, specIndex)]));
+    const typesFor = new Map(scope.map((bundle) => [bundle.subject.subject_id, paperTypeBreakdown(bundle, latest, paperAttempts)]));
+    const render = {
+      topics: () => topicsView(masteryFor, typesFor),
+      papers: () => paperTypesView(typesFor),
+      spec: () => specView(masteryFor),
+    };
+    return html`<div class="stack">
+      ${has('breakdown.picker') && views.length > 1
+        ? html`<nav class="chips hub-views" aria-label="Breakdown">
+            <span class="label">Show</span>
+            ${[{ id: 'all', label: 'All' }, ...views].map((item) => html`<a class="chip ${item.id === view ? 'is-on' : ''}" href="${href({ view: item.id })}" aria-current="${item.id === view ? 'true' : 'false'}">${item.label}</a>`)}
+          </nav>`
+        : ''}
+      <p class="muted small">
+        ${ragBadge('green')} ${RAG.green}% or more &nbsp; ${ragBadge('amber')} ${RAG.amber}–${RAG.green - 1}% &nbsp; ${ragBadge('red')} below ${RAG.amber}%.
+        Ratings use your latest attempt at each question.${single ? html` <a href="${links.subject(subjectId)}">Edit what you have learned</a>` : ''}
+      </p>
+      ${shown.map((item) => html`<div class="stack hub-view">
+        ${shown.length > 1 ? html`<h2 class="hub-view__title">${item.label}</h2>` : ''}
+        ${render[item.id]()}
+      </div>`)}
     </div>`;
+  }
+
+  // A dropdown that narrows one view. With every subject showing, options are grouped by
+  // subject and picking one also picks that subject.
+  function narrowSelect(param, label, allLabel, optionsFor) {
+    const current = context.query[param] || '';
+    const groups = scope.map((bundle) => ({ bundle, options: optionsFor(bundle) })).filter((group) => group.options.length);
+    const option = (bundle, item) => html`<option value="${bundle.subject.subject_id}|${item.value}" ${subjectId !== 'all' && item.value === current ? 'selected' : ''}>${item.label}</option>`;
+    return html`<label class="field hub-narrow">
+      <span class="field__label">${label}</span>
+      <select class="select" data-narrow="${param}">
+        <option value="">${allLabel}</option>
+        ${subjectId !== 'all'
+          ? groups.flatMap((group) => (group.options.some((item) => item.group)
+            ? [...new Set(group.options.map((item) => item.group))].map((name) => html`<optgroup label="${name}">${group.options.filter((item) => item.group === name).map((item) => option(group.bundle, item))}</optgroup>`)
+            : group.options.map((item) => option(group.bundle, item))))
+          : groups.map((group) => html`<optgroup label="${choiceLabel(group.bundle, subjectName(group.bundle.subject))}">${group.options.map((item) => option(group.bundle, item))}</optgroup>`)}
+      </select>
+    </label>`;
+  }
+
+  // ── by topic ──
+  const specOrder = (bundle, topic) => bundle.spec.sections.flatMap((section) => section.topics).indexOf(topic);
+  function topicsView(masteryFor, typesFor) {
+    const select = narrowSelect('topic', 'Topic', 'All topics', (bundle) => topicRanking(bundle, masteryFor.get(bundle.subject.subject_id))
+      .sort((a, b) => specOrder(bundle, a.topic) - specOrder(bundle, b.topic))
+      .map(({ topic, section }) => ({ value: topic.id, label: topic.title, group: section.title })));
+    const bundle = scope[0];
+    const chosen = subjectId !== 'all' && context.query.topic && topicRanking(bundle, masteryFor.get(subjectId)).find((row) => row.topic.id === context.query.topic);
+    if (chosen) return html`${select}${topicDetail(bundle, chosen, masteryFor.get(subjectId), typesFor.get(subjectId))}`;
+    return html`${select}${subjectId !== 'all'
+      ? topicsList(bundle, masteryFor.get(subjectId))
+      : html`<div class="grid grid--2">${scope.map((item) => topicsList(item, masteryFor.get(item.subject.subject_id), 5))}</div>`}`;
+  }
+
+  // Every topic answered in, weakest first (or the weakest few, for one subject among several).
+  function topicsList(bundle, mastery, limit = 0) {
+    const ranked = topicRanking(bundle, mastery);
+    const rows = limit ? ranked.slice(0, limit) : ranked;
+    return html`<section class="card ruled tilt-1">
+      <i class="tape tape--r" aria-hidden="true"></i>
+      <div class="card__head">
+        <h2 class="card__title">${limit ? choiceLabel(bundle, subjectName(bundle.subject)) : 'Every topic, weakest first'}</h2>
+        ${limit ? html`<a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id, view: 'topics' })}">All topics</a>` : html`<span class="small muted">${plural(ranked.length, 'topic')} answered in</span>`}
+      </div>
+      ${rows.length
+        ? html`<div class="topicrank">
+            ${rows.map(({ topic, section, entry }) => html`<div class="topicrank__row">
+              <span class="topicrank__name"><a href="${href({ subject: bundle.subject.subject_id, view: 'topics', topic: topic.id })}">${topic.title}</a><span class="small muted">${limit ? '' : ` · ${section.title}`} · ${plural(entry.count, 'question')}</span></span>
+              ${meter(entry.percentage, entry.rag, `${topic.title}: ${fmtPercent(entry.percentage)}`)}
+              <span class="topicrank__value">${ragBadge(entry.rag, entry.percentage, { label: false })}</span>
+              ${limit ? '' : html`<a class="btn btn--sm btn--ghost" href="${links.practice({ subject: bundle.subject.subject_id, topic: topic.id, mode: 'individual' })}">Practise</a>`}
+            </div>`)}
+          </div>`
+        : html`<p class="muted small">No questions answered yet.</p>`}
+    </section>`;
+  }
+
+  function marksMeters(bands) {
+    return bands.length
+      ? html`<div class="meterlist">${bands.map((band) => html`<span class="meterlist__name">${band.label}</span>${meter(band.percentage, band.rag, `${band.label}: ${fmtPercent(band.percentage)}`)}
+          <span class="meterlist__value">${fmtPercent(band.percentage)} · ${plural(band.count, 'question')}</span>`)}</div>`
+      : html`<p class="small muted">No questions yet.</p>`;
+  }
+
+  function topicDetail(bundle, { topic, section, entry }, mastery, types) {
+    const learned = api.learnedSet();
+    const inTypes = types.map((group) => ({ group, item: group.topics.find((candidate) => candidate.topic.id === topic.id) })).filter((row) => row.item);
+    return html`<div class="stack">
+      <section class="card ruled tilt-2 hub-detail">
+        <i class="tape tape--l" aria-hidden="true"></i>
+        <div class="card__head">
+          <h2 class="card__title">${topic.title}<span class="small muted"> · ${section.title}</span></h2>
+          <a class="btn btn--sm btn--primary" href="${links.practice({ subject: bundle.subject.subject_id, topic: topic.id, mode: 'individual' })}">Practise this topic</a>
+        </div>
+        <div class="hub-detail__big">${ragBadge(entry.rag, entry.percentage)}<span class="small muted">${plural(entry.count, 'question')} answered · ${entry.awarded}/${entry.max} marks</span></div>
+      </section>
+      <div class="grid grid--2">
+        <section class="card ruled tilt-4">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          <div class="card__head"><h2 class="card__title">Spec points in this topic</h2></div>
+          <ul class="pointlist">
+            ${topic.points.map((point) => {
+              const pointEntry = mastery.get(point.id);
+              return html`<li>
+                <span class="tree__code">${point.code}</span>
+                <span class="pointlist__title">${point.title}</span>
+                <span class="small muted nowrap">${learned.has(point.id) ? html`${icon('check', { size: 14 })} Learned` : 'Not yet learned'}</span>
+                <span class="nowrap">${pointEntry ? ragBadge(pointEntry.rag, pointEntry.percentage, { label: false }) : html`<span class="small muted">No data</span>`}</span>
+              </li>`;
+            })}
+          </ul>
+        </section>
+        <div class="stack">
+          <section class="card ruled tilt-1">
+            <i class="tape tape--r" aria-hidden="true"></i>
+            <div class="card__head"><h2 class="card__title">This topic in each paper type</h2></div>
+            ${inTypes.length
+              ? html`<div class="meterlist">${inTypes.map(({ group, item }) => html`<span class="meterlist__name"><a href="${href({ view: 'papers', type: group.key, topic: null })}">${group.name}</a></span>${meter(item.percentage, item.rag, `${group.name}: ${fmtPercent(item.percentage)}`)}
+                  <span class="meterlist__value">${ragBadge(item.rag, item.percentage, { label: false })} · ${plural(item.count, 'question')}</span>`)}</div>`
+              : html`<p class="small muted">None of these questions came from a past paper.</p>`}
+          </section>
+          <section class="card ruled tilt-3">
+            <i class="tape tape--c" aria-hidden="true"></i>
+            <div class="card__head"><h2 class="card__title">By question marks</h2></div>
+            ${marksMeters(byMarks(attemptsByNode(latest, bundle.questionsById, specIndex).get(topic.id) || []))}
+          </section>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ── by paper type ──
+  function paperTypesView(typesFor) {
+    const select = narrowSelect('type', 'Paper type', 'All paper types', (bundle) => typesFor.get(bundle.subject.subject_id).map((group) => ({ value: group.key, label: group.name })));
+    const chosen = subjectId !== 'all' && context.query.type && typesFor.get(subjectId).find((group) => group.key === context.query.type);
+    if (chosen) return html`${select}${paperTypeDetail(scope[0], chosen)}`;
+    return html`${select}${subjectId !== 'all'
+      ? paperTypesList(scope[0], typesFor.get(subjectId))
+      : html`<div class="grid grid--2">${scope.map((bundle) => paperTypesList(bundle, typesFor.get(bundle.subject.subject_id)))}</div>`}`;
+  }
+
+  const sittingLine = (sitting) => html`<li class="focus__row">
+      <span class="focus__name">${sitting.title || sitting.paperName}<span class="small muted"> · ${fmtRelative(sitting.timestamp)}</span></span>
+      ${ragBadge(ragFor(sitting.percentage), sitting.percentage, { label: false })}
+      ${sitting.grade ? html`<span class="tag">Grade ${sitting.grade}</span>` : html`<span></span>`}
+    </li>`;
+
+  // Pure Mathematics, Statistics, Mechanics...: every year, level and tier counted together.
+  function paperTypesList(bundle, groups) {
+    const single = subjectId !== 'all';
+    return html`<section class="card ruled tilt-3">
+      <i class="tape tape--c" aria-hidden="true"></i>
+      <div class="card__head">
+        <h2 class="card__title">${single ? 'Each type of paper, across every year' : choiceLabel(bundle, subjectName(bundle.subject))}</h2>
+        ${single ? html`<span class="small muted">From questions you answered and papers you sat</span>` : html`<a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id, view: 'papers' })}">Details</a>`}
+      </div>
+      ${groups.length
+        ? html`<div class="paperrank">
+            ${groups.map((group) => html`<div class="paperrank__row">
+              <span class="paperrank__name"><a href="${href({ subject: bundle.subject.subject_id, view: 'papers', type: group.key })}"><strong>${group.name}</strong></a><span class="small muted">${group.count ? ` · ${plural(group.count, 'question')}` : ''}${group.sittings.length ? ` · ${plural(group.sittings.length, 'full paper')} sat` : ''}</span></span>
+              ${group.percentage != null ? meter(group.percentage, group.rag, `${group.name}: ${fmtPercent(group.percentage)}`) : meter(0, 'none', 'No questions answered')}
+              <span class="paperrank__value">${group.percentage != null ? ragBadge(group.rag, group.percentage, { label: false }) : html`<span class="small muted">—</span>`}</span>
+              ${single && (group.weakest || group.sittings.length)
+                ? html`<div class="paperrank__more small muted">
+                    ${group.weakest ? html`<span>Weakest topic: <strong>${group.weakest.topic.title}</strong> (${fmtPercent(group.weakest.percentage)})</span>` : ''}
+                    ${group.strongest ? html`<span>Strongest: <strong>${group.strongest.topic.title}</strong> (${fmtPercent(group.strongest.percentage)})</span>` : ''}
+                    ${group.sittings.length ? html`<span>Latest full paper: <strong>${fmtPercent(group.sittings[0].percentage)}</strong>${group.sittings[0].grade ? ` (${group.sittings[0].grade})` : ''}</span>` : ''}
+                  </div>`
+                : ''}
+            </div>`)}
+          </div>`
+        : html`<p class="muted small">Answer past paper questions or sit a paper to see how you do on each type.</p>`}
+    </section>`;
+  }
+
+  function paperTypeDetail(bundle, group) {
+    return html`<div class="stack">
+      <section class="card ruled tilt-2 hub-detail">
+        <i class="tape tape--l" aria-hidden="true"></i>
+        <div class="card__head">
+          <h2 class="card__title">${group.name}</h2>
+          <span class="small muted">Papers ${group.codes.join(', ')}</span>
+        </div>
+        <div class="hub-detail__big">${group.percentage != null ? ragBadge(group.rag, group.percentage) : ''}<span class="small muted">${plural(group.count, 'question')} answered · ${group.awarded}/${group.max} marks${group.sittings.length ? ` · ${plural(group.sittings.length, 'full paper')} sat` : ''}</span></div>
+      </section>
+      <div class="grid grid--2">
+        <section class="card ruled tilt-4">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          <div class="card__head"><h2 class="card__title">Topics in ${group.name}</h2><span class="small muted">Weakest first</span></div>
+          ${group.topics.length
+            ? html`<div class="topicrank topicrank--compact">${group.topics.map((item) => html`<div class="topicrank__row">
+                <span class="topicrank__name"><a href="${href({ view: 'topics', topic: item.topic.id, type: null })}">${item.topic.title}</a><span class="small muted"> · ${plural(item.count, 'question')}</span></span>
+                ${meter(item.percentage, item.rag, `${item.topic.title}: ${fmtPercent(item.percentage)}`)}
+                <span class="topicrank__value">${ragBadge(item.rag, item.percentage, { label: false })}</span>
+                <a class="btn btn--sm btn--ghost" href="${links.practice({ subject: bundle.subject.subject_id, topic: item.topic.id, mode: 'individual' })}">Practise</a>
+              </div>`)}</div>`
+            : html`<p class="small muted">No topic data yet.</p>`}
+        </section>
+        <div class="stack">
+          <section class="card ruled tilt-1">
+            <i class="tape tape--r" aria-hidden="true"></i>
+            <div class="card__head"><h2 class="card__title">Full papers sat</h2></div>
+            ${group.sittings.length ? html`<ul class="focus">${group.sittings.map(sittingLine)}</ul>` : html`<p class="small muted">You have not sat a full ${group.name} paper yet.</p>`}
+          </section>
+          <section class="card ruled tilt-3">
+            <i class="tape tape--c" aria-hidden="true"></i>
+            <div class="card__head"><h2 class="card__title">By question marks</h2></div>
+            ${marksMeters(group.byMarks)}
+          </section>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ── by spec point ──
+  function specView(masteryFor) {
+    const select = narrowSelect('section', 'Part of the spec', 'Whole spec', (bundle) => bundle.spec.sections.map((section) => ({ value: section.id, label: section.title })));
+    if (subjectId !== 'all') {
+      const sectionId = scope[0].spec.sections.some((section) => section.id === context.query.section) ? context.query.section : null;
+      return html`${select}${topicsForSubject(scope[0], sectionId)}`;
+    }
+    return html`${select}<div class="grid grid--2">${scope.map((bundle) => weakestPoints(bundle, masteryFor.get(bundle.subject.subject_id)))}</div>`;
+  }
+
+  function weakestPoints(bundle, mastery) {
+    const points = bundle.spec.sections.flatMap((section) => section.topics.flatMap((topic) => topic.points))
+      .map((point) => ({ point, entry: mastery.get(point.id) }))
+      .filter((item) => item.entry)
+      .sort((a, b) => a.entry.percentage - b.entry.percentage)
+      .slice(0, 5);
+    return html`<section class="card ruled tilt-4">
+      <i class="tape tape--l" aria-hidden="true"></i>
+      <div class="card__head">
+        <h2 class="card__title">${choiceLabel(bundle, subjectName(bundle.subject))}</h2>
+        <a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id, view: 'spec' })}">All spec points</a>
+      </div>
+      ${points.length
+        ? html`<p class="label" style="margin-bottom:8px">Lowest scoring spec points</p>
+          <div class="meterlist">
+            ${points.map(({ point, entry }) => html`<span class="meterlist__name"><span class="tree__code">${point.code}</span> ${point.title}</span>${meter(entry.percentage, entry.rag, `${point.title}: ${fmtPercent(entry.percentage)}`)}
+              <span class="meterlist__value">${ragBadge(entry.rag, entry.percentage, { label: false })}</span>`)}
+          </div>`
+        : html`<p class="muted small">No questions answered yet.</p>`}
+    </section>`;
   }
 
   // ───────────────────────────────── papers and tests ─────────────────────────────────
@@ -442,7 +728,7 @@ export async function mount(element, context) {
     return html`<div class="table-wrap">
       <table class="table">
         <thead>
-          <tr><th>Date</th><th>Paper or test</th><th>Type</th><th class="num">Score</th><th>Result</th><th>Time taken</th><th><span class="sr-only">Actions</span></th></tr>
+          <tr><th>Date</th><th>Paper or test</th><th>Type</th><th class="num">Score</th><th>Result</th>${has('papers.time-col') ? html`<th>Time taken</th>` : ''}<th><span class="sr-only">Actions</span></th></tr>
         </thead>
         <tbody>
           ${rows.map((attempt) => {
@@ -459,7 +745,7 @@ export async function mount(element, context) {
               <td><span class="badge ${attempt.paper_type === 'real_past_paper' ? 'badge--official' : ''}">${PAPER_TYPES[attempt.paper_type]?.label || attempt.paper_type}</span></td>
               <td class="num">${attempt.marks_awarded}/${attempt.max_marks}</td>
               <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag">Grade ${attempt.grade}</span>` : ''}</td>
-              <td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>
+              ${has('papers.time-col') ? html`<td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>` : ''}
               <td class="right">
                 ${attempt.session_kind === 'offline_test'
                   ? (exports.has(attempt.paper_id)
@@ -477,22 +763,22 @@ export async function mount(element, context) {
   function papersTab() {
     const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     return html`<div class="stack stack--lg">
-      <section class="card ruled tilt-3">
+      ${has('papers.trend') ? html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Scores over time</h2><span class="small muted">Each point is one paper or test</span></div>
         ${paperAttempts.length ? html`<div data-chart="trend"></div>` : html`<p class="muted small">Sit a paper or a timed test and your scores will be plotted here.</p>`}
-      </section>
+      </section>` : ''}
       <section class="card ruled tilt-2">
           <i class="tape tape--l" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">History</h2><a class="btn btn--sm" href="${links.exportedTests()}">Exported tests</a></div>
-        <div class="chips" role="group" aria-label="Filter by type" style="margin-bottom:14px">
+        ${has('papers.type-filter') ? html`<div class="chips" role="group" aria-label="Filter by type" style="margin-bottom:14px">
           ${HISTORY_TYPES.map((type) => {
             const available = !type.feature || isEnabled(type.feature);
             return html`<button type="button" class="chip" data-history="${type.id}" aria-pressed="${historyType === type.id}" ${available ? '' : 'disabled'}>
               ${type.label}${available ? '' : html` ${soonBadge(type.feature)}`}
             </button>`;
           })}
-        </div>
+        </div>` : ''}
         <div data-history-table>${historyTable()}</div>
         <p class="small muted" style="margin-top:12px">Grades are indicative (${schemes.join(', ')}): real boundaries change with every paper and series.</p>
       </section>
@@ -517,6 +803,16 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── page ─────────────────────────────────
 
+  // Light / Default / Advanced. Saved with the account, so it follows the student around.
+  function modeSwitch() {
+    return html`<div class="hub-mode">
+      <span class="label" id="hub-mode-label">View</span>
+      <div class="seg seg--sm" role="radiogroup" aria-labelledby="hub-mode-label">
+        ${Object.entries(HUB_PRESETS).map(([id, item]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${id === preset.id}" data-hub-mode="${id}" title="${item.blurb}">${item.label}</button>`)}
+      </div>
+    </div>`;
+  }
+
   const hasData = api.exportedTests().length || progress.question_attempts.length > 0 || progress.paper_attempts.length > 0 || (progress.saved_answers || []).length > 0;
   const body = tab === 'flashcards'
     ? flashcardsTab()
@@ -530,7 +826,7 @@ export async function mount(element, context) {
     : tab === 'questions'
       ? questionsTab()
       : tab === 'topics'
-        ? topicsTab()
+        ? breakdownTab()
         : tab === 'papers'
           ? papersTab()
           : overview();
@@ -542,6 +838,7 @@ export async function mount(element, context) {
         title: 'Data Hub',
         sub: 'everything you’ve done, in one place: questions, topics, papers, tests and flashcards',
         crumbs: [{ label: 'Home', href: links.home() }, { label: 'Data Hub', href: links.hub() }, ...(subjectId === 'all' ? [] : [{ label: choiceLabel(bundles.get(subjectId)) }])],
+        actions: modeSwitch(),
       })}
       <div data-study-summary-link hidden></div>
       <nav class="chips subject-pills" aria-label="Subject">
@@ -552,15 +849,17 @@ export async function mount(element, context) {
         )}
       </nav>
       <div class="hub-tabs-row">
-        <nav class="seg hub-tabs" aria-label="Data Hub sections">
-          ${TABS.map((item) => html`<a class="seg__opt ${item.id === tab ? 'is-on' : ''}" href="${href({ tab: item.id })}" aria-current="${item.id === tab ? 'page' : 'false'}">${item.label}</a>`)}
-        </nav>
-        ${tab === 'overview' ? wrongTestButton() : ''}
+        ${TABS.length
+          ? html`<nav class="seg hub-tabs" aria-label="Data Hub sections">
+              ${TABS.map((item) => html`<a class="seg__opt ${item.id === tab ? 'is-on' : ''}" href="${href({ tab: item.id })}" aria-current="${item.id === tab ? 'page' : 'false'}">${item.label}</a>`)}
+            </nav>`
+          : ''}
+        ${tab === 'overview' && has('wrong-test') ? wrongTestButton() : ''}
       </div>
       ${body}`,
   );
   const cloudAccount = api.cloudAccountId();
-  if (cloudAccount) {
+  if (cloudAccount && has('study-summary-link')) {
     privateStudySummary({ accessOnly: true }).then((allowed) => {
       if (allowed !== true || api.cloudAccountId() !== cloudAccount || !element.isConnected) return;
       const slot = $('[data-study-summary-link]', element);
@@ -575,6 +874,18 @@ export async function mount(element, context) {
     void mountFlashcardsTab($('[data-hub-flashcards]', element), { subjectId, subjectNames, preferences: progress.preferences });
   }
 
+  on(element, 'click', '[data-hub-mode]', async (event, button) => {
+    if (button.dataset.hubMode === preset.id) return;
+    await api.setPreference('hubMode', button.dataset.hubMode);
+    context.navigate(links.hub({ subject: subjectId === 'all' ? null : subjectId }).slice(1), { replace: true });
+  });
+  on(element, 'change', '[data-narrow]', (event, select) => {
+    const [subject, value] = select.value ? select.value.split('|') : [subjectId, ''];
+    const next = { [select.dataset.narrow]: value || null };
+    // Each view's dropdown keeps the others' choices only within one subject.
+    const target = subject !== subjectId ? { subject, ...next } : next;
+    context.navigate(href(target).slice(1));
+  });
   on(element, 'click', '[data-qfilter]', (event, button) => {
     questionFilters[button.dataset.qfilter] = button.dataset.value;
     for (const chip of element.querySelectorAll(`[data-qfilter="${button.dataset.qfilter}"]`)) chip.setAttribute('aria-pressed', String(chip === button));
