@@ -137,7 +137,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
 
       const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, official ? PROMPT_VERSION : '1'];
       // Version the new image-based scoring separately so cached typed marks can still be reused.
-      const scoreKey = image ? [...snapshot, 'score-image-v1', image.dataUrl] : [...snapshot, 'score', answer, ''];
+      const scoreKey = image ? [...snapshot, 'score-image-v2', image.dataUrl] : [...snapshot, 'score', answer, ''];
       const effort = scoreReasoningEffort(evidence, Boolean(image));
       if (effort !== 'low') scoreKey.push(effort);
       const extendedBudget = isLongEssay(evidence);

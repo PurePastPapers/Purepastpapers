@@ -2,7 +2,7 @@ import type { Evidence } from './evidence.ts';
 import type { OfficialQuestion } from './official.ts';
 
 export const MODEL = 'gpt-6-luna';
-export const PROMPT_VERSION = '4';
+export const PROMPT_VERSION = '5';
 export const ANSWER_LIMIT = 6000;
 export const HUMANITIES_ANSWER_LIMIT = 12000;
 export const LONG_ESSAY_OUTPUT_TOKENS = 5000;
@@ -223,6 +223,7 @@ const humanitiesInstructions = [
 const handwritingInstructions = [
   'Read the image labelled Student answer image directly, including mathematical notation, line order, diagrams and any crossed-out working.',
   'For each award, cite a short readable excerpt or describe a precise feature visible in the student answer image. For humanities strengths, use a legible student quote whenever possible.',
+  'For graphs, locate the axes and origin before judging a threshold, intercept, or sign. Derive these features from the drawn line. A curved or steep line alone does not establish a threshold away from the origin.',
   'Credit only readable work that the official scheme rewards. Do not guess signs, units, digits or words, and abstain if the image is blank or unclear enough to change the mark.',
 ].join(' ');
 
