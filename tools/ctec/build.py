@@ -68,6 +68,22 @@ NO_BRIEF = {'OCR_CTECBUS_2025_JUNE_U1': 'OCR\'s public insert for this series is
 # The mark scheme prints Q21's level descriptors as full-width rows with no ruled table.
 SCHEME_FALLBACK = {'OCR_CTECSPORT_2024_JUNE_U1': {'21': '21*'}}
 
+# Reviewed answer dependencies, not merely parts that share a printed introduction.
+ANSWER_PREREQUISITES = {
+    'OCR_CTECSPORT_2021_JANUARY_U1': {'20(b)': '20(a)'},
+    'OCR_CTECSPORT_2022_JANUARY_U1': {'20(b)': '20(a)'},
+    'OCR_CTECSPORT_2024_JUNE_U3': {'1(d)(ii)': '1(d)(i)'},
+}
+
+# Q20(a) prints a figure between its two extracted text blocks.
+RESTORE_BETWEEN_SOURCE_REGIONS = {('OCR_CTECSPORT_2022_JANUARY_U1', '20(a)')}
+
+# A list printed in the preceding prompt is context, not a pupil's earlier answer.
+CONTEXT_BRIDGES = {
+    ('OCR_CTECSPORT_2023_JUNE_U1', '12(b)'):
+        '<p>Other than articular cartilage, ligaments and the synovial membrane.</p>',
+}
+
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -387,6 +403,16 @@ def build_paper(paper, research, spec):
         if not primary or any(t not in leaves for t in primary + crossover):
             raise ValueError(f'{label}: invalid tags')
         name = slug(label)
+        prerequisite = ANSWER_PREREQUISITES.get(pid, {}).get(label)
+        if prerequisite is not None and (prerequisite not in labels[:labels.index(label)] or prerequisite in excluded):
+            raise ValueError(f'{label}: prerequisite is not an earlier available part')
+        if (pid, label) in RESTORE_BETWEEN_SOURCE_REGIONS and len(u['regions']) > 1:
+            first, last = u['regions'][0], u['regions'][-1]
+            if first['page'] != last['page']:
+                raise ValueError(f'{label}: intervening figure is no longer on the same page')
+            u['regions'] = [{'page': first['page'], 'bbox': [
+                first['bbox'][0], first['bbox'][1], last['bbox'][2], last['bbox'][3],
+            ]}]
         image, scheme_image = root / f'{name}.webp', root / f'{name}_scheme.webp'
         qr.render(u['regions'], image)
         sr.render(schemes[label]['regions'], scheme_image)
@@ -411,6 +437,8 @@ def build_paper(paper, research, spec):
             ctx_out['intros'] = intros
         if figures:
             ctx_out['figures'] = figures
+        if (pid, label) in CONTEXT_BRIDGES:
+            ctx_out['shared_stem_html'] = CONTEXT_BRIDGES[pid, label]
         scope = schemes[label]['scope']
         record = {
             'question_id': f'{pid}_{name}' + ('' if '(' in label else '_W'), 'parent_question_id': f'{pid}_Q{int(q):02}',
@@ -428,13 +456,18 @@ def build_paper(paper, research, spec):
                         'mark_scheme_image_url': rel(scheme_image)},
             'scheme_scope': 'part' if scope == 'unit' else 'parent_part',
             'scheme_question_number': label, 'context': ctx_out,
+            **({'depends_on_question_ids': [f'{pid}_{slug(prerequisite)}']} if prerequisite else {}),
             'provenance': {
                 'review_status': 'model_reviewed', 'reviewer_type': 'model',
                 'question_source_sha256': cand['source_sha256'], 'scheme_source_sha256': ms_sha,
                 'source_regions': u['regions'], 'scheme_regions': schemes[label]['regions'],
                 'original_parts': [label], 'original_tariff_indices': list(range(1 + len(u.get('joint_tariffs') or []))) if u.get('joint_tariffs') else [0],
                 'difficulty_basis': rv['difficulty_basis'], 'tag_confidence': rv.get('confidence', 'ok'),
-                'context_basis': 'printed introductions, passages and case-study material attached as unscored context' if ctx_out else 'independent',
+                'context_basis': (
+                    'requires the response to the earlier printed part' if prerequisite else
+                    'printed introductions, passages and case-study material attached as unscored context' if ctx_out else
+                    'independent'
+                ),
                 'content_year_basis': 'Cambridge Technicals units are not split by school year; recorded as Year 12',
                 'extraction_version': cand['extraction_version'],
                 **({'joint_tariffs': u['joint_tariffs']} if u.get('joint_tariffs') else {}),

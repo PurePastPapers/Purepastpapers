@@ -4,9 +4,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { LEGACY_SPEC_IDS } from '../js/config/spec-id-migrations.js';
 import { isCompletePaper } from '../js/engine/analytics.js';
-import { linkGroups } from '../js/engine/linked-parts.js';
+import { expandLinkedIds, linkGroups, runnerItems } from '../js/engine/linked-parts.js';
+import { filterQuestionCards } from '../js/engine/filter-engine.js';
+import { createSpecIndex } from '../js/engine/spec-index.js';
 import { paperSessionQuestionIds } from '../js/engine/paper-choice.js';
-import { testPool } from '../js/engine/practice-modes.js';
+import { testEntries, testPool } from '../js/engine/practice-modes.js';
 
 const bytes = path => readFileSync(new URL(`../${path}`, import.meta.url));
 const json = path => JSON.parse(bytes(path));
@@ -117,4 +119,69 @@ test('local source crops stay out of git', () => {
   assert.match(ignore, /^assets\/ctecbus\/$/m);
   assert.match(ignore, /^assets\/ctecsport\/$/m);
   assert(existsSync(new URL('../tools/ctec/build.py', import.meta.url)));
+});
+
+
+test('Sport: genuine answer prerequisites stay together in Practice, Build a Test and paper sitting', () => {
+  const expected = new Map([
+    ['OCR_CTECSPORT_2021_JANUARY_U1_Q20_b', 'OCR_CTECSPORT_2021_JANUARY_U1_Q20_a'],
+    ['OCR_CTECSPORT_2022_JANUARY_U1_Q20_b', 'OCR_CTECSPORT_2022_JANUARY_U1_Q20_a'],
+    ['OCR_CTECSPORT_2024_JUNE_U3_Q01_d_ii', 'OCR_CTECSPORT_2024_JUNE_U3_Q01_d_i'],
+  ]);
+  const sport = index.filter(entry => entry.subject_id === 'OCR_L3_SPORT_CTEC')
+    .map(entry => json(`data/packs/${entry.file}`));
+  const parts = sport.flatMap(pack => pack.questions);
+  assert.deepEqual(new Map(parts.filter(part => part.depends_on_question_ids?.length)
+    .map(part => [part.question_id, part.depends_on_question_ids])), new Map([...expected]
+    .map(([following, earlier]) => [following, [earlier]])));
+  const papersById = new Map(sport.flatMap(pack => pack.papers).map(paper => [paper.paper_id, paper]));
+  const questionsById = new Map(parts.map(part => [part.question_id, part]));
+  const specIndex = createSpecIndex();
+  specIndex.add(json('data/specs/OCR_L3_SPORT_CTEC.json'));
+  linkGroups(questionsById, papersById);
+  const pool = testPool([...questionsById.values()], papersById);
+  for (const [following, earlier] of expected) {
+    const prerequisite = questionsById.get(earlier);
+    const dependent = questionsById.get(following);
+    const ids = [earlier, following];
+    const marks = prerequisite.marks + dependent.marks;
+    assert.deepEqual(expandLinkedIds([following, earlier], questionsById), ids);
+    const picked = filterQuestionCards([dependent], {learnedOnly: false}, {
+      specIndex, papersById,
+    }, questionsById);
+    assert.deepEqual(picked.matches.map(entry => entry.part_ids), [ids]);
+    assert.equal(picked.matches[0].marks, marks);
+    const test = testEntries([dependent], pool, questionsById);
+    assert.deepEqual(test.map(entry => entry.part_ids), [ids]);
+    assert.equal(test[0].marks, marks);
+    assert.deepEqual(testEntries([dependent], pool.filter(part => part.question_id !== earlier), questionsById), []);
+    const paper = papersById.get(dependent.paper_id);
+    const timed = paperSessionQuestionIds(paper, paper.question_ids, questionsById);
+    assert.deepEqual(timed, paper.question_ids);
+    assert.deepEqual(runnerItems(timed.map(id => questionsById.get(id)))
+      .find(item => item.questions.some(part => part.question_id === following)).questions
+      .map(part => part.question_id), ids);
+  }
+});
+
+test('Sport: printed context does not force pupils to answer an unrelated preceding question', () => {
+  const practice = json('data/packs/ctecsport/OCR_CTECSPORT_2023_JUNE_U1.json').questions;
+  const earlier = practice.find(part => part.scheme_question_number === '12(a)');
+  const following = practice.find(part => part.scheme_question_number === '12(b)');
+  const questionsById = new Map(practice.map(part => [part.question_id, part]));
+  linkGroups(questionsById);
+  assert.deepEqual(expandLinkedIds([following.question_id], questionsById), [following.question_id]);
+  for (const given of ['articular cartilage', 'ligaments', 'synovial membrane']) {
+    assert(following.context.shared_stem_html.toLowerCase().includes(given));
+    assert(earlier.preview_text.toLowerCase().includes(given));
+  }
+});
+
+test('Sport: January 2022 Q20(a) includes the full printed energy continuum', () => {
+  const id = 'OCR_CTECSPORT_2022_JANUARY_U1';
+  const part = json(`data/packs/ctecsport/${id}.json`).questions.find(question => question.scheme_question_number === '20(a)');
+  assert.equal(part.provenance.source_regions.length, 1);
+  const [source] = part.provenance.source_regions;
+  assert.equal(source.page, 11);
+  assert(source.bbox[1] < 0.32 && source.bbox[3] > 0.53, 'includes the diagram between the text blocks');
 });
