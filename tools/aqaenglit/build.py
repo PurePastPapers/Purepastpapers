@@ -11,6 +11,7 @@ import itertools
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/physics'))
 from render import SourceRenderer
 sys.path.insert(0, str(ROOT / 'tools/boards'))
-from common.packs import write_pack
+from common.packs import write_json, write_pack
 
 COMPONENTS = {
     '7712': {'1': ('Love through the ages', 180, '3.1'),
@@ -52,15 +53,14 @@ NEW_TEXTS = {
 }
 SUBJECT_TYPE = 'Humanities (Essay)'
 BASE = 'https://www.aqa.org.uk/subjects/english/a-level/english-'
-TARIFF = re.compile(r'^\[\s*25\s+marks?\s*\]$', re.I)
-OMISSION = re.compile(r'not reproduced|cannot be reproduced|(?:has been|have been) removed|copyright restrictions', re.I)
+TARIFF = re.compile(r'\[\s*25\s+marks?\s*\]$', re.I)
+OMISSION = re.compile(r'not reproduced|cannot be reproduced|(?:has been|have been) removed|not available to download|copyright restrictions', re.I)
 REPORT_HEAD = re.compile(r'^Questions?\s+0?(\d+)(?:\s*(?:,|and|/|&|–|-)\s*0?(\d+))?[.:]?$', re.I)
 REPORT_PROSE = re.compile(r'^Question\s+0?(\d+)\s+(?:asked|was|on|about|focused|invited|required|proved|had|attracted|elicited|again|is|considered|explored|encouraged)\b', re.I)
 
 
 def write(path, document):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
+    write_json(path, document)
 
 
 def digest(raw):
@@ -121,11 +121,13 @@ def qp_questions(document):
     for p, rows in enumerate(pages[1:], 2):
         starts = [(i, number) for i, row in enumerate(rows) if (number := question_marker(row)) is not None]
         for (i, number), (stop, _) in itertools.pairwise([*starts, (len(rows), None)]):
-            lower = next((j for j in range(i, stop) if TARIFF.fullmatch(rows[j][3])), None)
+            lower = next((j for j in range(i, stop) if TARIFF.search(rows[j][3])), None)
             if lower is None or number in questions:
                 raise ValueError(f'Question {number}: missing tariff or duplicate question on page {p}')
             text_rows = rows[i:lower + 1]
-            prompt = ' '.join(text_rows[0][3].split(' ', 2)[2:] + [row[3] for row in text_rows[1:-1]])
+            after_number = TARIFF.sub('', text_rows[0][3]).split(' ', 2)[2:]
+            last_text = TARIFF.sub('', text_rows[-1][3]).strip() if lower > i else ''
+            prompt = ' '.join(after_number + [row[3] for row in text_rows[1:-1]] + ([last_text] if last_text else []))
             prompt_top = rows[i][0]
             if not prompt and i > 0 and rows[i][0] - rows[i - 1][0] <= 6 and rows[i - 1][1] >= 90:
                 prompt = rows[i - 1][3]
@@ -141,13 +143,17 @@ def qp_questions(document):
 
 def scheme_questions(document):
     starts = {}
-    grid_pages = []
+    grid_starts = []
+    grid_ends = []
     for page_no, page in enumerate(document, 1):
         rows = source_rows(page)
         text = page.get_text()
-        if re.search(r'^Band [1-5]\s*$', text, re.M) and re.search(r'\b(?:AO[1-5]|AO)\b', text):
-            if 'Largely irrelevant/' in text or 'Typical features' in text or 'Mark' in text or 'AO5' in text:
-                grid_pages.append(page_no)
+        # The full grid uses an AO column. The early examiner guidance also
+        # contains a short Band 1–5 glossary but no 'Typical features' table.
+        if re.search(r'Band\s+5\b', text, re.I) and re.search(r'Typical features|How to arrive at mark', text, re.I):
+            grid_starts.append(page_no)
+        if re.search(r'^Band\s+1\s*$', text, re.I | re.M) and 'largely irrelevant' in text.casefold():
+            grid_ends.append(page_no)
         headers = []
         for row in rows:
             named = re.fullmatch(r'Questions?\s+(\d+(?:\s*(?:,?\s+and\s+|,\s*)\d+)*)', row[3], re.I)
@@ -162,16 +168,17 @@ def scheme_questions(document):
         for index, (numbers, y) in enumerate(headers):
             next_y = headers[index + 1][1] if index + 1 < len(headers) else page.rect.height
             evidence = [row[3] for row in rows if y < row[0] < next_y]
-            if not any(TARIFF.fullmatch(text) for text in evidence) and not (
+            if not any(TARIFF.search(text) for text in evidence) and not (
                     len(numbers) > 1 and 'Possible content:' in evidence):
                 continue
             starts.setdefault(tuple(numbers), []).append((page_no, y))
-    if not starts or not grid_pages:
-        raise ValueError(f'Could not identify the assessment grid and question boundaries ({starts}, {grid_pages})')
+    if not starts:
+        raise ValueError('Could not identify the indicative question boundaries')
     first = min(page for locations in starts.values() for page, _ in locations)
-    grids = [page for page in grid_pages if page < first]
-    if not grids:
-        raise ValueError('Could not identify the assessment grid before the indicative content')
+    grid_start = next((page for page in grid_starts if page < first), None)
+    grid_end = max((page for page in grid_ends if grid_start and grid_start <= page < first), default=None)
+    if not grid_start or not grid_end:
+        raise ValueError(f'Could not identify the complete assessment grid before page {first} ({grid_starts}, {grid_ends})')
     # Each question must have an explicit anchor. If a second question starts on
     # the same page the end stays there and the PDF is labelled with both limits.
     output = {}
@@ -183,7 +190,7 @@ def scheme_questions(document):
         for number, (page, y) in zip(numbers, locations if len(locations) > 1 else locations * len(numbers)):
             following, following_y = bounds[page, y]
             end = following if page == following else following - 1
-            output[number] = {'grid': grids[0], 'grid_end': grids[-1], 'start': page,
+            output[number] = {'grid': grid_start, 'grid_end': grid_end, 'start': page,
                               'end': end, 'y': round(y, 1), 'shared_numbers': list(numbers),
                               'next_y': round(following_y, 1) if end == following else None}
     return output
@@ -229,18 +236,25 @@ def grade_rows(folder):
     for pdf in sorted(folder.glob('*.pdf')):
         year, series = pdf.stem.split('-')
         url = pdf.with_suffix('.url').read_text().strip()
-        with fitz.open(pdf) as document:
-            for page in document:
-                for line in page.get_text(sort=True).splitlines():
-                    match = re.search(r'\b(771[27]/[12][AB]?)\b.*?\b75((?:\s+\d+){6})\s*$', line)
-                    if not match:
-                        continue
-                    key = (int(year), {'JUN': 'June', 'NOV': 'November'}[series], match[1])
-                    marks = list(map(int, match[2].split()))
-                    if not 0 < marks[-1] < marks[0] < 75 or key in records:
-                        raise ValueError(f'Invalid or duplicate notional component raw boundary: {key}')
-                    records[key] = {'marks': marks, 'page': page.number + 1, 'url': url}
+        rendered = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], check=True, capture_output=True, text=True).stdout
+        for page_number, page in enumerate(rendered.split('\f'), 1):
+            for line in page.splitlines():
+                match = re.search(r'\b(771[27]/[12][AB]?)\b.*?\b75((?:\s+\d+){6})\s*$', line)
+                if not match:
+                    continue
+                key = (int(year), {'JUN': 'June', 'NOV': 'November'}[series], match[1])
+                marks = list(map(int, match[2].split()))
+                if not 0 < marks[-1] < marks[0] < 75 or key in records:
+                    raise ValueError(f'Invalid or duplicate notional component raw boundary: {key}')
+                records[key] = {'marks': marks, 'page': page_number, 'url': url}
     return records
+
+
+def apply_boundary(paper, boundaries):
+    if bound := boundaries.get((paper['year'], paper['series'], paper['paper_code'])):
+        paper['grade_boundaries'] = [{'grade': grade, 'min_percentage': (mark * 100_000_000 // 75) / 1_000_000}
+                                    for grade, mark in zip(('A*', 'A', 'B', 'C', 'D', 'E'), bound['marks'])]
+        paper['grade_boundary_source'] = bound['url'] + f'#page={bound["page"]}'
 
 
 def load_verified(source, record):
@@ -253,9 +267,10 @@ def load_verified(source, record):
         raw = path.read_bytes()
         if not raw.startswith(b'%PDF-') or hashlib.sha1(raw).hexdigest() != record['publisher_sha1']:
             raise ValueError(f'Publisher checksum mismatch: {filename}')
-        return path, {key: record[key] for key in ('file_name', 'publisher_sha1', 'url', 'title', 'kind')} | {
-            'sha256': digest(raw), 'bytes': len(raw),
-            'source_host': record.get('source_host', 'publisher')}
+        host = record.get('source_host', 'publisher')
+        digest_field = 'archive_sha1' if host == 'public_archive' else 'publisher_sha1'
+        return path, {key: record[key] for key in ('file_name', 'url', 'title', 'kind')} | {
+            digest_field: record['publisher_sha1'], 'sha256': digest(raw), 'bytes': len(raw), 'source_host': host}
     raise ValueError(f'Public source download unavailable: {filename}')
 
 
@@ -463,10 +478,7 @@ def build_paper(code, key, sources, catalogue, output, inspect=False, bounds=Non
         # Every unavailable stimulus in the published layouts is compulsory or
         # repeated across every option. Keep the unaffected questions in Practice.
         paper['resources_only'] = True
-    if bound := (bounds or {}).get((year, series, paper['paper_code'])):
-        paper['grade_boundaries'] = [{'grade': grade, 'min_percentage': (mark * 100_000_000 // 75) / 1_000_000}
-                                    for grade, mark in zip(('A*', 'A', 'B', 'C', 'D', 'E'), bound['marks'])]
-        paper['grade_boundary_source'] = bound['url'] + f'#page={bound["page"]}'
+    apply_boundary(paper, bounds or {})
     if not inspect:
         qr, sr = SourceRenderer(files['question_paper']), SourceRenderer(files['mark_scheme'])
         grid = min(scope['grid'] for scope in scopes.values())
@@ -494,7 +506,7 @@ def build_paper(code, key, sources, catalogue, output, inspect=False, bounds=Non
             })
             report_index = {'file': report_path, 'sections': len(sections), 'source_url': paper['examiner_report_url']}
             if docs['examiner_report']['source_host'] == 'public_archive':
-                report_index.update(source_host='public_archive', publisher_summary_url=BASE + code + '/assessment-resources')
+                report_index.update(source_host='public_archive')
     else:
         path = f'aqaenglit/{pid}.json'
     return {'paper_id': pid, 'component': component, 'year': year, 'series': series, 'documents': docs,
@@ -558,7 +570,7 @@ def make_subject(code):
             'official_url': BASE + code + '/assessment-resources',
             'spec_notes': '; '.join(f'Paper {c}: {name}' for c, (name, _, _) in COMPONENTS[code].items()),
             'subject_category': SUBJECT_TYPE, 'category_group': 'humanities', 'practice_modes': ['picker', 'timed_test'],
-            'grade_scheme': 'alevel', 'has_written_exam': True, 'has_catalogue': True, 'extra_hard': False}
+            'grade_scheme': 'alevel', 'grade_policy': 'raw_marks_only', 'has_written_exam': True, 'has_catalogue': True, 'extra_hard': False}
 
 
 def run(args):

@@ -27,6 +27,12 @@ def addresses(code, component, year, kind):
     root = HOST + f'AQA-{route}/Paper-{component}/'
     names = [f'{kind}/{title}', f'{title} - Paper {component} AQA ({route}) English Literature A-level',
              title]
+    season = 'jun' if year <= 2019 else 'nov'
+    codes = '7711-7712' if code == '7712' else '7716-7717'
+    secondary = f'https://pastpapers.co/aqa/a-level/english-literature-{route.lower()}-{codes}/'
+    kinds = {'QP': ('qp',), 'MS': ('w-ms', 'ms'), 'ER': ('wre',), 'IN': ('ins',)}[kind]
+    for document in kinds:
+        yield secondary + f'aqa-{code}{component.lower()}-{document}-{season}{year % 100}.pdf'
     for name in names:
         for suffix in ('.pdf', '.PDF'):
             yield root + quote(name, safe='/') + suffix
@@ -40,7 +46,8 @@ def validate(raw, code, component, year, kind):
         if not re.search(rf'{code}\s*/\s*{component}\b', first, re.I) and not (
                 re.search(rf'\b{code}\b', first) and re.search(rf'PAPER\s+{component}\b', first, re.I)):
             return False
-        if str(year) not in first and str(year)[2:] not in first:
+        month = r'jun(?:e)?' if year <= 2019 else r'nov(?:ember)?|autumn'
+        if not re.search(rf'(?:{month})\s*(?:20)?{year % 100}(?!\d)', first, re.I):
             return False
         if kind in {'MS', 'ER'}:
             return bool(re.search('mark scheme' if kind == 'MS' else 'report on the exam|examiner.?s report', first, re.I))
@@ -59,7 +66,7 @@ def run_one(item):
         raw, url = path.read_bytes(), sidecar.read_text().strip()
     else:
         for url in addresses(code, component, year, kind):
-            response = subprocess.run(['curl', '-fsSL', '--max-time', '10', url], capture_output=True)
+            response = subprocess.run(['curl', '-fsSL', '--max-time', '18', url], capture_output=True)
             raw = response.stdout
             if response.returncode == 0 and validate(raw, code, component, year, kind):
                 path.write_bytes(raw)
@@ -84,7 +91,7 @@ def main():
                    for component in components for year in (2017, 2018, 2019, 2020, 2021)
                    for kind in (('QP', 'MS', 'ER', 'IN') if code == '7712' and component.startswith('2')
                                 else ('QP', 'MS', 'ER')) if year <= 2019 or kind == 'ER']
-        with ThreadPoolExecutor(max_workers=14) as pool:
+        with ThreadPoolExecutor(max_workers=7) as pool:
             records = list(pool.map(run_one, include))
         verified = [r for r in records if 'publisher_sha1' in r]
         write(source / 'archive-manifest.json', {'records': verified, 'unverified': [r for r in records if r not in verified]})
