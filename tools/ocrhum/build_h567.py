@@ -17,6 +17,50 @@ CODE = "H567"
 HERE = Path(__file__).parent
 TOPICS = read_json(HERE / "h567-topics.json")
 REVIEWS = read_json(HERE / "h567-context.json")
+REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
+FOLLOW_ON_SCOPE = read_json(HERE / "h567-follow-on-papers.json")
+SPECIMEN_SCOPE = read_json(HERE / "h567-specimen-papers.json")
+REVIEWED_POINTS = {
+    "OCR_H567_2021_NOVEMBER_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("7", "1.4"), ("9", "1.3"), ("10", "1.3"), ("18", "1.3"),
+            ("21(a)", "1.2"), ("27(a)", "1.3"),
+        )
+    },
+    "OCR_H567_2022_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.3"), ("3", "1.3"), ("4", "1.4"), ("13", "1.2"),
+            ("14", "1.3"), ("15", "1.3"), ("16", "1.2"), ("18", "1.3"),
+            ("22", "1.2"), ("23(b)", "1.2"), ("25", "1.3"),
+            ("33(a)", "1.4"), ("33(b)", "1.4"),
+        )
+    },
+    "OCR_H567_2023_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.3"), ("3", "1.3"), ("7", "1.3"), ("8", "1.1"),
+            ("11", "1.2"), ("15", "1.3"), ("16", "1.3"), ("22", "1.2"),
+            ("23(a)", "1.2"), ("23(b)", "1.2"), ("24(b)", "1.2"),
+            ("26(b)", "1.3"), ("28(b)", "1.3"),
+        )
+    },
+    "OCR_H567_2024_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.1"), ("3", "1.3"), ("9", "1.2"), ("10", "1.2"),
+            ("15", "1.4"), ("17", "1.2"), ("20", "1.2"), ("21(b)", "1.2"),
+            ("32(a)", "1.2"), ("33(a)", "1.4"), ("33(b)", "1.4"),
+        )
+    },
+    "OCR_H567_2024_JUNE_03": {
+        "3(a)": [("MENTAL", "ALTERNATIVES")],
+        "4": [("MENTAL", "MODEL"), ("MENTAL", "ALTERNATIVES")],
+    },
+    "OCR_H567_2025_JUNE_01": {
+        "1": [("RESEARCH", "1.1")],
+        "3": [("RESEARCH", "1.3")],
+        "10": [("RESEARCH", "1.3")],
+        "21": [("RESEARCH", "1.2")],
+    },
+}
 RESEARCH = (
     ("1.4", r"section of the write.up|report writing|practical report|Harvard|referencing|references section|published research reference|purpose of the abstract"),
     ("1.5", r"your own practical|practical activity you|when you carried out|you conducted|one of your practical"),
@@ -97,7 +141,7 @@ def context_keys(unit, review):
     return list(dict.fromkeys([*values, *[key for key, labels in review.get("gaps", {}).items() if unit["label"] in labels]]))
 
 
-def make_pack(source, audit, review_packet, paper, cache, points, output):
+def make_pack(source, audit, review_packet, paper, cache, points, output, reviewed=False):
     pid, component = source["paper_id"], source["component"]
     layout = review_packet["layout"]
     scheme = review_packet["scheme_candidates"]
@@ -105,6 +149,13 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
     blocked = {record["label"] for record in audit["units_with_unavailable_stimulus"]}
     units = [u for u in layout["units"] if u["label"] not in blocked]
     choose = choice_count(CODE, component)
+    if reviewed:
+        paper_units = REVIEW_SCOPE | FOLLOW_ON_SCOPE | SPECIMEN_SCOPE
+        report = review_packet["report"]
+        expected_report = bool(source["documents"].get("examiner_report", {}).get("sha256"))
+        if (len(units) != paper_units[pid] or bool(report) != expected_report
+                or (report and report["review_status"] != "model_reviewed")):
+            raise ValueError(f"{pid}: review manifest differs from the verified paper and report")
     ids = {u["label"]: f'{pid}_{asset_name(u["label"])}_U01' for u in units}
     option_by_id = {u["label"]: u["option"] for u in units}
     if not set(ids) <= scheme.keys():
@@ -184,8 +235,11 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
                 raise ValueError(f"{pid} {label}: incompatible answer dependency")
             if deps:
                 ctx["shared_stem_html"] = f'<p>Use your answer to Question {", ".join(deps)}.</p>'
+            if note := review.get("notes", {}).get(label):
+                ctx["shared_stem_html"] = ctx.get("shared_stem_html", "") + f"<p>{note}</p>"
             stem_text = " ".join(layout["stems"][key]["text"] for key in unit["stems"])
-            primary = [points[key] for key in point_keys(unit, component, stem_text, option_topics, last_topic)]
+            inferred = point_keys(unit, component, stem_text, option_topics, last_topic)
+            primary = [points[key] for key in REVIEWED_POINTS.get(pid, {}).get(label, inferred)]
             scope = scheme[label]
             if not scope["regions"]:
                 raise ValueError(f"{pid} {label}: empty scheme region")
@@ -208,7 +262,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
                     "mark_scheme_image_url": image(f"{name}_scheme", "mark_scheme", scope["regions"]),
                 },
                 "provenance": {
-                    "review_status": "needs_review", "reviewer_type": "model",
+                    "review_status": "model_reviewed" if reviewed else "needs_review",
+                    "reviewer_type": "model",
                     "qualification_code": CODE, "specification_version": "1.5 (April 2026)",
                     "question_source_url": documents["question_paper"]["url"],
                     "question_source_sha256": documents["question_paper"]["sha256"],
@@ -221,6 +276,13 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
                     "printed_mark": unit["tariff"],
                 },
             }
+            if label in review.get("erratum", []):
+                record["content"]["question_html"] = (
+                    "<p>Official OCR correction. Read ‘issues’ in place of ‘themes’ in this question.</p>")
+            if pid == "OCR_H567_SAMPLE_01" and label == "28(b)":
+                record["scheme_source_note"] = (
+                    "The official scheme repeats ‘monkey’ for the second condition. "
+                    "The question paper specifies ‘teapot’ for both conditions. The published answer is 5:6.")
             if label != number:
                 record["parent_question_id"] = f"{pid}_{asset_name(number)}"
                 record["part_label"] = label.removeprefix(number)
@@ -234,6 +296,8 @@ def make_pack(source, audit, review_packet, paper, cache, points, output):
             rows.append(record)
     runtime = {**paper, "resources_only": False, "coverage_status": "partial" if blocked else "complete",
                "question_ids": [u["question_id"] for u in rows]}
+    if pid.startswith("OCR_H567_2021_NOVEMBER_"):
+        runtime["duration_note"] = "OCR dates the original papers October 2021 in this autumn examination series."
     if blocked:
         runtime["available_marks"] = sum(u["marks"] for u in rows)
         runtime["practice_coverage_note"] = "The publisher's public PDF removes the Section C source. Section C is unavailable for scored practice."
@@ -252,6 +316,10 @@ def main():
     parser.add_argument("reviews", type=Path)
     parser.add_argument("--output", type=Path, required=True,
                         help="Use a private staging directory for unreviewed packs.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--reviewed", action="store_true", help="Build the reviewed PR #204 fragment.")
+    selection.add_argument("--follow-on", action="store_true", help="Build the subsequent reviewed Practice fragment.")
+    selection.add_argument("--specimens", action="store_true", help="Build the separate reviewed specimen fragment.")
     args = parser.parse_args()
     if args.output.resolve() == ROOT:
         parser.error("H567 source-review candidates must be built outside the release checkout")
@@ -261,11 +329,21 @@ def main():
     catalogue = {row["paper_id"]: row for row in read_json(directory / "archive-fragment.json")}
     cfg = read_json(CONFIG)[CODE]
     spec, points = build_spec(cfg, register["specification"])
+    scope = None
+    if args.reviewed:
+        scope = REVIEW_SCOPE
+    elif args.follow_on:
+        scope = FOLLOW_ON_SCOPE
+    elif args.specimens:
+        scope = SPECIMEN_SCOPE
     index, unit_count, report_entries = [], 0, {}
     for source in register["papers"]:
         pid = source["paper_id"]
+        if scope is not None and pid not in scope:
+            continue
         packet = read_json(args.reviews / f"{pid}.json")
-        entry, count = make_pack(source, audit[pid], packet, catalogue[pid], args.cache, points, args.output)
+        entry, count = make_pack(source, audit[pid], packet, catalogue[pid], args.cache, points,
+                                 args.output, reviewed=scope is not None)
         index.append(entry)
         unit_count += count
         if report := packet["report"]:
@@ -285,9 +363,22 @@ def main():
             report_entries[pid] = {"file": file, "sections": len(sections), "source_url": report["source_url"]}
         print(f"{pid}: {count} scored candidates", flush=True)
     write_json(args.output / "data/specs" / f'{cfg["id"]}.json', spec)
-    write_json(args.output / "h567-candidate-index.json", {"packs": index, "units": unit_count,
-                                                          "requires_source_review": True})
-    write_json(args.output / "data/imports" / SLUG / "report-index-fragment.json", {"papers": report_entries})
+    fragment_dir = args.output / "data/imports" / SLUG
+    if scope is not None:
+        name = {
+            "reviewed": "reviewed-practice-fragment.json",
+            "follow_on": "reviewed-practice-follow-on-fragment.json",
+            "specimens": "reviewed-practice-specimen-fragment.json",
+        }[next(flag for flag in ("reviewed", "follow_on", "specimens") if getattr(args, flag))]
+        write_json(fragment_dir / name, {
+            "subject_id": cfg["id"], "practice_modes": ["picker", "timed_test"],
+            "packs": index, "reports": report_entries,
+            "paper_units": scope, "units": unit_count,
+        })
+    else:
+        write_json(args.output / "h567-candidate-index.json", {"packs": index, "units": unit_count,
+                                                              "requires_source_review": True})
+        write_json(fragment_dir / "report-index-fragment.json", {"papers": report_entries})
 
 
 if __name__ == "__main__":
