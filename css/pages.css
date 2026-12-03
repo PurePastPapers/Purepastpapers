@@ -344,6 +344,133 @@
   max-width: 100%;
   margin: 18px 0 30px;
 }
+/* Light / Default / Advanced switch in the page head. */
+.hub-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-mode .seg__opt {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 13.5px;
+}
+/* Rows in the Breakdown views and the Light/Default "Your topics" card. */
+.hub-views {
+  align-items: center;
+}
+.hub-views .label {
+  margin-right: 4px;
+}
+.hub-narrow {
+  max-width: 380px;
+}
+.hub-detail__big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.hub-detail__big .rag {
+  font-size: 17px;
+  padding: 4px 12px;
+}
+.topicrank--compact {
+  grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 1fr) auto auto;
+}
+.hub-view + .hub-view {
+  margin-top: 18px;
+}
+.hub-view__title {
+  font-family: var(--font-display, inherit);
+  font-size: 22px;
+  margin: 6px 0 0;
+}
+.focus {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.focus__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+.focus__name {
+  font-weight: 550;
+  min-width: 0;
+}
+.topicrank,
+.paperrank {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.3fr) minmax(80px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px 14px;
+}
+.paperrank {
+  grid-template-columns: minmax(140px, 1fr) minmax(80px, 1.2fr) auto;
+}
+.topicrank__row,
+.paperrank__row {
+  display: contents;
+}
+.topicrank__name,
+.paperrank__name {
+  font-weight: 550;
+  min-width: 0;
+}
+.topicrank__value,
+.paperrank__value {
+  text-align: right;
+  white-space: nowrap;
+}
+.paperrank__more {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: -4px 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.hub-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.linklike {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--link, var(--accent));
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 620px) {
+  .hub-mode {
+    width: 100%;
+  }
+  .topicrank {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .paperrank {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .topicrank__name,
+  .paperrank__name {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+  .topicrank .meter,
+  .paperrank .meter {
+    grid-column: 1;
+  }
+}
 /* The tabs share a row with "Test me on what I got wrong", which sits in the space on the right. */
 .hub-tabs-row {
   display: flex;
