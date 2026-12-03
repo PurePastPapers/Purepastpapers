@@ -77,9 +77,17 @@ test('OCR MEI publishes linked context, distinct examiner comments and the selec
   assert.match(await card.locator('[data-group-total]').textContent(), /2 \/ 6/);
 
   const builder = await browser.newPage();
-  await builder.goto(`${base}/#/practice?subject=${subject}&mode=timed_test&topic=${topic}`);
+  await builder.goto(`${base}/#/practice?subject=${subject}&mode=timed_test`);
   await builder.getByText('Paper filters', { exact: true }).click();
   await builder.locator('[data-filter="paper"]').selectOption(paper);
+  await builder.locator('[data-tree-bulk="none"]').click();
+  await builder.locator('[data-tree-search]').fill('Ps2');
+  await builder.locator(`[data-point="${topic}"]`).check();
+  await builder.locator('[data-topic-coverage="strict"]').check();
+  await builder.locator('[data-minutes="15"]').click();
+  const preview = builder.locator('[data-test-preview]').filter({ hasText: /2 linked parts.*6 marks/s });
+  await preview.locator('summary').click();
+  await preview.locator(`[data-question-context="${a}"]`).waitFor();
   await builder.locator('[data-start-test]').click();
   await builder.locator(input(b)).fill('My Build a Test answer');
   const builderSession = new URL(builder.url()).hash;
