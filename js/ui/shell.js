@@ -1,4 +1,4 @@
-// The app frame: a top bar (the main sections, the answered count and an account menu
+// The app frame: a top bar (the main sections, and an account menu
 // when signed in; Log in / Sign up when signed out) and the outlet that views render into.
 // Layouts: 'app' | 'public' | 'focus' (distraction-free runner: no top bar).
 
@@ -60,14 +60,6 @@ const teacherTab = (className) =>
 
 const themeLabel = () => (activeTheme() === 'dark' ? 'Light mode' : 'Dark mode');
 
-function answeredCount() {
-  try {
-    return new Set(api.getProgress().question_attempts.map((attempt) => attempt.question_id)).size;
-  } catch {
-    return 0;
-  }
-}
-
 function avatarHex() {
   try {
     const id = api.getProgress().preferences.avatarColour || 'yellow';
@@ -90,7 +82,6 @@ function frame() {
         ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${member ? homeworkTab('topnav__tab') : ''}${staff ? teacherTab('topnav__tab') : ''}</nav>
             <div class="topnav__right">
               ${user.is_demo ? html`<button type="button" class="btn btn--sm topnav__leave" data-logout>${icon('logout', { size: 15 })} Sign out of demo</button>` : ''}
-              <a class="tag topnav__count" href="${links.hub()}" data-answered>${answeredCount()} answered</a>
               ${api.cloudAccountId() ? html`<span class="bell-slot" data-bell-slot></span>` : ''}
               <details class="menu" data-menu>
                 <summary class="avatar" style="--sc:${avatarHex()}" aria-label="Account menu for ${user.display_name}">${initials}</summary>
@@ -254,8 +245,6 @@ export function setRoute(path, layout = null, full = path) {
   app.dataset.layout = layout || (api.isSignedIn() ? 'app' : 'public');
   app.dataset.page = path === '/' && !api.isSignedIn() ? 'landing' : 'inner';
   $('[data-menu]', root)?.removeAttribute('open');
-  const count = $('[data-answered]', root);
-  if (count) count.textContent = `${answeredCount()} answered`;
   setActive(path);
   refreshBell();
 }
