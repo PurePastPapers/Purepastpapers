@@ -273,6 +273,57 @@ def preflight(cache, paper, catalogue):
             raise ValueError(f"{pid}: Rosenhan table source page changed")
         region["bbox"][3] = .583
 
+    if pid == "OCR_H567_SAMPLE_01":
+        required = next(unit for unit in units if unit["label"] == "25")["regions"][-1]
+        if required["page"] != 12:
+            raise ValueError(f"{pid}: research design instructions moved")
+        required["bbox"][3] = .285
+        schemes["32(b)"]["regions"] = schemes["32(b)"]["regions"][:1]
+
+    if pid == "OCR_H567_SAMPLE_02":
+        schemes["11"]["regions"] = schemes["11"]["regions"][:1]
+        schemes["11"]["regions"][0]["bbox"][3] = .616
+        with fitz.open(paths["mark_scheme"]) as doc:
+            def continuation(page, top, bottom, left=None):
+                area = crop(doc[page - 1], top, bottom)
+                if left is not None:
+                    area["bbox"][0] = left
+                return area
+
+            schemes["12(d)"]["regions"] = schemes["12(d)"]["regions"][:2] + [continuation(40, 98, 132)]
+            schemes["13(b)"]["regions"].extend([continuation(43, 85, 531), continuation(44, 98, 198, .565)])
+            schemes["13(c)"]["regions"].append(continuation(46, 98, 251.5, .565))
+            schemes["13(d)"]["regions"] = schemes["13(d)"]["regions"][:2] + [continuation(48, 98, 294, .565)]
+
+        # The source puts these printed tariffs at the end of large answer boxes.
+        # Retain the prompt and its tariff while removing unused writing lines.
+        prompt_ends = {"1": 166, "2": 516, "12(b)": 459, "12(c)": 117, "13(b)": 117}
+        with fitz.open(paths["question_paper"]) as doc:
+            for unit in units:
+                if unit["label"] not in prompt_ends:
+                    continue
+                region = unit["regions"][0]
+                page = doc[region["page"] - 1]
+                left, top, right, bottom = region["bbox"]
+                marks = [word for word in page.get_text("words")
+                         if word[2] > page.rect.width * .75
+                         and top * page.rect.height <= word[1] < bottom * page.rect.height
+                         and re.search(r"\[\d+\]$", word[4])]
+                if len(marks) != 1:
+                    raise ValueError(f"{pid} {unit['label']}: printed tariff needs review")
+                mark = marks[0]
+                region["bbox"][3] = prompt_ends[unit["label"]] / page.rect.height
+                unit["regions"].append({"page": region["page"],
+                                        "bbox": [left, (mark[1] - 2) / page.rect.height,
+                                                 right, (mark[3] + 2) / page.rect.height]})
+
+    if pid == "OCR_H567_SAMPLE_03":
+        schemes["5"]["regions"] = schemes["5"]["regions"][:2]
+        schemes["5"]["regions"][-1]["bbox"][3] = .49
+        for label in ("6(c)", "7(c)", "8(c)"):
+            schemes[label]["regions"] = schemes[label]["regions"][:1]
+        schemes["8(c)"]["regions"][0]["bbox"][3] = .544
+
     if paper["component"] == "03":
         rubrics = applied_rubrics(paths["mark_scheme"])
         for unit in units:

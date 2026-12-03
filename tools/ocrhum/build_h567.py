@@ -19,6 +19,7 @@ TOPICS = read_json(HERE / "h567-topics.json")
 REVIEWS = read_json(HERE / "h567-context.json")
 REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
 FOLLOW_ON_SCOPE = read_json(HERE / "h567-follow-on-papers.json")
+SPECIMEN_SCOPE = read_json(HERE / "h567-specimen-papers.json")
 REVIEWED_POINTS = {
     "OCR_H567_2021_NOVEMBER_01": {
         label: [("RESEARCH", point)] for label, point in (
@@ -149,7 +150,7 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
     units = [u for u in layout["units"] if u["label"] not in blocked]
     choose = choice_count(CODE, component)
     if reviewed:
-        paper_units = REVIEW_SCOPE | FOLLOW_ON_SCOPE
+        paper_units = REVIEW_SCOPE | FOLLOW_ON_SCOPE | SPECIMEN_SCOPE
         report = review_packet["report"]
         expected_report = bool(source["documents"].get("examiner_report", {}).get("sha256"))
         if (len(units) != paper_units[pid] or bool(report) != expected_report
@@ -278,6 +279,10 @@ def make_pack(source, audit, review_packet, paper, cache, points, output, review
             if label in review.get("erratum", []):
                 record["content"]["question_html"] = (
                     "<p>Official OCR correction. Read ‘issues’ in place of ‘themes’ in this question.</p>")
+            if pid == "OCR_H567_SAMPLE_01" and label == "28(b)":
+                record["scheme_source_note"] = (
+                    "The official scheme repeats ‘monkey’ for the second condition. "
+                    "The question paper specifies ‘teapot’ for both conditions. The published answer is 5:6.")
             if label != number:
                 record["parent_question_id"] = f"{pid}_{asset_name(number)}"
                 record["part_label"] = label.removeprefix(number)
@@ -314,6 +319,7 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--reviewed", action="store_true", help="Build the reviewed PR #204 fragment.")
     selection.add_argument("--follow-on", action="store_true", help="Build the subsequent reviewed Practice fragment.")
+    selection.add_argument("--specimens", action="store_true", help="Build the separate reviewed specimen fragment.")
     args = parser.parse_args()
     if args.output.resolve() == ROOT:
         parser.error("H567 source-review candidates must be built outside the release checkout")
@@ -323,7 +329,13 @@ def main():
     catalogue = {row["paper_id"]: row for row in read_json(directory / "archive-fragment.json")}
     cfg = read_json(CONFIG)[CODE]
     spec, points = build_spec(cfg, register["specification"])
-    scope = FOLLOW_ON_SCOPE if args.follow_on else REVIEW_SCOPE if args.reviewed else None
+    scope = None
+    if args.reviewed:
+        scope = REVIEW_SCOPE
+    elif args.follow_on:
+        scope = FOLLOW_ON_SCOPE
+    elif args.specimens:
+        scope = SPECIMEN_SCOPE
     index, unit_count, report_entries = [], 0, {}
     for source in register["papers"]:
         pid = source["paper_id"]
@@ -353,7 +365,11 @@ def main():
     write_json(args.output / "data/specs" / f'{cfg["id"]}.json', spec)
     fragment_dir = args.output / "data/imports" / SLUG
     if scope is not None:
-        name = "reviewed-practice-follow-on-fragment.json" if args.follow_on else "reviewed-practice-fragment.json"
+        name = {
+            "reviewed": "reviewed-practice-fragment.json",
+            "follow_on": "reviewed-practice-follow-on-fragment.json",
+            "specimens": "reviewed-practice-specimen-fragment.json",
+        }[next(flag for flag in ("reviewed", "follow_on", "specimens") if getattr(args, flag))]
         write_json(fragment_dir / name, {
             "subject_id": cfg["id"], "practice_modes": ["picker", "timed_test"],
             "packs": index, "reports": report_entries,
