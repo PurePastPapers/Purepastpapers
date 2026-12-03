@@ -129,22 +129,53 @@
 .complete-how ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
 .complete-how > summary { cursor: pointer; }
 
-/* The 100% tab is one more tab in the top bar. Like the Homework and Teacher tabs
-   (css/paper.css), fold the tabs into the menu earlier rather than let the bar overflow. */
-@media (min-width: 1081px) and (max-width: 1360px) {
-  .app:has([data-completion-tab]) .topnav__tabs,
-  .app:has([data-completion-tab]) .tag.topnav__count { display: none; }
-  .app:has([data-completion-tab]) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+/* The 100% tab is one more tab in the top bar. Keep the tabs in the bar: shrink them to the
+   site's compact size (the size used below 1100px), then drop the answered count, and fold
+   them into the account menu only when nothing else fits. Measured for a signed-in account
+   (notification bell, no demo button) from 1081px to the bar's 1440px cap:
+   - 100% as the sixth tab: compact tabs always fit (full size fits from 1226px);
+   - with Homework or Teacher too (seven tabs): compact fits from 1176px, and below that once
+     the count is dropped (full size fits from 1361px);
+   - with both (eight tabs): compact fits from 1286px, without the count from 1191px.
+   With the 100% tab present these rules replace the folding for Homework and Teacher tabs
+   in css/paper.css. The demo account's wide "Sign out of demo" button still folds. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .app:has([data-completion-tab]) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]) .topnav__tabs { gap: 2px; }
+  .app:has([data-completion-tab]) .topnav__tab { font-size: 16px; padding: 8px 10px; }
 }
-@media (min-width: 1081px) and (max-width: 1460px) {
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tabs,
+@media (min-width: 1081px) and (max-width: 1365px) {
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .menu__tabs { display: none; }
+}
+@media (min-width: 1081px) and (max-width: 1185px) {
   .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: none; }
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
-@media (min-width: 1081px) and (max-width: 1560px) {
+/* Eight tabs (100%, Homework and Teacher): compact from 1191px, no count up to 1290px,
+   folded into the menu below 1191px. */
+@media (min-width: 1191px) {
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: none; }
+}
+@media (min-width: 1191px) and (max-width: 1290px) {
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+}
+@media (min-width: 1081px) and (max-width: 1190px) {
   .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs,
   .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
   .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+}
+/* Demo account: its "Sign out of demo" button needs the room, so fold as before. */
+@media (min-width: 1081px) and (max-width: 1360px) {
+  .app:has([data-completion-tab]):has(.topnav__leave) .topnav__tabs,
+  .app:has([data-completion-tab]):has(.topnav__leave) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):has(.topnav__leave) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
 
 :root[data-flat] .complete-hero__doodle,
