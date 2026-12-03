@@ -53,15 +53,8 @@ The sampled visual comparison checked each Chemistry row against its original sc
 
 The source-pack and pixel audit passed seven complete repaired booklets, covering 255 scored units. The strict catalogue equality check on OCR H420 Autumn 2020 Paper 2 flags the additional pre-existing, unreferenced review crops. All four active OCR Biology prompt and scheme crops passed separate source-pixel comparison against the checksum-pinned PDFs.
 
-The existing entry in `data/reports/index.json` for `OCR_H420_2020_NOVEMBER_02` needs its `sections` value changed from `0` to `3` in integration. The path remains `ocrbiology/OCR_H420_2020_NOVEMBER_02.json`. The loader already opens the same report path and the browser smoke above succeeds with the existing index. The offline report audit checks the section count and requires the index update. The subject catalogue and question pack index require no entries.
+The `data/reports/index.json` entry for `OCR_H420_2020_NOVEMBER_02` records three sections and keeps the existing report path. The integration regression checks its published source and section count.
 
-For saved pre-repair question-set selections, integration can add this retired group entry at the existing `retiredGroups` map in `js/engine/linked-parts.js`:
-
-```js
-['LINKED_AQA_7402_2025_JUNE_03_Q01_1', [
-  'AQA_7402_2025_JUNE_03_Q01_1',
-  'AQA_7402_2025_JUNE_03_Q01_2',
-]],
-```
+The shared retired-group map restores the two original scored parts of `LINKED_AQA_7402_2025_JUNE_03_Q01_1` in saved question-set selections. The regression verifies the original IDs and tariffs, with Q01.1 and Q01.2 offered independently.
 
 OCR MEI data has section IDs now. A shared defensive refinement for older id-less report formats is to use the section object as a fallback map key inside `groupSections` in `js/engine/examiner-report.js`. A regression should include two different id-less direct scopes and one genuine shared scope. It should assert that the second direct section remains visible and that only repeat appearances of the same section get a cross-reference.

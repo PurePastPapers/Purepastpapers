@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { groupSections, sectionsFor } from '../js/engine/examiner-report.js';
-import { linkGroups } from '../js/engine/linked-parts.js';
+import { linkGroups, retiredLinkedMembers } from '../js/engine/linked-parts.js';
 import { testEntries, testPool } from '../js/engine/practice-modes.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../data/' + path, import.meta.url), 'utf8'));
@@ -46,6 +46,26 @@ test('Physics uses Q01.2 in Q01.3 and Biology Q01.2 stays independent', () => {
   assert.equal(independent.marks, 2);
   assert.deepEqual(independent.provenance.source_regions.map(region => region.page), [4, 5]);
   assert.equal(independent.linked_group, undefined);
+});
+
+test('the retired AQA Biology pick restores both original scored parts', () => {
+  const paper = 'AQA_7402_2025_JUNE_03';
+  const saved = `LINKED_${paper}_Q01_1`;
+  const ids = [1, 2].map(part => `${paper}_Q01_${part}`);
+  const entries = entriesFor('aqabiology', paper);
+  const byId = new Map(entries.map(unit => [unit.question_id, unit]));
+  assert.deepEqual(retiredLinkedMembers(saved, byId), ids);
+  assert.deepEqual(ids.map(id => byId.get(id).marks), [3, 2]);
+  assert.ok(ids.every(id => !byId.get(id).linked_group));
+});
+
+test('the Autumn 2020 OCR Biology index agrees with the published scoped report', () => {
+  const id = 'OCR_H420_2020_NOVEMBER_02';
+  const row = read('reports/index.json').papers[id];
+  const report = read(`reports/${row.file}`);
+  assert.equal(row.source_url, report.source_url);
+  assert.equal(row.sections, 3);
+  assert.equal(row.sections, report.sections.length);
 });
 
 test('AQA Chemistry scheme crops stop on the official page of each reviewed row', () => {
