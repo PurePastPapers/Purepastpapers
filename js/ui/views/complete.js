@@ -6,13 +6,14 @@
 import { isEnabled } from '../../config/phases.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
-import { fmtDate, plural, startOfWeek } from '../../core/utils.js';
+import { fmtDate, fmtDayMonth, plural, startOfWeek } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { specIndex } from '../../data/content-repository.js';
+import { currentStreak } from '../../engine/analytics.js';
 import {
-  completionText, completionUnits, nextMilestone, pace, parseDay, progressEvents, questionStates,
-  resolveTargets, share, subjectCompletion, sumCounts,
-} from '../../engine/completion.js?v=complete-1';
+  completionText, completionUnits, dayKey, nextMilestone, pace, parseDay, progressEvents, questionStates,
+  resolveTargets, roadPlan, share, subjectCompletion, sumCounts,
+} from '../../engine/completion.js?v=complete-2';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
@@ -20,6 +21,54 @@ import { loadStudent, questionAvailability } from '../student.js';
 import { emptyState, groupDot, pageHead, subjectName, toast } from '../ui.js';
 
 const SORT_KEY = 'ppp:complete-sort';
+const ROAD_KEY = 'ppp:complete-road';
+const WEEKDAY = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
+const count = (value) => Math.round(value).toLocaleString('en-GB');
+const dateOfDay = (day) => parseDay(dayKey(day));
+
+function savedRoad() {
+  try { return localStorage.getItem(ROAD_KEY) || 'all'; } catch { return 'all'; }
+}
+
+/**
+ * The Road to 100% chart: the straight plan line from the first day of work to the goal
+ * date, what has been done each day, today, and the last week's pace carried a week forward.
+ * Drawn at the container's width, so the text stays readable on a phone. x runs in days from
+ * the start of the first day; a day's count sits at the end of that day.
+ */
+function roadSvg(plan, width) {
+  const height = width < 520 ? 230 : 270;
+  const margin = { top: 22, right: 14, bottom: 30, left: 46 };
+  const plotW = Math.max(1, width - margin.left - margin.right);
+  const plotH = height - margin.top - margin.bottom;
+  const span = Math.max(1, plan.end - plan.start + 1);
+  const x = (position) => margin.left + (plotW * Math.min(span, Math.max(0, position))) / span;
+  const y = (done) => margin.top + plotH * (1 - (plan.total ? done / plan.total : 0));
+  const at = (day) => day - plan.start + 1; // end of that day
+  const path = (points) => points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join(' ');
+  const actual = [[x(0), y(0)], ...plan.points.map((p) => [x(at(p.day)), y(p.done)])];
+  const [dotX, dotY] = actual[actual.length - 1];
+  const todayLabelLeft = dotX > width - 70;
+  const mid = plan.start + Math.round((span - 1) / 2);
+  const grid = [0, 25, 50, 75, 100];
+  return html`<svg class="road-chart" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"
+      aria-label="${`Plan line from ${fmtDayMonth(dateOfDay(plan.start))} to ${fmtDayMonth(dateOfDay(plan.end))}. ${count(plan.done)} of ${count(plan.total)} done; the plan wanted ${count(plan.planned)} by now.`}">
+    ${grid.map((percent) => html`<line class="road-chart__grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y((plan.total * percent) / 100)}" y2="${y((plan.total * percent) / 100)}"></line>
+      <text class="road-chart__axis" x="${margin.left - 10}" y="${y((plan.total * percent) / 100) + 4}" text-anchor="end">${percent}%</text>`)}
+    <text class="road-chart__axis" x="${margin.left}" y="${height - 8}">${fmtDayMonth(dateOfDay(plan.start))}</text>
+    ${span > 20 ? html`<text class="road-chart__axis" x="${x(at(mid))}" y="${height - 8}" text-anchor="middle">${fmtDayMonth(dateOfDay(mid))}</text>` : ''}
+    <text class="road-chart__axis" x="${width - margin.right}" y="${height - 8}" text-anchor="end">${fmtDayMonth(dateOfDay(plan.end))}</text>
+    <path class="road-chart__plan" d="${path([[x(0), y(0)], [x(span), y(plan.total)]])}"></path>
+    <text class="road-chart__note" x="${x(span) - 6}" y="${y(plan.total) - 8}" text-anchor="end">Plan line</text>
+    <line class="road-chart__today" x1="${dotX}" x2="${dotX}" y1="${margin.top}" y2="${margin.top + plotH + 6}"></line>
+    <text class="road-chart__today-label" x="${todayLabelLeft ? dotX - 8 : dotX + 8}" y="${margin.top + 14}" text-anchor="${todayLabelLeft ? 'end' : 'start'}">Today</text>
+    ${plan.projection.day > plan.today
+      ? html`<path class="road-chart__projection" d="${path([[dotX, dotY], [x(at(plan.projection.day)), y(plan.projection.done)]])}"></path>`
+      : ''}
+    <path class="road-chart__actual" d="${path(actual)}"></path>
+    <circle class="road-chart__dot" cx="${dotX}" cy="${dotY}" r="7"></circle>
+  </svg>`;
+}
 const pct = (part, total) => {
   const value = share(part, total);
   return value === null ? 'n/a' : `${Math.floor(value)}%`; // floor: 99.6% is not 100% yet
@@ -97,6 +146,8 @@ export async function mount(element, context) {
   if (!element.isConnected) return;
   const { progress, bundles } = student;
   let sort = savedSort();
+  let roadScope = savedRoad();
+  let chartCleanup = null;
   const openTopics = new Set();
 
   function model() {
@@ -125,8 +176,23 @@ export async function mount(element, context) {
     const answeredEvents = subjects.flatMap((subject) => subject.events.answered);
     const fullEvents = subjects.flatMap((subject) => subject.events.full);
     const weekStart = startOfWeek(now);
+    // Road to 100%: all subjects, or the one chosen, towards "answer every question".
+    const scope = subjects.some((subject) => subject.bundle.subject.subject_id === roadScope) ? roadScope : 'all';
+    const scoped = scope === 'all' ? subjects : subjects.filter((subject) => subject.bundle.subject.subject_id === scope);
+    const roadIds = new Set(scoped.flatMap((subject) => subject.result.units.map((unit) => unit.question.question_id)));
+    const road = {
+      scope,
+      name: scope === 'all' ? 'all subjects' : subjectName(scoped[0].bundle.subject),
+      plan: roadPlan({
+        total: sumCounts(scoped.map((subject) => subject.result.totals)).total,
+        events: scoped.flatMap((subject) => subject.events.answered),
+        target: targets.answeredBy,
+        now,
+      }),
+      streak: currentStreak(progress.question_attempts.filter((attempt) => roadIds.has(attempt.question_id)), now),
+    };
     return {
-      now, targets, subjects, empty, overall,
+      now, targets, subjects, empty, overall, road,
       answeredPace: pace({ remaining: overall.total - overall.answered, target: targets.answeredBy, events: answeredEvents, now }),
       fullPace: pace({ remaining: overall.total - overall.full, target: targets.fullBy, events: fullEvents, now }),
       thisWeek: {
@@ -169,7 +235,10 @@ export async function mount(element, context) {
       ${p.status === 'done'
         ? html`<p class="complete-goal__big">All done. ${doneCount} of ${doneCount}.</p>`
         : html`<p class="complete-goal__big"><b>${p.remaining}</b> to go</p>
-          <p class="complete-goal__today"><span class="hand">today:</span> <b>${p.todayTarget}</b> ${todayWord}</p>
+          ${p.moreToday > 0
+            ? html`<p class="complete-goal__today"><span class="hand">today:</span> <b>${p.moreToday}</b> more ${todayWord}</p>`
+            : html`<p class="complete-goal__today"><span class="hand">today:</span> target done</p>`}
+          <p class="small muted">Target today: ${p.todayTarget}. Done: ${p.doneToday}.</p>
           ${p.perDay !== null
             ? html`<p class="small">Needs ${p.perDay.toFixed(1)} a day, ${Math.ceil(p.perWeek)} a week. This week so far: <b>${weekCount}</b>.</p>`
             : html`<p class="small">This date has passed. Pick a new one below.</p>`}
@@ -179,6 +248,90 @@ export async function mount(element, context) {
               ? html`Your last ${plural(p.span, 'day')}: ${p.recentPerWeek.toFixed(1)} a week, which finishes on <b>${fmtDay(p.projected)}</b>.`
               : ''}</p>`}
     </section>`;
+  }
+
+  // Road to 100% (the owner's mock, 3 Dec 2026): today's target, three tiles, the chart, and
+  // the last three days against their targets.
+  function roadCard(data) {
+    const { plan, streak, name, scope } = data.road;
+    if (!plan.total) return '';
+    const state = plan.left === 0 ? 'finished' : plan.daysLeft <= 0 ? 'late' : plan.moreToday > 0 ? 'todo' : 'done';
+    const barWidth = plan.targetToday > 0 ? Math.min(100, (100 * plan.doneToday) / plan.targetToday) : 100;
+    const average = plan.weekAverage >= 10 ? Math.round(plan.weekAverage) : Math.round(plan.weekAverage * 10) / 10;
+    const ahead = plan.ahead > 0 ? `+${count(plan.ahead)} ahead` : plan.ahead < 0 ? `${count(-plan.ahead)} behind` : 'On plan';
+    const big = state === 'finished' ? icon('check', { size: 54 }) : count(state === 'late' ? plan.left : plan.moreToday);
+    const title = {
+      todo: `more question${plan.moreToday === 1 ? '' : 's'} today to stay on track`,
+      done: 'Today’s target done. Anything extra puts you ahead.',
+      late: `question${plan.left === 1 ? '' : 's'} left, and the goal date has passed`,
+      finished: 'Every question done. Next: every question at full marks.',
+    }[state];
+    const sub = state === 'late'
+      ? 'Pick a new date under Change my dates.'
+      : state === 'finished'
+        ? `${count(plan.total)} of ${count(plan.total)} answered.`
+        : `Target today: ${count(plan.targetToday)}. Done: ${count(plan.doneToday)}.`;
+    // The last 14 days for the table, newest first, with what was done on each day.
+    const shown = plan.points.slice(-14);
+    const firstBefore = plan.points[plan.points.length - shown.length - 1]?.done ?? 0;
+    const recent = shown.map((point, index) => ({ ...point, that: point.done - (index ? shown[index - 1].done : firstBefore) })).reverse();
+    return html`
+      <nav class="chips road-scope" aria-label="Road to 100% for">
+        <span class="label">Road to 100% for</span>
+        <button type="button" class="chip" data-road="all" aria-pressed="${scope === 'all'}">All subjects</button>
+        ${data.subjects.map((subject) => html`<button type="button" class="chip" data-road="${subject.bundle.subject.subject_id}" aria-pressed="${scope === subject.bundle.subject.subject_id}">${groupDot(subject.bundle.subject)}${subject.bundle.subject.subject}</button>`)}
+      </nav>
+      <section class="road" aria-labelledby="road-title">
+        <h2 class="road__title" id="road-title">Road to 100%: ${name}</h2>
+        <p class="road__sub">Goal: every question done by ${fmtDay(data.targets.answeredBy)}. ${plan.daysLeft > 0 ? `${plural(plan.daysLeft, 'day')} left.` : 'That date has passed.'}</p>
+        <div class="road__today" data-state="${state}">
+          <span class="road__big">${big}</span>
+          <div class="road__today-text">
+            <p class="road__today-title">${title}</p>
+            <p class="road__today-sub">${sub}</p>
+            ${state === 'late' ? '' : html`<span class="road__bar" role="img" aria-label="${`Done ${plan.doneToday} of today's target of ${plan.targetToday}`}"><span style="width:${barWidth.toFixed(1)}%"></span></span>`}
+          </div>
+        </div>
+        <div class="road__tiles">
+          <div class="road__tile"><b>${count(plan.done)} / ${count(plan.total)}</b><span>questions done (${pct(plan.done, plan.total)})</span></div>
+          <div class="road__tile"><b>${ahead}</b><span>vs the plan: ${count(plan.planned)} planned by now</span></div>
+          <div class="road__tile"><b>${streak} day streak</b><span>avg ${average} / day this week</span></div>
+        </div>
+        <p class="road__legend">
+          <span><i class="road__key road__key--plan"></i>Plan (needed)</span>
+          <span><i class="road__key road__key--you"></i>You (actual)</span>
+          <span><i class="road__key road__key--today"></i>Today</span>
+        </p>
+        <div class="road__chart" data-road-chart></div>
+        <details class="chart-table road__table"><summary>View as table</summary>
+          <div class="table-wrap"><table class="table table--compact">
+            <thead><tr><th>Day</th><th class="num">Done that day</th><th class="num">Target that day</th><th class="num">Done in total</th><th class="num">Plan by then</th></tr></thead>
+            <tbody>${recent.map((point) => html`<tr><td>${point.day === plan.today ? 'Today' : fmtDayMonth(dateOfDay(point.day))}</td><td class="num">${count(point.that)}</td><td class="num">${count(plan.targetFor(point.day))}</td><td class="num">${count(point.done)}</td><td class="num">${count(plan.planBy(point.day))}</td></tr>`)}</tbody>
+          </table></div>
+        </details>
+        <div class="road__tiles road__days">
+          ${plan.lastDays.map((day, index) => html`<div class="road__tile"><b>${count(day.done)} / ${count(day.target)}${index === 2 ? ' so far' : ''}</b><span>${index === 2 ? 'Today' : WEEKDAY.format(dateOfDay(day.day))}</span></div>`)}
+        </div>
+        <p class="road__note">Plan = remaining questions divided by remaining days. It recalculates every day from what you’ve done: miss a day and tomorrow’s target rises.</p>
+      </section>`;
+  }
+
+  function mountRoadChart(data) {
+    chartCleanup?.();
+    chartCleanup = null;
+    const box = $('[data-road-chart]', element);
+    if (!box || !data.road.plan.total) return;
+    let width = 0;
+    const render = () => {
+      const next = Math.floor(box.clientWidth);
+      if (!next || next === width) return;
+      width = next;
+      setHtml(box, roadSvg(data.road.plan, width));
+    };
+    const observer = new ResizeObserver(render);
+    observer.observe(box);
+    render();
+    chartCleanup = () => observer.disconnect();
   }
 
   function subjectCard(subject, index) {
@@ -279,6 +432,7 @@ export async function mount(element, context) {
             action: html`<a class="btn btn--primary" href="${links.subjects()}">My subjects</a>`,
           })
         : html`<div class="stack stack--lg complete">
+          ${roadCard(data)}
           <section class="card ruled tilt-1 complete-hero">
             <i class="tape tape--c" aria-hidden="true"></i>
             ${doodle('papers', 'complete-hero__doodle')}
@@ -340,6 +494,7 @@ export async function mount(element, context) {
             </ul>
           </details>
         </div>`}`);
+    mountRoadChart(data);
     return data;
   }
 
@@ -360,6 +515,12 @@ export async function mount(element, context) {
     if (details.open) openTopics.add(details.dataset.topic);
     else openTopics.delete(details.dataset.topic);
   }, true);
+
+  on(element, 'click', '[data-road]', (event, button) => {
+    roadScope = button.dataset.road;
+    try { localStorage.setItem(ROAD_KEY, roadScope); } catch { /* the choice lasts for this visit */ }
+    current = draw();
+  });
 
   on(element, 'click', '[data-sort]', (event, button) => {
     sort = button.dataset.sort === 'least' ? 'least' : 'course';
@@ -446,4 +607,6 @@ export async function mount(element, context) {
       status.textContent = 'Copying was blocked. The text is selected below: press Ctrl+C (Cmd+C on a Mac).';
     }
   });
+
+  return () => chartCleanup?.();
 }

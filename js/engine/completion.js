@@ -171,6 +171,10 @@ export function resolveTargets(saved, now = new Date()) {
  * how the recent pace compares. The recent pace counts events in the last `windowDays` days,
  * or since the first event if that is more recent, so a new start isn't averaged over weeks
  * that hadn't begun.
+ *
+ * Today's target is fixed for the day: what was left at the start of today divided by the
+ * days left, today included. Doing questions today counts towards it (`doneToday`,
+ * `moreToday`) instead of shrinking it; missing a day raises the next day's target.
  * status: 'done' | 'overdue' | 'no_pace' | 'on_track' | 'behind'
  */
 export function pace({ remaining, target, events = [], now = new Date(), windowDays = 28 }) {
@@ -182,16 +186,19 @@ export function pace({ remaining, target, events = [], now = new Date(), windowD
   const span = firstDay === null ? windowDays : Math.max(1, Math.min(windowDays, today - firstDay + 1));
   const recent = days.filter((day) => day > today - span).length;
   const perDayRecent = recent / span;
+  const doneToday = days.filter((day) => day === today).length;
+  const leftAtStart = Math.max(0, remaining) + doneToday;
   const result = {
-    remaining, target, daysLeft, recent, span,
+    remaining, target, daysLeft, recent, span, doneToday,
     recentPerWeek: perDayRecent * 7,
-    perDay: null, perWeek: null, todayTarget: 0, projected: null, status: 'done',
+    perDay: null, perWeek: null, todayTarget: 0, moreToday: 0, projected: null, status: 'done',
   };
   if (remaining <= 0) return result;
-  if (!end || daysLeft <= 0) return { ...result, status: 'overdue', todayTarget: remaining };
+  if (!end || daysLeft <= 0) return { ...result, status: 'overdue', todayTarget: leftAtStart, moreToday: remaining };
   result.perDay = remaining / daysLeft;
   result.perWeek = result.perDay * 7;
-  result.todayTarget = Math.ceil(result.perDay);
+  result.todayTarget = Math.ceil(leftAtStart / daysLeft);
+  result.moreToday = Math.max(0, result.todayTarget - doneToday);
   if (!recent) return { ...result, status: 'no_pace' };
   const daysNeeded = Math.ceil(remaining / perDayRecent);
   const projected = new Date(now);
@@ -200,6 +207,64 @@ export function pace({ remaining, target, events = [], now = new Date(), windowD
   result.projected = dayString(projected);
   result.status = dayNumber(projected) <= dayNumber(end) ? 'on_track' : 'behind';
   return result;
+}
+
+/** A calendar day number (from dayNumber) as 'YYYY-MM-DD'. */
+export const dayKey = (day) => new Date(day * DAY_MS).toISOString().slice(0, 10);
+
+/**
+ * The "Road to 100%" plan for one goal (`total` questions by `target`), from the events
+ * that count towards it (for example the times questions were first answered).
+ * - The plan line runs straight from the first day of work (the first event, or today) to
+ *   the goal date: `planBy(day)` is how many should be done by the end of that day.
+ * - Today's target is what was left at the start of today divided by the days left, today
+ *   included, as in pace(). Each earlier day's target was worked out the same way that day.
+ * - `ahead` compares what is done with what the plan wanted by the end of yesterday, so a
+ *   morning is never counted as behind.
+ * - `projection` carries the last seven days' pace forward a week, for a dotted line.
+ */
+export function roadPlan({ total, events = [], target, now = new Date(), projectionDays = 7 }) {
+  const today = dayNumber(now);
+  const goal = parseDay(target);
+  const end = goal ? dayNumber(goal) : today;
+  const days = events.map(dayNumber).filter((day) => day <= today).sort((a, b) => a - b);
+  const start = days.length ? Math.min(days[0], today) : today;
+  const doneBy = (day) => {
+    let count = 0;
+    for (const value of days) {
+      if (value > day) break;
+      count += 1;
+    }
+    return count;
+  };
+  const targetFor = (day) => {
+    const left = Math.max(0, total - doneBy(day - 1));
+    const daysLeft = end - day + 1;
+    return daysLeft > 0 ? Math.ceil(left / daysLeft) : left;
+  };
+  const length = Math.max(1, end - start + 1);
+  const planBy = (day) => Math.min(total, Math.max(0, (total * (day - start + 1)) / length));
+  const done = days.length;
+  const doneToday = done - doneBy(today - 1);
+  const targetToday = targetFor(today);
+  const planned = today > start ? planBy(today - 1) : 0;
+  const weekStart = today - ((new Date(now).getDay() + 6) % 7); // Monday
+  const sinceMonday = done - doneBy(weekStart - 1);
+  const lastWeek = done - doneBy(today - 7);
+  const ahead = Math.round(done - planned);
+  const points = [];
+  for (let day = start; day <= today; day += 1) points.push({ day, done: doneBy(day) });
+  const reach = Math.max(0, Math.min(projectionDays, end - today));
+  return {
+    total, done, doneToday, targetToday,
+    moreToday: Math.max(0, targetToday - doneToday),
+    left: Math.max(0, total - done),
+    daysLeft: end - today + 1,
+    start, end, today, planned, ahead, points, planBy, targetFor,
+    lastDays: [today - 2, today - 1, today].map((day) => ({ day, done: doneBy(day) - doneBy(day - 1), target: targetFor(day) })),
+    weekAverage: sinceMonday / (today - weekStart + 1),
+    projection: { day: today + reach, done: Math.min(total, done + (lastWeek / 7) * reach) },
+  };
 }
 
 /** The next 10% step for a subject: how many more answered questions reach it. */
@@ -220,7 +285,7 @@ const nodeLine = (label, c) => `${label}: ${c.answered}/${c.total} answered, ${c
 function paceLine(label, p, fmt) {
   if (p.status === 'done') return `${label}: done.`;
   if (p.status === 'overdue') return `${label}: the date has passed with ${p.remaining} left.`;
-  const need = `${p.remaining} left, ${p.daysLeft} days, need ${p.perDay.toFixed(1)} a day (${Math.ceil(p.perWeek)} a week)`;
+  const need = `${p.remaining} left, ${p.daysLeft} days, need ${p.perDay.toFixed(1)} a day (${Math.ceil(p.perWeek)} a week); today: target ${p.todayTarget}, done ${p.doneToday}, ${p.moreToday} more`;
   if (p.status === 'no_pace') return `${label}: ${need}; no progress in the last ${p.span} days.`;
   return `${label}: ${need}; recent pace ${p.recentPerWeek.toFixed(1)} a week, projected finish ${fmt(p.projected)} (${p.status === 'on_track' ? 'on track' : 'behind'}).`;
 }

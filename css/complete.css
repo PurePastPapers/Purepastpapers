@@ -129,6 +129,105 @@
 .complete-how ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
 .complete-how > summary { cursor: pointer; }
 
+/* Road to 100% (the owner's mock, 3 Dec 2026): a rounded card with today's target, three
+   tiles, the plan chart and the last three days. Colours are the site's tokens. */
+.road-scope { margin-bottom: -12px; }
+.road {
+  padding: 26px 26px 22px;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+.road__title { margin: 0; font: 800 clamp(20px, 2.4vw, 24px)/1.2 var(--font); letter-spacing: -0.01em; }
+.road__sub { margin: 6px 0 18px; color: var(--ink-2); font-size: 15px; }
+.road__today {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 22px;
+  border: 1.5px solid var(--warn);
+  border-radius: 10px;
+  background: var(--highlight);
+}
+.road__today[data-state='done'],
+.road__today[data-state='finished'] { border-color: var(--good); background: var(--good-wash); }
+.road__today[data-state='late'] { border-color: var(--crit); background: var(--crit-wash); }
+.road__big {
+  flex: none;
+  min-width: 0.7em;
+  font: 800 64px/1 var(--font);
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.road__big .icon { display: block; }
+.road__today-text { flex: 1; min-width: 0; }
+.road__today-title { margin: 0; font: 800 19px/1.25 var(--font); }
+.road__today-sub { margin: 6px 0 12px; color: var(--ink-2); font-size: 15px; }
+.road__bar {
+  display: block;
+  max-width: 300px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.road__bar > span { display: block; height: 100%; background: var(--good); }
+.road__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.road__tile { min-width: 0; padding: 12px 10px; border-radius: 8px; background: var(--surface-2); }
+.road__tile b { display: block; font: 800 22px/1.2 var(--font); letter-spacing: -0.01em; }
+.road__tile span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14.5px; }
+.road__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 18px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.road__key {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.road__key--plan { background: var(--ink); }
+.road__key--you { background: var(--series-1); }
+.road__key--today { background: var(--crit); }
+.road__chart { min-height: 230px; margin-top: 8px; }
+.road-chart { display: block; overflow: visible; }
+.road-chart__grid { stroke: var(--line); stroke-width: 1; }
+.road-chart__axis { fill: var(--ink-2); font: 12px var(--font); }
+.road-chart__note { fill: var(--ink-2); font: 11.5px var(--font); }
+.road-chart__plan { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.road-chart__actual { fill: none; stroke: var(--series-1); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.road-chart__projection { fill: none; stroke: var(--series-1); stroke-width: 3; stroke-dasharray: 1 6; stroke-linecap: round; }
+.road-chart__dot { fill: var(--series-1); stroke: var(--ink); stroke-width: 2; }
+.road-chart__today { stroke: var(--crit); stroke-width: 2; }
+.road-chart__today-label { fill: var(--crit-ink); font: 800 12.5px var(--font); }
+.road__table { margin-top: 2px; }
+.road__days { margin-top: 14px; }
+.road__note { margin: 14px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+@media (max-width: 620px) {
+  .road { padding: 18px 16px; border-radius: 14px; }
+  .road__today { gap: 14px; padding: 14px; }
+  .road__big { font-size: 46px; }
+  .road__today-title { font-size: 17px; }
+  .road__tile b { font-size: 17px; }
+  .road__tile span { font-size: 12.5px; }
+}
+@media (max-width: 460px) {
+  .road__tiles:not(.road__days) { grid-template-columns: 1fr; }
+}
+
 /* The 100% tab is one more tab in the top bar. Keep the tabs in the bar: shrink them to the
    site's compact size (the size used below 1100px), then drop the answered count, and fold
    them into the account menu only when nothing else fits. Measured for a signed-in account
