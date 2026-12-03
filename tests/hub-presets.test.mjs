@@ -30,3 +30,15 @@ test('the preview survives the URL round trip', () => {
   assert.equal(back.breakdownView, 'topics');
   assert.equal(back.recentCount, 5);
 });
+
+test('a preset of your own can reorder tabs and cards, and the order survives the preview URL', async () => {
+  const { orderOf, normaliseOrder } = await import('../js/ui/hub-presets.js');
+  const preset = { ...mine, order: { tabs: ['tab.flashcards'], cards: ['overview.weekly', 'junk'] } };
+  assert.deepEqual(orderOf(preset, 'tabs'), ['tab.flashcards', 'tab.questions', 'tab.breakdown', 'tab.papers']);
+  assert.equal(orderOf(preset, 'cards')[0], 'overview.weekly');
+  assert.ok(!orderOf(preset, 'cards').includes('junk'));
+  assert.deepEqual(normaliseOrder({ stats: ['stat.answered'] }), {}); // the usual order isn't stored
+  const back = decodePreview(encodePreview(preset));
+  assert.deepEqual(back.order.tabs, orderOf(preset, 'tabs'));
+  assert.deepEqual(back.order.cards, orderOf(preset, 'cards'));
+});

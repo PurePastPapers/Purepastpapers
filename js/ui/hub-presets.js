@@ -131,13 +131,13 @@ export const BUILDER_GROUPS = [
   {
     id: 'overview', title: 'Overview', note: 'Always the first thing you see. With no other tabs ticked, this is the whole Data Hub on one page.',
     sections: [
-      { title: 'Numbers at the top', options: ['stat.answered', 'stat.average', 'stat.marks', 'stat.papers', 'stat.streak'] },
-      { title: 'Cards', options: ['overview.focus', 'overview.recent-papers', 'overview.weekly', 'overview.marks', 'overview.by-subject', 'overview.recent', 'overview.flashcards-link'] },
+      { title: 'Numbers at the top', sort: 'stats' },
+      { title: 'Cards', sort: 'cards' },
     ],
   },
   { id: 'questions', title: 'Questions', tab: 'tab.questions', note: 'Every question you have answered, with your latest score.', options: ['questions.retry-weak', 'questions.marks-filter', 'questions.tries-col'] },
-  { id: 'breakdown', title: 'Breakdown', tab: 'tab.breakdown', note: 'How you do by topic, by paper type and by spec point.', options: ['breakdown.topics', 'breakdown.papers', 'breakdown.spec', 'breakdown.picker'] },
-  { id: 'papers', title: 'Papers and tests', tab: 'tab.papers', note: 'Every paper and test you have sat, with grades.', options: ['papers.trend', 'papers.type-filter', 'papers.time-col'] },
+  { id: 'breakdown', title: 'Breakdown', tab: 'tab.breakdown', note: 'How you do by topic, by paper type and by spec point.', sort: 'breakdown', after: ['breakdown.picker'] },
+  { id: 'papers', title: 'Papers and tests', tab: 'tab.papers', note: 'Every paper and test you have sat, with grades.', sort: 'papers', children: { 'papers.history': ['papers.type-filter', 'papers.time-col'] } },
   { id: 'flashcards', title: 'Flashcards', tab: 'tab.flashcards', note: 'Your flashcard progress: days studied, how you rate your answers, and each set.', options: [] },
 ];
 
@@ -165,15 +165,57 @@ export const BUILDER_LABELS = {
   'breakdown.spec': 'By spec point',
   'breakdown.picker': 'Let me switch between them, or see all at once',
   'papers.trend': 'Scores over time (chart)',
+  'papers.history': 'History table',
   'papers.type-filter': 'Filter by type',
   'papers.time-col': 'Time taken column',
 };
 
 /** A preset passed to the preview frame in the URL: "m1,m2|recentCount|breakdownView". */
 export function encodePreview(preset) {
-  return [normaliseModules(preset.modules).join(','), preset.recentCount || 5, preset.breakdownView || ''].join('|');
+  return [normaliseModules(preset.modules).join(','), preset.recentCount || 5, preset.breakdownView || '', encodeOrder(preset.order)].join('|');
 }
 export function decodePreview(text) {
-  const [modules = '', recent, view] = String(text || '').split('|');
-  return { label: 'Preview', modules: normaliseModules(modules.split(',').filter(Boolean)), recentCount: Number(recent) || 5, breakdownView: view || undefined };
+  const [modules = '', recent, view, order] = String(text || '').split('|');
+  return { label: 'Preview', modules: normaliseModules(modules.split(',').filter(Boolean)), recentCount: Number(recent) || 5, breakdownView: view || undefined, order: decodeOrder(order) };
+}
+
+// ───────────────────────────── order ─────────────────────────────
+// A user preset may also say what order things go in: preset.order[list] is a list of ids.
+// Lists: tabs, stats, cards (Overview cards), breakdown, papers.
+export const ORDER_DEFAULTS = {
+  tabs: ['tab.questions', 'tab.breakdown', 'tab.papers', 'tab.flashcards'],
+  stats: ['stat.answered', 'stat.average', 'stat.marks', 'stat.papers', 'stat.streak'],
+  cards: ['overview.focus', 'overview.weekly', 'overview.marks', 'overview.recent-papers', 'overview.by-subject', 'overview.recent', 'overview.flashcards-link'],
+  breakdown: ['breakdown.topics', 'breakdown.papers', 'breakdown.spec'],
+  papers: ['papers.trend', 'papers.history'],
+};
+
+/** The ids of one list in the preset's order; anything it doesn't mention keeps its usual place at the end. */
+export function orderOf(preset, list) {
+  const base = ORDER_DEFAULTS[list];
+  const saved = (preset?.order?.[list] || []).filter((id) => base.includes(id));
+  return [...new Set([...saved, ...base])];
+}
+
+/** Keep only known lists and ids, so a saved order can't carry junk. */
+export function normaliseOrder(order) {
+  const out = {};
+  for (const list of Object.keys(ORDER_DEFAULTS)) {
+    const ids = orderOf({ order }, list);
+    if (ids.join() !== ORDER_DEFAULTS[list].join()) out[list] = ids;
+  }
+  return out;
+}
+
+// The preview carries the order as "list:id;id/list:id;id" after the other fields.
+function encodeOrder(order = {}) {
+  return Object.entries(normaliseOrder(order)).map(([list, ids]) => `${list}:${ids.join(';')}`).join('/');
+}
+function decodeOrder(text = '') {
+  const order = {};
+  for (const part of text.split('/').filter(Boolean)) {
+    const [list, ids = ''] = part.split(':');
+    if (ORDER_DEFAULTS[list]) order[list] = ids.split(';');
+  }
+  return normaliseOrder(order);
 }

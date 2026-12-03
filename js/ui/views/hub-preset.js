@@ -9,8 +9,8 @@ import * as api from '../../data/api.js';
 import { icon } from '../icons.js';
 import { confirmDialog, pageHead, toast } from '../ui.js';
 import {
-  BUILDER_GROUPS, BUILDER_LABELS, HUB_PRESETS, MAX_CUSTOM_PRESETS, customPresets, encodePreview, normaliseModules,
-} from '../hub-presets.js?v=hub-builder-1';
+  BUILDER_GROUPS, BUILDER_LABELS, HUB_PRESETS, MAX_CUSTOM_PRESETS, ORDER_DEFAULTS, customPresets, encodePreview, normaliseModules, normaliseOrder, orderOf,
+} from '../hub-presets.js?v=hub-builder-2';
 
 const NAME_MAX = 24;
 const RECENT_COUNTS = [3, 5, 8, 12];
@@ -32,42 +32,53 @@ export async function mount(element, context) {
 
   // The preset being built. New ones start from Default, the view most students know.
   const state = editing
-    ? { name: editing.name, start: null, modules: new Set(editing.modules), recentCount: editing.recentCount || 5, breakdownView: editing.breakdownView || 'topics' }
+    ? { name: editing.name, start: null, modules: new Set(editing.modules), recentCount: editing.recentCount || 5, breakdownView: editing.breakdownView || 'topics', order: freshOrder(editing) }
     : { name: '', start: 'default', ...fromStart('default') };
 
   function fromStart(start) {
-    if (start === 'blank') return { modules: new Set(), recentCount: 5, breakdownView: 'topics' };
+    if (start === 'blank') return { modules: new Set(), recentCount: 5, breakdownView: 'topics', order: freshOrder() };
     const base = HUB_PRESETS[start];
-    return { modules: new Set(base.modules), recentCount: base.recentCount || 5, breakdownView: base.breakdownView || 'topics' };
+    return { modules: new Set(base.modules), recentCount: base.recentCount || 5, breakdownView: base.breakdownView || 'topics', order: freshOrder() };
+  }
+  function freshOrder(preset) {
+    return Object.fromEntries(Object.keys(ORDER_DEFAULTS).map((list) => [list, orderOf(preset, list)]));
   }
 
   const has = (id) => state.modules.has(id);
   const tabOn = (group) => !group.tab || has(group.tab);
-  const breakdownChoices = () => [...Object.keys(VIEW_MODULE).filter((view) => has(VIEW_MODULE[view])), ...(has('breakdown.picker') ? ['all'] : [])];
+  const breakdownChoices = () => [...state.order.breakdown.map((id) => Object.keys(VIEW_MODULE).find((view) => VIEW_MODULE[view] === id)).filter((view) => has(VIEW_MODULE[view])), ...(has('breakdown.picker') ? ['all'] : [])];
   const previewHash = () => `#/hub?preview=${encodeURIComponent(encodePreview(snapshot()))}`;
   function snapshot() {
     const views = breakdownChoices();
-    return { modules: normaliseModules([...state.modules]), recentCount: state.recentCount, breakdownView: views.includes(state.breakdownView) ? state.breakdownView : views[0] };
+    return { modules: normaliseModules([...state.modules]), recentCount: state.recentCount, breakdownView: views.includes(state.breakdownView) ? state.breakdownView : views[0], order: normaliseOrder(state.order) };
   }
 
   // ─────────────────────────── one tick box ───────────────────────────
-  function option(id, disabled) {
+  const grip = (label, disabled) => html`<button type="button" class="grip" data-grip aria-label="Move ${label}. Drag, or use the up and down arrow keys." title="Drag to move" ${disabled ? 'disabled' : ''}>${icon('grip', { size: 16 })}</button>`;
+  function option(id, disabled, { sortable = false, children = [] } = {}) {
+    const fixed = id === 'papers.history';
     const extra = id === 'overview.recent'
       ? html`<select class="select select--sm builder__count" data-recent aria-label="How many to show" ${disabled || !has(id) ? 'disabled' : ''}>
           ${RECENT_COUNTS.map((count) => html`<option value="${count}" ${count === state.recentCount ? 'selected' : ''}>last ${count}</option>`)}
         </select>`
       : '';
-    return html`<li class="builder__opt">
-      <label class="check"><input type="checkbox" data-module="${id}" ${has(id) ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${BUILDER_LABELS[id]}</span></label>${extra}
+    const box = fixed
+      ? html`<span class="check builder__fixed"><span class="builder__always">${icon('check', { size: 13 })}</span><span>${BUILDER_LABELS[id]} <span class="small muted">(always shown)</span></span></span>`
+      : html`<label class="check"><input type="checkbox" data-module="${id}" ${has(id) ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${BUILDER_LABELS[id]}</span></label>`;
+    return html`<li class="builder__opt" ${sortable ? html`data-id="${id}"` : ''}>
+      <div class="builder__row">${sortable ? grip(BUILDER_LABELS[id], disabled) : ''}${box}${extra}</div>
+      ${children.length ? html`<ul class="builder__opts builder__opts--sub">${children.map((child) => option(child, disabled))}</ul>` : ''}
     </li>`;
   }
+  const sortList = (list, disabled, children = {}) => html`<ul class="builder__opts" data-sort="${list}">${state.order[list].map((id) => option(id, disabled, { sortable: true, children: children[id] || [] }))}</ul>`;
 
   function group(item) {
     const on = tabOn(item);
     const views = breakdownChoices();
-    return html`<section class="card ruled builder__group ${on ? '' : 'is-off'}" data-group="${item.id}">
+    return html`<section class="card ruled builder__group ${on ? '' : 'is-off'}" data-group="${item.id}" ${item.tab ? html`data-id="${item.tab}"` : ''}>
       <header class="builder__head">
-        <div>
+        ${item.tab ? grip(`the ${item.title} tab`) : ''}
+        <div class="builder__head-text">
           <h2 class="card__title">${item.tab ? html`${item.title} tab` : item.title}</h2>
           <p class="small muted">${item.note}</p>
         </div>
@@ -76,10 +87,12 @@ export async function mount(element, context) {
           : ''}
       </header>
       ${item.sections
-        ? item.sections.map((section) => html`<h3 class="builder__sub">${section.title}</h3><ul class="builder__opts">${section.options.map((id) => option(id, false))}</ul>`)
-        : item.options.length
-          ? html`<ul class="builder__opts">${item.options.map((id) => option(id, !on))}</ul>`
-          : html`<p class="small muted builder__nothing">${on ? 'Nothing else to choose: the tab shows everything.' : 'Off: this tab is hidden.'}</p>`}
+        ? item.sections.map((section) => html`<h3 class="builder__sub">${section.title}</h3>${sortList(section.sort, false)}`)
+        : item.sort
+          ? html`${sortList(item.sort, !on, item.children)}${item.after ? html`<ul class="builder__opts">${item.after.map((id) => option(id, !on))}</ul>` : ''}`
+          : item.options.length
+            ? html`<ul class="builder__opts">${item.options.map((id) => option(id, !on))}</ul>`
+            : html`<p class="small muted builder__nothing">${on ? 'Nothing else to choose: the tab shows everything.' : 'Off: this tab is hidden.'}</p>`}
       ${item.id === 'breakdown' && on && views.length
         ? html`<label class="builder__opens small"><span>Opens on</span>
             <select class="select select--sm" data-opens>${views.map((view) => html`<option value="${view}" ${view === snapshot().breakdownView ? 'selected' : ''}>${VIEW_LABELS[view]}</option>`)}</select>
@@ -89,8 +102,13 @@ export async function mount(element, context) {
     </section>`;
   }
 
+  function startHint() {
+    if (state.start === 'blank') return 'Nothing is ticked yet: add only what you want.';
+    if (state.start) return `Everything ${HUB_PRESETS[state.start].label} shows is ticked. Untick what you don’t need.`;
+    return 'Pick one to replace your choices below.';
+  }
   function tabSummary() {
-    const tabs = ['Overview', ...BUILDER_GROUPS.filter((item) => item.tab && has(item.tab)).map((item) => item.title)];
+    const tabs = ['Overview', ...state.order.tabs.filter(has).map((id) => BUILDER_GROUPS.find((item) => item.tab === id).title)];
     return tabs.length === 1 ? 'One page, no tabs' : `${tabs.length} tabs: ${tabs.join(', ')}`;
   }
 
@@ -112,11 +130,13 @@ export async function mount(element, context) {
               <div class="seg builder__start" role="radiogroup" aria-labelledby="start-label">
                 ${[['blank', 'Blank'], ['light', 'Light'], ['default', 'Default'], ['advanced', 'Advanced']].map(([id, label]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${state.start === id}" data-start="${id}">${label}</button>`)}
               </div>
-              <span class="field__hint">${state.start === 'blank' ? 'Nothing is ticked yet: add only what you want.' : state.start ? `Everything ${HUB_PRESETS[state.start].label} shows is ticked. Untick what you don’t need.` : 'Pick one to replace your choices below.'}</span>
+              <span class="field__hint" data-start-hint>${startHint()}</span>
             </div>
             <p class="small builder__tabs">${icon('layers', { size: 15 })} <span data-tab-summary>${tabSummary()}</span></p>
           </section>
-          ${BUILDER_GROUPS.map(group)}
+          ${BUILDER_GROUPS.filter((item) => !item.tab).map(group)}
+          <div class="builder__tabs-head"><h2 class="builder__sub">Tabs</h2><span class="small muted">${icon('grip', { size: 14 })} Drag a tab, or anything with this handle, to change the order.</span></div>
+          <div class="builder__tablist" data-sort="tabs">${state.order.tabs.map((id) => group(BUILDER_GROUPS.find((item) => item.tab === id)))}</div>
           <div class="builder__bar">
             <button type="button" class="btn builder__preview-btn" data-open-preview>${icon('eye', { size: 15 })} Preview</button>
             ${editing ? html`<button type="button" class="btn btn--ghost builder__delete" data-delete>${icon('trash', { size: 15 })} Delete</button>` : ''}
@@ -153,6 +173,8 @@ export async function mount(element, context) {
     if (frame?.contentWindow) frame.contentWindow.location.replace(new URL(previewHash(), location.href).href);
     const summary = $('[data-tab-summary]', element);
     if (summary) summary.textContent = tabSummary();
+    const hint = $('[data-start-hint]', element);
+    if (hint) hint.textContent = startHint();
   }
   // Ticking redraws only the groups (so the name keeps its focus) and then the preview.
   function redrawGroups() {
@@ -165,11 +187,76 @@ export async function mount(element, context) {
     refreshPreview();
   }
 
+  // ───────────────────── drag to reorder (mouse, touch and keyboard) ─────────────────────
+  function saveOrder(list) {
+    const box = $(`[data-sort="${list}"]`, element);
+    state.order[list] = [...box.children].map((child) => child.dataset.id).filter(Boolean);
+    state.start = null;
+    $('[data-start][aria-checked="true"]', element)?.setAttribute('aria-checked', 'false');
+    // The Breakdown "Opens on" list follows the order of the views.
+    if (list === 'breakdown') { const old = $('[data-group="breakdown"]', element); const fresh = document.createElement('div'); setHtml(fresh, group(BUILDER_GROUPS.find((item) => item.id === 'breakdown'))); old.replaceWith(fresh.firstElementChild); }
+    refreshPreview();
+  }
+  let drag = null;
+  function onPointerMove(event) {
+    if (!drag) return;
+    event.preventDefault();
+    const { item, box } = drag;
+    const y = event.clientY;
+    item.style.transform = `translateY(${y - drag.startY}px)`;
+    const siblings = [...box.children].filter((child) => child !== item && child.dataset.id);
+    const before = siblings.find((child) => { const rect = child.getBoundingClientRect(); return y < rect.top + rect.height / 2; });
+    const next = before || null;
+    if (item.nextElementSibling !== next) {
+      const top = item.getBoundingClientRect().top;
+      box.insertBefore(item, next);
+      drag.startY += item.getBoundingClientRect().top - top;
+      item.style.transform = `translateY(${y - drag.startY}px)`;
+    }
+    if (y < 70) scrollBy(0, -14); else if (y > innerHeight - 90) scrollBy(0, 14);
+  }
+  function endDrag() {
+    if (!drag) return;
+    const { item, list } = drag;
+    item.classList.remove('is-dragging');
+    item.style.transform = '';
+    drag = null;
+    document.body.classList.remove('is-sorting');
+    saveOrder(list);
+  }
+
   render();
   const observer = new ResizeObserver(fit);
   observer.observe(element);
 
+  addEventListener('pointermove', onPointerMove, { passive: false });
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
   const offs = [
+    () => { removeEventListener('pointermove', onPointerMove); removeEventListener('pointerup', endDrag); removeEventListener('pointercancel', endDrag); },
+    on(element, 'pointerdown', '[data-grip]', (event, handle) => {
+      if (handle.disabled || event.button > 0) return;
+      event.preventDefault();
+      const item = handle.closest('[data-id]');
+      const box = item.parentElement;
+      drag = { item, box, list: box.dataset.sort, startY: event.clientY };
+      item.classList.add('is-dragging');
+      document.body.classList.add('is-sorting');
+    }),
+    on(element, 'keydown', '[data-grip]', (event, handle) => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      const item = handle.closest('[data-id]');
+      const box = item.parentElement;
+      const target = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling?.nextElementSibling ?? null;
+      if (event.key === 'ArrowUp' && !target) return;
+      if (event.key === 'ArrowDown' && !item.nextElementSibling) return;
+      box.insertBefore(item, target);
+      const list = box.dataset.sort;
+      const id = item.dataset.id;
+      saveOrder(list);
+      $(`[data-sort="${list}"] > [data-id="${id}"] [data-grip]`, element)?.focus();
+    }),
     on(element, 'change', '[data-module]', (event, input) => {
       const id = input.dataset.module;
       if (input.checked) state.modules.add(id); else state.modules.delete(id);
