@@ -56,8 +56,10 @@ function teacherRow(t) {
   return html`<li class="tlist__row" data-teacher="${t.user_id}">
     <div class="tlist__who">
       <span><b>${t.name}</b>${t.is_me ? html` <span class="small muted">(you)</span>` : ''}</span>
-      <span class="small muted tlist__meta">${t.email}${t.school ? html` · ${t.school}` : ''}</span>
+      <span class="small muted tlist__meta">${t.email}${t.school ? html` · ${t.school}` : ''}${t.role === 'slt' ? ' · Senior leadership' : ''}</span>
     </div>
+    ${t.school_id && 'role' in t ? html`<button type="button" class="btn btn--sm tlist__role" data-role="${t.user_id}" data-to="${t.role === 'slt' ? 'teacher' : 'slt'}"
+      title="Senior leaders choose their school’s exam boards">${t.role === 'slt' ? 'Make teacher' : 'Make SLT'}</button>` : ''}
     <span class="small muted tlist__classes">${classes} ${classes === 1 ? 'class' : 'classes'}</span>
     ${t.is_admin
       ? html`<span class="tag tag--good tlist__end" title="Administrators have every teacher and pupil feature">Administrator</span>`
@@ -85,6 +87,7 @@ function view(list, staff) {
           <li><b>Their log-in email</b> means they asked from an account made with that school email and confirmed it, so the inbox is theirs.</li>
           <li><b>Partner school address</b> means the email is on a partner school’s domain, such as @reachfree.co.uk. Only partner schools can ask.</li>
           <li>Approving gives them the Teacher terminal straight away.</li>
+          <li><b>Make SLT</b> makes a teacher one of their school’s senior leaders. Senior leaders choose the school’s exam boards.</li>
           <li><b>Remove access</b> takes the Teacher terminal away. Their classes and homework are kept but closed, and they come back if you approve them again.</li>
         </ul>
       </aside>
@@ -118,6 +121,18 @@ export async function mount(element, context) {
   });
   on(element, 'click', '[data-decline]', (_, button) => openDecline(list.find(x => x.id === button.dataset.decline)));
   on(element, 'click', '[data-remove]', (_, button) => openRemove(staff.teachers.find(t => t.user_id === button.dataset.remove)));
+  on(element, 'click', '[data-role]', async (_, button) => {
+    const t = staff.teachers.find(x => x.user_id === button.dataset.role);
+    button.disabled = true;
+    try {
+      staff = await api.ownerSetStaffRole(t.user_id, button.dataset.to);
+      toast(button.dataset.to === 'slt' ? `${t.name} is now senior leadership at ${t.school}.` : `${t.name} is now a teacher.`, { type: 'success' });
+    } catch (error) {
+      toast(error.message || 'Please try again.', { type: 'error' });
+      staff = await api.ownerTeachers().catch(() => staff);
+    }
+    draw();
+  });
   async function openRemove(t) {
     const classes = Number(t.classes) || 0;
     const answer = await openModal({

@@ -26,6 +26,10 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
     ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
 
+// Exam boards page link. SLT and site owners change the boards; other teachers can look.
+const schoolLink = school => school && (school.school_id || school.is_admin) ? html`<p class="small tt-school">
+  <a href="#/teacher/school">${school.role === 'slt' || school.is_admin ? 'Choose your school’s exam boards' : 'See your school’s exam boards'}</a>${school.school ? html` · ${school.school}${school.role === 'slt' ? ' · Senior leadership' : ''}` : ''}</p>` : '';
+
 const EXTRA_TIME = [0, 10, 25, 50, 100];
 const extraTimeSelect = m => {
   const pct = Number(m.extra_time_pct) || 0;
@@ -196,8 +200,9 @@ export async function mount(element, context) {
     hw.homework = hw.homework.map(h => ({ ...h, visible_at: extra.get(h.homework_id)?.visible_at ?? h.visible_at, extensions: extra.get(h.homework_id)?.extensions ?? h.extensions }));
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
-    const [all, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects, await mine)}${archivedClasses(all.filter(c => c.archived))}`;
+    const [all, invites, school] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : [],
+      typeof api.mySchool === 'function' ? api.mySchool().catch(() => null) : null]);
+    content = html`${schoolLink(school)}${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects, await mine)}${archivedClasses(all.filter(c => c.archived))}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
