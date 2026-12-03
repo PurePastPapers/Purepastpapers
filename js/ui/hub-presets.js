@@ -17,15 +17,14 @@ export const HUB_MODULES = [
   { id: 'overview.focus', area: 'Overview', label: 'Topics to work on and your strongest topics' },
   { id: 'overview.recent-papers', area: 'Overview', label: 'Latest paper and test scores' },
   { id: 'overview.weekly', area: 'Overview', label: 'Questions answered each week (chart)' },
-  { id: 'overview.difficulty', area: 'Overview', label: 'Accuracy by difficulty' },
+  { id: 'overview.marks', area: 'Overview', label: 'Accuracy by question marks' },
   { id: 'overview.by-subject', area: 'Overview', label: 'By subject table' },
   { id: 'overview.recent', area: 'Overview', label: 'Recent activity' },
   { id: 'overview.flashcards-link', area: 'Overview', label: 'Link to your flashcard progress' },
   // Questions
   { id: 'tab.questions', area: 'Questions', label: 'Questions tab: every question you have answered' },
   { id: 'questions.retry-weak', area: 'Questions', label: '"Retry below 70%" button' },
-  { id: 'questions.difficulty-filter', area: 'Questions', label: 'Filter by difficulty' },
-  { id: 'questions.difficulty-col', area: 'Questions', label: 'Difficulty column' },
+  { id: 'questions.marks-filter', area: 'Questions', label: 'Filter by question marks' },
   { id: 'questions.tries-col', area: 'Questions', label: 'Tries column' },
   // Breakdown
   { id: 'tab.breakdown', area: 'Breakdown', label: 'Breakdown tab' },
@@ -68,8 +67,8 @@ export const HUB_PRESETS = {
     blurb: 'Everything',
     modules: [
       'tabs', 'study-summary-link', 'wrong-test',
-      'stat.answered', 'stat.average', 'stat.marks', 'stat.papers', 'stat.streak', 'overview.weekly', 'overview.difficulty', 'overview.by-subject', 'overview.recent',
-      'tab.questions', 'questions.retry-weak', 'questions.difficulty-filter', 'questions.difficulty-col', 'questions.tries-col',
+      'stat.answered', 'stat.average', 'stat.marks', 'stat.papers', 'stat.streak', 'overview.weekly', 'overview.marks', 'overview.by-subject', 'overview.recent',
+      'tab.questions', 'questions.retry-weak', 'questions.marks-filter', 'questions.tries-col',
       'tab.breakdown', 'breakdown.topics', 'breakdown.papers', 'breakdown.spec', 'breakdown.picker',
       'tab.papers', 'papers.trend', 'papers.type-filter', 'papers.time-col',
       'tab.flashcards',

@@ -25,7 +25,7 @@ import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
 import { HUB_PRESETS, presetId, presetModules } from '../hub-presets.js';
-import { paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
+import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
 const ALL_TABS = [
@@ -182,7 +182,7 @@ export async function mount(element, context) {
 
   function overview() {
     const score = totals(latestList);
-    const levels = byDifficulty(latestList).filter((level) => level.count);
+    const levels = byMarks(latestList);
     const recent = [...attempts, ...waitingList.map((entry) => ({ ...entry, waiting: true, timestamp: entry.updated_at }))]
       .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, preset.recentCount || 8);
     const stats = [
@@ -200,9 +200,9 @@ export async function mount(element, context) {
           <div class="card__head"><h2 class="card__title">Questions answered each week</h2><span class="small muted">Last 8 weeks</span></div>
           <div data-chart="activity"></div>
         </section>`;
-    const difficulty = has('overview.difficulty') && html`<section class="card ruled tilt-4">
+    const difficulty = has('overview.marks') && html`<section class="card ruled tilt-4">
           <i class="tape tape--c" aria-hidden="true"></i>
-          <div class="card__head"><h2 class="card__title">Accuracy by difficulty</h2><span class="small muted">Latest attempt at each question</span></div>
+          <div class="card__head"><h2 class="card__title">Accuracy by question marks</h2><span class="small muted">Latest attempt at each question</span></div>
           ${levels.length
             ? html`<div class="meterlist">
                 ${levels.map(
@@ -211,7 +211,7 @@ export async function mount(element, context) {
                       <span class="meterlist__value">${fmtPercent(level.percentage)} · ${plural(level.count, 'question')}</span>`,
                 )}
               </div>`
-            : html`<p class="muted small">Answer some questions to see how you do at each level.</p>`}
+            : html`<p class="muted small">Answer some questions to see how you do on short and long questions.</p>`}
         </section>`;
     const focus = has('overview.focus') && focusCard();
     const papers = has('overview.recent-papers') && recentPapersCard();
@@ -332,7 +332,7 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── questions ─────────────────────────────────
 
-  const questionFilters = { status: context.query.show === 'waiting' && waitingList.length ? 'waiting' : 'all', difficulty: 'all' };
+  const questionFilters = { status: context.query.show === 'waiting' && waitingList.length ? 'waiting' : 'all', marks: 'all' };
 
   function questionsTable() {
     const counts = attemptCounts(attempts);
@@ -349,13 +349,13 @@ export async function mount(element, context) {
     const rows = all.filter(
       (attempt) =>
         (questionFilters.status === 'all' || (questionFilters.status === 'waiting' ? attempt.waiting : !attempt.waiting && ragFor(scoreOf(attempt)) === questionFilters.status)) &&
-        (questionFilters.difficulty === 'all' || attempt.difficulty === questionFilters.difficulty),
+        (questionFilters.marks === 'all' || markBandOf(attempt.max_marks ?? find(attempt.question_id)?.question.marks ?? 0).id === questionFilters.marks),
     );
     if (!rows.length) return html`<p class="muted" style="padding:16px 0">No questions match these filters.</p>`;
     return html`<div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th>Question</th><th>Topic</th>${has('questions.difficulty-col') ? html`<th>Difficulty</th>` : ''}<th>Latest score</th>${has('questions.tries-col') ? html`<th class="num">Tries</th>` : ''}<th>Last tried</th><th><span class="sr-only">Actions</span></th></tr>
+            <tr><th>Question</th><th>Topic</th><th>Latest score</th>${has('questions.tries-col') ? html`<th class="num">Tries</th>` : ''}<th>Last tried</th><th><span class="sr-only">Actions</span></th></tr>
           </thead>
           <tbody>
             ${rows.slice(0, 200).map((attempt) => {
@@ -369,7 +369,6 @@ export async function mount(element, context) {
                     : html`<span class="muted">Question no longer in the bank</span>`}
                 </td>
                 <td>${found ? html`<span class="tag">${specIndex.topicOf(found.question.primary_spec_points[0])?.title || '—'}</span>` : ''}</td>
-                ${has('questions.difficulty-col') ? html`<td>${difficultyBadge(attempt.difficulty)}</td>` : ''}
                 <td class="nowrap">${attempt.waiting
                   ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
                   : html`${ragBadge(ragFor(score), score, { label: false })} <span class="small muted num">${attempt.marks_awarded}/${attempt.max_marks}</span>`}</td>
@@ -404,8 +403,8 @@ export async function mount(element, context) {
         <div class="chips" role="group" aria-label="Filter by result">
           ${chip('status', 'all', 'All results')} ${waitingList.length ? chip('status', 'waiting', `Not marked yet (${waitingList.length})`) : ''} ${chip('status', 'red', RAG_LABELS.red)} ${chip('status', 'amber', RAG_LABELS.amber)} ${chip('status', 'green', RAG_LABELS.green)}
         </div>
-        ${has('questions.difficulty-filter') ? html`<div class="chips" role="group" aria-label="Filter by difficulty">
-          ${chip('difficulty', 'all', 'All difficulties')} ${DIFFICULTIES.map((difficulty) => chip('difficulty', difficulty.id, difficulty.label))}
+        ${has('questions.marks-filter') ? html`<div class="chips" role="group" aria-label="Filter by marks">
+          ${chip('marks', 'all', 'Any number of marks')} ${byMarks(latestList).map((band) => chip('marks', band.id, band.label))}
         </div>` : ''}
       </div>
       <div data-qtable>${questionsTable()}</div>
@@ -414,16 +413,11 @@ export async function mount(element, context) {
 
   // ───────────────────────────────── topics ─────────────────────────────────
 
-  function difficultyLine(entry) {
-    const parts = DIFFICULTIES.filter((difficulty) => entry.byDifficulty[difficulty.id]).map((difficulty) => {
-      const level = entry.byDifficulty[difficulty.id];
-      return `${difficulty.label} ${fmtPercent(percent(level.awarded, level.max))}`;
-    });
-    return parts.join(' · ');
-  }
+  const marksLine = (attempts) => byMarks(attempts || []).map((band) => `${band.label} ${fmtPercent(band.percentage)}`).join(' · ');
 
   function topicsForSubject(bundle, sectionId = null) {
     const mastery = masteryByNode(latest, bundle.questionsById, specIndex);
+    const byNode = attemptsByNode(latest, bundle.questionsById, specIndex);
     const learned = api.learnedSet();
     return html`${bundle.spec.sections.filter((section) => !sectionId || section.id === sectionId).map(
       (section) =>
@@ -446,7 +440,7 @@ export async function mount(element, context) {
               </summary>
               <div class="stack stack--sm" style="padding:10px 0 4px">
                 ${entry
-                  ? html`<p class="small muted">${plural(entry.count, 'question')} answered · ${entry.awarded}/${entry.max} marks · ${difficultyLine(entry)}</p>`
+                  ? html`<p class="small muted">${plural(entry.count, 'question')} answered · ${entry.awarded}/${entry.max} marks · ${marksLine(byNode.get(topic.id))}</p>`
                   : html`<p class="small muted">No questions answered in this topic yet.</p>`}
                 <ul class="pointlist">
                   ${topic.points.map((point) => {
@@ -554,15 +548,10 @@ export async function mount(element, context) {
     </section>`;
   }
 
-  function difficultyMeters(byLevel) {
-    const levels = DIFFICULTIES.filter((difficulty) => byLevel[difficulty.id]?.max).map((difficulty) => {
-      const level = byLevel[difficulty.id];
-      const value = percent(level.awarded, level.max);
-      return { label: difficulty.label, value, rag: ragFor(value), count: level.count };
-    });
-    return levels.length
-      ? html`<div class="meterlist">${levels.map((level) => html`<span class="meterlist__name">${level.label}</span>${meter(level.value, level.rag, `${level.label}: ${fmtPercent(level.value)}`)}
-          <span class="meterlist__value">${fmtPercent(level.value)} · ${plural(level.count, 'question')}</span>`)}</div>`
+  function marksMeters(bands) {
+    return bands.length
+      ? html`<div class="meterlist">${bands.map((band) => html`<span class="meterlist__name">${band.label}</span>${meter(band.percentage, band.rag, `${band.label}: ${fmtPercent(band.percentage)}`)}
+          <span class="meterlist__value">${fmtPercent(band.percentage)} · ${plural(band.count, 'question')}</span>`)}</div>`
       : html`<p class="small muted">No questions yet.</p>`;
   }
 
@@ -605,8 +594,8 @@ export async function mount(element, context) {
           </section>
           <section class="card ruled tilt-3">
             <i class="tape tape--c" aria-hidden="true"></i>
-            <div class="card__head"><h2 class="card__title">By difficulty</h2></div>
-            ${difficultyMeters(entry.byDifficulty)}
+            <div class="card__head"><h2 class="card__title">By question marks</h2></div>
+            ${marksMeters(byMarks(attemptsByNode(latest, bundle.questionsById, specIndex).get(topic.id) || []))}
           </section>
         </div>
       </div>
@@ -688,8 +677,8 @@ export async function mount(element, context) {
           </section>
           <section class="card ruled tilt-3">
             <i class="tape tape--c" aria-hidden="true"></i>
-            <div class="card__head"><h2 class="card__title">By difficulty</h2></div>
-            ${difficultyMeters(group.byDifficulty)}
+            <div class="card__head"><h2 class="card__title">By question marks</h2></div>
+            ${marksMeters(group.byMarks)}
           </section>
         </div>
       </div>

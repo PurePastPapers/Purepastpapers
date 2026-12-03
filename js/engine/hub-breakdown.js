@@ -78,7 +78,7 @@ export function paperTypeBreakdown(bundle, latest, paperAttempts) {
   const groups = new Map();
   const groupFor = (name) => {
     const key = typeKey(name);
-    if (!groups.has(key)) groups.set(key, { key, name, count: 0, awarded: 0, max: 0, topics: new Map(), byDifficulty: {}, sittings: [], codes: new Set(), recent: [] });
+    if (!groups.has(key)) groups.set(key, { key, name, count: 0, awarded: 0, max: 0, topics: new Map(), attempts: [], sittings: [], codes: new Set(), recent: [] });
     return groups.get(key);
   };
   for (const attempt of latest.values()) {
@@ -95,8 +95,7 @@ export function paperTypeBreakdown(bundle, latest, paperAttempts) {
     group.max += attempt.max_marks;
     group.codes.add(`${paper.level === 'AS' ? 'AS ' : ''}${paper.paper_code}`);
     group.recent.push(attempt);
-    const level = (group.byDifficulty[attempt.difficulty] ||= { awarded: 0, max: 0, count: 0 });
-    level.awarded += attempt.marks_awarded; level.max += attempt.max_marks; level.count += 1;
+    group.attempts.push(attempt);
     if (topic) {
       const entry = group.topics.get(topic.id) || { topic, awarded: 0, max: 0, count: 0 };
       entry.awarded += attempt.marks_awarded; entry.max += attempt.max_marks; entry.count += 1;
@@ -123,9 +122,10 @@ export function paperTypeBreakdown(bundle, latest, paperAttempts) {
         percentage,
         rag: ragFor(percentage),
         topics,
-        weakest: topics.length > 1 ? topics[0] : null,
-        strongest: topics.length > 1 ? topics[topics.length - 1] : null,
+        // A topic needs two or more questions to count as weakest or strongest, so one lucky answer doesn't.
+        ...(() => { const sure = topics.filter((entry) => entry.count >= 2); return { weakest: sure.length > 1 ? sure[0] : null, strongest: sure.length > 1 ? sure[sure.length - 1] : null }; })(),
         sittings: group.sittings.sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)),
+        byMarks: byMarks(group.attempts),
         recent: group.recent.sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, 5),
       };
     })
@@ -136,4 +136,52 @@ export function paperTypeBreakdown(bundle, latest, paperAttempts) {
 function sectionOrder(name, sectionTitles) {
   const index = sectionTitles.findIndex((title) => title.toLowerCase() === name.toLowerCase());
   return index < 0 ? sectionTitles.length : index;
+}
+
+/** Question sizes, by the marks a question is worth. Shared by every subject: short
+ * science questions land in the small bands, essays (History 20 or 25, Politics 30) in the big ones. */
+export const MARK_BANDS = [
+  { id: '1-2', min: 1, max: 2 },
+  { id: '3-4', min: 3, max: 4 },
+  { id: '5-6', min: 5, max: 6 },
+  { id: '7-9', min: 7, max: 9 },
+  { id: '10-12', min: 10, max: 12 },
+  { id: '13-19', min: 13, max: 19 },
+  { id: '20-25', min: 20, max: 25 },
+  { id: '26+', min: 26, max: Infinity },
+].map((band) => ({ ...band, label: band.max === Infinity ? `${band.min}+ marks` : band.min === band.max ? `${band.min} marks` : `${band.min}–${band.max} marks` }));
+
+export const markBandOf = (maxMarks) => MARK_BANDS.find((band) => maxMarks >= band.min && maxMarks <= band.max) || MARK_BANDS[0];
+
+/** How a student does on questions of each size; only sizes they have answered. */
+export function byMarks(attempts) {
+  const totals = new Map();
+  for (const attempt of attempts) {
+    if (!(attempt.max_marks > 0)) continue;
+    const band = markBandOf(attempt.max_marks);
+    const entry = totals.get(band.id) || { ...band, awarded: 0, max: 0, count: 0 };
+    entry.awarded += attempt.marks_awarded; entry.max += attempt.max_marks; entry.count += 1;
+    totals.set(band.id, entry);
+  }
+  return MARK_BANDS.filter((band) => totals.has(band.id)).map((band) => {
+    const entry = totals.get(band.id);
+    const percentage = percent(entry.awarded, entry.max);
+    return { ...entry, percentage, rag: ragFor(percentage) };
+  });
+}
+
+/** The latest attempts credited to each spec node (point, topic, section), as masteryByNode credits them. */
+export function attemptsByNode(latest, questionsById, specIndex) {
+  const map = new Map();
+  for (const attempt of latest.values()) {
+    const question = questionsById.get(attempt.question_id);
+    if (!question) continue;
+    const credited = new Set();
+    for (const tag of question.primary_spec_points || []) for (const node of specIndex.lineage(tag)) credited.add(node.id);
+    for (const id of credited) {
+      if (!map.has(id)) map.set(id, []);
+      map.get(id).push(attempt);
+    }
+  }
+  return map;
 }
