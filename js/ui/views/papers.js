@@ -17,7 +17,8 @@ import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../u
 import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
-import { canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
+import { canSitPaper, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 
 const INTRO = {
   real_past_paper: 'Find exam papers and official resources for your subjects',
@@ -65,6 +66,12 @@ export async function mount(element, context) {
   if (isEnrolled && progress.preferences.lastSubject !== subject.subject_id) api.setPreference('lastSubject', subject.subject_id);
 
   const papers = bundle.papers.filter((paper) => paper.paper_type === paperType);
+  // Teacher accounts can set a paper as homework. Teachers see that in place of sitting it;
+  // administrators see both. Pupils see no change.
+  const hwRole = await homeworkRole();
+  const settable = (paper) => !paper.is_sample && paper.question_ids?.length
+    && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
+  const hwButton = (paper, primary) => html`<button type="button" class="btn btn--sm ${primary ? 'btn--primary' : ''}" data-hw-paper="${paper.paper_id}">${icon('cap', { size: 15 })} Set as homework</button>`;
   const summaries = paperSummaries(progress.paper_attempts);
   const inProgress = new Set(api.resumableSessions().map((session) => session.paper_id).filter(Boolean));
   const years = [...new Set(papers.map((paper) => paper.year).filter(Boolean))].sort((a, b) => b - a);
@@ -128,7 +135,10 @@ export async function mount(element, context) {
         ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
-      <div class="paper-card__foot">
+      ${hwRole === 'teacher' ? html`<div class="paper-card__foot">
+        ${settable(paper) ? html`<a class="btn btn--sm btn--ghost" href="${paperHref(paper)}">View</a>${hwButton(paper, true)}`
+          : html`<span class="paper-card__status" title="Some of this paper's questions are not on the site yet, so it can't be set as homework.">Not all questions on the site yet</span><a class="btn btn--sm" href="${paperHref(paper)}">View</a>`}
+      </div>` : html`<div class="paper-card__foot">
         ${status === 'done'
           ? html`<span class="paper-card__score"><b>${Math.round(summary.best.percentage)}%</b>${summary.best.grade && subject.grade_policy !== 'raw_marks_only'
                 ? html`<span class="grade-stamp" data-rag="${ragFor(summary.best.percentage)}" title="Indicative grade">${summary.best.grade}</span>`
@@ -140,7 +150,7 @@ export async function mount(element, context) {
             : paper.resources_only
               ? html`<span class="paper-card__status">${paper.catalogue_verified ? 'Source resources' : 'Source unavailable'}</span><a class="btn btn--sm" href="${paperHref(paper)}">View resources</a>`
               : html`<span class="paper-card__status">Not started</span><a class="btn btn--sm" href="${paperHref(paper)}">${action}</a>`}
-      </div>
+      </div>${hwRole === 'admin' && settable(paper) ? html`<div class="paper-card__hw">${hwButton(paper, false)}</div>` : ''}`}
     </li>`;
   }
 
@@ -282,6 +292,13 @@ export async function mount(element, context) {
     next.focus();
     next.click();
   });
+  on(element, 'click', '[data-hw-paper]', (event, button) => {
+    const paper = bundle.papersById.get(button.dataset.hwPaper);
+    if (!paper || hwRole === 'none') return;
+    setAsHomework({ subjectId: subject.subject_id, kind: 'paper', paperId: paper.paper_id, title: paper.title,
+      back: { href: location.hash, label: 'Back to Past papers' } }, context.navigate);
+  });
+
   on(element, 'click', '[data-filter]', (event, chip) => {
     filters[chip.dataset.filter] = chip.dataset.value;
     if (chip.dataset.filter === 'tier') {

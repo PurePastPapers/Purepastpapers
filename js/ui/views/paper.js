@@ -16,6 +16,7 @@ import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
 import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
+import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { icon } from '../icons.js';
 import { paperDisplayTitle } from '../paper-title.js';
 import { assessmentResourceLinks } from '../assessment-resources.js';
@@ -125,6 +126,12 @@ export async function mount(element, context) {
     hasQuestions: Boolean(practiceQuestions.length),
     hasPaperPdf: Boolean(pdf),
   });
+  // Teacher accounts can set this paper as homework: teachers in place of sitting it,
+  // administrators as well as sitting it. Pupils see no change.
+  const hwRole = await homeworkRole();
+  const settable = !paper.is_sample && paper.question_ids?.length
+    && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
+  const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
   const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
@@ -139,10 +146,12 @@ export async function mount(element, context) {
           ...(paper.year ? [{ label: `${paper.series} ${paper.year}` }] : []),
         ],
         title: paperDisplayTitle(paper),
-        actions: openSession
+        actions: hwRole === 'teacher'
+          ? hwButton
+          : openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
-          : paper.resources_only ? '' : html`${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${timedLabel})</button>
+          : paper.resources_only ? '' : html`${hwButton}${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${timedLabel})</button>
               <button type="button" class="btn" data-start="untimed">Sit untimed</button>` : ''}
               <button type="button" class="btn" data-log>Log a score</button>`,
       })}
@@ -215,6 +224,11 @@ export async function mount(element, context) {
         </aside>
       </div>`,
   );
+
+  on(element, 'click', '[data-hw-paper]', () => {
+    setAsHomework({ subjectId: subject.subject_id, kind: 'paper', paperId: paper.paper_id, title: paper.title,
+      back: { href: location.hash, label: 'Back to the paper' } }, context.navigate);
+  });
 
   on(element, 'click', '[data-more]', () => {
     showAll = !showAll;
