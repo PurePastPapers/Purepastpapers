@@ -6,6 +6,7 @@ import { icon } from '../icons.js';
 import { getSubject, getSubjects } from '../../data/content-repository.js';
 import { teacherCanSee } from './join-class.js?v=join-1';
 import { classHomework, classSubject, initMarkbook, openBook, shelf } from './terminal-book.js';
+import { boardAllowed, schoolBoards } from '../../data/school-boards.js';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
 const card = (title, body) => html`<section class="card ruled stack"><h2 class="card__title">${title}</h2>${body}</section>`;
@@ -13,7 +14,11 @@ const subjectLabel = s => s ? `${s.level} ${s.subject} (${s.board} ${s.spec_code
 const LEVEL_ORDER = ['A-Level', 'Level 3', 'GCSE', 'Level 1/2'];
 // Subject picker for a new class, grouped by level. One class is for one subject.
 // The teacher's own subjects (Account > Subjects I teach) come first.
+// The school's exam boards (schools step 4), set by mount before drawing. A class's current
+// subject always stays in its own list, even if the school has since chosen another board.
+let boardRules = null;
 function subjectSelect(subjects, taken, selected = '', mine = []) {
+  subjects = subjects.filter(s => s.subject_id === selected || boardAllowed(boardRules, s));
   const levels = [...new Set(subjects.map(s => s.level))].sort((a, b) => (LEVEL_ORDER.indexOf(a) + 99) % 99 - (LEVEL_ORDER.indexOf(b) + 99) % 99);
   const option = (s, prefix = '') => html`<option value="${s.subject_id}" ${s.subject_id === selected ? 'selected' : ''} data-name="${s.level} ${s.subject}">${prefix}${s.subject} · ${s.board} ${s.spec_code}${taken.has(s.subject_id) ? ' (you have a class for this)' : ''}</option>`;
   const own = subjects.filter(s => mine.includes(s.subject_id));
@@ -23,6 +28,7 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
     ${own.length ? html`<optgroup label="Your subjects">${own.map(s => option(s, s.level + ' '))}</optgroup>` : ''}
     ${levels.map(level => rest.some(s => s.level === level) ? html`<optgroup label="${own.length ? `Other ${level}` : level}">${rest.filter(s => s.level === level).map(s => option(s))}</optgroup>` : '')}
     </select></label>
+    ${boardRules?.byCourse.size ? html`<p class="small muted" style="margin-top:-4px">Only the exam boards ${boardRules.school} uses are listed. <a href="#/teacher/school">See your school’s exam boards</a>.</p>` : ''}
     ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
 
@@ -180,6 +186,7 @@ export async function mount(element, context) {
   const withTeachers = async c => c && Object.assign(c, (await teacherInfo).get(c.id) || {});
   const detail = classId ? await withTeachers(await api.teacherClass({ class_id: classId })) : null;
   const subjects = pupil ? [] : await getSubjects();
+  boardRules = pupil ? null : await schoolBoards();
   // The teacher's own subjects go first in the subject picker. None if the functions are not deployed.
   const mine = pupil || typeof api.teacherMySubjects !== 'function' ? Promise.resolve([]) : api.teacherMySubjects().then(r => r?.subjects || [], () => []);
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;

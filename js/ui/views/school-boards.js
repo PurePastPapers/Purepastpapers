@@ -8,6 +8,7 @@ import { html, on, setHtml } from '../../core/dom.js';
 import { pageHead, toast } from '../ui.js';
 import { getSubjects } from '../../data/content-repository.js';
 import { groupCourses } from '../../data/courses.js';
+import { forgetSchoolBoards } from '../../data/school-boards.js';
 
 // AQA lists English Literature A and B as separate subjects: name the variant so they can be told apart.
 const specLabel = (s) => `${s.board} ${s.spec_code}${/\s[A-Z]$/.test(s.subject) ? ` (Literature ${s.subject.slice(-1)})` : ''}`;
@@ -36,7 +37,7 @@ function view(info, courses, schools) {
       <select class="input" data-school>${schools.map((s) => html`<option value="${s.id}" ${s.id === info.school_id ? 'selected' : ''}>${s.name}</option>`)}</select></label>` : ''}
     <section class="card ruled stack">
       <p>${editable
-        ? 'Tick the exam board your school uses for each course. Soon, pupils at your school will only see the boards you tick, and new classes will have to use one of them. Tick more than one only when year groups are on different specs, for example during a change of specification.'
+        ? 'Tick the exam board your school uses for each course. Pupils at your school only see the boards you tick when they add subjects, and new classes must use one of them. Pupils already studying another board are asked to switch; their progress is kept. Tick more than one only when year groups are on different specs, for example during a change of specification.'
         : 'Your school’s senior leaders choose which exam board pupils and classes use for each course. Ask them if something here looks wrong.'}</p>
       <p class="small muted">Courses offered by only one board are not listed: there is nothing to choose.
         ${latest ? html`Last changed by ${latest.set_by_name || 'someone'} on ${day(latest.set_at)}.` : ''}</p>
@@ -68,6 +69,7 @@ export async function mount(element, context) {
     row.querySelectorAll('[data-spec]').forEach((b) => { b.disabled = true; });
     try {
       info = await api.sltSetCourse(row.dataset.course, ids, me.is_admin ? schoolId : null);
+      forgetSchoolBoards();
       toast('Saved.', { type: 'success', timeout: 1800 });
     } catch (error) {
       toast(error.message || 'Could not save. Try again.', { type: 'error' });

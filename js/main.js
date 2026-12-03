@@ -23,7 +23,7 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
-const terminalView = () => import('./ui/views/teacher-terminal.js?v=schools-3');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=schools-4');
 const joinView = () => import('./ui/views/join-class.js?v=join-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=homework-manage-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=homework-manage-1'))[name] });
@@ -58,7 +58,7 @@ const ROUTES = [
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
   { path: '/reset-password', load: () => import('./ui/views/recovery.js'), options: { mode: 'reset' } },
-  { path: '/subjects', load: () => import('./ui/views/subjects.js?v=board-waitlist-1') },
+  { path: '/subjects', load: () => import('./ui/views/subjects.js?v=schools-4') },
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=set-from-1') },
@@ -80,7 +80,7 @@ const ROUTES = [
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },
   { path: '/teacher/class/:classId/pupil/:studentId', load: () => import('./ui/views/teacher-pupil.js?v=pupil-progress-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
-  { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=school-boards-1'), auth: true, staff: true },
+  { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=schools-4'), auth: true, staff: true },
   { path: '/teacher/set-homework', load: () => import('./ui/views/set-homework-from.js?v=set-from-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
   { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },

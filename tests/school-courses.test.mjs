@@ -39,3 +39,19 @@ test('courses group boards and specs of the same qualification', () => {
 test('course keys are safe for the database check', () => {
   for (const s of subjects) assert.match(courseKey(s), /^[a-z0-9-]{2,80}$/, s.subject_id);
 });
+
+test('school board rules: open courses, ticked specs and changeover years', async () => {
+  const { allowedSpecs, boardAllowed } = await import('../js/data/school-boards.js');
+  const byId = (id) => subjects.find((s) => s.subject_id === id);
+  const rules = { school: 'Test School', byCourse: new Map([
+    ['a-level-physics', new Set(['AQA_ALEVEL_PHYS_7408'])],
+    ['a-level-psychology', new Set(['OCR_ALEVEL_PSYCH_H567', 'OCR_ALEVEL_PSYCH_H569'])]]) };
+  assert.ok(boardAllowed(rules, byId('AQA_ALEVEL_PHYS_7408')));
+  assert.ok(!boardAllowed(rules, byId('EDX_ALEVEL_PHYS_9PH0')));
+  assert.ok(boardAllowed(rules, byId('OCR_ALEVEL_PSYCH_H569')) && boardAllowed(rules, byId('OCR_ALEVEL_PSYCH_H567')));
+  assert.ok(!boardAllowed(rules, byId('AQA_ALEVEL_PSYCH_7182')));
+  // A course the school has not set, and no school at all, are open.
+  assert.ok(boardAllowed(rules, byId('EDX_ALEVEL_BIOL_9BN0')));
+  assert.equal(allowedSpecs(rules, byId('EDX_ALEVEL_BIOL_9BN0')), null);
+  assert.ok(boardAllowed(null, byId('EDX_ALEVEL_PHYS_9PH0')));
+});
