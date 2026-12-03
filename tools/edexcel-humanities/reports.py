@@ -19,6 +19,53 @@ extractor_spec.loader.exec_module(extractor)
 base_heading_targets = extractor.parse_heading
 QUESTION = re.compile(r"^Questions?\s*\d{1,2}", re.I)
 RANGE = re.compile(r"^Question (\d{1,2})\s*\(([a-h])\)\s*\(?(i{1,3})\)?\s*[–-]\s*\(?(i{1,3})\)?\s*$", re.I)
+SPANISH_REFERENCE = re.compile(
+    r"\bQ\s*(?:10|0?[1-9])(?!\d)(?:\([a-zivx]+\))*"
+    r"(?:\s*(?:,|and|or)\s*\([a-zivx]+\))*", re.I,
+)
+SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])")
+
+
+def explicitly_numbered_comments(path):
+    """Return only sentences with explicit publisher reference(s).
+
+    Recent Spanish Paper 1 reports discuss parts within paragraphs. A full
+    paragraph can change scope midstream, so each excerpt ends at its sentence
+    boundary. An isolated reference at the end of a page is left to the full PDF.
+    """
+    seen = set()
+    result = []
+    with fitz.open(path) as doc:
+        for number, page in enumerate(doc, 1):
+            if number < 3:
+                continue
+            for block in page.get_text("blocks"):
+                if block[6] != 0:
+                    continue
+                sentences = SENTENCE_BOUNDARY.split(" ".join(block[4].split()))
+                for index, sentence in enumerate(sentences):
+                    explicit = list(SPANISH_REFERENCE.finditer(sentence))
+                    if not explicit:
+                        continue
+                    targets = {}
+                    for reference in explicit:
+                        label = reference.group()
+                        for target in base_heading_targets(label) or []:
+                            targets[target["q"], target["part"]] = target
+                    if not targets:
+                        continue
+                    if len(sentence) < 20 and index + 1 < len(sentences):
+                        following = sentences[index + 1]
+                        if not SPANISH_REFERENCE.search(following):
+                            sentence = f"{sentence} {following}"
+                    if len(sentence) < 38 or sentence in seen:
+                        continue
+                    seen.add(sentence)
+                    title = " and ".join(f"Q{q}{part}" for q, part in targets)
+                    result.append({"id": f"inline{len(result) + 1}", "heading": title,
+                                   "targets": list(targets.values()), "pages": [number],
+                                   "paras": [{"k": "p", "t": sentence}], "figures": []})
+    return result
 
 
 def heading_targets(line):
@@ -80,6 +127,11 @@ def report_for(paper, record, cache):
         section for section in raw["sections"]
         if genuine_headings[section["heading"]] and section["targets"] == heading_targets(section["heading"])
     ]
+    if paper["official_paper_code"] == "9SP0/01":
+        inline = explicitly_numbered_comments(path)
+        directed = [section for section in inline if any(target["part"] for target in section["targets"])]
+        sections.extend(directed if sections else inline)
+        sections.sort(key=lambda section: section["pages"][0])
     for key in ("general", "summary"):
         if key in raw:
             raw[key].pop("_regions", None)

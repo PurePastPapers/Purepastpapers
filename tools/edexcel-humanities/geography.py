@@ -632,9 +632,206 @@ def build_2023_p2(qp,ms):
       print(json.dumps({'pack':result,'questions':len(records),'paper_marks':105,'printed_marks':sum(sums.values()),'question_totals':sums}))
 
 
+def build_2019_p2(qp,ms):
+    """Build June 2019 paper 2 with reviewed option, figure and scheme regions."""
+    import sys,tempfile
+    from collections import defaultdict
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'physics'))
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'boards'/'common'))
+    from render import SourceRenderer
+    from packs import write_pack
+    root=Path(__file__).resolve().parents[2];sid='EDX_ALEVEL_GEOG_9GE0';pid='EDX_9GE0_2019_JUNE_02'
+    paper=next(p for p in json.loads((root/'data/papers'/f'{sid}.json').read_text()) if p['paper_id']==pid)
+    inventory=json.loads((root/'data/imports/edexcel-geography/inventory.json').read_text())['records']
+    for source,kind in [(qp,'question_paper'),(ms,'mark_scheme')]:
+      found=[r for r in inventory if r.get('file_name')==source.name and r.get('kind')==kind and r.get('availability')=='verified_public_pdf']
+      if len(found)!=1 or sha(source)!=found[0].get('sha256'):raise ValueError(f'{kind} source revision not verified in inventory')
+    if sha(qp)!=paper['source_provenance']['question_sha256']:raise ValueError('Question source checksum mismatch')
+    # Label, question page and MediaBox vertical bounds, tariff, scheme page
+    # and start, reviewed current-spec points, source figure pages.
+    U=[
+     ('1(a)',2,129,182,4,4,110,['3.4a'],[]),
+     ('1(b)',3,83,135,12,5,65,['3.9a','3.9c'],[]),
+     ('2(a)',5,81,120,4,8,65,['7.2b'],[]),
+     ('2(b)',6,83,135,12,9,65,['7.6c','7.7a'],[]),
+     ('3(a)(i)',8,250,327,3,12,65,['4A.4c'],[43]),
+     ('3(a)(ii)',9,83,135,6,12,365,['4A.7a'],[43]),
+     ('3(b)',10,83,120,6,14,65,['4A.10c'],[]),
+     ('3(c)',11,83,158,20,15,75,['4A.4a','4A.4b'],[44,45]),
+     ('4(a)(i)',15,190,267,3,18,65,['4B.7b'],[46]),
+     ('4(a)(ii)',16,83,135,6,18,360,['4B.9b'],[46]),
+     ('4(b)',17,81,135,6,19,475,['4B.8b'],[]),
+     ('4(c)',18,83,158,20,20,402,['4B.4b'],[48,49]),
+     ('5(a)(i)',23,83,497,2,23,65,['A1_GRAPH'],[22]),
+     ('5(a)(ii)',23,499,627,2,24,65,['A1_NUM'],[]),
+     ('5(a)(iii)',24,83,135,6,25,65,['8A.1c'],[22]),
+     ('5(b)',25,83,120,8,27,65,['8A.5a'],[]),
+     ('5(c)',27,83,135,20,29,65,['8A.8b','8A.11b'],[]),
+     ('6(a)(i)',33,83,497,2,32,65,['A1_GRAPH'],[32]),
+     ('6(a)(ii)',33,499,641,2,33,65,['A1_NUM'],[]),
+     ('6(a)(iii)',34,83,135,6,34,65,['8B.1b','8B.2a'],[32]),
+     ('6(b)',35,83,135,8,36,65,['8B.12a'],[]),
+     ('6(c)',37,83,135,20,38,65,['8B.9a','8B.9b','8B.9c'],[]),
+    ]
+    valid=set(json.loads((root/'data/specs'/f'{sid}.json').read_text())['point_order'])
+    def ident(label):
+      q=int(label.split('(')[0]);return f'{pid}_Q{q:02}'+''.join('_'+v.upper() for v in re.findall(r'\(([^)]+)\)',label))
+    assets={};records=[];byq=defaultdict(list);qr,sr=SourceRenderer(qp),SourceRenderer(ms)
+    with tempfile.TemporaryDirectory() as tmp,pdfplumber.open(qp) as qdoc,pdfplumber.open(ms) as sdoc:
+      def render(renderer,regs,name):
+        f=Path(tmp)/name;renderer.render(regs,f);assets[name]=f.read_bytes();return f'assets/edexcelgeography/{pid}/{name}'
+      def resource(n):
+        if n==22:top,bottom,label=214,515,'Figure 5 and key (unscored)'
+        elif n==32:top,bottom,label=154,455,'Figure 6 and key (unscored)'
+        else:top,bottom,label=35,820,f'Resource Booklet page {n-40} (unscored)'
+        name=f'RES{n}.webp';reg=[{'page':n,'bbox':box(qdoc.pages[n-1],top,bottom,left=32,right=622)}]
+        if name not in assets:render(qr,reg,name)
+        return {'label':label,'image_url':f'assets/edexcelgeography/{pid}/{name}','source':'question_paper','source_regions':reg}
+      for i,(label,p,a,b,marks,sp,st,tags,refs) in enumerate(U):
+        q=int(label.split('(')[0]);qid=ident(label);name=qid.removeprefix(pid+'_')
+        qreg=[{'page':p,'bbox':box(qdoc.pages[p-1],a,b)}]
+        ep,et=(U[i+1][5],U[i+1][6]) if i+1<len(U) else (40,sdoc.pages[39].height)
+        sreg=[]
+        for n in range(sp,ep+1):
+          pg=sdoc.pages[n-1];top=st if n==sp else pg.cropbox[1];bottom=et if n==ep else pg.cropbox[3]
+          if bottom-top>3:sreg.append({'page':n,'bbox':box(pg,top,bottom,left=0,right=pg.width)})
+        primary=['EDX_GEOG_9GE0_'+t for t in tags]
+        if not set(primary)<=valid:raise ValueError(f'Invalid spec point {label}: {primary}')
+        full=f'Q{q:02}_FULL_CONTEXT.webp'
+        fullregs=[{'page':r[1],'bbox':box(qdoc.pages[r[1]-1],r[2],r[3])} for r in U if int(r[0].split('(')[0])==q]
+        if full not in assets:render(qr,fullregs,full)
+        context={'full_question_image_url':f'assets/edexcelgeography/{pid}/{full}'}
+        if refs:context['figures']=[resource(ref) for ref in refs]
+        record={'question_id':qid,'parent_question_id':f'{pid}_Q{q:02}','paper_id':pid,'subject_id':sid,
+         'source_type':'real_past_paper','is_sample':False,'board':'Edexcel','level':'A-Level','subject':'Geography',
+         'qualification_code':'9GE0','spec_code':'9GE0','is_as':False,'is_official_sample':False,
+         'year':2019,'series':'June','component':'02','question_number':str(q),'part_label':label,'marks':marks,
+         'estimated_minutes':max(1,round(marks*135/105)),'difficulty':'hard' if marks>=12 else ('medium' if marks>=6 else 'easy'),
+         'primary_spec_points':primary,'crossover_spec_points':[],'preview_text':label,'include_in_custom_pool':True,'extended_response':marks>=12,
+         'content':{'question_html':'','question_image_url':render(qr,qreg,name+'.webp'),
+                    'mark_scheme_html':'','mark_scheme_image_url':render(sr,sreg,name+'_scheme.webp')},
+         'scheme_scope':'part','scheme_question_number':label,'context':context,
+         'provenance':{'review_status':'model_reviewed','reviewer_type':'model','question_source_sha256':sha(qp),'scheme_source_sha256':sha(ms),
+         'source_regions':qreg,'scheme_regions':sreg,'original_parts':[label],'original_tariff_indices':[0],
+         'specification_scope':'historical_issue','official_codes':tags,'tag_precision':'model-mapped official specification points',
+         'context_basis':'whole question and referenced figures supplied unscored',
+         'difficulty_basis':'provisional band based on task tariff'}}
+        if q in (3,4):record['choice_group']=['3','4']
+        if q in (5,6):record['choice_group']=['5','6']
+        records.append(record);byq[q].append(qid)
+      sums={q:sum(r['marks'] for r in records if int(r['question_number'])==q) for q in byq}
+      if sums!={1:16,2:16,3:35,4:35,5:38,6:38}:raise ValueError(f'Question totals mismatch {sums}')
+      paper.update(question_ids=[r['question_id'] for r in records],choice_groups=[[byq[3],byq[4]],[byq[5],byq[6]]],
+                   choice_note='Answer one option in Section B and one in Section C.',source_question_count=6)
+      result=write_pack('edexcelgeography',paper,records,assets,repo=root)
+      print(json.dumps({'pack':result,'questions':len(records),'paper_marks':105,'printed_marks':sum(sums.values()),'question_totals':sums}))
+
+
+def build_2020_p2(qp,ms):
+    """Build October 2020 paper 2 with reviewed option, figure and scheme regions."""
+    import sys,tempfile
+    from collections import defaultdict
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'physics'))
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'boards'/'common'))
+    from render import SourceRenderer
+    from packs import write_pack
+    root=Path(__file__).resolve().parents[2];sid='EDX_ALEVEL_GEOG_9GE0';pid='EDX_9GE0_2020_OCTOBER_02'
+    paper=next(p for p in json.loads((root/'data/papers'/f'{sid}.json').read_text()) if p['paper_id']==pid)
+    inventory=json.loads((root/'data/imports/edexcel-geography/inventory.json').read_text())['records']
+    for source,kind in [(qp,'question_paper'),(ms,'mark_scheme')]:
+      found=[r for r in inventory if r.get('file_name')==source.name and r.get('kind')==kind and r.get('availability')=='verified_public_pdf']
+      if len(found)!=1 or sha(source)!=found[0].get('sha256'):raise ValueError(f'{kind} source revision not verified in inventory')
+    if sha(qp)!=paper['source_provenance']['question_sha256']:raise ValueError('Question source checksum mismatch')
+    # Label, question page and MediaBox vertical bounds, tariff, scheme page
+    # and start, reviewed current-spec points, source figure pages.
+    U=[
+     ('1(a)(i)',3,83,287,2,4,50,['A1_GRAPH'],[2]),
+     ('1(a)(ii)',3,289,329,1,4,145,['A1_NUM','A1_GRAPH'],[2]),
+     ('1(a)(iii)',3,374,414,1,4,245,['A1_GRAPH'],[2]),
+     ('1(b)',4,83,174,12,5,45,['3.7a'],[2]),
+     ('2(a)',6,83,136,4,8,60,['7.6c'],[]),
+     ('2(b)',7,83,122,12,9,45,['7.4b'],[]),
+     ('3(a)(i)',9,260,323,3,12,45,['4A.4b'],[43]),
+     ('3(a)(ii)',10,83,136,6,13,100,['4A.4b'],[43]),
+     ('3(b)',11,83,160,6,15,45,['4A.3a'],[]),
+     ('3(c)',12,83,136,20,17,45,['4A.9a','4A.11c'],[]),
+     ('4(a)(i)',16,185,263,3,20,45,['4B.1b','4B.1c'],[44]),
+     ('4(a)(ii)',17,83,136,6,21,45,['4B.2b','4B.7b'],[44]),
+     ('4(b)',18,83,160,6,23,45,['4B.3a'],[]),
+     ('4(c)',19,83,136,20,25,45,['4B.10a','4B.10b','4B.10c','4B.11c'],[]),
+     ('5(a)',23,254,293,4,28,45,['8A.4c'],[]),
+     ('5(b)',24,83,160,6,29,45,['8A.2a'],[45]),
+     ('5(c)',25,83,136,8,31,45,['8A.3b'],[]),
+     ('5(d)',27,83,136,20,33,45,['8A.9a','8A.12a','8A.12b'],[]),
+     ('6(a)',31,181,220,4,36,45,['8B.5b','8B.4c'],[]),
+     ('6(b)',32,83,160,6,37,62,['8B.1b','8B.2a'],[46]),
+     ('6(c)',33,83,136,8,39,45,['8B.6a','8B.6b'],[]),
+     ('6(d)',35,83,122,20,41,45,['8B.10a','8B.11b'],[]),
+    ]
+    valid=set(json.loads((root/'data/specs'/f'{sid}.json').read_text())['point_order'])
+    def ident(label):
+      q=int(label.split('(')[0]);return f'{pid}_Q{q:02}'+''.join('_'+v.upper() for v in re.findall(r'\(([^)]+)\)',label))
+    assets={};records=[];byq=defaultdict(list);qr,sr=SourceRenderer(qp),SourceRenderer(ms)
+    with tempfile.TemporaryDirectory() as tmp,pdfplumber.open(qp) as qdoc,pdfplumber.open(ms) as sdoc:
+      def render(renderer,regs,name):
+        f=Path(tmp)/name;renderer.render(regs,f);assets[name]=f.read_bytes();return f'assets/edexcelgeography/{pid}/{name}'
+      def resource(n):
+        if n==2:top,bottom,label=139,770,'Figure 1 (unscored source graph)'
+        else:top,bottom,label=35,820,f'Resource Booklet page {n-40} (unscored)'
+        name=f'RES{n}.webp';reg=[{'page':n,'bbox':box(qdoc.pages[n-1],top,bottom,left=32,right=622)}]
+        if name not in assets:render(qr,reg,name)
+        return {'label':label,'image_url':f'assets/edexcelgeography/{pid}/{name}','source':'question_paper','source_regions':reg}
+      for i,(label,p,a,b,marks,sp,st,tags,refs) in enumerate(U):
+        q=int(label.split('(')[0]);qid=ident(label);name=qid.removeprefix(pid+'_')
+        qreg=[{'page':p,'bbox':box(qdoc.pages[p-1],a,b)}]
+        ep,et=(U[i+1][5],U[i+1][6]) if i+1<len(U) else (44,sdoc.pages[43].height)
+        sreg=[]
+        for n in range(sp,ep+1):
+          pg=sdoc.pages[n-1];top=st if n==sp else pg.cropbox[1];bottom=et if n==ep else pg.cropbox[3]
+          if bottom-top>3:sreg.append({'page':n,'bbox':box(pg,top,bottom,left=0,right=pg.width)})
+        primary=['EDX_GEOG_9GE0_'+t for t in tags]
+        if not set(primary)<=valid:raise ValueError(f'Invalid spec point {label}: {primary}')
+        full=f'Q{q:02}_FULL_CONTEXT.webp'
+        fullregs=[{'page':r[1],'bbox':box(qdoc.pages[r[1]-1],r[2],r[3])} for r in U if int(r[0].split('(')[0])==q]
+        if full not in assets:render(qr,fullregs,full)
+        context={'full_question_image_url':f'assets/edexcelgeography/{pid}/{full}'}
+        if refs:context['figures']=[resource(ref) for ref in refs]
+        record={'question_id':qid,'parent_question_id':f'{pid}_Q{q:02}','paper_id':pid,'subject_id':sid,
+         'source_type':'real_past_paper','is_sample':False,'board':'Edexcel','level':'A-Level','subject':'Geography',
+         'qualification_code':'9GE0','spec_code':'9GE0','is_as':False,'is_official_sample':False,
+         'year':2020,'series':'October','component':'02','question_number':str(q),'part_label':label,'marks':marks,
+         'estimated_minutes':max(1,round(marks*135/105)),'difficulty':'hard' if marks>=12 else ('medium' if marks>=6 else 'easy'),
+         'primary_spec_points':primary,'crossover_spec_points':[],'preview_text':label,'include_in_custom_pool':True,'extended_response':marks>=12,
+         'content':{'question_html':'','question_image_url':render(qr,qreg,name+'.webp'),
+                    'mark_scheme_html':'','mark_scheme_image_url':render(sr,sreg,name+'_scheme.webp')},
+         'scheme_scope':'part','scheme_question_number':label,'context':context,
+         'provenance':{'review_status':'model_reviewed','reviewer_type':'model','question_source_sha256':sha(qp),'scheme_source_sha256':sha(ms),
+         'source_regions':qreg,'scheme_regions':sreg,'original_parts':[label],'original_tariff_indices':[0],
+         'specification_scope':'historical_issue','official_codes':tags,'tag_precision':'model-mapped official specification points',
+         'context_basis':'whole question and referenced figures supplied unscored',
+         'difficulty_basis':'provisional band based on task tariff'}}
+        if label in ('1(a)(i)','1(a)(ii)','1(a)(iii)'):
+          record['scheme_source_note']='The board uses one four-mark header for all three subparts; score only the marks printed for this selected part.'
+        if label in ('3(b)','4(b)'):
+          record['provenance']['case_study_basis']='student_local_place'
+        if q in (3,4):record['choice_group']=['3','4']
+        if q in (5,6):record['choice_group']=['5','6']
+        records.append(record);byq[q].append(qid)
+      sums={q:sum(r['marks'] for r in records if int(r['question_number'])==q) for q in byq}
+      if sums!={1:16,2:16,3:35,4:35,5:38,6:38}:raise ValueError(f'Question totals mismatch {sums}')
+      paper.update(question_ids=[r['question_id'] for r in records],choice_groups=[[byq[3],byq[4]],[byq[5],byq[6]]],
+                   choice_note='Answer one option in Section B and one in Section C.',source_question_count=6)
+      result=write_pack('edexcelgeography',paper,records,assets,repo=root)
+      print(json.dumps({'pack':result,'questions':len(records),'paper_marks':105,'printed_marks':sum(sums.values()),'question_totals':sums}))
+
+
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) == 4 and sys.argv[1] == '--build-2023-p2':
+    if len(sys.argv) == 4 and sys.argv[1] == '--build-2020-p2':
+        build_2020_p2(Path(sys.argv[2]),Path(sys.argv[3]))
+    elif len(sys.argv) == 4 and sys.argv[1] == '--build-2019-p2':
+        build_2019_p2(Path(sys.argv[2]),Path(sys.argv[3]))
+    elif len(sys.argv) == 4 and sys.argv[1] == '--build-2023-p2':
         build_2023_p2(Path(sys.argv[2]),Path(sys.argv[3]))
     elif len(sys.argv) == 4 and sys.argv[1] == '--build-2018-p3':
         build_2018_p3(Path(sys.argv[2]),Path(sys.argv[3]))

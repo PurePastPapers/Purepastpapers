@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render reviewed June 2023 Geography Paper 1 question, scheme and figure crops."""
+"""Render reviewed Pearson Geography Paper 1 question, scheme and figure crops."""
 import argparse
 from collections import defaultdict
 import hashlib
@@ -58,12 +58,12 @@ def checksum(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def question_id(label):
-    return f"{PAPER_ID}_Q{int(label[0]):02}" + "".join(f"_{part.upper()}" for part in re.findall(r"\((\w+)\)", label))
+def question_id(paper_id, label):
+    return f"{paper_id}_Q{int(label[0]):02}" + "".join(f"_{part.upper()}" for part in re.findall(r"\((\w+)\)", label))
 
 
 def scheme_crops(document, coords):
-    if isinstance(coords, list):
+    if isinstance(coords[0], (list, tuple)):
         return [region(document, *item, left=14, right=573) for item in coords]
     first, last = coords
     crops = []
@@ -82,6 +82,15 @@ def scheme_crops(document, coords):
 
 
 def verify_sources(question, scheme, paper):
+    if paper.get("is_official_sample"):
+        for path, field, kind in ((question, "full_paper_pdf_url", "question"),
+                                  (scheme, "full_mark_scheme_pdf_url", "scheme")):
+            expected = ROOT / paper[field]
+            source_pages = paper["source_provenance"]["source_pages"][kind]
+            with fitz.open(path) as document:
+                if path.resolve() != expected.resolve() or len(document) != source_pages[1] - source_pages[0] + 1:
+                    raise ValueError(f"{path.name}: not the verified Pearson sample split")
+        return
     records = json.loads((ROOT / "data/imports/edexcel-geography/inventory.json").read_text())["records"]
     for source, key, kind in ((question, "full_paper_pdf_url", "question_paper"),
                               (scheme, "full_mark_scheme_pdf_url", "mark_scheme")):
@@ -98,9 +107,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("question", type=Path)
     parser.add_argument("scheme", type=Path)
+    parser.add_argument("--review", type=Path)
     args = parser.parse_args()
+    scheme_notes = {}
+    if args.review:
+        review = json.loads(args.review.read_text())
+        paper_id, units, figure_regions, dependencies = (
+            review["paper_id"], review["units"], review["figures"], review["dependencies"]
+        )
+        scheme_notes = review.get("scheme_notes", {})
+    else:
+        paper_id, units, figure_regions, dependencies = PAPER_ID, UNITS, FIGURES, DEPENDENCY
     sid, code, prefix, _, _ = SUBJECTS["geography"]
-    paper = next(row for row in json.loads((ROOT / f"data/papers/{sid}.json").read_text()) if row["paper_id"] == PAPER_ID)
+    paper = next(row for row in json.loads((ROOT / f"data/papers/{sid}.json").read_text()) if row["paper_id"] == paper_id)
     tags = set(json.loads((ROOT / f"data/specs/{sid}.json").read_text())["point_order"])
     verify_sources(args.question, args.scheme, paper)
     question_digest, scheme_digest = checksum(args.question), checksum(args.scheme)
@@ -113,28 +132,28 @@ def main():
             output = Path(temp, name)
             renderer.render(regions, output)
             assets[name] = output.read_bytes()
-            return f"assets/edexcelgeography/{PAPER_ID}/{name}"
+            return f"assets/edexcelgeography/{paper_id}/{name}"
 
-        for label, _, rectangle, *_ in UNITS:
+        for label, _, rectangle, *_ in units:
             combined[label[0]].append(region(question, *rectangle))
         for number, rectangles in combined.items():
             render(qrender, rectangles, f"Q{number}_whole.webp")
-        for label, marks, rectangle, scheme_coordinates, figures, point_codes, summary in UNITS:
+        for label, marks, rectangle, scheme_coordinates, figures, point_codes, summary in units:
             number = int(label[0])
-            qid = question_id(label)
-            key = qid.removeprefix(PAPER_ID + "_")
+            qid = question_id(paper_id, label)
+            key = qid.removeprefix(paper_id + "_")
             qregions = [region(question, *rectangle)]
             sregions = scheme_crops(scheme, scheme_coordinates)
             official_points = [f"{prefix}_{point}" for point in point_codes]
             if not set(official_points) <= tags:
                 raise ValueError(f"{label}: unknown official spec point")
             context = {
-                "full_question_image_url": f"assets/edexcelgeography/{PAPER_ID}/Q{number}_whole.webp",
+                "full_question_image_url": f"assets/edexcelgeography/{paper_id}/Q{number}_whole.webp",
                 "full_question_pdf_url": f"{paper['full_paper_pdf_url']}#page={combined[str(number)][0]['page']}",
             }
             for fig in figures:
                 if fig not in figure_assets:
-                    n, top, bottom, credit = FIGURES[fig]
+                    n, top, bottom, credit = figure_regions[fig]
                     areas = [region(question, n, top, bottom)]
                     figure_assets[fig] = {
                         "label": f"Figure {fig} (unscored source context)",
@@ -145,10 +164,10 @@ def main():
                     }
                 context.setdefault("figures", []).append(figure_assets[fig])
             record = {
-                "question_id": qid, "parent_question_id": f"{PAPER_ID}_Q{number:02}",
-                "paper_id": PAPER_ID, "subject_id": sid, "source_type": "real_past_paper",
-                "is_sample": False, "board": "Edexcel", "level": "A-Level", "subject": "Geography",
-                "qualification_code": code, "spec_code": code, "year": 2023, "series": "June",
+                "question_id": qid, "parent_question_id": f"{paper_id}_Q{number:02}",
+                "paper_id": paper_id, "subject_id": sid, "source_type": "real_past_paper",
+                "is_sample": False, "is_official_sample": paper.get("is_official_sample", False), "board": "Edexcel", "level": "A-Level", "subject": "Geography",
+                "qualification_code": code, "spec_code": code, "year": paper["year"], "series": paper["series"],
                 "component": "01", "question_number": str(number), "part_label": label,
                 "section": "A" if number == 1 else "B" if number in {2, 3} else "C",
                 "marks": marks, "estimated_minutes": max(1, round(marks * 135 / 105)),
@@ -168,10 +187,13 @@ def main():
                     "question_source_sha256": question_digest, "scheme_source_sha256": scheme_digest,
                     "source_regions": qregions, "scheme_regions": sregions, "original_parts": [label],
                     "specification_scope": "historical_issue", "official_codes": point_codes,
+                    **({"sample_source": paper["source_provenance"]} if paper.get("is_official_sample") else {}),
                 },
             }
-            if label in DEPENDENCY:
-                prior = DEPENDENCY[label]
+            if label in scheme_notes:
+                record["scheme_source_note"] = scheme_notes[label]
+            if label in dependencies:
+                prior = dependencies[label]
                 prior_record = next(unit for unit in records if unit["part_label"] == prior)
                 areas = prior_record["provenance"]["source_regions"]
                 context["stem_image_url"] = render(qrender, areas, f"{key}_prior.webp")
@@ -191,7 +213,7 @@ def main():
                      choice_groups=[[by_question[2], by_question[3]]], choice_choose=[1],
                      choice_note="Answer Question 2 or Question 3 in Section B. Answer all questions in Sections A and C.")
         write_pack("edexcelgeography", paper, records, assets, repo=ROOT)
-        print(PAPER_ID, len(records), "parts and", len(figure_assets), "figures; 105 marks per legal route")
+        print(paper_id, len(records), "parts and", len(figure_assets), "figures; 105 marks per legal route")
 
 
 if __name__ == "__main__":

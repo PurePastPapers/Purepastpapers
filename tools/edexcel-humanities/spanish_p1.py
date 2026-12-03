@@ -123,8 +123,14 @@ def build(review, inventory, cache, repo):
                 for entry in inventory['records']
             ):
                 raise ValueError(f'{suffix}: audio is not verified public in inventory')
-        if u['skill'] == 'listening' and not any(r.get('kind') == 'audio' and r.get('url') for r in resources):
-            raise ValueError(f'{suffix}: listening audio is required')
+        for r in resources:
+            if r.get('kind') == 'audio_archive' and not any(
+                entry.get('url') == r.get('url') and entry.get('kind') == 'sample_audio'
+                and entry.get('availability') == 'verified_public_zip' for entry in inventory['records']
+            ):
+                raise ValueError(f'{suffix}: audio archive is not verified public in inventory')
+        if u['skill'] == 'listening' and not any(r.get('kind') in ('audio', 'audio_archive') and r.get('url') for r in resources):
+            raise ValueError(f'{suffix}: listening audio or verified downloadable archive is required')
         for r in resources:
             if r.get('kind') == 'audio' and ((r.get('start_seconds') is None) != (r.get('end_seconds') is None)):
                 raise ValueError('audio cue must have both bounds or neither')

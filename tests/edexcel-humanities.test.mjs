@@ -144,3 +144,29 @@ test('a Spanish Paper 2 choice receives feedback matching its printed question a
   assert.ok(result.matches.length);
   assert.ok(result.matches.every(({ section }) => section.targets.some(target => target.q === '2' && target.part !== '(b)')));
 });
+
+test('every released written booklet has a staged pack and legal Geography routes reconcile', () => {
+  for (const subject of Object.keys(ids)) {
+    const archive = paperRows(subject).filter(paper => !paper.resources_only);
+    const packs = banks(subject);
+    assert.deepEqual(packs.map(pack => pack.papers[0].paper_id).sort(), archive.map(paper => paper.paper_id).sort());
+    for (const { papers: [paper], questions } of packs) {
+      assert.ok(questions.every(question => question.is_official_sample === paper.is_official_sample ||
+        (!question.is_official_sample && !paper.is_official_sample)), paper.paper_id);
+      if (subject === 'spanish' && paper.paper_code === 'P2') continue;
+      const byId = new Map(questions.map(question => [question.question_id, question]));
+      const groups = paperChoiceGroups(paper);
+      let routes = [[]];
+      for (const group of groups) {
+        assert.equal(group.count, 1, paper.paper_id);
+        routes = routes.flatMap(route => group.options.map((_, idx) => [...route, [idx]]));
+      }
+      for (const route of routes) {
+        const chosen = paperQuestionSelection(paper, groups, route, byId);
+        assert.ok(chosen?.length, paper.paper_id);
+        assert.deepEqual(paperSessionQuestionIds(paper, chosen, byId), chosen, paper.paper_id);
+        assert.equal(chosen.reduce((marks, id) => marks + byId.get(id).marks, 0), paper.total_marks, paper.paper_id);
+      }
+    }
+  }
+});
