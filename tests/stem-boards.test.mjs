@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { describeScope, scopeOf } from '../js/engine/module-routes.js';
 import * as api from '../js/data/api.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage } from '../js/data/ai-marking.js';
+import { aiMarkingAnswerLimit, aiMarkingCoverage } from '../js/data/ai-marking.js';
 import { subjectChoiceLabel } from '../js/ui/ui.js';
-import { officialQualifications, resolveOfficialQuestion } from '../supabase/functions/ai-marking/official.ts';
+import { officialRoutes, resolveOfficialQuestion, resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
 
 const banks = [
   ['AQA_ALEVEL_MATH_7357', 'aqamaths'], ['AQA_ALEVEL_BIO_7402', 'aqabiology'],
@@ -70,33 +70,30 @@ test('the OCR Further Maths module picker names each allowed route and its appli
 });
 
 test('new board qualifications resolve the same scored unit and marking evidence in browser and edge', async () => {
-  const catalogue = { qualifications: new Set(officialQualifications), questions: new Map() };
-  for (const [subject_id, slug] of banks) {
-    const [board, , , code] = subject_id.split('_');
-    const paper = `${board}_${code}_2023_JUNE_01`;
-    const id = paper + '_Q03_b';
-    const unit = {
-      question_id: id, paper_id: paper, subject_id, level: 'A-Level', qualification_code: code,
-      question_number: '3', part_label: '(b)', marks: 4, source_type: 'real_past_paper',
-      content: { question_image_url: `assets/${slug}/${paper}/Q03_b.webp`,
-        mark_scheme_image_url: `assets/${slug}/${paper}/MS03_b.webp` },
-      provenance: { review_status: 'model_reviewed', question_source_sha256: 'a'.repeat(64), scheme_source_sha256: 'b'.repeat(64) },
-    };
-    const fetchPack = async url => {
-      assert.equal(url, `https://purepastpapers.com/data/packs/${slug}/${paper}.json`);
-      return Response.json({ questions: [unit] });
-    };
-    assert.deepEqual(aiMarkingCoverage(catalogue, unit), { requiresAnswerImage: false });
+  const catalogue = { routes: new Set(officialRoutes), questions: new Map() };
+  const entries = readData('packs/index.json').packs.filter(entry => entry.enabled !== false);
+  const fetchPack = async url => Response.json(readData(new URL(url).pathname.slice('/data/'.length)));
+  for (const [subject, slug] of banks) {
+    let unit;
+    for (const { file } of entries.filter(entry => entry.subject_id === subject)) {
+      const { questions } = readData('packs/' + file);
+      unit = questions.find(q => resolvePackQuestion(q, questions, slug, false));
+      if (unit) break;
+    }
+    assert.ok(unit, subject);
+    const id = unit.question_id;
+    const part = unit.part_label || id;
+    assert.deepEqual(aiMarkingCoverage(catalogue, unit), { requiresAnswerImage: false }, id);
     assert.equal(aiMarkingAnswerLimit(unit), 6000);
-    const resolved = await resolveOfficialQuestion(id, '(b)', fetchPack);
-    assert.equal(resolved.partId, '(b)');
+    const resolved = await resolveOfficialQuestion(id, part, fetchPack);
+    assert.equal(resolved.partId, part);
     assert.equal(resolved.maxMarks, unit.marks);
-    assert.deepEqual(resolved.references.map(({name}) => name), ['Q03_b.webp', 'MS03_b.webp']);
-    assert.equal(resolved.bundleUrl, `https://purepastpapers.com/data/${slug}-assets/${paper}.json`);
-    assert.equal(await resolveOfficialQuestion(id, '(a)', fetchPack), null);
-    for (const patch of [{ level: 'AS' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }, { response_type: 'external_execution_evidence' }, { response_type: 'automatic_credit' }]) {
-      assert.equal(aiMarkingCandidate({ ...unit, ...patch }), false);
-      assert.equal(await resolveOfficialQuestion(id, '(b)', async () => Response.json({ questions: [{ ...unit, ...patch }] })), null);
+    assert.equal(resolved.references.at(-1).name, unit.content.mark_scheme_image_url.split('/').at(-1));
+    assert.equal(resolved.references.at(-1).bundleUrl, `https://purepastpapers.com/data/${slug}-assets/${unit.paper_id}.json`);
+    assert.equal(await resolveOfficialQuestion(id, 'different part', fetchPack), null);
+    for (const patch of [{ level: 'GCSE' }, { subject_id: 'EDX_ALEVEL_MATH_9MA0' }, { source_type: 'predicted_paper' }, { response_type: 'external_execution_evidence' }, { response_type: 'automatic_credit' }]) {
+      assert.equal(aiMarkingCoverage(catalogue, { ...unit, ...patch }), null);
+      assert.equal(await resolveOfficialQuestion(id, part, async () => Response.json({ questions: [{ ...unit, ...patch }] })), null);
     }
   }
 });

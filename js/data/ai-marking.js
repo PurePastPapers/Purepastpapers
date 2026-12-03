@@ -57,6 +57,7 @@ export async function requestAiMarkingCatalogue() {
   if (result.status === 'failed') throw new Error('Could not check AI marking availability.');
   return {
     privacyUrl: result.privacyUrl || '',
+    routes: result.status === 'available' && Array.isArray(result.routes) ? new Set(result.routes) : null,
     qualifications: new Set(result.status === 'available' && Array.isArray(result.qualifications) ? result.qualifications : []),
     questions: new Map(result.status === 'available' && Array.isArray(result.questions)
       ? result.questions.map(({ id, requiresAnswerImage }) => [id, { requiresAnswerImage }]) : []),
@@ -64,7 +65,7 @@ export async function requestAiMarkingCatalogue() {
 }
 
 export function aiMarkingAnswerLimit(question) {
-  return question?.subject_category === 'STEM' ? STEM_ANSWER_CHARS : MAX_ANSWER_CHARS;
+  return question?.subject_category?.startsWith('STEM') ? STEM_ANSWER_CHARS : MAX_ANSWER_CHARS;
 }
 
 /** Availability advertised by the server. It independently resolves the official evidence on submission. */
@@ -72,6 +73,7 @@ export function aiMarkingCoverage(catalogue, question) {
   if (!catalogue) return null;
   const specific = catalogue.questions.get(question.question_id);
   if (specific) return specific;
-  return catalogue.qualifications?.has(question.qualification_code) && aiMarkingCandidate(question)
-    ? { requiresAnswerImage: false } : null;
+  const route = JSON.stringify([question.subject_id, question.level, question.qualification_code]);
+  const supported = catalogue.routes ? catalogue.routes.has(route) : catalogue.qualifications?.has(question.qualification_code);
+  return supported && aiMarkingCandidate(question) ? { requiresAnswerImage: false } : null;
 }

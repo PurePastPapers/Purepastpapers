@@ -48,10 +48,19 @@ function mockedEdge(options = {}) {
       }
       try {
         const bytes = await readFile(new URL('..' + parsed.pathname, import.meta.url));
-        if (options.omitAsset && parsed.pathname.includes('-assets/')) {
+        if (parsed.pathname.includes('-assets/') && (options.omitAsset || options.replaceAsset)) {
           const bundle = JSON.parse(bytes);
-          delete bundle.assets[options.omitAsset];
+          if (options.omitAsset) delete bundle.assets[options.omitAsset];
+          if (options.replaceAsset) {
+            const [target, replacement] = options.replaceAsset;
+            if (bundle.assets[target]) bundle.assets[target] = bundle.assets[replacement];
+          }
           return Response.json(bundle);
+        }
+        if (options.rewritePack && parsed.pathname.startsWith('/data/packs/')) {
+          const pack = JSON.parse(bytes);
+          options.rewritePack(pack);
+          return Response.json(pack);
         }
         return new Response(bytes);
       }
@@ -510,4 +519,66 @@ test('Eduqas GCSE Literature resolves the official levelled scheme through the n
   const result = await edge.send({ action: 'capability', questionId });
   assert.equal(result.status, 'available');
   assert.equal((await edge.send({ action: 'capability', questionId, partId: 'different-option' })).status, 'unavailable');
+});
+
+test('Chemistry uses the pinned selected crop without fetching the paper-wide data sheet', async () => {
+  const questionId = 'AQA_7405_2025_JUNE_01_Q02_5';
+  const answerText = '2900 kJ/mol';
+  const input = { ...snapshot, questionId, action: 'score', answerText,
+    context: { official_resources: [{ url: 'https://external.example/'}] } };
+  const evidence = { label: 'Question 2, part 02.5', maxMarks: 1 };
+  const good = mockedEdge({ official: evidence, providerResponses: [mark(point('1', 1, answerText))] });
+  assert.equal((await good.send(input)).marks, 1);
+  assert.ok(good.calls.some(call => call.endpoint === 'responses'));
+  const request = good.calls.find(call => call.endpoint === 'responses').body;
+  assert.equal(request.input[0].content.filter(item => item.type === 'input_image').length, 3);
+  assert.doesNotMatch(JSON.stringify(request), /external\.example|cdn\.sanity\.io/);
+
+  const needsDataSheet = { ...input, questionId: 'AQA_7405_2025_JUNE_03_Q01_2' };
+  assert.equal((await good.send(needsDataSheet)).status, 'unavailable');
+  assert.equal(good.calls.filter(call => call.endpoint === 'responses').length, 1);
+
+  const changed = mockedEdge({ official: evidence, replaceAsset: ['Q02_5_scheme.webp', 'Q02_4_scheme.webp'] });
+  assert.equal((await changed.send(input)).status, 'failed');
+  assert.ok(changed.calls.every(call => call.endpoint !== 'responses'));
+
+  const missingContext = mockedEdge({ official: evidence, rewritePack: pack => {
+    delete pack.questions.find(q => q.question_id === questionId).context.stem_image_url;
+  } });
+  assert.equal((await missingContext.send(input)).status, 'unavailable');
+  assert.ok(missingContext.calls.every(call => call.endpoint !== 'responses'));
+
+  const changedLink = mockedEdge({ official: evidence, rewritePack: pack => {
+    pack.questions.find(q => q.question_id === questionId).context.official_resources[0].url = 'https://external.example/';
+  } });
+  assert.equal((await changedLink.send(input)).status, 'unavailable');
+  assert.ok(changedLink.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('OCR GCSE PE loads a separately published exact scheme for an overlaid part', async () => {
+  const paper = 'OCR_J587_2018_JUNE_P1';
+  const questionId = paper + '_Q11_a';
+  const input = { ...snapshot, action: 'score', questionId, partId: '(a)', answerText: 'Synthetic attempt' };
+  const edge = mockedEdge({
+    official: { label: 'Question 11, part (a)', maxMarks: 1 },
+    providerResponses: [mark(point('1', 0, '', 'State the required movement.'))],
+  });
+  const result = await edge.send(input);
+  assert.equal(result.status, 'marked');
+  assert.equal(result.maxMarks, 1);
+  assert.equal(result.marks, 0);
+  const request = edge.calls.find(call => call.endpoint === 'responses').body.input[0].content;
+  const [{ text }] = request;
+  assert.equal(JSON.parse(text).label, 'Question 11, part (a)');
+  const index = request.findIndex(item => item.text === 'Official marking scheme');
+  const bundle = JSON.parse(await readFile(new URL(`../data/jpepartscheme-assets/${paper}.json`, import.meta.url)));
+  assert.equal(request[index + 1].image_url, 'data:image/webp;base64,' + bundle.assets[questionId + '_scheme.webp'].base64);
+  assert.ok(edge.calls.some(call => call.endpoint === 'jpe-scored-parts.json'));
+
+  const invalid = mockedEdge({ official: true, rewritePack: pack => {
+    const part = pack.questions.find(q => q.question_id === questionId);
+    if (part) part.content.mark_scheme_image_url = part.content.mark_scheme_image_url.replace(paper, 'OCR_J587_2018_JUNE_P2');
+  } });
+  assert.equal((await invalid.send(input)).status, 'unavailable');
+  assert.ok(invalid.calls.every(call => call.endpoint !== 'responses'));
 });

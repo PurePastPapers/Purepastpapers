@@ -1,4 +1,4 @@
-import { loadOfficialImages, officialQualifications, resolveOfficialQuestion } from './official.ts';
+import { loadOfficialImages, officialQualifications, officialRoutes, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, isLongEssay, LONG_ESSAY_OUTPUT_TOKENS, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
 import { answerImage, cacheCrypto, identifier, readBoundedJSON, sessionIdFromVerifiedToken, uuid } from './security.ts';
@@ -108,7 +108,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       }
       const { action, questionId, partId = null, attemptId, revision } = input;
       if (action === 'catalogue') return reply({
-        status: 'available', privacyUrl, qualifications: officialQualifications,
+        status: 'available', privacyUrl, qualifications: officialQualifications, routes: officialRoutes,
         questions: evidenceFixtures.map(({ questionId: id, requiresAnswerImage }) => ({ id, requiresAnswerImage })),
       });
       if (typeof questionId !== 'string' || !identifier.test(questionId) ||

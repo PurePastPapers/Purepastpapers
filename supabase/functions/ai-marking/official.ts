@@ -1,10 +1,12 @@
 import { publishedJson } from './official-cache.ts';
 import catalogue from './catalogue.json' with { type: 'json' };
-import { aiMarkingCandidate } from '../../../js/data/ai-marking-evidence.js';
+import { aiMarkingCandidate, reviewedChemistryCrops } from '../../../js/data/ai-marking-evidence.js';
 const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
 export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
+export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
 
-type Reference = { role: string; name: string };
+type Reference = { role: string; name: string; bundleUrl: string; sha256?: string };
+type Pack = { questions?: Question[] };
 type Question = {
   question_id: string;
   depends_on_question_ids?: string[];
@@ -46,7 +48,6 @@ export type OfficialQuestion = {
   label: string;
   scope: string;
   references: Reference[];
-  bundleUrl: string;
   humanitiesRubric?: 'levels' | 'scheme';
 };
 
@@ -60,25 +61,40 @@ export async function resolveOfficialQuestion(id: string, partId: string | null,
   const bank = papers.get(paper);
   if (!bank) return null;
   const { slug, code, subject, level, humanities } = bank;
-  const pack = await publishedJson(`${site}/data/packs/${slug}/${paper}.json`, fetcher, 8_000_000) as { questions?: Question[] } | null;
-  const ordered = pack?.questions || [];
+  const files = [`${slug}/${paper}.json`];
+  if ('overlay' in bank && bank.overlay) files.push(String(bank.overlay));
+  const packs = await Promise.all(files.map(file => publishedJson(`${site}/data/packs/${file}`, fetcher, 8_000_000)));
+  if (packs.some(pack => !pack)) return null;
+  const ordered = mergePaperQuestions(paper, packs.map(pack => (pack as Pack).questions || []));
   const q = ordered.find(question => question.question_id === id);
   if (!q || q.paper_id !== paper || q.subject_id !== subject || q.level !== level || q.qualification_code !== code ||
       (partId !== null && partId !== id && partId !== q.part_label)) return null;
   return resolvePackQuestion(q, ordered, slug, humanities);
 }
 
+// Match the browser's pack precedence for replacements with the same ID.
+export function mergePaperQuestions(paper: string, packs: Question[][]) {
+  const questions = new Map<string, Question>();
+  for (const pack of packs) {
+    for (const q of pack) {
+      if (q.paper_id === paper) questions.set(q.question_id, q);
+    }
+  }
+  return [...questions.values()];
+}
+
 export function resolvePackQuestion(q: Question, ordered: Question[], slug: string, humanities: boolean): OfficialQuestion | null {
   if (!aiMarkingCandidate(q) || !q.provenance || canonicalId.exec(q.question_id)?.[1] !== q.paper_id) return null;
   const { question_id: id, paper_id: paper, subject_id: subject } = q;
-  const prefix = `assets/${slug}/${paper}/`;
-  const asset = (path?: string) => {
-    if (typeof path !== 'string' || !path.startsWith(prefix)) return null;
-    const name = path.slice(prefix.length);
-    return /^[A-Za-z0-9_-]+\.webp$/.test(name) ? name : null;
+  const asset = (path?: string, scheme = false) => {
+    const [, bucket, assetPaper, name] = /^assets\/([a-z0-9-]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_-]+\.webp)$/.exec(path || '') || [];
+    const separatePEScheme = scheme && slug === 'jpe' && subject === 'OCR_GCSE_PE_J587'
+      && bucket === (q.scheme_scope === 'part' ? 'jpepartscheme' : 'jpescheme');
+    if (assetPaper !== paper || (bucket !== slug && !separatePEScheme)) return null;
+    return { name, bundleUrl: `${site}/data/${bucket}-assets/${paper}.json` };
   };
   const questionAsset = asset(q.content?.question_image_url);
-  const schemeAsset = asset(q.content?.mark_scheme_image_url);
+  const schemeAsset = asset(q.content?.mark_scheme_image_url, true);
   if (!questionAsset || !schemeAsset) return null;
   const needed = new Set<string>();
   function collect(item: Question): boolean {
@@ -114,14 +130,22 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   ];
   const references: Reference[] = [];
   for (const path of contextPaths) {
-    const name = asset(path);
-    if (!name) return null;
-    if (name !== questionAsset && name !== schemeAsset && !references.some(reference => reference.name === name)) {
-      references.push({ role: 'Official question context or resource (unscored)', name });
+    const contextAsset = asset(path);
+    if (!contextAsset) return null;
+    if (contextAsset.name !== questionAsset.name && contextAsset.name !== schemeAsset.name && !references.some(reference => reference.name === contextAsset.name)) {
+      references.push({ role: 'Official question context or resource (unscored)', ...contextAsset });
     }
   }
-  references.push({ role: 'Selected question crop (only this unit is scored)', name: questionAsset });
-  references.push({ role: 'Official marking scheme', name: schemeAsset });
+  references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
+  references.push({ role: 'Official marking scheme', ...schemeAsset });
+  const reviewedCrops = reviewedChemistryCrops(q);
+  if (reviewedCrops) {
+    if (Object.keys(reviewedCrops).length !== references.length) return null;
+    for (const reference of references) {
+      if (!Object.hasOwn(reviewedCrops, reference.name)) return null;
+      reference.sha256 = reviewedCrops[reference.name];
+    }
+  }
   // Geography's 6-mark evidence and fieldwork tasks use level descriptors too.
   const hasLevels = q.extended_response || q.provenance.scheme_levels_regions?.length || (slug === 'geography' && q.marks >= 6);
   return {
@@ -132,19 +156,29 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,
     scope: [q.scheme_scope, q.scheme_part].filter(Boolean).join(' '),
     ...(humanities ? { humanitiesRubric: hasLevels ? 'levels' : 'scheme' } : {}),
-    references, bundleUrl: `${site}/data/${slug}-assets/${paper}.json`,
+    references,
   };
 }
 
 export async function loadOfficialImages(question: OfficialQuestion, fetcher: typeof fetch) {
-  const bundle = await publishedJson(question.bundleUrl, fetcher, 12_000_000) as { assets?: Record<string, { base64?: string }> } | null;
+  type Bundle = { assets?: Record<string, { base64?: string }> } | null;
+  const bundles = new Map<string, Bundle>();
   const images = [];
   let size = 0;
-  for (const { role, name } of question.references) {
-    const value = bundle?.assets?.[name]?.base64;
+  for (const { role, name, bundleUrl, sha256 } of question.references) {
+    if (!bundles.has(bundleUrl)) {
+      bundles.set(bundleUrl, await publishedJson(bundleUrl, fetcher, 12_000_000) as Bundle);
+    }
+    const value = bundles.get(bundleUrl)?.assets?.[name]?.base64;
     if (!value || value.length > 2_000_000 || !/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)) return null;
     size += value.length;
     if (size > 6_500_000) return null;
+    if (sha256) {
+      const bytes = Uint8Array.from(atob(value), character => character.charCodeAt(0));
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hex !== sha256) return null;
+    }
     images.push({ role, dataUrl: `data:image/webp;base64,${value}` });
   }
   return images;

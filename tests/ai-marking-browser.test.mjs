@@ -477,3 +477,35 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   assert.match(scores[1].image.dataUrl, /^data:image\/jpeg;base64,/);
   assert.equal(Object.hasOwn(scores[1], 'answerText'), false);
 });
+
+test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent parts keep self-marking', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    const subjectId = 'AQA_ALEVEL_CHEM_7405';
+    const paperId = 'AQA_7405_2025_JUNE_03';
+    const supported = paperId + '_Q01_1';
+    const requiresBooklet = paperId + '_Q01_2';
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
+    await mockAccount(page, paperId, subjectId, 'aqachem');
+    await page.goto(base + '/#/practice?subject=' + subjectId + '&mode=individual');
+    const answer = page.locator(`textarea[data-answer="${supported}"]`);
+    await answer.fill('KOH(s) → K+(aq) + OH−(aq).');
+    const card = page.locator(`[data-card="${supported}"]`);
+    await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await card.getByText(/Suggested mark: 1 out of 1/).waitFor();
+    await card.getByRole('button', { name: 'Use 1/1' }).click();
+    await card.getByText(/Saved 1 out of 1/).waitFor();
+    const manual = page.locator('article.qcard').filter({ has: page.locator(`textarea[data-answer="${requiresBooklet}"]`) });
+    await manual.getByRole('button', { name: /Show mark scheme/ }).waitFor();
+    assert.equal(await manual.locator(`[data-ai-practice$=":${requiresBooklet}"]`).count(), 0);
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [supported]);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
