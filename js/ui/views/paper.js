@@ -252,14 +252,16 @@ export async function mount(element, context) {
           const numbers = units.map(option => [...new Set(option.map(question => question.question_number))].join(', '));
           const sections = [...new Set(units.flat().map(question => question.section))];
           const section = sections.length === 1 ? sections[0] : null;
+          const groupLabel = paper.choice_group_labels?.[index];
           return html`<fieldset class="stack stack--sm">
-            <legend>${workChoices ? 'Choose two essay questions' : `${section || `Choice ${index + 1}`} · Choose ${count}`}</legend>
+            <legend>${groupLabel || (workChoices ? 'Choose two essay questions' : `${section || `Choice ${index + 1}`} · Choose ${count}`)}</legend>
             ${units.map((option, optionIndex) => {
               const number = numbers[optionIndex];
               const ambiguous = numbers.some((other, otherIndex) => otherIndex !== optionIndex && other === number);
               const work = option[0]?.work;
-              const label = workChoices && work ? `${questionRef(option[0])} · ${work.title} (${work.type})`
+              const fallbackLabel = workChoices && work ? `${questionRef(option[0])} · ${work.title} (${work.type})`
                 : ambiguous ? option.map(question => questionRef(question)).join(', ') : number ? `Question ${number}` : `Option ${optionIndex + 1}`;
+              const label = paper.choice_option_labels?.[index]?.[optionIndex] || fallbackLabel;
               return html`<label class="check">
                 <input type="${count === 1 ? 'radio' : 'checkbox'}" name="paper-option-${index}" value="${optionIndex}" />
                 <span>${label}</span>

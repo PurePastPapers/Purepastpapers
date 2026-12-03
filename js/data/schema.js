@@ -127,18 +127,21 @@ export function validatePaper(paper, { questionsById, subjectId }) {
   const choose = Array.isArray(paper.choice_choose) ? paper.choice_choose : [];
   if (paper.choice_rule === DISTINCT_WORKS) {
     const options = Array.isArray(groups[0]) ? groups[0] : [];
-    if (groups.length !== 1 || choose[0] !== 2 || options.length !== ids.length
-      || new Set(options).size !== ids.length || !ids.every(questionId => options.includes(questionId))) {
-      error('A distinct-works paper must offer all essay IDs as individual options in one choose-two group.');
+    const compulsory = ids.filter(questionId => !options.includes(questionId));
+    const compulsoryMarks = compulsory.reduce((total, questionId) => total + (questionsById.get(questionId)?.marks ?? 0), 0);
+    if (groups.length !== 1 || choose[0] !== 2 || new Set(options).size !== options.length
+      || options.some(questionId => !ids.includes(questionId))
+      || compulsory.some(questionId => questionsById.get(questionId)?.work)) {
+      error('A distinct-works paper must offer the essays as individual options in one choose-two group.');
     }
-    for (const questionId of ids) {
+    for (const questionId of options) {
       const question = questionsById.get(questionId);
       const work = question?.work;
-      if (!work?.id || !work.title || !['text', 'film'].includes(work.type) || question.marks * 2 !== paper.total_marks) {
-        error(`Essay "${questionId}" must have a work ID, title, type and half the paper marks.`);
+      if (!work?.id || !work.title || !['text', 'film'].includes(work.type) || question.marks * 2 + compulsoryMarks !== paper.total_marks) {
+        error(`Essay "${questionId}" must have a work ID, title, type and half the marks remaining after compulsory questions.`);
       }
     }
-    if (!ids.some((first, index) => ids.slice(index + 1).some(second => paperWorkChoicesValid([first, second], questionsById)))) {
+    if (!options.some((first, index) => options.slice(index + 1).some(second => paperWorkChoicesValid([first, second], questionsById)))) {
       error('A distinct-works paper must offer at least one valid pair of works.');
     }
   }
