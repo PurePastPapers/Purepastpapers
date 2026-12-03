@@ -25,6 +25,7 @@ if (!localPrivate) assert.ok(index.packs.every(pack => pack.enabled === false));
 const fragments = [
   ['reviewed-practice-fragment.json', 'h567-reviewed-papers.json'],
   ['reviewed-practice-follow-on-fragment.json', 'h567-follow-on-papers.json'],
+  ['reviewed-practice-specimen-fragment.json', 'h567-specimen-papers.json'],
 ];
 const reviewed = { paper_units: {}, reports: {}, units: 0 };
 for (const [fragment, manifest] of fragments) {

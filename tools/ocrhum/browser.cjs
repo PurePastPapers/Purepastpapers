@@ -17,8 +17,10 @@ const reportIndex = { papers: {} };
 const subjects = [];
 const lookup = new Map();
 const followOn = process.env.OCR_FOLLOW_ON === '1';
-const reviewFile = followOn ? 'reviewed-practice-follow-on-fragment.json' : 'reviewed-practice-fragment.json';
-const reviewedH567 = followOn || process.env.OCR_REVIEWED === '1'
+const specimens = process.env.OCR_SPECIMENS === '1';
+const reviewFile = specimens ? 'reviewed-practice-specimen-fragment.json'
+  : followOn ? 'reviewed-practice-follow-on-fragment.json' : 'reviewed-practice-fragment.json';
+const reviewedH567 = specimens || followOn || process.env.OCR_REVIEWED === '1'
   ? read(path.join(staged, 'data/imports/ocrpsychology', reviewFile)) : null;
 
 for (const [code, config] of selected) {
@@ -144,6 +146,19 @@ async function checkFollowOnIndividuals(page, questions) {
     await independent.getByText('This part refers to the study by Maguire et al. (2000).', { exact: true }).waitFor();
     assert.equal(await independent.locator('textarea[data-answer]').count(), 1);
   }
+  if (specimens) {
+    await selectPaperFilter(page, 'OCR_H567_SAMPLE_01');
+    const ratio = page.locator('[data-card="OCR_H567_SAMPLE_01_Q28_b_U01"]');
+    await findPracticeCard(page, ratio);
+    await ratio.locator('[data-scheme]').click();
+    await ratio.getByText('The published answer is 5:6.', { exact: false }).waitFor();
+    const objectivity = page.locator('[data-card="OCR_H567_SAMPLE_01_Q32_b_U01"]');
+    await findPracticeCard(page, objectivity);
+    const resources = await objectivity.locator('[data-question-resources] img').all();
+    assert.ok(resources.length >= 2);
+    for (const resource of resources) await loadImage(resource);
+    assert.equal(await objectivity.locator('textarea[data-answer]').count(), 1);
+  }
   console.log(`H567 follow-on Individual Questions: ${Object.keys(reviewedH567.paper_units).length} papers, linked source and exact schemes passed`);
 }
 
@@ -154,7 +169,7 @@ async function checkReviewedH567(page, subject, questions, archive) {
   await page.goto(`${base}/#/practice?subject=${sid}&mode=individual`);
   await page.locator('[data-reset-filters]').click();
   const advanced = page.locator('[data-section="fpop-more"]').first();
-  if (followOn) await checkFollowOnIndividuals(page, questions);
+  if (followOn || specimens) await checkFollowOnIndividuals(page, questions);
   const linkedChecks = [
     ['2025_JUNE_01', '26', ['(a)', '(b)'], 'Question 26 (b)'],
     ['2024_JUNE_03', '3', ['(a)', '(b)'], 'Question 3 (a) and (b)'],
@@ -227,6 +242,10 @@ async function checkReviewedH567(page, subject, questions, archive) {
     const archived = archive.find(paper => paper.paper_id === pid);
     const { papers: [paper] } = read(path.join(staged, 'data/packs/ocrpsychology', `${pid}.json`));
     await exercisePaper(page, subject, archived);
+    if (specimens) {
+      assert.equal(paper.is_official_sample, true);
+      await page.getByText('Official sample assessment', { exact: true }).first().waitFor();
+    }
     if (pid.startsWith('OCR_H567_2021_NOVEMBER_')) {
       await page.getByText(paper.duration_note, { exact: true }).waitFor();
     }
