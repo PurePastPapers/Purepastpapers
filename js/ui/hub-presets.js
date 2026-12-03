@@ -39,7 +39,18 @@ export const HUB_MODULES = [
   { id: 'papers.time-col', area: 'Papers and tests', label: 'Time taken column' },
   // Flashcards
   { id: 'tab.flashcards', area: 'Flashcards', label: 'Flashcards tab' },
+  { id: 'fc.studied', area: 'Flashcards', label: 'Cards studied' },
+  { id: 'fc.reviews', area: 'Flashcards', label: 'Reviews' },
+  { id: 'fc.remembered', area: 'Flashcards', label: 'Remembered' },
+  { id: 'fc.due', area: 'Flashcards', label: 'Due now' },
+  { id: 'fc.streak', area: 'Flashcards', label: 'Flashcard streak' },
+  { id: 'fc.heatmap', area: 'Flashcards', label: 'Days you studied flashcards' },
+  { id: 'fc.ratings', area: 'Flashcards', label: 'How you rate your answers' },
+  { id: 'fc.by-set', area: 'Flashcards', label: 'By set table' },
 ];
+
+/** Every part of the Flashcards tab. Presets made before it had parts show all of them. */
+export const FLASHCARD_MODULES = ['fc.studied', 'fc.reviews', 'fc.remembered', 'fc.due', 'fc.streak', 'fc.heatmap', 'fc.ratings', 'fc.by-set'];
 
 export const HUB_PRESETS = {
   light: {
@@ -57,7 +68,7 @@ export const HUB_PRESETS = {
       'tab.questions', 'questions.retry-weak',
       'tab.breakdown', 'breakdown.topics', 'breakdown.papers', 'breakdown.spec', 'breakdown.picker',
       'tab.papers', 'papers.trend',
-      'tab.flashcards',
+      'tab.flashcards', ...FLASHCARD_MODULES,
     ],
     recentCount: 5,
     breakdownView: 'topics',
@@ -71,7 +82,7 @@ export const HUB_PRESETS = {
       'tab.questions', 'questions.retry-weak', 'questions.marks-filter', 'questions.tries-col',
       'tab.breakdown', 'breakdown.topics', 'breakdown.papers', 'breakdown.spec', 'breakdown.picker',
       'tab.papers', 'papers.trend', 'papers.type-filter', 'papers.time-col',
-      'tab.flashcards',
+      'tab.flashcards', ...FLASHCARD_MODULES,
     ],
     recentCount: 8,
     breakdownView: 'all',
@@ -92,6 +103,7 @@ export function presetModules(id, preferences, override) {
   const mine = customPresets(preferences).find((item) => item.id === id);
   const preset = override || (mine && { ...mine, label: mine.name, custom: true }) || HUB_PRESETS[id] || HUB_PRESETS[DEFAULT_PRESET];
   const on = new Set(preset.modules);
+  if (on.has('tab.flashcards') && !FLASHCARD_MODULES.some((id) => on.has(id))) FLASHCARD_MODULES.forEach((id) => on.add(id));
   return { ...preset, id, has: (moduleId) => on.has(moduleId) };
 }
 
@@ -138,7 +150,13 @@ export const BUILDER_GROUPS = [
   { id: 'questions', title: 'Questions', tab: 'tab.questions', note: 'Every question you have answered, with your latest score.', options: ['questions.retry-weak', 'questions.marks-filter', 'questions.tries-col'] },
   { id: 'breakdown', title: 'Breakdown', tab: 'tab.breakdown', note: 'How you do by topic, by paper type and by spec point.', sort: 'breakdown', after: ['breakdown.picker'] },
   { id: 'papers', title: 'Papers and tests', tab: 'tab.papers', note: 'Every paper and test you have sat, with grades.', sort: 'papers', children: { 'papers.history': ['papers.type-filter', 'papers.time-col'] } },
-  { id: 'flashcards', title: 'Flashcards', tab: 'tab.flashcards', note: 'Your flashcard progress: days studied, how you rate your answers, and each set.', options: [] },
+  {
+    id: 'flashcards', title: 'Flashcards', tab: 'tab.flashcards', note: 'Your flashcard progress: days studied, how you rate your answers, and each set.',
+    sections: [
+      { title: 'Numbers at the top', sort: 'fcstats' },
+      { title: 'Cards', sort: 'fccards' },
+    ],
+  },
 ];
 
 /** Short, plain labels for the builder (HUB_MODULES labels are written for the README). */
@@ -166,6 +184,14 @@ export const BUILDER_LABELS = {
   'breakdown.picker': 'Let me switch between them, or see all at once',
   'papers.trend': 'Scores over time (chart)',
   'papers.history': 'History table',
+  'fc.studied': 'Cards studied',
+  'fc.reviews': 'Reviews',
+  'fc.remembered': 'Remembered (rated Good or Easy)',
+  'fc.due': 'Due now',
+  'fc.streak': 'Flashcard streak',
+  'fc.heatmap': 'Days you studied flashcards (calendar)',
+  'fc.ratings': 'How you rate your answers',
+  'fc.by-set': 'By set table',
   'papers.type-filter': 'Filter by type',
   'papers.time-col': 'Time taken column',
 };
@@ -188,6 +214,8 @@ export const ORDER_DEFAULTS = {
   cards: ['overview.focus', 'overview.weekly', 'overview.marks', 'overview.recent-papers', 'overview.by-subject', 'overview.recent', 'overview.flashcards-link'],
   breakdown: ['breakdown.topics', 'breakdown.papers', 'breakdown.spec'],
   papers: ['papers.trend', 'papers.history'],
+  fcstats: ['fc.studied', 'fc.reviews', 'fc.remembered', 'fc.due', 'fc.streak'],
+  fccards: ['fc.heatmap', 'fc.ratings', 'fc.by-set'],
 };
 
 /** The ids of one list in the preset's order; anything it doesn't mention keeps its usual place at the end. */

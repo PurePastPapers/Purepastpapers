@@ -2,6 +2,7 @@
 // the days the student studied, how they rate their answers and progress in each set.
 // The numbers come from the student's flashcard sets and review log in Supabase.
 
+import { orderOf } from '../hub-presets.js?v=hub-builder-5';
 import { html, setHtml } from '../../core/dom.js';
 import { fmtRelative, localDayKey, plural, startOfDay, startOfWeek } from '../../core/utils.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';
@@ -77,7 +78,9 @@ function progressBar(deck) {
  * Load and draw the tab. `subjectId` is 'all' or a subject id; `subjectNames` maps
  * subject ids to display names; `preferences` holds which subject each own set belongs to.
  */
-export async function mountFlashcardsTab(slot, { subjectId, subjectNames, preferences }) {
+// The preset decides which parts show and in what order (fc.* modules; see hub-presets.js).
+export async function mountFlashcardsTab(slot, { subjectId, subjectNames, preferences, preset = null }) {
+  const has = preset ? preset.has : () => true;
   if (!flashcards.hasCloudAccount()) {
     setHtml(slot, emptyState({ iconName: 'layers', title: 'Flashcards need an account', text: 'Sign in to study flashcards. Your progress on every set shows up here.', action: html`<a class="btn btn--primary" href="${links.flashcards()}">Go to Flashcards</a>` }));
     return;
@@ -135,23 +138,21 @@ export async function mountFlashcardsTab(slot, { subjectId, subjectNames, prefer
   };
   const dot = (deck) => html`<span class="dot hf-dot" style="--sc:${subjectOf(deck) ? subjectColour(subjectOf(deck)) : 'var(--surface)'}" aria-hidden="true"></span>`;
 
-  setHtml(slot, html`<div class="stack stack--lg">
-    <section class="grid grid--stats" aria-label="Flashcard summary">
-      ${stat('Cards studied', n(studied), `of ${n(cardTotal)} in your sets`)}
-      ${stat('Reviews', n(reviews), `${n(sum(rows, (row) => row.reviews_week))} this week`)}
-      ${stat('Remembered', reviews ? `${Math.round((100 * remembered) / reviews)}%` : '—', 'rated Good or Easy')}
-      ${stat('Due now', n(due), due ? html`<a href="${links.flashcards()}">Study them</a>` : 'all caught up')}
-      ${stat('Flashcard streak', n(streak(perDay)), 'days in a row')}
-    </section>
-    <div class="grid grid--2 hf-pair">
-      <section class="card ruled tilt-2"><i class="tape tape--l" aria-hidden="true"></i>
+  const stats = {
+    'fc.studied': () => stat('Cards studied', n(studied), `of ${n(cardTotal)} in your sets`),
+    'fc.reviews': () => stat('Reviews', n(reviews), `${n(sum(rows, (row) => row.reviews_week))} this week`),
+    'fc.remembered': () => stat('Remembered', reviews ? `${Math.round((100 * remembered) / reviews)}%` : '—', 'rated Good or Easy'),
+    'fc.due': () => stat('Due now', n(due), due ? html`<a href="${links.flashcards()}">Study them</a>` : 'all caught up'),
+    'fc.streak': () => stat('Flashcard streak', n(streak(perDay)), 'days in a row'),
+  };
+  const statList = orderOf(preset, 'fcstats').filter(has).map((id) => stats[id]());
+  const heatCard = html`<section class="card ruled tilt-2"><i class="tape tape--l" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Days you studied flashcards</h2><span class="small muted">Last ${weeks} weeks</span></div>
-        ${heatmap(perDay, weeks)}</section>
-      <section class="card ruled tilt-4"><i class="tape tape--c" aria-hidden="true"></i>
+        ${heatmap(perDay, weeks)}</section>`;
+  const ratingsCard = html`<section class="card ruled tilt-4"><i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">How you rate your answers</h2><span class="small muted">Last 30 days</span></div>
-        ${ratings(grades)}</section>
-    </div>
-    <section class="card ruled tilt-1"><i class="tape tape--r" aria-hidden="true"></i>
+        ${ratings(grades)}</section>`;
+  const bySetCard = html`<section class="card ruled tilt-1"><i class="tape tape--r" aria-hidden="true"></i>
       <div class="card__head"><h2 class="card__title">By set</h2>
         <div class="hf-key"><span><i class="hf-swatch is-known"></i>Known</span><span><i class="hf-swatch is-learning"></i>Learning</span><span><i class="hf-swatch"></i>Not started</span></div></div>
       <div class="table-wrap"><table class="table hf-table">
@@ -168,6 +169,18 @@ export async function mountFlashcardsTab(slot, { subjectId, subjectNames, prefer
           </tr>`;
         })}</tbody>
       </table></div>
-    </section>
+    </section>`;
+  // The calendar and the ratings sit side by side when they're next to each other.
+  const cards = { 'fc.heatmap': heatCard, 'fc.ratings': ratingsCard, 'fc.by-set': bySetCard };
+  const HALF = new Set(['fc.heatmap', 'fc.ratings']);
+  const blocks = [];
+  for (const id of orderOf(preset, 'fccards').filter(has)) {
+    const last = blocks.at(-1);
+    if (HALF.has(id) && last?.half && last.items.length < 2) last.items.push(cards[id]);
+    else blocks.push({ half: HALF.has(id), items: [cards[id]] });
+  }
+  setHtml(slot, html`<div class="stack stack--lg">
+    ${statList.length ? html`<section class="grid grid--stats ${statList.length < 4 ? 'grid--stats-few' : ''}" aria-label="Flashcard summary">${statList}</section>` : ''}
+    ${blocks.map((block) => (block.items.length > 1 ? html`<div class="grid grid--2 hf-pair">${block.items}</div>` : block.items[0]))}
   </div>`);
 }

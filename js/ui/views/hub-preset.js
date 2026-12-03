@@ -9,8 +9,8 @@ import * as api from '../../data/api.js';
 import { icon } from '../icons.js';
 import { confirmDialog, pageHead, toast } from '../ui.js';
 import {
-  BUILDER_GROUPS, BUILDER_LABELS, HUB_PRESETS, MAX_CUSTOM_PRESETS, ORDER_DEFAULTS, customPresets, encodePreview, normaliseModules, normaliseOrder, orderOf,
-} from '../hub-presets.js?v=hub-builder-3';
+  BUILDER_GROUPS, BUILDER_LABELS, FLASHCARD_MODULES, HUB_PRESETS, MAX_CUSTOM_PRESETS, ORDER_DEFAULTS, customPresets, encodePreview, normaliseModules, normaliseOrder, orderOf,
+} from '../hub-presets.js?v=hub-builder-5';
 
 const NAME_MAX = 24;
 const RECENT_COUNTS = [3, 5, 8, 12];
@@ -47,7 +47,16 @@ export async function mount(element, context) {
   const has = (id) => state.modules.has(id);
   const tabOn = (group) => !group.tab || has(group.tab);
   const breakdownChoices = () => [...state.order.breakdown.map((id) => Object.keys(VIEW_MODULE).find((view) => VIEW_MODULE[view] === id)).filter((view) => has(VIEW_MODULE[view])), ...(has('breakdown.picker') ? ['all'] : [])];
-  const previewHash = () => `#/hub?preview=${encodeURIComponent(encodePreview(snapshot()))}`;
+  // The preview opens on the tab you last changed, so you see the change straight away.
+  let previewTab = 'overview';
+  const GROUP_TABS = { questions: 'questions', breakdown: 'topics', papers: 'papers', flashcards: 'flashcards' };
+  function follow(node) {
+    const groupId = node?.closest('[data-group]')?.dataset.group;
+    if (!groupId) return;
+    const item = BUILDER_GROUPS.find((entry) => entry.id === groupId);
+    previewTab = item?.tab && has(item.tab) ? GROUP_TABS[groupId] : 'overview';
+  }
+  const previewHash = () => `#/hub?${previewTab !== 'overview' ? `tab=${previewTab}&` : ''}preview=${encodeURIComponent(encodePreview(snapshot()))}`;
   function snapshot() {
     const views = breakdownChoices();
     return { modules: normaliseModules([...state.modules]), recentCount: state.recentCount, breakdownView: views.includes(state.breakdownView) ? state.breakdownView : views[0], order: normaliseOrder(state.order) };
@@ -87,7 +96,7 @@ export async function mount(element, context) {
           : ''}
       </header>
       ${item.sections
-        ? item.sections.map((section) => html`<h3 class="builder__sub">${section.title}</h3>${sortList(section.sort, false)}`)
+        ? item.sections.map((section) => html`<h3 class="builder__sub">${section.title}</h3>${sortList(section.sort, Boolean(item.tab) && !on)}`)
         : item.sort
           ? html`${sortList(item.sort, !on, item.children)}${item.after ? html`<ul class="builder__opts">${item.after.map((id) => option(id, !on))}</ul>` : ''}`
           : item.options.length
@@ -196,6 +205,7 @@ export async function mount(element, context) {
   function saveOrder(list) {
     const box = $(`[data-sort="${list}"]`, element);
     state.order[list] = [...box.children].map((child) => child.dataset.id).filter(Boolean);
+    follow(box);
     state.start = null;
     $('[data-start][aria-checked="true"]', element)?.setAttribute('aria-checked', 'false');
     // The Breakdown "Opens on" list follows the order of the views.
@@ -267,16 +277,20 @@ export async function mount(element, context) {
       if (input.checked) state.modules.add(id); else state.modules.delete(id);
       // Switching Breakdown on with no views ticked turns on By topic, so it isn't empty.
       if (id === 'tab.breakdown' && input.checked && !Object.values(VIEW_MODULE).some(has)) state.modules.add('breakdown.topics');
+      // Likewise the Flashcards tab gets all its parts if none are ticked.
+      if (id === 'tab.flashcards' && input.checked && !FLASHCARD_MODULES.some(has)) FLASHCARD_MODULES.forEach((part) => state.modules.add(part));
       state.start = null;
+      follow(input);
       redrawGroups();
       $('[data-start][aria-checked="true"]', element)?.setAttribute('aria-checked', 'false');
     }),
-    on(element, 'change', '[data-recent]', (event, select) => { state.recentCount = Number(select.value); refreshPreview(); }),
-    on(element, 'change', '[data-opens]', (event, select) => { state.breakdownView = select.value; refreshPreview(); }),
+    on(element, 'change', '[data-recent]', (event, select) => { state.recentCount = Number(select.value); follow(select); refreshPreview(); }),
+    on(element, 'change', '[data-opens]', (event, select) => { state.breakdownView = select.value; follow(select); refreshPreview(); }),
     on(element, 'input', 'input[name="name"]', (event, input) => { state.name = input.value; }),
     on(element, 'click', '[data-start]', (event, button) => {
       state.start = button.dataset.start;
       Object.assign(state, fromStart(state.start));
+      previewTab = 'overview';
       render();
     }),
     on(element, 'click', '[data-open-preview]', () => { $('.builder', element).classList.add('is-previewing'); fit(); }),
