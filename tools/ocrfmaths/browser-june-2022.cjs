@@ -1,4 +1,4 @@
-// Run with the site's local server. Activation is overlaid only in this browser.
+// Run with the local site. Set OCR_REGISTERED=1 to replay the registered activation.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -45,24 +45,26 @@ async function selectMark(box, marks) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.setDefaultTimeout(18000);
-    await page.route('**/data/packs/index.json', async route => {
-      const response = await route.fetch();
-      const index = await response.json();
-      const files = new Set(index.packs.map(pack => pack.file));
-      index.packs.push(...activation.pack_index_add.filter(pack => !files.has(pack.file)));
-      await route.fulfill({response, json: index});
-    });
-    await page.route('**/data/reports/index.json', async route => {
-      const response = await route.fetch();
-      const index = await response.json();
-      Object.assign(index.papers, activation.report_index_add);
-      await route.fulfill({response, json: index});
-    });
-    for (const [runtime, source] of Object.entries(activation.report_runtime_copy)) {
-      await page.route('**/' + runtime, route => route.fulfill({
-        path: path.resolve(__dirname, '../..', source),
-        contentType: 'application/json',
-      }));
+    if (process.env.OCR_REGISTERED !== '1') {
+      await page.route('**/data/packs/index.json', async route => {
+        const response = await route.fetch();
+        const index = await response.json();
+        const files = new Set(index.packs.map(pack => pack.file));
+        index.packs.push(...activation.pack_index_add.filter(pack => !files.has(pack.file)));
+        await route.fulfill({response, json: index});
+      });
+      await page.route('**/data/reports/index.json', async route => {
+        const response = await route.fetch();
+        const index = await response.json();
+        Object.assign(index.papers, activation.report_index_add);
+        await route.fulfill({response, json: index});
+      });
+      for (const [runtime, source] of Object.entries(activation.report_runtime_copy)) {
+        await page.route('**/' + runtime, route => route.fulfill({
+          path: path.resolve(__dirname, '../..', source),
+          contentType: 'application/json',
+        }));
+      }
     }
     await page.goto(base);
     await page.evaluate(async subject => {
@@ -78,7 +80,7 @@ async function selectMark(box, marks) {
       const {papers: [paper], questions} = packFor(module);
       await pickPaper(page, module, 'individual');
       const list = page.locator('.qlist');
-      await loaded(list.locator('img[data-math-image*="/' + id + '/"]').first());
+      await loaded(list.locator('img[data-math-image*="/' + id + '/"]:visible').first());
       const firstReport = list.locator('[data-report]').first();
       await firstReport.click();
       const feedback = list.locator('.er-sec').first();
@@ -93,7 +95,7 @@ async function selectMark(box, marks) {
       await page.locator('[data-start="timed"]').click();
       await page.waitForURL(/#\/session\//);
       await page.waitForFunction(count => document.querySelectorAll('[data-answer]').length === count, questions.length);
-      await loaded(page.locator('img[data-math-image*="/' + id + '/"]').first());
+      await loaded(page.locator('img[data-math-image*="/' + id + '/"]:visible').first());
       console.log(module + ': ' + results(questions) + ' grouped items, report and scoped scheme, timed session with ' + questions.length + ' answers');
     }
 

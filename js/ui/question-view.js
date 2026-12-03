@@ -14,25 +14,38 @@ const image = sourceImage;
 export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
   const context = question.context || {};
-  const fullQuestion = context.full_question_html || (context.full_question_image_url && isSafeUrl(context.full_question_image_url));
-  const fullQuestionPdf = context.official_resources?.some(resource => resource.url === context.full_question_pdf_url)
-    ? null : officialResourceUrl(context.full_question_pdf_url);
   return html`<div class="stack">
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
     ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
     ${resources(question)}
     ${question.provenance?.source_lead_in_regions && !leadInStems(question).includes(context.stem_image_url) ? partLeadIn(question) : ''}
     <div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
-    ${fullQuestion ? html`<details class="question-context" data-question-context="${question.question_id}" ${contextOpen ? 'open' : ''}>
-      <summary>Show full question for context</summary>
+    ${fullQuestionContext(question, { contextOpen })}
+    ${articleResource(question)}
+  </div>`;
+}
+
+function hasFullQuestion(context = {}) {
+  return Boolean(context.full_question_html || isSafeUrl(context.full_question_image_url));
+}
+
+function fullQuestionContext(question, { contextOpen = false, grouped = false, numbered = false } = {}) {
+  const context = question.context || {};
+  const fullQuestion = hasFullQuestion(context);
+  const fullQuestionPdf = context.official_resources?.some(resource => resource.url === context.full_question_pdf_url)
+    ? null : officialResourceUrl(context.full_question_pdf_url);
+  const title = numbered ? `Show full question ${question.question_number} for context` : 'Show full question for context';
+  const instruction = grouped
+    ? 'Answer and mark only the selected parts. Other parts carry no marks in this attempt.'
+    : `Answer and mark only the selected ${question.part_label ? 'part' : 'question'} above; other parts do not count towards this attempt.`;
+  return html`${fullQuestion ? html`<details class="question-context" data-question-context="${question.question_id}" ${contextOpen ? 'open' : ''}>
+      <summary>${title}</summary>
       <div class="stack" style="margin-top:12px">
-        <p class="small muted">Context only. Answer and mark only the selected ${question.part_label ? 'part' : 'question'} above; other parts do not count towards this attempt.</p>
+        <p class="small muted">Context only. ${instruction}</p>
         <div class="qcontent">${sanitizeHtml(context.full_question_html)}${image(context.full_question_image_url, 'Full question for context only')}</div>
       </div>
     </details>` : ''}
-    ${fullQuestionPdf ? html`<a class="small" href="${fullQuestionPdf}" target="_blank" rel="noopener">Open the original question paper for context (PDF)</a>` : ''}
-    ${articleResource(question)}
-  </div>`;
+    ${fullQuestionPdf ? html`<a class="small" href="${fullQuestionPdf}" target="_blank" rel="noopener">Open the original question paper for context (PDF)</a>` : ''}`;
 }
 
 function articleResource(question) {
@@ -229,10 +242,17 @@ export function linkedNote(entry) {
 const linkedParent = (part) => part.parent_question_id || part.question_number;
 
 /** The question's introduction and printed resources, shown once above the parts. */
-export function linkedIntro(entry) {
+export function linkedIntro(entry, { openContexts = [] } = {}) {
   const parents = new Set();
   const assets = new Set();
   const articles = new Set();
+  const originalQuestions = new Map();
+  for (const part of entry.parts) {
+    const key = linkedParent(part);
+    const context = part.context || {};
+    const current = originalQuestions.get(key);
+    if (!current || (!hasFullQuestion(current.context) && hasFullQuestion(context))) originalQuestions.set(key, part);
+  }
   const prompts = new Set(entry.parts.map(part => part.content?.question_image_url));
   const firstUse = (seen, key) => {
     if (!key || seen.has(key)) return false;
@@ -252,7 +272,9 @@ export function linkedIntro(entry) {
     return html`${showStem && context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
       ${resources({ ...part, part_label: '', context: extra })}
       ${article ? articleResource(part) : ''}`;
-  })}`;
+  })}${[...originalQuestions.values()].map(part => fullQuestionContext(part, {
+    contextOpen: openContexts.includes(part.question_id), grouped: true, numbered: originalQuestions.size > 1,
+  }))}`;
 }
 
 /** One part's own printed text: anything printed just before its label, then its crop. */

@@ -26,7 +26,7 @@ Feedback opens the official report at the published heading's page. One page can
 
 ## Activation and verification
 
-Append `pack_index_add` from `data/imports/ocrfmaths/june-2022/activation.json` to `data/packs/index.json` under `packs`. Copy the six files in `report_runtime_copy` from its values to its keys. Merge the six `report_index_add` entries into `data/reports/index.json` under `papers` in the same change. Each pack overlays the existing catalogue ID and sets `resources_only` to false. The existing site paths cover the six component assets and runtime reports. The activation can be applied alongside PRs #198 and #200, which touch different paper IDs and source paths.
+The activation branch appends `pack_index_add` from `data/imports/ocrfmaths/june-2022/activation.json` to `data/packs/index.json` under `packs`. It copies the six files in `report_runtime_copy` and merges `report_index_add` into `data/reports/index.json` without changing existing report IDs. Each pack overlays the existing catalogue ID and sets `resources_only` to false. The existing site paths cover the six component assets and runtime reports. The activation can be applied alongside PRs #198 and #200, which touch different paper IDs and source paths.
 
 To reproduce the assets, put the four inventoried OCR PDFs per component in one directory using their `file_name` values, then run:
 
@@ -34,7 +34,7 @@ To reproduce the assets, put the four inventoried OCR PDFs per component in one 
 python -B tools/ocrfmaths/import_june_2022.py /path/to/ocr-pdfs
 ```
 
-The browser check uses the activation fragment as an in-browser overlay. Start the regular site server and run `node tools/ocrfmaths/browser-june-2022.cjs`. It opens a scheme and page-scoped feedback in Individual Questions for each component, checks the official paper and answer-booklet URLs, starts each full timed session and checks its answer slots. It also exercises Route B filtering and self-marks a linked six-mark Y431 question through saved review.
+For the registered activation, start the regular site server and run `OCR_REGISTERED=1 node tools/ocrfmaths/browser-june-2022.cjs`. It opens a scheme and page-scoped feedback in Individual Questions for each component, checks the official paper and answer-booklet URLs, starts each full timed session and checks its answer slots. It also exercises Route B filtering and self-marks a linked six-mark Y431 question through saved review.
 
 ## Remaining June 2022 components
 

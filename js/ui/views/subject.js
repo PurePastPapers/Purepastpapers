@@ -7,7 +7,7 @@ import * as api from '../../data/api.js';
 import { getBundle, getSubjects, specIndex } from '../../data/content-repository.js';
 import { gradesIn, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../../engine/analytics.js';
 import { countByNode, filterQuestions, foreignSpecPoints, unlockSuggestions } from '../../engine/filter-engine.js';
-import { questionAvailabilityNotice } from '../question-availability.js';
+import { assessmentReferences, questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { icon } from '../icons.js';
 import { mountSpecTree } from '../spec-tree.js';
@@ -111,6 +111,7 @@ export async function mount(element, context) {
         ${subject.board_note ? banner(subject.board_note, { type: 'warn' }) : ''}
         ${tierControl()}
         ${availability.state !== 'populated' ? questionAvailabilityNotice(bundle, availability.state) : ''}
+        ${subject.has_written_exam ? assessmentReferences(subject) : ''}
         ${subject.has_written_exam && needsTier
           ? html`<section class="card ruled tier-prompt" data-tier-prompt>
               <h2 class="card__title">Choose Foundation or Higher</h2>
