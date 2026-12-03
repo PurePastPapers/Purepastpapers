@@ -25,5 +25,7 @@ for component in ('Y420', 'Y421', 'Y422', 'Y431', 'Y432', 'Y433', 'Y434', 'Y435'
     report['sections'] = [s for s in report['sections'] if s['heading'].startswith('Question')]
     if rejected or not report['sections']:
         raise ValueError(f'{pid}: unrecognized report headings: {rejected}')
+    for index, section in enumerate(report['sections'], start=1):
+        section['id'] = f's{index}'
     target = ROOT / f'data/imports/ocrfmaths/reports/{pid}.json'
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')

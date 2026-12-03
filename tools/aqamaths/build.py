@@ -14,6 +14,7 @@ from tools.aqamaths.reports import extract_report
 from tools.aqamaths.spec import COMPONENTS, POINT_YEARS, SLUG, SUBJECT, SUBJECT_ID, build_spec, spec_id
 from tools.boards.aqa.maths import LOST, extract_questions, extract_schemes, render
 from tools.boards.aqa.maths_archive import extract_archived_schemes
+from tools.boards.aqa.science_layout import source_region
 from tools.boards.common.packs import ROOT, write_json, write_pack
 
 REVIEW_DIR = Path(__file__).with_name('reviews')
@@ -118,6 +119,18 @@ def build_paper(key, documents, repo, resource_urls=None):
             if sum(1 for s in units if s.number == unit.number) > 1:
                 context['full_question_image_url'] = asset(f'Q{int(unit.number):02}_full', qdoc, full_regions[unit.number])
                 context['full_scheme_pdf_url'] = ms['url']
+            # Part (b)(iii) uses the formula explicitly given in (b)(i).
+            # The (b)(ii) result remains a scored dependency.
+            if key == 'AQA_7357_2025_JUNE_01' and unit.label == '9(b)(iii)':
+                if qp['sha256'] != '1d3fa916c9d8c74c912f2a018758d92ef3018245372d254b8075ab39717fab70':
+                    raise ValueError(f'{key}: recheck the given formula crop for this source revision')
+                formula = [source_region(qdoc, 7, fitz.Rect(252, 569, 324, 610))]
+                context_regions.extend(formula)
+                context['figures'] = [{
+                    'label': 'Formula given in part (b)(i)',
+                    'source': 'question_paper',
+                    'image_url': asset(f'{ident}_given_formula', qdoc, formula),
+                }]
             if '3.21.1' in all_tags and (dataset := (resource_urls or {}).get('vehicle' if int(year) >= 2020 else 'food')):
                 context['official_resources'] = [{'kind': 'data_set', 'label': 'AQA large data set for this series (XLSX)', 'url': dataset}]
             record = {
