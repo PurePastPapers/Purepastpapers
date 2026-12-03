@@ -19,8 +19,14 @@ FURNITURE = re.compile(
     re.I,
 )
 BOUNDARY = re.compile(r"^(?:copyright information|end\s+of\s+questions)$", re.I)
-REPORT_HEAD = re.compile(r"^(?:Question\s+0?([1-4])|Q\s*0?([1-4]))\s*[.:–—-]?\s*$", re.I)
-REPORT_END = re.compile(r"^(?:mark ranges and award of grades|grade boundaries|further copies)", re.I)
+REPORT_HEAD = re.compile(
+    r"^(?:Section\s+[AB]\s*[:,–—-]\s*)?(?:Report on\s+)?"
+    r"(?:Question\s+|Q\s*)?(0?[1-4]|One|Two|Three|Four)\s*[.:–—-]?\s*$", re.I,
+)
+REPORT_INLINE = re.compile(r"^(?:Q\s*0?([1-4])|0([1-4]))\s+(?=[A-Z])")
+REPORT_EXAMPLE = re.compile(r"^Question\s+0?([1-4])\s*[-–—:]\s*Exemplification\b", re.I)
+REPORT_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4}
+REPORT_END = re.compile(r"^(?:mark ranges and award of grades|grade boundaries|further copies|further support)", re.I)
 
 
 def rows(doc):
@@ -52,7 +58,7 @@ def labels(body, doc):
 
 
 def lower(row):
-    return row.page, row.box.y0 - 4
+    return row.page, row.box.y0 - 10
 
 
 def upper(row):
@@ -95,15 +101,23 @@ def prompt_text(body, start, end, *, scheme=False):
     return " ".join(sequence)
 
 
-def question_regions(doc):
+def question_regions(doc, *, missing_printed_tariff=False):
     body = list(rows(doc))
     starts = labels(body, doc)
-    tariffs = [row for row in body if TARIFF.search(row.text)]
-    if [int(TARIFF.search(row.text)[1]) for row in tariffs] != [30, 25, 25, 25]:
-        raise ValueError("Original question-paper tariffs are not exactly 30, 25, 25, 25")
-    if not all(start.position < mark.position and (i == 3 or mark.position < starts[i + 1].position)
-               for i, (start, mark) in enumerate(zip(starts, tariffs))):
-        raise ValueError("Question labels and printed tariffs are out of sequence")
+    tariffs = []
+    expected_marks = (30, 25, 25, 25)
+    for index, start in enumerate(starts):
+        following = lower(starts[index + 1]) if index < 3 else (len(doc), 0)
+        scoped = [row for row in body if lower(start) <= row.position < following and not FURNITURE.match(row.text)]
+        marked = [row for row in scoped if TARIFF.search(row.text)]
+        if not marked and missing_printed_tariff and index == 1:
+            # AQA's specimen 2P set 2 omits this printed label. Its paired scheme
+            # confirms the tariff, while the question crop keeps the omission intact.
+            tariffs.append((scoped[-1], False))
+        elif len(marked) == 1 and int(TARIFF.search(marked[0].text)[1]) == expected_marks[index]:
+            tariffs.append((marked[0], True))
+        else:
+            raise ValueError(f"Question {index+1:02} lacks exactly one matching printed tariff")
     source_by_letter = {}
     for row in body:
         if row.position >= starts[1].position:
@@ -124,14 +138,15 @@ def question_regions(doc):
             withheld.append(f"{source.text.split()[0]} {STIMULUS.match(source.text)[1].upper()}")
     context = region_records(doc, body, lower(sources[0]), lower(starts[0]))
     questions = []
-    for i, (start, mark) in enumerate(zip(starts, tariffs)):
-        marks = int(TARIFF.search(mark.text)[1])
+    for i, (start, (mark, printed)) in enumerate(zip(starts, tariffs)):
+        marks = expected_marks[i]
         prompt = prompt_text(body, start, upper(mark))
         if len(prompt) < 18:
             raise ValueError(f"Question {i+1:02} has no usable prompt")
         questions.append({"number": i + 1, "marks": marks, "prompt": prompt,
                           "regions": region_records(doc, body, lower(start), upper(mark)),
-                          "stimulus": context if i == 0 else [], "withheld": withheld if i == 0 else []})
+                          "stimulus": context if i == 0 else [], "withheld": withheld if i == 0 else [],
+                          "tariff_printed": printed})
     return questions
 
 
@@ -155,37 +170,44 @@ def scheme_regions(doc, expected_ao):
         if not (level_labels or level_bands):
             raise ValueError(f"Scheme Q{i+1:02} does not contain all five levels")
         indic = next((row for row in scoped if re.match(
-            r"^(?:Indicative content|Arguments (?:supporting|suggesting)|Note: This content|Extract A\s*$|Source A\s*$)",
+            r"^(?:Indicative content|Arguments (?:supporting|suggesting)|Note: This content|In their identification of the argument in Extract A|Extract A\s*$|Source A\s*$)",
             row.text, re.I)), None)
         if not indic:
             raise ValueError(f"Scheme Q{i+1:02} lacks its indicative content")
         result.append({"levels": region_records(doc, body, lower(head), lower(indic)),
                        "indicative": region_records(doc, body, lower(indic), end),
-                       "prompt": prompt_text(body, head, next((upper(row) for row in scoped if TARIFF.search(row.text)), end), scheme=True)})
+                       "prompt": prompt_text(body, head, next((upper(row) for row in scoped if TARIFF.search(row.text)), end), scheme=True),
+                       "tariffs": [int(TARIFF.search(row.text)[1]) for row in scoped if TARIFF.search(row.text)]})
     return result
 
 
 def report_sections(doc, eligible):
-    body = list(rows(doc))
-    sections = []
+    by_number = {}
     current = None
-    seen = set()
-    for row in body:
+    for row in rows(doc):
         if REPORT_END.match(row.text):
-            if seen:
-                break
+            if current:
+                current = None
             continue
-        if match := REPORT_HEAD.fullmatch(row.text):
-            number = int(match[1] or match[2])
-            if number in seen:
-                return []
-            seen.add(number)
-            current = {"id": f"q-{number:02}", "heading": f"Question {number:02}",
-                       "targets": [{"q": str(number)}], "pages": [], "paras": []}
-            if number in eligible:
-                sections.append(current)
+        if row.box.x0 > 103 or row.page < 2:
             continue
+        match = REPORT_HEAD.fullmatch(row.text)
+        inline = REPORT_INLINE.match(row.text) if "bold" in row.font.lower() else None
+        example = REPORT_EXAMPLE.match(row.text)
+        if match or inline or example:
+            printed = match[1] if match else (inline[1] or inline[2]) if inline else example[1]
+            number = int(printed) if printed.isdecimal() else REPORT_WORDS[printed.casefold()]
+            if example and number not in by_number:
+                # The generic section or a standalone exemplification alone cannot
+                # establish the boundaries of the paper-specific examiner comments.
+                current = None
+                continue
+            current = by_number.setdefault(number, {
+                "id": f"q-{number:02}", "heading": f"Question {number:02}",
+                "targets": [{"q": str(number)}], "pages": [], "paras": [],
+            })
         if current and not FURNITURE.match(row.text) and not re.match(r"^(?:©|Report on the exam)", row.text, re.I):
-            if row.page + 1 not in current["pages"]:
-                current["pages"].append(row.page + 1)
-    return [section for section in sections if section["pages"]]
+            page = row.page + 1
+            if page not in current["pages"]:
+                current["pages"].append(page)
+    return [section for number, section in sorted(by_number.items()) if number in eligible and section["pages"]]

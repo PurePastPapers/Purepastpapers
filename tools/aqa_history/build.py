@@ -132,7 +132,7 @@ def check_identity(doc, key, kind):
         # AQA's report typesetting sometimes uses capital I for Component 1.
         option_pattern = "[1I]" + option[1]
     if not year:
-        if not re.search(rf"(?:paper|component)\s+{option_pattern}", header, re.I):
+        if not re.search(rf"(?:paper|component)\s*{option_pattern}", header, re.I):
             raise ValueError(f"Specimen front pages do not identify option {option}")
         return
     if not re.search(rf"7042\s*/\s*{option_pattern}\b", header, re.I):
@@ -141,12 +141,13 @@ def check_identity(doc, key, kind):
     session = r"(?:Nov(?:ember)?|Jun(?:e)?|Oct(?:ober)?)" if series == "November" else r"Jun(?:e)?"
     signed = re.search(rf"{session}\s*(?:{year}|{year % 100})(?!\d)", header, re.I)
     question_date = kind == "question_paper" and re.search(rf"\b(?:May|June|September|October|November)\s+{year}\b", header, re.I)
-    if not (signed or question_date):
+    report_date = kind == "examiner_report" and re.search(rf"Published:\s*(?:Summer|August)\s+{year}\b", header, re.I)
+    if not (signed or question_date or report_date):
         raise ValueError(f"PDF front pages do not identify {series} {year}")
 
 
 def build_job(job):
-    key, documents, sources, repo, section, inspect = job
+    key, documents, sources, repo, section, inspect, feedback_only = job
     year, series, option = key
     pid = identity(key)
     base = {"paper_id": pid, "year": year or None, "series": series, "option": option,
@@ -160,7 +161,7 @@ def build_job(job):
         with question_doc as qp, scheme_doc as ms:
             check_identity(qp, key, "question_paper")
             check_identity(ms, key, "mark_scheme")
-            units = question_regions(qp)
+            units = question_regions(qp, missing_printed_tariff=key == (0, "Sample set 2", "2P"))
             ao = "AO3" if option in OPTIONS[:11] else "AO2"
             schemes = scheme_regions(ms, ao)
             records, assets, excluded = [], {}, []
@@ -168,6 +169,8 @@ def build_job(job):
                 number, marks = unit["number"], unit["marks"]
                 if not scheme["prompt"] or SequenceMatcher(None, normalise(unit["prompt"]), normalise(scheme["prompt"]), autojunk=False).ratio() < .71:
                     raise ValueError(f"Question {number:02} paper and scheme prompts do not match")
+                if not unit["tariff_printed"] and marks not in scheme["tariffs"]:
+                    raise ValueError(f"Question {number:02} tariff is absent from both paper and scheme")
                 if unit["withheld"]:
                     excluded.append({"question_number": f"{number:02}", "marks": marks,
                                      "missing_stimulus": unit["withheld"],
@@ -176,7 +179,7 @@ def build_job(job):
                 label = f"Q{number:02}"
                 parent = f"{pid}_{label}"
                 tags, tag_scope = spec_scope(section, unit["prompt"])
-                context = {}
+                context = {"full_question_pdf_url": f'{qpr["url"]}#page={unit["regions"][0]["page"]}'}
                 prefix = f"assets/{SLUG}/{pid}/"
                 if unit["stimulus"]:
                     context["stem_image_url"] = prefix + f"{label}_stimulus.webp"
@@ -188,17 +191,21 @@ def build_job(job):
                     "subject": "History", "subject_category": "Humanities (Essay)", "spec_code": "7042",
                     "qualification_code": "7042", "component": option, "module_id": option, "option": option,
                     "year": year or None, "series": series, "question_number": f"{number:02}", "marks": marks,
-                    "section": "A" if number == 1 else "B", "assessment_objective": ao if number == 1 else "AO1",
+                    "section": "Section A" if number == 1 else "Section B", "assessment_objective": ao if number == 1 else "AO1",
                     "estimated_minutes": 60 if number == 1 else 45, "difficulty": "hard" if number == 1 else "medium",
                     "primary_spec_points": tags, "crossover_spec_points": [], "include_in_custom_pool": True,
                     "preview_text": unit["prompt"], "context": context,
                     "content": {"question_image_url": prefix + f"{label}_prompt.webp",
                                 "mark_scheme_image_url": prefix + f"{label}_scheme.webp"},
                     "scheme_scope": "full_question", "scheme_question_number": f"{number:02}",
+                    "scheme_pdf_pages": {"grid": scheme["levels"][0]["page"], "indicative": scheme["indicative"][0]["page"],
+                                         "end": scheme["indicative"][-1]["page"]},
                     "provenance": {
                         "question_source_url": qpr["url"], "scheme_source_url": msr["url"],
                         "question_source_sha256": qpr["sha256"], "scheme_source_sha256": msr["sha256"],
-                        "original_tariff_indices": [0], "source_regions": unit["regions"],
+                        "original_tariff_indices": [0] if unit["tariff_printed"] else [],
+                        "tariff_source": "question_paper" if unit["tariff_printed"] else "mark_scheme",
+                        "source_regions": unit["regions"],
                         "stimulus_regions": unit["stimulus"], "scheme_regions": regions,
                         "scheme_levels_regions": scheme["levels"], "scheme_indicative_regions": scheme["indicative"],
                         "assessment_identity_status": "publisher_verified",
@@ -207,7 +214,7 @@ def build_job(job):
                         else "Extended historical argument and judgement requiring specific supporting evidence",
                     },
                 })
-                if not inspect:
+                if not (inspect or feedback_only):
                     assets[f"{label}_prompt.webp"] = render(qp, unit["regions"], scale=1.5)
                     assets[f"{label}_scheme.webp"] = render(ms, regions, scale=1.35)
                     if unit["stimulus"]:
@@ -234,7 +241,7 @@ def build_job(job):
         if len(records) + len(excluded) != 4:
             raise ValueError("Expected four original units, including any withheld materials")
         ids = [record["question_id"] for record in records]
-        essays = [record["question_id"] for record in records if record["section"] == "B"]
+        essays = [record["question_id"] for record in records if record["section"] == "Section B"]
         removed = sum(unit["marks"] for unit in excluded)
         paper = {
             "paper_id": pid, "subject_id": SUBJECT, "board": "AQA", "level": "A-Level", "subject": "History",
@@ -254,7 +261,10 @@ def build_job(job):
             paper.update(coverage_status="partial", available_marks=80 - removed, excluded_questions=excluded,
                          practice_coverage_note="The public AQA edition omits required stimulus for Question 01. The three Section B essays are available.")
         if not inspect:
-            write_pack(SLUG, paper, records, assets, repo=repo)
+            if not feedback_only:
+                write_pack(SLUG, paper, records, assets, repo=repo)
+            elif not (repo / "data/packs" / SLUG / f"{pid}.json").is_file():
+                raise ValueError("Feedback build requires an existing paper pack")
             if report:
                 write_json(repo / "data/reports" / SLUG / f"{pid}.json", report)
         return {**base, "status": "verified", "question_paper": qpr, "mark_scheme": msr, "examiner_report": report_doc,
@@ -272,6 +282,7 @@ def main():
     parser.add_argument("spec", type=Path)
     parser.add_argument("--repo", type=Path, default=ROOT)
     parser.add_argument("--inspect", action="store_true")
+    parser.add_argument("--feedback-only", action="store_true")
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
@@ -283,7 +294,7 @@ def main():
         raise ValueError("Expected the official AQA 7042 assessment catalogue")
     sections = {sec["code"]: sec for sec in spec["sections"]}
     groups = source_groups(manifest)
-    jobs = [(key, dict(docs), args.sources, args.repo, sections[key[2]], args.inspect)
+    jobs = [(key, dict(docs), args.sources, args.repo, sections[key[2]], args.inspect, args.feedback_only)
             for key, docs in sorted(groups.items()) if not args.only or identity(key) in args.only]
     if not jobs:
         raise ValueError("No assessment records selected")
