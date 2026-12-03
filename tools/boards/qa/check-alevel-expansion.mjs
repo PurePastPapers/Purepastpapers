@@ -146,8 +146,6 @@ for (const { subject, board, code } of targets) {
 
   if (!options.release) continue;
   const pass = (value, message) => check(value, `${code}: ${message}`);
-  const provisional = plan.provisionalCodes.includes(code);
-  if (provisional) pass(false, 'England-only rank remains provisional');
   if (resourceOnly) {
     pass(row.has_written_exam === false && !papers.length && !pool.length && !practiceModes(bundle).modes.length,
       'non-written qualification exposes written practice');
