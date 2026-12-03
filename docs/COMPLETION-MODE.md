@@ -34,6 +34,22 @@ The goal it supports: answer every past paper question, then get every one to fu
   page suggests the next 1 September (answer everything) and the 1 May after it (full marks).
 - Pace uses the last 28 days, or the days since the first answer if that is shorter.
 
+## Road to 100%
+
+The card at the top of the page (built from the owner's mock, 3 December 2026) shows the
+"answer every question" goal for all subjects or one subject (`roadPlan` in
+`js/engine/completion.js`):
+
+- **Today's target** is what was left at the start of today divided by the days left, today
+  included. It stays fixed through the day; questions answered today count towards it, and
+  missing a day raises the next day's target. The goal cards use the same rule.
+- **Tiles:** questions done, ahead or behind the plan line (compared with the end of
+  yesterday, so a morning never reads as behind), the day streak and this week's average.
+- **Chart:** the dashed plan line runs straight from the first day of work to the goal date,
+  the blue line is what has been done, the red line is today, and the dotted line carries the
+  last seven days' pace a week forward. "View as table" lists the last 14 days.
+- **Last three days:** each day's answers against that day's target.
+
 ## Who sees it
 
 While `FEATURES.completion.enabled` is `false` in `js/config/phases.js`, only accounts on the

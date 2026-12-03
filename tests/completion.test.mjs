@@ -114,6 +114,13 @@ test('pace: what each day needs, and whether the recent pace gets there in time'
   assert.equal(fresh.span, 3);
   assert.ok(Math.abs(fresh.recentPerWeek - (4 / 3) * 7) < 1e-9);
 
+  // Today's target is fixed at the start of the day: doing questions counts towards it.
+  const today = (n) => Array.from({ length: n }, () => new Date(2026, 11, 3, 9 + n % 5).toISOString());
+  const working = pace({ remaining: 85, target: '2027-01-01', events: today(5), now });
+  assert.deepEqual([working.todayTarget, working.doneToday, working.moreToday], [3, 5, 0]);
+  const started = pace({ remaining: 89, target: '2027-01-01', events: today(1), now });
+  assert.deepEqual([started.todayTarget, started.doneToday, started.moreToday], [3, 1, 2]);
+
   assert.equal(pace({ remaining: 5, target: '2027-01-01', events: [], now }).status, 'no_pace');
   assert.equal(pace({ remaining: 0, target: '2027-01-01', events: [], now }).status, 'done');
   const late = pace({ remaining: 5, target: '2026-12-01', events: [], now });
@@ -134,6 +141,52 @@ test('suggested and saved target dates', () => {
     { answeredBy: '2027-07-31', fullBy: '2028-05-01' });
   assert.equal(parseDay('2027-02-30'), null);
   assert.equal(parseDay('not a date'), null);
+});
+
+test('road to 100%: plan line, today, earlier days, ahead or behind, and the projection', async () => {
+  const { roadPlan, dayKey } = await import('../js/engine/completion.js');
+  const now = new Date(2026, 11, 3, 18, 0); // Thursday 3 Dec 2026
+  const at = (day, count) => Array.from({ length: count }, (_, i) => new Date(2026, 11, day, 9, i).toISOString());
+  // 100 questions by Sunday 13 Dec. Work started Monday 30 Nov: 10, then 11, 12, and 5 so far today.
+  const plan = roadPlan({
+    total: 100, target: '2026-12-13', now,
+    events: [...Array.from({ length: 10 }, (_, i) => new Date(2026, 10, 30, 9, i).toISOString()), ...at(1, 11), ...at(2, 12), ...at(3, 5)],
+  });
+  assert.equal(dayKey(plan.start), '2026-11-30');
+  assert.equal(dayKey(plan.end), '2026-12-13');
+  assert.equal(plan.done, 38);
+  assert.equal(plan.doneToday, 5);
+  assert.equal(plan.daysLeft, 11);
+  // 67 were left this morning, with 11 days to go: 7 today, 2 more after the 5 done.
+  assert.deepEqual([plan.targetToday, plan.moreToday], [7, 2]);
+  // Earlier days were judged the same way on the day: 1 Dec had 90 left over 13 days, 2 Dec 79 over 12.
+  assert.deepEqual(plan.lastDays.map((d) => [dayKey(d.day), d.done, d.target]), [
+    ['2026-12-01', 11, 7], ['2026-12-02', 12, 7], ['2026-12-03', 5, 7],
+  ]);
+  // The plan spreads 100 over 14 days; by the end of 2 Dec it wanted 3/14 of them (21.4).
+  assert.ok(Math.abs(plan.planned - 300 / 14) < 1e-9);
+  assert.equal(plan.ahead, 17);
+  assert.equal(plan.planBy(plan.end), 100);
+  assert.deepEqual(plan.points.map((p) => p.done), [10, 21, 33, 38]);
+  // Monday to Thursday: 10 + 11 + 12 + 5 over 4 days.
+  assert.equal(plan.weekAverage, 9.5);
+  // Last 7 days' pace (38 in 7 days) carried a week forward, capped at the total.
+  assert.equal(dayKey(plan.projection.day), '2026-12-10');
+  assert.ok(Math.abs(plan.projection.done - (38 + 38)) < 1e-9);
+});
+
+test('road to 100%: no work yet, finished, and a goal date that has passed', async () => {
+  const { roadPlan } = await import('../js/engine/completion.js');
+  const now = new Date(2026, 11, 3, 18, 0);
+  const fresh = roadPlan({ total: 50, target: '2026-12-12', now, events: [] });
+  assert.equal(fresh.start, fresh.today);
+  assert.deepEqual([fresh.targetToday, fresh.moreToday, fresh.ahead, fresh.done], [5, 5, 0, 0]);
+  assert.equal(fresh.points.length, 1);
+  const finished = roadPlan({ total: 2, target: '2026-12-12', now, events: [new Date(2026, 11, 1).toISOString(), new Date(2026, 11, 2).toISOString()] });
+  assert.deepEqual([finished.left, finished.targetToday, finished.moreToday], [0, 0, 0]);
+  const late = roadPlan({ total: 10, target: '2026-12-01', now, events: [new Date(2026, 10, 20).toISOString()] });
+  assert.deepEqual([late.daysLeft, late.targetToday, late.moreToday], [-1, 9, 9]);
+  assert.equal(late.projection.day, late.today, 'no projection past a goal date that has gone');
 });
 
 test('nearly finished is never reported as 100%', () => {
@@ -163,7 +216,7 @@ test('text for the planning assistant lists every subject, topic and spec point'
   });
   assert.match(text, /^# PurePastPapers 100% progress\n/);
   assert.match(text, /Overall: answered 4\/10 \(40%\), full marks 1\/10 \(10%\), waiting to mark 1\./);
-  assert.match(text, /Answer everything by 2027-09-01: 6 left, 273 days, need 0\.0 a day \(1 a week\); no progress in the last 28 days\./);
+  assert.match(text, /Answer everything by 2027-09-01: 6 left, 273 days, need 0\.0 a day \(1 a week\); today: target 1, done 0, 1 more; no progress in the last 28 days\./);
   assert.match(text, /Everything at full marks by 2028-05-01: 9 left, .*projected finish/);
   assert.match(text, /## A-Level Geography\nanswered 4\/10 .*\nNot in my course \(not counted\): 3\.1\.4 Glacial systems\.\nTopics:\n- 3\.1\.3 Coastal systems: 4\/6 answered, 1 full, 1 waiting\nSpec points:\n- 3\.1\.3\.1 Coastal processes: 2\/3 answered, 0 full\n$/);
 });
