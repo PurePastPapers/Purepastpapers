@@ -1,0 +1,92 @@
+import reviewedContext from './ai-marking-reviewed-context.js';
+import chemistryReview from './ai-marking-chemistry-review.js';
+
+export const evidenceHolds = new Set([
+  'AQA_7405_2019_JUNE_02_Q02_3', 'AQA_7405_2020_NOVEMBER_02_Q02_3',
+  'AQA_7405_2023_JUNE_03_Q01_3', // scheme includes the next part
+  'AQA_7357_2025_JUNE_01_Q09_U04', 'AQA_7408_2018_JUNE_3BA_Q01_3', // missing prerequisite
+  'OCR_H645_2025_JUNE_Y436_Q01_U01', // missing answer-booklet axes
+]);
+
+// These exact Chemistry parts contain the necessary source information in the
+// published question and scheme crops. The paper-wide data booklet is a link.
+export function reviewedChemistryCrops(q) {
+  if (q?.subject_id !== 'AQA_ALEVEL_CHEM_7405' || typeof q.question_id !== 'string') return null;
+  const review = Object.hasOwn(chemistryReview, q.paper_id) ? chemistryReview[q.paper_id] : null;
+  if (!review || !q.question_id.startsWith(q.paper_id + '_')) return null;
+  const part = q.question_id.slice(q.paper_id.length + 1);
+  if (!Object.hasOwn(review.parts, part)) return null;
+  const resources = q.context?.official_resources;
+  const crop = review.parts[part];
+  if (q.provenance?.question_source_sha256 !== review.questionSource ||
+      q.provenance?.scheme_source_sha256 !== review.schemeSource || q.marks !== crop.marks ||
+      resources?.length !== 1 || resources[0].kind !== 'data_sheet' || resources[0].url !== review.dataSheet) return null;
+  return crop.assets;
+}
+
+// Some published Eduqas Food questions have a complete written prompt in the
+// pack and an official scheme crop in a separate bundle.
+export function reviewedFoodPrompt(q) {
+  if (q?.subject_id !== 'EDUQAS_GCSE_FOOD_C560P1' || q.scheme_scope !== 'part' ||
+      !Number.isSafeInteger(q.provenance?.inline_scheme_source_page)) return '';
+  const html = q.content?.question_html;
+  if (typeof html !== 'string' || !html || html.length > 2500) return '';
+  const text = html.replace(/<\/?(?:p|b|strong|em|i)>|<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
+  // Paragraph-only questions are self-contained. Leave diagrams and tables in
+  // the source view unless a complete question crop is available.
+  return /[<>]|\b(?:figure|diagram|table|photograph|picture|shown|below|above|insert)\b/i.test(text) ? '' : text;
+}
+
+function hasReviewedSource(q) {
+  if (q.provenance?.review_status === 'model_reviewed') return true;
+  return q.subject_id === 'EDX_ALEVEL_SPAN_9SP0' &&
+    q.provenance?.review_status === 'visually_reviewed' &&
+    q.provenance.reviewer === 'Codex source-region visual review';
+}
+
+function verifiedContext(q) {
+  const record = reviewedContext[q.question_id];
+  if (!record || record.subject !== q.subject_id || q.marks !== record.marks ||
+      record.questionSource !== q.provenance?.question_source_sha256 ||
+      record.schemeSource !== q.provenance?.scheme_source_sha256) return null;
+  if (record.requiredFigure && !(q.context?.figures || []).some(figure =>
+    figure.image_url === record.requiredFigure && figure.source === 'question_paper')) return null;
+  const links = q.context?.mark_scheme_resources || [];
+  if (record.additionalSchemeLink &&
+      (links.length !== 1 || links[0].url !== record.additionalSchemeLink)) return null;
+  return record;
+}
+
+export function reviewedOfficialCrops(q) {
+  return verifiedContext(q)?.assets || reviewedChemistryCrops(q);
+}
+
+export function aiMarkingEvidenceGap(q) {
+  if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
+  if (q?.source_type !== 'real_past_paper') return 'no official question source';
+  if ((q.response_type && q.response_type !== 'source_code') || q.provenance?.recording_archive_sha256) {
+    return 'non-written evidence or automatic credit';
+  }
+  if (q.context?.required_stimulus_unavailable) return 'required stimulus unavailable';
+  if ((!q.content?.question_image_url && !reviewedFoodPrompt(q)) || !q.content?.mark_scheme_image_url) return 'question or scheme crop missing';
+  if (q.scheme_scope !== 'part' && (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
+    return 'scheme scope does not establish the selected part';
+  }
+  if (!hasReviewedSource(q) || q.provenance.scheme_fallback ||
+      q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
+      !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
+      !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {
+    return 'source review, provenance or tariff incomplete';
+  }
+  const contextReview = Object.hasOwn(reviewedContext, q.question_id) ? verifiedContext(q) : null;
+  if (Object.hasOwn(reviewedContext, q.question_id) && !contextReview) return 'reviewed shared evidence missing or changed';
+  if ((q.context?.mark_scheme_resources?.length && !contextReview?.additionalSchemeLink) ||
+      ((q.context?.official_resources || []).some(resource => resource.kind !== 'question_pdf') && !reviewedChemistryCrops(q))) {
+    return 'additional source or scheme resource needed';
+  }
+  return null;
+}
+
+export function aiMarkingCandidate(q) {
+  return aiMarkingEvidenceGap(q) === null;
+}

@@ -200,7 +200,7 @@ export async function mount(element, context) {
 
       <section class="lp-section" aria-labelledby="ai-marking-title">
         <h2 id="ai-marking-title">AI marking pilot</h2>
-        <p>Get suggested marks for typed answers or saved handwriting on supported questions. The pilot is available to verified Reach Free School accounts and approved developer accounts.</p>
+        <p>Get suggested marks for typed answers or saved handwriting on supported questions. The pilot is available to verified Reach Free School accounts, site administrators and approved Teacher Terminal staff.</p>
         <a class="btn" href="${links.aiMarking()}">About the pilot →</a>
       </section>
 

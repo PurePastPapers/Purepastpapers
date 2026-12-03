@@ -168,10 +168,10 @@ const records: readonly Evidence[] = [
     revision: 'e426226b7b17234c7589bc25e0df2f8480b705129a465937b1db823fc42e4fe5:01af25a6d224d05d8a96443f48e0a213a9015100d310fd7aa561ccfd0b9568b6',
     maxMarks: 2,
     question: 'Sketch the current–potential difference graph for a diode. The printed answer axes are labelled Current and Potential difference.',
-    rules: 'Requires review of the answer image. Award one mark for zero current for potential difference less than zero (ignore any breakdown potential difference; allow current close to zero). Award one mark for current remaining zero from zero to a positive potential difference and then increasing with a steep gradient. Allow a curve or a positively sloping straight line instead of an abrupt right angle.',
+    rules: 'Requires review of the answer image. Award one mark for zero current for potential difference less than zero (ignore any breakdown potential difference; allow current close to zero). Award one mark for current remaining zero from zero to a positive potential difference and then increasing with a steep gradient. Allow a curve or a positively sloping straight line instead of an abrupt right angle, but only after a visible zero-current segment at positive voltage. Do not award P2 when current begins rising at the origin.',
     points: [
       { id: 'P1', marks: 1, criterion: 'Current is zero for potential difference below zero; ignore any breakdown potential difference and allow current close to zero.' },
-      { id: 'P2', marks: 1, criterion: 'Current remains zero from zero to a positive potential difference, then increases with a steep gradient; a curve or positively sloping straight line is acceptable.' },
+      { id: 'P2', marks: 1, criterion: 'Current remains zero from zero to a positive potential difference, then increases with a steep gradient. A curve or positively sloping straight line is acceptable only after a visible zero-current segment to the right of the vertical axis. A rise beginning at the origin does not earn this point.' },
     ],
     requiresAnswerImage: true,
     source: {

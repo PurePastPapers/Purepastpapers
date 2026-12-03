@@ -605,7 +605,9 @@ export async function mount(element, context) {
   });
 
   function aiBatchContents() {
-    if (!aiBatchSupported().length) return '';
+    const supported = aiBatchSupported();
+    if (!supported.length) return '';
+    const manuallyMarked = questions.length - supported.length;
     const pending = aiBatchPending();
     const handwritten = aiBatchHandwritten();
     const scored = aiBatchResults();
@@ -615,6 +617,7 @@ export async function mount(element, context) {
     const attemptMax = sum(questions, question => question.marks);
     const running = Boolean(aiBatch?.running);
     return html`<div class="ai-marking__head"><h2 class="h2 ai-marking__title">AI marking</h2><span class="tag ai-marking__beta">BETA</span></div>
+      ${manuallyMarked ? html`<p class="small muted">${plural(manuallyMarked, 'part')} require self-marking because compatible official evidence is unavailable.</p>` : ''}
       ${pending.length || handwritten.length ? aiMarkingIntro(aiCatalogue?.result?.privacyUrl, { batch: Boolean(pending.length) }) : ''}
       ${pending.length || handwritten.length || running && aiBatch?.stage === 'marking' ? html`<div class="row row--tight">
         ${pending.length || running && aiBatch?.stage === 'marking' ? html`<button type="button" class="btn btn--primary" data-ai-batch-start ${running ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${aiBatch?.stage === 'marking' && running ? 'Marking answers…' : 'Mark typed answers with AI'}</button>` : ''}

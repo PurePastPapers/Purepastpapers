@@ -1,0 +1,182 @@
+/* The 100% page (js/ui/views/complete.js). Uses the site's tokens, so light and dark mode
+   both work. Bars: green = full marks, amber = answered with marks lost, hatched = waiting
+   to be marked, empty = not answered. */
+
+.cbar {
+  display: flex;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.cbar--sm { height: 9px; border-width: 1.5px; }
+.cbar--lg { height: 16px; }
+.cbar--xl { height: 22px; }
+.cbar > span { display: block; height: 100%; flex: none; }
+.cbar__full { background: var(--good); }
+.cbar__lost { background: var(--warn); }
+.cbar__waiting {
+  background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, transparent 3px 6px);
+}
+
+.cbar-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  vertical-align: -1px;
+  background: var(--surface);
+}
+.cbar-key--full { background: var(--good); }
+.cbar-key--lost { background: var(--warn); }
+.cbar-key--waiting { background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, transparent 3px 6px); }
+.complete-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; }
+
+/* hero */
+.complete-hero { position: relative; }
+.complete-hero__pct {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.complete-hero__pct b { font-size: clamp(48px, 9vw, 72px); font-weight: 400; }
+.complete-hero__pct span { font-family: var(--font-hand); font-size: 28px; color: var(--ink-2); }
+.complete-hero__sub { margin: 8px 0 14px; max-width: 46ch; }
+.complete-hero__doodle {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 64px;
+  transform: rotate(8deg);
+}
+@media (max-width: 520px) {
+  .complete-hero__doodle { width: 44px; top: 12px; right: 12px; }
+}
+
+/* goals */
+.complete-goal .card__head { align-items: center; }
+.complete-goal__by { margin: -4px 0 8px; }
+.complete-goal__big { margin: 0; font-family: var(--font-display); font-size: 22px; }
+.complete-goal__big b { font-size: 40px; font-weight: 400; margin-right: 4px; }
+.complete-goal__today { margin: 4px 0 6px; font-size: 17px; }
+.complete-goal__today .hand { font-size: 24px; color: var(--pen); }
+.complete-goal p.small { margin: 4px 0; }
+
+/* tools: copy, dates, order */
+.complete-tools { display: grid; gap: 14px; }
+.complete-tools__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.complete-tools__row > .stack { flex: 1 1 280px; min-width: 0; }
+.complete-tools textarea { width: 100%; }
+.complete-dates > summary { list-style: none; cursor: pointer; }
+.complete-dates > summary::-webkit-details-marker { display: none; }
+.complete-dates[open] > summary { margin-bottom: 10px; }
+.complete-dates form { min-width: min(100%, 260px); }
+
+/* subjects and topics */
+.complete-subject .card__title { display: flex; align-items: center; gap: 8px; }
+.complete-subject__pct { font-family: var(--font-display); font-size: 26px; }
+.complete-subject > p.small { margin: 10px 0 4px; }
+.complete-subject__next {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 20px;
+  color: var(--pen);
+  transform: rotate(-2deg);
+}
+.complete-topics { margin-top: 8px; }
+.complete-section {
+  margin: 18px 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.complete-topic__pct { font-weight: 700; }
+.complete-topic__body { padding: 6px 0 2px 18px; }
+
+.complete-points li {
+  grid-template-columns: minmax(3.2em, max-content) minmax(0, 1fr) auto 90px auto;
+}
+.complete-points__count { color: var(--ink-2); }
+.complete-points__bar { align-self: center; }
+.complete-points__go { display: inline-flex; gap: 10px; align-items: center; }
+.complete-points__go a { font-weight: 600; }
+@media (max-width: 620px) {
+  .complete-points li { grid-template-columns: minmax(3.2em, max-content) minmax(0, 1fr); }
+  .complete-points__bar { max-width: 180px; }
+  .complete-topic__body { padding-left: 4px; }
+}
+
+.complete-excluded {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+.complete-excluded p { margin: 0 0 4px; }
+.complete-excluded__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.complete-excluded__list .btn { margin-left: 6px; }
+
+.complete-how ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.complete-how > summary { cursor: pointer; }
+
+/* The 100% tab is one more tab in the top bar. Keep the tabs in the bar: shrink them to the
+   site's compact size (the size used below 1100px), then drop the answered count, and fold
+   them into the account menu only when nothing else fits. Measured for a signed-in account
+   (notification bell, no demo button) from 1081px to the bar's 1440px cap:
+   - 100% as the sixth tab: compact tabs always fit (full size fits from 1226px);
+   - with Homework or Teacher too (seven tabs): compact fits from 1176px, and below that once
+     the count is dropped (full size fits from 1361px);
+   - with both (eight tabs): compact fits from 1286px, without the count from 1191px.
+   With the 100% tab present these rules replace the folding for Homework and Teacher tabs
+   in css/paper.css. The demo account's wide "Sign out of demo" button still folds. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .app:has([data-completion-tab]) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]) .topnav__tabs { gap: 2px; }
+  .app:has([data-completion-tab]) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+}
+@media (min-width: 1081px) and (max-width: 1365px) {
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .menu__tabs { display: none; }
+}
+@media (min-width: 1081px) and (max-width: 1185px) {
+  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: none; }
+}
+/* Eight tabs (100%, Homework and Teacher): compact from 1191px, no count up to 1290px,
+   folded into the menu below 1191px. */
+@media (min-width: 1191px) {
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: none; }
+}
+@media (min-width: 1191px) and (max-width: 1290px) {
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+}
+@media (min-width: 1081px) and (max-width: 1190px) {
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs,
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+}
+/* Demo account: its "Sign out of demo" button needs the room, so fold as before. */
+@media (min-width: 1081px) and (max-width: 1360px) {
+  .app:has([data-completion-tab]):has(.topnav__leave) .topnav__tabs,
+  .app:has([data-completion-tab]):has(.topnav__leave) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):has(.topnav__leave) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+}
+
+:root[data-flat] .complete-hero__doodle,
+:root[data-flat] .complete-subject__next { transform: none; }

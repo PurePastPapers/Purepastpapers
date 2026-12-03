@@ -1,0 +1,252 @@
+// The 100% page (owner request, 3 December 2026): of every official past paper question a
+// student can practise, how many have they answered, and how many are at full marks, for
+// each subject, topic and spec point, and what pace finishes them by the student's dates.
+// Pure functions over the progress document and the loaded question banks: no DOM, no storage.
+//
+// Counting rules (kept in line with the Data Hub):
+// - One unit per separately marked question part, from the same pool Practice offers.
+// - "Answered" means the question has a valid mark (self, AI or teacher marked).
+// - "Full" means its latest mark is full marks; "lost" means its latest mark is below full.
+// - "Waiting" means an answer is saved but not marked yet; it is not answered until marked.
+// - A question counts towards every spec point, topic and section of its primary spec points,
+//   once per node.
+// - A topic the student has marked "not in my course" removes every question that needs it
+//   (any of its primary spec points sits in that topic), even one also tagged with a topic
+//   they do take, because they will never sit it.
+
+import { hasValidMark } from './analytics.js';
+
+const DAY_MS = 86_400_000;
+
+/** The units to count: one per separately marked part, each question once. */
+export function completionUnits(entries) {
+  const seen = new Set();
+  const units = [];
+  for (const entry of entries || []) {
+    for (const question of entry.parts || [entry]) {
+      if (!question?.question_id || seen.has(question.question_id)) continue;
+      seen.add(question.question_id);
+      units.push(question);
+    }
+  }
+  return units;
+}
+
+/**
+ * Per question: the latest valid mark and the first time it was marked. Saved, unmarked
+ * answers are kept as a set of question ids.
+ */
+export function questionStates(attempts, savedIds = []) {
+  const latest = new Map();
+  const first = new Map();
+  for (const attempt of attempts || []) {
+    if (!hasValidMark(attempt)) continue;
+    const current = latest.get(attempt.question_id);
+    if (!current || attempt.timestamp >= current.timestamp) latest.set(attempt.question_id, attempt);
+    const earliest = first.get(attempt.question_id);
+    if (!earliest || attempt.timestamp < earliest) first.set(attempt.question_id, attempt.timestamp);
+  }
+  return { latest, first, saved: new Set(savedIds) };
+}
+
+/** 'full' | 'lost' | 'waiting' | 'new' */
+export function statusOf(questionId, states) {
+  const latest = states.latest.get(questionId);
+  if (latest) return latest.marks_awarded >= latest.max_marks ? 'full' : 'lost';
+  return states.saved.has(questionId) ? 'waiting' : 'new';
+}
+
+/** Does answering this question need a topic (or spec point) the student has excluded? */
+export function needsExcluded(question, excluded, specIndex) {
+  if (!excluded?.size) return false;
+  return (question.primary_spec_points || []).some((tag) =>
+    excluded.has(tag) || specIndex.lineage(tag).some((node) => excluded.has(node.id)));
+}
+
+const blank = () => ({ total: 0, answered: 0, full: 0, lost: 0, waiting: 0, new: 0 });
+
+function add(entry, status) {
+  entry.total += 1;
+  entry[status] += 1;
+  if (status === 'full' || status === 'lost') entry.answered += 1;
+}
+
+/** Adds counts together (for overall totals across subjects). */
+export function sumCounts(list) {
+  const sum = blank();
+  for (const entry of list) for (const key of Object.keys(sum)) sum[key] += entry?.[key] || 0;
+  return sum;
+}
+
+/** Share of the total, 0-100, or null when there is nothing to count. */
+export const share = (part, total) => (total > 0 ? (100 * part) / total : null);
+
+/**
+ * One subject's completion.
+ * @returns {{ totals, nodes: Map<string, object>, excludedCount: number, units: {question, status}[] }}
+ */
+export function subjectCompletion({ units, specIndex, states, excluded = [] }) {
+  const skip = new Set(excluded);
+  const totals = blank();
+  const nodes = new Map();
+  const counted = [];
+  let excludedCount = 0;
+  for (const question of units) {
+    if (needsExcluded(question, skip, specIndex)) {
+      excludedCount += 1;
+      continue;
+    }
+    const status = statusOf(question.question_id, states);
+    add(totals, status);
+    const credited = new Set();
+    for (const tag of question.primary_spec_points || []) {
+      const lineage = specIndex.lineage(tag);
+      if (!lineage.length) credited.add(tag);
+      for (const node of lineage) credited.add(node.id);
+    }
+    for (const id of credited) {
+      if (!nodes.has(id)) nodes.set(id, blank());
+      add(nodes.get(id), status);
+    }
+    counted.push({ question, status });
+  }
+  return { totals, nodes, excludedCount, units: counted };
+}
+
+/**
+ * When counted questions were first answered, and when the ones now at full marks were last
+ * marked (their latest mark is the full one). Used for the recent pace.
+ */
+export function progressEvents(counted, states) {
+  const answered = [];
+  const full = [];
+  for (const { question, status } of counted) {
+    const first = states.first.get(question.question_id);
+    if (first) answered.push(first);
+    if (status === 'full') full.push(states.latest.get(question.question_id).timestamp);
+  }
+  return { answered, full };
+}
+
+// ── dates and pace ──
+
+/** Whole calendar days (local time), so clock changes don't shift the count. */
+const dayNumber = (date) => {
+  const d = new Date(date);
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);
+};
+
+/** 'YYYY-MM-DD' → local midnight, or null. */
+export function parseDay(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return date.getMonth() === Number(match[2]) - 1 ? date : null;
+}
+
+const dayString = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+/**
+ * Suggested dates, for a student who hasn't set their own: answer everything by the next
+ * 1 September (the start of the next school year), and have everything at full marks by the
+ * 1 May after that (before the summer exams). The page lets the student change both.
+ */
+export function defaultTargets(now = new Date()) {
+  let year = now.getFullYear();
+  if (dayNumber(new Date(year, 8, 1)) <= dayNumber(now)) year += 1;
+  return { answeredBy: `${year}-09-01`, fullBy: `${year + 1}-05-01` };
+}
+
+/** The student's saved dates where valid, otherwise the suggestions. */
+export function resolveTargets(saved, now = new Date()) {
+  const fallback = defaultTargets(now);
+  return {
+    answeredBy: parseDay(saved?.answeredBy) ? saved.answeredBy : fallback.answeredBy,
+    fullBy: parseDay(saved?.fullBy) ? saved.fullBy : fallback.fullBy,
+  };
+}
+
+/**
+ * What it takes to finish `remaining` questions by `target` ('YYYY-MM-DD', inclusive), and
+ * how the recent pace compares. The recent pace counts events in the last `windowDays` days,
+ * or since the first event if that is more recent, so a new start isn't averaged over weeks
+ * that hadn't begun.
+ * status: 'done' | 'overdue' | 'no_pace' | 'on_track' | 'behind'
+ */
+export function pace({ remaining, target, events = [], now = new Date(), windowDays = 28 }) {
+  const today = dayNumber(now);
+  const end = parseDay(target);
+  const daysLeft = end ? dayNumber(end) - today + 1 : null; // today counts as a day to work
+  const days = events.map(dayNumber).filter((day) => day <= today);
+  const firstDay = days.length ? Math.min(...days) : null;
+  const span = firstDay === null ? windowDays : Math.max(1, Math.min(windowDays, today - firstDay + 1));
+  const recent = days.filter((day) => day > today - span).length;
+  const perDayRecent = recent / span;
+  const result = {
+    remaining, target, daysLeft, recent, span,
+    recentPerWeek: perDayRecent * 7,
+    perDay: null, perWeek: null, todayTarget: 0, projected: null, status: 'done',
+  };
+  if (remaining <= 0) return result;
+  if (!end || daysLeft <= 0) return { ...result, status: 'overdue', todayTarget: remaining };
+  result.perDay = remaining / daysLeft;
+  result.perWeek = result.perDay * 7;
+  result.todayTarget = Math.ceil(result.perDay);
+  if (!recent) return { ...result, status: 'no_pace' };
+  const daysNeeded = Math.ceil(remaining / perDayRecent);
+  const projected = new Date(now);
+  projected.setHours(0, 0, 0, 0);
+  projected.setDate(projected.getDate() + daysNeeded - 1);
+  result.projected = dayString(projected);
+  result.status = dayNumber(projected) <= dayNumber(end) ? 'on_track' : 'behind';
+  return result;
+}
+
+/** The next 10% step for a subject: how many more answered questions reach it. */
+export function nextMilestone(answered, total, step = 10) {
+  if (!total || answered >= total) return null;
+  const done = (100 * answered) / total;
+  const percent = Math.min(100, (Math.floor(done / step) + 1) * step);
+  return { percent, more: Math.ceil((percent * total) / 100) - answered };
+}
+
+// ── text for a planning assistant ──
+
+// Rounded down, like the page: 99.6% is not 100% yet.
+const pct = (part, total) => (total > 0 ? `${Math.floor((100 * part) / total)}%` : 'n/a');
+const countLine = (c) => `answered ${c.answered}/${c.total} (${pct(c.answered, c.total)}), full marks ${c.full}/${c.total} (${pct(c.full, c.total)})${c.waiting ? `, waiting to mark ${c.waiting}` : ''}`;
+const nodeLine = (label, c) => `${label}: ${c.answered}/${c.total} answered, ${c.full} full${c.waiting ? `, ${c.waiting} waiting` : ''}`;
+
+function paceLine(label, p, fmt) {
+  if (p.status === 'done') return `${label}: done.`;
+  if (p.status === 'overdue') return `${label}: the date has passed with ${p.remaining} left.`;
+  const need = `${p.remaining} left, ${p.daysLeft} days, need ${p.perDay.toFixed(1)} a day (${Math.ceil(p.perWeek)} a week)`;
+  if (p.status === 'no_pace') return `${label}: ${need}; no progress in the last ${p.span} days.`;
+  return `${label}: ${need}; recent pace ${p.recentPerWeek.toFixed(1)} a week, projected finish ${fmt(p.projected)} (${p.status === 'on_track' ? 'on track' : 'behind'}).`;
+}
+
+/**
+ * Plain text of the whole page for a planning assistant (the revision diary): goal dates,
+ * overall counts, pace, and every subject's topics and spec points.
+ * subjects: [{ name, totals, excluded: string[], topics: [{label, counts}], points: [{label, counts}] }]
+ */
+export function completionText({ asOf, targets, overall, answeredPace, fullPace, subjects, fmt = (day) => day }) {
+  const out = [
+    '# PurePastPapers 100% progress',
+    `As of ${asOf}. Goal: answer every past paper question by ${fmt(targets.answeredBy)}, then have every one at full marks by ${fmt(targets.fullBy)}.`,
+    'A question is answered once it has a mark (self, AI or teacher). Full means its latest mark is full marks. Waiting means answered but not marked yet. Each separately marked part counts as one question.',
+    '',
+    `Overall: ${countLine(overall)}.`,
+    paceLine(`Answer everything by ${fmt(targets.answeredBy)}`, answeredPace, fmt),
+    paceLine(`Everything at full marks by ${fmt(targets.fullBy)}`, fullPace, fmt),
+  ];
+  for (const subject of subjects) {
+    out.push('', `## ${subject.name}`, `${countLine(subject.totals)}.`);
+    if (subject.excluded.length) out.push(`Not in my course (not counted): ${subject.excluded.join('; ')}.`);
+    out.push('Topics:');
+    for (const topic of subject.topics) out.push(`- ${nodeLine(topic.label, topic.counts)}`);
+    out.push('Spec points:');
+    for (const point of subject.points) out.push(`- ${nodeLine(point.label, point.counts)}`);
+  }
+  return `${out.join('\n')}\n`;
+}
