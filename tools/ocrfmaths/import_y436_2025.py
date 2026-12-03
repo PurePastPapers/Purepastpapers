@@ -1,6 +1,6 @@
 """Build June 2025 Y436 from source-reviewed regions and the OCR PDFs.
 
-Usage: python tools/ocrfmaths/import_y421_2025.py /path/to/downloads
+Usage: python tools/ocrfmaths/import_y436_2025.py /path/to/downloads
 Requires the structural-audit.json emitted by audit_structure.py.
 """
 import base64, hashlib, io, json, re, sys
@@ -24,7 +24,7 @@ assets={}
 def render(regions,name,kind='question_paper'):
     pages=[]
     for region in regions:
-        page=docs[kind][region['page']-1]
+        page=docs[region.get('document', kind)][region['page']-1]
         pix=page.get_pixmap(matrix=fitz.Matrix(2,2),clip=fitz.Rect(region['bbox']),alpha=False)
         pages.append(Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB'))
     if not pages: raise ValueError(name)
@@ -83,6 +83,13 @@ repair_prompt_geometry(units, docs['question_paper'])
 lookup={(u['question'],u['part']):u for u in units}
 indices={(n,u['part']):i for n,group in byq.items() for i,u in enumerate(group,1)}
 def qid(n,label):return f'{PID}_Q{int(n):02}_U{indices[(n,label)]:02}'
+# Blank axes supplied in the answer booklet are part of the printable prompt.
+booklet_axes = {
+    ('1', '(a)(i)'): [{'page': 2, 'bbox': [53, 65, 449, 745], 'document': 'answer_booklet'}],
+    ('1', '(f)'): [{'page': 6, 'bbox': [67, 65, 449, 289], 'document': 'answer_booklet'}],
+    ('3', '(a)(iii)'): [{'page': 12, 'bbox': [49, 65, 494, 307], 'document': 'answer_booklet'}],
+    ('3', '(b)'): [{'page': 12, 'bbox': [65, 314, 462, 516], 'document': 'answer_booklet'}],
+}
 fulls={};prompts={}
 for n,group in byq.items():
     regions=common([r for u in group for r in u['question_regions']+u['context_regions']])
@@ -94,7 +101,8 @@ for n,group in byq.items():
     fulls[n]=render(full,f'Q{int(n):02}_full')
     for u in group:
       label=u['part'];idx=indices[(n,label)]
-      prompts[(n,label)]=render(u['question_regions'],f'Q{int(n):02}_U{idx:02}')
+      regions = u['question_regions'] + booklet_axes.get((n, label), [])
+      prompts[(n,label)]=render(regions,f'Q{int(n):02}_U{idx:02}')
 questions=[]
 for u in units:
     n,label=u['question'],u['part'];idx=indices[(n,label)]; question_id=qid(n,label)
@@ -116,6 +124,12 @@ for u in units:
           'scheme_source_url':entry['documents']['mark_scheme']['url'],
           'source_regions':normalized(u['question_regions'],'question_paper'),'context_regions':normalized(common(u['context_regions']),'question_paper'),
           'part_scheme_regions':normalized(u['scheme_regions'],'mark_scheme'),'original_parts':[label] if label else []}}
+    if axes := booklet_axes.get((n, label)):
+      q['provenance'].update(
+          answer_booklet_source_sha256=entry['documents']['answer_booklet']['sha256'],
+          answer_booklet_source_url=entry['documents']['answer_booklet']['url'],
+          answer_booklet_regions=normalized(axes, 'answer_booklet'),
+      )
     if label: q.update(parent_question_id=f'{PID}_Q{int(n):02}',part_label=label)
     if u['context_regions']:
       q['context']['stem_image_url']=render(common(u['context_regions']),f'Q{int(n):02}_U{idx:02}_context')

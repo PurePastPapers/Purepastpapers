@@ -1,0 +1,915 @@
+{
+  "checked_at": "2026-12-03",
+  "subject_id": "OCR_ALEVEL_FILM_H410",
+  "qualification_code": "H410",
+  "qualification_number": "603/1120/4",
+  "official_assessment_catalogue": "https://www.ocr.org.uk/qualifications/as-and-a-level/film-studies-h010-h410-from-2017/assessment/",
+  "specification": {
+    "kind": "specification",
+    "url": "https://www.ocr.org.uk/Images/316666-specification-accredited-a-level-gce-film-studies-h410.pdf",
+    "sha256": "74b8e25967253b19ecee89c0a72244344e8954879c3708a2451fd7cc77e970cb",
+    "availability": "public"
+  },
+  "components": [
+    {
+      "code": "H410/01",
+      "title": "Film History",
+      "method": "written",
+      "weight_percent": 35
+    },
+    {
+      "code": "H410/02",
+      "title": "Critical Approaches to Film",
+      "method": "written",
+      "weight_percent": 35
+    },
+    {
+      "codes": [
+        "H410/03",
+        "H410/04"
+      ],
+      "title": "Making Short Film",
+      "method": "non-exam assessment",
+      "weight_percent": 30
+    }
+  ],
+  "syllabus_transitions": [
+    {
+      "component": 1,
+      "first_teach": 2021,
+      "old_last_assessment": 2022,
+      "new_first_assessment": 2023,
+      "change": "Wings replaces Birth of a Nation in the silent-era list."
+    },
+    {
+      "component": 2,
+      "first_teach": 2026,
+      "old_last_assessment": 2027,
+      "new_first_assessment": 2028,
+      "change": "Contemporary British, contemporary US and ideology set-film lists are revised. Use the list printed in the source."
+    }
+  ],
+  "availability": [
+    {
+      "series": "June 2019; autumn 2020; June 2026",
+      "status": "not_listed",
+      "note": "Both H410 written components absent from the public qualification assessment page. OCR Teach Cambridge was not accessed."
+    },
+    {
+      "series": "June 2020 and June 2021",
+      "status": "cancelled",
+      "note": "Regular summer written exams cancelled nationally."
+    },
+    {
+      "series": "October 2021",
+      "status": "public",
+      "note": "OCR catalogue labels the 2021 autumn series November. Both official covers, footers and modified files identify October."
+    }
+  ],
+  "accessibility_aliases": [
+    {
+      "kind": "modified_question_papers",
+      "url": "https://www.ocr.org.uk/Images/666890-modified-papers.zip",
+      "sha256": "2050ed2e97d31ca511530f62800b3b766af59d8d53356eb7ccc9f0465c0a0349",
+      "availability": "public",
+      "series": "October 2021"
+    },
+    {
+      "kind": "modified_question_papers",
+      "url": "https://www.ocr.org.uk/Images/676788-modified-papers.zip",
+      "sha256": "35cc41a82bb5d6f68b2ea3c1d8a2c04e25338260f26023122b68d6ea6f8459f4",
+      "availability": "public",
+      "series": "June 2022"
+    },
+    {
+      "kind": "modified_question_papers",
+      "url": "https://www.ocr.org.uk/Images/703818-modified-papers.zip",
+      "sha256": "1de1c50a9d64ea12f494ad292c4911bb07f3b25858da8ecf5675f0c738e1ee68",
+      "availability": "public",
+      "series": "June 2023"
+    },
+    {
+      "kind": "modified_question_papers",
+      "url": "https://www.ocr.org.uk/Images/726607-modified-papers.zip",
+      "sha256": "82cfb14aea41818f17cfa8532cc997d3c1c5a9a97b1bfa2cc3ae18e909b0ffa3",
+      "availability": "public",
+      "series": "June 2024"
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "OCR_H410_2021_OCTOBER_01",
+      "year": 2021,
+      "series": "October",
+      "source_scope": "historical_silent_era_list",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/666888-question-paper-film-history.pdf",
+          "sha256": "fbbd1ffd0e587d53fe3abd98835555ff02a8df34d47c46af6b113202b4cf0943",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/666891-mark-scheme-film-history.pdf",
+          "sha256": "1eab78af9583f8a61f8b9f79614f3ca5699e6dfedb1f3a776c3a3337f9436d66",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "availability": "not_listed",
+          "reason": "OCR’s public assessment catalogue lists this sitting without examiner reports."
+        }
+      },
+      "indicative_start": [
+        8,
+        10,
+        12,
+        13,
+        16,
+        18,
+        19
+      ],
+      "grid_pages": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          20,
+          21
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/666890-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2021_OCTOBER_02",
+      "year": 2021,
+      "series": "October",
+      "source_scope": "assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/666889-question-paper-critical-approaches-to-film.pdf",
+          "sha256": "3049c3d0b942f2da349be97004df36b12dd5b173ec6fccc02120e1c9f6453e3b",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/666892-mark-scheme-critical-approaches-to-film.pdf",
+          "sha256": "d1c8e37430e9853dd3ebe8766235583ae7123ea6075bfdc4c0eda3fbf951af5d",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "availability": "not_listed",
+          "reason": "OCR’s public assessment catalogue lists this sitting without examiner reports."
+        }
+      },
+      "indicative_start": [
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "grid_pages": [
+        [
+          10,
+          11
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/666890-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2022_JUNE_01",
+      "year": 2022,
+      "series": "June",
+      "source_scope": "historical_silent_era_list",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/676786-question-paper-film-history.pdf",
+          "sha256": "3b66988e63d52f7ac730a80e5ead237f35576838dac855d20ecee15bd54fb12e",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/676969-mark-scheme-film-history.pdf",
+          "sha256": "77cca9920d1a5d3dc25315df58ac33c7c52104cbd85c64e992f924de5c541418",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/688000-examiners-report-film-history.pdf",
+          "sha256": "5d3404dab5f2420ccd37a74629f2bf4fa1685ad104b5d97570e4201eb35113b3",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        8,
+        10,
+        12,
+        14,
+        18,
+        20,
+        22
+      ],
+      "grid_pages": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          23,
+          24
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/676788-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2022_JUNE_02",
+      "year": 2022,
+      "series": "June",
+      "source_scope": "assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/676787-question-paper-critical-approaches-to-film.pdf",
+          "sha256": "84058bb3f7cfeb5e260c0f524a373634e6700e7b8e015da7dfc38e0855a7811e",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/676970-mark-scheme-critical-approaches-to-film.pdf",
+          "sha256": "d98405fb1d1813567600ec5e5164646a0ce3402247614de0bba726eb7131e374",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/687999-examiners-report-critical-approaches-to-film.pdf",
+          "sha256": "8806198361a966bc8fb64db82f580943f58d713fe0b088e71ee72ac0d9cf5ac5",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        11,
+        12,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "grid_pages": [
+        [
+          13,
+          14
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          25,
+          26
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/676788-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2023_JUNE_01",
+      "year": 2023,
+      "series": "June",
+      "source_scope": "wings_silent_era_list",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/703816-question-paper-film-history.pdf",
+          "sha256": "ef2e94fa8afd6d6eecb551ea0b4971620d70b57d1b431d556748eb97baeb2d66",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/703978-mark-scheme-film-history.pdf",
+          "sha256": "5f1b2b6cecd631ba4b7c58d3df78fa4ebf5b2e81eec297cfd65c85beb7e7885c",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/703579-examiners-report-film-history.pdf",
+          "sha256": "4702e46dc6fbe2155d36828cee4735c4e71baa3e2447d06acce54ce4a45d40d0",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        8,
+        10,
+        12,
+        13,
+        17,
+        19,
+        20
+      ],
+      "grid_pages": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          21,
+          22
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/703818-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2023_JUNE_02",
+      "year": 2023,
+      "series": "June",
+      "source_scope": "assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/703817-question-paper-critical-approaches-to-film.pdf",
+          "sha256": "201ff50f7e1d7cfe8ec6882991f1d5f94995563c125d6f9de6719e0bfe77dfe3",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/703979-mark-scheme-critical-approaches-to-film.pdf",
+          "sha256": "1a7842abdf7066eadbaf56856e52bd7824e68e8ca5e50c3c575636ae74f61034",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/703578-examiners-report-critical-approaches-to-film.pdf",
+          "sha256": "1940b3471d9f7d0760517176c704510953793a7926ada7fd6da2d4c311816172",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        10,
+        10,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "grid_pages": [
+        [
+          12,
+          13
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          24,
+          25
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/703818-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2024_JUNE_01",
+      "year": 2024,
+      "series": "June",
+      "source_scope": "wings_silent_era_list",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/726605-question-paper-film-history.pdf",
+          "sha256": "e62d015afbebf648ed96e33f50f66601075157d683c4b55fb03cfd9a91d0c841",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/726766-mark-scheme-film-history.pdf",
+          "sha256": "4306592d0a802a045150caca677ceaf1aba078039dbc8db3d76b2440fa89688e",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/726365-examiners-report-film-history.pdf",
+          "sha256": "1189b52852cc05b4e2116f1db0fdd3b3496716e8d1d7ed4056e4f75a85e9dcbd",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        8,
+        10,
+        12,
+        13,
+        18,
+        20,
+        21
+      ],
+      "grid_pages": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/726607-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2024_JUNE_02",
+      "year": 2024,
+      "series": "June",
+      "source_scope": "assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/726606-question-paper-critical-approaches-to-film.pdf",
+          "sha256": "72221a30944b442fa7649ca1b42647d7fa6621464dd1ee381313bb7b12d9acd1",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/726767-mark-scheme-critical-approaches-to-film.pdf",
+          "sha256": "de9a00dece1131dee734193db58edcf5fe84ce371387e0591921ce24a682227a",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/726364-examiners-report-critical-approaches-to-film.pdf",
+          "sha256": "6dcba9d5f68b5f66231e7591d5913d1782776490d39403cd72f5335b83dd8763",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26
+      ],
+      "grid_pages": [
+        [
+          11,
+          13
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          28,
+          29
+        ]
+      ],
+      "modified_booklet_url": "https://www.ocr.org.uk/Images/726607-modified-papers.zip"
+    },
+    {
+      "paper_id": "OCR_H410_2025_JUNE_01",
+      "year": 2025,
+      "series": "June",
+      "source_scope": "wings_silent_era_list",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/752280-question-paper-film-history.pdf",
+          "sha256": "4d6d4dd58606689a4ff0d6e9be269851c08ecc94d6553fb506d7676147004f1f",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/752440-mark-scheme-film-history.pdf",
+          "sha256": "ee50d0d19f5d57d170cbe1c8bb770eb1559903d3643d5b811025c869bd8e2216",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/752044-examiners-report-film-history.pdf",
+          "sha256": "55b26304dc09a4ae40a26d0c0eea6099dd22a38ebe5dc06c52598b35fee2055a",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        8,
+        10,
+        12,
+        14,
+        18,
+        20,
+        21
+      ],
+      "grid_pages": [
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          22,
+          23
+        ]
+      ]
+    },
+    {
+      "paper_id": "OCR_H410_2025_JUNE_02",
+      "year": 2025,
+      "series": "June",
+      "source_scope": "assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/752281-question-paper-critical-approaches-to-film.pdf",
+          "sha256": "c92148989ba6624822f50ed92e5d83a1bd90bb653fe4b963b573f688aa1e5b2a",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/752441-mark-scheme-critical-approaches-to-film.pdf",
+          "sha256": "41ae51da5cd1c98eeb8291e5330573cbce33191a781184efca64c74ffd3e69b3",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "kind": "examiner_report",
+          "url": "https://www.ocr.org.uk/Images/752043-examiners-report-critical-approaches-to-film.pdf",
+          "sha256": "9821d262d7e8f2e171e0264e28910f6a4f9481e7ad811fa20274a986ff74c360",
+          "availability": "public"
+        }
+      },
+      "indicative_start": [
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "grid_pages": [
+        [
+          10,
+          11
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          25,
+          26
+        ]
+      ]
+    },
+    {
+      "paper_id": "OCR_H410_SAM_COMMON_01",
+      "year": null,
+      "series": "Sample",
+      "source_scope": "sample_common",
+      "component": 1,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/316669-unit-h410-01-film-history-sample-assessment-material.pdf",
+          "sha256": "8cf92902a27ce387165a3780366fa2b96515ef0d83ae56158e3edf1f69d2749a",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/316669-unit-h410-01-film-history-sample-assessment-material.pdf",
+          "sha256": "8cf92902a27ce387165a3780366fa2b96515ef0d83ae56158e3edf1f69d2749a",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "availability": "not_listed",
+          "reason": "Official sample assessment"
+        }
+      },
+      "indicative_start": [
+        14,
+        17,
+        19,
+        20,
+        23,
+        25,
+        26
+      ],
+      "grid_pages": [
+        [
+          15,
+          16
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          27,
+          28
+        ]
+      ],
+      "annotated_sample": {
+        "kind": "annotated_sample_presentation",
+        "label": "OCR annotated sample assessment material (PPTX)",
+        "url": "https://www.ocr.org.uk/Images/504012-film-history.pptx",
+        "availability": "public",
+        "sha256": "dff4523086cadd9ac867165dddf9466ba6a801dc537127206090f94152109cdc"
+      }
+    },
+    {
+      "paper_id": "OCR_H410_SAM_TO2027_02",
+      "year": null,
+      "series": "Sample",
+      "source_scope": "sample_assessed_through_2027",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/316670-unit-h410-02-critical-approaches-to-film-sample-assessment-material.pdf",
+          "sha256": "e661fbb839c8ed93db7dbc57d2fe3479ce43ff032afc6dfa52f1e3eb6f000490",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/316670-unit-h410-02-critical-approaches-to-film-sample-assessment-material.pdf",
+          "sha256": "e661fbb839c8ed93db7dbc57d2fe3479ce43ff032afc6dfa52f1e3eb6f000490",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "availability": "not_listed",
+          "reason": "Official sample assessment"
+        }
+      },
+      "indicative_start": [
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "grid_pages": [
+        [
+          18,
+          19
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          30,
+          31
+        ]
+      ],
+      "annotated_sample": {
+        "kind": "annotated_sample_presentation",
+        "label": "OCR annotated sample assessment material (PPTX)",
+        "url": "https://www.ocr.org.uk/Images/504013-critical-approaches-to-film-last-assessment-in-2027.pptx",
+        "availability": "public",
+        "sha256": "b4daedbb3ebee4216f46a64a2951b4f7fa7f2cac90fd5576df37c6c4936ef22a"
+      }
+    },
+    {
+      "paper_id": "OCR_H410_SAM_FROM2028_02",
+      "year": null,
+      "series": "Sample",
+      "source_scope": "sample_first_assessed_2028",
+      "component": 2,
+      "maximum_marks": 105,
+      "duration_minutes": 120,
+      "documents": {
+        "question_paper": {
+          "kind": "question_paper",
+          "url": "https://www.ocr.org.uk/Images/757576-unit-h410-02-critical-approaches-to-film-sample-assessment-material.pdf",
+          "sha256": "f1d0fc2e1df7b214483fd91bfffeb9198c582ce1318d4a9fee8e5fb7239f83f4",
+          "availability": "public"
+        },
+        "mark_scheme": {
+          "kind": "mark_scheme",
+          "url": "https://www.ocr.org.uk/Images/757576-unit-h410-02-critical-approaches-to-film-sample-assessment-material.pdf",
+          "sha256": "f1d0fc2e1df7b214483fd91bfffeb9198c582ce1318d4a9fee8e5fb7239f83f4",
+          "availability": "public"
+        },
+        "examiner_report": {
+          "availability": "not_listed",
+          "reason": "Official sample assessment"
+        }
+      },
+      "indicative_start": [
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "grid_pages": [
+        [
+          18,
+          19
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          30,
+          31
+        ]
+      ],
+      "annotated_sample": {
+        "kind": "annotated_sample_presentation",
+        "label": "OCR annotated sample assessment material (PPTX)",
+        "url": "https://www.ocr.org.uk/Images/757577-critical-approaches-to-film-first-teach-in-2026.pptx",
+        "availability": "public",
+        "sha256": "a8564fede1537ac36a139367677c0b2f42db222bd924f73b544db34086292307"
+      }
+    }
+  ],
+  "non_exam_resources": [
+    {
+      "kind": "moderators_report",
+      "label": "June 2022 Making Short Film moderators’ report",
+      "year": 2022,
+      "codes": [
+        "H410/03",
+        "H410/04"
+      ],
+      "availability": "public",
+      "url": "https://www.ocr.org.uk/Images/687998-moderators-report-making-short-film.pdf",
+      "sha256": "5478b9854f082ec1c22103481d77c3b1afc6c410dc0d8e3d33fcef6ce50142a3"
+    },
+    {
+      "kind": "moderators_report",
+      "label": "June 2023 Making Short Film moderators’ report",
+      "year": 2023,
+      "codes": [
+        "H410/03",
+        "H410/04"
+      ],
+      "availability": "public",
+      "url": "https://www.ocr.org.uk/Images/703577-moderators-report-making-short-film.pdf",
+      "sha256": "f853dd73d17967cae07ae6eb1c3cdcc6094957bdc7fe9c0bf99080c9ab64dda7"
+    },
+    {
+      "kind": "moderators_report",
+      "label": "June 2024 Making Short Film moderators’ report",
+      "year": 2024,
+      "codes": [
+        "H410/03",
+        "H410/04"
+      ],
+      "availability": "public",
+      "url": "https://www.ocr.org.uk/Images/726363-moderators-report-making-short-film.pdf",
+      "sha256": "e35460e1047253aa20c05ba6f56bf4db6ad576fe37f56f2f8e26ad13c0ee1b93"
+    },
+    {
+      "kind": "moderators_report",
+      "label": "June 2025 Making Short Film moderators’ report",
+      "year": 2025,
+      "codes": [
+        "H410/03",
+        "H410/04"
+      ],
+      "availability": "public",
+      "url": "https://www.ocr.org.uk/Images/752042-moderators-report-making-short-film.pdf",
+      "sha256": "6fd59f38ef7c3739652558b30d1adfb5b02adf2128aacda0f15b3a86e6809f59"
+    }
+  ]
+}

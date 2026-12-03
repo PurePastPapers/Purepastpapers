@@ -299,7 +299,7 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/6edf9745b5bc7134a945de0ba0d61e17f1ad9522.pdf#page=3",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/d7c009a43b0aacdb5ef940407e378e34b7f352e2.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaphysics/AQA_7408_2018_JUNE_3BA/CTX_dc94688f215f6c86.webp"
+        "stem_image_url": "assets/aqaphysics/AQA_7408_2018_JUNE_3BA/CTX_8693eae61216b28b.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -358,15 +358,6 @@
               0.902977,
               0.192565
             ]
-          },
-          {
-            "page": 2,
-            "bbox": [
-              0.184775,
-              0.471541,
-              0.903716,
-              0.586754
-            ]
           }
         ],
         "part_scheme_check": "printed_label_and_tariff_reconciled",
@@ -386,7 +377,9 @@
         "reviewer_type": "model",
         "source_review": "Source question and scheme crop audit with reviewed topic associations"
       },
-      "depends_on_question_ids": [],
+      "depends_on_question_ids": [
+        "AQA_7408_2018_JUNE_3BA_Q01_2"
+      ],
       "content": {
         "question_html": "",
         "mark_scheme_html": "",

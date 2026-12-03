@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
-import { HUB_PRESETS, presetId, presetModules } from '../hub-presets.js';
+import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-3';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
@@ -64,13 +64,21 @@ export async function mount(element, context) {
   const choiceLabel = (bundle, name) => subjectChoiceLabel(bundle.subject, choices, name);
 
   // The preset (Light, Default or Advanced) decides which modules the page shows.
-  const preset = presetModules(presetId(progress.preferences));
+  // ?preview=… is the preset builder's live preview: the page drawn with an unsaved preset.
+  const previewing = Boolean(context.query.preview);
+  document.documentElement.classList.toggle('hub-preview', previewing);
+  const preset = presetModules(presetId(progress.preferences), progress.preferences, previewing ? decodePreview(context.query.preview) : null);
   const { has } = preset;
-  const TABS = has('tabs') ? ALL_TABS.filter((item) => !item.module || has(item.module)) : [];
+  // Overview always comes first; a preset of your own can put the other tabs in any order.
+  const byOrder = (list, key = (item) => item) => (items) => {
+    const order = orderOf(preset, list);
+    return items.slice().sort((a, b) => order.indexOf(key(a)) - order.indexOf(key(b)));
+  };
+  const TABS = has('tabs') ? [ALL_TABS[0], ...byOrder('tabs', (item) => item.module)(ALL_TABS.slice(1).filter((item) => has(item.module)))] : [];
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
   const subjectId = bundles.has(context.query.subject) ? context.query.subject : 'all';
   const scope = subjectId === 'all' ? [...bundles.values()] : [bundles.get(subjectId)];
-  const views = BREAKDOWN_VIEWS.filter((view) => has(view.module));
+  const views = byOrder('breakdown', (item) => item.module)(BREAKDOWN_VIEWS.filter((view) => has(view.module)));
   const view = has('breakdown.picker') && (context.query.view === 'all' || views.some((item) => item.id === context.query.view))
     ? context.query.view
     : preset.breakdownView || views[0]?.id;
@@ -82,6 +90,7 @@ export async function mount(element, context) {
     return links.hub({
       tab: target.tab, subject: target.subject === 'all' ? null : target.subject,
       view: onBreakdown ? target.view : null, type: onBreakdown ? target.type : null, topic: onBreakdown ? target.topic : null, section: onBreakdown ? target.section : null,
+      preview: context.query.preview || null,
     });
   };
 
@@ -185,16 +194,17 @@ export async function mount(element, context) {
     const levels = byMarks(latestList);
     const recent = [...attempts, ...waitingList.map((entry) => ({ ...entry, waiting: true, timestamp: entry.updated_at }))]
       .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, preset.recentCount || 8);
-    const stats = [
-      has('stat.answered') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>`,
-      has('stat.average') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
+    const statCards = {
+      'stat.answered': has('stat.answered') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>`,
+      'stat.average': has('stat.average') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
           <span class="stat__label">Average score</span><span class="stat__value">${fmtPercent(score.percentage)}</span>
           <span class="stat__note">${score.count ? ragBadge(ragFor(score.percentage)) : 'latest attempt at each question'}</span>
         </div>`,
-      has('stat.marks') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Marks earned</span><span class="stat__value">${score.awarded}<span class="stat__of"> / ${score.max}</span></span></div>`,
-      has('stat.papers') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Papers and tests</span><span class="stat__value">${paperAttempts.length}</span></div>`,
-      has('stat.streak') && html`<div class="stat ruled stat--streak"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Day streak</span><span class="stat__value">${currentStreak(attempts)}</span>${doodle('flame', 'streak-flame')}</div>`,
-    ].filter(Boolean);
+      'stat.marks': has('stat.marks') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Marks earned</span><span class="stat__value">${score.awarded}<span class="stat__of"> / ${score.max}</span></span></div>`,
+      'stat.papers': has('stat.papers') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Papers and tests</span><span class="stat__value">${paperAttempts.length}</span></div>`,
+      'stat.streak': has('stat.streak') && html`<div class="stat ruled stat--streak"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Day streak</span><span class="stat__value">${currentStreak(attempts)}</span>${doodle('flame', 'streak-flame')}</div>`,
+    };
+    const stats = orderOf(preset, 'stats').map((id) => statCards[id]).filter(Boolean);
     const weekly = has('overview.weekly') && html`<section class="card ruled tilt-2">
           <i class="tape tape--l" aria-hidden="true"></i>
           <div class="card__head"><h2 class="card__title">Questions answered each week</h2><span class="small muted">Last 8 weeks</span></div>
@@ -215,14 +225,7 @@ export async function mount(element, context) {
         </section>`;
     const focus = has('overview.focus') && focusCard();
     const papers = has('overview.recent-papers') && recentPapersCard();
-    // Cards that sit side by side in pairs; a lone card takes the full width.
-    const pair = [focus, weekly, difficulty, papers].filter(Boolean);
-    const rows = [];
-    for (let index = 0; index < pair.length; index += 2) rows.push(pair.slice(index, index + 2));
-    return html`<div class="stack stack--lg">
-      ${stats.length ? html`<section class="grid grid--stats ${stats.length < 4 ? 'grid--stats-few' : ''}" aria-label="Summary">${stats}</section>` : ''}
-      ${rows.map((row) => (row.length > 1 ? html`<div class="grid grid--2">${row}</div>` : row[0]))}
-      ${has('overview.by-subject') && subjectId === 'all' && scope.length > 1
+    const bySubject = has('overview.by-subject') && subjectId === 'all' && scope.length > 1
         ? html`<section class="card ruled tilt-1">
           <i class="tape tape--r" aria-hidden="true"></i>
             <div class="card__head"><h2 class="card__title">By subject</h2></div>
@@ -245,8 +248,8 @@ export async function mount(element, context) {
               </table>
             </div>
           </section>`
-        : ''}
-      ${has('overview.recent') ? html`<section class="card ruled tilt-3">
+        : '';
+    const recentCard = has('overview.recent') && html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Recent activity</h2>${has('tab.questions') ? html`<a class="small" href="${href({ tab: 'questions' })}">All questions</a>` : ''}</div>
         <ul class="activity">
@@ -263,11 +266,26 @@ export async function mount(element, context) {
             </li>`;
           })}
         </ul>
-      </section>` : ''}
-      ${has('overview.flashcards-link') ? html`<p class="hub-more small muted">
+      </section>`;
+    const moreLink = has('overview.flashcards-link') && html`<p class="hub-more small muted">
           ${icon('flashcards', { size: 15 })} <a href="${links.flashcards()}">Your flashcards</a>
           · Want more detail? <button type="button" class="linklike" data-hub-mode="default">Switch to Default</button> or <button type="button" class="linklike" data-hub-mode="advanced">Advanced</button>.
-        </p>` : ''}
+        </p>`;
+    // The cards go in the preset's order. Small cards next to each other sit side by side
+    // in pairs; a lone small card and the big ones take the full width.
+    const cards = { 'overview.focus': focus, 'overview.weekly': weekly, 'overview.marks': difficulty, 'overview.recent-papers': papers,
+      'overview.by-subject': bySubject, 'overview.recent': recentCard, 'overview.flashcards-link': moreLink };
+    const HALF = new Set(['overview.focus', 'overview.weekly', 'overview.marks', 'overview.recent-papers']);
+    const rows = [];
+    for (const id of orderOf(preset, 'cards')) {
+      if (!cards[id]) continue;
+      const last = rows.at(-1);
+      if (HALF.has(id) && last?.half && last.items.length < 2) last.items.push(cards[id]);
+      else rows.push({ half: HALF.has(id), items: [cards[id]] });
+    }
+    return html`<div class="stack stack--lg">
+      ${stats.length ? html`<section class="grid grid--stats ${stats.length < 4 ? 'grid--stats-few' : ''}" aria-label="Summary">${stats}</section>` : ''}
+      ${rows.map((row) => (row.items.length > 1 ? html`<div class="grid grid--2">${row.items}</div>` : row.items[0]))}
     </div>`;
   }
 
@@ -762,13 +780,12 @@ export async function mount(element, context) {
 
   function papersTab() {
     const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
-    return html`<div class="stack stack--lg">
-      ${has('papers.trend') ? html`<section class="card ruled tilt-3">
+    const trend = has('papers.trend') && html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">Scores over time</h2><span class="small muted">Each point is one paper or test</span></div>
         ${paperAttempts.length ? html`<div data-chart="trend"></div>` : html`<p class="muted small">Sit a paper or a timed test and your scores will be plotted here.</p>`}
-      </section>` : ''}
-      <section class="card ruled tilt-2">
+      </section>`;
+    const history = html`<section class="card ruled tilt-2">
           <i class="tape tape--l" aria-hidden="true"></i>
         <div class="card__head"><h2 class="card__title">History</h2><a class="btn btn--sm" href="${links.exportedTests()}">Exported tests</a></div>
         ${has('papers.type-filter') ? html`<div class="chips" role="group" aria-label="Filter by type" style="margin-bottom:14px">
@@ -781,8 +798,9 @@ export async function mount(element, context) {
         </div>` : ''}
         <div data-history-table>${historyTable()}</div>
         <p class="small muted" style="margin-top:12px">Grades are indicative (${schemes.join(', ')}): real boundaries change with every paper and series.</p>
-      </section>
-    </div>`;
+      </section>`;
+    const parts = { 'papers.trend': trend, 'papers.history': history };
+    return html`<div class="stack stack--lg">${orderOf(preset, 'papers').map((id) => parts[id]).filter(Boolean)}</div>`;
   }
 
   function mountTrendChart() {
@@ -804,12 +822,19 @@ export async function mount(element, context) {
   // ───────────────────────────────── page ─────────────────────────────────
 
   // Light / Default / Advanced. Saved with the account, so it follows the student around.
+  // The student's own presets sit after the built-in ones, with a pencil to change them.
   function modeSwitch() {
+    if (previewing) return '';
+    const canAdd = customPresets(progress.preferences).length < MAX_CUSTOM_PRESETS;
     return html`<div class="hub-mode">
       <span class="label" id="hub-mode-label">View</span>
       <div class="seg seg--sm" role="radiogroup" aria-labelledby="hub-mode-label">
-        ${Object.entries(HUB_PRESETS).map(([id, item]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${id === preset.id}" data-hub-mode="${id}" title="${item.blurb}">${item.label}</button>`)}
+        ${allPresets(progress.preferences).map(([id, item]) => html`<span class="hub-mode__opt"><button type="button" class="seg__opt ${item.custom ? 'seg__opt--mine' : ''}" role="radio" aria-checked="${id === preset.id}" data-hub-mode="${id}" title="${item.blurb}">${item.label}</button>${item.custom && id === preset.id
+          ? html`<a class="seg__edit" href="#/hub/preset?id=${encodeURIComponent(id)}" aria-label="Edit or delete ${item.label}" title="Edit or delete">${icon('pencil', { size: 14 })}</a>` : ''}</span>`)}
       </div>
+      ${canAdd
+        ? html`<a class="btn btn--sm hub-mode__new" href="#/hub/preset">${icon('plus', { size: 14 })} Create a new preset</a>`
+        : html`<span class="small muted" title="You can keep ${MAX_CUSTOM_PRESETS} presets of your own. Delete one to make another.">${MAX_CUSTOM_PRESETS} of ${MAX_CUSTOM_PRESETS} presets made</span>`}
     </div>`;
   }
 

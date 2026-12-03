@@ -1252,26 +1252,823 @@
     }
   },
   "OCR_H420_2018_JUNE_01": {
-    "scheme_labels": [
-      [
-        10,
-        0.1374,
-        "18(a)"
+    "topics": {
+      "1": [
+        "3.1.1"
+      ],
+      "2": [
+        "2.1.2"
+      ],
+      "3": [
+        "2.1.2",
+        "2.1.3"
+      ],
+      "4": [
+        "2.1.3"
+      ],
+      "5": [
+        "2.1.4"
+      ],
+      "6": [
+        "3.1.3"
+      ],
+      "7": [
+        "3.1.2"
+      ],
+      "8": [
+        "5.1.4"
+      ],
+      "9": [
+        "3.1.1",
+        "1.1.3"
+      ],
+      "10": [
+        "5.1.2",
+        "1.1.3"
+      ],
+      "11": [
+        "5.2.2",
+        "5.2.1"
+      ],
+      "12": [
+        "5.1.5"
+      ],
+      "13": [
+        "5.1.3"
+      ],
+      "14": [
+        "5.1.3"
+      ],
+      "15": [
+        "5.1.5",
+        "3.1.2"
+      ],
+      "16(a)(i)": [
+        "5.1.4"
+      ],
+      "16(a)(ii)": [
+        "5.1.4"
+      ],
+      "16(b)(i)": [
+        "5.1.4"
+      ],
+      "16(b)(ii)": [
+        "5.1.5",
+        "5.2.2"
+      ],
+      "16(c)": [
+        "3.1.1",
+        "1.1.3",
+        "1.1.4"
+      ],
+      "17(a)(i)": [
+        "5.2.1"
+      ],
+      "17(a)(ii)": [
+        "5.2.1"
+      ],
+      "17(b)": [
+        "2.1.1",
+        "5.2.1"
+      ],
+      "17(c)(i)": [
+        "2.1.5"
+      ],
+      "17(c)(ii)": [
+        "2.1.5",
+        "2.1.1"
+      ],
+      "18(a)": [
+        "3.1.3",
+        "1.1.1"
+      ],
+      "18(b)": [
+        "2.1.2"
+      ],
+      "18(c)": [
+        "2.1.4"
+      ],
+      "19(a)": [
+        "5.2.2",
+        "1.1.3"
+      ],
+      "19(b)": [
+        "2.1.2"
+      ],
+      "19(c)": [
+        "5.2.2"
+      ],
+      "20(a)(i)": [
+        "2.1.5",
+        "1.1.1"
+      ],
+      "20(a)(ii)": [
+        "2.1.5",
+        "1.1.1"
+      ],
+      "20(b)(i)": [
+        "1.1.3",
+        "1.1.4"
+      ],
+      "20(b)(ii)": [
+        "1.1.4"
+      ],
+      "21(a)(i)": [
+        "5.1.3"
+      ],
+      "21(a)(ii)": [
+        "3.1.1",
+        "5.1.3"
+      ],
+      "21(a)(iii)": [
+        "3.1.2",
+        "5.1.3"
+      ],
+      "21(b)": [
+        "5.1.3"
+      ],
+      "22(a)(i)": [
+        "5.2.2",
+        "1.1.3"
+      ],
+      "22(a)(ii)": [
+        "5.2.1",
+        "1.1.3"
+      ],
+      "22(a)(iii)": [
+        "5.2.1"
+      ],
+      "22(b)": [
+        "5.2.1",
+        "5.2.2",
+        "1.1.3"
+      ],
+      "23(a)": [
+        "2.1.6",
+        "2.1.1"
+      ],
+      "23(b)": [
+        "3.1.2",
+        "5.1.5"
+      ],
+      "23(c)(i)": [
+        "5.1.5"
+      ],
+      "23(c)(ii)": [
+        "5.1.5"
       ]
-    ]
-  },
-  "OCR_H420_2017_JUNE_01": {
-    "checked_units": {
-      "1": {
-        "signature": "7956375d9ae51af8b5c19ddceae72a966c39d5eb6b327db2dad95363cedb2f42",
-        "observation": "All four endotherm options and the single A answer row are present."
+    },
+    "additional_context": {
+      "22(b)": [
+        "22(a)"
+      ]
+    },
+    "scheme_regions": {
+      "19(b)": {
+        "regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0551993,
+              0.1281664,
+              0.9265593,
+              0.4303568
+            ]
+          }
+        ],
+        "scope": "part",
+        "rows": []
+      },
+      "19(c)": {
+        "regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0551993,
+              0.4280051,
+              0.9265593,
+              0.6991198
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.0551993,
+              0.6967681,
+              0.9265593,
+              0.9124504
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.0551993,
+              0.1281664,
+              0.9265593,
+              0.6411678
+            ]
+          }
+        ],
+        "scope": "part",
+        "rows": []
       }
     },
+    "dependencies": {},
+    "checked_units": {
+      "1": {
+        "signature": "1e4a655833fc7b7e05df39a3cf5f90dea88e6c7692c2daf9e9707e56761c8bca",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 2; checked scoped scheme on page(s) 5."
+      },
+      "2": {
+        "signature": "d4b617b64236140c57829891d707c9bbeebbdb73edcdb2681bb495d8411f60bd",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 2; checked scoped scheme on page(s) 5."
+      },
+      "3": {
+        "signature": "cf0d48a11290de075c0204543bae12ad14e45e5f69b09b6848daea25c9d6e808",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 3; checked scoped scheme on page(s) 5."
+      },
+      "4": {
+        "signature": "82f2a7f940a2f0b8c3de9522272ad2db3e7e038ebc24d11cb11484bc2cec5951",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 4; checked scoped scheme on page(s) 5."
+      },
+      "5": {
+        "signature": "282cd7df79666e86e1a2d1a826eb2fc8a9dcd1a091fcb07e5e00c622536aea52",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 4; checked scoped scheme on page(s) 5."
+      },
+      "6": {
+        "signature": "d5747cabf33e45f32d8795e39630f0f712078005561a143854627f7b36326c14",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 5; checked scoped scheme on page(s) 5."
+      },
+      "7": {
+        "signature": "6fb9e935d4a90dd9d2cd1085558427c210902e8b3919638c1e8e03dbb22bd903",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 5; checked scoped scheme on page(s) 5."
+      },
+      "8": {
+        "signature": "a314ac442ab7b82fe83941524bd187e3ace44a55d18ea973aab90a8c5741a2ee",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 6; checked scoped scheme on page(s) 5."
+      },
+      "9": {
+        "signature": "ca025471f00c7a9d25e04881c4e190b5c9e4eb3d38ab459a4208bcbdd61674ee",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 7; checked scoped scheme on page(s) 5."
+      },
+      "10": {
+        "signature": "2e97dff3b1d8fddadd6f1cafd63cd519fdd928ab0984b7360233b65444277716",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 8; checked scoped scheme on page(s) 5."
+      },
+      "11": {
+        "signature": "6dc638d9f687308d6e2e6e881e3f809679a4bb81e78c433158a45816073c5a85",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 9; checked scoped scheme on page(s) 5."
+      },
+      "12": {
+        "signature": "893417e810ab2ee8b0371ab2e5bbda88f68ba4ccf4376ca0ad08bb8849638ffb",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 9; checked scoped scheme on page(s) 5."
+      },
+      "13": {
+        "signature": "bff99f4c688c056f860d29cf387424e98dab212803e000c5eeb190c8afea4b30",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 10; checked scoped scheme on page(s) 5."
+      },
+      "14": {
+        "signature": "ae0d246bc42fb3e213fcd8887236e2a2b31ce0170feead5d3f012a8e95fc458e",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 11; checked scoped scheme on page(s) 5."
+      },
+      "15": {
+        "signature": "580b5e756ed8bb57bf2e8cc910518be3fc0698e68d1bd0fcf6fc9706c0984184",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 11; checked scoped scheme on page(s) 5."
+      },
+      "16(a)(i)": {
+        "signature": "a8f710690ec6f978ee70785ca9a567d7d7e75773dc6b515dadc0276a19bf408b",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 12; checked scoped scheme on page(s) 6."
+      },
+      "16(a)(ii)": {
+        "signature": "86ca99be90d37ed4cc8686dbdbdd45f4077c38097ba5873169220354756cf006",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 12; checked scoped scheme on page(s) 6."
+      },
+      "16(b)(i)": {
+        "signature": "2440b1e4751373c1d8fce6e79e2dfe4f8cea2a2986e32f81059a91f7cd235d2b",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 12; checked scoped scheme on page(s) 6."
+      },
+      "16(b)(ii)": {
+        "signature": "1ab27714831bf4b200c83c47248904e5bedffe44183f49cf1272f789214b0634",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 12; checked scoped scheme on page(s) 7."
+      },
+      "16(c)": {
+        "signature": "98df9cda5d72d2ca5b1b14f3ee113ae37be0ce6b2644cd94020cfc01a6cae0a6",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 13; checked scoped scheme on page(s) 7."
+      },
+      "17(a)(i)": {
+        "signature": "588c99eb3cb3e22a90b0f44b75013b9cee6cdb69542131035e15f233a271c90e",
+        "observation": "Compared question crop and printed 4-mark tariff with source page 14; checked scoped scheme on page(s) 8."
+      },
+      "17(a)(ii)": {
+        "signature": "9365728860df3f8b674981ea99f704f44e167ebac3d0a542c2c056329f38e826",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 14; checked scoped scheme on page(s) 8."
+      },
+      "17(b)": {
+        "signature": "9ee977a3302f8cf4d50c1aa5c23904cb1380b5984ac4da8e314b6dba282a2935",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 15; checked scoped scheme on page(s) 8."
+      },
+      "17(c)(i)": {
+        "signature": "b84655f703ed4ab317e736cdb8372c7bfa681fe06e9450498a7965b2c7d3c81f",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 16; checked scoped scheme on page(s) 9."
+      },
+      "17(c)(ii)": {
+        "signature": "3e7e1eeb7d42654d1d5c8f87c8d2c8ca44ca6ac03e31bae9847cfed676e772a4",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 16; checked scoped scheme on page(s) 9."
+      },
+      "18(a)": {
+        "signature": "ac6e8395a447dc081f2a0326d59130870c3beeb8c8676eb37d271ede246aa745",
+        "observation": "Compared question crop and printed 6-mark tariff with source page 17; checked scoped scheme on page(s) 10, 11."
+      },
+      "18(b)": {
+        "signature": "333fe285f8e07dc3162fd0f85c376d50e58ae8c2e2598a69f4134fa8c8ac89f7",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 18; checked scoped scheme on page(s) 11."
+      },
+      "18(c)": {
+        "signature": "3421b00ffa7cff38d02dd0a38755cc5581144a2376cf343d3fd9ff28c9598b1e",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 18; checked scoped scheme on page(s) 11."
+      },
+      "19(a)": {
+        "signature": "6c39e6dedf6da803fc901d90fa14c7cceea3e5bed1a5c399999264bce722a080",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 21; checked scoped scheme on page(s) 12."
+      },
+      "19(b)": {
+        "signature": "609dd3babcd4c71a9169299eae5cf3c5fc53556f46e47fc7bc3e5ebf37863500",
+        "observation": "Compared question crop and printed 4-mark tariff with source page 22; checked scoped scheme on page(s) 13. Excludes generic instructions belonging to the following 19(c)."
+      },
+      "19(c)": {
+        "signature": "5925c2a90a9d40084a409bdf928278945d4cdd2d5d4fbaf2d1a82db7f2be06ea",
+        "observation": "Compared question crop and printed 6-mark tariff with source page 23; checked scoped scheme on page(s) 13, 13, 14. Includes the preceding generic levels instructions and both pages of the 19(c) rubric."
+      },
+      "20(a)(i)": {
+        "signature": "4cf85bbdef36b56f260863c7b105ce9c2b3a342658362381d14df8fcb67a430e",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 24; checked scoped scheme on page(s) 15."
+      },
+      "20(a)(ii)": {
+        "signature": "f496ab8a3e4b625932653fb6d9e015f73f954dae795c14ba5c93366c334759f7",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 24; checked scoped scheme on page(s) 15."
+      },
+      "20(b)(i)": {
+        "signature": "4ff1acdd662dd367a6df359db78b7c36a2b084d6f99acab0a730f679b05b1e4b",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 25; checked scoped scheme on page(s) 15."
+      },
+      "20(b)(ii)": {
+        "signature": "4661ac02f52b8664c3e8672aa4f20b082a15f26f241047dc5c33f0ddc7484b5c",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 25; checked scoped scheme on page(s) 16."
+      },
+      "21(a)(i)": {
+        "signature": "a6e2584aeeca712f985b909745a821fd5e37100e35ffe8aad08e07e84d7aa292",
+        "observation": "Compared question crop and printed 4-mark tariff with source page 26; checked scoped scheme on page(s) 17."
+      },
+      "21(a)(ii)": {
+        "signature": "e51c2e0a3aa0d863ef508ca8077200cddb18f51eeb3f90734cff8edc26d8e53c",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 27; checked scoped scheme on page(s) 17."
+      },
+      "21(a)(iii)": {
+        "signature": "6f1f981018207b485d63ceb06ce77993a73e6c4b4c8a1c74ab1405a726442c88",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 27; checked scoped scheme on page(s) 17."
+      },
+      "21(b)": {
+        "signature": "6fe768471f4987d1a2a23c85740d5299efb73ddd978c5b1b4fe03bffd1e205a9",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 27; checked scoped scheme on page(s) 18."
+      },
+      "22(a)(i)": {
+        "signature": "4fe54af65f05e099288270f482a359b10e0a929e038220d996366e3fce1b1a66",
+        "observation": "Compared question crop and printed 3-mark tariff with source page 28; checked scoped scheme on page(s) 19."
+      },
+      "22(a)(ii)": {
+        "signature": "ab7fb6bcca2be6ba43061fe9df84f06b46606b071386485215588c017fbfbf2f",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 28; checked scoped scheme on page(s) 19."
+      },
+      "22(a)(iii)": {
+        "signature": "635957420cd73cb536b0ffd969b7bda24e01421c5cd3cd9bf6f064669c732138",
+        "observation": "Compared question crop and printed 1-mark tariff with source page 29; checked scoped scheme on page(s) 19, 20."
+      },
+      "22(b)": {
+        "signature": "e99f5f27327d4673e92179557bd87d66793925a4a7362882c55025b82d8d7b62",
+        "observation": "Compared question crop and printed 2-mark tariff with source page 29; checked scoped scheme on page(s) 20. Includes unscored Table 22.1 from question 22(a)."
+      },
+      "23(b)": {
+        "signature": "745165fe6cb8583e0eb3fbb1b7e6ee39d56c917bfcbb7b7e46eb8097a30f81ca",
+        "observation": "Compared written 23(b) and its 4-mark tariff on question paper page 30 with the scoped scheme on page 21; this part does not refer to the insert."
+      },
+      "23(c)(i)": {
+        "signature": "87d0c6ad0cd1b56feef726ca3e918a38271121f74d7891258f6a56cdb584eeaf",
+        "observation": "Compared written 23(c)(i) and its 2-mark tariff on question paper page 31 with the scoped scheme on page 21; this part does not refer to the insert."
+      },
+      "23(c)(ii)": {
+        "signature": "7c3bc134338db6b58384f323a76535cf4a217c77498996a27ee057037b9a4586",
+        "observation": "Compared written 23(c)(ii) and its 3-mark tariff on question paper page 31 with the scoped scheme on page 21; this part does not refer to the insert."
+      }
+    },
+    "report_scope_signature": "d4ecc53446e87c3ab2d8d0b5dd360a1f2da2fb69a2618487010d387a23458e63",
+    "report_scope_observation": "Checked OCR contents and every generated section heading against its actual first report page and mapped printed part headings to active units; page-only sections can contain adjacent comments. OCR publishes no specific 22(a)(iii) section.",
+    "insert_pages": {
+      "23(a)": [
+        2
+      ]
+    }
+  },
+  "OCR_H420_2017_JUNE_01": {
     "topics": {
       "1": [
         "5.1.1"
+      ],
+      "2": [
+        "5.2.1"
+      ],
+      "3": [
+        "2.1.1",
+        "3.1.1"
+      ],
+      "4": [
+        "2.1.1"
+      ],
+      "5": [
+        "2.1.6"
+      ],
+      "6": [
+        "5.1.2"
+      ],
+      "7": [
+        "3.1.1"
+      ],
+      "8": [
+        "5.2.1",
+        "1.1.3"
+      ],
+      "9": [
+        "5.1.2"
+      ],
+      "10": [
+        "5.1.4"
+      ],
+      "11": [
+        "3.1.3"
+      ],
+      "12": [
+        "5.1.2"
+      ],
+      "13": [
+        "3.1.1",
+        "1.1.3"
+      ],
+      "14": [
+        "6.3.1"
+      ],
+      "15": [
+        "3.1.3"
+      ],
+      "16(a)(i)": [
+        "5.1.1"
+      ],
+      "16(a)(ii)": [
+        "5.1.1",
+        "3.1.1"
+      ],
+      "16(b)(i)": [
+        "3.1.1"
+      ],
+      "16(b)(ii)": [
+        "3.1.1"
+      ],
+      "16(c)": [
+        "3.1.2"
+      ],
+      "16(d)": [
+        "1.1.2"
+      ],
+      "17(a)(i)": [
+        "1.1.3",
+        "5.1.2"
+      ],
+      "17(a)(ii)": [
+        "5.1.2"
+      ],
+      "17(b)(i)": [
+        "2.1.1",
+        "1.1.3"
+      ],
+      "17(b)(ii)": [
+        "2.1.1"
+      ],
+      "18(a)": [
+        "5.2.1"
+      ],
+      "18(b)(i)": [
+        "1.1.3"
+      ],
+      "18(b)(ii)": [
+        "5.2.2"
+      ],
+      "18(c)(i)": [
+        "2.1.2"
+      ],
+      "18(c)(ii)": [
+        "2.1.5",
+        "3.1.3"
+      ],
+      "18(d)": [
+        "2.1.6"
+      ],
+      "19(a)": [
+        "2.1.6"
+      ],
+      "19(b)": [
+        "2.1.3"
+      ],
+      "19(c)(i)": [
+        "2.1.1"
+      ],
+      "20(a)": [
+        "1.1.3"
+      ],
+      "20(b)": [
+        "1.1.3"
+      ],
+      "20(c)": [
+        "1.1.3",
+        "5.2.2"
+      ],
+      "20(e)": [
+        "2.1.1"
+      ],
+      "21(a)": [
+        "1.1.4",
+        "5.1.5"
+      ],
+      "21(b)": [
+        "1.1.4",
+        "5.1.5"
+      ],
+      "22(a)(i)": [
+        "5.1.2"
+      ],
+      "22(a)(ii)": [
+        "5.1.2"
+      ],
+      "22(b)(i)": [
+        "5.1.2"
+      ],
+      "22(b)(ii)": [
+        "5.1.2"
+      ],
+      "22(c)(i)": [
+        "2.1.6"
+      ],
+      "22(c)(ii)": [
+        "2.1.6"
+      ],
+      "19(c)(ii)": [
+        "5.2.2",
+        "1.1.3"
+      ],
+      "20(d)(i)": [
+        "1.1.3"
+      ],
+      "20(d)(ii)": [
+        "1.1.4"
       ]
-    }
+    },
+    "print_scale_pages": {
+      "3": 3
+    },
+    "checked_units": {
+      "1": {
+        "signature": "7956375d9ae51af8b5c19ddceae72a966c39d5eb6b327db2dad95363cedb2f42",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "2": {
+        "signature": "30ed668f606c8cca7b82b68b7e7bcf49cadb325605107a512f8b7eaac725f1ea",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "3": {
+        "signature": "53f29f0aba8acda0619b2ae4e3224c3a84216ac25f37c39791e665072548e7b5",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "4": {
+        "signature": "19e5c0a9d2a64d06a6ce73e0fdfa82389722a17fe55fd7eebd5d327bab343509",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "5": {
+        "signature": "fbb4130c153197294b70584fb81877892021ccfdd577209feb85ae14a478cc59",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "6": {
+        "signature": "89d04e1abd45980cf8dc9f813125f3b625e05a2d49a7069e8007b6e159a43352",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "7": {
+        "signature": "04d4560be8bc7409be44d5737ceb028dc32aa23e6e0f5baa4e1396dc4a95e5d2",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "8": {
+        "signature": "ca7091d7b137097b1f7df24e1b0b98ccf2d099cecd92120d2bef5ecc6ef82bdd",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "9": {
+        "signature": "0c8272cb82d661b4007fc0b422bfa4e5f8f6853b3b6d7e559e4dfcee4915a575",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "10": {
+        "signature": "d3a37aab16af1b71e397c3227ece10adf0b74eeed29a8e08b4def3c4cd04ef2b",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "11": {
+        "signature": "6ec15890d49acca2aca8f3eb61b236fc5d25c888fe7cb9c31cbcc3541067bef8",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "12": {
+        "signature": "5be9e7e68b5ddc9a3f4a08f728eb881b160e636471b29d32b0438a156db2a34f",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "13": {
+        "signature": "619507261391834f768780bae1af9d383fed846c7cb977fc9a44c78bf5b2d3ea",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "14": {
+        "signature": "6dc782805f7c34441010c602801c11429b218598aaf7820fbb11ce9728a494a1",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "15": {
+        "signature": "0fd12580ba28d5965f177cadd4413d9401b86dde676aa2e08c4c449f7322ed68",
+        "observation": "Visually checked staged question and scheme crops against official source text: all options, figures where present, and the exact one-mark scheme row are complete."
+      },
+      "16(a)(i)": {
+        "signature": "410a5c4652d3e659a69c10f362e0107c9c71547f9b6857e1cd1d652ae7b8b6f6",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "16(a)(ii)": {
+        "signature": "381cb4e400b4d630bb59c4a389118e8ea086b291de06ada70938d53b3cab7b54",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "16(b)(i)": {
+        "signature": "8de4c771e1c051daccfc0f8d9a21a087d10ed272891162aea1e53c94c24d4cf3",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "16(b)(ii)": {
+        "signature": "285a71567a325bd2c2a12d7a46d64c516698ede18dcbc2fbffb375caa10fd08a",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "16(c)": {
+        "signature": "f0512109cbf131ec40425591b470902dcf0b35b379a673ef73c7a4841ec3f978",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "16(d)": {
+        "signature": "7b3359e194e7ca15648fdb84739c9e8803fa5682acc41ec20738bd8f9a7f62d4",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "17(a)(i)": {
+        "signature": "8f4494313e8c7884d33f6453e37525da3dd90938989a443bc8827ec385eb3d1f",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "17(a)(ii)": {
+        "signature": "2c8c05ae0771a115947ecfa0584e6165da3ee5fb3ca754627523cd69f9db2a69",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "17(b)(i)": {
+        "signature": "3f143a5edd814d01a0a78d93969db400de9b0af954d6660e8940a8f516f8ee5e",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "17(b)(ii)": {
+        "signature": "72c4ba0f8e9c0e01278038566e619f63b243dd088dbd21cbd51247d6d7c3e5d7",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(a)": {
+        "signature": "1797e4ee78ee1ab099fbf84d5a1860e42b95ace4bde76d88df4a024eea36f974",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(b)(i)": {
+        "signature": "97aad872263333a452b59077fb6a1966192a02aaa98102ccf3882177e55b74c3",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(b)(ii)": {
+        "signature": "649ccea1b09fe699fd55702e52f297dcf3a709bb9fa787af905cc7073b7b08cd",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(c)(i)": {
+        "signature": "8385807651018ae21ee2a78891937d6531c9d50d6232289e8802f3f63f1520b1",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(c)(ii)": {
+        "signature": "526af01576c280ec4ebe91856f2a241e86398e3dc7781f0159ca62c5cf98f32a",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "18(d)": {
+        "signature": "4844a01e1c1d3990735fe65f9de16bfd1ded486d59bddb6dbdb09715ba9f92ca",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "19(a)": {
+        "signature": "075ea5b61f75dc380726227240144413c5556a672751d3192ebde68bf4f30b44",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "19(b)": {
+        "signature": "b3c82c64dd140e1628e7c6f6cdf9f4892f46ff89ed3508294dc973dd81aa672d",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "19(c)(i)": {
+        "signature": "31ff4930497c0f0dddfb69d57c12bcc36748e0e5c2a6577b2c7da5d5545c7d3c",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "20(a)": {
+        "signature": "baab1c650de4da5ed84b7c9e7451d3ad6e1df05cba1d4022ff54ea81488b4c80",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "20(b)": {
+        "signature": "5f70a64b1530c254c8eb5d2ae97a47e2f4b571b8428ad663cac0a76da38b5ebe",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "20(c)": {
+        "signature": "2f638919fe6263642f15f304697514f08cff3c44528699a0c5b6181a93b13f6e",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "20(e)": {
+        "signature": "9c6af143b9970a57a269b8a5ffe1d448c33ee431a47c8b08d8c0789c0df832e0",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "21(a)": {
+        "signature": "75fa38395d438ea76cd4df3a17bf29d0e112f2c3a0e9503c5048b2ba778fcd7c",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "21(b)": {
+        "signature": "90b6ccb82e6fd97d8e89424745717fdcb48de56df8bf6af8e5fb3d4496137aaa",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(a)(i)": {
+        "signature": "cb18d2eecad297ea48db0635cd911757b27f3b680b018c3c79e64542ee319936",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(a)(ii)": {
+        "signature": "8230d76bb2d8692c39b7729d2ee60be51c66fb8e8562cb4790aab0946dc2f748",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(b)(i)": {
+        "signature": "9ff8087cf3daba6c555611aa1d1ec0bc0a61d40de0d9cd6338bc322357287ecd",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(b)(ii)": {
+        "signature": "56d16ec534bbead4a1cfa3d7e60aba5f3c269fa966575bccdb2e2c0716f908a4",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(c)(i)": {
+        "signature": "01e6c3553a0b28fab2f05705fff215eef2364576e629f891a8088f89017584ad",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "22(c)(ii)": {
+        "signature": "86760cda9d8f178c4c58c628071bb6b657c22be4efb7f3e602807442cde186b8",
+        "observation": "Visually checked source-rendered question, required shared context and exact scheme row against the source, including graphic evidence where used."
+      },
+      "19(c)(ii)": {
+        "signature": "539038633e391ba4533c2167444057c0e976178365061c017afb115b6dfcbaec",
+        "observation": "Checked exact part and source scheme row; adds required table or figure separately as unscored context without forcing an unrelated sibling."
+      },
+      "20(d)(i)": {
+        "signature": "aab3376f10324599d318ae89815dec67de6fde4584ded4e1346f9c4716beee47",
+        "observation": "Checked exact part and source scheme row; adds required table or figure separately as unscored context without forcing an unrelated sibling."
+      },
+      "20(d)(ii)": {
+        "signature": "5949f643cb221836a1b81d0e2c17dec867dc333b23154f913da22f7969e158a2",
+        "observation": "Checked exact part and source scheme row; adds required table or figure separately as unscored context without forcing an unrelated sibling."
+      }
+    },
+    "stimuli": [
+      {
+        "labels": [
+          "19(c)(ii)"
+        ],
+        "heading": "Table 19: respiration results",
+        "name": "Q19_TABLE19",
+        "regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.04,
+              0.57,
+              0.96,
+              0.87
+            ]
+          }
+        ]
+      },
+      {
+        "labels": [
+          "20(d)(i)",
+          "20(d)(ii)"
+        ],
+        "heading": "Figure 20: mean carbon dioxide production",
+        "name": "Q20_FIG20",
+        "regions": [
+          {
+            "page": 29,
+            "bbox": [
+              0.04,
+              0.26,
+              0.96,
+              0.82
+            ]
+          }
+        ]
+      }
+    ]
   },
   "OCR_H420_2024_JUNE_01": {
     "topics": {
@@ -6020,6 +6817,368 @@
         "signature": "8ea1921fcfe679d386b37094d77de3f9415df87ca587ad4968c302a569f9d173",
         "observation": "Checked 5(d)(ii) and the 1-mark tariff on question paper p. 23 against the answer on scheme p. 16. Shared material includes Part 5(d)."
       }
+    }
+  },
+  "OCR_H420_2020_NOVEMBER_03": {
+    "topics": {
+      "1(a)": [
+        "5.1.2",
+        "1.1.2"
+      ],
+      "1(b)(i)": [
+        "5.1.2"
+      ],
+      "1(b)(ii)": [
+        "5.1.2"
+      ],
+      "1(b)(iii)": [
+        "5.1.2"
+      ],
+      "1(c)": [
+        "5.1.2",
+        "5.1.1",
+        "5.1.4"
+      ],
+      "1(d)(i)": [
+        "5.1.2",
+        "1.1.3"
+      ],
+      "1(d)(ii)": [
+        "5.1.2",
+        "1.1.3"
+      ],
+      "2(a)": [
+        "3.1.2"
+      ],
+      "2(b)": [
+        "3.1.2"
+      ],
+      "2(c)": [
+        "2.1.4",
+        "3.1.2"
+      ],
+      "2(d)": [
+        "6.2.1",
+        "1.1.1"
+      ],
+      "3(a)(i)": [
+        "5.1.5",
+        "5.2.1",
+        "1.1.3"
+      ],
+      "3(a)(ii)": [
+        "1.1.3"
+      ],
+      "3(a)(iii)": [
+        "1.1.3"
+      ],
+      "3(a)(iv)": [
+        "1.1.3"
+      ],
+      "3(b)": [
+        "2.1.2",
+        "2.1.3"
+      ],
+      "3(c)(i)": [
+        "5.1.5"
+      ],
+      "3(c)(ii)": [
+        "1.1.1",
+        "5.1.5"
+      ],
+      "3(d)": [
+        "5.1.5"
+      ],
+      "4(a)(i)": [
+        "2.1.1",
+        "2.1.6"
+      ],
+      "4(a)(ii)": [
+        "2.1.1"
+      ],
+      "4(a)(iii)": [
+        "2.1.1",
+        "5.1.5"
+      ],
+      "4(b)": [
+        "4.1.1",
+        "1.1.3"
+      ],
+      "4(c)(i)": [
+        "6.1.3"
+      ],
+      "4(c)(ii)": [
+        "6.1.3"
+      ],
+      "4(c)(iii)": [
+        "6.1.3",
+        "1.1.3"
+      ],
+      "4(c)(iv)": [
+        "6.1.3",
+        "1.1.3"
+      ],
+      "4(c)(v)": [
+        "6.1.3"
+      ],
+      "5(a)": [
+        "4.2.1",
+        "1.1.1"
+      ],
+      "5(b)(i)": [
+        "6.3.2",
+        "1.1.3"
+      ],
+      "5(b)(ii)": [
+        "6.3.2",
+        "1.1.3"
+      ],
+      "5(c)": [
+        "6.3.2"
+      ],
+      "5(d)": [
+        "6.3.2"
+      ],
+      "6(a)(i)": [
+        "3.1.2"
+      ],
+      "6(a)(ii)": [
+        "3.1.2",
+        "1.1.2"
+      ],
+      "6(b)": [
+        "3.1.2"
+      ],
+      "6(c)": [
+        "5.1.2"
+      ]
+    },
+    "dependencies": {
+      "3(a)(iii)": [
+        "3(a)(ii)"
+      ],
+      "5(b)(ii)": [
+        "5(b)(i)"
+      ]
+    },
+    "checked_units": {
+      "1(a)": {
+        "signature": "65b38c7ce5d3e6ffbb7b515a604ff1d5c3255f9c87895bb83e20a8b2d65afcc0",
+        "observation": "Compared source question p. 2 kidney photograph, drawing box and 2-mark tariff with the complete 1(a) row and example on scheme p. 6."
+      },
+      "1(b)(i)": {
+        "signature": "d792a6b29aec2376b792b3a11f5369086a3dd003aa5e373022820250a1a48404",
+        "observation": "Compared source p. 3 shared kidney micrograph and 1-mark prompt with the complete 1(b)(i) row on scheme p. 6."
+      },
+      "1(b)(ii)": {
+        "signature": "da8fad5551d38bcaf1143d500a92b49a3430ee38e9d728eaa6df08719a733698",
+        "observation": "Compared source p. 3 shared kidney micrograph and 1-mark prompt with the complete 1(b)(ii) row on scheme p. 7."
+      },
+      "1(b)(iii)": {
+        "signature": "4720d4df0b1152b32c6bdf3f178d99e8dc60ae1932cec75ee9bd56c2ab84ca06",
+        "observation": "Compared source p. 3 shared kidney micrograph and 1-mark prompt with the complete 1(b)(iii) row on scheme p. 7."
+      },
+      "1(c)": {
+        "signature": "d84d36c6379795fdf9452c7f0463d7289e80cf1bed90b94219c416689177619e",
+        "observation": "Compared source p. 4 6-mark extended response with both scheme regions on pp. 7–8, including descriptors and indicative points."
+      },
+      "1(d)(i)": {
+        "signature": "46951cc82687723ae93a4a808bd56515f98a77173ea95081496cf8cd4bb9ca2b",
+        "observation": "Compared source p. 5 shared diuretic data and 1-mark prompt with the 1(d)(i) row on scheme p. 9, including alternative accepted answer."
+      },
+      "1(d)(ii)": {
+        "signature": "55b60dd13b66cb7d025fc2b23b61d5ae6d10f04ff1e711178c84742e89c02ebf",
+        "observation": "Compared source p. 5 shared diuretic data and 1-mark prompt with the 1(d)(ii) row on scheme p. 9."
+      },
+      "2(a)": {
+        "signature": "8f5dd6abea8942ee66e1f0d639d8907332e562fd6924c918782ecd8cd439f967",
+        "observation": "Compared question source PDF page(s) 6, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 9."
+      },
+      "2(b)": {
+        "signature": "71dcef4275687d4281162dede808bd67006866f929b65caa745e4fb4b9ad0bf9",
+        "observation": "Compared question source PDF page(s) 6, 7, relevant shared contexts and 4-mark tariff against scoped scheme row on PDF page(s) 10. Extended first question region to include the whole ventricular septal defect diagram."
+      },
+      "2(c)": {
+        "signature": "b9757c2c0b60e2f1a480ab80b3e81aeb7d6625bd9b18b2d930e96b6499a231e4",
+        "observation": "Compared question source PDF page(s) 7, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 10."
+      },
+      "2(d)": {
+        "signature": "04929174b02bfcc45f2f67d2a7b2937e89b9fb2658c558f95c976994f776a205",
+        "observation": "Compared question source PDF page(s) 7, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 10."
+      },
+      "3(a)(i)": {
+        "signature": "9a6619efa68dd5c64719cc056fbb60a34a45e69f22bafb2b4e9c33b1aecd2b80",
+        "observation": "Compared question source PDF page(s) 9, relevant shared contexts and 6-mark tariff against scoped scheme row on PDF page(s) 11, 11, 12."
+      },
+      "3(a)(ii)": {
+        "signature": "c71823ae32bb5dc7f22a44431771a170604109f31f5e1a25efe191c5c4ea2efa",
+        "observation": "Compared question source PDF page(s) 10, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 12."
+      },
+      "3(a)(iii)": {
+        "signature": "19aaecb4a6acbef9f0b830a6fe7a77ab33de928af17fd73abdbb8081a3566fca",
+        "observation": "Compared question source PDF page(s) 10, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 12."
+      },
+      "3(a)(iv)": {
+        "signature": "0cf7fb6bd89bec1346d4fcd44c1e7187be30500085a17a15b179dc784f5b1c7f",
+        "observation": "Compared question source PDF page(s) 10, 11, relevant shared contexts and 3-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "3(b)": {
+        "signature": "237eb828a85f9f4fcc264eef9cdf44b238e3790ac56004e946ac94bf026f775e",
+        "observation": "Compared question source PDF page(s) 11, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "3(c)(i)": {
+        "signature": "244f3c5543b044c349786976d23e912bb7d321e8741b7b263c0d3c0b82a78945",
+        "observation": "Compared question source PDF page(s) 11, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "3(c)(ii)": {
+        "signature": "df8997bc98e0be3440730bbf10c2958f152c5e5af8542832595c76389b4378c1",
+        "observation": "Compared question source PDF page(s) 11, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "3(d)": {
+        "signature": "36f943cc6a3eb884e3688e3864c73ff5d553c0087bd345e636acb88838443f50",
+        "observation": "Compared question source PDF page(s) 12, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "4(a)(i)": {
+        "signature": "624237402da99399ea9c19e0ecb916986719c4f800f65021bbf1f2d00a1b1a3a",
+        "observation": "Compared question source PDF page(s) 14, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 13."
+      },
+      "4(a)(ii)": {
+        "signature": "96e17dbe8b8bd576167dfaf5bd3bf564babe39145feaa1b3da0f1316b679fcae",
+        "observation": "Compared question source PDF page(s) 14, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 14."
+      },
+      "4(a)(iii)": {
+        "signature": "7642a770bf4cbfc9b9664048ef7f919e3a72a26c9ec83858beecc6cfbcb9b9b0",
+        "observation": "Compared question source PDF page(s) 15, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 14."
+      },
+      "4(b)": {
+        "signature": "209fde05982d0daae9e25d3affbaa4ac41c95433d1ab2c389d53e1b0de7ffd19",
+        "observation": "Compared question source PDF page(s) 15, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 14."
+      },
+      "4(c)(i)": {
+        "signature": "f8ded751fcc65e46c7959f5e58e91a844d22f7cf8b32b43fafd5b2455864aaff",
+        "observation": "Compared question source PDF page(s) 16, relevant shared contexts and 3-mark tariff against scoped scheme row on PDF page(s) 14."
+      },
+      "4(c)(ii)": {
+        "signature": "c4f4e09eed26dbc899a237cbfdc251527ce8afac613bf845e68a06334cbbcc96",
+        "observation": "Compared question source PDF page(s) 17, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 14."
+      },
+      "4(c)(iii)": {
+        "signature": "baa5cf2096465be17719093f5d5a70d43cdadc188200451227385a95485eb5b2",
+        "observation": "Compared question source PDF page(s) 17, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 15."
+      },
+      "4(c)(iv)": {
+        "signature": "a9d0cfa620895c53346497eae138303d99faa305961213b178c74053365706b6",
+        "observation": "Compared question source PDF page(s) 17, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 15."
+      },
+      "4(c)(v)": {
+        "signature": "9663bb0d1f4a6dbe395427a8da0644eec91e013921eafd6d9f8d10853fcb1ff9",
+        "observation": "Compared question source PDF page(s) 17, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 15."
+      },
+      "5(a)": {
+        "signature": "54bc3e15a48355c4febfda817059fc2e9d522eceed65b78f2c4890218ac4ac5d",
+        "observation": "Compared question source PDF page(s) 18, relevant shared contexts and 3-mark tariff against scoped scheme row on PDF page(s) 15."
+      },
+      "5(b)(i)": {
+        "signature": "60386f41215c6f6bcd791efa09ce836d229fcf7245a90c61b40070f3bd586e05",
+        "observation": "Compared question source PDF page(s) 19, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 15."
+      },
+      "5(b)(ii)": {
+        "signature": "bf4df02aa6a858c7c267d7911233187af213cc62bcb756a0d5541d927ff7d6e5",
+        "observation": "Compared question source PDF page(s) 19, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 16."
+      },
+      "5(c)": {
+        "signature": "6d6ced7e4d26bb97b7f6d72b8b9d9baa26cafdb4a879aa7e995a1aa008339e80",
+        "observation": "Compared question source PDF page(s) 20, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 16."
+      },
+      "5(d)": {
+        "signature": "5a9d0072d0386327817773a2cf55257719c329a2eedec91b86e80273c1e233e5",
+        "observation": "Compared question source PDF page(s) 20, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 17."
+      },
+      "6(a)(i)": {
+        "signature": "6140601b512eda4105759daeef899f392292f35beca4387e73baa98a897db902",
+        "observation": "Compared question source PDF page(s) 22, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 17."
+      },
+      "6(a)(ii)": {
+        "signature": "c20da016a2134625680d55feda3156558d3e84caef4b244e037b21a71ff326f5",
+        "observation": "Compared question source PDF page(s) 23, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 17. The shared Fig. 6.1 axes and adult/fetal curves are present; the official source PDF provides a printable graph."
+      },
+      "6(b)": {
+        "signature": "0df758e87a53dfe92cbf181630c947f57e274d8572fa9f63e75ad91c447455e0",
+        "observation": "Compared question source PDF page(s) 23, relevant shared contexts and 1-mark tariff against scoped scheme row on PDF page(s) 18."
+      },
+      "6(c)": {
+        "signature": "0d8d8549a54230b60fb8558246d338dfaa1a0a45c839164c6b9b847f3ddadc13",
+        "observation": "Compared question source PDF page(s) 24, relevant shared contexts and 2-mark tariff against scoped scheme row on PDF page(s) 18."
+      }
+    },
+    "report_pages": {
+      "overview": 3,
+      "questions": {
+        "4": [
+          "1(c)",
+          "3(a)(i)",
+          "1(a)",
+          "1(b)(i)",
+          "1(b)(ii)",
+          "1(b)(iii)",
+          "1(d)"
+        ],
+        "5": [
+          "2(b)",
+          "2(c)",
+          "2(d)",
+          "3(a)(ii)",
+          "3(a)(iii)",
+          "3(a)(iv)",
+          "3(b)",
+          "3(d)"
+        ],
+        "6": [
+          "4(a)",
+          "4(b)",
+          "4(c)(i)",
+          "4(c)(ii)",
+          "4(c)(iii)",
+          "4(c)(iv)",
+          "5(a)",
+          "5(b)(i)",
+          "5(b)(ii)",
+          "5(c)"
+        ],
+        "7": [
+          "6(a)(i)",
+          "6(a)(ii)",
+          "6(c)"
+        ]
+      }
+    },
+    "report_scope_observation": "Checked OCR Autumn 2020 overview and discussion for each cited part on the indicated report PDF pages. Some page images contain adjacent commentary.",
+    "report_scope_signature": "2cbae7aa6343c59b11c16d2257280637ff552bb6c97dd50d1d7e5559b972b531",
+    "question_regions": {
+      "2(b)": [
+        {
+          "page": 6,
+          "bbox": [
+            0.0403174,
+            0.3457435,
+            0.9596826,
+            0.71
+          ]
+        },
+        {
+          "page": 7,
+          "bbox": [
+            0.0403174,
+            0.0638628,
+            0.9596826,
+            0.3323337
+          ]
+        }
+      ]
+    },
+    "drawing_pages": {
+      "1(a)": 2,
+      "6(a)(ii)": 22
     }
   }
 }
