@@ -12,13 +12,18 @@ const card = (title, body) => html`<section class="card ruled stack"><h2 class="
 const subjectLabel = s => s ? `${s.level} ${s.subject} (${s.board} ${s.spec_code})` : 'Subject not set';
 const LEVEL_ORDER = ['A-Level', 'Level 3', 'GCSE', 'Level 1/2'];
 // Subject picker for a new class, grouped by level. One class is for one subject.
-function subjectSelect(subjects, taken, selected = '') {
+// The teacher's own subjects (Account > Subjects I teach) come first.
+function subjectSelect(subjects, taken, selected = '', mine = []) {
   const levels = [...new Set(subjects.map(s => s.level))].sort((a, b) => (LEVEL_ORDER.indexOf(a) + 99) % 99 - (LEVEL_ORDER.indexOf(b) + 99) % 99);
+  const option = (s, prefix = '') => html`<option value="${s.subject_id}" ${s.subject_id === selected ? 'selected' : ''} data-name="${s.level} ${s.subject}">${prefix}${s.subject} · ${s.board} ${s.spec_code}${taken.has(s.subject_id) ? ' (you have a class for this)' : ''}</option>`;
+  const own = subjects.filter(s => mine.includes(s.subject_id));
+  const rest = subjects.filter(s => !mine.includes(s.subject_id));
   return html`<label class="field"><span class="field__label">Subject</span>
     <select class="input" name="subject" required><option value="">Choose the subject this class is for</option>
-    ${levels.map(level => html`<optgroup label="${level}">${subjects.filter(s => s.level === level).map(s =>
-      html`<option value="${s.subject_id}" ${s.subject_id === selected ? 'selected' : ''} data-name="${s.level} ${s.subject}">${s.subject} · ${s.board} ${s.spec_code}${taken.has(s.subject_id) ? ' (you have a class for this)' : ''}</option>`)}</optgroup>`)}
-    </select></label>`;
+    ${own.length ? html`<optgroup label="Your subjects">${own.map(s => option(s, s.level + ' '))}</optgroup>` : ''}
+    ${levels.map(level => rest.some(s => s.level === level) ? html`<optgroup label="${own.length ? `Other ${level}` : level}">${rest.filter(s => s.level === level).map(s => option(s))}</optgroup>` : '')}
+    </select></label>
+    ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
 
 const EXTRA_TIME = [0, 10, 25, 50, 100];
@@ -29,17 +34,17 @@ const extraTimeSelect = m => {
     <select class="select select--sm" data-extra-time="${m.student_id}" aria-label="Extra time for ${m.display_name}">${choices.map(p => html`<option value="${p}" ${p === pct ? 'selected' : ''}>${p ? `${p}%` : 'None'}</option>`)}</select></label>`;
 };
 
-function newClassForm(subjects, classes) {
+function newClassForm(subjects, classes, mine = []) {
   const taken = new Set(classes.map(c => c.subject_id).filter(Boolean));
   return html`<form class="stack" data-action="create-class">
     <p class="small muted">Each class is for one subject. Its homework, Data Hub and progress pages all use that subject's spec.</p>
-    ${subjectSelect(subjects, taken)}
+    ${subjectSelect(subjects, taken, '', mine)}
     <label class="field"><span class="field__label">Class name</span>
     <input class="input" name="name" required maxlength="100" pattern=".*[^ ].*" placeholder="For example 13B Psychology" /></label>
     <div><button class="btn btn--primary">Create class</button></div></form>`;
 }
 
-async function teacherHome(classes, subjects) {
+async function teacherHome(classes, subjects, mine = []) {
   const perClass = await Promise.all(classes.map(async c => {
     // The class list has no pupils, so each book fetches its own class for the pupil count.
     const [{ homework }, full] = await Promise.all([classHomework(c.id).catch(() => ({ homework: [] })),
@@ -47,7 +52,7 @@ async function teacherHome(classes, subjects) {
     c = { ...c, members: c.members || full?.members || [] };
     return { c, subject: classSubject(c, subjects, homework), homework };
   }));
-  return shelf(perClass, newClassForm(subjects, classes));
+  return shelf(perClass, newClassForm(subjects, classes, mine));
 }
 
 const initials = name => (name || '?').replace(/^(Mr|Mrs|Ms|Miss|Dr)\.? /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -104,14 +109,14 @@ const choice = (name, label, hint, options, value) => html`<div class="setting">
     html`<option value="${v}" ${v === value ? 'selected' : ''} ${off ? 'disabled' : ''}>${text}</option>`)}</select></div>`;
 
 // Classroom settings: details, joining, marking, and archive or delete.
-export function classSettings(c, subject, subjects, homeworkCount) {
+export function classSettings(c, subject, subjects, homeworkCount, mine = []) {
   const invitation = new URL('#/join/' + encodeURIComponent(c.join_code), location.href).href;
   return html`<div class="account-grid"><div class="account-col">
     ${card('Class details', html`<form class="stack" data-action="rename">
       <label class="field"><span class="field__label">Class name</span><input class="input" name="name" value="${c.name}" required maxlength="100" pattern=".*[^ ].*" /></label>
       ${homeworkCount ? html`<div class="field"><span class="field__label">Subject</span><p><strong>${subjectLabel(subject)}</strong></p>
         <p class="small muted">The subject is fixed once homework has been set. For another subject, make a new class.</p></div>`
-        : subjectSelect(subjects, new Set(), c.subject_id || '')}
+        : subjectSelect(subjects, new Set(), c.subject_id || '', mine)}
       <div><button class="btn btn--primary">Save</button></div></form>`)}
     ${card('Pupils joining', html`
       ${toggle('joining_open', 'Let new pupils join', 'Turn this off once everyone is in, so the code stops working.', c.joining_open !== false)}
@@ -171,6 +176,8 @@ export async function mount(element, context) {
   const withTeachers = async c => c && Object.assign(c, (await teacherInfo).get(c.id) || {});
   const detail = classId ? await withTeachers(await api.teacherClass({ class_id: classId })) : null;
   const subjects = pupil ? [] : await getSubjects();
+  // The teacher's own subjects go first in the subject picker. None if the functions are not deployed.
+  const mine = pupil || typeof api.teacherMySubjects !== 'function' ? Promise.resolve([]) : api.teacherMySubjects().then(r => r?.subjects || [], () => []);
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
   const title = settings ? 'Classroom settings' : detail?.name || (pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
@@ -180,7 +187,7 @@ export async function mount(element, context) {
     const subjectsById = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
     content = pupilClasses(classes, subjectsById);
   }
-  else if (settings) content = classSettings(detail, subject, subjects, (await api.teacherClassOverview(classId)).homework.length);
+  else if (settings) content = classSettings(detail, subject, subjects, (await api.teacherClassOverview(classId)).homework.length, await mine);
   else if (detail) {
     const [hw, hub, overview] = await Promise.all([classHomework(classId), api.teacherClassHubSummary(classId).catch(() => null),
       api.teacherHomeworkOverview(classId).catch(() => [])]);
@@ -190,7 +197,7 @@ export async function mount(element, context) {
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
     const [all, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects)}${archivedClasses(all.filter(c => c.archived))}`;
+    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects, await mine)}${archivedClasses(all.filter(c => c.archived))}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];
