@@ -24,7 +24,9 @@ async function verify(browser, code, paperId, expected) {
   const subject = 'AQA_ALEVEL_ENGLIT_' + code;
   const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
   try {
-    for (const [file, json] of registry) await page.route(origin + '/data/' + file, route => route.fulfill({json}));
+    if (!read('subjects.json').some(row => row.subject_id === subject)) {
+      for (const [file, json] of registry) await page.route(origin + '/data/' + file, route => route.fulfill({json}));
+    }
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(origin);
