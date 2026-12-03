@@ -113,6 +113,25 @@ async function loadImage(locator) {
         assert.ok(await card.getByText('Question 1', { exact: true }).count());
       }
 
+      if (subject.spec_code === 'H569') {
+        const group = await page.evaluate(async id => {
+          const { getBundle } = await import('/js/data/content-repository.js');
+          const bundle = await getBundle(id);
+          const units = [...bundle.questionsById.values()].filter(q =>
+            q.paper_id === 'OCR_H569_SAMPLE_01' && q.question_number === '26');
+          return units.map(q => ({
+            part: q.part_label,
+            group: q.linked_group?.question_ids,
+            fullContext: Boolean(q.context.full_question_image_url),
+          }));
+        }, sid);
+        assert.equal(group.length, 3);
+        assert.equal(group[0].group, undefined);
+        assert.deepEqual(group[1].group, group[2].group);
+        assert.equal(group[1].group.length, 2);
+        assert.ok(group.every(unit => unit.fullContext));
+      }
+
       await page.goto(`${base}/#/practice?subject=${sid}&mode=timed_test`);
       await page.locator('[data-start-test]').click();
       await page.locator('[data-timer]').first().waitFor();
@@ -129,7 +148,7 @@ async function loadImage(locator) {
       await page.getByRole('heading', { name: 'Review', exact: true }).waitFor();
       assert.ok(await page.locator('.review-card').count());
 
-      const candidate = archives.get(sid).find(paper => paper.paper_code === '01' &&
+      const candidate = archives.get(sid).find(paper =>
         questions.some(q => q.paper_id === paper.paper_id && q.route_title));
       if (candidate) {
         await exercisePaper(page, subject, candidate);

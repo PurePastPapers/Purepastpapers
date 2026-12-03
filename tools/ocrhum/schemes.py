@@ -12,7 +12,7 @@ NEW_LABEL = re.compile(r"^Q(\d{1,2})\b", re.I)
 OLD_LABEL = re.compile(r"^(\d{1,2})(?:\(?([a-z])\)?)?(?:\(?([ivx]+)\)?)?[#*]*$")
 PART = re.compile(r"^\(?([a-z]+)\)?[#*]*$")
 APPENDIX = re.compile(r"^(?:GENERIC MARK\s*SCHEME FOR OPTIONS?|GENERIC MARKING GRID FOR OPTIONS?)\s+QUESTIONS?\b(.*)", re.I)
-END = re.compile(r"Need to get in touch|Supporting you|Assessment objective grid|Assessment Objectives Grid", re.I)
+END = re.compile(r"Need to get in touch|Supporting you|Tell us what you think|Assessment objectives? grid", re.I)
 
 
 def lines_of(page):
@@ -140,10 +140,13 @@ def locate_schemes(path, source, units):
         for page in doc:
             if page.number + 1 <= cover:
                 continue
-            lines = [line for line in lines_of(page) if 46 <= line[0][1] < page.rect.height - 27]
-            if any(END.match(compact(" ".join(w[4] for w in line))) for line in lines[:3]):
+            all_lines = lines_of(page)
+            stops = [line[0][1] for line in all_lines
+                     if line[0][1] < 135 and END.search(compact(" ".join(w[4] for w in line)))]
+            if stops:
                 break
-            pages[page.number] = lines
+            pages[page.number] = [line for line in all_lines
+                                  if 46 <= line[0][1] < page.rect.height - 27]
         rubrics, end = appendices(pages, doc)
         candidates = defaultdict(list)
         for n, lines in pages.items():

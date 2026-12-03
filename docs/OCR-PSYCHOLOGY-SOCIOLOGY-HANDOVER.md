@@ -28,7 +28,7 @@ Both active qualifications have all three September 2015 specification component
 
 ## Integration
 
-Each of `data/imports/ocrpsychology`, `data/imports/ocrsociology`, `data/imports/ocrpsychologynew` and `data/imports/ocrsociologynew` has an `inventory.json`, `subject.json` and `archive-fragment.json`. The archive records provide the PDF fallback. Keep them in the qualification paper list and load the corresponding scored packs through the pack index. The content repository takes the scored pack’s paper metadata when both share a paper ID. The Psychology fragments have Practice disabled. Integration owns registration of these fragments.
+Each of `data/imports/ocrpsychology`, `data/imports/ocrsociology`, `data/imports/ocrpsychologynew` and `data/imports/ocrsociologynew` has an `inventory.json`, `subject.json` and `archive-fragment.json`. The archive records provide the PDF fallback. Keep them in the qualification paper list and load the corresponding scored packs through the pack index. The content repository takes the scored pack’s paper metadata when both share a paper ID. The H567 Psychology fragment has Practice disabled. Integration owns registration of these fragments.
 
 Rebuild with `python -m tools.ocrhum.sources CACHE`. The script reuses OCR's assessment-page importer and checks downloaded PDF headers, cover scope, printed maximum and question/mark-scheme page offsets. The source inventory records the publisher URLs and SHA-256 values. The cache and source PDFs are external to the branch.
 
@@ -49,6 +49,16 @@ The choice runner offers all three options on components 01 and 03. Every candid
 - `tools/ocrhum/browser.cjs` loads the ordinary app with the staged catalogue and confirms source/scheme images, Build a Test marking and review, and the full-paper option total. The browser uses a local demo profile.
 - Manually compared H580 June 2022 Paper 2 Q1 Source A (axes, legend, values and attribution), June 2022 Paper 1 Q7 (number and tariff), June 2025 Paper 1 Q5 (indicative content and the three AO levels in Appendix 2), and June 2025 Paper 3 Q6 (continued answer row and Appendix 3) with the respective OCR originals.
 
-## Psychology Practice
+## H569 Psychology specimens
 
-H567 and H569 retain the verified downloads while the question and part-level scheme alignment, context, correction and dependency review are in progress. The H567 November 2021 Paper 2 correction instructs candidates to read “issues” in place of “themes” on paper page 12 part (e). Keep the correction and the dependent earlier part attached to that question when reviewing it.
+All three official specimens are scored, with 34, 19 and 23 units respectively. No live examination has taken place under H569. The assessed options in Paper 3 are Child psychology, Environmental psychology, and Sport and exercise psychology. Criminal psychology and mental health are compulsory. Each complete option produces the same 80-mark paper total.
+
+- The H569 subject, pack-index and report-index fragments live under `data/imports/ocrpsychologynew/`. Scored records and source media live in `data/packs/ocrpsychologynew/` and `data/ocrpsychologynew-assets/`; `data/specs/OCR_ALEVEL_PSYCH_H569.json` uses H569’s numbered official specification points.
+- `python -m tools.ocrhum.build_psychology_specimen CACHE/sources` builds the exact prompt and scheme images and reviewed source contexts. The research scenarios travel with the specific parts that use them. The original question is expandable as unscored context.
+- `node --test tests/ocr-psychology-specimen.test.mjs` checks all choice totals, identity, source crop digests and the link between research-methods parts 26(b) and 26(c). 26(a) and the two courtroom subparts 6(b)(i) and 6(b)(ii) remain individually selectable.
+- Chromium exercised the paper links, Individual Questions, linked calculation parts, Build a Test marking and review, and the full Applied psychology specimen option selection.
+- Compared the printed multiple-choice scheme for Research methods Q3, the critical-value table and tariff on Q26(c), the Core studies rubric for 13(b)(ii), and the Applied psychology 6(b)(ii) crop to their PDF originals.
+
+## H567 Psychology
+
+H567 retains the verified downloads while the question and part-level scheme alignment, context, correction and dependency review are in progress. The H567 November 2021 Paper 2 correction instructs candidates to read “issues” in place of “themes” on paper page 12 part (e). Keep the correction and the dependent earlier part attached to that question when reviewing it.
