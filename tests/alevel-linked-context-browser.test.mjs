@@ -17,7 +17,13 @@ async function checkContext(panel) {
   assert.equal(await context.count(), 1);
   assert.equal(await context.getAttribute('open'), null);
   await context.getByText('Show full question for context', { exact: true }).click();
-  await context.locator('img').evaluate(async img => img.decode());
+  await context.locator('img').scrollIntoViewIfNeeded();
+  const image = context.locator('img[src^="blob:"]');
+  const width = await image.evaluate(async img => {
+    await img.decode();
+    return img.naturalWidth;
+  });
+  assert.ok(width > 0, 'The full-question crop decodes to visible pixels');
   assert.match(await context.textContent(), /Context only/);
 }
 

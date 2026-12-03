@@ -1,0 +1,208 @@
+"""Generate checksum-bound H567 prompt, rubric and access review packets."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import re
+
+import fitz
+
+from tools.boards.common.packs import ROOT, write_json
+from tools.boards.ocr.science_reports import report_data
+from tools.boards.ocr.science_schemes import align_rows, scheme_rows
+from tools.ocrhum.layout import choice_count, locate, marks_for_sitting
+from tools.ocrhum.psychology_schemes import choice_key
+from tools.ocrhum.schemes import END, crop, is_page_number, lines_of, locate_schemes
+from tools.ocrhum.sources import CHECKED_AT, read_json, sha256
+
+SLUG = "ocrpsychology"
+CODE = "H567"
+REDACTION = re.compile(r"removed due to third.party copyright restrictions", re.I)
+RESTRICTED_QUESTIONS = {
+    "OCR_H567_2024_JUNE_02": "11",
+    "OCR_H567_2025_JUNE_02": "10",
+}
+
+
+def applied_rubrics(path):
+    """Read the exact three published Appendix grids for applied-option parts."""
+    positions, pages = [], {}
+    with fitz.open(path) as doc:
+        for page in doc:
+            lines = lines_of(page)
+            if any(END.search(" ".join(w[4] for w in line)) and line[0][1] < 135 for line in lines):
+                break
+            pages[page.number] = [line for line in lines if not is_page_number(page, line)]
+            for index, line in enumerate(lines):
+                if match := re.fullmatch(r"APPENDIX ([123])", " ".join(word[4] for word in line), re.I):
+                    next_lines = " ".join(word[4] for row in lines[index + 1:index + 4] for word in row)
+                    if re.search(r"generic mark\s*scheme for section b part", next_lines, re.I):
+                        positions.append((page.number, min(w[1] for w in line), match[1]))
+        if [item[2] for item in positions] != ["1", "2", "3"]:
+            raise ValueError(f"{path.name}: missing or duplicated applied option rubrics")
+        result = {}
+        for index, (start, top, identifier) in enumerate(positions):
+            stop, bottom, _ = positions[index + 1] if index + 1 < len(positions) else (max(pages) + 1, 45, "")
+            regions = []
+            for n in range(start, min(stop, max(pages)) + 1):
+                page = doc[n]
+                first = top - 2 if n == start else 46
+                candidates = [w[3] for line in pages[n] for w in line
+                              if first <= w[1] and (n != stop or w[1] < bottom - 2)]
+                if not candidates:
+                    continue
+                last = min(page.rect.height - 25, max(candidates) + 4, bottom - 2 if n == stop else page.rect.height)
+                if area := crop(page, first, last):
+                    regions.append(area)
+            result[chr(96 + int(identifier))] = regions
+    return result
+
+
+def preflight(cache, paper, catalogue):
+    pid = paper["paper_id"]
+    documents = paper["documents"]
+    paths = {kind: cache / document["file_name"] for kind, document in documents.items()
+             if document.get("sha256") and kind in ("question_paper", "mark_scheme", "examiner_report", "erratum")}
+    for kind, path in paths.items():
+        if sha256(path) != documents[kind]["sha256"]:
+            raise ValueError(f"{pid}: the {kind} differs from the source inventory")
+    layout = locate(paths["question_paper"], paper)
+    units = layout["units"]
+    choose = choice_count(CODE, paper["component"])
+    if layout["unresolved"] or marks_for_sitting(units, choose) != paper["max_marks"]:
+        raise ValueError(f"{pid}: question set does not match the official mark total")
+
+    blocked = []
+    with fitz.open(paths["question_paper"]) as doc:
+        question_pages = documents["question_paper"].get("last_page", len(doc))
+        removed = [page.number + 1 for page in doc if page.number < question_pages
+                   and REDACTION.search(" ".join(page.get_text().split()))]
+    if removed:
+        if pid not in RESTRICTED_QUESTIONS:
+            raise ValueError(f"{pid}: separate review required for removed material")
+        root = RESTRICTED_QUESTIONS[pid]
+        blocked = [{"label": u["label"], "marks": u["marks"], "source_pages": removed}
+                   for u in units if u["question"] == root]
+        if not blocked:
+            raise ValueError(f"{pid}: no parts found for the unavailable stimulus")
+
+    multiple = [u for u in units if u["section"] == "A" and paper["component"] == "01"]
+    ruled_units = [u for u in units if u not in multiple] if not paper["is_sample"] else units
+    schemes, _ = align_rows(scheme_rows(paths["mark_scheme"]), ruled_units)
+    if multiple and not paper["is_sample"]:
+        try:
+            schemes.update(choice_key(paths["mark_scheme"], paper, multiple))
+        except ValueError:
+            pass
+    # Some legacy schemes print the task before its response grid. The prose
+    # locator is used solely for these reviewed alternatives, keeping the
+    # neighboring question markers available when setting the bottom edge.
+    alternatives = {
+        "OCR_H567_2021_NOVEMBER_01": ({"20", "21(a)", "21(b)", "21(c)", "23"}, set()),
+        "OCR_H567_2022_JUNE_01": ({"22"}, {"33(b)"}),
+        "OCR_H567_2024_JUNE_03": ({"1"}, set()),
+    }
+    if pid in alternatives:
+        needed, dropped = alternatives[pid]
+        fallback = locate_schemes(paths["mark_scheme"], paper,
+                                  [unit for unit in ruled_units if unit["label"] not in dropped])
+        schemes.update({label: fallback[label] for label in needed})
+    if pid in ("OCR_H567_2023_JUNE_01", "OCR_H567_2025_JUNE_01"):
+        # These papers repeat the complete question before each marking table.
+        # The prose locator keeps the multipart starts and the design requirements
+        # pages together even when the structure of successive tables changes.
+        schemes.update(locate_schemes(paths["mark_scheme"], paper, ruled_units))
+    design_pages = {
+        "OCR_H567_2021_NOVEMBER_01": ("22", [8]),
+        "OCR_H567_2022_JUNE_01": ("22", [11, 12]),
+        "OCR_H567_2023_JUNE_01": ("22", [9, 10, 11]),
+        "OCR_H567_2024_JUNE_01": ("20", [9, 10]),
+        "OCR_H567_2025_JUNE_01": ("21", [9, 10]),
+        "OCR_H567_SAMPLE_01": ("25", [35, 36, 37]),
+    }
+    if pid in design_pages:
+        label, pages = design_pages[pid]
+        with fitz.open(paths["mark_scheme"]) as doc:
+            regions = [crop(doc[n - 1], 51, doc[n - 1].rect.height - 26) for n in pages]
+        schemes[label] = {"regions": regions, "scope": "unit"}
+
+    if pid == "OCR_H567_2024_JUNE_01":
+        # OCR prints a joint Q33 heading and separate answer rows without the
+        # parent number. The separate guidance cell belongs only to Q33(a).
+        with fitz.open(paths["mark_scheme"]) as doc:
+            page = doc[21]
+            text = " ".join(page.get_text().split())
+            if not all(token in text for token in ("Accept methodology.", "Discussion", "Details of sample obtained.")):
+                raise ValueError(f"{pid}: Q33 source review needs updating")
+            answer_a = crop(page, 492, 514.7)
+            answer_b = crop(page, 515, 538.5)
+            guidance = crop(page, 475.5, 491.7)
+            guidance["bbox"][0] = .65
+            schemes["33(a)"] = {"regions": [answer_a, guidance], "scope": "unit"}
+            schemes["33(b)"] = {"regions": [answer_b], "scope": "unit"}
+    if paper["component"] == "03":
+        rubrics = applied_rubrics(paths["mark_scheme"])
+        for unit in units:
+            if unit["option"]:
+                label = unit["label"]
+                part = re.search(r"\(([abc])\)$", label)[1]
+                scope = schemes[label]
+                scope["shared_rubric"] = rubrics[part]
+                scope["regions"] = list(scope["regions"]) + rubrics[part]
+    unresolved = [u["label"] for u in units if u["label"] not in schemes]
+    part_lookup = [{"question_number": u["question"], "part_label": u["label"].removeprefix(u["question"])}
+                   for u in units]
+    report, rejected = None, []
+    if "examiner_report" in paths:
+        section_a = max((int(u["question"]) for u in units if u["section"] == "A"), default=0)
+        report, rejected = report_data(paths["examiner_report"], documents["examiner_report"],
+                                       catalogue, part_lookup, CHECKED_AT, section_a)
+    return {
+        "paper_id": pid,
+        "question_source_sha256": documents["question_paper"]["sha256"],
+        "scheme_source_sha256": documents["mark_scheme"]["sha256"],
+        "public_scope": "official_specimen" if paper["is_sample"] else "live_exam",
+        "marks": paper["max_marks"],
+        "scored_prompt_candidates": len(units), "unresolved_scheme_units": unresolved,
+        "units_with_unavailable_stimulus": blocked,
+        "report_sections_located": len(report["sections"]) if report else 0,
+        "unresolved_report_headings": rejected,
+    }, {
+        "layout": layout, "scheme_candidates": schemes, "report": report,
+        "requires_source_review": True,
+    }
+
+
+def run(cache, private_output=None):
+    folder = ROOT / "data/imports" / SLUG
+    source = read_json(folder / "inventory.json")
+    catalogue = {paper["paper_id"]: paper for paper in read_json(folder / "archive-fragment.json")}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = [pool.submit(preflight, cache, paper, catalogue[paper["paper_id"]])
+                for paper in source["papers"]]
+    evidence = []
+    for job in jobs:
+        audit, private = job.result()
+        evidence.append(audit)
+        if private_output:
+            write_json(private_output / f'{audit["paper_id"]}.json', private)
+    return {
+        "qualification_code": CODE, "papers": evidence, "practice_status": "under_review",
+        "live_papers": sum(p["public_scope"] == "live_exam" for p in evidence),
+        "specimens": sum(p["public_scope"] == "official_specimen" for p in evidence),
+        "scored_prompt_candidates": sum(p["scored_prompt_candidates"] for p in evidence),
+        "stimulus_blocked_units": sum(len(p["units_with_unavailable_stimulus"]) for p in evidence),
+        "units_needing_scheme_geometry": sum(len(p["unresolved_scheme_units"]) for p in evidence),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--private-review-packets", type=Path)
+    args = parser.parse_args()
+    write_json(args.output, run(args.cache, args.private_review_packets))
+
+
+if __name__ == "__main__":
+    main()
