@@ -42,6 +42,7 @@ import { links, routeOf } from '../../core/links.js?v=exported-tests-1';
 import { levelLabel } from '../../engine/paper-identity.js';
 import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-setup.js?v=homework-manage-1';
 import { moduleScopeBanner } from '../module-scope.js';
+import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
@@ -140,6 +141,11 @@ export async function mount(element, context) {
     try { if (await api.isTeacher()) teacherClass = await api.teacherClass({ class_id: context.query.homework }); } catch { teacherClass = null; }
   }
   const teaching = Boolean(teacherClass);
+  // Outside teacher mode, teacher accounts can also set what they choose as homework.
+  // Teachers get Set as homework in place of starting; administrators get both. Pupils: neither.
+  const hwRole = teaching || !user ? 'none' : await homeworkRole();
+  const canSetHw = hwRole !== 'none';
+  const canStart = hwRole !== 'teacher';
   const subjectIds = api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
@@ -1466,9 +1472,9 @@ export async function mount(element, context) {
         <div class="testpreview__actions">
           <button type="button" class="btn btn--lg" data-shuffle>Shuffle</button>
           <button type="button" class="btn btn--lg" data-export-test="built">Export PDF</button>
-          ${teaching ? html`<button type="button" class="btn btn--primary btn--lg" data-set-homework="test">Set as homework</button>` : html`<button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>`}
+          ${teaching ? html`<button type="button" class="btn btn--primary btn--lg" data-set-homework="test">Set as homework</button>` : html`${canSetHw ? html`<button type="button" class="btn ${canStart ? '' : 'btn--primary'} btn--lg" data-hw-draft="test">${icon('cap', { size: 16 })} Set as homework</button>` : ''}${canStart ? html`<button type="button" class="btn btn--primary btn--lg" data-start-test>Start test</button>` : ''}`}
         </div>
-        ${teaching ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
+        ${teaching || !canStart ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>`}
         <p class="small muted">
           ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
@@ -1679,7 +1685,7 @@ export async function mount(element, context) {
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
         ${open ? html`${linkedNote(entry)}
           ${goLine(id)}
-          <div class="qgroup__intro">${linkedIntro(entry)}</div>
+          <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
@@ -1784,17 +1790,17 @@ export async function mount(element, context) {
             </p>
             <details><summary>Review selected questions</summary><ul>${chosen.map((q) => html`<li>${q.is_linked_group ? linkedRef(q, bundle.papersById) : questionRef(q, bundle.papersById)} · ${q.marks} marks <button type="button" class="linkbtn small" data-remove-selected="${q.question_id}">Remove</button></li>`)}</ul></details>
             <div class="row row--tight">
-              ${teaching ? '' : html`<label class="check small"><input type="checkbox" data-flag="stopwatch" ${state.stopwatch ? 'checked' : ''} /><span>Run a stopwatch</span></label>`}
+              ${teaching || !canStart ? '' : html`<label class="check small"><input type="checkbox" data-flag="stopwatch" ${state.stopwatch ? 'checked' : ''} /><span>Run a stopwatch</span></label>`}
               <button type="button" class="btn btn--sm btn--ghost" data-clear-selection>Clear</button>
               <button type="button" class="btn btn--sm" data-export-test="selection">Export PDF</button>
               ${teaching
                 ? html`<button type="button" class="btn btn--sm btn--primary" data-set-homework="pick">Set as homework</button>`
-                : html`<button type="button" class="btn btn--sm btn--primary" data-start-set>${icon('play', { size: 15 })} Start ${chosen.length === 1 ? 'question' : 'these'}</button>`}
+                : html`${canSetHw ? html`<button type="button" class="btn btn--sm ${canStart ? '' : 'btn--primary'}" data-hw-draft="pick">${icon('cap', { size: 15 })} Set as homework</button>` : ''}${canStart ? html`<button type="button" class="btn btn--sm btn--primary" data-start-set>${icon('play', { size: 15 })} Start ${chosen.length === 1 ? 'question' : 'these'}</button>` : ''}`}
             </div>
           </div>`
         : sorted.length
           ? html`<p class="small muted">
-              ${teaching ? 'Tick the questions you want to set, then choose Set as homework.' : picker ? 'Tick the questions you want, then start. There is no time limit.' : 'Answer a question, then show its mark scheme to check your work. Tick questions to add them to a set.'}
+              ${teaching || hwRole === 'teacher' ? 'Tick the questions you want to set, then choose Set as homework.' : hwRole === 'admin' ? 'Tick questions, then start them yourself or set them as homework.' : picker ? 'Tick the questions you want, then start. There is no time limit.' : 'Answer a question, then show its mark scheme to check your work. Tick questions to add them to a set.'}
             </p>`
           : ''}
       ${sorted.length
@@ -2784,6 +2790,27 @@ export async function mount(element, context) {
     } catch (error) {
       toast(error?.message || 'Could not set this homework.', { type: 'error' });
     }
+  });
+
+  // Teacher accounts outside teacher mode: hand the choice to the set-homework page,
+  // which skips "What should they do?" and asks for the class next.
+  on(element, 'click', '[data-hw-draft]', (event, button) => {
+    if (!canSetHw) return;
+    const built = button.dataset.hwDraft === 'test';
+    if (built) {
+      if (!minutesInputValid()) return refuseLength();
+      updateCustomLength.flush();
+    }
+    const ids = built
+      ? currentTest?.question_ids
+      : expandLinkedIds(state.selected.flatMap((id) => entryOf(id)?.part_ids || (entryOf(id) ? [id] : [])), bundle.questionsById);
+    if (!ids?.length) return;
+    const minutes = built ? currentTest.time_limit_minutes : null;
+    setAsHomework({
+      subjectId, kind: built ? 'test' : 'questions', questionIds: ids, minutes,
+      title: built ? `${fmtMinutes(minutes)} test · ${subject.subject}` : `Questions · ${subject.subject}`,
+      back: { href: `#${context.path}${location.hash.includes('?') ? `?${location.hash.split('?')[1]}` : ''}`, label: built ? 'Back to the test builder' : 'Back to Practice' },
+    }, context.navigate);
   });
 
   on(element, 'click', '[data-start-set]', async () => {

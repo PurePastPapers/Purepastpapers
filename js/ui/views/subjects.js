@@ -19,21 +19,22 @@ const LEVELS = [
 ];
 
 const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
+const subjectFamily = (subject) => subject.subject_family || shortName(subject.subject);
 const listNames = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 /** Up to three subjects that fit the ones already chosen: same level, same subject group. */
 function suggestionsFor(subjects, enrolled) {
   if (!enrolled.length) return [];
   const chosen = new Set(enrolled.map((subject) => subject.subject_id));
-  const chosenNames = new Set(enrolled.map((subject) => shortName(subject.subject)));
+  const chosenNames = new Set(enrolled.map(subjectFamily));
   const levels = new Set(enrolled.map((subject) => subject.level));
   const picks = [];
   for (const subject of subjects) {
-    if (chosen.has(subject.subject_id) || chosenNames.has(shortName(subject.subject)) || !levels.has(subject.level) || !subject.has_written_exam) continue;
+    if (chosen.has(subject.subject_id) || chosenNames.has(subjectFamily(subject)) || !levels.has(subject.level) || !subject.has_written_exam) continue;
     const partners = enrolled.filter((other) => other.category_group === subject.category_group && other.level === subject.level);
     if (!partners.length) continue;
-    if (picks.some((pick) => shortName(pick.subject.subject) === shortName(subject.subject))) continue;
-    const boards = subjects.filter(other => other.level === subject.level && shortName(other.subject) === shortName(subject.subject));
+    if (picks.some((pick) => subjectFamily(pick.subject) === subjectFamily(subject))) continue;
+    const boards = subjects.filter(other => other.level === subject.level && subjectFamily(other) === subjectFamily(subject));
     picks.push({ subject, partners, boards });
   }
   return picks.sort((a, b) => b.partners.length - a.partners.length).slice(0, 3);
@@ -150,7 +151,7 @@ export async function mount(element, context) {
                   ${suggestions.map(
                     ({ subject, partners, boards }, index) =>
                       html`<article class="card suggestion tilt-${[2, 3, 1][index]}">
-                        <div><h3>${shortName(subject.subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? boards.map(item => item.board).join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
+                        <div><h3>${subjectFamily(subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? [...new Set(boards.map(item => item.board))].join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
                         ${boards.length > 1
                           ? html`<button type="button" class="btn btn--sm btn--primary" data-choose-board="${subject.subject_id}">Choose exam board</button>`
                           : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add</button>`}
@@ -233,7 +234,7 @@ export async function mount(element, context) {
     element.querySelector(`[data-level="${tab.id}"]`).click();
     element.querySelector('[data-group="all"]').click();
     const input = $('[data-search]', element);
-    search = input.value = shortName(suggested.subject);
+    search = input.value = subjectFamily(suggested);
     redrawCatalogue();
     goToAdd();
   });

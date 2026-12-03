@@ -69,3 +69,17 @@ test('pick-several slots keep any ticked option', () => {
   assert.ok(kept.every((q) => !(q.primary_spec_points || []).some((p) => p.startsWith('AQA_GCSE_GEOG_UKLAND_3.4.'))));
   assert.ok(kept.some((q) => (q.primary_spec_points || []).some((p) => p.startsWith('AQA_GCSE_GEOG_UKLAND_3.3.'))));
 });
+
+test('a registered specification can scope options by the official work identity', () => {
+  const subject = {
+    subject_id: 'EXAMPLE_ALEVEL_LIT_1',
+    set_texts: { slots: [{ id: 'play', options: [
+      { id: 'othello', work_ids: ['OTHELLO'] },
+      { id: 'shrew', work_ids: ['THE_TAMING_OF_THE_SHREW'] },
+    ] }] },
+  };
+  const choice = { play: 'othello' };
+  assert.equal(questionForTexts(subject, { work: { id: 'OTHELLO' } }, choice), true);
+  assert.equal(questionForTexts(subject, { work: { id: 'THE_TAMING_OF_THE_SHREW' } }, choice), false);
+  assert.equal(questionForTexts(subject, { primary_spec_points: ['UNSEEN'] }, choice), true);
+});
