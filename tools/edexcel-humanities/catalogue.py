@@ -4,10 +4,14 @@
 python3 tools/edexcel-humanities/catalogue.py --cache ../edexcel-geography-spanish-sources
 """
 import argparse
+import hashlib
 from collections import defaultdict
 import json
 from pathlib import Path
 import re
+import subprocess
+import tempfile
+from zipfile import ZipFile
 
 import fitz
 
@@ -90,6 +94,9 @@ def select(rows, kind):
         return None
     if kind == "examiner_report":
         matching = [row for row in matching if "3b" not in row["file_name"].lower()] or matching
+    if kind == "mark_scheme":
+        results = [row for row in matching if re.search(r"[_-](?:rms|msc)[_-]", row["file_name"], re.I)]
+        matching = results or matching
     standard = [row for row in matching if not row["file_name"].startswith("combined-")]
     return (standard or matching)[-1]
 
@@ -144,6 +151,36 @@ def export_pages(doc, path, pages):
         result.ez_save(path)
 
 
+def sample_listening_audio(record, cache, paper):
+    archive = cache / record["file_name"]
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != record["sha256"]:
+        raise ValueError("Sample listening archive does not match its public inventory")
+    with ZipFile(archive) as zfile:
+        members = [name for name in zfile.namelist() if name.upper().startswith("9SP0 01") and name.lower().endswith(".wav")]
+        if len(members) != 1:
+            raise ValueError("Expected one Pearson 9SP0/01 sample recording")
+        member = members[0]
+        source = zfile.read(member)
+    if not source.startswith(b"RIFF") or source[8:12] != b"WAVE":
+        raise ValueError("Invalid sample listening WAV")
+    path = ROOT / "assets/audio/edexcel-spanish/EDX_9SP0_SAMPLE_01.mp3"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as work:
+        temporary = Path(work) / path.name
+        subprocess.run([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", "pipe:0", "-map_metadata", "-1",
+            "-codec:a", "libmp3lame", "-ac", "1", "-b:a", "80k", str(temporary),
+        ], input=source, check=True)
+        temporary.replace(path)
+    paper["source_provenance"]["listening_audio"] = {
+        "archive_url": record["url"], "archive_sha256": record["sha256"], "member": member,
+        "source_sha256": hashlib.sha256(source).hexdigest(),
+        "mp3_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+    add_resource(paper, "listening_audio", "Sample listening audio (MP3)", path.relative_to(ROOT).as_posix())
+    add_resource(paper, "listening_tracks", "Original sample listening audio (WAV in ZIP)", record["url"])
+
+
 def sample_papers(subject, sample, all_sources, cache):
     papers = []
     sample_pdf = cache / sample["file_name"]
@@ -170,7 +207,7 @@ def sample_papers(subject, sample, all_sources, cache):
             if component == "01" and subject == "spanish":
                 audio = select(all_sources, "sample_audio")
                 if audio:
-                    add_resource(paper, "listening_tracks", "Sample listening tracks (ZIP)", audio["url"])
+                    sample_listening_audio(audio, cache, paper)
                 add_resource(paper, "transcript", "Sample listening transcript (PDF)", files["transcript"])
             if subject == "geography":
                 paper["assessment_note"] = "This official sample predates Geography Issue 6, first assessed in June 2026. The resource booklet is included in the question-paper PDF."
@@ -208,6 +245,11 @@ def geography_papers(grouped, sources, cache):
             "This paper predates Geography Issue 6, first assessed in June 2026. "
             "Case-study examples and the assessment’s original resources may reflect its original sitting."
         )
+        revisions = [row for row in rows if row["kind"] == "question_paper" and row["url"] != question["url"]]
+        if revisions:
+            paper["source_provenance"]["same_assessment_editions"] = [
+                {"url": row["url"], "sha256": row["sha256"]} for row in revisions
+            ]
         for kind, field in (("mark_scheme", "full_mark_scheme_pdf_url"), ("examiner_report", "examiner_report_url")):
             doc = select(rows, kind)
             if doc:
@@ -259,7 +301,14 @@ def spanish_papers(grouped, sources, cache):
             if scheme and not select(rows, "transcript"):
                 with fitz.open(cache / scheme["file_name"]) as source:
                     transcript = next((index + 1 for index, page in enumerate(source)
-                                       if re.search(r"(^|\n)\s*(Listening\s+)?Transcript\s*(\n|$)", page.get_text(), re.I)), None)
+                                       if re.search(r"(^|\n)\s*(Listening\s+)?Transcript(?:\s+9SP0_01[^\n]*)?\s*(\n|$)",
+                                                    page.get_text(), re.I)), None)
+                    if transcript is None and year == 2025:
+                        # The June 2025 PDF omits a transcript title. The first
+                        # listening-only page begins with the printed Texto 1 heading.
+                        transcript = next((index + 1 for index, page in enumerate(source)
+                                           if re.match(r"\s*Texto 1\s+Cuando murió Franco",
+                                                       page.get_text(), re.I)), None)
                 if transcript:
                     add_resource(paper, "transcript", "Listening transcript in the official mark scheme (PDF)",
                                  f"{scheme['url']}#page={transcript}")

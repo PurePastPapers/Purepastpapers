@@ -181,7 +181,7 @@ def main():
             "records": rows,
         })
         print(code, len(rows), "listed;", sum("sha256" in row for row in rows), "verified")
-        
+
 
 if __name__ == "__main__":
     main()
