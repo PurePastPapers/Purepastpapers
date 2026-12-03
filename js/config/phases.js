@@ -35,6 +35,10 @@ export const PHASES = [
 
 export const FEATURES = {
   teacherTerminal: { phase: 1, enabled: false },
+  // The 100% page (js/ui/views/complete.js): progress towards every past paper question.
+  // Off: only accounts on the early-access list (ppp_preview_private.member, feature
+  // 'completion') see it. On: every signed-in student gets the tab.
+  completion: { phase: 1, enabled: false },
   officialPastPapers: { phase: 1, enabled: true },
   customPractice: { phase: 1, enabled: true },
   dataHub: { phase: 1, enabled: true },

@@ -52,6 +52,28 @@ function rememberMember(member) {
     else localStorage.removeItem(memberKey());
   } catch { /* the tab then appears once the check returns */ }
 }
+// The 100% page tab sits straight after Data Hub. It shows for everyone once the
+// 'completion' feature is on, and before that only for accounts on the early-access list
+// (api.previewFeature). That check is a network call, so the answer is remembered per
+// account, like the staff check, to draw the tab without a flicker.
+const completionKey = () => `ppp.preview.completion.${api.cloudAccountId()}`;
+function rememberedCompletion() {
+  if (isEnabled('completion')) return true;
+  try {
+    return Boolean(api.cloudAccountId()) && localStorage.getItem(completionKey()) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberCompletion(allowed) {
+  try {
+    if (allowed) localStorage.setItem(completionKey(), '1');
+    else localStorage.removeItem(completionKey());
+  } catch { /* the tab then appears once the check returns */ }
+}
+const completionTab = (className) =>
+  html`<a class="${className}" href="#/complete" data-nav="/complete" data-completion-tab aria-label="100%: every past paper question">100%</a>`;
+
 const homeworkTab = (className) =>
   html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>Homework</a>`;
 
@@ -83,11 +105,12 @@ function frame() {
   const { main, more } = navGroups();
   const staff = Boolean(user) && rememberedStaff();
   const member = Boolean(user) && rememberedMember();
+  const completion = Boolean(user) && rememberedCompletion();
   return html`<div class="app" data-layout="${user ? 'app' : 'public'}">
     <header class="topnav">
       ${brand()}
       ${user
-        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${member ? homeworkTab('topnav__tab') : ''}${staff ? teacherTab('topnav__tab') : ''}</nav>
+        ? html`<nav class="topnav__tabs" aria-label="Main navigation">${main.map((item) => navLink(item, 'topnav__tab'))}${completion ? completionTab('topnav__tab') : ''}${member ? homeworkTab('topnav__tab') : ''}${staff ? teacherTab('topnav__tab') : ''}</nav>
             <div class="topnav__right">
               ${user.is_demo ? html`<button type="button" class="btn btn--sm topnav__leave" data-logout>${icon('logout', { size: 15 })} Sign out of demo</button>` : ''}
               <a class="tag topnav__count" href="${links.hub()}" data-answered>${answeredCount()} answered</a>
@@ -97,7 +120,7 @@ function frame() {
                 <div class="menu__panel card">
                   <p class="menu__who"><strong>${user.display_name}</strong><span class="small muted">${user.is_demo ? 'Demo account' : user.email || 'Your account'}</span></p>
                   <nav class="menu__links" aria-label="More">
-                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${member ? homeworkTab('menu__item') : ''}${staff ? teacherTab('menu__item') : ''}</span>
+                    <span class="menu__tabs">${main.map((item) => navLink(item, 'menu__item'))}${completion ? completionTab('menu__item') : ''}${member ? homeworkTab('menu__item') : ''}${staff ? teacherTab('menu__item') : ''}</span>
                     ${more.map((item) => navLink(item, 'menu__item'))}
                     ${isEnabled('teacherTerminal') ? html`<a class="menu__item" href="#/classes">My classes</a>` : ''}
                     ${api.cloudAccountId() ? html`<a class="menu__item" href="#/join" data-nav="/join">Join a class</a>` : ''}
@@ -180,7 +203,22 @@ export function render() {
   setHtml(root, frame());
   mountBell(root);
   if (!api.cloudAccountId()) return;
-  const drawn = rememberedStaff(), drawnMember = rememberedMember();
+  const drawn = rememberedStaff(), drawnMember = rememberedMember(), drawnCompletion = rememberedCompletion();
+  if (!isEnabled('completion')) {
+    // ?. and Promise.resolve: an older cached api.js without previewFeature leaves the tab hidden.
+    Promise.resolve(api.previewFeature?.('completion') ?? false).then(allowed => {
+      rememberCompletion(allowed);
+      if (allowed === drawnCompletion || !root.isConnected) return;
+      for (const tab of $$('[data-completion-tab]', root)) tab.remove();
+      if (allowed) {
+        for (const selector of ['.topnav__tabs', '.menu__tabs']) {
+          const hub = $(selector, root)?.querySelector('[data-nav="/hub"]');
+          hub?.insertAdjacentHTML('afterend', String(completionTab(selector === '.topnav__tabs' ? 'topnav__tab' : 'menu__item')));
+        }
+        setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
+      }
+    }).catch(() => {}); // An early-access lookup must never interrupt the shell.
+  }
   api.myClasses().then(classes => {
     const member = Array.isArray(classes) && classes.length > 0;
     rememberMember(member);

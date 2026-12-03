@@ -566,6 +566,32 @@ export function isSiteOwner() {
   return ownerCheck.promise;
 }
 
+/**
+ * Whether a feature that is still being tried out (for example 'completion', the 100% page)
+ * is switched on for the signed-in account. The early-access list is the Supabase table
+ * ppp_preview_private.member, read only through public.preview_feature_enabled. Browser-only
+ * and demo accounts are never on it. The answer is cached per account and feature for this visit.
+ */
+const previewChecks = new Map();
+export function previewFeature(feature) {
+  if (!user || user.is_demo || activeAdapter !== supabaseAdapter) return Promise.resolve(false);
+  const key = `${user.user_id}:${feature}`;
+  if (!previewChecks.has(key)) {
+    const promise = (async () => {
+      const client = await getClient();
+      const { data, error } = await client.rpc('preview_feature_enabled', { p_feature: feature });
+      if (error) throw error;
+      return data === true;
+    })().catch((error) => {
+      console.warn(error);
+      if (previewChecks.get(key) === promise) previewChecks.delete(key); // try again next time
+      return false;
+    });
+    previewChecks.set(key, promise);
+  }
+  return previewChecks.get(key);
+}
+
 export const requestPasswordReset = (email) => backendAdapter.requestPasswordReset(email);
 export const setNewPassword = (password) => backendAdapter.setNewPassword(password);
 export const isPasswordRecoverySession = () => activeAdapter === supabaseAdapter && supabaseAdapter.hasPasswordRecoverySession(user?.user_id);
