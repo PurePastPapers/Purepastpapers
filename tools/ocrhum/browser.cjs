@@ -125,6 +125,29 @@ async function checkReviewedH567(page, subject, questions, archive) {
     }
   }
 
+  const research2024 = 'OCR_H567_2024_JUNE_01';
+  if (paperIds.includes(research2024)) {
+    if (!(await advanced.evaluate(details => details.open))) await advanced.locator('summary').click();
+    await page.locator('[data-filter="paper"]:visible').first().selectOption(research2024);
+    const graph = page.locator(`[data-card="${research2024}_Q26_U01"]`);
+    const chart = graph.locator('.question-selected-part img');
+    await loadImage(chart);
+    assert.ok(await chart.evaluate(image => image.naturalHeight > image.naturalWidth * 0.8));
+    assert.equal(await graph.locator('textarea[data-answer]').count(), 1);
+    const design = page.locator(`[data-card="${research2024}_Q20_U01"]`);
+    await design.locator('[data-report]').click();
+    const reportUrl = reviewedH567.reports[research2024].source_url;
+    await design.locator(`[data-er-body] a[href="${reportUrl}#page=10"]`).first().waitFor();
+    const part = page.locator(`[data-card="${research2024}_Q32_b_U01"]`);
+    if (!(await part.count())) {
+      await page.getByRole('navigation', { name: 'Question results pages' })
+        .getByRole('button', { name: 'Next', exact: true }).click();
+    }
+    await part.locator('[data-scheme]').click();
+    await loadImage(part.locator('.ms img'));
+    console.log('OCR_H567_2024_JUNE_01: graph grid, isolated Q32(b) scheme, and Q20 exemplar link passed');
+  }
+
   await page.goto(`${base}/#/practice?subject=${sid}&mode=timed_test`);
   await page.locator('[data-start-test]').click();
   await page.locator('[data-timer]').first().waitFor();

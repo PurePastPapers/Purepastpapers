@@ -123,6 +123,14 @@ def revised_report(path, report, units):
         question_b["heading"] = "Questions 19 (a) and (b)"
         question_b["targets"] = question_a["targets"] + question_b["targets"]
         result.remove(question_a)
+    if report["paper_id"] == "OCR_H567_2024_JUNE_01":
+        question = next(block for block in result if block["heading"] == "Question 20*")
+        if 10 not in image_pages:
+            raise ValueError(f"{path.name}: Q20 exemplar page needs review")
+        question["pages"] = sorted({*question["pages"], 10})
+        figures = {figure["page"] for figure in question.get("figures", [])}
+        question["figures"] = [{"kind": "candidate_response", "page": page}
+                               for page in sorted({*figures, 10})]
     if report["paper_id"] == "OCR_H567_2024_JUNE_03":
         question = next(block for block in result if block["heading"] == "Question 5 (a)*")
         if 9 not in image_pages or 9 not in question["pages"]:

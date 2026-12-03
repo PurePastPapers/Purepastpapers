@@ -130,6 +130,25 @@ def preflight(cache, paper, catalogue):
         schemes[label] = {"regions": regions, "scope": "unit"}
 
     if pid == "OCR_H567_2024_JUNE_01":
+        # Q26's original blank plotting grid sits between its prompt and Q27.
+        graph = next(unit for unit in units if unit["label"] == "26")["regions"][-1]
+        if graph["page"] != 15:
+            raise ValueError(f"{pid}: bar chart source page changed")
+        graph["bbox"][3] = .679
+        # The publisher repeats each task immediately before its marking table.
+        # The exact table borders preserve guidance presented across multiple
+        # rows while leaving the next task outside the scheme.
+        tables = (
+            ("21(a)", 11, 63, 299.5), ("22", 12, 72, 262),
+            ("24", 13, 99, 339.5), ("25", 14, 100, 364.5),
+            ("26", 15, 99, 554), ("29(a)", 18, 228, 552.5),
+            ("29(b)", 19, 63, 147.5), ("30", 19, 196.5, 519),
+            ("31(a)", 20, 46, 287.5), ("32(a)", 21, 48, 314),
+            ("32(b)", 22, 72, 377),
+        )
+        with fitz.open(paths["mark_scheme"]) as doc:
+            for label, page, top, bottom in tables:
+                schemes[label] = {"regions": [crop(doc[page - 1], top, bottom)], "scope": "unit"}
         # OCR prints a joint Q33 heading and separate answer rows without the
         # parent number. The separate guidance cell belongs only to Q33(a).
         with fitz.open(paths["mark_scheme"]) as doc:

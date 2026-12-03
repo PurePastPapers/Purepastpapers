@@ -19,6 +19,13 @@ TOPICS = read_json(HERE / "h567-topics.json")
 REVIEWS = read_json(HERE / "h567-context.json")
 REVIEW_SCOPE = read_json(HERE / "h567-reviewed-papers.json")
 REVIEWED_POINTS = {
+    "OCR_H567_2024_JUNE_01": {
+        label: [("RESEARCH", point)] for label, point in (
+            ("2", "1.1"), ("3", "1.3"), ("9", "1.2"), ("10", "1.2"),
+            ("15", "1.4"), ("17", "1.2"), ("20", "1.2"), ("21(b)", "1.2"),
+            ("32(a)", "1.2"), ("33(a)", "1.4"), ("33(b)", "1.4"),
+        )
+    },
     "OCR_H567_2024_JUNE_03": {
         "3(a)": [("MENTAL", "ALTERNATIVES")],
         "4": [("MENTAL", "MODEL"), ("MENTAL", "ALTERNATIVES")],
