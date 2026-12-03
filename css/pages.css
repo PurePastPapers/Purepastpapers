@@ -3306,3 +3306,16 @@ body.is-sorting {
   user-select: none;
   cursor: grabbing;
 }
+/* The few weakest topics per subject (Breakdown, All subjects): these cards sit two to a
+   row, so each topic gets its own line with its bar and score underneath. */
+.topicrank--short {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+.topicrank--short .topicrank__name {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.topicrank--short .topicrank__row:first-child .topicrank__name {
+  margin-top: 0;
+}

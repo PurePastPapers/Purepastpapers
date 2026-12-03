@@ -42,3 +42,12 @@ test('a preset of your own can reorder tabs and cards, and the order survives th
   assert.deepEqual(back.order.tabs, orderOf(preset, 'tabs'));
   assert.deepEqual(back.order.cards, orderOf(preset, 'cards'));
 });
+
+test('the Flashcards tab has parts, and older presets with the tab show all of them', async () => {
+  const { FLASHCARD_MODULES, HUB_PRESETS } = await import('../js/ui/hub-presets.js');
+  const old = presetModules('my-old', { hubPresets: [{ id: 'my-old', name: 'Old', modules: ['tab.flashcards'] }] });
+  assert.ok(FLASHCARD_MODULES.every((id) => old.has(id)));
+  const picked = presetModules('my-new', { hubPresets: [{ id: 'my-new', name: 'New', modules: ['tab.flashcards', 'fc.heatmap'] }] });
+  assert.ok(picked.has('fc.heatmap') && !picked.has('fc.by-set'));
+  assert.ok(FLASHCARD_MODULES.every((id) => HUB_PRESETS.advanced.modules.includes(id)));
+});

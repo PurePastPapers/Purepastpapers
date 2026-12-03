@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
-import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-3';
+import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-5';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
@@ -554,7 +554,7 @@ export async function mount(element, context) {
         ${limit ? html`<a class="btn btn--sm" href="${href({ subject: bundle.subject.subject_id, view: 'topics' })}">All topics</a>` : html`<span class="small muted">${plural(ranked.length, 'topic')} answered in</span>`}
       </div>
       ${rows.length
-        ? html`<div class="topicrank">
+        ? html`<div class="topicrank ${limit ? 'topicrank--short' : ''}">
             ${rows.map(({ topic, section, entry }) => html`<div class="topicrank__row">
               <span class="topicrank__name"><a href="${href({ subject: bundle.subject.subject_id, view: 'topics', topic: topic.id })}">${topic.title}</a><span class="small muted">${limit ? '' : ` · ${section.title}`} · ${plural(entry.count, 'question')}</span></span>
               ${meter(entry.percentage, entry.rag, `${topic.title}: ${fmtPercent(entry.percentage)}`)}
@@ -896,9 +896,26 @@ export async function mount(element, context) {
   if (hasData && tab === 'papers') mountTrendChart();
   if (tab === 'flashcards') {
     const subjectNames = new Map([...bundles.values()].map((bundle) => [bundle.subject.subject_id, choiceLabel(bundle)]));
-    void mountFlashcardsTab($('[data-hub-flashcards]', element), { subjectId, subjectNames, preferences: progress.preferences });
+    void mountFlashcardsTab($('[data-hub-flashcards]', element), { subjectId, subjectNames, preferences: progress.preferences, preset });
   }
 
+  // In the builder's preview, only moving round the Data Hub works: links and buttons that
+  // would leave it, start something or change a mark are switched off, so there's no way
+  // to get lost inside the preview.
+  if (previewing) {
+    const blocker = (event) => {
+      const target = event.target instanceof Element ? event.target.closest('a[href], button') : null;
+      if (!target) return;
+      const href = target.getAttribute('href') || '';
+      const staysInHub = target.tagName === 'A' ? /^#\/hub(\?|$)/.test(href) : !target.matches('[data-hub-mode], [data-attempts], [data-mark-later], [data-retry], [data-retry-weak], [data-wrong-test]');
+      if (staysInHub) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      toast('Links and buttons that leave the Data Hub are switched off in the preview.');
+    };
+    element.addEventListener('click', blocker, true);
+    cleanups.push(() => element.removeEventListener('click', blocker, true));
+  }
   on(element, 'click', '[data-hub-mode]', async (event, button) => {
     if (button.dataset.hubMode === preset.id) return;
     await api.setPreference('hubMode', button.dataset.hubMode);
