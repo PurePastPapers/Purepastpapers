@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
-import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-2';
+import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-3';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
