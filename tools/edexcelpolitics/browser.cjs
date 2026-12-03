@@ -91,6 +91,19 @@ async function waitForImage(locator) {
     });
     assert.equal(session.total_marks, 84);
     assert.deepEqual(session.question_ids.map(q => q.slice(comparisonPaper.length + 1)), ['Q01A_U01', 'Q02_U01', 'Q03A_U01', 'Q03C_U01']);
+    await page.goto(base + '/#/practice?subject=' + id + '&mode=individual');
+    await page.locator('[data-output] [data-card]').first().waitFor();
+    await (await reveal(page, '[data-filter="paper"]')).selectOption('EDX_9PL0_2024_JUNE_3B');
+    const globalEssay = page.locator('[data-card="EDX_9PL0_2024_JUNE_3B_Q03A_U01"]');
+    await globalEssay.getByRole('button', { name: /examiner.s report/i }).first().click();
+    const report = globalEssay.locator('.erpanel');
+    await report.getByText('Question 3(a)(x)', { exact: true }).waitFor();
+    assert.equal(await report.getByText('Question 3(a)(y)', { exact: true }).count(), 1);
+    assert.equal(await report.getByText('Question 3(b)(x)', { exact: true }).count(), 0);
+    const raster = report.locator('img').first();
+    await raster.scrollIntoViewIfNeeded();
+    await raster.evaluate(img => img.decode());
+    assert.ok(await raster.evaluate(img => img.naturalWidth > 0));
     assert.deepEqual(errors, []);
     console.log('9PL0 Individual Questions, report scope, Build a Test marking, split PDF and 84-mark Paper 3A choices passed.');
   } finally {
