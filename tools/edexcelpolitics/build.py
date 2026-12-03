@@ -2,6 +2,7 @@
 """Build the reviewed Edexcel 9PL0 source bank and declarative integration fragments."""
 import argparse
 from itertools import combinations, product
+from math import floor
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,7 @@ import sys
 import fitz
 
 from extract import CHOOSE, GROUPS, IDEAS, extract_questions, marks_for
-from inventory import COURSE, HOST, discover, sha, write_json
+from inventory import COURSE, HOST, discover, download, sha, write_json
 from review import tags
 from schemes import scoped_schemes
 from spec import SUBJECT, TITLES, build_spec, catalogue, point_id
@@ -18,6 +19,8 @@ from spec import SUBJECT, TITLES, build_spec, catalogue, point_id
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/physics'))
 from render import SourceRenderer  # noqa: E402
+sys.path.insert(0, str(ROOT / 'tools/assets'))
+from package_catalogue import package_catalogue  # noqa: E402
 
 IMPORT = ROOT / 'data/imports/edexcelpolitics'
 MAX_MARKS = 84
@@ -72,7 +75,7 @@ def grade_boundaries(cache, paper):
     for *marks, component in table:
         if key == component:
             boundaries = [{'grade': grade, 'min_marks': int(raw),
-                           'min_percentage': int(raw) * 100 / MAX_MARKS}
+                           'min_percentage': floor(int(raw) * 10**10 / MAX_MARKS) / 10**8}
                           for grade, raw in zip(('A*', 'A', 'B', 'C', 'D', 'E'), marks, strict=True)]
             return boundaries, {'url': GRADE_BASE + filename, 'sha256': sha(path), 'scope': 'notional_component'}
     return [], None
@@ -148,14 +151,20 @@ def prepare(cache, paper, valid_points):
         stem = re.sub(r'^(?:[1-7]\s*)?\([abc]\)\s*|^2\s+(?=Analy)', '', question['text'])
         stem = re.sub(r'[\x00-\x1f]', '', stem)
         stem = re.split(r'\s+(?:In your answer you should|You must consider)\b', stem, maxsplit=1)[0]
-        context = {'full_question_pdf_url': page_frag(docs['question_paper']['url'], question['regions'][-1]['page'])}
+        context = {
+            'full_question_pdf_url': page_frag(docs['question_paper']['url'], question['regions'][-1]['page']),
+            'mark_scheme_resources': [{
+                'url': page_frag(ms['url'], scheme['indicative_regions'][0]['page']),
+                'label': 'Open the official indicative content for this essay (PDF)',
+            }],
+        }
         unit = {
             'question_id': uid, 'parent_question_id': parent_id,
             'source_type': 'real_past_paper', 'is_sample': False, 'is_official_sample': sample,
             'paper_id': pid, 'subject_id': SUBJECT, 'level': 'A-Level', 'subject': 'Government & Politics',
             'board': 'Edexcel', 'spec_code': '9PL0', 'qualification_code': '9PL0', 'is_as': False,
             'subject_category': 'Humanities (Essay)', 'year': paper['year'], 'series': paper['series'],
-            'component': component, 'question_number': number, 'part_label': part, 'marks': marks,
+            'component': component, 'question_number': number, 'marks': marks,
             'estimated_minutes': round(marks * MINUTES / MAX_MARKS), 'difficulty': difficulty,
             'section': section, 'preview_text': stem, 'include_in_custom_pool': True,
             'primary_spec_points': primary, 'crossover_spec_points': crossover,
@@ -175,6 +184,7 @@ def prepare(cache, paper, valid_points):
             },
         }
         if part:
+            unit['part_label'] = part
             unit['scheme_part'] = part
         if option:
             unit['option'] = option
@@ -232,6 +242,10 @@ def main():
     cli.add_argument('--only', nargs='*', help='Print summaries for selected components; do not regenerate integration fragments')
     args = cli.parse_args()
     source_inventory = discover(args.cache, args.fetch)
+    if args.fetch:
+        for filename in GRADE_FILES.values():
+            if not (args.cache / filename).exists():
+                download(GRADE_BASE + filename, args.cache / filename)
     spec = build_spec(source_inventory['specification'])
     valid = {p['id'] for sec in spec['sections'] for topic in sec['topics'] for p in topic['points']}
     existing = IMPORT / 'identities.json'
@@ -258,11 +272,17 @@ def main():
         coverage[pid] = {'status': 'imported', **audit}
         path = ROOT / 'data/packs/edexcelpolitics' / f'{pid}.json'
         write_json(path, pack)
+        package_catalogue(ROOT, path, 'edexcelpolitics', pid)
         packs.append({'file': f'edexcelpolitics/{path.name}', 'subject_id': SUBJECT})
         print(pid, len(lock), flush=True)
     if args.only:
         return
     write_json(ROOT / 'data/specs' / f'{SUBJECT}.json', spec)
+    for folder in ('papers', 'questions'):
+        base = ROOT / 'data' / folder / f'{SUBJECT}.json'
+        if not base.exists():
+            write_json(base, [])
+
     write_json(IMPORT / 'source-inventory.json', source_inventory)
     write_json(IMPORT / 'identities.json', identities)
     write_json(IMPORT / 'coverage.json', coverage)

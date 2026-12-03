@@ -44,8 +44,15 @@ def candidates(doc, pages):
             intersect = [l for l in ls[max(0, j - 8):j + 8] if abs(l.box[1] - box[1]) < 24]
             # Whole Q2 is the only unlettered anchor; in the older layout the left
             # table cell literally says "2" and requires a nearby question header.
-            previous = [l for l in ls if abs(l.box[0] - box[0]) < 16 and
-                        -2 < box[1] - l.box[1] < 48 and l.text.lower() == 'question']
+            previous = [
+                header for header in ls
+                if header.text.lower() == 'question' and header.box[0] < .25 * w
+                and -2 < box[1] - header.box[1] < 155
+                and (abs(header.box[0] - box[0]) < 16 or any(
+                    (other.text == 'Indicative content' or other.text.startswith('AO1'))
+                    and abs(other.box[1] - header.box[1]) < 4 for other in ls))
+            ]
+            previous = previous[-1:]
             command = REF.fullmatch(text)[4]
             if key == '2' and not command and not previous and not (
                     box[0] < .2 * w and any('AO1' in l.text for l in intersect)):
@@ -129,7 +136,10 @@ def scoped_schemes(doc, component, expected, first, stop, paper_id):
     if set(starts) != set(expected) or sorted(starts, key=starts.get) != list(expected):
         raise ValueError(f'Scheme heading inventory mismatch. Expected {list(expected)}, found {starts}')
     mapped = guides_for(component, guides, starts)
-    boundaries = sorted(set(starts.values()) | {(i, y) for i, y, _ in guides} | {(stop, 0)})
+    section_headers = {(i, l.box[1]) for i, ls in pages.items() for l in ls
+                       if re.match(r'^Section [ABC](?::|$)', l.text)
+                       and any(i == page and 0 < y - l.box[1] < 65 for page, y, _ in guides)}
+    boundaries = sorted(set(starts.values()) | {(i, y) for i, y, _ in guides} | section_headers | {(stop, 0)})
     misplaced_grid = None
     if paper_id == 'EDX_9PL0_2024_JUNE_01':
         # The official scheme prints Q2's essay grid after the Q1(b)
