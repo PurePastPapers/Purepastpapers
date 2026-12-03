@@ -1,4 +1,4 @@
-// Real browser smoke for the AQA 7042 pack with the integration fragments applied in this browser only.
+// Real browser smoke for the AQA 7042 pack through its registered catalogue.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -7,8 +7,6 @@ import { startTestServer } from '../tests/helpers/server.mjs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const read = path => JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url)));
 const subject = read('imports/aqahist/subject-registry-fragment.json');
-const packs = read('imports/aqahist/pack-index-fragment.json');
-const reports = read('imports/aqahist/report-index-fragment.json');
 const sid = subject.subject_id;
 const paperId = 'AQA_7042_2025_JUNE_1A';
 const partialId = 'AQA_7042_2025_JUNE_1C';
@@ -20,46 +18,18 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 940 }, acceptDownloads: true });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/data/subjects.json', async route => {
-    const response = await route.fetch();
-    const subjects = await response.json();
-    await route.fulfill({ response, json: [...subjects.filter(row => row.subject_id !== sid), subject] });
-  });
-  await page.route('**/data/packs/index.json', route => route.fulfill({ json: packs }));
-  await page.route('**/data/reports/index.json', route => route.fulfill({ json: reports }));
   await page.goto(base);
   await page.evaluate(async id => {
     const demo = await import('/js/data/demo.js');
     const api = await import('/js/data/api.js');
     await demo.enterDemoAccount();
     await api.setEnrolled(id, true);
-  }, sid);
-  const practice = `${base}/#/practice?subject=${sid}&mode=individual`;
-  await page.goto(practice);
-  await page.locator('[data-module-routes]').click();
-  const routeDialog = page.getByRole('dialog');
-  await routeDialog.locator('input[name="route-level"][value="7042"]').check();
-  assert.equal(await routeDialog.locator('input[name="route-7042"][value="1C+2C"]').count(), 0);
-  assert.equal(await routeDialog.locator('input[name="route-7042"][value="1D+2F"]').count(), 0);
-  const routeCard = routeDialog.locator('label.tier-pick').filter({
-    has: page.locator('input[name="route-7042"][value="1A+2A"]'),
-  });
-  await routeCard.locator('.tier-pick__card').click();
-  await routeDialog.getByRole('button', { name: 'Save modules' }).click();
-  await page.waitForFunction(async id => {
-    const api = await import('/js/data/api.js');
-    return api.getProgress().preferences.moduleRoutes[id]?.routes?.['7042'] === '1A+2A';
-  }, sid);
-  await page.evaluate(async id => {
-    const api = await import('/js/data/api.js');
     const repo = await import('/js/data/content-repository.js');
     const spec = await repo.ensureSpec(id);
     const points = spec.sections.filter(option => ['1A', '2A'].includes(option.code))
       .flatMap(option => option.topics.flatMap(topic => topic.points.map(point => point.id)));
     await api.setLearned(points, true);
   }, sid);
-  await page.reload();
-
 
   const loaded = async selector => {
     await page.waitForFunction(selector => {
@@ -75,6 +45,24 @@ try {
     }, selector);
   };
 
+  await page.goto(`${base}/#/practice?subject=${sid}&mode=individual`);
+  await page.getByRole('button', { name: 'Choose modules' }).click();
+  const routeDialog = page.getByRole('dialog');
+  const breadth = routeDialog.getByLabel('Breadth Study', { exact: true });
+  const depth = routeDialog.getByLabel('Depth Study', { exact: true });
+  await breadth.selectOption('1C');
+  assert.equal(await depth.locator('option[value="2C"]').isDisabled(), true);
+  await breadth.selectOption('1D');
+  assert.equal(await depth.locator('option[value="2F"]').isDisabled(), true);
+  await breadth.selectOption('1A');
+  await depth.selectOption('2A');
+  await routeDialog.getByRole('button', { name: 'Save modules' }).click();
+  await page.waitForFunction(async id => {
+    const api = await import('/js/data/api.js');
+    return api.getProgress().preferences.moduleRoutes[id]?.routes?.['7042'] === '1A+2A';
+  }, sid);
+  await page.reload();
+  await page.getByText('Your modules:', { exact: true }).waitFor();
   await page.locator('[data-search]').waitFor();
   await page.locator('[data-search]').fill('Papacy’s reasons for the calling');
   await loaded(`[data-question-resources="${paperId}_Q01_U01"] img`);
