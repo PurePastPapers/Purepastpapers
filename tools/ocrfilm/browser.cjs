@@ -37,6 +37,7 @@ async function preview(context) {
 
 async function decode(image) {
   await image.scrollIntoViewIfNeeded();
+  await image.page().waitForFunction(element => element.complete && element.naturalWidth > 0, await image.elementHandle());
   await image.evaluate(async element => {
     await element.decode();
     if (!element.complete || element.naturalWidth < 450) throw new Error('Original pixel crop did not render');
@@ -150,6 +151,9 @@ async function main() {
     await page.goto(`${base}/#/papers?subject=${art}`);
     await page.getByRole('heading', { name: 'No written exam' }).waitFor();
     await page.getByRole('link', { name: 'OCR assessment resources' }).waitFor();
+    const official = page.getByRole('region', { name: 'Official assessment resources' });
+    await official.getByRole('link', { name: 'June 2026 externally set task', exact: true }).waitFor();
+    assert.equal(await official.getByRole('link').count(), 13);
     assert.equal(await page.locator('[data-start-test], .paper-card').count(), 0);
     await page.goto(`${base}/#/practice?subject=${art}&mode=timed_test`);
     await page.getByRole('heading', { name: 'No written exam' }).waitFor();
