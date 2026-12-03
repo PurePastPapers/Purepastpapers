@@ -33,13 +33,33 @@ try {
     const api = await import('/js/data/api.js');
     await demo.enterDemoAccount();
     await api.setEnrolled(id, true);
-    await api.setPreference('moduleRoutes', { [id]: { levels: ['7042'], routes: { 7042: '1A+2A' } } });
+  }, sid);
+  const practice = `${base}/#/practice?subject=${sid}&mode=individual`;
+  await page.goto(practice);
+  await page.locator('[data-module-routes]').click();
+  const routeDialog = page.getByRole('dialog');
+  await routeDialog.locator('input[name="route-level"][value="7042"]').check();
+  assert.equal(await routeDialog.locator('input[name="route-7042"][value="1C+2C"]').count(), 0);
+  assert.equal(await routeDialog.locator('input[name="route-7042"][value="1D+2F"]').count(), 0);
+  const routeCard = routeDialog.locator('label.tier-pick').filter({
+    has: page.locator('input[name="route-7042"][value="1A+2A"]'),
+  });
+  await routeCard.locator('.tier-pick__card').click();
+  await routeDialog.getByRole('button', { name: 'Save modules' }).click();
+  await page.waitForFunction(async id => {
+    const api = await import('/js/data/api.js');
+    return api.getProgress().preferences.moduleRoutes[id]?.routes?.['7042'] === '1A+2A';
+  }, sid);
+  await page.evaluate(async id => {
+    const api = await import('/js/data/api.js');
     const repo = await import('/js/data/content-repository.js');
     const spec = await repo.ensureSpec(id);
     const points = spec.sections.filter(option => ['1A', '2A'].includes(option.code))
       .flatMap(option => option.topics.flatMap(topic => topic.points.map(point => point.id)));
     await api.setLearned(points, true);
   }, sid);
+  await page.reload();
+
 
   const loaded = async selector => {
     await page.waitForFunction(selector => {
@@ -55,7 +75,6 @@ try {
     }, selector);
   };
 
-  await page.goto(`${base}/#/practice?subject=${sid}&mode=individual`);
   await page.locator('[data-search]').waitFor();
   await page.locator('[data-search]').fill('Papacy’s reasons for the calling');
   await loaded(`[data-question-resources="${paperId}_Q01_U01"] img`);
