@@ -1,3 +1,4 @@
+import reviewedContext from './ai-marking-reviewed-context.js';
 import chemistryReview from './ai-marking-chemistry-review.js';
 
 export const evidenceHolds = new Set([
@@ -43,6 +44,23 @@ function hasReviewedSource(q) {
     q.provenance.reviewer === 'Codex source-region visual review';
 }
 
+function verifiedContext(q) {
+  const record = reviewedContext[q.question_id];
+  if (!record || record.subject !== q.subject_id || q.marks !== record.marks ||
+      record.questionSource !== q.provenance?.question_source_sha256 ||
+      record.schemeSource !== q.provenance?.scheme_source_sha256) return null;
+  if (record.requiredFigure && !(q.context?.figures || []).some(figure =>
+    figure.image_url === record.requiredFigure && figure.source === 'question_paper')) return null;
+  const links = q.context?.mark_scheme_resources || [];
+  if (record.additionalSchemeLink &&
+      (links.length !== 1 || links[0].url !== record.additionalSchemeLink)) return null;
+  return record;
+}
+
+export function reviewedOfficialCrops(q) {
+  return verifiedContext(q)?.assets || reviewedChemistryCrops(q);
+}
+
 export function aiMarkingEvidenceGap(q) {
   if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
   if (q?.source_type !== 'real_past_paper') return 'no official question source';
@@ -60,7 +78,9 @@ export function aiMarkingEvidenceGap(q) {
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {
     return 'source review, provenance or tariff incomplete';
   }
-  if (q.context?.mark_scheme_resources?.length ||
+  const contextReview = Object.hasOwn(reviewedContext, q.question_id) ? verifiedContext(q) : null;
+  if (Object.hasOwn(reviewedContext, q.question_id) && !contextReview) return 'reviewed shared evidence missing or changed';
+  if ((q.context?.mark_scheme_resources?.length && !contextReview?.additionalSchemeLink) ||
       ((q.context?.official_resources || []).some(resource => resource.kind !== 'question_pdf') && !reviewedChemistryCrops(q))) {
     return 'additional source or scheme resource needed';
   }

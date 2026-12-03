@@ -1,6 +1,6 @@
 import { publishedJson } from './official-cache.ts';
 import catalogue from './catalogue.json' with { type: 'json' };
-import { aiMarkingCandidate, reviewedChemistryCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
+import { aiMarkingCandidate, reviewedOfficialCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
 const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
 export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
 export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
@@ -141,7 +141,7 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   }
   if (questionAsset) references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
   references.push({ role: 'Official marking scheme', ...schemeAsset });
-  const reviewedCrops = reviewedChemistryCrops(q);
+  const reviewedCrops = reviewedOfficialCrops(q);
   if (reviewedCrops) {
     if (Object.keys(reviewedCrops).length !== references.length) return null;
     for (const reference of references) {

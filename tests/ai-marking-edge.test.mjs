@@ -599,3 +599,39 @@ test('current catalogue resolves reviewed OCR Psychology, written Spanish and pu
   } });
   assert.equal((await changed.send({action:'capability',questionId:'EDUQAS_C560P1_2025_JUNE_C1_Q2C'})).status,'unavailable');
 });
+
+test('reviewed Politics can use its complete pinned stimulus and official essay scheme', async () => {
+  const questionId = 'EDX_9PL0_2024_JUNE_01_Q01A_U01';
+  const answerText = 'A synthetic judgement weighs both published arguments.';
+  const edge = mockedEdge({official:true, providerResponses:[{
+    status:'marked', marks:21, band:{label:'Level 4',min:19,max:23},
+    strengths:[{quote:'weighs both published arguments',feedback:'Compares the arguments.'}],
+    improvements:['Use more precise source evidence.'],
+  }]});
+  const result = await edge.send({...snapshot, action:'score', questionId, answerText});
+  assert.equal(result.status, 'marked');
+  assert.equal(result.marks, 21);
+  assert.equal(result.maxMarks, 30);
+  const provider = edge.calls.find(call => call.endpoint === 'responses');
+  assert.equal(provider.body.text.format.name, 'humanities_mark');
+  assert.equal(provider.body.input[0].content.filter(item => item.type === 'input_image').length, 2);
+});
+
+test('the H567 question requiring a shared table rejects missing and substituted evidence', async () => {
+  const questionId = 'OCR_H567_2024_JUNE_01_Q29_a_U01';
+  const plain = mockedEdge({ official:true });
+  assert.equal((await plain.send({action:'capability',questionId})).status,'available');
+  for (const substitute of [null, 'assets/ocrpsychology/OCR_H567_2024_JUNE_01/FULL_Q29.webp']) {
+    const edge = mockedEdge({official:true,rewritePack: pack => {
+      const q = pack.questions.find(item => item.question_id === questionId);
+      const [figure] = q.context.figures;
+      q.context.figures = substitute ? [{...figure,image_url:substitute}] : [];
+    }});
+    const result = await edge.send({action:'capability',questionId});
+    assert.equal(result.status, 'unavailable');
+  }
+  const tampered = mockedEdge({official:true,replaceAsset:['GAP_Q25.webp','FULL_Q29.webp']});
+  const result = await tampered.send({...snapshot,action:'score',questionId,answerText:'Synthetic table analysis'});
+  assert.equal(result.status,'failed');
+  assert.ok(tampered.calls.every(call => call.endpoint !== 'responses'));
+});
