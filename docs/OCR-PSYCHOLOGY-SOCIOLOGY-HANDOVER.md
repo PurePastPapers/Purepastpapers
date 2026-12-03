@@ -6,10 +6,10 @@ Use the June 2026 A-level results, comparing each board's total candidates exami
 
 | Subject | AQA | OCR | Comparable alternatives |
 | --- | ---: | ---: | --- |
-| Psychology | 66,392 (7182) | 4,627 (H567) | Pearson 4,013 (9PS0) |
+| Psychology | 66,392 (7182) | 4,627 (H567) | Pearson 4,013 (9PS0), Eduqas 2,011 |
 | Sociology | 36,957 (7192) | 3,166 (H580) | Eduqas 1,705 |
 
-[AQA June 2026 results, p. 4](https://www.aqa.org.uk/files/i4rq3B5hpwlS8u4RfMI0g8/e5679b9e0268278a2c503450e09ec1940b717427.pdf#page=4) · [OCR June 2026 results, p. 2](https://www.ocr.org.uk/Images/760864-as-a-level-cambridge-advanced-nationals-core-maths-extended-project-fsmq-and-the-level-3-certificate-in-sustainability-provisional-results-statistics-june-2026.pdf#page=2) · [Pearson June 2026 results, p. 8](https://qualifications.pearson.com/content/dam/pdf/Support/Grade-statistics/A-level/grade-statistics-june-2026-provisional-advance-level.pdf#page=8) · [Eduqas provisional results reproduction](https://examstats.gradewing.com/results/eduqas-a-level/sociology/?session=june&year=2026)
+[AQA June 2026 results, p. 4](https://www.aqa.org.uk/files/i4rq3B5hpwlS8u4RfMI0g8/e5679b9e0268278a2c503450e09ec1940b717427.pdf#page=4) · [OCR June 2026 results, p. 2](https://www.ocr.org.uk/Images/760864-as-a-level-cambridge-advanced-nationals-core-maths-extended-project-fsmq-and-the-level-3-certificate-in-sustainability-provisional-results-statistics-june-2026.pdf#page=2) · [Pearson June 2026 results, p. 8](https://qualifications.pearson.com/content/dam/pdf/Support/Grade-statistics/A-level/grade-statistics-june-2026-provisional-advance-level.pdf#page=8) · [Eduqas June 2026 results](https://www.eduqas.co.uk/media/b2sjrr2n/gce-eduqas-a-level-provisional-results-june-2026.pdf)
 
 ## Specifications and archive checkpoint
 
@@ -24,7 +24,7 @@ H567 ends with the June 2028 assessment. OCR published separate H569 and H583 sp
 
 [H567 transition announcement](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/alevel-psychology-update-757969/) · [H569 assessment](https://www.ocr.org.uk/qualifications/as-and-a-level/psychology-h569-from-2027/assessment/) · [H580 sample paper revision](https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-sociology-question-papers-751898/) · [H583 qualification](https://www.ocr.org.uk/qualifications/as-and-a-level/sociology-h183-h583-from-2027/)
 
-Both active qualifications have all three September 2015 specification components for November 2021 and June 2022–2025. For each, OCR's current public assessment page has no complete June 2017–2019, autumn 2020 or June 2026 set. The summer 2020 and 2021 exam series were cancelled. No report is listed for the six November 2021 components. OCR still publicly serves the H567 June 2017 research-methods question paper and the June 2018 H567 schemes. Complete matched off-list sets remain a source discovery gap. Accessibility ZIPs remain unverified for distinct questions. The H567 November 2021 component 02 post-exam correction is a separate source in the inventory. Every verified paper has its matching scheme. Sample paper and scheme downloads open their respective pages in the official combined document.
+Both active qualifications have all three September 2015 specification components for November 2021 and June 2022–2025. For each, OCR's current public assessment page has no complete June 2017–2019, autumn 2020 or June 2026 set. The summer 2020 and 2021 exam series were cancelled. No report is listed for the six November 2021 components. OCR still publicly serves the H567 June 2017 research-methods question paper and the June 2018 H567 schemes. Complete matched off-list sets remain a source discovery gap. The modified-format lists record the verified download bytes and qualification-specific members in each `modified-archive-evidence.json`. These list large-print versions and separate inserts. The H580 June 2024 ZIP also contains files for H573. Full question-content parity across the modified PDFs remains unverified. The H567 November 2021 component 02 post-exam correction is a separate source in the inventory. Every verified paper has its matching scheme. Sample paper and scheme downloads open their respective pages in the official combined document.
 
 ## Integration
 
@@ -61,4 +61,12 @@ All three official specimens are scored, with 34, 19 and 23 units respectively. 
 
 ## H567 Psychology
 
-H567 retains the verified downloads while the question and part-level scheme alignment, context, correction and dependency review are in progress. The H567 November 2021 Paper 2 correction instructs candidates to read “issues” in place of “themes” on paper page 12 part (e). Keep the correction and the dependent earlier part attached to that question when reviewing it.
+H567 has 15 live papers and three specimens with verified downloads. The staged review packs contain 466 scored candidates, covering 387 live parts and 79 specimen parts. All six combinations of the four Applied psychology options reconcile to 105 marks on each applicable paper.
+
+OCR's public H567 June 2024 Paper 2 removes the source needed for Q11(a)–(f). June 2025 Paper 2 likewise removes the source for Q10(a)–(f). Both papers retain 70 marks of scored candidates. The publisher source links remain available. The reviewed source configuration includes the exact November 2021 7(e) correction and its dependency on 7(d).
+
+- `data/imports/ocrpsychology/practice-preflight.json` records 478 printed candidate parts, the 12 withheld parts, and checksums and scope counts for the 12 examiner reports.
+- The candidate `pack-index-fragment.json` entries are disabled pending the final source review. The candidate `report-index-fragment.json` has 293 official page links to eligible question/part scopes. Leave these fragments out of the active indexes until the remaining per-unit review is accepted. The verified downloads can be integrated independently from `archive-fragment.json`.
+- Candidate packs and WebP catalogues live under `data/packs/ocrpsychology/` and `data/ocrpsychology-assets/`. Use `python -m tools.ocrhum.inspect_h567 CACHE/sources --output AUDIT --private-review-packets DIR`, followed by `python -m tools.ocrhum.build_h567 CACHE/sources DIR --output STAGE` for a fresh private replay.
+- `node tools/ocrhum/validate_h567.mjs .` verifies source and image checksums, schemas, compulsory and choose-two totals, 12 withheld parts, and linked-part behavior. The Chromium overlay exercises source and scheme rendering, Build a Test marking and review, and a full two-option paper.
+- The source comparisons found and corrected a shared scatter diagram for 2021 Research methods 3(b), the one-mark 2024 Research methods Q33 rows, research-design continuation grids, and the separately printed applied-option level grids. Final source review still needs to check any remaining legacy rubric continuations, scenario links and topic assignments before Practice activation.

@@ -1,0 +1,79 @@
+{
+  "research": {
+    "1.1": "Research methods and techniques",
+    "1.2": "Planning and conducting research",
+    "1.3": "Data recording, analysis and presentation",
+    "1.4": "Report writing",
+    "1.5": "Practical activities",
+    "1.6": "How science works"
+  },
+  "core": {
+    "AUTHORITY": ["Responses to people in authority", "\\b(?:Milgram|Bocchiaro)\\b"],
+    "HELPING": ["Responses to people in need", "\\b(?:Piliavin|Levine)\\b"],
+    "MEMORY": ["Memory", "\\b(?:Loftus|Grant)\\b"],
+    "ATTENTION": ["Attention", "\\b(?:Moray|Simons|Chabris)\\b"],
+    "CHILDREN": ["External influences on children’s behaviour", "\\b(?:Bandura|Chaney)\\b"],
+    "MORALITY": ["Moral development", "\\bKohlberg\\b|\\bLee(?:’s|'s| et al\\.?)"],
+    "REGIONS": ["Regions of the brain", "\\b(?:Sperry|Casey)\\b"],
+    "PLASTICITY": ["Brain plasticity", "\\b(?:Blakemore|Cooper|Maguire)\\b"],
+    "DISORDERS": ["Understanding disorders", "\\b(?:Freud|Baron[– -]Cohen)\\b"],
+    "DIFFERENCES": ["Measuring differences", "\\b(?:Gould|Hancock)\\b"]
+  },
+  "perspectives": {
+    "SOCIAL": ["Social area", "\\bsocial area\\b"],
+    "COGNITIVE": ["Cognitive area", "\\bcognitive area\\b"],
+    "DEVELOPMENTAL": ["Developmental area", "\\bdevelopmental area\\b"],
+    "BIOLOGICAL": ["Biological area", "\\bbiological area\\b"],
+    "INDIVIDUAL": ["Individual differences area", "\\b(?:individual differences area|area of individual differences)\\b"],
+    "BEHAVIOURIST": ["Behaviourist perspective", "\\bbehaviouris[mt]\\b|\\bbeha[vu]ioural perspective"],
+    "PSYCHODYNAMIC": ["Psychodynamic perspective", "\\bpsychodynamic\\b"],
+    "METHOD": ["Methodological issues in core studies", "\\b(?:meth[oa]dological|sampling bias|reliabili[st]|validity|ecological validity|ethnocentric|quasi experiment|research method)[a-z]*\\b"],
+    "SCIENCE": ["Psychology as a science", "\\b(?:scientific|as a science)\\b"],
+    "FREEWILL": ["Free will and determinism", "\\b(?:free ?will|determinism)\\b"],
+    "NATURE": ["Nature and nurture", "\\b(?:nature/nurture|nature and nurture|nurture side|nature side)\\b"],
+    "REDUCTION": ["Reductionism and holism", "\\b(?:reductionis[mt]|holis[mt])\\b"],
+    "INDIV_SITUATION": ["Individual and situational explanations", "\\b(?:individual/situational|individual and situational|situational explanations?)\\b"],
+    "ETHICS": ["Ethical considerations", "\\b(?:ethical|ethics|socially sensitive|social sensitivity)\\b"],
+    "DEBATES": ["Debates in psychology", "\\bdebates?\\b"]
+  },
+  "applications": ["Practical applications", "Apply psychological knowledge and understanding to the source"],
+  "mental": {
+    "HISTORY": ["The historical context of mental health", "\\b(?:historical|Rosenhan|classification|categoris|disorder|abnormality|characteristics|diagnos)[a-z]*\\b"],
+    "MODEL": ["The medical model", "\\b(?:medical model|biological treatment|biochemical|Gottesman|genetic explanation)\\b"],
+    "ALTERNATIVES": ["Alternatives to the medical model", "\\b(?:alternatives|Szasz|non-biological|cognitive explanation|behaviourist explanation|non-medical)\\b"]
+  },
+  "options": [
+    ["Child psychology", {
+      "INTELLIGENCE": ["Intelligence", "Van Leeuwen|intelligence"],
+      "BRAIN": ["Pre-adult brain development", "Barkley|brain development|risk tak"],
+      "PERCEPTION": ["Perceptual development", "Gibson|visual cliff|perceptual"],
+      "EDUCATION": ["Cognitive development and education", "Wood et al|tutoring|cognitive development"],
+      "ATTACHMENT": ["Development of attachment", "Ainsworth|attachment"],
+      "ADVERTISING": ["Impact of advertising on children", "Johnson and Young|advertising"]
+    }],
+    ["Criminal psychology", {
+      "CAUSES": ["What makes a criminal?", "Raine|physiological|non-physiological|criminal behaviour"],
+      "FORENSICS": ["The collection and processing of forensic evidence", "Hall and Player|forensic|fingerprint"],
+      "WITNESSES": ["Collection of evidence", "Memon|cognitive interview|collection of evidence|police interview"],
+      "COURTROOM": ["Psychology and the courtroom", "Dixon|courtroom|juries|jury"],
+      "PREVENTION": ["Crime prevention", "Wilson and Kelling|zero tolerance|crime prevention"],
+      "PRISON": ["Effect of imprisonment", "Haney|imprisonment|prison"]
+    }],
+    ["Environmental psychology", {
+      "STRESSORS": ["Stressors in the environment", "Black and Black|stressors|aircraft noise"],
+      "RHYTHMS": ["Biological rhythms", "Czeisler|biological rhythms|shift work"],
+      "CONSERVATION": ["Recycling and other conservation behaviours", "Lord|conservation|recycl"],
+      "ERGONOMICS": ["Ergonomics – human factors", "Drews|ergonomics|cognitive overload"],
+      "BUILT_ENVIRONMENT": ["Psychological effects of built environment", "Ulrich|built environment"],
+      "PERSONAL_SPACE": ["Territory and personal space", "Wells|personal space|territory"]
+    }],
+    ["Sport and exercise psychology", {
+      "AROUSAL": ["Arousal and anxiety", "Fazey|arousal|anxiety"],
+      "EXERCISE": ["Exercise and mental health", "Lewis|exercise and mental health|exercise.*mental health"],
+      "MOTIVATION": ["Motivation", "Munroe|motivation|self-efficacy"],
+      "PERSONALITY": ["Personality", "Kroll|personality"],
+      "TEAM": ["Performing with others", "Smith et al|performing with others|coaching"],
+      "AUDIENCE": ["Audience effects", "Zajonc|audience|spectator"]
+    }]
+  ]
+}

@@ -22,11 +22,13 @@ for (const [code, config] of selected) {
   const accepted = path.join(staged, 'data/imports', config.slug);
   const subject = read(path.join(dir, 'subject.json'));
   archives.set(config.id, read(path.join(dir, 'archive-fragment.json')));
-  const index = path.join(accepted, 'pack-index-fragment.json');
+  const candidate = path.join(staged, 'h567-candidate-index.json');
+  const index = code === 'H567' && existsSync(candidate) ? candidate : path.join(accepted, 'pack-index-fragment.json');
   if (existsSync(index)) {
-    const packs = read(index).packs;
+    const packs = read(index).packs.map(({ enabled, ...pack }) => pack);
     packIndex.packs.push(...packs);
-    const reports = read(path.join(accepted, 'report-index-fragment.json')).papers;
+    const reportPath = path.join(accepted, 'report-index-fragment.json');
+    const reports = existsSync(reportPath) ? read(reportPath).papers : {};
     Object.assign(reportIndex.papers, reports);
     subject.practice_modes = ['picker', 'timed_test'];
     const questions = packs.flatMap(pack => read(path.join(staged, 'data/packs', pack.file)).questions);
@@ -154,15 +156,16 @@ async function loadImage(locator) {
         await exercisePaper(page, subject, candidate);
         await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
         const choice = page.getByRole('dialog');
-        const input = choice.locator('input:is([type=radio],[type=checkbox])').first();
-        await input.check();
+        const choiceCount = sid.endsWith('H567') ? 2 : 1;
+        const inputs = choice.locator('input:is([type=radio],[type=checkbox])');
+        for (let index = 0; index < choiceCount; index++) await inputs.nth(index).check();
         await choice.getByRole('button', { name: 'Continue', exact: true }).click();
         await page.locator('textarea[data-answer]').first().waitFor();
         const ids = await page.locator('textarea[data-answer]').evaluateAll(fields => fields.map(field => field.dataset.answer));
         const selected = questions.filter(q => ids.includes(q.question_id));
         assert.ok(ids.length > 1);
         assert.equal(selected.reduce((sum, q) => sum + q.marks, 0), candidate.total_marks);
-        assert.equal(new Set(selected.map(q => q.route_title).filter(Boolean)).size, 1);
+        assert.equal(new Set(selected.map(q => q.route_title).filter(Boolean)).size, choiceCount);
       }
       console.log(`${sid}: individual source + scheme, Build a Test marking + review, optional paper sitting: PASS`);
     }
