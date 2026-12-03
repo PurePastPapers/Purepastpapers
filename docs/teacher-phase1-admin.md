@@ -23,6 +23,20 @@ on conflict do nothing
 returning user_id;
 ```
 
+Since the schools migration (`20261203120000_schools.sql`), every teacher has a school and a role. A teacher approved through the sign-up page gets the school from their request automatically. A hand-added teacher has no school until you set one, and cannot be made SLT before that. Use the school id from `ppp_teacher_private.schools` (Reach Free School is `reach`):
+
+```sql
+update ppp_teacher_private.staff set school_id = 'reach' where user_id = '<teacher-user-uuid>'::uuid;
+```
+
+To add another school, give it a short lowercase id and its email domain:
+
+```sql
+insert into ppp_teacher_private.schools (id, name, domain) values ('<school-id>', '<School name>', '<domain>');
+```
+
+Only site owners make someone SLT (senior leadership), through `public.owner_set_staff_role(user_id, 'slt')`, and `'teacher'` changes them back. Removing a teacher's staff row also removes their SLT role.
+
 Revoke teacher access immediately by deleting its staff row (classes and membership persist for possible restoration; all teacher-class operations require current staff status):
 
 ```sql
