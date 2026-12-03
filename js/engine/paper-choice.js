@@ -31,6 +31,16 @@ export function paperWorkChoicesValid(questionIds, questionsById) {
     && (first.type === 'text' || second.type === 'text'));
 }
 
+function paperSittingWorkChoicesValid(paper, questionIds, questionsById) {
+  const [group] = paperChoiceGroups(paper);
+  if (!group) return false;
+  const options = new Set(group.options.flat());
+  const compulsory = paper.question_ids.filter(id => !options.has(id));
+  return questionIds.length === compulsory.length + 2
+    && compulsory.every(id => questionIds.includes(id))
+    && paperWorkChoicesValid(questionIds.filter(id => options.has(id)), questionsById);
+}
+
 /** Returns the compulsory questions and exactly the chosen options in paper order.
  * Null means the selection is incomplete or invalid. */
 export function paperQuestionSelection(paper, groups, selections, questionsById) {
@@ -47,13 +57,13 @@ export function paperQuestionSelection(paper, groups, selections, questionsById)
   // Questions 4, 5, 6), so a question in any chosen option stays in.
   for (const id of kept) excluded.delete(id);
   const selected = paper.question_ids.filter(id => !excluded.has(id));
-  if (paper.choice_rule === DISTINCT_WORKS && !paperWorkChoicesValid(selected, questionsById)) return null;
+  if (paper.choice_rule === DISTINCT_WORKS && !paperSittingWorkChoicesValid(paper, selected, questionsById)) return null;
   return selected;
 }
 
 /** An incomplete extraction can be sat from the original source for its official total. */
 export function paperSessionQuestionIds(paper, questionIds, questionsById) {
-  if (paper.choice_rule === DISTINCT_WORKS && !paperWorkChoicesValid(questionIds, questionsById)) return [];
+  if (paper.choice_rule === DISTINCT_WORKS && !paperSittingWorkChoicesValid(paper, questionIds, questionsById)) return [];
   const questions = questionIds.map(id => questionsById.get(id));
   if (questions.some(question => !question || question.context?.required_stimulus_unavailable)) return [];
   const marks = questions.reduce((sum, question) => sum + question.marks, 0);
