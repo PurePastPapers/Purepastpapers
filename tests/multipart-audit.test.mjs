@@ -156,8 +156,9 @@ test('reviewed Physics context is supplied through one displayed crop', () => {
 
 test('frozen multipart test records keep marking against the same verified schemes', async () => {
   for (const [id, review] of Object.entries(testSnapshotRevisions)) {
-    const paperId = id.split(/_Q\d+_U\d+$/)[0];
-    const slug = paperId.includes('FM0_') ? 'fmaths' : 'maths';
+    const paperId = id.split(/_Q\d+_/)[0];
+    const sport = paperId.startsWith('OCR_CTECSPORT_');
+    const slug = sport ? 'ctecsport' : paperId.includes('FM0_') ? 'fmaths' : 'maths';
     const { questionsById, papersById } = bank(slug, paperId);
     const paper = papersById.get(paperId);
     const subject = { subject_id: paper.subject_id };
@@ -168,8 +169,12 @@ test('frozen multipart test records keep marking against the same verified schem
     const original = {
       ...current,
       groups: current.groups.map((group) => ({
-        ...group, parts: group.parts.map((part) => part.id === id ? { ...part, fingerprint: review.before } : part),
-      })),
+        ...group,
+        // The old Sport export could contain the dependent part alone.
+        parts: group.parts.filter((part) => !sport || part.id === id)
+          .map((part) => part.id === id ? { ...part, fingerprint: review.before } : part),
+      })).filter((group) => group.parts.length),
+      ...(sport ? { totalMarks: questionsById.get(id).marks } : {}),
     };
     const resolved = resolveTestSnapshot(original, bundle);
     const question = questionsById.get(id);

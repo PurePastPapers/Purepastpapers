@@ -753,10 +753,13 @@
         ],
         "difficulty_basis": "4 marks: explanation, description or calculation in context",
         "tag_confidence": "ok",
-        "context_basis": "independent",
+        "context_basis": "requires the response to the earlier printed part",
         "content_year_basis": "Cambridge Technicals units are not split by school year; recorded as Year 12",
         "extraction_version": "ocr-ctec-layout-v1"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_CTECSPORT_2024_JUNE_U3_Q01_d_i"
+      ]
     },
     {
       "question_id": "OCR_CTECSPORT_2024_JUNE_U3_Q02_a",

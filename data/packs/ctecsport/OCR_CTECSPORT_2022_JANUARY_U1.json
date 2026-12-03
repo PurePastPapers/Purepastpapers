@@ -1938,15 +1938,6 @@
               0.041997,
               0.29392,
               0.958003,
-              0.318864
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.525163,
-              0.958003,
               0.704786
             ]
           }
@@ -2059,10 +2050,13 @@
         ],
         "difficulty_basis": "2 marks: explanation, description or calculation in context",
         "tag_confidence": "ok",
-        "context_basis": "independent",
+        "context_basis": "requires the response to the earlier printed part",
         "content_year_basis": "Cambridge Technicals units are not split by school year; recorded as Year 12",
         "extraction_version": "ocr-ctec-layout-v1"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_CTECSPORT_2022_JANUARY_U1_Q20_a"
+      ]
     },
     {
       "question_id": "OCR_CTECSPORT_2022_JANUARY_U1_Q21_W",
