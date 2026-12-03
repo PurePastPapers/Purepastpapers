@@ -10,7 +10,7 @@ import { icon } from '../icons.js';
 import { confirmDialog, pageHead, toast } from '../ui.js';
 import {
   BUILDER_GROUPS, BUILDER_LABELS, HUB_PRESETS, MAX_CUSTOM_PRESETS, ORDER_DEFAULTS, customPresets, encodePreview, normaliseModules, normaliseOrder, orderOf,
-} from '../hub-presets.js?v=hub-builder-2';
+} from '../hub-presets.js?v=hub-builder-3';
 
 const NAME_MAX = 24;
 const RECENT_COUNTS = [3, 5, 8, 12];
@@ -158,15 +158,20 @@ export async function mount(element, context) {
 
   // The frame is drawn at desktop width and scaled down to fit the column.
   const FRAME_WIDTH = 1280;
+  const ZOOM = typeof CSS !== 'undefined' && CSS.supports('zoom', '0.5');
   function fit() {
     const wrap = $('[data-frame-wrap]', element);
     const frame = $('[data-frame]', element);
     if (!wrap || !frame) return;
     const full = element.querySelector('.builder')?.classList.contains('is-previewing') && innerWidth < 900;
     const scale = full ? 1 : Math.min(1, wrap.clientWidth / FRAME_WIDTH);
+    if (!wrap.clientWidth || !wrap.clientHeight) return; // hidden (the phone layout before Preview is pressed)
     frame.style.width = full ? '100%' : `${FRAME_WIDTH}px`;
-    frame.style.transform = `scale(${scale})`;
     frame.style.height = `${wrap.clientHeight / scale}px`;
+    // CSS zoom shrinks the frame's real box, so every browser lays it out at the scaled
+    // size. A scale transform left Safari drawing the frame at full size, cut off.
+    if (ZOOM) frame.style.zoom = String(scale);
+    else frame.style.transform = `scale(${scale})`;
   }
   function refreshPreview() {
     const frame = $('[data-frame]', element);
