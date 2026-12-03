@@ -1,5 +1,7 @@
 // Explicit, authenticated requests to the server-side AI marking function.
 // Only capability checks run without a student's explicit marking action.
+import { aiMarkingCandidate } from './ai-marking-evidence.js';
+export { aiMarkingCandidate };
 import { getClient } from './adapters/supabase-adapter.js';
 
 const FUNCTION_NAME = 'ai-marking';
@@ -61,44 +63,8 @@ export async function requestAiMarkingCatalogue() {
   };
 }
 
-const STEM_MARKING_CODES = new Set([
-  '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0',
-  '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
-]);
-
-// These board-specific packs contain A-level units only.
-const A_LEVEL_STEM_SUBJECTS = new Map([
-  ['7357', 'AQA_ALEVEL_MATH_7357'], ['7402', 'AQA_ALEVEL_BIO_7402'],
-  ['7405', 'AQA_ALEVEL_CHEM_7405'], ['7408', 'AQA_ALEVEL_PHYS_7408'],
-  ['7517', 'AQA_ALEVEL_CS_7517'], ['H420', 'OCR_ALEVEL_BIO_H420'],
-  ['H556', 'OCR_ALEVEL_PHYS_H556'], ['H645', 'OCR_ALEVEL_FMATH_H645'],
-]);
-
-const HUMANITIES_MARKING_CODES = new Set([
-  '9HI0', '7182', '7181', '7192', '7191', '7152',
-  '7037', '7036',
-]);
-
-const appliedBusiness = question => question?.subject_id === 'OCR_L3_BUS_CTEC'
-  && question.level === 'Level 3' && question.qualification_code === 'Cambridge Technical';
-
 export function aiMarkingAnswerLimit(question) {
-  return HUMANITIES_MARKING_CODES.has(question?.qualification_code) || appliedBusiness(question)
-    ? MAX_ANSWER_CHARS : STEM_ANSWER_CHARS;
-}
-
-// Only ask availability for approved official past-paper banks.
-export function aiMarkingCandidate(question) {
-  const advanced = (question.level === 'AS' || question.level === 'A-Level')
-    && (STEM_MARKING_CODES.has(question.qualification_code) || HUMANITIES_MARKING_CODES.has(question.qualification_code));
-  const boardSubject = A_LEVEL_STEM_SUBJECTS.get(question.qualification_code);
-  const boardSpecific = boardSubject && question.level === 'A-Level' && question.subject_id === boardSubject;
-  return Boolean(advanced || boardSpecific || appliedBusiness(question))
-    && question.source_type === 'real_past_paper'
-    && question.provenance?.review_status === 'model_reviewed'
-    && question.response_type !== 'external_execution_evidence' && question.response_type !== 'automatic_credit'
-    && !question.context?.required_stimulus_unavailable
-    && Boolean(question.content?.question_image_url && question.content?.mark_scheme_image_url);
+  return question?.subject_category === 'STEM' ? STEM_ANSWER_CHARS : MAX_ANSWER_CHARS;
 }
 
 /** Availability advertised by the server. It independently resolves the official evidence on submission. */

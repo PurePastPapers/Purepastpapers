@@ -74,7 +74,7 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (!auth.ok) return reply(unavailable, auth.status === 401 || auth.status === 403 ? 401 : 503);
       const user = await auth.json();
       const sessionId = sessionIdFromVerifiedToken(authorization);
-      const email = typeof user?.email === 'string' ? user.email.toLowerCase() : '';
+      const email = typeof user?.email === 'string' ? user.email.trim().toLowerCase() : '';
       if (!sessionId || !uuid.test(user?.id || '') || !email || !user.email_confirmed_at || user.is_anonymous) {
         return reply(unavailable, 403);
       }

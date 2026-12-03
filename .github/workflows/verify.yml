@@ -33,3 +33,4 @@ jobs:
         run: node --test tests/supabase-browser.test.mjs
       - run: npm test
       - run: npm run validate
+      - run: node tools/ai-marking-catalogue.mjs > /dev/null

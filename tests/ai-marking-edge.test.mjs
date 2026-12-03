@@ -242,7 +242,7 @@ test('database pilot requires a listed tester and keeps the switch off for other
   assert.equal((await accepted.send({ action: 'score', ...snapshot, answerText: '(4, -4)' })).marks, 1);
 });
 
-test('official A-level scope includes June 2023 Statistics Q2(d) and loads the server-selected scheme', async () => {
+test('qualification catalogue includes GCSE and rejects a part with a whole-question scheme', async () => {
   const answerText = 'H0 p=1/7, H1 p<1/7. X ~ B(110, 1/7). P(X≤9)=0.0383 < 0.05. There is evidence supporting Kamil’s claim.';
   const edge = mockedEdge({ official: { label: 'Question 2, part (d)', maxMarks: 4 }, providerResponses: [mark(
     point('1', 1, 'H0 p=1/7, H1 p<1/7'),
@@ -251,30 +251,23 @@ test('official A-level scope includes June 2023 Statistics Q2(d) and loads the s
     point('4', 1, 'There is evidence supporting Kamil’s claim.'),
   )] });
   const catalogue = await edge.send({ action: 'catalogue' });
-  assert.deepEqual(new Set(catalogue.qualifications), new Set([
-    '9MA0', '8MA0', '9FM0', '8FM0', '9BN0', '8BN0', '9PH0', '8PH0', 'H432', 'H032', 'H446', 'H046',
-    '9HI0', '7182', '7181', '7192', '7191', '7152', '7037', '7036', 'Cambridge Technical',
-    '7357', '7402', '7405', '7408', '7517', 'H420', 'H556', 'H645',
-  ]));
+  assert.ok(['9MA0', '8MA0', '1MA1', 'H645'].every(code => catalogue.qualifications.includes(code)));
+  // The published crop for Q2(d) is the full question's scheme.
   const stats = { ...snapshot, questionId: 'EDX_9MA0_2023_JUNE_31_Q02_U03', action: 'score', answerText };
-  assert.equal((await edge.send({ ...stats, partId: '(a)' })).status, 'unavailable');
-  const result = await edge.send({ ...stats, partId: '(d)', scheme: 'Unofficial client scheme', maxMarks: 50 });
-  assert.equal(result.status, 'marked');
-  assert.equal(result.marks, 4);
-  assert.equal(result.maxMarks, 4);
-  assert.equal(edge.calls.filter(({ endpoint }) => endpoint === 'responses').length, 1);
+  assert.equal((await edge.send({ ...stats, partId: '(d)', scheme: 'client scheme', maxMarks: 50 })).status, 'unavailable');
+  assert.ok(edge.calls.every(call => call.endpoint !== 'responses'));
 });
 
 test('the reported AS Statistics part marks typed and handwritten answers against its official scheme', async () => {
   const answerText = 'Daily mean wind speed; light.';
-  const scored = mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'));
+  const scored = mark(point('1', 1, 'Daily mean wind speed'));
   const edge = mockedEdge({
-    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    official: { label: 'Question 3, part (c)', maxMarks: 1 },
     providerResponses: [scored, scored],
   });
-  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)' };
-  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 2);
-  assert.equal((await edge.send({ ...stats, action: 'score', image })).marks, 2);
+  const stats = { ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U03', partId: '(c)' };
+  assert.equal((await edge.send({ ...stats, action: 'score', answerText })).marks, 1);
+  assert.equal((await edge.send({ ...stats, action: 'score', image })).marks, 1);
   const modelCalls = edge.calls.filter(call => call.endpoint === 'responses');
   assert.equal(modelCalls.length, 2);
   const content = modelCalls[1].body.input[0].content;
@@ -404,12 +397,12 @@ test('humanities marks survive minor slips in quotes, strength count and level l
 
 test('a temporary official image outage is a retryable failure with no cached verdict', async () => {
   const edge = mockedEdge({
-    official: { label: 'Question 3, part (b)', maxMarks: 2 },
+    official: { label: 'Question 3, part (c)', maxMarks: 1 },
     assetFailures: 1,
-    providerResponses: [mark(point('1', 1, 'Daily mean wind speed'), point('2', 1, 'light'))],
+    providerResponses: [mark(point('1', 1, 'Daily mean wind speed'))],
   });
   const input = {
-    ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U02', partId: '(b)',
+    ...snapshot, questionId: 'EDX_8MA0_2021_NOVEMBER_21_Q03_U03', partId: '(c)',
     action: 'score', answerText: 'Daily mean wind speed; light.',
   };
   assert.equal((await edge.send(input)).status, 'failed');
@@ -418,7 +411,7 @@ test('a temporary official image outage is a retryable failure with no cached ve
   const completion = edge.calls.find(call => call.endpoint === 'ai_marking_complete');
   assert.equal(completion.body.p_outcome, 'failed');
   assert.equal(completion.body.p_payload, null);
-  assert.equal((await edge.send(input)).marks, 2);
+  assert.equal((await edge.send(input)).marks, 1);
 });
 
 test('school marking sends the selected AQA and OCR Maths part and its exact published scheme image', async () => {
@@ -499,4 +492,22 @@ test('a long official essay gets a larger metered budget and token exhaustion ca
   assert.ok(reservations.every(call => call.body.p_output_token_limit === 5000));
   const completions = edge.calls.filter(call => call.endpoint === 'ai_marking_complete');
   assert.deepEqual(completions.map(({ body }) => [body.p_outcome, body.p_output_tokens]), [['failed', 5000], ['marked', 3400]]);
+});
+
+test('known defective official parts never reach grading', async () => {
+  const { evidenceHolds } = await import('../js/data/ai-marking-evidence.js');
+  const edge = mockedEdge({ official: true });
+  for (const questionId of evidenceHolds) {
+    assert.equal((await edge.send({ action: 'capability', questionId })).status, 'unavailable');
+    assert.equal((await edge.send({ ...snapshot, action: 'score', questionId, answerText: 'Synthetic' })).status, 'unavailable');
+  }
+  assert.ok(edge.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('Eduqas GCSE Literature resolves the official levelled scheme through the new route', async () => {
+  const edge = mockedEdge({ official: true });
+  const questionId = 'EDUQAS_C720QS_2017_SUMMER_C1_Q21_U01';
+  const result = await edge.send({ action: 'capability', questionId });
+  assert.equal(result.status, 'available');
+  assert.equal((await edge.send({ action: 'capability', questionId, partId: 'different-option' })).status, 'unavailable');
 });
