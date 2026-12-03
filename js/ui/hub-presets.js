@@ -83,12 +83,97 @@ export const DEFAULT_PRESET = 'default';
 /** The preset saved in the student's preferences, or Default. */
 export function presetId(preferences) {
   const saved = preferences?.hubMode;
-  return Object.hasOwn(HUB_PRESETS, saved) ? saved : DEFAULT_PRESET;
+  if (Object.hasOwn(HUB_PRESETS, saved)) return saved;
+  return customPresets(preferences).some((item) => item.id === saved) ? saved : DEFAULT_PRESET;
 }
 
 /** `has(id)` tells a render function whether its module is on in this preset. */
-export function presetModules(id) {
-  const preset = HUB_PRESETS[id] || HUB_PRESETS[DEFAULT_PRESET];
+export function presetModules(id, preferences, override) {
+  const mine = customPresets(preferences).find((item) => item.id === id);
+  const preset = override || (mine && { ...mine, label: mine.name, custom: true }) || HUB_PRESETS[id] || HUB_PRESETS[DEFAULT_PRESET];
   const on = new Set(preset.modules);
   return { ...preset, id, has: (moduleId) => on.has(moduleId) };
+}
+
+// ───────────────────────────── user-made presets ─────────────────────────────
+// Saved in preferences.hubPresets as [{ id, name, modules, recentCount, breakdownView }].
+// Their ids start with "my-" so they never clash with the built-in ones.
+
+export const MAX_CUSTOM_PRESETS = 3;
+
+export function customPresets(preferences) {
+  const list = Array.isArray(preferences?.hubPresets) ? preferences.hubPresets : [];
+  return list.filter((item) => item && typeof item.id === 'string' && item.id.startsWith('my-') && Array.isArray(item.modules)).slice(0, MAX_CUSTOM_PRESETS);
+}
+
+/** Built-in presets first, then the student's own, as [id, preset] pairs. */
+export function allPresets(preferences) {
+  return [...Object.entries(HUB_PRESETS), ...customPresets(preferences).map((item) => [item.id, { ...item, label: item.name, blurb: 'Your own preset', custom: true }])];
+}
+
+/** The page decides its tabs from these. Any tab after Overview turns the tab bar on. */
+export const TAB_MODULES = ['tab.questions', 'tab.breakdown', 'tab.papers', 'tab.flashcards'];
+
+/** Tidy a module list from the builder: known ids only, and "tabs" on when any tab is. */
+export function normaliseModules(modules) {
+  const known = new Set(HUB_MODULES.map((item) => item.id));
+  const on = new Set(modules.filter((id) => known.has(id) && id !== 'tabs'));
+  if (TAB_MODULES.some((id) => on.has(id))) on.add('tabs');
+  return HUB_MODULES.map((item) => item.id).filter((id) => on.has(id));
+}
+
+/**
+ * The builder's layout. Each group is a tab (or the top of the page); `tab` is the
+ * module that switches the whole tab on, and `options` are what shows inside it.
+ */
+export const BUILDER_GROUPS = [
+  { id: 'page', title: 'Top of the page', note: 'Shown above every tab.', options: ['wrong-test', 'study-summary-link'] },
+  {
+    id: 'overview', title: 'Overview', note: 'Always the first thing you see. With no other tabs ticked, this is the whole Data Hub on one page.',
+    sections: [
+      { title: 'Numbers at the top', options: ['stat.answered', 'stat.average', 'stat.marks', 'stat.papers', 'stat.streak'] },
+      { title: 'Cards', options: ['overview.focus', 'overview.recent-papers', 'overview.weekly', 'overview.marks', 'overview.by-subject', 'overview.recent', 'overview.flashcards-link'] },
+    ],
+  },
+  { id: 'questions', title: 'Questions', tab: 'tab.questions', note: 'Every question you have answered, with your latest score.', options: ['questions.retry-weak', 'questions.marks-filter', 'questions.tries-col'] },
+  { id: 'breakdown', title: 'Breakdown', tab: 'tab.breakdown', note: 'How you do by topic, by paper type and by spec point.', options: ['breakdown.topics', 'breakdown.papers', 'breakdown.spec', 'breakdown.picker'] },
+  { id: 'papers', title: 'Papers and tests', tab: 'tab.papers', note: 'Every paper and test you have sat, with grades.', options: ['papers.trend', 'papers.type-filter', 'papers.time-col'] },
+  { id: 'flashcards', title: 'Flashcards', tab: 'tab.flashcards', note: 'Your flashcard progress: days studied, how you rate your answers, and each set.', options: [] },
+];
+
+/** Short, plain labels for the builder (HUB_MODULES labels are written for the README). */
+export const BUILDER_LABELS = {
+  'wrong-test': '"Test me on what I got wrong" button',
+  'study-summary-link': '"My study summary" button',
+  'stat.answered': 'Questions answered',
+  'stat.average': 'Average score',
+  'stat.marks': 'Marks earned',
+  'stat.papers': 'Papers and tests sat',
+  'stat.streak': 'Day streak',
+  'overview.focus': 'Your topics (weakest and strongest)',
+  'overview.recent-papers': 'Latest paper and test scores',
+  'overview.weekly': 'Questions answered each week (chart)',
+  'overview.marks': 'Accuracy by question marks',
+  'overview.by-subject': 'By subject table',
+  'overview.recent': 'Recent activity',
+  'overview.flashcards-link': 'Link to your flashcards',
+  'questions.retry-weak': '"Retry below 70%" button',
+  'questions.marks-filter': 'Filter by question marks',
+  'questions.tries-col': 'Tries column',
+  'breakdown.topics': 'By topic',
+  'breakdown.papers': 'By paper type',
+  'breakdown.spec': 'By spec point',
+  'breakdown.picker': 'Let me switch between them, or see all at once',
+  'papers.trend': 'Scores over time (chart)',
+  'papers.type-filter': 'Filter by type',
+  'papers.time-col': 'Time taken column',
+};
+
+/** A preset passed to the preview frame in the URL: "m1,m2|recentCount|breakdownView". */
+export function encodePreview(preset) {
+  return [normaliseModules(preset.modules).join(','), preset.recentCount || 5, preset.breakdownView || ''].join('|');
+}
+export function decodePreview(text) {
+  const [modules = '', recent, view] = String(text || '').split('|');
+  return { label: 'Preview', modules: normaliseModules(modules.split(',').filter(Boolean)), recentCount: Number(recent) || 5, breakdownView: view || undefined };
 }

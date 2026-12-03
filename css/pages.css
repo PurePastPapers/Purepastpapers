@@ -2999,3 +2999,213 @@ input[type='checkbox']:not([role='switch']):disabled {
 .ts-level legend { margin-bottom: 6px; }
 .ts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; }
 .ts-chips .chip:hover { background: var(--surface); border-color: var(--line-strong); }
+
+/* ── Data Hub: your own presets ── */
+.hub-mode {
+  flex-wrap: wrap;
+}
+.seg__opt--mine {
+  font-style: italic;
+}
+.seg__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: 30px;
+  margin-left: -4px;
+  border-radius: 7px;
+  color: var(--ink-2);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.seg__edit:hover {
+  color: var(--ink);
+}
+.hub-mode__new {
+  white-space: nowrap;
+}
+
+/* The builder: choices on the left, a live preview on the right. */
+.builder {
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.builder__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.builder__group {
+  padding: 18px 20px;
+}
+.builder__group.is-off .builder__opts,
+.builder__group.is-off .builder__nothing {
+  opacity: 0.45;
+}
+.builder__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.builder__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.builder__head .card__title {
+  margin: 0 0 2px;
+}
+.builder__head p {
+  margin: 0;
+}
+.builder__sub {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.builder__opts {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.builder__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.builder__count {
+  width: auto;
+  min-height: 30px;
+  padding: 2px 8px;
+  font-size: 13px;
+}
+.builder__opens {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.builder__opens .select {
+  width: auto;
+}
+.builder__nothing {
+  margin: 10px 0 0;
+}
+.builder__tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-2);
+}
+.builder__bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 0;
+  background: linear-gradient(transparent, var(--plane) 30%);
+}
+.builder__delete {
+  margin-right: auto;
+  color: var(--crit-ink);
+}
+.builder__preview-btn,
+.builder__close {
+  display: none;
+}
+.builder__preview {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.builder__preview-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.builder__frame-wrap {
+  height: calc(100vh - 120px);
+  min-height: 420px;
+  overflow: hidden;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--plane);
+  box-shadow: 4px 4px 0 var(--line);
+}
+.builder__frame {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+/* Inside the preview frame: only the page itself, no site header or footer. */
+.hub-preview .topnav,
+.hub-preview .site-foot,
+.hub-preview .crumbs {
+  display: none;
+}
+@media (max-width: 900px) {
+  .builder {
+    grid-template-columns: 1fr;
+  }
+  .builder__preview {
+    display: none;
+  }
+  .builder__preview-btn {
+    display: inline-flex;
+    margin-right: auto;
+  }
+  .builder__delete {
+    margin-right: 0;
+  }
+  .builder.is-previewing .builder__preview {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    padding: 12px;
+    background: var(--plane);
+  }
+  .builder.is-previewing .builder__close {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .builder.is-previewing .builder__preview-head .small {
+    display: none;
+  }
+  .builder.is-previewing .builder__frame-wrap {
+    flex: 1;
+    height: auto;
+  }
+}
+.hub-mode__opt {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+}
+.builder__start {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 620px) {
+  .builder__start {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

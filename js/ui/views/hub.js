@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
-import { HUB_PRESETS, presetId, presetModules } from '../hub-presets.js';
+import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, presetId, presetModules } from '../hub-presets.js?v=hub-builder-1';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
@@ -64,7 +64,10 @@ export async function mount(element, context) {
   const choiceLabel = (bundle, name) => subjectChoiceLabel(bundle.subject, choices, name);
 
   // The preset (Light, Default or Advanced) decides which modules the page shows.
-  const preset = presetModules(presetId(progress.preferences));
+  // ?preview=… is the preset builder's live preview: the page drawn with an unsaved preset.
+  const previewing = Boolean(context.query.preview);
+  document.documentElement.classList.toggle('hub-preview', previewing);
+  const preset = presetModules(presetId(progress.preferences), progress.preferences, previewing ? decodePreview(context.query.preview) : null);
   const { has } = preset;
   const TABS = has('tabs') ? ALL_TABS.filter((item) => !item.module || has(item.module)) : [];
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
@@ -82,6 +85,7 @@ export async function mount(element, context) {
     return links.hub({
       tab: target.tab, subject: target.subject === 'all' ? null : target.subject,
       view: onBreakdown ? target.view : null, type: onBreakdown ? target.type : null, topic: onBreakdown ? target.topic : null, section: onBreakdown ? target.section : null,
+      preview: context.query.preview || null,
     });
   };
 
@@ -804,12 +808,19 @@ export async function mount(element, context) {
   // ───────────────────────────────── page ─────────────────────────────────
 
   // Light / Default / Advanced. Saved with the account, so it follows the student around.
+  // The student's own presets sit after the built-in ones, with a pencil to change them.
   function modeSwitch() {
+    if (previewing) return '';
+    const canAdd = customPresets(progress.preferences).length < MAX_CUSTOM_PRESETS;
     return html`<div class="hub-mode">
       <span class="label" id="hub-mode-label">View</span>
       <div class="seg seg--sm" role="radiogroup" aria-labelledby="hub-mode-label">
-        ${Object.entries(HUB_PRESETS).map(([id, item]) => html`<button type="button" class="seg__opt" role="radio" aria-checked="${id === preset.id}" data-hub-mode="${id}" title="${item.blurb}">${item.label}</button>`)}
+        ${allPresets(progress.preferences).map(([id, item]) => html`<span class="hub-mode__opt"><button type="button" class="seg__opt ${item.custom ? 'seg__opt--mine' : ''}" role="radio" aria-checked="${id === preset.id}" data-hub-mode="${id}" title="${item.blurb}">${item.label}</button>${item.custom && id === preset.id
+          ? html`<a class="seg__edit" href="#/hub/preset?id=${encodeURIComponent(id)}" aria-label="Edit or delete ${item.label}" title="Edit or delete">${icon('pencil', { size: 14 })}</a>` : ''}</span>`)}
       </div>
+      ${canAdd
+        ? html`<a class="btn btn--sm hub-mode__new" href="#/hub/preset">${icon('plus', { size: 14 })} Create a new preset</a>`
+        : html`<span class="small muted" title="You can keep ${MAX_CUSTOM_PRESETS} presets of your own. Delete one to make another.">${MAX_CUSTOM_PRESETS} of ${MAX_CUSTOM_PRESETS} presets made</span>`}
     </div>`;
   }
 
