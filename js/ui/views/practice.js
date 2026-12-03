@@ -1685,7 +1685,7 @@ export async function mount(element, context) {
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
         ${open ? html`${linkedNote(entry)}
           ${goLine(id)}
-          <div class="qgroup__intro">${linkedIntro(entry)}</div>
+          <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
