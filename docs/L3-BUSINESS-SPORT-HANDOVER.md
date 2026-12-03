@@ -67,5 +67,8 @@ and appends old-ID aliases to `js/config/spec-id-migrations.js` by text insertio
 - Mark schemes are the unit's own rows. Sport June 2023 Unit 3 2(c)(i) and (ii) share one
   row and are labelled `parent_part`. Sport June 2024 Unit 1 Q21 prints full-width level rows
   with no ruled table; its scheme runs from the "21*" row to the end of the scheme.
-- No dependency links: no part needs an earlier part's answer.
+- Sport answer prerequisites are linked for January 2021 and January 2022 Unit 1
+  Q20(b), and June 2024 Unit 3 Q1(d)(ii). They keep their question IDs and marks.
+  January 2022 Q20(a) retains the printed energy continuum; June 2023 Unit 1 Q12(b)
+  gets the list printed in Q12(a) as unscored context without requiring its answer.
 - Grades use the site's indicative Level 3 bands (no official boundaries are attached).

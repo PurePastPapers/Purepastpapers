@@ -2259,10 +2259,13 @@
         ],
         "difficulty_basis": "3 marks: explanation, description or calculation in context",
         "tag_confidence": "ok",
-        "context_basis": "printed introductions, passages and case-study material attached as unscored context",
+        "context_basis": "requires the response to the earlier printed part",
         "content_year_basis": "Cambridge Technicals units are not split by school year; recorded as Year 12",
         "extraction_version": "ocr-ctec-layout-v1"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_CTECSPORT_2021_JANUARY_U1_Q20_a"
+      ]
     },
     {
       "question_id": "OCR_CTECSPORT_2021_JANUARY_U1_Q21_W",

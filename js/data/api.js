@@ -1070,6 +1070,9 @@ async function terminalRpc(name, params = {}) {
 
 export const isTeacher = async () => Boolean((teacherPreview || cloudAccountId()) && (await terminalRpc('teacher_status')).is_teacher);
 export const teacherClasses = () => terminalRpc('teacher_classes');
+// Subjects a teacher teaches (Account page). Returns { subjects: [subject_id], applied: their teacher request's free text }.
+export const teacherMySubjects = () => terminalRpc('teacher_my_subjects');
+export const teacherSetSubjects = ids => terminalRpc('teacher_set_subjects', { p_subjects: ids });
 export const teacherCreateClass = (name, subjectId) => terminalRpc('teacher_create_class', { p_name: name, p_subject_id: subjectId });
 export const teacherUpdateClass = (id, fields) => terminalRpc('teacher_update_class', { p_class_id: id, ...fields });
 export const teacherSetAi = (id, enabled) => terminalRpc('teacher_set_ai', { p_class_id: id, p_enabled: enabled });
