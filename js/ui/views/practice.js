@@ -24,7 +24,7 @@ import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-1';
+import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-2';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -2346,6 +2346,7 @@ export async function mount(element, context) {
     value.phase = 'ready';
     value.message = '';
     refreshPracticeAi(key);
+    toast('AI feedback discarded. Nothing was saved.', { type: 'info' });
   });
   on(element, 'change', '[data-ai-practice-source]', (event, input) => {
     const value = practiceAi.get(input.dataset.aiPracticeSource);

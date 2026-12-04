@@ -21,7 +21,7 @@ import { attemptInSubject, loadStudent, startQuestionSet, startSingle } from '..
 import { tintPage } from '../subject-colours.js';
 import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectChoiceLabel, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-1';
+import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-2';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';

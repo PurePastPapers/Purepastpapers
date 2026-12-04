@@ -21,7 +21,7 @@ import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retr
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
-import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-1';
+import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-2';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=marking-ink-2';
@@ -1676,6 +1676,7 @@ export async function mount(element, context) {
     state.message = '';
     refreshAiPanel(id);
     refreshAiBatch();
+    toast('AI feedback discarded. Nothing was saved.', { type: 'info' });
   });
   on(element, 'change', '[data-ai-source]', (event, input) => {
     const state = aiMarking.get(input.dataset.aiSource);

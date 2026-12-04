@@ -286,7 +286,7 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
     await question.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
     await question.getByText(/Suggested mark: 2 out of 2/).waitFor();
-    await question.getByRole('button', { name: 'Mark it myself', exact: true }).click();
+    await question.getByRole('button', { name: 'Discard feedback and mark it myself', exact: true }).click();
     await mark.waitFor();
     assert.equal(await question.getByText(/Suggested mark:/).count(), 0);
     const calls = await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action !== 'catalogue'));

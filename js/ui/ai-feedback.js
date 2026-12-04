@@ -62,8 +62,8 @@ export function aiSuggestionBlock({ suggestion, phase, key, attrs, pending = fal
     ${aiFeedbackPanels(suggestion)}
     <div class="row row--tight ai-marking__choose">
       <button type="button" class="btn btn--primary" ${attrs.accept}="${key}" ${pending ? 'disabled' : ''}>${saveRetry ? 'Retry saving this mark' : `Use ${short}`}</button>
-      <button type="button" class="btn btn--ghost ai-marking__self" ${attrs.dismiss}="${key}" ${pending ? 'disabled' : ''}>Mark it myself</button>
+      <button type="button" class="btn btn--ghost ai-marking__self" ${attrs.dismiss}="${key}" ${pending ? 'disabled' : ''}>Discard feedback and mark it myself</button>
     </div>
-    <p class="small muted">Your mark only changes if you press Use ${short}.</p>
+    <p class="small muted">Nothing is saved yet. Use ${short} keeps this mark and its feedback so you can read it again in your Data Hub. Discarding deletes this feedback for good and leaves your mark unchanged.</p>
   </div>`;
 }
