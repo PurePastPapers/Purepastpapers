@@ -35,6 +35,7 @@ function view(info, courses, schools) {
       crumbs: [{ label: 'Teacher terminal', href: '#/teacher' }, { label: 'Exam boards' }] })}
     ${schools?.length > 1 ? html`<label class="field sb-school"><span class="field__label">School</span>
       <select class="input" data-school>${schools.map((s) => html`<option value="${s.id}" ${s.id === info.school_id ? 'selected' : ''}>${s.name}</option>`)}</select></label>` : ''}
+    ${editable ? html`<p class="small"><a href="#/teacher/school/progress${schools ? `?school=${encodeURIComponent(info.school_id)}` : ""}">See whole-school progress</a></p>` : ''}
     <section class="card ruled stack">
       <p>${editable
         ? 'Tick the exam board your school uses for each course. Pupils at your school only see the boards you tick when they add subjects, and new classes must use one of them. Pupils already studying another board are asked to switch; their progress is kept. Tick more than one only when year groups are on different specs, for example during a change of specification.'

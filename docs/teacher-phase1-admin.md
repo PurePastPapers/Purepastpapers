@@ -37,6 +37,8 @@ insert into ppp_teacher_private.schools (id, name, domain) values ('<school-id>'
 
 Only site owners make someone SLT (senior leadership), through `public.owner_set_staff_role(user_id, 'slt')`, and `'teacher'` changes them back. Removing a teacher's staff row also removes their SLT role.
 
+SLT choose their school's exam boards (`#/teacher/school`) and see whole-school progress (`#/teacher/school/progress`): every pupil linked to the school who has agreed to the 3 December 2026 privacy policy, with homework and practice marks in every subject, grouped by department, by pupil and by spec point. Marks only, never answers. Site owners can open any school from the same page. Pupils who have not yet agreed are counted but not shown; they appear once they next sign in and agree. See `docs/slt-school-progress-rollback.md`.
+
 Since the school isolation migration (`20261203130000_school_isolation.sql`), a teacher only works with classes at their own school, and a pupil belongs to the school of the first class they join. Joining a class at another school is refused. Site owners work across all schools. To move a pupil to another school, take them out of their old school's classes, then change their school:
 
 ```sql

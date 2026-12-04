@@ -1142,6 +1142,10 @@ export const mySchool = () => terminalRpc('my_school');
 export const schoolCourses = (school = null) => terminalRpc('school_courses', school ? { p_school: school } : {});
 export const sltSetCourse = (course, subjectIds, school = null) =>
   terminalRpc('slt_set_course', { p_course: course, p_subject_ids: subjectIds, ...(school ? { p_school: school } : {}) });
+// Whole-school progress (#/teacher/school/progress), SLT and site owners only. Marks only.
+export const sltSchoolSummary = (school = null) => terminalRpc('slt_school_summary', school ? { p_school: school } : {});
+export const sltSchoolSubject = (subjectId, school = null) =>
+  terminalRpc('slt_school_subject', { p_subject: subjectId, ...(school ? { p_school: school } : {}) });
 export const studentClassAverage = id => terminalRpc('student_class_average', { p_homework_id: id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
