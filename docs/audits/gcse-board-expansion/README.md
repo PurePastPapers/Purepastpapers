@@ -120,3 +120,37 @@ Independent source rechecks matched all 31 distinct OCR PDFs to the inventory
 hashes. Chromium opened the board from the GCSE subject chooser, verified the
 official links on all 12 paper pages, including the correction, and confirmed
 both scored Practice routes show the pending question-bank state.
+
+### AQA Business, PE and Food official paper catalogue candidate
+
+The [independently reviewed source handoff](https://github.com/PurePastPapers/Purepastpapers/pull/221)
+covers 35 additional paper routes for AQA Business (8132), Physical Education
+(8582) and Food Preparation & Nutrition (8585). There are 28 administered papers
+from November 2020–2021 and June 2022–2025 and seven specimens. Each paper page
+links the official question paper and scheme, with its publisher report if
+available. The source records preserve publisher notices and keep unpaired
+documents separate. The Business specimens carry publisher source-removal
+notices. Food June 2019 has no verified question paper in the handoff.
+
+[Official URL inventory](aqa-applied-source-inventory.json) ·
+[Paper and hold manifest](aqa-applied-resource-coverage.json).
+The candidate adds zero scored units. It uses metadata and official links,
+without bundling PDFs, extracts or question images. Scored import still
+requires written scope under the
+[AQA copyright and AI policy](https://www.aqa.org.uk/about-us/who-we-are/our-standards/copyright-and-intellectual-property-policy).
+
+The standard website deploy does not populate the school course map. Keep this
+candidate unmerged until the established course-map release process has confirmed
+these three new IDs. No school selections or Teacher Terminal files are part of
+this candidate.
+
+Local Chromium replay opened all 35 resource pages, tested both pending
+Practice links for each qualification, and checked catalogue layouts at 320,
+390, 768 and 1440 pixels. OCR History, GCSE Maths, and A-level Maths and Biology
+also passed the replay. The native validator reported zero errors and 197
+existing warnings.
+
+```bash
+PORT=5485 npm start
+PPP_LOCAL_URL=http://127.0.0.1:5485/ node tools/boards/qa/gcse-resource-catalogue.cjs 8132 8582 8585
+```
