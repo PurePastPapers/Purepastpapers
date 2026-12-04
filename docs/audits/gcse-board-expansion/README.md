@@ -1,0 +1,102 @@
+# GCSE board expansion
+
+The November 29 comparison used June 2026 board results. The current registry at
+`e469910bda0e3fbb0e7f19c3adabe9691d21e67d` contains 17 written GCSE subject families and one
+practical Art & Design family. The scope is 18 new written board–subject combinations,
+with two for History, and one practical Art & Design route. The 18 written combinations
+span 20 specification codes after distinguishing Combined Science Trilogy and Synergy
+and Edexcel Geography A and B. Eduqas Religious Studies has two full-course routes
+under one specification. [Official specifications and candidate counts](targets.json).
+
+The June 2026 figures support the November ranking for the assigned boards. Pearson
+English Language had 89,878 candidates across its two specifications versus 103,594
+for Eduqas in the June-only comparison. For Pearson Geography, Geography B had
+27,355 candidates and Geography A had 17,634. AQA Combined Science was 392,855
+Trilogy and 5,230 Synergy candidates. OCR and Pearson History have separate
+assessment structures. OCR J411 remains available alongside the two additions.
+The lower-volume course distinction is also important for Art. The AQA and Pearson
+figures for the matching Art, Craft and Design title were 34,081 and 9,829.
+[AQA June results](https://www.aqa.org.uk/files/O4uKDQoYRUXkVFZ2MUkze1/f87ae703404962ee728b5c4aa4b6704c542298ca.pdf) ·
+[Pearson June results](https://qualifications.pearson.com/content/dam/pdf/Support/Grade-statistics/GCSE/grade-statistics-june-2026-provisional-gcse-9-1-specifications.pdf) ·
+[Eduqas June results](https://www.eduqas.co.uk/media/5mvobewy/gcse-eduqas-provisional-results-june-2026.pdf) ·
+[OCR June results](https://www.ocr.org.uk/Images/760870-gcse-cambridge-nationals-and-entry-level-provisional-results-statistics-june-2026.pdf).
+
+Cambridge Nationals J828 and J829 have legacy GCSE-level screen placement and
+`OCR_GCSE_` IDs in this application. OCR classifies them as Level 1/Level 2
+vocational qualifications. This rollout leaves their stored IDs and routes intact
+and excludes them from the GCSE board expansion. Citizenship Studies, Film Studies
+and Music are outside this rollout.
+[OCR PE and sport qualification list](https://www.ocr.org.uk/qualifications/by-subject/pe-and-sport/).
+
+## Existing coverage
+
+The [runtime coverage snapshot](coverage.json) uses the application's bundle loading,
+question eligibility, card grouping and complete-paper logic. It separates administered
+papers from official samples, including older packs that identify specimens by their
+series or paper ID. Sixteen existing written banks offer administered-paper practice.
+Edexcel Spanish 1SP1 has 52 scored units across six eligible specimen components.
+AQA English Language 8700 has 19 administered papers with eligible units, of which 13
+offer complete practice in the runtime count. AQA Psychology 8182 has four administered
+papers with eligible units, including two complete papers. These are app coverage
+counts and do not establish full historical coverage or source review of each item.
+
+Reproduce from a checkout with the reference revision available.
+
+```bash
+node tools/boards/qa/check-gcse-scope.mjs
+```
+
+## Worker handoff and independent review
+
+Open a draft PR from your own branch and name the exact head commit. Put the
+registration entries under `data/imports/<bank>/` as `catalogue-fragment.json`,
+`pack-index-fragment.json`, and `report-index-fragment.json` where applicable.
+Follow the [existing fragment format](../alevel-board-expansion/README.md#shared-registration-and-release-checks).
+Include any proposed shared UI, asset-ignore, unavailable-report or public-catalogue
+changes as a separate deterministic patch or instructions keyed by exact path and
+record ID. The integration branch applies the shared files after reviewing all
+fragments against current main. Keep report data, packs, spec trees, catalogues,
+and required public assets on the owning branch.
+
+Each handoff needs the official source inventory and rights scope, checksums,
+specific public and held series/components/tiers/options, real paper and part
+comparisons, and student routes and results for Individual Questions, Build a Test
+through saved review, and a full interactive sitting where applicable. List each
+component that has only official resources or specimen practice. Specify any
+file under `assets/` that the browser fetches, why its reuse is permitted and
+its size. Use exact question or part report targets where the board publishes them.
+Record missing or redacted stimuli and unresolved option or tariff issues by ID.
+
+Use the existing loopback preview and inspect what the application loads.
+
+```bash
+python3 tools/boards/preview.py --fragments /path/to/worker/data/imports/bank
+node tools/boards/qa/preview-coverage.mjs http://127.0.0.1:5174
+```
+
+Use the [asset and source audit](../../../tools/boards/qa/audit_packs.py),
+[examiner report coverage](../../../tools/reports/coverage.mjs), and a Chromium walkthrough
+against the branch head. Record QA approval with that commit and exact slice. Integrate
+only the approved registrations. Rerun `node tools/public/build.mjs`, the school course
+mapping check, `npm run validate`, `npm test`, and the Cloudflare asset budget check.
+Review current main for unrelated changes before submitting the integration PR.
+Record CI and Cloudflare check URLs and verify the new runtime data by ordinary and
+cache-busted production requests before calling the batch live. Recheck existing
+GCSE and A-level routes and the existing Reach board restrictions.
+
+## Release notes
+
+- **Ready for independent QA.** Edexcel GCSE Art & Design — Art, Craft and Design
+  (1AD0). The route links to Pearson’s specification, assessment grid, example work,
+  sample practical task, June 2018 and 2024 practical tasks and the June 2024
+  moderators’ report. The course is made up of a 60% Personal Portfolio and 40%
+  Externally Set Assignment, including a 10-hour supervised practical period.
+  Source links stay on Pearson’s site.
+- **Held for import handoff and independent QA.** AQA 8300, 8464, 8465, 8461, 8462,
+  8463 and 8525. Eduqas C700QS and C120QS. AQA 8702, 8145, 8692, 8132, 8261, 8582 and
+  8585. Edexcel 1GB0, 1GA0 and 1HI0. OCR J203. The 8525 changes for first examination
+  in summer 2027 have their own coverage boundary under the same code. The AQA 8692
+  first examined series is June 2026 and requires separately verified public materials.
+- **Release gate.** Keep the database course map aligned before a new option is live.
+  The Art mapping adds only the new specification to the current course. It does not
+  write individual school selections.
