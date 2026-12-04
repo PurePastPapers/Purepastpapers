@@ -1,0 +1,516 @@
+{
+  "baseline": "891daba6251189ed44595f3dbf9860ba7e46b435",
+  "status": "unindexed_independent_review",
+  "pilots": [
+    {
+      "specification": "8300",
+      "subject_id": "AQA_GCSE_MATH_8300",
+      "course_control_subject_id": "EDX_GCSE_MATH_1MA1",
+      "reviewed_local_checkpoint": "76bb0d23e72b87ccb2a7e0cc71d5c000eb6af0c3",
+      "question_units": 10,
+      "available_marks": 12,
+      "cropped_assets": 23,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8300_2025_JUNE_1F",
+          "available_marks": 4,
+          "total_marks": 80
+        },
+        {
+          "paper_id": "AQA_8300_2025_JUNE_1H",
+          "available_marks": 3,
+          "total_marks": 80
+        },
+        {
+          "paper_id": "AQA_8300_2025_NOVEMBER_1F",
+          "available_marks": 3,
+          "total_marks": 80
+        },
+        {
+          "paper_id": "AQA_8300_2025_NOVEMBER_1H",
+          "available_marks": 2,
+          "total_marks": 80
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review",
+      "independent_source_check": "zero_findings",
+      "files": [
+        {
+          "path": "data/aqagcsemaths-assets/AQA_8300_2025_JUNE_1F.json",
+          "sha256": "c84dd8d5d64f506187f04480e607ec3c7b9a3c1ce3ca23d12f1d5430d2f991e1",
+          "bytes": 36876
+        },
+        {
+          "path": "data/aqagcsemaths-assets/AQA_8300_2025_JUNE_1H.json",
+          "sha256": "ee73c65e7b8d4c9953b5401b7b4a0a324d22a0b25ca74751bc24a98b3642a1d1",
+          "bytes": 25063
+        },
+        {
+          "path": "data/aqagcsemaths-assets/AQA_8300_2025_NOVEMBER_1F.json",
+          "sha256": "0805a87a7b8195084ca3cbca7bce3c6e24bb5045d66f859fbc5f56f19097c50d",
+          "bytes": 31187
+        },
+        {
+          "path": "data/aqagcsemaths-assets/AQA_8300_2025_NOVEMBER_1H.json",
+          "sha256": "0e5f52c6e6eb86f5e73e337360f1d1db07d2cf33b56389ad530837389589cfff",
+          "bytes": 25266
+        },
+        {
+          "path": "data/imports/aqagcsemaths/catalogue-fragment.json",
+          "sha256": "27217a53903d444aab1d031570cc4895bb30ae9c3ea5c3f76a103e919d9edc76",
+          "bytes": 542
+        },
+        {
+          "path": "data/imports/aqagcsemaths/coverage.json",
+          "sha256": "7904db9098f3b4ca2820bf4dbe08e88acb9cd952ddb8d2a560c0460f9e1da53e",
+          "bytes": 1121
+        },
+        {
+          "path": "data/imports/aqagcsemaths/file-digests.json",
+          "sha256": "ff19ea5623bb55fa8c3c1b8d624f3dbba90e97c763403186994d26751ffcae46",
+          "bytes": 3875
+        },
+        {
+          "path": "data/imports/aqagcsemaths/pack-index-fragment.json",
+          "sha256": "21087b98ffa630f14cf4aa93f91b0d47e3f96a559d32b67a1aa6982988baec48",
+          "bytes": 423
+        },
+        {
+          "path": "data/imports/aqagcsemaths/report-index-fragment.json",
+          "sha256": "b41d59eada8981bfbdd179025c65f4d33c2d1c4ed386e5c0356a49bababfe6f4",
+          "bytes": 1043
+        },
+        {
+          "path": "data/imports/aqagcsemaths/source-manifest.json",
+          "sha256": "de82592bf681b2733e9c8df76a51d22068b4fb9654de22d37b67188244edaa4d",
+          "bytes": 7908
+        },
+        {
+          "path": "data/imports/aqagcsemaths/tariff-preflight.json",
+          "sha256": "394188bca3e9bf7fd894c513d53976afcdbc5a5ba88e3d776b198c9719665e65",
+          "bytes": 5817
+        },
+        {
+          "path": "data/packs/aqagcsemaths/AQA_8300_2025_JUNE_1F.json",
+          "sha256": "c880991b876a0b27f331b53505590afaaacbd6517700bc7a65c22c4053ed5c9a",
+          "bytes": 13355
+        },
+        {
+          "path": "data/packs/aqagcsemaths/AQA_8300_2025_JUNE_1H.json",
+          "sha256": "6f59fbda1dfafc054db9d8b85e3aaba416825e85e707b37865948ca5b3f66939",
+          "bytes": 4196
+        },
+        {
+          "path": "data/packs/aqagcsemaths/AQA_8300_2025_NOVEMBER_1F.json",
+          "sha256": "883c38f7d62d5b024e6ec48dae4d4c2adf8e0a5ad6362ae1e47c621514bd0cd8",
+          "bytes": 10520
+        },
+        {
+          "path": "data/packs/aqagcsemaths/AQA_8300_2025_NOVEMBER_1H.json",
+          "sha256": "ebe32b071f47103c6bce12c0346b51e2a3545f7dc83b96d8b056221d0c406077",
+          "bytes": 7516
+        },
+        {
+          "path": "data/papers/AQA_GCSE_MATH_8300.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/questions/AQA_GCSE_MATH_8300.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqagcsemaths/AQA_8300_2025_JUNE_1F.json",
+          "sha256": "b5e1715cf0ee92ba74d7528939e2cf9196d423dcb920606faea6ee6ccedcfc57",
+          "bytes": 661
+        },
+        {
+          "path": "data/reports/aqagcsemaths/AQA_8300_2025_JUNE_1H.json",
+          "sha256": "18c6365867dae78b478d76660eee8ef50a0afa7ca6de8fe252deddc0c523f354",
+          "bytes": 660
+        },
+        {
+          "path": "data/reports/aqagcsemaths/AQA_8300_2025_NOVEMBER_1F.json",
+          "sha256": "a5696c6202a681e3cc2a3540905b298bd743288e2ae0fa5647b9222e2b273307",
+          "bytes": 664
+        },
+        {
+          "path": "data/reports/aqagcsemaths/AQA_8300_2025_NOVEMBER_1H.json",
+          "sha256": "a53b48b6f8e7ce7d470d85d81a8886c3477ae299ed48c0699d2ca4e50d9a419a",
+          "bytes": 904
+        },
+        {
+          "path": "data/specs/AQA_GCSE_MATH_8300.json",
+          "sha256": "a7d234bc000dd5ad81a123ba02f56eed80d3470e052cb257c574e9caac56b312",
+          "bytes": 2608
+        },
+        {
+          "path": "docs/AQA-GCSE-MATHS-8300-PILOT.md",
+          "sha256": "e1ef9d2cfe1896ab6df4a41f27aaf32dd2fe0632000d9a66e08e73bf270eafeb",
+          "bytes": 3976
+        },
+        {
+          "path": "tools/aqagcsemaths/pilot.py",
+          "sha256": "a18f6b4fe598d240de8a455fbd62daeb6b5421097cf0835056801d12f1941f6c",
+          "bytes": 15911
+        },
+        {
+          "path": "tools/aqagcsemaths/preflight.py",
+          "sha256": "36ba58d3e088b20eb44984183ac7e500f282d557d9f63ce3cef8011978518e4b",
+          "bytes": 3949
+        },
+        {
+          "path": "tools/aqagcsemaths/smoke.mjs",
+          "sha256": "d156de3ed6b0b73da6058d639838d2f2582962d92490793391b9fd58cb4af3a9",
+          "bytes": 8499
+        }
+      ]
+    },
+    {
+      "specification": "8461",
+      "subject_id": "AQA_GCSE_BIOL_8461",
+      "course_control_subject_id": "EDX_GCSE_BIOL_1BI0",
+      "reviewed_local_checkpoint": "236f2c9746bd67a6e9078339aa0170a414225e2a",
+      "question_units": 8,
+      "available_marks": 12,
+      "cropped_assets": 17,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8461_2025_JUNE_1F",
+          "available_marks": 12,
+          "total_marks": 100
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review",
+      "independent_source_check": "zero_findings",
+      "files": [
+        {
+          "path": "data/aqagcsebio-assets/AQA_8461_2025_JUNE_1F.json",
+          "sha256": "2a0f3ec2ef84ae42540a2ae04144d0d90e485d6c0754c8bbed46527faca507ff",
+          "bytes": 206804
+        },
+        {
+          "path": "data/imports/aqagcsebio/catalogue-fragment.json",
+          "sha256": "09273721a3dc8728139d50ad8fbb7fb4a55379b256da1d81155cdf294390fa13",
+          "bytes": 781
+        },
+        {
+          "path": "data/imports/aqagcsebio/coverage.json",
+          "sha256": "09b4cc4692fd7bad9175fe0b998bc90322d200749e4051f30e024160a2163a92",
+          "bytes": 71929
+        },
+        {
+          "path": "data/imports/aqagcsebio/pack-index-fragment.json",
+          "sha256": "c4b9e2e995b93745ab7c4f681bc2a42ba1dde691bd22122afb86946c2b5cf476",
+          "bytes": 129
+        },
+        {
+          "path": "data/imports/aqagcsebio/report-index-fragment.json",
+          "sha256": "3d7b95de37fdcbe0b76fe6073a28a1b3b84b0b57c2be44ec90c5f2cd5c5a00c3",
+          "bytes": 255
+        },
+        {
+          "path": "data/packs/aqagcsebio/AQA_8461_2025_JUNE_1F.json",
+          "sha256": "68b3f896120bbd91af3ac2092fa2a9d3cf62a23922a9f41164c550be1b9b37cd",
+          "bytes": 28547
+        },
+        {
+          "path": "data/papers/AQA_GCSE_BIOL_8461.json",
+          "sha256": "bd5632c7dd1d5e20b315af4b5269049498794c7d745beb8e31f77369aabc32ce",
+          "bytes": 4100
+        },
+        {
+          "path": "data/questions/AQA_GCSE_BIOL_8461.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqagcsebio/AQA_8461_2025_JUNE_1F.json",
+          "sha256": "807e60c653cfce6cae89070c863f7a14c047f8af7ef89cb4072d8bde32c46c73",
+          "bytes": 12830
+        },
+        {
+          "path": "data/specs/AQA_GCSE_BIOL_8461.json",
+          "sha256": "f6233853caf16dc5c0e8248495f013a5c05e1c9f5deaea905e42f1f6bac8efd9",
+          "bytes": 47258
+        },
+        {
+          "path": "tools/aqagcsebio/README.md",
+          "sha256": "1cf6803b07e6be69f9a68105027c83044205a696d0ff9ab89611278f8d231e24",
+          "bytes": 2819
+        },
+        {
+          "path": "tools/aqagcsebio/browser-pilot.cjs",
+          "sha256": "c7a651118afad7bbfec82908de95cea13bc72837860c498d8014aa3bc84eaf3d",
+          "bytes": 4521
+        },
+        {
+          "path": "tools/aqagcsebio/build.py",
+          "sha256": "b99a26db1f9a93fbcb4db4a711036ef39cabfa68d38a32e4db8b34cd8fbe09e4",
+          "bytes": 20349
+        },
+        {
+          "path": "tools/aqagcsebio/check-pilot.mjs",
+          "sha256": "1bdd4cbc4bc32a20fdcb088f847bbe57722c2811ad5be81e590b5fcb1ab468c6",
+          "bytes": 3782
+        },
+        {
+          "path": "tools/aqagcsebio/pilot.json",
+          "sha256": "8a35f28416c8733585f39a0fe811475ef6f91d145b4ef311e4024b5bddd221ae",
+          "bytes": 10056
+        }
+      ]
+    },
+    {
+      "specification": "8462",
+      "subject_id": "AQA_GCSE_CHEM_8462",
+      "course_control_subject_id": "EDX_GCSE_CHEM_1CH0",
+      "reviewed_local_checkpoint": "e19199b4be4e24b2d706cc3c9e6f34b3f28055cc",
+      "question_units": 24,
+      "available_marks": 37,
+      "cropped_assets": 63,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8462_2025_JUNE_1F",
+          "available_marks": 7,
+          "total_marks": 100
+        },
+        {
+          "paper_id": "AQA_8462_2025_JUNE_1H",
+          "available_marks": 9,
+          "total_marks": 100
+        },
+        {
+          "paper_id": "AQA_8462_2025_JUNE_2F",
+          "available_marks": 10,
+          "total_marks": 100
+        },
+        {
+          "paper_id": "AQA_8462_2025_JUNE_2H",
+          "available_marks": 11,
+          "total_marks": 100
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review",
+      "independent_source_check": "zero_findings",
+      "files": [
+        {
+          "path": "data/aqagcsechem-assets/AQA_8462_2025_JUNE_1F.json",
+          "sha256": "bfab3e0879d4ddedacc58cdcfe38109d861c724a23141daff8ea0f881ed3b34f",
+          "bytes": 131647
+        },
+        {
+          "path": "data/aqagcsechem-assets/AQA_8462_2025_JUNE_1H.json",
+          "sha256": "d05cc536f556e456e8d9ba0b6b81efdf008822767414882bc67ac1e7a4c38826",
+          "bytes": 290012
+        },
+        {
+          "path": "data/aqagcsechem-assets/AQA_8462_2025_JUNE_2F.json",
+          "sha256": "0c5a204b9619affaca1813ac3b6acbb21a1f7337f1a46bdf1d840400ba7e3e8e",
+          "bytes": 277340
+        },
+        {
+          "path": "data/aqagcsechem-assets/AQA_8462_2025_JUNE_2H.json",
+          "sha256": "f39afaf0fb05ac3584bdb2de2fe0bc7ec343e7f8ab6f4bacb89e0e4a9f2cd49e",
+          "bytes": 295439
+        },
+        {
+          "path": "data/imports/aqagcsechem/README.md",
+          "sha256": "544ee8b6d55425149413d3480aaa133e717247d11f1e170af5fd45bc1fc73049",
+          "bytes": 3410
+        },
+        {
+          "path": "data/imports/aqagcsechem/integration-fragments.json",
+          "sha256": "8d54f2241bf72d4a2dc7dd3eac1a2a76e3582c4bd14a1563cc59edf9ae54c6be",
+          "bytes": 2224
+        },
+        {
+          "path": "data/imports/aqagcsechem/local-replay-digests.json",
+          "sha256": "d975cd40d4daf52c3caf0b040e8d3839ca0f08e1dad485cce4c9752bef594423",
+          "bytes": 2733
+        },
+        {
+          "path": "data/imports/aqagcsechem/pilot-coverage.json",
+          "sha256": "d3896a2f5077cef9177a718e4b555f561f0e57b549ceb3801d11af7bccd536d4",
+          "bytes": 8493
+        },
+        {
+          "path": "data/packs/aqagcsechem/AQA_8462_2025_JUNE_1F.json",
+          "sha256": "f3cf4048f37741895fde50190b42fd029df2d1b4cce4e5bb192a4ef2e7def19e",
+          "bytes": 16305
+        },
+        {
+          "path": "data/packs/aqagcsechem/AQA_8462_2025_JUNE_1H.json",
+          "sha256": "efca2e52627a48c2467073d06c131a1e9a508388e9e75001a39208559785238d",
+          "bytes": 27524
+        },
+        {
+          "path": "data/packs/aqagcsechem/AQA_8462_2025_JUNE_2F.json",
+          "sha256": "6dbeedc329fee1964c852701df59db542e75a938d8594356b0bcc3f38ed75daf",
+          "bytes": 27583
+        },
+        {
+          "path": "data/packs/aqagcsechem/AQA_8462_2025_JUNE_2H.json",
+          "sha256": "02b1e2a3dd7d927e8c2f251416a506575e42d2cbec380c8bc55a6c038a8b41d6",
+          "bytes": 24308
+        },
+        {
+          "path": "data/papers/AQA_GCSE_CHEM_8462.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/questions/AQA_GCSE_CHEM_8462.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqagcsechem/AQA_8462_2025_JUNE_1F.json",
+          "sha256": "31af6272d479a808b04e01d455ce33cac70d63a20945a1e43d43352ec5dfc0b8",
+          "bytes": 1404
+        },
+        {
+          "path": "data/reports/aqagcsechem/AQA_8462_2025_JUNE_1H.json",
+          "sha256": "f253963e9de03dd18a834c950ce048adbbd32a809c21c2e0bd9dc6b87e958720",
+          "bytes": 2052
+        },
+        {
+          "path": "data/reports/aqagcsechem/AQA_8462_2025_JUNE_2F.json",
+          "sha256": "a284614a569a4cb89b0079d26b7b4170b465195c501874dbb6b72b4d2453da0d",
+          "bytes": 2224
+        },
+        {
+          "path": "data/reports/aqagcsechem/AQA_8462_2025_JUNE_2H.json",
+          "sha256": "5768705a6e7ac57cd74ff6c8bea8ea4e77e4ecaf914f1d849d12fdfad758b1b7",
+          "bytes": 2009
+        },
+        {
+          "path": "data/specs/AQA_GCSE_CHEM_8462.json",
+          "sha256": "fccde847146274196e68629776f1b7dcb28ec3fd53c594e496f78641fe5f135b",
+          "bytes": 61673
+        },
+        {
+          "path": "tools/aqagcsechem/browser-pilot.mjs",
+          "sha256": "3e61def64011c3236f9abb62f8ada0ea78d2123a796d2dd5448b921adb94adaa",
+          "bytes": 6302
+        },
+        {
+          "path": "tools/aqagcsechem/pilot.py",
+          "sha256": "4be8959dd2993f3791035fba9da694c6eff191e78914a488229c67f181755d9b",
+          "bytes": 19346
+        },
+        {
+          "path": "tools/aqagcsechem/verify-pilot.mjs",
+          "sha256": "b9cf13167d31b5fb80d342c8d947a1ee1871f074c0803ed41baf06c5b9f87faa",
+          "bytes": 3282
+        }
+      ]
+    },
+    {
+      "specification": "8463",
+      "subject_id": "AQA_GCSE_PHYS_8463",
+      "course_control_subject_id": "EDX_GCSE_PHYS_1PH0",
+      "reviewed_local_checkpoint": "2b89f421d71092d670f9a5020190fa2c1246e8e5",
+      "question_units": 4,
+      "available_marks": 9,
+      "cropped_assets": 11,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8463_2025_JUNE_1F",
+          "available_marks": 4,
+          "total_marks": 100
+        },
+        {
+          "paper_id": "AQA_8463_2025_JUNE_1H",
+          "available_marks": 5,
+          "total_marks": 100
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review",
+      "independent_source_check": "zero_findings",
+      "files": [
+        {
+          "path": "data/aqagcsephysics-assets/AQA_8463_2025_JUNE_1F.json",
+          "sha256": "b0e70b60a18d69799e3c1edcefd6e4dfc2f381b3be9faf471a9ece2710a39db6",
+          "bytes": 51146
+        },
+        {
+          "path": "data/aqagcsephysics-assets/AQA_8463_2025_JUNE_1H.json",
+          "sha256": "083db803b4a0299aa14f2e42c45f921255e412d6405a454bd02eef36a16db8ab",
+          "bytes": 119837
+        },
+        {
+          "path": "data/imports/aqagcsephysics/README.md",
+          "sha256": "814eedf4ad752cda30d8d3fade3d1f937d9a04e0ab2558106c3f53427e65b994",
+          "bytes": 3263
+        },
+        {
+          "path": "data/imports/aqagcsephysics/assessment-sources.json",
+          "sha256": "e86edc48c144c2415478de7a1b64fe266d71403111178ef7e2adb92f970c4838",
+          "bytes": 4127
+        },
+        {
+          "path": "data/imports/aqagcsephysics/pack-index-fragment.json",
+          "sha256": "21e9377d6cfd25fe2e7f5a14967721848fa3216b4dd1aaed3221287c635d114c",
+          "bytes": 213
+        },
+        {
+          "path": "data/imports/aqagcsephysics/report-index-fragment.json",
+          "sha256": "c746b18711f7603c13f0b01736f37ae2cd570a3283e64ab1d23f25c56a0822d1",
+          "bytes": 435
+        },
+        {
+          "path": "data/imports/aqagcsephysics/subject.json",
+          "sha256": "bd9699b7c8a51716b336831de988f23f363d579cf3c331b734f9707b364179ce",
+          "bytes": 637
+        },
+        {
+          "path": "data/packs/aqagcsephysics/AQA_8463_2025_JUNE_1F.json",
+          "sha256": "91f87935905af4461c67e29fcd49395ee740e9e711272551f1cfa1caed363864",
+          "bytes": 9315
+        },
+        {
+          "path": "data/packs/aqagcsephysics/AQA_8463_2025_JUNE_1H.json",
+          "sha256": "5a16c11fe599587fa6a936a51a90c206f96e1e51e3fc23464727cbca61c3feda",
+          "bytes": 9635
+        },
+        {
+          "path": "data/papers/AQA_GCSE_PHYS_8463.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/questions/AQA_GCSE_PHYS_8463.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqagcsephysics/AQA_8463_2025_JUNE_1F.json",
+          "sha256": "9e49c73aee36db687c08ada7b54851c6f85129947bd6a84715a8df59e90c8380",
+          "bytes": 886
+        },
+        {
+          "path": "data/reports/aqagcsephysics/AQA_8463_2025_JUNE_1H.json",
+          "sha256": "9cc7dcd16fed4a72b19ae9f9319351da807bc419bccb82e17cc3487d60a70801",
+          "bytes": 886
+        },
+        {
+          "path": "data/specs/AQA_GCSE_PHYS_8463.json",
+          "sha256": "a3bb5f99ffa315ea0f2737580f29e87e72000d892da36c0b739aa2ddaa12763c",
+          "bytes": 2016
+        },
+        {
+          "path": "tools/aqagcsephysics/build_pilot.py",
+          "sha256": "cff48c1ab758f56ff62d2ec425e04f0ec3beed37cb5b280194f08519cae73f83",
+          "bytes": 12612
+        },
+        {
+          "path": "tools/aqagcsephysics/check-pilot.mjs",
+          "sha256": "9a9232693123db5296ad75c02a79ad0b30bb2fa2c2d93085373762f92e170daf",
+          "bytes": 8360
+        }
+      ]
+    }
+  ]
+}

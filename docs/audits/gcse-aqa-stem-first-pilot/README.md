@@ -1,0 +1,29 @@
+# AQA GCSE STEM independent pilot handoff
+
+This draft packages only the bounded source-backed slices that passed both the owning learner replay and the independent source audit. The exact paper and part counts, original local checkpoint IDs and every file SHA-256 are recorded in the [review manifest](../../../data/imports/aqa-stem-first-pilot/manifest.json). The original [source and synthetic work](https://github.com/PurePastPapers/Purepastpapers/pull/219) and [independent QA runner](https://github.com/PurePastPapers/Purepastpapers/pull/220) are the controls.
+
+Candidate native files retain their original paths beneath the per-specification folders under `data/imports/aqa-stem-first-pilot/`. The site's existing packaging excludes this subtree, so the draft is suitable for inspection while the integration team reviews registrations, school mapping and release eligibility.
+
+From the draft checkout, validate the staged files or copy a single qualification to a separate disposable app checkout:
+
+```sh
+node tools/boards/qa/materialize-aqa-stem-pilot.mjs all
+node tools/boards/qa/materialize-aqa-stem-pilot.mjs 8300 /path/to/disposable/app-checkout
+```
+
+The materializer preserves the reviewed bytes, rejects conflicting destination files, and leaves live registries and school choices intact. Each candidate includes its subject-owned reproduction and local learner QA instructions. Use its browser overlay to exercise the exact staged data in an isolated profile. School-lock checks continue to use synthetic access responses.
+
+The candidate paper views explicitly record partial coverage. Scope outside the reviewed parts is held. Examiner report artifacts contain links and page metadata. The marking catalogue and provider configuration remain at baseline. Independent review of the exact evidence and integration approval are required before activating any new learner or AI marking route.
+
+## First qualified slices
+
+| Specification | Paper forms | Scored parts | Available marks |
+| --- | --- | ---: | ---: |
+| 8300 Maths | June 2025 1F and 1H, November 2025 1F and 1H | 10 | 12 |
+| 8461 Biology | June 2025 1F | 8 | 12 |
+| 8462 Chemistry | June 2025 1F, 1H, 2F and 2H | 24 | 37 |
+| 8463 Physics | June 2025 1F and 1H | 4 | 9 |
+
+The independent audit decoded 114 checksum-verified cropped assets and reconstructed the recorded question, scheme and required context regions. A disposable checkout reproduced each file byte-for-byte. The proposed course keys match the four current control courses. The school-course and packaging checks passed on the draft. The synthetic school-lock controls and unchanged current course choices remain the release gate for a later active registration.
+
+Trilogy and Computer Science have local browser evidence and separate pending review work. Trilogy still needs reviewed topic evidence attached to its narrow scored candidate. Computer Science requires the independent renderer and report-scope follow-up. The eight Biology parts in this package would qualify for the current marking catalogue if indexed, so check any later learner-only activation against the separate marking gate.
