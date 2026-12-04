@@ -104,11 +104,11 @@ export async function mount(element, context) {
               <p class="row row--tight small">
                 ${difficultyBadge(question.difficulty)}
                 ${[...new Set(question.primary_spec_points.map((id) => specIndex.topicOf(id)?.title || specIndex.label(id)))].map((topic) => html`<span class="tag">${topic}</span>`)}
-                ${missing.length ? html`<span class="tag tag--locked" title="${missing.map((id) => specIndex.label(id)).join('; ')}">${icon('lock', { size: 13 })} needs ${plural(missing.length, 'topic')} you have not learned yet</span>` : ''}
-                ${marked ? html`<span class="lasttime"><span class="rag-dot" data-rag="${status}"></span>last time ${awarded}/${question.marks}</span>` : ''}
+                ${missing.length && !teacherView ? html`<span class="tag tag--locked" title="${missing.map((id) => specIndex.label(id)).join('; ')}">${icon('lock', { size: 13 })} needs ${plural(missing.length, 'topic')} you have not learned yet</span>` : ''}
+                ${marked && !teacherView ? html`<span class="lasttime"><span class="rag-dot" data-rag="${status}"></span>last time ${awarded}/${question.marks}</span>` : ''}
               </p>
             </div>
-            <span class="row row--tight row--nowrap">${marksPill(question.marks)}<button type="button" class="btn btn--sm" data-open="${question.question_id}">Practise</button></span>
+            <span class="row row--tight row--nowrap">${marksPill(question.marks)}${teacherView ? '' : html`<button type="button" class="btn btn--sm" data-open="${question.question_id}">Practise</button>`}</span>
           </li>`;
         })}
       </ol>
@@ -129,6 +129,8 @@ export async function mount(element, context) {
   // Teacher accounts can set this paper as homework: teachers in place of sitting it,
   // administrators as well as sitting it. Pupils see no change.
   const hwRole = await homeworkRole();
+  // Teachers (not administrators) look a paper over to set it; they don't sit or practise it.
+  const teacherView = hwRole === 'teacher';
   const settable = !paper.is_sample && paper.question_ids?.length
     && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
   const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
@@ -167,14 +169,14 @@ export async function mount(element, context) {
           <i class="tape tape--c" aria-hidden="true"></i>
           <div class="section-title">
             <h2 class="card__title">${paper.resources_only ? 'Assessment resources' : 'Questions'}</h2>
-            ${practiceQuestions.length ? html`<span class="hand">choose a question to practise</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
+            ${practiceQuestions.length ? html`<span class="hand">${teacherView ? 'the questions on this paper' : 'choose a question to practise'}</span><span class="small muted paper-qs__count">${plural(practiceQuestions.length, 'question')} · ${availableMarks != null ? `${availableMarks} of ${paper.total_marks}` : incomplete ? `partial of ${paper.total_marks}` : paper.total_marks} marks</span>` : ''}
           </div>
-          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. Practise the listed questions or log a score from the complete source.`, { type: 'warn' }) : ''}
+          ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. ${teacherView ? 'Only the listed questions are on the site.' : 'Practise the listed questions or log a score from the complete source.'}`, { type: 'warn' }) : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
           ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
           ${hasUnavailableQuestions ? banner('Some questions are unavailable for interactive practice because the original materials could not be included.', { type: 'warn' }) : ''}
           ${practiceQuestions.length
-            ? html`${locked.length
+            ? html`${locked.length && !teacherView
                   ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
                   : ''}
                 <div data-questions>${questionRows()}</div>`
@@ -216,11 +218,11 @@ export async function mount(element, context) {
                     ${bounds.map(([grade, minimum]) => html`<span>${grade}<b>${Math.ceil((minimum / 100) * paper.total_marks)}</b></span>`)}
                   </div>
                   <p class="small muted" style="margin-top:8px">
-                    Out of ${paper.total_marks}. ${officialBounds ? `From ${subject.board}, used for your grade on this paper.` : 'Typical boundaries for the level, not this paper’s official ones.'}
+                    Out of ${paper.total_marks}. ${officialBounds ? `From ${subject.board}, used for ${teacherView ? 'grades' : 'your grade'} on this paper.` : 'Typical boundaries for the level, not this paper’s official ones.'}
                   </p>`
               : ''}
           </section>
-          ${paper.resources_only && !paperHistory(progress.paper_attempts).some(attempt => attempt.paper_id === paper.paper_id) ? '' : html`<div data-attempts>${attemptsCard()}</div>`}
+          ${teacherView || paper.resources_only && !paperHistory(progress.paper_attempts).some(attempt => attempt.paper_id === paper.paper_id) ? '' : html`<div data-attempts>${attemptsCard()}</div>`}
         </aside>
       </div>`,
   );
