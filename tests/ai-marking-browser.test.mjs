@@ -377,7 +377,7 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     await page.getByRole('combobox', { name: 'Filter by exam board', exact: true }).selectOption('AQA');
     const result = page.locator('[data-catalogue] article');
     assert.equal(await result.count(), 1);
-    assert.match(await result.textContent(), /AQA · 7357/);
+    assert.match(await result.textContent(), /AQA\s*7357/);
     await result.getByRole('button', { name: 'Add subject' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     assert.deepEqual((await progress()).enrolled_subjects, [subject]);

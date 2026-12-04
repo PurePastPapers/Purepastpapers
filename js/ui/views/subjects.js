@@ -100,6 +100,8 @@ export async function mount(element, context) {
     const familyCard = ({ name, subject, members }, index) => {
       const added = members.find((member) => enrolledIds.has(member.subject_id));
       const preset = board ? members.find((member) => member.board === board) : null;
+      // Some pupils study one subject on two boards (e.g. Edexcel and AQA Maths).
+      const others = members.filter((member) => !enrolledIds.has(member.subject_id));
       return html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
         <i class="tape tape--c" aria-hidden="true"></i>
         <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
@@ -108,8 +110,9 @@ export async function mount(element, context) {
         <p class="board-chips">${members.map((member) => html`<a class="board-chip${added?.subject_id === member.subject_id ? ' is-added' : ''}" href="${links.subject(member.subject_id)}" title="View ${member.board} ${member.spec_code} topics">${member.board} <span>${member.spec_code}</span></a>`)}</p>
         ${members.some((member) => member.has_written_exam) ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
         <footer class="row row--tight">
-          ${added
-            ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added · ${added.board}</span>`
+          ${added && !(preset && !enrolledIds.has(preset.subject_id))
+            ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added · ${added.board}</span>
+              ${others.length ? html`<button type="button" class="btn btn--sm" data-enrol="${others[0].subject_id}" ${others.length > 1 ? 'data-choose-in-window' : ''}>+ Another board</button>` : ''}`
             : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${(preset || subject).subject_id}" ${preset ? '' : 'data-choose-in-window'}>+ Add subject</button>`}
           <span class="small muted">${added ? 'change board with Edit' : 'choose the board next'}</span>
         </footer>
