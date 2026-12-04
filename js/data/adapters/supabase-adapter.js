@@ -36,6 +36,8 @@ function publicUser(user) {
     display_name: String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student'),
     created_at: user.created_at || new Date().toISOString(),
     is_demo: false,
+    // A presentation preference only. Terminal and owner access are still checked by their RPCs.
+    hide_teacher_terminal: user.app_metadata?.hide_teacher_terminal === true,
     // False only for an account that has never had an email + password identity (a Google-only
     // account). When Supabase omits the identities list, assume a password exists.
     has_password: Array.isArray(user.identities) ? user.identities.some((identity) => identity.provider === 'email') : true,
