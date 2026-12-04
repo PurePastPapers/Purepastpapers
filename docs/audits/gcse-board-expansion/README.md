@@ -125,8 +125,8 @@ both scored Practice routes show the pending question-bank state.
 
 The [independently reviewed source handoff](https://github.com/PurePastPapers/Purepastpapers/pull/221)
 covers 35 additional paper routes for AQA Business (8132), Physical Education
-(8582) and Food Preparation & Nutrition (8585). There are 28 administered papers
-from November 2020–2021 and June 2022–2025 and seven specimens. Each paper page
+(8582) and Food Preparation & Nutrition (8585). There are 30 administered papers
+from November 2020–2021 and June 2022–2025 and five specimens. Each paper page
 links the official question paper and scheme, with its publisher report if
 available. The source records preserve publisher notices and keep unpaired
 documents separate. The Business specimens carry publisher source-removal
