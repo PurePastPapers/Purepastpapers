@@ -121,7 +121,7 @@ export function subjectDialog({ mode, boards = null, loadBoard = null, ...first 
             <p class="step__hint">${required
               ? 'Choose Foundation or Higher. It sets the specification points, questions, tests and past papers you see. You can change it later.'
               : 'Practice and past papers start with this tier’s questions. Questions printed on both tiers appear in both.'}</p>
-            <div class="tier-picks" role="radiogroup" aria-label="Tier" ${required ? 'aria-required="true"' : ''}>
+            <div class="tier-picks" role="radiogroup" aria-label="Tier" aria-required="${required ? 'true' : 'false'}">
               ${tiers.map((tier) => tierCard(tier, tier, TIER_INFO[tier]?.grades || '', tierCodes(tier) || (TIER_INFO[tier] ? `Papers ${[1, 2, 3].map((n) => `${n}${TIER_INFO[tier].papers}`).join(', ')}` : '')))}
               ${required ? '' : tierCard('', 'Not decided yet', 'Both tiers', 'You can choose later')}
             </div>
