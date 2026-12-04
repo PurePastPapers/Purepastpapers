@@ -106,7 +106,7 @@ export async function mount(element, context) {
                   : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : !availability.has(subject.subject_id) ? 'Checking questions…' : availability.get(subject.subject_id).state === 'error' ? 'Could not load questions · View subject' : availability.get(subject.subject_id).state === 'scope-empty' ? 'Check your selection' : 'Questions coming soon'}</a>`
                 : enrolledIds.has(subject.subject_id) ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added</span>`
                 : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add subject</button>`}
-              ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">View topics</a>`}
+              ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : 'View topics'}</a>`}
             </footer>
           </article>`,
       )}
