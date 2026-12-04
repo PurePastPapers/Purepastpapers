@@ -71,7 +71,7 @@ const ROUTES = [
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
-  { path: '/complete', load: () => import('./ui/views/complete.js?v=complete-2'), auth: true },
+  { path: '/complete', load: () => import('./ui/views/complete.js?v=complete-3'), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
