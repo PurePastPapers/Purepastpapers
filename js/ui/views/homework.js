@@ -5,6 +5,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import { fmtClock, fmtMinutes, plural } from '../../core/utils.js';
 import { withExtraTime } from '../../engine/extra-time.js';
 import * as api from '../../data/api.js';
+import { savedAiFeedback } from '../ai-feedback.js?v=ai-feedback-saved-1';
 import * as accountDrafts from '../../data/account-drafts.js';
 import { getBundle, getSubjects } from '../../data/content-repository.js';
 import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
@@ -300,7 +301,7 @@ export async function mountHomeworkSession(element, context) {
       ${answer ? html`<p class="small muted">Answer saved and locked.</p>` : ''}
       ${showsScheme(id) ? html`<h3>Mark scheme</h3>${markSchemeBody(q, { wholeQuestion: false })}` : ''}
       ${answer && marking === 'self' && showsScheme(id) ? html`<label class="field"><span class="field__label">Your mark out of ${part.maxMarks}</span><input class="input" type="number" min="0" max="${part.maxMarks}" step="1" data-mark="${id}" value="${answer.mark ?? draft.mark ?? ''}" ${state.submitted_at ? 'disabled' : ''}></label>` : ''}
-      ${review ? html`<div class="hw-instr"><span class="field__label">Your teacher</span><p><b>${review.mark} / ${part.maxMarks}</b>${review.feedback ? html`. ${review.feedback}` : ''}</p></div>`
+      ${review ? html`<div class="hw-instr"><span class="field__label">Your teacher</span><p><b>${review.mark} / ${part.maxMarks}</b>${review.feedback ? html`. ${review.feedback}` : ''}</p>${savedAiFeedback(review.ai_feedback, { open: true, label: 'AI feedback, checked by your teacher', showMark: false })}</div>`
         : state.submitted_at && marking !== 'self' ? html`<p class="small muted">Waiting for your teacher to mark this.</p>` : ''}
       ${!answer && !state.submitted_at && scheme === 'each' ? html`<div class="row row--tight"><button type="button" class="btn btn--sm" data-reveal="${id}">Save answer and open mark scheme</button></div>` : ''}
     </article>`;

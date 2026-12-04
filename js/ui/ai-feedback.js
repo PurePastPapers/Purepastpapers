@@ -26,11 +26,29 @@ export function aiFeedbackPanels(suggestion) {
  * The suggestion block for one answer.
  * attrs: { accept, dismiss } data-attribute names, key: their value.
  */
-export function aiSuggestionBlock({ suggestion, phase, key, attrs, pending = false, saveRetry = false }) {
+const dayText = iso => {
+  const date = iso ? new Date(iso) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+};
+
+/**
+ * Saved AI feedback for one attempt (attempt.ai_feedback), folded away under one line.
+ * Used wherever an earlier attempt is shown again: Data Hub attempts, the "done before" list, homework.
+ */
+export function savedAiFeedback(feedback, { open = false, label = 'AI feedback', showMark = true } = {}) {
+  if (!feedback || !(feedback.earned?.length || feedback.missing?.length)) return '';
+  const suggestion = { earned: feedback.earned, missing: feedback.missing };
+  const day = dayText(feedback.at);
+  return html`<details class="ai-saved" ${open ? 'open' : ''}><summary class="small"><span class="ai-saved__icon" aria-hidden="true">✦</span> ${label}${showMark && feedback.marks != null ? ` · suggested ${feedback.marks}/${feedback.max_marks ?? feedback.maxMarks}` : ''}${day ? html` <span class="muted">· ${day}</span>` : ''}</summary>
+    <div class="ai-saved__body">${aiFeedbackPanels(suggestion)}</div></details>`;
+}
+
+export function aiSuggestionBlock({ suggestion, phase, key, attrs, pending = false, saveRetry = false, restored = false }) {
   const short = `${suggestion.marks}/${suggestion.maxMarks}`;
   if (phase === 'accepted') {
+    const day = restored ? dayText(suggestion.at) : '';
     return html`<div class="ai-marking__result" data-ai-result tabindex="-1">
-      <p class="ai-marking__mark" role="status"><span class="ai-marking__saved">✓ Saved</span> ${markText(suggestion)}<span class="ai-marking__band">${bandText(suggestion.band)} · AI suggested</span></p>
+      <p class="ai-marking__mark" role="status"><span class="ai-marking__saved">✓ Saved</span> ${markText(suggestion)}<span class="ai-marking__band">${bandText(suggestion.band)} · AI suggested${day ? ` · ${day}` : ''}</span></p>
       ${suggestion.earned?.length || suggestion.missing?.length ? html`<details class="ai-marking__again"><summary class="small">Read the feedback</summary>${aiFeedbackPanels(suggestion)}</details>` : ''}
     </div>`;
   }

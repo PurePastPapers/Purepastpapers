@@ -850,15 +850,19 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self' } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self', aiFeedback = null } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
+  const feedback = markedBy === 'ai-suggested' ? cleanAiFeedback(aiFeedback, marks, question.marks) : null;
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
   const provenance = markedBy === 'ai-suggested' ? markedBy : 'self';
   if (target) {
     if (target.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
     if (hasInk !== undefined) target.has_ink = hasInk;
+    // Feedback describes the answer it was written for: a changed answer drops it unless new feedback comes with it.
+    if (hasText(answer) && target.answer !== answer && !feedback) delete target.ai_feedback;
     if (hasText(answer)) target.answer = answer;
+    if (feedback) target.ai_feedback = feedback;
     if (target.marks_awarded !== marks) {
       target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks, marked_by: target.marked_by || 'self' }];
       target.marks_awarded = marks;
@@ -874,12 +878,32 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
     difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (hasText(answer)) attempt.answer = answer;
+  if (feedback) attempt.ai_feedback = feedback;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;
   absorbWaiting(doc, attempt);
   doc.question_attempts.push(attempt);
   await persist();
   return attempt;
+}
+
+/**
+ * The AI marking feedback kept on an attempt: the suggested mark, its band and the
+ * "Good" / "Next time" points, so it can be read again later and on other devices.
+ */
+export function cleanAiFeedback(suggestion, marks, maxMarks) {
+  if (!suggestion || typeof suggestion !== 'object') return null;
+  const list = (items) => (Array.isArray(items) ? items : []).map((item) => String(item ?? '').trim()).filter(Boolean).slice(0, 20).map((item) => item.slice(0, 600));
+  const band = suggestion.band && typeof suggestion.band === 'object' && suggestion.band.label
+    ? { label: String(suggestion.band.label).slice(0, 80), min: Number(suggestion.band.min), max: Number(suggestion.band.max) } : null;
+  return {
+    marks: Number.isInteger(suggestion.marks) ? suggestion.marks : marks,
+    max_marks: maxMarks,
+    ...(band ? { band } : {}),
+    earned: list(suggestion.earned),
+    missing: list(suggestion.missing),
+    at: new Date().toISOString(),
+  };
 }
 
 /** Change the mark on any marked go (by attempt_id), or on the latest go at a question. */
@@ -1241,8 +1265,9 @@ export const studentRevealPersonalisedAnswer = params => terminalRpc('student_re
 export const studentSubmitPersonalisedHomework = params => terminalRpc('student_submit_personalised_homework', params);
 
 export const teacherReviewHomework = (id, student) => terminalRpc('teacher_review_homework', { p_homework_id: id, p_student_id: student });
-export const teacherSaveHomeworkReview = (id, student, question, mark, feedback) => terminalRpc('teacher_save_homework_review', {
+export const teacherSaveHomeworkReview = (id, student, question, mark, feedback, aiFeedback = null) => terminalRpc('teacher_save_homework_review', {
   p_homework_id: id, p_student_id: student, p_question_id: question, p_mark: mark, p_feedback: feedback,
+  ...(aiFeedback ? { p_ai_feedback: aiFeedback } : {}),
 });
 export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
 export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);

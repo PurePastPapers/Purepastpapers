@@ -2,6 +2,7 @@
 // Red / Amber / Green ratings, and paper and test history with grade trends.
 // One filter row (subject) scopes every number, chart and table on the page.
 
+import { savedAiFeedback } from '../ai-feedback.js?v=ai-feedback-saved-1';
 import { DIFFICULTIES, GRADE_SCHEMES, LIMITS, PAPER_TYPES, RAG, RAG_LABELS } from '../../config/app.config.js';
 import { isEnabled } from '../../config/phases.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
@@ -987,6 +988,7 @@ export async function mount(element, context) {
             </div>
             ${attempt.answer ? html`<p class="attempt-answer small">${attempt.answer}</p>` : !attempt.has_ink ? html`<p class="attempt-answer small muted">No typed answer (done on paper)</p>` : ''}
             ${attempt.has_ink ? inkPreview(attempt.attempt_id, attempt.question_id) : ''}
+            ${attempt.marked_by === 'ai-suggested' ? savedAiFeedback(attempt.ai_feedback) : ''}
           </li>`)}
         </ol>`,
       onOpen: (dialog) => {

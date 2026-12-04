@@ -24,7 +24,7 @@ import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-privacy-1';
+import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-feedback-saved-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
@@ -864,11 +864,17 @@ export async function mount(element, context) {
     const attempt = partAttempt(cardId, partId);
     return state.drafts[partStateKey(cardId, partId)]?.mark ?? (attempt && !attempt.waiting ? String(attempt.marks_awarded) : '');
   };
+  const savedAiFeedback = (attempt) => (attempt && !attempt.waiting && attempt.marked_by === 'ai-suggested' && attempt.ai_feedback
+    ? { marks: attempt.ai_feedback.marks, maxMarks: attempt.ai_feedback.max_marks, band: attempt.ai_feedback.band, earned: attempt.ai_feedback.earned, missing: attempt.ai_feedback.missing, at: attempt.ai_feedback.at }
+    : null);
   const practiceAiState = (key, question, cardId, partId) => {
     let value = practiceAi.get(key);
     if (!value) {
       const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
       value = { questionId: question.question_id, cardId, partId, source: typed && handwritten ? '' : handwritten ? 'ink' : typed ? 'typed' : '', capability: 'checking', phase: 'ready', token: 0 };
+      // An attempt marked with AI earlier shows its saved feedback again.
+      const saved = savedAiFeedback(partAttempt(cardId, partId));
+      if (saved) Object.assign(value, { phase: 'accepted', suggestion: saved, restored: true });
       practiceAi.set(key, value);
     }
     return value;
@@ -877,6 +883,12 @@ export async function mount(element, context) {
     if (!aiEligiblePractice(question)) return '';
     const key = practiceAiKey(cardId, partId);
     const value = practiceAiState(key, question, cardId, partId);
+    // Follow the attempt being looked at: its saved feedback, or none for a new attempt.
+    if ((value.restored && value.phase === 'accepted') || (value.phase === 'ready' && !value.pending)) {
+      const saved = savedAiFeedback(partAttempt(cardId, partId));
+      if (saved) Object.assign(value, { phase: 'accepted', suggestion: saved, restored: true });
+      else if (value.restored) Object.assign(value, { phase: 'ready', suggestion: null, restored: false });
+    }
     if (practiceCatalogue?.failed) {
       return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
         ${aiMarkingHeading()}${aiMarkingLookupError()}
@@ -894,16 +906,16 @@ export async function mount(element, context) {
           : ['accepted', 'result'].includes(value.phase) ? ''
               : value.capability === 'checking' ? 'Checking availability…' : '';
     const labelText = busy ? 'Marking…' : value.phase === 'error' ? 'Retry AI marking'
-      : value.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
-    const showButton = value.phase !== 'confirm-image' && (!['result', 'accepted'].includes(value.phase) || !value.suggestion);
+      : value.capability === 'checking' ? 'Checking availability…' : value.restored && value.phase === 'accepted' ? 'Mark again with AI' : 'Mark with AI';
+    const showButton = value.phase !== 'confirm-image' && (!['result', 'accepted'].includes(value.phase) || !value.suggestion || (value.restored && value.phase === 'accepted'));
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
       ${value.capability === 'available' && (showButton || value.phase === 'confirm-image') ? aiMarkingIntro(practiceCatalogue.result.privacyUrl) : ''}
-      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn ${value.restored && value.phase === 'accepted' ? '' : 'btn--primary'}" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result'].includes(value.phase) || (value.phase === 'accepted' && !value.restored) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
       ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
       ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Mark handwriting</button></div>` : ''}
-      ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry }) : ''}
+      ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry, restored: value.restored }) : ''}
     </section>`;
   }
 
@@ -935,6 +947,8 @@ export async function mount(element, context) {
   function invalidatePracticeAi(partId, message = '') {
     for (const [key, value] of practiceAi) {
       if (value.partId !== partId) continue;
+      // Saved feedback stays with its attempt; it changes only when the attempt is marked again.
+      if (value.restored && value.phase === 'accepted') continue;
       const wasMarking = value.pending || value.suggestion || value.snapshot;
       value.token++;
       value.pending = false;
@@ -991,7 +1005,7 @@ export async function mount(element, context) {
   async function startPracticeAi(key) {
     const value = practiceAi.get(key);
     const question = value && bundle.questionsById.get(value.questionId);
-    if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image', 'result', 'accepted'].includes(value.phase)) return;
+    if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image', 'result'].includes(value.phase) || (value.phase === 'accepted' && !value.restored)) return;
     const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId);
     if (typed && handwritten && !value.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
     const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
@@ -1002,6 +1016,8 @@ export async function mount(element, context) {
     value.accountId = accountId;
     value.source = source;
     value.phase = 'requesting';
+    value.restored = false;
+    value.suggestion = null;
     delete value.message;
     refreshPracticeAi(key);
     try {
@@ -1119,6 +1135,7 @@ export async function mount(element, context) {
         groupAttemptId,
         ...(capture.source === 'ink' ? { hasInk: true } : {}),
         markedBy: 'ai-suggested',
+        aiFeedback: value.suggestion,
       });
       if (api.cloudAccountId() !== capture.accountId) throw new Error('Your account changed. Refresh the question before continuing.');
       state.goes[value.cardId] = groupAttemptId || saved.attempt_id || attemptId;
@@ -2517,7 +2534,8 @@ export async function mount(element, context) {
             ${options.map((option, index) => html`<label class="golist__item">
               <input type="radio" name="go" value="${option.key}" ${index === 0 ? 'checked' : ''} />
               <span class="golist__body"><span class="golist__head"><b>${whenLabel(option.when)}</b> ${goScore(option)}</span>
-              <span class="golist__answer small muted">${answerText(option)}</span></span>
+              <span class="golist__answer small muted">${answerText(option)}</span>
+              ${[...option.parts.values()].some((attempt) => attempt.ai_feedback && attempt.marked_by === 'ai-suggested') ? html`<span class="golist__ai small">✦ AI feedback saved with this attempt</span>` : ''}</span>
             </label>`)}
           </div>`,
         actions: [

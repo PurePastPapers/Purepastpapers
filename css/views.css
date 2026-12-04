@@ -1317,6 +1317,10 @@
 .ai-fb__title { margin: 0 0 2px; font-family: var(--font-hand); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
 .ai-fb ul { margin: 0; padding-inline-start: 1.25rem; list-style: disc; display: grid; gap: 2px; line-height: 1.5; }
 .ai-marking__again summary { cursor: pointer; }
+.ai-saved { margin-top: 6px; }
+.ai-saved summary { cursor: pointer; width: fit-content; }
+.ai-saved__icon { color: var(--accent, currentColor); }
+.ai-saved[open] .ai-saved__body { display: grid; gap: 8px; margin-top: 8px; }
 .ai-marking__again[open] { display: grid; gap: 10px; }
 .ai-marking__choose { align-items: center; gap: 12px; }
 .ai-marking__self { text-decoration: underline; text-underline-offset: 3px; }
@@ -1548,3 +1552,14 @@
 .sp-dept .sp-table th:nth-child(3) { width: 30%; }
 .sp-dept .sp-table th:nth-child(4), .sp-dept .sp-table th:nth-child(5) { width: 12%; }
 @media (max-width: 700px) { .sp-dept .sp-table { table-layout: auto; } }
+.golist__ai { display: block; margin-top: 2px; color: var(--ink-2, var(--muted)); }
+/* AI marked, you check: suggestions on the teacher's homework marking screens. */
+.hw-ai-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.hw-ai-bar__title { margin: 0; font-family: var(--font-display); font-size: 1.15rem; }
+.hw-ai-bar p.small { margin: 2px 0 0; }
+.hw-ai__spark { color: var(--accent, currentColor); }
+.hw-ai { display: grid; gap: 8px; padding: 12px 14px; border: 1.5px dashed var(--line, #d8d2c6); border-radius: var(--radius-sm); }
+.hw-ai--pending { color: var(--ink-2, var(--muted)); font-size: 0.9375rem; }
+.hw-ai__mark { margin: 0; font-size: 1.05rem; }
+.hw-ai__share { display: flex; align-items: center; gap: 8px; }
+.hw-ai__note { margin: 0; }
