@@ -129,7 +129,7 @@ export async function mount(element, context) {
           </section>
         </div>
         <div class="account-col">
-          <section class="card ruled tilt-1" data-teacher-subjects hidden></section>
+          ${user.hide_teacher_terminal ? '' : html`<section class="card ruled tilt-1" data-teacher-subjects hidden></section>`}
           <section class="card ruled tilt-2">
             <i class="tape tape--c" aria-hidden="true"></i>
             <h2 class="card__title">Your data</h2>
@@ -190,7 +190,7 @@ export async function mount(element, context) {
 
   // Teachers only: filled in after the page shows, so pupils never wait on the staff check.
   const teacherCard = $('[data-teacher-subjects]', element);
-  mountTeacherSubjects(teacherCard).then(() => { teacherCard.hidden = !teacherCard.childElementCount; }).catch(() => {});
+  if (teacherCard) mountTeacherSubjects(teacherCard).then(() => { teacherCard.hidden = !teacherCard.childElementCount; }).catch(() => {});
 
   const showError = (selector, message) => {
     const line = $(selector, element);
