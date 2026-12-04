@@ -5,19 +5,23 @@ import { validateBundle } from '../../js/data/schema.js';
 import { createSpecIndex } from '../../js/engine/spec-index.js';
 import { linkGroups } from '../../js/engine/linked-parts.js';
 import { aiMarkingEvidenceGap } from '../../js/data/ai-marking-evidence.js';
-import { resolvePackQuestion } from '../../supabase/functions/ai-marking/official.ts';
+import { loadOfficialImages, resolvePackQuestion } from '../../supabase/functions/ai-marking/official.ts';
 
 const read = file => JSON.parse(readFileSync(new URL('../../data/'+file,import.meta.url)));
 const source = 'imports/aqa-applied-scored/';
 const { subjects,packs,reports } = read(source+'registry-fragment.json');
 const inventory = read(source+'sources.json');
+const coverage = read(source+'coverage.json');
 const index = createSpecIndex();
 let units = 0, marks = 0, imageCount = 0;
 const evidenceChecks = [];
+const evidenceBySpec = {};
 const exemplar = new Set(['AQA_8132_2025_JUNE_01_Q01_8','AQA_8582_2025_JUNE_01_Q07','AQA_8585_2025_JUNE_W_Q01_2']);
 
 for (const subject of subjects) {
   const sid = subject.subject_id;
+  const evidence = { bundleVerified: 0, additionalResourceHold: 0, linked: 0 };
+  evidenceBySpec[subject.spec_code] = evidence;
   index.add(read('specs/'+sid+'.json'));
   const papers = read('papers/'+sid+'.json');
   const all = new Map();
@@ -27,13 +31,30 @@ for (const subject of subjects) {
     const pid = paper.paper_id;
     const row = inventory[subject.spec_code].papers.find(p => p.paper_id===pid);
     const [slug,file] = entry.file.split('/');
-    const assets = read(slug+'-assets/'+file).assets;
+    const assetFile = slug+'-assets/'+file;
+    const assets = read(assetFile).assets;
+    const localFetch = async url => {
+      assert.equal(url,'https://purepastpapers.com/data/'+assetFile);
+      return new Response(readFileSync(new URL('../../data/'+assetFile,import.meta.url)));
+    };
+    const simulatedReview = pack.questions.map(q=>({...q,provenance:{...q.provenance,review_status:'model_reviewed'}}));
+    const simulatedById = new Map(simulatedReview.map(q=>[q.question_id,q]));
     assert.equal(paper.question_source_sha256,row.documents.question_paper.sha256);
     assert.equal(paper.scheme_source_sha256,row.documents.mark_scheme.sha256);
     assert.equal(paper.full_paper_pdf_url,row.documents.question_paper.url);
     assert.equal(paper.full_mark_scheme_pdf_url,row.documents.mark_scheme.url);
     assert.deepEqual(paper.question_ids,pack.questions.map(q=>q.question_id));
-    assert.equal(paper.total_marks,pack.questions.reduce((sum,q) => sum+q.marks,0));
+    const ledger = coverage[subject.spec_code].rows.find(p => p.paper_id===pid);
+    const activeMarks = pack.questions.reduce((sum,q) => sum+q.marks,0);
+    const heldMarks = ledger.excluded_questions.reduce((sum,q) => sum+q.marks,0);
+    assert.equal(ledger.marks,activeMarks);
+    assert.equal(ledger.units,pack.questions.length);
+    assert.equal(paper.total_marks,activeMarks+heldMarks);
+    if (heldMarks) {
+      assert.equal(paper.coverage_status,'partial');
+      assert.equal(paper.available_marks,activeMarks);
+      assert(ledger.excluded_questions.every(held=>!pack.questions.some(q=>q.scheme_question_number===held.label)));
+    }
     for (const a of Object.values(assets)) {
       const raw = Buffer.from(a.base64,'base64');
       assert.equal(raw.subarray(8,12).toString(),'WEBP');
@@ -50,14 +71,41 @@ for (const subject of subjects) {
         assert(assets[path.split('/').at(-1)],path);
       }
       assert.equal(aiMarkingEvidenceGap(q),'source review, provenance or tariff incomplete');
-      if (exemplar.has(q.question_id)) {
-        const testQuestion = {...q,provenance:{...q.provenance,review_status:'model_reviewed'}};
-        const resolved = resolvePackQuestion(testQuestion,[testQuestion],slug,subject.category_group==='humanities');
+      const inspected = simulatedById.get(q.question_id);
+      const gap = aiMarkingEvidenceGap(inspected);
+      const resolved = resolvePackQuestion(inspected,simulatedReview,slug,subject.category_group==='humanities');
+      if (gap) {
+        assert.equal(gap,'additional source or scheme resource needed');
+        assert.equal(subject.spec_code,'8132');
+        assert(q.context.official_resources.some(resource=>resource.kind==='source_booklet'));
+        assert.equal(resolved,null);
+        evidence.additionalResourceHold++;
+      } else {
         assert(resolved,q.question_id);
         assert.equal(resolved.maxMarks,q.marks);
-        assert.equal(resolved.references.length,2);
-        assert(resolved.references.every(ref=>assets[ref.name]),q.question_id);
-        evidenceChecks.push(q.question_id);
+        const names = resolved.references.map(ref=>ref.name);
+        assert.equal(new Set(names).size,names.length);
+        assert.equal(names.at(-2),q.content.question_image_url.split('/').at(-1));
+        assert.equal(names.at(-1),q.content.mark_scheme_image_url.split('/').at(-1));
+        if (q.context.stem_image_url) assert(names.slice(0,-2).includes(q.context.stem_image_url.split('/').at(-1)));
+        if (q.depends_on_question_ids.length) {
+          for (const id of q.depends_on_question_ids) {
+            assert(names.slice(0,-2).includes(simulatedById.get(id).content.question_image_url.split('/').at(-1)));
+          }
+          evidence.linked++;
+        }
+        // Pin the inspected bytes locally and exercise the server's digest and size checks.
+        for (const ref of resolved.references) {
+          assert(assets[ref.name],q.question_id);
+          ref.sha256 = assets[ref.name].sha256;
+        }
+        const images = await loadOfficialImages(resolved,localFetch);
+        assert.equal(images?.length,names.length,q.question_id);
+        evidence.bundleVerified++;
+        if (exemplar.has(q.question_id)) {
+          assert.equal(names.length,2);
+          evidenceChecks.push(q.question_id);
+        }
       }
       all.set(q.question_id,q);
       seen.add(q.question_id);
@@ -77,4 +125,5 @@ for (const subject of subjects) {
   }
 }
 assert.deepEqual(new Set(evidenceChecks),exemplar);
-console.log(`${packs.length} candidate papers, ${units} scored parts, ${marks} marks, ${imageCount} source assets. Three exact AI evidence fixtures resolved offline. Live AI remains held for source review.`);
+console.log(`${packs.length} candidate papers, ${units} scored parts, ${marks} marks, ${imageCount} source assets. All records stayed outside live AI eligibility.`);
+console.log('Offline resolver after simulated review '+JSON.stringify(evidenceBySpec));

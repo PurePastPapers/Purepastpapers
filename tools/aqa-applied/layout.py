@@ -158,7 +158,7 @@ def scheme_labels(rows, code, expected, page):
         return
     for row in rows:
         is_key = code == '8132' and row.text in {f'1.{i}' for i in range(1,7)}
-        if not (38 < row.box.x0 < 105 and ('bold' in row.font.lower() or is_key)):
+        if not (38 < row.box.x0 < (190 if is_key else 105) and ('bold' in row.font.lower() or is_key)):
             continue
         if not re.fullmatch(r'\d{1,2}(?:\.\d{1,2})?', row.text):
             continue
@@ -226,7 +226,7 @@ def extract_schemes(path, document, code, units):
                 if found is None:
                     found = next((int(printed[1]) for r in body if (printed := SCHEME_MARK.fullmatch(r.text))), None)
                 if key:
-                    heading = next((r for r in rows[number] if r.text == 'Question' and r.box.x0 < 100), None)
+                    heading = next((r for r in rows[number] if r.text == 'Question' and r.box.x0 < 180), None)
                     if heading:
                         regions.append(board.source_region(doc,number,fitz.Rect(41,heading.box.y0-2,p.rect.width-40,heading.box.y1+12)))
                 if code == '8585':

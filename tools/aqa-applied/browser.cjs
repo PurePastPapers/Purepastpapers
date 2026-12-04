@@ -3,6 +3,7 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const { allTopics,pickMark,reveal } = require('../browser-results.cjs');
+const { linkGroups } = require('../../js/engine/linked-parts.js');
 
 const root=path.resolve(__dirname,'../..');
 const base=process.env.AUDIT_URL || 'http://localhost:5297';
@@ -14,6 +15,8 @@ const fixtures=[
   ['AQA_8582_2025_JUNE_01','10.2'],['AQA_8582_2025_JUNE_02','06'],
   ['AQA_8585_2025_JUNE_W','02.3'],
   ['AQA_8132_2024_JUNE_01','03.2'],['AQA_8582_2024_JUNE_01','10.2'],['AQA_8585_2024_JUNE_W','04.4'],
+  ['AQA_8132_2023_JUNE_02','02.3'],['AQA_8582_2023_JUNE_01','10.3'],['AQA_8585_2023_JUNE_W','04.1'],
+  ['AQA_8132_2022_JUNE_02','03.4'],['AQA_8582_2022_JUNE_01','07.3'],['AQA_8585_2022_JUNE_W','03.4'],
 ];
 async function decode(image) {
   await image.scrollIntoViewIfNeeded();
@@ -51,30 +54,51 @@ async function main() {
       const entry=fragment.packs.find(p=>p.file.endsWith('/'+pid+'.json'));
       const {papers:[paper],questions}=read('packs/'+entry.file);
       const sid=paper.subject_id;
-      const q=questions.find(x=>x.scheme_question_number===label);
+      const byId=new Map(questions.map(q=>[q.question_id,q]));
+      linkGroups(byId);
+      const q=[...byId.values()].find(x=>x.scheme_question_number===label);
+      const group=q.linked_group;
+      const parts=group ? group.question_ids.map(id=>byId.get(id)) : [q];
       await page.goto(base+'/#/papers?subject='+sid);
       await page.locator(`.paper-card a[href="#/paper/${sid}/${pid}"]`).first().click();
       assert.equal(await page.getByRole('link',{name:'Question paper (PDF)'}).getAttribute('href'),paper.full_paper_pdf_url);
       assert.equal(await page.getByRole('link',{name:'Mark scheme (PDF)'}).getAttribute('href'),paper.full_mark_scheme_pdf_url);
-      await page.locator('[data-start="timed"]').waitFor();
+      if (paper.coverage_status==='partial') {
+        await page.getByText('92 of 100 marks',{exact:false}).first().waitFor();
+        assert.equal(await page.locator('[data-start="timed"]').count(),0);
+        assert(!questions.some(candidate=>candidate.scheme_question_number==='03.5'));
+      } else await page.locator('[data-start="timed"]').waitFor();
       await page.goto(base+`/#/practice?subject=${sid}&mode=picker`);
       await page.locator('[data-reset-filters]').click();
       await allTopics(page);
       await (await reveal(page,'[data-filter="paper"]')).selectOption(pid);
-      const card=page.locator(`[data-card="${q.question_id}"]`);
+      const card=page.locator(group ? `[data-group="${group.id}"]` : `[data-card="${q.question_id}"]`);
       const next=page.getByRole('navigation',{name:'Question results pages'}).getByRole('button',{name:'Next',exact:true});
       for (let i=0;i<10 && !(await card.count()) && await next.count() && await next.isEnabled();i++) await next.click();
       await card.waitFor();
       if ((await card.locator('[data-open]').getAttribute('aria-expanded'))==='false') await card.locator('[data-open]').click();
-      await decode(card.locator('.question-selected-part img').first());
+      const partScope=part=>group
+        ? card.locator('.qgroup__part').filter({has:page.locator(`[data-answer="${part.question_id}"]`)})
+        : card;
+      if (group) {
+        assert.deepEqual(await card.locator('textarea[data-answer]').evaluateAll(nodes=>nodes.map(n=>n.dataset.answer)),
+          parts.map(p=>p.question_id));
+        assert.equal(await partScope(q).locator('.qgroup__uses').count(),1);
+      }
+      await decode(group
+        ? partScope(q).locator(`img[data-math-image="${q.content.question_image_url}"]`).first()
+        : card.locator('.question-selected-part img').first());
       if (q.context.stem_image_url) {
         const stem=card.locator(`img[data-math-image="${q.context.stem_image_url}"]`).first();
         if (!(await stem.isVisible())) await card.locator('details.question-context summary').first().click();
         await decode(stem);
       }
       await card.locator('[data-scheme]').click();
-      await decode(card.locator('.ms img').first());
-      assert.equal(await card.locator('[data-markpick]').getAttribute('data-max'),String(q.marks));
+      for (const part of parts) {
+        const scope=partScope(part);
+        await decode(scope.locator(`img[data-math-image="${part.content.mark_scheme_image_url}"]`).first());
+        assert.equal(await scope.locator('[data-markpick]').getAttribute('data-max'),String(part.marks));
+      }
       if (fragment.reports[pid]) {
         await card.locator('[data-report]').click();
         const report=read(dir+'reports/'+fragment.reports[pid].file);
@@ -84,9 +108,13 @@ async function main() {
       } else {
         assert.equal(await card.locator('[data-report]').count(),0);
       }
-      await card.locator('[data-answer]').fill('Local catalogue replay');
-      await pickMark(page,q.marks,card);
-      await card.getByText(`Saved ${q.marks}/${q.marks}`,{exact:true}).first().waitFor();
+      for (const part of parts) {
+        const scope=partScope(part);
+        await scope.locator('textarea[data-answer]').fill('Local catalogue replay');
+        await pickMark(page,part.marks,scope);
+      }
+      const total=parts.reduce((sum,part)=>sum+part.marks,0);
+      await card.getByText(`Saved ${total}/${total}`,{exact:true}).first().waitFor();
       if (!tested.has(sid)) {
         tested.add(sid);
         await page.goto(base+`/#/practice?subject=${sid}&mode=timed_test`);

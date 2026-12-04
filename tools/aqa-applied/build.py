@@ -18,6 +18,11 @@ HANDOFF = Path('data/imports/aqa-applied-scored')
 CONFIG = json.loads((HERE/'qualifications.json').read_text())
 TOPICS = json.loads((HERE/'topics.json').read_text())
 TAGS = json.loads((HERE/'reviewed-tags.json').read_text())
+PART_HOLDS = {
+    'AQA_8585_2022_JUNE_W': {
+        '03.5': 'Question contains a quotation credited to the British Nutrition Foundation.',
+    },
+}
 
 
 def checked_path(root, code, doc):
@@ -117,8 +122,11 @@ def component(root, code, row, paper, leaves):
             return f'assets/{slug}/{pid}/{name}'
         for unit, point in zip(units,tags,strict=True):
             label, parent, marks = unit['label'],unit['parent'],unit['marks']
+            reason = PART_HOLDS.get(pid, {}).get(label)
             if unit['removed'] or not set(unit['dependencies']) <= known:
-                held.append({'label':label,'marks':marks,'reason':'missing source stimulus or prerequisite'})
+                reason = reason or 'Missing source stimulus or held prerequisite.'
+            if reason:
+                held.append({'label':label,'marks':marks,'reason':reason})
                 continue
             known.add(label)
             own, stem, scheme = unit['regions'],unit['context_regions'],schemes[label]['regions']
@@ -199,14 +207,19 @@ def run(root, repo):
                         report_index[pid]={'file':target,'source_url':report['url']}
                         details['report_heading_targets']=len(refs['sections'])
             else:
-                details['reason']='Other series or specimen awaiting complete part, source, and topic review'
+                if not paper:
+                    details['reason']='No verified public question paper and corresponding mark scheme pair.'
+                elif row['year'] is None:
+                    details['reason']='Specimen source, stimulus and part credit review remains open.'
+                else:
+                    details['reason']='November series acknowledgement and stimulus review remains open.'
             if paper:
                 papers.append(paper)
             ledger.append(details)
         coverage[code]={'rows':ledger,'unlisted_sittings':inventory[code]['unlisted_sittings'],
                         'assessment_only':config['assessment_only']}
         write_json(repo/'data/papers'/f'{sid}.json',papers)
-        print(code,sum(p['status']=='scored_candidate' for p in ledger),'scored pilot papers',
+        print(code,sum(p['status']=='scored_candidate' for p in ledger),'scored candidate papers',
               sum(p['units'] for p in ledger),'parts',sum(p['marks'] for p in ledger),'marks')
     write_json(repo/HANDOFF/'registry-fragment.json',{'subjects':subjects,'packs':packs,'reports':report_index})
     write_json(repo/HANDOFF/'coverage.json',coverage)
