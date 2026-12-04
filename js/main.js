@@ -23,8 +23,8 @@ import { links } from './core/links.js';
 
 // Keep the Practice routes on the same release as their PDF modules.
 const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-tests-2');
-const terminalView = () => import('./ui/views/teacher-terminal.js?v=schools-4');
-const joinView = () => import('./ui/views/join-class.js?v=join-1');
+const terminalView = () => import('./ui/views/teacher-terminal.js?v=school-progress-1');
+const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
 const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=homework-manage-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=homework-manage-1'))[name] });
 const papersView = () => import('./ui/views/papers.js?v=set-from-1');
@@ -82,7 +82,8 @@ const ROUTES = [
   { path: '/teacher/class/:classId/hub', load: () => import('./ui/views/class-hub.js?v=class-hub-2'), auth: true, staff: true },
   { path: '/teacher/class/:classId/pupil/:studentId', load: () => import('./ui/views/teacher-pupil.js?v=pupil-progress-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/settings', load: terminalView, auth: true, staff: true },
-  { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=schools-4'), auth: true, staff: true },
+  { path: '/teacher/school', load: () => import('./ui/views/school-boards.js?v=schools-5'), auth: true, staff: true },
+  { path: '/teacher/school/progress', load: () => import('./ui/views/school-progress.js?v=school-progress-1'), auth: true, staff: true },
   { path: '/teacher/set-homework', load: () => import('./ui/views/set-homework-from.js?v=set-from-1'), auth: true, staff: true },
   { path: '/teacher/class/:classId/homework', load: () => import('./ui/views/set-homework.js?v=homework-manage-1'), auth: true, staff: true },
   { path: '/teacher/results/:homeworkId', load: homeworkView('mountHomeworkResults'), auth: true, staff: true },

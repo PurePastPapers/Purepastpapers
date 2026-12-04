@@ -6,7 +6,7 @@
 
 import { esc } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { PRIVACY_POLICY_URL } from '../config/privacy.config.js';
+import { PRIVACY_POLICY_URL, PRIVACY_WHATS_CHANGED } from '../config/privacy.config.js';
 import { toast } from './ui.js';
 
 const AGREEMENT = 'I’ve read and agree to the <a href="' + PRIVACY_POLICY_URL + '" target="_blank" rel="noopener">privacy policy</a>, and I’m 13 or over (or my parent or carer has agreed to it with me).';
@@ -30,9 +30,11 @@ export function openPrivacyGate() {
     <header class="modal__head"><h2 class="modal__title" id="privacy-gate-title">${agreedBefore ? 'We’ve updated our privacy policy' : 'Please agree to our privacy policy'}</h2></header>
     <div class="modal__body">
       <p>Hi ${esc(name || 'there')}. Before your account can save your marks and progress, please read our privacy policy and agree to it.</p>
+      ${agreedBefore ? `<p class="privacy-gate__changed"><strong>${esc(PRIVACY_WHATS_CHANGED)}</strong></p>` : ''}
       <ul class="privacy-gate__points">
         <li>We store your name, email and revision work so you can pick up on any device.</li>
         <li>We never sell your data or show adverts.</li>
+        ${agreedBefore ? '' : '<li>If you join a class at a school, your teacher sees that class’s homework and the school’s senior leaders see your marks (never your answers).</li>'}
         <li>You can download your work or delete your account at any time.</li>
       </ul>
       <p><a class="btn btn--sm" href="${PRIVACY_POLICY_URL}" target="_blank" rel="noopener">Read the privacy policy</a></p>
