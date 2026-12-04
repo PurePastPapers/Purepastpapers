@@ -33,7 +33,14 @@ async function main() {
       const sid = subject.subject_id;
       const path = '/#/papers?subject='+encodeURIComponent(sid);
       const papers = read(`papers/${sid}.json`);
-      await page.goto(base+path);
+      for (const mode of ['picker','timed_test']) {
+        await page.goto(base+'/#/practice?subject='+encodeURIComponent(sid)+'&mode='+mode);
+        await page.getByRole('heading',{name:'Questions coming soon'}).waitFor();
+        const catalogue = page.getByRole('link',{name:'Papers and resources',exact:true});
+        assert.equal(await catalogue.getAttribute('href'),path.slice(1));
+        assert.equal(await page.locator('[data-start-test], [data-card], [data-group]').count(),0);
+      }
+      await page.getByRole('link',{name:'Papers and resources',exact:true}).click();
       const card = page.locator('.paper-card a[href="#/paper/'+sid+'/'+papers.at(-1).paper_id+'"]').first();
       await card.waitFor();
       for (const paper of papers) {

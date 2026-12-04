@@ -83,6 +83,10 @@ def run(repo):
                             'status':'verified_pdf_pair' if entry else 'verified_pair_unavailable',
                             'scored_bank':'held_pending_publishing_permission_and_source_qa',
                             'scored_units':0,'available_marks':0,
+                            'report_status':('verified_publisher_pdf' if entry and entry.get('examiner_report_url')
+                                             else 'specimen' if row['year'] is None
+                                             else 'not_listed_in_public_catalogue' if 'examiner_report' in row['unavailable']
+                                             else 'verified_report_link_not_available'),
                             'verified_roles':[kind for kind,doc in row['documents'].items()
                                               if doc['availability']=='verified_public_pdf'],
                             'unavailable_roles':row['unavailable']})

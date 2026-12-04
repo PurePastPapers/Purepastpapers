@@ -64,3 +64,40 @@ for (const subject of registry.subjects) {
   assert.deepEqual(issues.filter(issue => issue.level==='error'),[],sid);
 }
 console.log(`${registry.subjects.length} additive resource registrations, ${paired} matched official PDF pairs (${samples} specimens), zero scored records.`);
+
+const audit = read(path+'ocr-structural-audit.json');
+const ocrPairs = source.J203.papers;
+assert.deepEqual(Object.keys(audit),ocrPairs.map(paper => paper.paper_id));
+let verifiedCaps = 0;
+let scopedReportTargets = 0;
+const discrepancies = [];
+for (const paper of ocrPairs) {
+  const row = audit[paper.paper_id];
+  const caps = row.expected_caps;
+  assert.equal(Object.keys(caps).length,row.scored_units_detected);
+  assert.equal(Object.values(caps).reduce((sum,mark)=>sum+mark,0),paper.marks);
+  assert.equal(row.scheme_caps_matched,Object.keys(row.scheme_cap_evidence).length);
+  assert.deepEqual(row.unresolved_question_labels,[]);
+  for (const [label,cap] of Object.entries(row.scheme_cap_evidence)) {
+    assert.equal(cap.marks,caps[label],paper.paper_id+' '+label);
+    assert(cap.pdf_page>paper.documents.mark_scheme.cover_page && cap.pdf_page<=paper.documents.mark_scheme.source_pages);
+    assert.equal(row.verified_label_aliases?.[cap.printed_label] ?? cap.printed_label,label);
+  }
+  for (const pages of Object.values(row.report_part_pages)) {
+    assert(pages.every(page => page>paper.documents.examiner_report.cover_page
+      && page<=paper.documents.examiner_report.source_pages));
+  }
+  verifiedCaps += row.scheme_caps_matched;
+  scopedReportTargets += Object.keys(row.report_part_pages).length;
+  for (const [label,item] of Object.entries(row.tariff_discrepancies)) {
+    discrepancies.push([paper.paper_id,label,item.question_marks,item.scheme_marks,
+      item.question_page,item.scheme_page]);
+  }
+}
+assert.deepEqual(discrepancies,[
+  ['OCR_J203_2021_NOVEMBER_01','17',1,2,13,12],
+  ['OCR_J203_2021_NOVEMBER_01','19',3,2,14,12],
+]);
+assert.equal(verifiedCaps,493);
+assert.equal(scopedReportTargets,335);
+console.log('OCR J203: 493 verified scheme caps, 2 documented tariff discrepancies and 335 report page targets.');

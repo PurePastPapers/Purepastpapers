@@ -28,11 +28,24 @@ def aqa_labels(heading, unit_labels):
 
 
 def ocr_labels(heading):
-    text = re.sub(r'\.{2,}\s*\d+\s*$', '', heading).strip().rstrip(':')
-    pieces = RANGE.split(text)
-    if not pieces or not all(OCR_LABEL.fullmatch(q) for q in pieces):
-        return []
-    return [re.sub(r'\s+', '', q).lower() for q in pieces]
+    raw = re.sub(r'\.{2,}\s*\d+\s*$', '', heading).strip().rstrip(':')
+    pieces = RANGE.split(raw)
+    labels = []
+    for piece in pieces:
+        text = re.sub(r'\s+', '',piece).lower().strip('*')
+        if OCR_LABEL.fullmatch(text):
+            labels.append(text)
+            continue
+        shorthand = re.fullmatch(r'\(([a-zivx]+)\)',text)
+        if not shorthand or not labels:
+            return []
+        previous = labels[-1]
+        parts = re.findall(r'\(([a-zivx]+)\)',previous,re.I)
+        parent = re.match(r'\d{1,2}',previous)[0]
+        if parts and len(parts)>1 and re.fullmatch(r'[ivx]+',shorthand[1]):
+            parent += f'({parts[0]})'
+        labels.append(parent+text)
+    return labels
 
 
 def report_data(path, paper, doc, units):

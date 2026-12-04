@@ -4,15 +4,269 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 32,
+    "scheme_caps_matched": 34,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 3,
+      "3": 4,
+      "4": 3,
+      "5": 5,
+      "6(a)": 3,
+      "6(b)": 3,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8(a)": 1,
+      "8(b)": 1,
+      "8(c)": 1,
+      "8(d)": 1,
+      "8(e)": 1,
+      "9(a)": 4,
+      "9(b)": 1,
+      "9(c)": 1,
+      "10": 6,
+      "11": 4,
+      "12(a)": 1,
+      "12(b)": 1,
+      "12(c)": 1,
+      "13": 6,
+      "14": 2,
+      "15": 13,
+      "16": 2,
+      "17": 1,
+      "18": 3,
+      "19": 3,
+      "20": 2,
+      "21": 1,
+      "22": 3,
+      "23": 3
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 3,
+        "pdf_page": 4,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 4,
+        "pdf_page": 4,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4": {
+        "marks": 3,
+        "pdf_page": 5,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5": {
+        "marks": 5,
+        "pdf_page": 5,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 3,
+        "pdf_page": 6,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 3,
+        "pdf_page": 6,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8(a)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "8(b)",
+        "basis": "printed_table_cells"
+      },
+      "8(c)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "8(c)",
+        "basis": "printed_table_cells"
+      },
+      "8(d)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "8(d)",
+        "basis": "printed_table_cells"
+      },
+      "8(e)": {
+        "marks": 1,
+        "pdf_page": 6,
+        "printed_label": "8(e)",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 4,
+        "pdf_page": 7,
+        "printed_label": "9(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "9(b)",
+        "basis": "printed_table_cells"
+      },
+      "9(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "9(c)",
+        "basis": "printed_table_cells"
+      },
+      "10": {
+        "marks": 6,
+        "pdf_page": 7,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 4,
+        "pdf_page": 8,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "12(c)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "12(c)",
+        "basis": "printed_table_cells"
+      },
+      "13": {
+        "marks": 6,
+        "pdf_page": 9,
+        "printed_label": "13",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15": {
+        "marks": 13,
+        "pdf_page": 10,
+        "printed_label": "15",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "16",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      }
+    },
     "scheme_issues": [
       "17: scheme cap 2 differs from printed 1",
-      "19: scheme cap 2 differs from printed 3",
-      "3: scheme cap not verified",
-      "9(a): scheme row absent",
-      "17: scheme row absent",
-      "19: scheme row absent"
+      "19: scheme cap 2 differs from printed 3"
     ],
+    "tariff_discrepancies": {
+      "17": {
+        "question_marks": 1,
+        "question_page": 13,
+        "scheme_marks": 2,
+        "scheme_page": 12
+      },
+      "19": {
+        "question_marks": 3,
+        "question_page": 14,
+        "scheme_marks": 2,
+        "scheme_page": 12
+      }
+    },
     "report_part_pages": {},
     "report_status": "no_public_report_listed"
   },
@@ -21,13 +275,307 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 38,
-    "scheme_issues": [
-      "9: scheme cap not verified",
-      "16(b): scheme row absent",
-      "17(b): scheme row absent",
-      "20(b): scheme row absent"
-    ],
+    "scheme_caps_matched": 42,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2(a)": 1,
+      "2(b)": 1,
+      "2(c)": 2,
+      "2(d)": 3,
+      "2(e)": 2,
+      "3(a)": 2,
+      "3(b)": 2,
+      "4": 2,
+      "5": 6,
+      "6(a)": 1,
+      "6(b)": 1,
+      "6(c)": 1,
+      "7(a)": 1,
+      "7(b)": 3,
+      "7(c)": 1,
+      "8(a)": 2,
+      "8(b)": 2,
+      "9": 4,
+      "10(a)": 2,
+      "10(b)": 2,
+      "11": 4,
+      "12(a)": 1,
+      "12(b)": 1,
+      "12(c)": 1,
+      "13(a)": 1,
+      "13(b)": 1,
+      "13(c)": 3,
+      "14": 3,
+      "15": 13,
+      "16(a)": 1,
+      "16(b)": 2,
+      "17(a)": 2,
+      "17(b)": 2,
+      "18": 2,
+      "19": 1,
+      "20(a)": 3,
+      "20(b)": 2,
+      "21": 1,
+      "22": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2(a)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "2(a)",
+        "basis": "printed_table_cells"
+      },
+      "2(b)": {
+        "marks": 1,
+        "pdf_page": 4,
+        "printed_label": "2(b)",
+        "basis": "printed_table_cells"
+      },
+      "2(c)": {
+        "marks": 2,
+        "pdf_page": 5,
+        "printed_label": "2(c)",
+        "basis": "printed_table_cells"
+      },
+      "2(d)": {
+        "marks": 3,
+        "pdf_page": 5,
+        "printed_label": "2(d)",
+        "basis": "printed_table_cells"
+      },
+      "2(e)": {
+        "marks": 2,
+        "pdf_page": 5,
+        "printed_label": "2(e)",
+        "basis": "printed_table_cells"
+      },
+      "3(a)": {
+        "marks": 2,
+        "pdf_page": 6,
+        "printed_label": "3(a)",
+        "basis": "printed_table_cells"
+      },
+      "3(b)": {
+        "marks": 2,
+        "pdf_page": 6,
+        "printed_label": "3(b)",
+        "basis": "printed_table_cells"
+      },
+      "4": {
+        "marks": 2,
+        "pdf_page": 6,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5": {
+        "marks": 6,
+        "pdf_page": 7,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "6(c)",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8(a)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "8(b)",
+        "basis": "printed_table_cells"
+      },
+      "9": {
+        "marks": 4,
+        "pdf_page": 10,
+        "printed_label": "9",
+        "basis": "printed_table_cells"
+      },
+      "10(a)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "10(a)",
+        "basis": "printed_table_cells"
+      },
+      "10(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "10(b)",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 4,
+        "pdf_page": 11,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 11,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "12(c)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "12(c)",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(c)": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "13(c)",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15": {
+        "marks": 13,
+        "pdf_page": 13,
+        "printed_label": "15",
+        "basis": "printed_table_cells"
+      },
+      "16(a)": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "16(a)",
+        "basis": "printed_table_cells"
+      },
+      "16(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "16(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17(a)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "17(a)",
+        "basis": "printed_table_cells"
+      },
+      "17(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "17(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "18": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20(a)": {
+        "marks": 3,
+        "pdf_page": 16,
+        "printed_label": "20(a)",
+        "basis": "printed_table_cells"
+      },
+      "20(b)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "20(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "21": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {},
     "report_status": "no_public_report_listed"
   },
@@ -36,10 +584,279 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 37,
-    "scheme_issues": [
-      "3: scheme cap not verified"
-    ],
+    "scheme_caps_matched": 38,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 3,
+      "3": 4,
+      "4": 3,
+      "5": 5,
+      "6(a)": 1,
+      "6(b)": 1,
+      "6(c)": 2,
+      "6(d)": 2,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8(a)": 2,
+      "8(b)": 2,
+      "9": 1,
+      "10": 4,
+      "11": 2,
+      "12(a)": 5,
+      "12(b)": 5,
+      "13(a)": 1,
+      "13(b)": 1,
+      "13(c)": 1,
+      "14": 3,
+      "15(a)": 1,
+      "15(b)": 4,
+      "16": 13,
+      "17": 2,
+      "18": 1,
+      "19(a)": 1,
+      "19(b)": 2,
+      "19(c)": 2,
+      "20(a)": 1,
+      "20(b)": 2,
+      "20(c)": 2,
+      "21": 3,
+      "22": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 3,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 4,
+        "pdf_page": 7,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5": {
+        "marks": 5,
+        "pdf_page": 8,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(c)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "6(c)",
+        "basis": "printed_table_cells"
+      },
+      "6(d)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "6(d)",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8(a)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "8(b)",
+        "basis": "printed_table_cells"
+      },
+      "9": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "9",
+        "basis": "printed_table_cells"
+      },
+      "10": {
+        "marks": 4,
+        "pdf_page": 10,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 5,
+        "pdf_page": 11,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 5,
+        "pdf_page": 11,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(c)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(c)",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "15(a)",
+        "basis": "printed_table_cells"
+      },
+      "15(b)": {
+        "marks": 4,
+        "pdf_page": 13,
+        "printed_label": "15(b)",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 13,
+        "pdf_page": 13,
+        "printed_label": "16",
+        "basis": "printed_table_cells"
+      },
+      "17": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "17",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19(a)": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "19(a)",
+        "basis": "printed_table_cells"
+      },
+      "19(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "19(b)",
+        "basis": "printed_table_cells"
+      },
+      "19(c)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "19(c)",
+        "basis": "printed_table_cells"
+      },
+      "20(a)": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "20(a)",
+        "basis": "printed_table_cells"
+      },
+      "20(b)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "20(b)",
+        "basis": "printed_table_cells"
+      },
+      "20(c)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "20(c)",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 3,
+        "pdf_page": 16,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         6
@@ -163,16 +980,342 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 40,
-    "scheme_issues": [
-      "9(a): scheme row absent",
-      "9(b): scheme row absent",
-      "10(a): scheme row absent",
-      "10(b): scheme row absent",
-      "10(c): scheme row absent",
-      "16: scheme row absent",
-      "19(a): scheme row absent"
-    ],
+    "scheme_caps_matched": 47,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3(a)": 1,
+      "3(b)": 2,
+      "4(a)": 3,
+      "4(b)": 4,
+      "5(a)": 1,
+      "5(b)": 1,
+      "5(c)": 1,
+      "5(d)": 3,
+      "6": 3,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8": 3,
+      "9(a)": 2,
+      "9(b)": 2,
+      "10(a)": 1,
+      "10(b)": 1,
+      "10(c)": 2,
+      "11(a)": 2,
+      "11(b)": 2,
+      "11(c)": 2,
+      "12(a)": 1,
+      "12(b)": 1,
+      "12(c)": 2,
+      "13(a)": 1,
+      "13(b)": 1,
+      "13(c)": 1,
+      "14(a)": 1,
+      "14(b)": 1,
+      "14(c)": 3,
+      "14(d)": 3,
+      "15": 13,
+      "16": 2,
+      "17(a)": 2,
+      "17(b)": 2,
+      "18": 2,
+      "19(a)": 1,
+      "19(b)": 2,
+      "20": 2,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "24": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "3(a)",
+        "basis": "printed_table_cells"
+      },
+      "3(b)": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "3(b)",
+        "basis": "printed_table_cells"
+      },
+      "4(a)": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "4(a)",
+        "basis": "printed_table_cells"
+      },
+      "4(b)": {
+        "marks": 4,
+        "pdf_page": 8,
+        "printed_label": "4(b)",
+        "basis": "printed_table_cells"
+      },
+      "5(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "5(a)",
+        "basis": "printed_table_cells"
+      },
+      "5(b)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "5(b)",
+        "basis": "printed_table_cells"
+      },
+      "5(c)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "5(c)",
+        "basis": "printed_table_cells"
+      },
+      "5(d)": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "5(d)",
+        "basis": "printed_table_cells"
+      },
+      "6": {
+        "marks": 3,
+        "pdf_page": 9,
+        "printed_label": "6",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8": {
+        "marks": 3,
+        "pdf_page": 9,
+        "printed_label": "8",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "9(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "9(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(a)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "10(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(b)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "10(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(c)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "10(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "11(a)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "11(a)",
+        "basis": "printed_table_cells"
+      },
+      "11(b)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "11(b)",
+        "basis": "printed_table_cells"
+      },
+      "11(c)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "11(c)",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 11,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "12(c)": {
+        "marks": 2,
+        "pdf_page": 12,
+        "printed_label": "12(c)",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(c)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "13(c)",
+        "basis": "printed_table_cells"
+      },
+      "14(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "14(a)",
+        "basis": "printed_table_cells"
+      },
+      "14(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "14(b)",
+        "basis": "printed_table_cells"
+      },
+      "14(c)": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "14(c)",
+        "basis": "printed_table_cells"
+      },
+      "14(d)": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "14(d)",
+        "basis": "printed_table_cells"
+      },
+      "15": {
+        "marks": 13,
+        "pdf_page": 13,
+        "printed_label": "15",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "16(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17(a)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "17(a)",
+        "basis": "printed_table_cells"
+      },
+      "17(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "17(b)",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19(a)": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "19",
+        "basis": "printed_ruled_mark_column"
+      },
+      "19(b)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "19(b)",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      },
+      "24": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "24",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         6
@@ -279,6 +1422,9 @@
       "14(d)": [
         23
       ],
+      "15": [
+        24
+      ],
       "16": [
         29
       ],
@@ -314,6 +1460,10 @@
       ]
     },
     "report_status": "verified_heading_targets",
+    "verified_label_aliases": {
+      "16(a)": "16",
+      "19": "19(a)"
+    },
     "correction": {
       "part": "14(d)",
       "printed_marks": 3,
@@ -326,51 +1476,307 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 0,
-    "scheme_issues": [
-      "1(a): scheme row absent",
-      "1(b): scheme row absent",
-      "1(c): scheme row absent",
-      "2: scheme row absent",
-      "3: scheme row absent",
-      "4(a): scheme row absent",
-      "4(b): scheme row absent",
-      "4(c): scheme row absent",
-      "5(a): scheme row absent",
-      "5(b): scheme row absent",
-      "5(c): scheme row absent",
-      "5(d): scheme row absent",
-      "6: scheme row absent",
-      "7: scheme row absent",
-      "8(a): scheme row absent",
-      "8(b): scheme row absent",
-      "8(c): scheme row absent",
-      "9: scheme row absent",
-      "10(a): scheme row absent",
-      "10(b): scheme row absent",
-      "11(a): scheme row absent",
-      "11(b): scheme row absent",
-      "12: scheme row absent",
-      "13(a): scheme row absent",
-      "13(b): scheme row absent",
-      "14(a): scheme row absent",
-      "14(b): scheme row absent",
-      "14(c): scheme row absent",
-      "15: scheme row absent",
-      "16: scheme row absent",
-      "17: scheme row absent",
-      "18: scheme row absent",
-      "19: scheme row absent",
-      "20(a): scheme row absent",
-      "20(b): scheme row absent",
-      "21(a): scheme row absent",
-      "21(b): scheme row absent",
-      "21(c): scheme row absent",
-      "22(a): scheme row absent",
-      "22(b): scheme row absent",
-      "23: scheme row absent",
-      "24: scheme row absent"
-    ],
+    "scheme_caps_matched": 42,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3": 3,
+      "4(a)": 1,
+      "4(b)": 1,
+      "4(c)": 1,
+      "5(a)": 1,
+      "5(b)": 2,
+      "5(c)": 1,
+      "5(d)": 1,
+      "6": 2,
+      "7": 6,
+      "8(a)": 1,
+      "8(b)": 1,
+      "8(c)": 1,
+      "9": 3,
+      "10(a)": 2,
+      "10(b)": 2,
+      "11(a)": 1,
+      "11(b)": 1,
+      "12": 4,
+      "13(a)": 4,
+      "13(b)": 4,
+      "14(a)": 1,
+      "14(b)": 1,
+      "14(c)": 1,
+      "15": 3,
+      "16": 2,
+      "17": 3,
+      "18": 13,
+      "19": 2,
+      "20(a)": 1,
+      "20(b)": 2,
+      "21(a)": 1,
+      "21(b)": 1,
+      "21(c)": 2,
+      "22(a)": 2,
+      "22(b)": 2,
+      "23": 2,
+      "24": 3
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "3",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "4(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(b)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "4(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(c)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "4(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "5(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(b)": {
+        "marks": 2,
+        "pdf_page": 8,
+        "printed_label": "5(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(c)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "5(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(d)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "5(d)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "6": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "6",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7": {
+        "marks": 6,
+        "pdf_page": 9,
+        "printed_label": "7",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(a)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "8(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(b)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "8(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(c)": {
+        "marks": 1,
+        "pdf_page": 9,
+        "printed_label": "8(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9": {
+        "marks": 3,
+        "pdf_page": 10,
+        "printed_label": "9",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(a)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "10(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "10(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "11(a)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "11(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "11(b)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "11(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12": {
+        "marks": 4,
+        "pdf_page": 11,
+        "printed_label": "12",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13(a)": {
+        "marks": 4,
+        "pdf_page": 11,
+        "printed_label": "13(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13(b)": {
+        "marks": 4,
+        "pdf_page": 12,
+        "printed_label": "13(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "14(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "14(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "14(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "14(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "14(c)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "14(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "15": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "15",
+        "basis": "printed_ruled_mark_column"
+      },
+      "16": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "16",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17": {
+        "marks": 3,
+        "pdf_page": 14,
+        "printed_label": "17",
+        "basis": "printed_ruled_mark_column"
+      },
+      "18": {
+        "marks": 13,
+        "pdf_page": 14,
+        "printed_label": "18",
+        "basis": "printed_ruled_mark_column"
+      },
+      "19": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "19",
+        "basis": "printed_ruled_mark_column"
+      },
+      "20(a)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "20(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "20(b)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "20(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "21(a)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "21(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "21(b)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "21(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "21(c)": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "21(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "22(a)": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "22(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "22(b)": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "22(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "23": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "23",
+        "basis": "printed_ruled_mark_column"
+      },
+      "24": {
+        "marks": 3,
+        "pdf_page": 20,
+        "printed_label": "24",
+        "basis": "printed_ruled_mark_column"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         6
@@ -465,6 +1871,9 @@
       "17": [
         20
       ],
+      "18": [
+        21
+      ],
       "19": [
         24
       ],
@@ -503,53 +1912,321 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 0,
-    "scheme_issues": [
-      "1(a): scheme row absent",
-      "1(b): scheme row absent",
-      "1(c): scheme row absent",
-      "2: scheme row absent",
-      "3(a): scheme row absent",
-      "3(b): scheme row absent",
-      "3(c): scheme row absent",
-      "3(d): scheme row absent",
-      "4(a): scheme row absent",
-      "4(b): scheme row absent",
-      "5(a): scheme row absent",
-      "5(b): scheme row absent",
-      "6: scheme row absent",
-      "7(a): scheme row absent",
-      "7(b): scheme row absent",
-      "7(c): scheme row absent",
-      "8(a): scheme row absent",
-      "8(b): scheme row absent",
-      "8(c): scheme row absent",
-      "8(d): scheme row absent",
-      "9(a): scheme row absent",
-      "9(b): scheme row absent",
-      "10(a): scheme row absent",
-      "10(b): scheme row absent",
-      "10(c): scheme row absent",
-      "10(d): scheme row absent",
-      "10(e): scheme row absent",
-      "11: scheme row absent",
-      "12(a): scheme row absent",
-      "12(b): scheme row absent",
-      "12(c): scheme row absent",
-      "13(a): scheme row absent",
-      "13(b): scheme row absent",
-      "14: scheme row absent",
-      "15: scheme row absent",
-      "16: scheme row absent",
-      "17: scheme row absent",
-      "18: scheme row absent",
-      "19: scheme row absent",
-      "20(a): scheme row absent",
-      "20(b): scheme row absent",
-      "21: scheme row absent",
-      "22: scheme row absent",
-      "23: scheme row absent"
-    ],
+    "scheme_caps_matched": 44,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3(a)": 1,
+      "3(b)": 1,
+      "3(c)": 2,
+      "3(d)": 3,
+      "4(a)": 4,
+      "4(b)": 2,
+      "5(a)": 1,
+      "5(b)": 3,
+      "6": 2,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8(a)": 1,
+      "8(b)": 2,
+      "8(c)": 1,
+      "8(d)": 2,
+      "9(a)": 2,
+      "9(b)": 2,
+      "10(a)": 1,
+      "10(b)": 2,
+      "10(c)": 2,
+      "10(d)": 2,
+      "10(e)": 2,
+      "11": 2,
+      "12(a)": 1,
+      "12(b)": 1,
+      "12(c)": 1,
+      "13(a)": 3,
+      "13(b)": 2,
+      "14": 3,
+      "15": 13,
+      "16": 2,
+      "17": 2,
+      "18": 1,
+      "19": 2,
+      "20(a)": 2,
+      "20(b)": 2,
+      "21": 3,
+      "22": 3,
+      "23": 1
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(a)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "3(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(b)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "3(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(c)": {
+        "marks": 2,
+        "pdf_page": 8,
+        "printed_label": "3(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(d)": {
+        "marks": 3,
+        "pdf_page": 9,
+        "printed_label": "3(d)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(a)": {
+        "marks": 4,
+        "pdf_page": 9,
+        "printed_label": "4(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(b)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "4(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "5(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5(b)": {
+        "marks": 3,
+        "pdf_page": 12,
+        "printed_label": "5(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "6": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "6",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "8(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "8(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(c)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "8(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(d)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "8(d)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(a)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "9(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "9(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(a)": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "10(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(b)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "10(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(c)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "10(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(d)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "10(d)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(e)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "10(e)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "11": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "11",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "12(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12(b)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "12(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12(c)": {
+        "marks": 1,
+        "pdf_page": 19,
+        "printed_label": "12(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13(a)": {
+        "marks": 3,
+        "pdf_page": 19,
+        "printed_label": "13(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13(b)": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "13(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "14": {
+        "marks": 3,
+        "pdf_page": 20,
+        "printed_label": "14",
+        "basis": "printed_ruled_mark_column"
+      },
+      "15": {
+        "marks": 13,
+        "pdf_page": 20,
+        "printed_label": "15",
+        "basis": "printed_ruled_mark_column"
+      },
+      "16": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "16",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "17",
+        "basis": "printed_ruled_mark_column"
+      },
+      "18": {
+        "marks": 1,
+        "pdf_page": 24,
+        "printed_label": "18",
+        "basis": "printed_ruled_mark_column"
+      },
+      "19": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "19",
+        "basis": "printed_ruled_mark_column"
+      },
+      "20(a)": {
+        "marks": 2,
+        "pdf_page": 25,
+        "printed_label": "20(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "20(b)": {
+        "marks": 2,
+        "pdf_page": 25,
+        "printed_label": "20(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "21": {
+        "marks": 3,
+        "pdf_page": 25,
+        "printed_label": "21",
+        "basis": "printed_ruled_mark_column"
+      },
+      "22": {
+        "marks": 3,
+        "pdf_page": 25,
+        "printed_label": "22",
+        "basis": "printed_ruled_mark_column"
+      },
+      "23": {
+        "marks": 1,
+        "pdf_page": 26,
+        "printed_label": "23",
+        "basis": "printed_ruled_mark_column"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         7
@@ -653,6 +2330,9 @@
       "14": [
         23
       ],
+      "15": [
+        24
+      ],
       "16": [
         29
       ],
@@ -688,12 +2368,286 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 36,
-    "scheme_issues": [
-      "6(b): scheme row absent",
-      "6(c): scheme row absent",
-      "12(a): scheme cap not verified"
-    ],
+    "scheme_caps_matched": 39,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3(a)": 6,
+      "3(b)": 2,
+      "4(a)(i)": 4,
+      "4(a)(ii)": 1,
+      "4(a)(iii)": 2,
+      "4(b)": 2,
+      "5": 2,
+      "6(a)": 1,
+      "6(b)": 1,
+      "6(c)": 1,
+      "7": 3,
+      "8(a)": 4,
+      "8(b)": 2,
+      "9(a)": 1,
+      "9(b)": 2,
+      "10": 1,
+      "11": 2,
+      "12(a)": 4,
+      "12(b)": 2,
+      "13(a)": 1,
+      "13(b)": 1,
+      "13(c)": 1,
+      "14(a)": 2,
+      "14(b)": 2,
+      "15(a)": 2,
+      "15(b)": 2,
+      "16": 13,
+      "17": 2,
+      "18": 2,
+      "19": 2,
+      "20": 4,
+      "21(a)": 1,
+      "21(b)": 2,
+      "22": 2,
+      "23": 3
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3(a)": {
+        "marks": 6,
+        "pdf_page": 8,
+        "printed_label": "3(a)",
+        "basis": "printed_table_cells"
+      },
+      "3(b)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "3(b)",
+        "basis": "printed_table_cells"
+      },
+      "4(a)(i)": {
+        "marks": 4,
+        "pdf_page": 10,
+        "printed_label": "4(a)(i)",
+        "basis": "printed_table_cells"
+      },
+      "4(a)(ii)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "4(a)(ii)",
+        "basis": "printed_table_cells"
+      },
+      "4(a)(iii)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "4(a)(iii)",
+        "basis": "printed_table_cells"
+      },
+      "4(b)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "4(b)",
+        "basis": "printed_table_cells"
+      },
+      "5": {
+        "marks": 2,
+        "pdf_page": 12,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "6(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "6(c)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "6(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "7",
+        "basis": "printed_table_cells"
+      },
+      "8(a)": {
+        "marks": 4,
+        "pdf_page": 14,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "8(b)",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "9(a)",
+        "basis": "printed_table_cells"
+      },
+      "9(b)": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "9(b)",
+        "basis": "printed_table_cells"
+      },
+      "10": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 4,
+        "pdf_page": 16,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(c)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "13(c)",
+        "basis": "printed_table_cells"
+      },
+      "14(a)": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "14(a)",
+        "basis": "printed_table_cells"
+      },
+      "14(b)": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "14(b)",
+        "basis": "printed_table_cells"
+      },
+      "15(a)": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "15(a)",
+        "basis": "printed_table_cells"
+      },
+      "15(b)": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "15(b)",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 13,
+        "pdf_page": 20,
+        "printed_label": "16",
+        "basis": "printed_table_cells"
+      },
+      "17": {
+        "marks": 2,
+        "pdf_page": 21,
+        "printed_label": "17",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 2,
+        "pdf_page": 21,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 2,
+        "pdf_page": 22,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 4,
+        "pdf_page": 22,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21(a)": {
+        "marks": 1,
+        "pdf_page": 22,
+        "printed_label": "21(a)",
+        "basis": "printed_table_cells"
+      },
+      "21(b)": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "21(b)",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 3,
+        "pdf_page": 23,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         6
@@ -785,6 +2739,9 @@
       "15(b)": [
         23
       ],
+      "16": [
+        23
+      ],
       "17": [
         26
       ],
@@ -818,7 +2775,313 @@
     "official_marks": 90,
     "unresolved_question_labels": [],
     "scheme_caps_matched": 43,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3": 3,
+      "4": 3,
+      "5(a)": 2,
+      "5(b)": 3,
+      "5(c)": 3,
+      "6(a)": 1,
+      "6(b)": 2,
+      "6(c)": 2,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8": 2,
+      "9(a)": 2,
+      "9(b)": 2,
+      "10": 2,
+      "11(a)": 1,
+      "11(b)": 2,
+      "11(c)": 3,
+      "12": 3,
+      "13(a)": 2,
+      "13(b)": 2,
+      "14(a)": 1,
+      "14(b)": 1,
+      "14(c)": 1,
+      "15": 2,
+      "16": 3,
+      "17(a)": 1,
+      "17(b)": 2,
+      "18": 13,
+      "19": 1,
+      "20": 2,
+      "21": 2,
+      "22(a)": 1,
+      "22(b)": 1,
+      "23": 2,
+      "24": 2,
+      "25": 3,
+      "26(a)": 2,
+      "26(b)": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 3,
+        "pdf_page": 7,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4": {
+        "marks": 3,
+        "pdf_page": 8,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5(a)": {
+        "marks": 2,
+        "pdf_page": 8,
+        "printed_label": "5(a)",
+        "basis": "printed_table_cells"
+      },
+      "5(b)": {
+        "marks": 3,
+        "pdf_page": 9,
+        "printed_label": "5(b)",
+        "basis": "printed_table_cells"
+      },
+      "5(c)": {
+        "marks": 3,
+        "pdf_page": 9,
+        "printed_label": "5(c)",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 11,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(c)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "6(c)",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "8",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "9(a)",
+        "basis": "printed_table_cells"
+      },
+      "9(b)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "9(b)",
+        "basis": "printed_table_cells"
+      },
+      "10": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11(a)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "11(a)",
+        "basis": "printed_table_cells"
+      },
+      "11(b)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "11(b)",
+        "basis": "printed_table_cells"
+      },
+      "11(c)": {
+        "marks": 3,
+        "pdf_page": 15,
+        "printed_label": "11(c)",
+        "basis": "printed_table_cells"
+      },
+      "12": {
+        "marks": 3,
+        "pdf_page": 16,
+        "printed_label": "12",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "14(a)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "14(a)",
+        "basis": "printed_table_cells"
+      },
+      "14(b)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "14(b)",
+        "basis": "printed_table_cells"
+      },
+      "14(c)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "14(c)",
+        "basis": "printed_table_cells"
+      },
+      "15": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "15",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 3,
+        "pdf_page": 18,
+        "printed_label": "16",
+        "basis": "printed_table_cells"
+      },
+      "17(a)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "17(a)",
+        "basis": "printed_table_cells"
+      },
+      "17(b)": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "17(b)",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 13,
+        "pdf_page": 19,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 1,
+        "pdf_page": 21,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 21,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 2,
+        "pdf_page": 21,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22(a)": {
+        "marks": 1,
+        "pdf_page": 22,
+        "printed_label": "22(a)",
+        "basis": "printed_table_cells"
+      },
+      "22(b)": {
+        "marks": 1,
+        "pdf_page": 22,
+        "printed_label": "22(b)",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 2,
+        "pdf_page": 22,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      },
+      "24": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "24",
+        "basis": "printed_table_cells"
+      },
+      "25": {
+        "marks": 3,
+        "pdf_page": 23,
+        "printed_label": "25",
+        "basis": "printed_table_cells"
+      },
+      "26(a)": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "26(a)",
+        "basis": "printed_table_cells"
+      },
+      "26(b)": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "26(b)",
+        "basis": "printed_table_cells"
+      }
+    },
     "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         7
@@ -916,6 +3179,9 @@
       "17(b)": [
         24
       ],
+      "18": [
+        24
+      ],
       "19": [
         29
       ],
@@ -954,11 +3220,286 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 37,
-    "scheme_issues": [
-      "10: scheme cap not verified",
-      "13(b): scheme cap not verified"
-    ],
+    "scheme_caps_matched": 39,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2(a)(i)": 4,
+      "2(a)(ii)": 1,
+      "2(b)": 2,
+      "3": 2,
+      "4(a)": 2,
+      "4(b)": 2,
+      "4(c)": 2,
+      "5(a)": 1,
+      "5(b)": 2,
+      "5(c)": 3,
+      "6(a)": 1,
+      "6(b)": 1,
+      "6(c)": 1,
+      "7": 6,
+      "8(a)": 2,
+      "8(b)": 2,
+      "9(a)": 1,
+      "9(b)": 1,
+      "9(c)": 1,
+      "10": 4,
+      "11": 4,
+      "12(a)": 1,
+      "12(b)": 1,
+      "12(c)": 1,
+      "13(a)": 2,
+      "13(b)": 4,
+      "13(c)": 2,
+      "14": 13,
+      "15": 2,
+      "16(a)": 1,
+      "16(b)": 2,
+      "17": 3,
+      "18": 3,
+      "19": 3,
+      "20": 2,
+      "21": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2(a)(i)": {
+        "marks": 4,
+        "pdf_page": 8,
+        "printed_label": "2(a)(i)",
+        "basis": "printed_table_cells"
+      },
+      "2(a)(ii)": {
+        "marks": 1,
+        "pdf_page": 8,
+        "printed_label": "2(a)(ii)",
+        "basis": "printed_table_cells"
+      },
+      "2(b)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "2(b)",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4(a)": {
+        "marks": 2,
+        "pdf_page": 9,
+        "printed_label": "4(a)",
+        "basis": "printed_table_cells"
+      },
+      "4(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "4(b)",
+        "basis": "printed_table_cells"
+      },
+      "4(c)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "4(c)",
+        "basis": "printed_table_cells"
+      },
+      "5(a)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "5(a)",
+        "basis": "printed_table_cells"
+      },
+      "5(b)": {
+        "marks": 2,
+        "pdf_page": 11,
+        "printed_label": "5(b)",
+        "basis": "printed_table_cells"
+      },
+      "5(c)": {
+        "marks": 3,
+        "pdf_page": 11,
+        "printed_label": "5(c)",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(c)": {
+        "marks": 1,
+        "pdf_page": 12,
+        "printed_label": "6(c)",
+        "basis": "printed_table_cells"
+      },
+      "7": {
+        "marks": 6,
+        "pdf_page": 13,
+        "printed_label": "7",
+        "basis": "printed_table_cells"
+      },
+      "8(a)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 14,
+        "printed_label": "8(b)",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "9(a)",
+        "basis": "printed_table_cells"
+      },
+      "9(b)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "9(b)",
+        "basis": "printed_table_cells"
+      },
+      "9(c)": {
+        "marks": 1,
+        "pdf_page": 15,
+        "printed_label": "9(c)",
+        "basis": "printed_table_cells"
+      },
+      "10": {
+        "marks": 4,
+        "pdf_page": 15,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 4,
+        "pdf_page": 15,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "12(b)",
+        "basis": "printed_table_cells"
+      },
+      "12(c)": {
+        "marks": 1,
+        "pdf_page": 16,
+        "printed_label": "12(c)",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 2,
+        "pdf_page": 16,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 4,
+        "pdf_page": 17,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "13(c)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "13(c)",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 13,
+        "pdf_page": 18,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "15",
+        "basis": "printed_table_cells"
+      },
+      "16(a)": {
+        "marks": 1,
+        "pdf_page": 19,
+        "printed_label": "16(a)",
+        "basis": "printed_table_cells"
+      },
+      "16(b)": {
+        "marks": 2,
+        "pdf_page": 20,
+        "printed_label": "16(b)",
+        "basis": "printed_table_cells"
+      },
+      "17": {
+        "marks": 3,
+        "pdf_page": 20,
+        "printed_label": "17",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 3,
+        "pdf_page": 21,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 3,
+        "pdf_page": 22,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 2,
+        "pdf_page": 23,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
       "1(a)": [
         6
@@ -1085,15 +3626,324 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 38,
-    "scheme_issues": [
-      "4: scheme cap not verified",
-      "12: scheme cap not verified",
-      "13(b): scheme cap not verified",
-      "17: scheme cap not verified",
-      "18: scheme cap not verified"
-    ],
+    "scheme_caps_matched": 43,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3": 2,
+      "4": 4,
+      "5(a)": 1,
+      "5(b)": 2,
+      "6(a)": 1,
+      "6(b)": 1,
+      "6(c)": 3,
+      "6(d)": 3,
+      "6(e)": 2,
+      "7(a)": 1,
+      "7(b)": 1,
+      "7(c)": 1,
+      "8": 3,
+      "9": 2,
+      "10(a)": 1,
+      "10(b)": 1,
+      "10(c)": 3,
+      "11": 2,
+      "12": 4,
+      "13(a)": 1,
+      "13(b)": 2,
+      "14": 2,
+      "15(a)": 1,
+      "15(b)": 1,
+      "15(c)": 1,
+      "16": 2,
+      "17": 4,
+      "18": 2,
+      "19": 13,
+      "20(a)": 1,
+      "20(b)": 1,
+      "21": 2,
+      "22": 2,
+      "23": 1,
+      "24": 3,
+      "25(a)": 2,
+      "25(b)": 2,
+      "26(a)": 2,
+      "26(b)": 2
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(b)",
+        "basis": "printed_table_cells"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 7,
+        "printed_label": "1(c)",
+        "basis": "printed_table_cells"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 2,
+        "pdf_page": 7,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4": {
+        "marks": 4,
+        "pdf_page": 9,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5(a)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "5(a)",
+        "basis": "printed_table_cells"
+      },
+      "5(b)": {
+        "marks": 2,
+        "pdf_page": 10,
+        "printed_label": "5(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 10,
+        "printed_label": "6(b)",
+        "basis": "printed_table_cells"
+      },
+      "6(c)": {
+        "marks": 3,
+        "pdf_page": 10,
+        "printed_label": "6(c)",
+        "basis": "printed_table_cells"
+      },
+      "6(d)": {
+        "marks": 3,
+        "pdf_page": 11,
+        "printed_label": "6(d)",
+        "basis": "printed_table_cells"
+      },
+      "6(e)": {
+        "marks": 2,
+        "pdf_page": 12,
+        "printed_label": "6(e)",
+        "basis": "printed_table_cells"
+      },
+      "7(a)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(b)",
+        "basis": "printed_table_cells"
+      },
+      "7(c)": {
+        "marks": 1,
+        "pdf_page": 13,
+        "printed_label": "7(c)",
+        "basis": "printed_table_cells"
+      },
+      "8": {
+        "marks": 3,
+        "pdf_page": 13,
+        "printed_label": "8",
+        "basis": "printed_table_cells"
+      },
+      "9": {
+        "marks": 2,
+        "pdf_page": 13,
+        "printed_label": "9",
+        "basis": "printed_table_cells"
+      },
+      "10(a)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "10(a)",
+        "basis": "printed_table_cells"
+      },
+      "10(b)": {
+        "marks": 1,
+        "pdf_page": 14,
+        "printed_label": "10(b)",
+        "basis": "printed_table_cells"
+      },
+      "10(c)": {
+        "marks": 3,
+        "pdf_page": 14,
+        "printed_label": "10(c)",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 2,
+        "pdf_page": 15,
+        "printed_label": "11",
+        "basis": "printed_table_cells"
+      },
+      "12": {
+        "marks": 4,
+        "pdf_page": 16,
+        "printed_label": "12",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 1,
+        "pdf_page": 17,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "13(b)",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 2,
+        "pdf_page": 17,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15(a)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "15(a)",
+        "basis": "printed_table_cells"
+      },
+      "15(b)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "15(b)",
+        "basis": "printed_table_cells"
+      },
+      "15(c)": {
+        "marks": 1,
+        "pdf_page": 18,
+        "printed_label": "15(c)",
+        "basis": "printed_table_cells"
+      },
+      "16": {
+        "marks": 2,
+        "pdf_page": 18,
+        "printed_label": "16",
+        "basis": "printed_table_cells"
+      },
+      "17": {
+        "marks": 4,
+        "pdf_page": 18,
+        "printed_label": "17",
+        "basis": "printed_table_cells"
+      },
+      "18": {
+        "marks": 2,
+        "pdf_page": 19,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 13,
+        "pdf_page": 20,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20(a)": {
+        "marks": 1,
+        "pdf_page": 21,
+        "printed_label": "20(a)",
+        "basis": "printed_table_cells"
+      },
+      "20(b)": {
+        "marks": 1,
+        "pdf_page": 21,
+        "printed_label": "20(b)",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 2,
+        "pdf_page": 21,
+        "printed_label": "21",
+        "basis": "printed_table_cells"
+      },
+      "22": {
+        "marks": 2,
+        "pdf_page": 22,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 1,
+        "pdf_page": 23,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      },
+      "24": {
+        "marks": 3,
+        "pdf_page": 23,
+        "printed_label": "24",
+        "basis": "printed_table_cells"
+      },
+      "25(a)": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "25(a)",
+        "basis": "printed_table_cells"
+      },
+      "25(b)": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "25(b)",
+        "basis": "printed_table_cells"
+      },
+      "26(a)": {
+        "marks": 2,
+        "pdf_page": 24,
+        "printed_label": "26(a)",
+        "basis": "printed_table_cells"
+      },
+      "26(b)": {
+        "marks": 2,
+        "pdf_page": 25,
+        "printed_label": "26(b)",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {
+      "1(a)": [
+        6
+      ],
+      "1(b)": [
+        6
+      ],
+      "1(c)": [
+        6
+      ],
       "2": [
         7
       ],
@@ -1123,6 +3973,15 @@
       ],
       "6(e)": [
         14
+      ],
+      "7(a)": [
+        15
+      ],
+      "7(b)": [
+        15
+      ],
+      "7(c)": [
+        15
       ],
       "8": [
         16
@@ -1154,6 +4013,15 @@
       "14": [
         21
       ],
+      "15(a)": [
+        22
+      ],
+      "15(b)": [
+        22
+      ],
+      "15(c)": [
+        22
+      ],
       "16": [
         23
       ],
@@ -1162,6 +4030,9 @@
       ],
       "18": [
         25
+      ],
+      "19": [
+        26
       ],
       "20(a)": [
         27
@@ -1201,34 +4072,321 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 19,
-    "scheme_issues": [
-      "1(b): scheme row absent",
-      "1(c): scheme row absent",
-      "4(a)(ii): scheme row absent",
-      "4(b): scheme row absent",
-      "6(b): scheme row absent",
-      "7(b): scheme row absent",
-      "8(b): scheme row absent",
-      "9(b): scheme row absent",
-      "9(c): scheme row absent",
-      "10(b): scheme row absent",
-      "10(c): scheme row absent",
-      "11(b): scheme row absent",
-      "13(b): scheme row absent",
-      "13(c): scheme row absent",
-      "14: scheme cap not verified",
-      "15(b): scheme row absent",
-      "15(c): scheme row absent",
-      "16(b): scheme row absent",
-      "17: scheme cap not verified",
-      "18(b): scheme row absent",
-      "19: scheme cap not verified",
-      "21(b): scheme row absent",
-      "23: scheme cap not verified",
-      "24: scheme cap not verified",
-      "25: scheme cap not verified"
-    ],
+    "scheme_caps_matched": 44,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3": 2,
+      "4(a)(i)": 1,
+      "4(a)(ii)": 1,
+      "4(b)": 2,
+      "5": 3,
+      "6(a)": 1,
+      "6(b)": 1,
+      "7(a)": 2,
+      "7(b)": 2,
+      "8(a)": 2,
+      "8(b)": 2,
+      "9(a)": 1,
+      "9(b)": 1,
+      "9(c)": 1,
+      "10(a)": 2,
+      "10(b)": 2,
+      "10(c)": 2,
+      "11(a)": 2,
+      "11(b)": 2,
+      "12": 2,
+      "13(a)": 4,
+      "13(b)": 1,
+      "13(c)": 1,
+      "14": 3,
+      "15(a)": 1,
+      "15(b)": 1,
+      "15(c)": 1,
+      "16(a)": 1,
+      "16(b)": 2,
+      "17": 2,
+      "18(a)": 2,
+      "18(b)": 1,
+      "19": 13,
+      "20": 2,
+      "21(a)": 2,
+      "21(b)": 1,
+      "22": 4,
+      "23": 3,
+      "24": 2,
+      "25": 4
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 27,
+        "printed_label": "2",
+        "basis": "printed_table_cells"
+      },
+      "3": {
+        "marks": 2,
+        "pdf_page": 28,
+        "printed_label": "3",
+        "basis": "printed_table_cells"
+      },
+      "4(a)(i)": {
+        "marks": 1,
+        "pdf_page": 29,
+        "printed_label": "4(a)(i)",
+        "basis": "printed_table_cells"
+      },
+      "4(a)(ii)": {
+        "marks": 1,
+        "pdf_page": 29,
+        "printed_label": "4(a)(ii)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4(b)": {
+        "marks": 2,
+        "pdf_page": 30,
+        "printed_label": "4(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "5": {
+        "marks": 3,
+        "pdf_page": 31,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 32,
+        "printed_label": "6(a)",
+        "basis": "printed_table_cells"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 33,
+        "printed_label": "6(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7(a)": {
+        "marks": 2,
+        "pdf_page": 33,
+        "printed_label": "7(a)",
+        "basis": "printed_table_cells"
+      },
+      "7(b)": {
+        "marks": 2,
+        "pdf_page": 33,
+        "printed_label": "7(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "8(a)": {
+        "marks": 2,
+        "pdf_page": 34,
+        "printed_label": "8(a)",
+        "basis": "printed_table_cells"
+      },
+      "8(b)": {
+        "marks": 2,
+        "pdf_page": 35,
+        "printed_label": "8(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(a)": {
+        "marks": 1,
+        "pdf_page": 36,
+        "printed_label": "9(a)",
+        "basis": "printed_table_cells"
+      },
+      "9(b)": {
+        "marks": 1,
+        "pdf_page": 36,
+        "printed_label": "9(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(c)": {
+        "marks": 1,
+        "pdf_page": 36,
+        "printed_label": "9(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(a)": {
+        "marks": 2,
+        "pdf_page": 36,
+        "printed_label": "10(a)",
+        "basis": "printed_table_cells"
+      },
+      "10(b)": {
+        "marks": 2,
+        "pdf_page": 37,
+        "printed_label": "10(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10(c)": {
+        "marks": 2,
+        "pdf_page": 38,
+        "printed_label": "10(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "11(a)": {
+        "marks": 2,
+        "pdf_page": 39,
+        "printed_label": "11(a)",
+        "basis": "printed_table_cells"
+      },
+      "11(b)": {
+        "marks": 2,
+        "pdf_page": 40,
+        "printed_label": "11(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12": {
+        "marks": 2,
+        "pdf_page": 41,
+        "printed_label": "12",
+        "basis": "printed_table_cells"
+      },
+      "13(a)": {
+        "marks": 4,
+        "pdf_page": 42,
+        "printed_label": "13(a)",
+        "basis": "printed_table_cells"
+      },
+      "13(b)": {
+        "marks": 1,
+        "pdf_page": 42,
+        "printed_label": "13(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13(c)": {
+        "marks": 1,
+        "pdf_page": 42,
+        "printed_label": "13(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "14": {
+        "marks": 3,
+        "pdf_page": 43,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15(a)": {
+        "marks": 1,
+        "pdf_page": 44,
+        "printed_label": "15(a)",
+        "basis": "printed_table_cells"
+      },
+      "15(b)": {
+        "marks": 1,
+        "pdf_page": 44,
+        "printed_label": "15(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "15(c)": {
+        "marks": 1,
+        "pdf_page": 44,
+        "printed_label": "15(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "16(a)": {
+        "marks": 1,
+        "pdf_page": 45,
+        "printed_label": "16(a)",
+        "basis": "printed_table_cells"
+      },
+      "16(b)": {
+        "marks": 2,
+        "pdf_page": 45,
+        "printed_label": "16(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17": {
+        "marks": 2,
+        "pdf_page": 46,
+        "printed_label": "17",
+        "basis": "printed_table_cells"
+      },
+      "18(a)": {
+        "marks": 2,
+        "pdf_page": 47,
+        "printed_label": "18(a)",
+        "basis": "printed_table_cells"
+      },
+      "18(b)": {
+        "marks": 1,
+        "pdf_page": 48,
+        "printed_label": "18(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "19": {
+        "marks": 13,
+        "pdf_page": 48,
+        "printed_label": "19",
+        "basis": "printed_table_cells"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 50,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21(a)": {
+        "marks": 2,
+        "pdf_page": 51,
+        "printed_label": "21(a)",
+        "basis": "printed_table_cells"
+      },
+      "21(b)": {
+        "marks": 1,
+        "pdf_page": 52,
+        "printed_label": "21(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "22": {
+        "marks": 4,
+        "pdf_page": 52,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 3,
+        "pdf_page": 55,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      },
+      "24": {
+        "marks": 2,
+        "pdf_page": 56,
+        "printed_label": "24",
+        "basis": "printed_table_cells"
+      },
+      "25": {
+        "marks": 4,
+        "pdf_page": 57,
+        "printed_label": "25",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {},
     "report_status": "no_public_report_listed"
   },
@@ -1237,34 +4395,279 @@
     "printed_marks_detected": 90,
     "official_marks": 90,
     "unresolved_question_labels": [],
-    "scheme_caps_matched": 13,
-    "scheme_issues": [
-      "1(b): scheme row absent",
-      "1(c): scheme row absent",
-      "2: scheme cap not verified",
-      "3(b): scheme row absent",
-      "3(c): scheme row absent",
-      "3(d): scheme row absent",
-      "4: scheme cap not verified",
-      "6(a): scheme cap not verified",
-      "6(b): scheme row absent",
-      "8: scheme cap not verified",
-      "9(b): scheme row absent",
-      "9(c): scheme row absent",
-      "11: scheme cap not verified",
-      "12(b): scheme row absent",
-      "12(c): scheme row absent",
-      "15(b): scheme row absent",
-      "15(c): scheme row absent",
-      "16(b): scheme row absent",
-      "17: scheme cap not verified",
-      "18: scheme cap not verified",
-      "19: scheme cap not verified",
-      "20: scheme cap not verified",
-      "21: scheme cap not verified",
-      "22: scheme cap not verified",
-      "25: scheme cap not verified"
-    ],
+    "scheme_caps_matched": 38,
+    "expected_caps": {
+      "1(a)": 1,
+      "1(b)": 1,
+      "1(c)": 1,
+      "2": 2,
+      "3(a)": 1,
+      "3(b)": 1,
+      "3(c)": 2,
+      "3(d)": 2,
+      "4": 3,
+      "5": 2,
+      "6(a)": 1,
+      "6(b)": 1,
+      "7": 2,
+      "8": 4,
+      "9(a)": 1,
+      "9(b)": 1,
+      "9(c)": 1,
+      "10": 2,
+      "11": 2,
+      "12(a)": 1,
+      "12(b)": 2,
+      "12(c)": 2,
+      "13": 6,
+      "14": 6,
+      "15(a)": 1,
+      "15(b)": 1,
+      "15(c)": 1,
+      "16(a)": 1,
+      "16(b)": 1,
+      "17": 2,
+      "18": 4,
+      "19": 13,
+      "20": 2,
+      "21": 2,
+      "22": 5,
+      "23": 2,
+      "24": 4,
+      "25": 3
+    },
+    "scheme_cap_evidence": {
+      "1(a)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(a)",
+        "basis": "printed_table_cells"
+      },
+      "1(b)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "1(c)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "1(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "2": {
+        "marks": 2,
+        "pdf_page": 27,
+        "printed_label": "2",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(a)": {
+        "marks": 1,
+        "pdf_page": 27,
+        "printed_label": "3(a)",
+        "basis": "printed_table_cells"
+      },
+      "3(b)": {
+        "marks": 1,
+        "pdf_page": 28,
+        "printed_label": "3(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(c)": {
+        "marks": 2,
+        "pdf_page": 28,
+        "printed_label": "3(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "3(d)": {
+        "marks": 2,
+        "pdf_page": 29,
+        "printed_label": "3(d)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "4": {
+        "marks": 3,
+        "pdf_page": 29,
+        "printed_label": "4",
+        "basis": "printed_table_cells"
+      },
+      "5": {
+        "marks": 2,
+        "pdf_page": 30,
+        "printed_label": "5",
+        "basis": "printed_table_cells"
+      },
+      "6(a)": {
+        "marks": 1,
+        "pdf_page": 30,
+        "printed_label": "6(a)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "6(b)": {
+        "marks": 1,
+        "pdf_page": 30,
+        "printed_label": "6(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "7": {
+        "marks": 2,
+        "pdf_page": 31,
+        "printed_label": "7",
+        "basis": "printed_table_cells"
+      },
+      "8": {
+        "marks": 4,
+        "pdf_page": 31,
+        "printed_label": "8",
+        "basis": "printed_table_cells"
+      },
+      "9(a)": {
+        "marks": 1,
+        "pdf_page": 34,
+        "printed_label": "9(a)",
+        "basis": "printed_table_cells"
+      },
+      "9(b)": {
+        "marks": 1,
+        "pdf_page": 34,
+        "printed_label": "9(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "9(c)": {
+        "marks": 1,
+        "pdf_page": 34,
+        "printed_label": "9(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "10": {
+        "marks": 2,
+        "pdf_page": 34,
+        "printed_label": "10",
+        "basis": "printed_table_cells"
+      },
+      "11": {
+        "marks": 2,
+        "pdf_page": 34,
+        "printed_label": "11",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12(a)": {
+        "marks": 1,
+        "pdf_page": 35,
+        "printed_label": "12(a)",
+        "basis": "printed_table_cells"
+      },
+      "12(b)": {
+        "marks": 2,
+        "pdf_page": 35,
+        "printed_label": "12(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "12(c)": {
+        "marks": 2,
+        "pdf_page": 36,
+        "printed_label": "12(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "13": {
+        "marks": 6,
+        "pdf_page": 36,
+        "printed_label": "13",
+        "basis": "printed_table_cells"
+      },
+      "14": {
+        "marks": 6,
+        "pdf_page": 37,
+        "printed_label": "14",
+        "basis": "printed_table_cells"
+      },
+      "15(a)": {
+        "marks": 1,
+        "pdf_page": 38,
+        "printed_label": "15(a)",
+        "basis": "printed_table_cells"
+      },
+      "15(b)": {
+        "marks": 1,
+        "pdf_page": 38,
+        "printed_label": "15(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "15(c)": {
+        "marks": 1,
+        "pdf_page": 38,
+        "printed_label": "15(c)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "16(a)": {
+        "marks": 1,
+        "pdf_page": 38,
+        "printed_label": "16(a)",
+        "basis": "printed_table_cells"
+      },
+      "16(b)": {
+        "marks": 1,
+        "pdf_page": 38,
+        "printed_label": "16(b)",
+        "basis": "printed_ruled_mark_column"
+      },
+      "17": {
+        "marks": 2,
+        "pdf_page": 38,
+        "printed_label": "17",
+        "basis": "printed_ruled_mark_column"
+      },
+      "18": {
+        "marks": 4,
+        "pdf_page": 38,
+        "printed_label": "18",
+        "basis": "printed_table_cells"
+      },
+      "19": {
+        "marks": 13,
+        "pdf_page": 39,
+        "printed_label": "19",
+        "basis": "printed_ruled_mark_column"
+      },
+      "20": {
+        "marks": 2,
+        "pdf_page": 42,
+        "printed_label": "20",
+        "basis": "printed_table_cells"
+      },
+      "21": {
+        "marks": 2,
+        "pdf_page": 42,
+        "printed_label": "21",
+        "basis": "printed_ruled_mark_column"
+      },
+      "22": {
+        "marks": 5,
+        "pdf_page": 42,
+        "printed_label": "22",
+        "basis": "printed_table_cells"
+      },
+      "23": {
+        "marks": 2,
+        "pdf_page": 43,
+        "printed_label": "23",
+        "basis": "printed_table_cells"
+      },
+      "24": {
+        "marks": 4,
+        "pdf_page": 43,
+        "printed_label": "24",
+        "basis": "printed_table_cells"
+      },
+      "25": {
+        "marks": 3,
+        "pdf_page": 44,
+        "printed_label": "25",
+        "basis": "printed_table_cells"
+      }
+    },
+    "scheme_issues": [],
+    "tariff_discrepancies": {},
     "report_part_pages": {},
     "report_status": "no_public_report_listed"
   }

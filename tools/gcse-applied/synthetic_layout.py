@@ -7,6 +7,8 @@ import fitz
 from PIL import Image
 
 import aqa
+from ocr import marking_tables, marks_for
+from reports import report_data
 from tools.boards.aqa.science_render import render
 
 
@@ -54,6 +56,53 @@ def write_pair(scratch):
     return question,scheme
 
 
+def ocr_fixtures(scratch):
+    scheme = scratch/'synthetic-ocr-scheme.pdf'
+    report = scratch/'synthetic-ocr-report.pdf'
+    with fitz.open() as pdf:
+        text(pdf.new_page(),(54,94),'Synthetic OCR layout fixture')
+        page = pdf.new_page(width=842,height=595)
+        columns = [42,70,103,437,535,801]
+        rows = [68,94,149,204]
+        for x in columns+[590,650,715]:
+            page.draw_line((x,rows[0]),(x,rows[-1]))
+        for y in rows:
+            page.draw_line((columns[0],y),(columns[-1],y))
+        for x,label in [(48,'Question'),(184,'Answer'),(472,'Mark'),(558,'Guidance')]:
+            text(page,(x,85),label,bold=True)
+        for y,label,cap in [(115,'(a)','4 [2+2]'),(171,'(b)','2 [1+1]')]:
+            text(page,(50,y),'4')
+            text(page,(75,y),label)
+            text(page,(120,y),'Synthetic marking evidence')
+            text(page,(474,y),cap)
+        pdf.save(scheme)
+    units = [{'label':'4(a)','parent':'4','marks':4},{'label':'4(b)','parent':'4','marks':2}]
+    matches, issues, discrepancies = marking_tables(scheme,{'cover_page':1},units)
+    assert not issues and not discrepancies and sorted(matches)==['4(a)','4(b)'],issues
+    assert all(row['basis']=='printed_ruled_mark_column' for row in matches.values())
+    assert matches['4(a)']['marks']==4 and matches['4(b)']['marks']==2
+    assert all(row['cap_page']==2 for row in matches.values())
+    assert marks_for('4 [1+2]') is None
+    assert marks_for('[2+2] 4')==4
+    assert marks_for('1 x AO2 1 x AO3')==2
+    assert marks_for('2 1xAO1 1xAO2')==2
+    assert marks_for('4 1xAO1 2xAO2') is None
+
+    with fitz.open() as pdf:
+        text(pdf.new_page(),(54,94),'Synthetic report fixture')
+        page = pdf.new_page()
+        text(page,(56,82),'Contents')
+        text(page,(56,110),'Question 4 (a) and (b) ..... 3')
+        text(pdf.new_page(),(56,86),'Question 4 (a) and (b)*',bold=True)
+        pdf.save(report)
+    header = {'paper_id':'OCR_J203_SYNTHETIC','subject_id':'SYNTHETIC_SUBJECT'}
+    source = {'cover_page':1,'sha256':'synthetic','url':'https://example.invalid/fixture.pdf'}
+    sections = report_data(report,header,source,units)['sections']
+    assert len(sections)==1 and sections[0]['pages']==[3]
+    assert sections[0]['targets']==[{'q':'4','part':'4(a)'},{'q':'4','part':'4(b)'}]
+    assert sections[0]['paras']==[]
+
+
 def main():
     with TemporaryDirectory(prefix='ppp-gcse-applied-fixture-') as raw:
         qpaper,scheme = write_pair(Path(raw))
@@ -75,7 +124,8 @@ def main():
                                      (spdf,schemes[unit['label']]['regions'])]:
                     image = Image.open(io.BytesIO(render(doc,regions)))
                     assert image.format=='WEBP' and image.width>200 and image.convert('L').getextrema()[0]<100
-    print('Synthetic item, inline table, scored parts, earlier-answer dependency and exact marking crops pass.')
+        ocr_fixtures(Path(raw))
+    print('Synthetic case and dependency crops, OCR ruled caps, and OCR shared report page links pass.')
 
 
 if __name__ == '__main__':
