@@ -48,6 +48,11 @@ The card at the top of the page (built from the owner's mock, 3 December 2026) s
 - **Chart:** the dashed plan line runs straight from the first day of work to the goal date,
   the blue line is what has been done, the red line is today, and the dotted line carries the
   last seven days' pace a week forward. "View as table" lists the last 14 days.
+- **Zoom:** scrolling the mouse wheel (or trackpad) over the chart zooms in around the pointer,
+  and the + and − buttons zoom on today. The closest zoom is 7 days, the widest the whole road;
+  at either limit the wheel scrolls the page as normal. Zoomed in, the y axis fits the days on
+  show (in questions), each day gets a dot with "+N" done that day (hover for the details),
+  and dragging sideways moves along the road. "Show all" goes back to the whole road.
 - **Last three days:** each day's answers against that day's target.
 
 ## Who sees it

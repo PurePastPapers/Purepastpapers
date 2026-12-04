@@ -202,7 +202,23 @@
 .road__key--plan { background: var(--ink); }
 .road__key--you { background: var(--series-1); }
 .road__key--today { background: var(--crit); }
-.road__chart { min-height: 230px; margin-top: 8px; }
+.road__zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.road__zoom-hint { color: var(--ink-2); font-size: 13.5px; }
+.road__zoom-buttons { display: flex; gap: 6px; }
+.road__zoom-buttons .btn { min-width: 36px; justify-content: center; }
+.road__zoom-buttons .btn:disabled { opacity: 0.45; cursor: default; }
+.road__chart { min-height: 230px; margin-top: 8px; touch-action: pan-y; user-select: none; }
+.road__chart.is-zoomed { cursor: grab; }
+.road__chart.is-dragging { cursor: grabbing; }
+.road-chart__day { fill: var(--surface); stroke: var(--series-1); stroke-width: 2.5; }
+.road-chart__count { fill: var(--ink); font: 800 11.5px var(--font); }
 .road-chart { display: block; overflow: visible; }
 .road-chart__grid { stroke: var(--line); stroke-width: 1; }
 .road-chart__axis { fill: var(--ink-2); font: 12px var(--font); }

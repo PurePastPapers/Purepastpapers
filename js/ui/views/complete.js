@@ -30,43 +30,127 @@ function savedRoad() {
   try { return localStorage.getItem(ROAD_KEY) || 'all'; } catch { return 'all'; }
 }
 
+/** Positions on the chart run in days from the start of the first day of work, so a day's
+ * count sits at the end of that day. The zoom window is a range of positions; the closest
+ * zoom shows a week, the widest the whole road. */
+const ROAD_MIN_DAYS = 7;
+const roadSpan = (plan) => Math.max(1, plan.end - plan.start + 1);
+function clampView(plan, from, to) {
+  const span = roadSpan(plan);
+  const width = Math.min(span, Math.max(Math.min(span, ROAD_MIN_DAYS), to - from));
+  const start = Math.min(span - width, Math.max(0, from));
+  return { from: start, to: start + width };
+}
+const niceStep = (range, ticks) => {
+  const raw = range / ticks;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 5, 10].map((m) => m * power).find((step) => step >= raw) ?? 10 * power;
+};
+
 /**
  * The Road to 100% chart: the straight plan line from the first day of work to the goal
  * date, what has been done each day, today, and the last week's pace carried a week forward.
- * Drawn at the container's width, so the text stays readable on a phone. x runs in days from
- * the start of the first day; a day's count sits at the end of that day.
+ * Drawn at the container's width, so the text stays readable on a phone. Zoomed in, the
+ * y axis fits the days on show and each day gets a dot with what was done that day.
  */
-function roadSvg(plan, width) {
+function roadSvg(plan, width, view) {
   const height = width < 520 ? 230 : 270;
   const margin = { top: 22, right: 14, bottom: 30, left: 46 };
   const plotW = Math.max(1, width - margin.left - margin.right);
   const plotH = height - margin.top - margin.bottom;
-  const span = Math.max(1, plan.end - plan.start + 1);
-  const x = (position) => margin.left + (plotW * Math.min(span, Math.max(0, position))) / span;
-  const y = (done) => margin.top + plotH * (1 - (plan.total ? done / plan.total : 0));
+  const span = roadSpan(plan);
+  const { from, to } = view ?? { from: 0, to: span };
+  const zoomed = to - from < span - 0.01;
   const at = (day) => day - plan.start + 1; // end of that day
+  const planAt = (position) => (plan.total * Math.min(span, Math.max(0, position))) / span;
+  const actualPoints = [[0, 0], ...plan.points.map((p) => [at(p.day), p.done])];
+  const actualAt = (position) => {
+    for (let i = 1; i < actualPoints.length; i += 1) {
+      const [x0, y0] = actualPoints[i - 1];
+      const [x1, y1] = actualPoints[i];
+      if (position <= x1) return y0 + ((y1 - y0) * (position - x0)) / ((x1 - x0) || 1);
+    }
+    return null; // after today
+  };
+  // y range: the whole road, or (zoomed) the plan and your line on show, padded so lines don't
+  // touch the edges. The dotted projection is left out so it can't squash the days flat.
+  let lo = 0;
+  let hi = plan.total || 1;
+  if (zoomed) {
+    const values = [planAt(from), planAt(to)];
+    for (const position of [from, to]) { const v = actualAt(position); if (v !== null) values.push(v); }
+    for (const [px, py] of actualPoints) if (px >= from && px <= to) values.push(py);
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const pad = Math.max(2, (max - min) * 0.12);
+    lo = Math.max(0, min - pad);
+    hi = Math.min(plan.total || 1, max + pad * 2); // room above for the day counts
+    if (hi - lo < 4) hi = lo + 4;
+  }
+  const x = (position) => margin.left + (plotW * (position - from)) / (to - from);
+  const y = (done) => margin.top + plotH * (1 - (done - lo) / (hi - lo));
   const path = (points) => points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join(' ');
-  const actual = [[x(0), y(0)], ...plan.points.map((p) => [x(at(p.day)), y(p.done)])];
-  const [dotX, dotY] = actual[actual.length - 1];
+  const inView = (position) => position >= from - 1e-6 && position <= to + 1e-6;
+  const todayPos = at(plan.today);
+  const dotX = x(todayPos);
+  const dotY = y(plan.done);
   const todayLabelLeft = dotX > width - 70;
-  const mid = plan.start + Math.round((span - 1) / 2);
-  const grid = [0, 25, 50, 75, 100];
+
+  // Gridlines: quarters of the road, or (zoomed) round question counts.
+  const grid = zoomed
+    ? (() => {
+      const step = niceStep(hi - lo, 4);
+      const lines = [];
+      for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) lines.push({ value: v, label: count(v) });
+      return lines;
+    })()
+    : [0, 25, 50, 75, 100].map((percent) => ({ value: (plan.total * percent) / 100, label: `${percent}%` }));
+
+  // x labels: start, middle and goal date, or (zoomed) days spaced to fit.
+  const days = to - from;
+  let xLabels;
+  if (zoomed) {
+    const every = [1, 2, 3, 7, 14, 30].find((step) => (plotW / days) * step >= 56) ?? 30;
+    xLabels = [];
+    const first = Math.ceil(from);
+    for (let position = first; position <= to; position += 1) {
+      if ((position - first) % every === 0 && position >= 1) xLabels.push({ position, day: plan.start + position - 1 });
+    }
+  } else {
+    const mid = plan.start + Math.round((span - 1) / 2);
+    xLabels = [{ position: 0, day: plan.start, anchor: 'start' }];
+    if (span > 20) xLabels.push({ position: at(mid), day: mid });
+    xLabels.push({ position: span, day: plan.end, anchor: 'end' });
+  }
+
+  // Day dots when zoomed in far enough to tell days apart, with what was done that day.
+  const showDots = zoomed && days <= 45;
+  const showCounts = zoomed && plotW / days >= 26;
+  const dayDots = showDots
+    ? plan.points.map((point, index) => ({ ...point, position: at(point.day), that: point.done - (index ? plan.points[index - 1].done : 0) }))
+      .filter((point) => inView(point.position) && point.day !== plan.today)
+    : [];
+
   return html`<svg class="road-chart" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"
-      aria-label="${`Plan line from ${fmtDayMonth(dateOfDay(plan.start))} to ${fmtDayMonth(dateOfDay(plan.end))}. ${count(plan.done)} of ${count(plan.total)} done; the plan wanted ${count(plan.planned)} by now.`}">
-    ${grid.map((percent) => html`<line class="road-chart__grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y((plan.total * percent) / 100)}" y2="${y((plan.total * percent) / 100)}"></line>
-      <text class="road-chart__axis" x="${margin.left - 10}" y="${y((plan.total * percent) / 100) + 4}" text-anchor="end">${percent}%</text>`)}
-    <text class="road-chart__axis" x="${margin.left}" y="${height - 8}">${fmtDayMonth(dateOfDay(plan.start))}</text>
-    ${span > 20 ? html`<text class="road-chart__axis" x="${x(at(mid))}" y="${height - 8}" text-anchor="middle">${fmtDayMonth(dateOfDay(mid))}</text>` : ''}
-    <text class="road-chart__axis" x="${width - margin.right}" y="${height - 8}" text-anchor="end">${fmtDayMonth(dateOfDay(plan.end))}</text>
-    <path class="road-chart__plan" d="${path([[x(0), y(0)], [x(span), y(plan.total)]])}"></path>
-    <text class="road-chart__note" x="${x(span) - 6}" y="${y(plan.total) - 8}" text-anchor="end">Plan line</text>
-    <line class="road-chart__today" x1="${dotX}" x2="${dotX}" y1="${margin.top}" y2="${margin.top + plotH + 6}"></line>
-    <text class="road-chart__today-label" x="${todayLabelLeft ? dotX - 8 : dotX + 8}" y="${margin.top + 14}" text-anchor="${todayLabelLeft ? 'end' : 'start'}">Today</text>
-    ${plan.projection.day > plan.today
-      ? html`<path class="road-chart__projection" d="${path([[dotX, dotY], [x(at(plan.projection.day)), y(plan.projection.done)]])}"></path>`
-      : ''}
-    <path class="road-chart__actual" d="${path(actual)}"></path>
-    <circle class="road-chart__dot" cx="${dotX}" cy="${dotY}" r="7"></circle>
+      aria-label="${`Plan line from ${fmtDayMonth(dateOfDay(plan.start))} to ${fmtDayMonth(dateOfDay(plan.end))}. ${count(plan.done)} of ${count(plan.total)} done; the plan wanted ${count(plan.planned)} by now.${zoomed ? ` Zoomed in on ${fmtDayMonth(dateOfDay(plan.start + Math.max(0, Math.ceil(from) - 1)))} to ${fmtDayMonth(dateOfDay(plan.start + Math.floor(to) - 1))}.` : ''}`}">
+    <defs><clipPath id="road-clip"><rect x="${margin.left}" y="${margin.top - 10}" width="${plotW}" height="${plotH + 20}"></rect></clipPath></defs>
+    ${grid.map((line) => html`<line class="road-chart__grid" x1="${margin.left}" x2="${width - margin.right}" y1="${y(line.value)}" y2="${y(line.value)}"></line>
+      <text class="road-chart__axis" x="${margin.left - 10}" y="${y(line.value) + 4}" text-anchor="end">${line.label}</text>`)}
+    ${xLabels.map((label) => html`<text class="road-chart__axis" x="${x(label.position)}" y="${height - 8}" text-anchor="${label.anchor ?? 'middle'}">${fmtDayMonth(dateOfDay(label.day))}</text>`)}
+    <g clip-path="url(#road-clip)">
+      <path class="road-chart__plan" d="${path([[x(0), y(0)], [x(span), y(plan.total)]])}"></path>
+      ${inView(todayPos) ? html`<line class="road-chart__today" x1="${dotX}" x2="${dotX}" y1="${margin.top}" y2="${margin.top + plotH + 6}"></line>` : ''}
+      ${plan.projection.day > plan.today
+        ? html`<path class="road-chart__projection" d="${path([[dotX, dotY], [x(at(plan.projection.day)), y(plan.projection.done)]])}"></path>`
+        : ''}
+      <path class="road-chart__actual" d="${path(actualPoints.map(([px, py]) => [x(px), y(py)]))}"></path>
+      ${dayDots.map((point) => html`<circle class="road-chart__day" cx="${x(point.position)}" cy="${y(point.done)}" r="4"><title>${`${fmtDayMonth(dateOfDay(point.day))}: ${count(point.that)} done that day, ${count(point.done)} in total (plan: ${count(plan.planBy(point.day))})`}</title></circle>
+        ${showCounts ? html`<text class="road-chart__count" x="${x(point.position)}" y="${y(point.done) - 10}" text-anchor="middle">+${count(point.that)}</text>` : ''}`)}
+      ${inView(todayPos) ? html`<circle class="road-chart__dot" cx="${dotX}" cy="${dotY}" r="7"><title>${`Today: ${count(plan.doneToday)} done so far, ${count(plan.done)} in total`}</title></circle>
+        ${showCounts ? html`<text class="road-chart__count" x="${dotX}" y="${dotY - 13}" text-anchor="middle">+${count(plan.doneToday)}</text>` : ''}` : ''}
+    </g>
+    ${inView(span) && !zoomed ? html`<text class="road-chart__note" x="${x(span) - 6}" y="${y(plan.total) - 8}" text-anchor="end">Plan line</text>` : ''}
+    ${inView(todayPos) ? html`<text class="road-chart__today-label" x="${todayLabelLeft ? dotX - 8 : dotX + 8}" y="${zoomed ? margin.top + plotH - 6 : margin.top + 14}" text-anchor="${todayLabelLeft ? 'end' : 'start'}">Today</text>` : ''}
   </svg>`;
 }
 const pct = (part, total) => {
@@ -302,6 +386,14 @@ export async function mount(element, context) {
           <span><i class="road__key road__key--you"></i>You (actual)</span>
           <span><i class="road__key road__key--today"></i>Today</span>
         </p>
+        <div class="road__zoom" data-road-zoom>
+          <span class="road__zoom-hint">Scroll on the chart (or use + and −) to zoom in on the days. Drag to move along.</span>
+          <span class="road__zoom-buttons">
+            <button type="button" class="btn btn--sm" data-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" class="btn btn--sm" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn btn--sm" data-zoom="all">Show all</button>
+          </span>
+        </div>
         <div class="road__chart" data-road-chart></div>
         <details class="chart-table road__table"><summary>View as table</summary>
           <div class="table-wrap"><table class="table table--compact">
@@ -320,18 +412,104 @@ export async function mount(element, context) {
     chartCleanup?.();
     chartCleanup = null;
     const box = $('[data-road-chart]', element);
-    if (!box || !data.road.plan.total) return;
+    const plan = data.road.plan;
+    if (!box || !plan.total) return;
+    const span = Math.max(1, plan.end - plan.start + 1);
+    const controls = $('[data-road-zoom]', element);
+    let view = { from: 0, to: span };
     let width = 0;
+    const draw = () => {
+      setHtml(box, roadSvg(plan, width, view));
+      const zoomed = view.to - view.from < span - 0.01;
+      box.classList.toggle('is-zoomed', zoomed);
+      if (controls) {
+        $('[data-zoom="in"]', controls).disabled = view.to - view.from <= Math.min(span, ROAD_MIN_DAYS) + 0.01;
+        $('[data-zoom="out"]', controls).disabled = !zoomed;
+        $('[data-zoom="all"]', controls).disabled = !zoomed;
+      }
+    };
     const render = () => {
       const next = Math.floor(box.clientWidth);
       if (!next || next === width) return;
       width = next;
-      setHtml(box, roadSvg(data.road.plan, width));
+      draw();
     };
+    // Zoom by a factor around a position (in days); returns whether anything changed.
+    const zoom = (factor, anchor = (view.from + view.to) / 2) => {
+      const share = (anchor - view.from) / (view.to - view.from);
+      const size = (view.to - view.from) * factor;
+      const next = clampView(plan, anchor - share * size, anchor - share * size + size);
+      if (Math.abs(next.from - view.from) < 1e-6 && Math.abs(next.to - view.to) < 1e-6) return false;
+      view = next;
+      draw();
+      return true;
+    };
+    const positionAt = (clientX) => {
+      const rect = box.getBoundingClientRect();
+      const plotW = Math.max(1, rect.width - 46 - 14);
+      const share = Math.min(1, Math.max(0, (clientX - rect.left - 46) / plotW));
+      return view.from + share * (view.to - view.from);
+    };
+    // The page only stops scrolling when the chart actually zooms, so at either limit the
+    // wheel scrolls the page as normal.
+    const onWheel = (event) => {
+      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+      if (!delta) return;
+      const factor = Math.min(1.6, Math.max(0.6, Math.exp(delta * 0.004)));
+      if (zoom(factor, positionAt(event.clientX))) event.preventDefault();
+    };
+    // Drag sideways to move along the road when zoomed in.
+    let drag = null;
+    const onDown = (event) => {
+      if (view.to - view.from >= span - 0.01 || event.button > 0) return;
+      drag = { x: event.clientX, view, id: event.pointerId };
+      box.setPointerCapture?.(event.pointerId);
+      box.classList.add('is-dragging');
+    };
+    const onMove = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const rect = box.getBoundingClientRect();
+      const perPixel = (drag.view.to - drag.view.from) / Math.max(1, rect.width - 60);
+      const shift = (drag.x - event.clientX) * perPixel;
+      view = clampView(plan, drag.view.from + shift, drag.view.to + shift);
+      draw();
+    };
+    const onUp = () => {
+      drag = null;
+      box.classList.remove('is-dragging');
+    };
+    const onButton = (event) => {
+      const button = event.target.closest('[data-zoom]');
+      if (!button) return;
+      const kind = button.dataset.zoom;
+      if (kind === 'in') {
+        // Zoom in on today, keeping the days before it in view.
+        const size = (view.to - view.from) / 2;
+        const today = plan.today - plan.start + 1;
+        const next = clampView(plan, today - size * 0.8, today + size * 0.2);
+        if (next.to - next.from < view.to - view.from - 1e-6) { view = next; draw(); }
+      }
+      else if (kind === 'out') zoom(2);
+      else { view = { from: 0, to: span }; draw(); }
+    };
+    box.addEventListener('wheel', onWheel, { passive: false });
+    box.addEventListener('pointerdown', onDown);
+    box.addEventListener('pointermove', onMove);
+    box.addEventListener('pointerup', onUp);
+    box.addEventListener('pointercancel', onUp);
+    controls?.addEventListener('click', onButton);
     const observer = new ResizeObserver(render);
     observer.observe(box);
     render();
-    chartCleanup = () => observer.disconnect();
+    chartCleanup = () => {
+      observer.disconnect();
+      box.removeEventListener('wheel', onWheel);
+      box.removeEventListener('pointerdown', onDown);
+      box.removeEventListener('pointermove', onMove);
+      box.removeEventListener('pointerup', onUp);
+      box.removeEventListener('pointercancel', onUp);
+      controls?.removeEventListener('click', onButton);
+    };
   }
 
   function subjectCard(subject, index) {
