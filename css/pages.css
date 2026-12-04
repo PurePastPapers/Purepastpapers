@@ -3320,18 +3320,57 @@ body.is-sorting {
   margin-top: 0;
 }
 
-/* Exam board in the Add/Edit subject window and on catalogue cards (owner request 2026-12-04) */
-.board-picks {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+/* Exam board in the Add/Edit subject window (owner request 2026-12-04): under the preview
+   card in a left column that stays in view, so card, board and steps show at once. */
+.subject-dialog {
+  grid-template-columns: 300px minmax(0, 1fr);
 }
-.board-pick .tier-pick__card b {
-  font-size: 18px;
+.subject-dialog__preview {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.board-side {
+  border: 0;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1.5px dashed var(--line-strong);
+}
+.board-side legend {
+  font: 400 21px/1.2 var(--font-display);
+  padding: 0;
+}
+.board-side__hint {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: 4px 0 10px;
+}
+.board-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.board-pick .tier-pick__card {
+  padding: 9px 12px;
+}
+.board-pick__name {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.board-pick__name b {
+  font-size: 17px;
+  color: var(--ink);
+  margin-right: 4px;
 }
 .board-pick .tier-pick__card small {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  font-size: 12.5px;
 }
 .subject-dialog__board {
   display: flex;
@@ -3376,6 +3415,12 @@ body.is-sorting {
   background: var(--highlight);
 }
 @media (max-width: 860px) {
+  .subject-dialog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .subject-dialog__preview {
+    position: static;
+  }
   .board-wait {
     margin-left: 0;
   }

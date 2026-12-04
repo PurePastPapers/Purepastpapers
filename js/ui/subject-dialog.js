@@ -41,7 +41,7 @@ const preview = (subject, hex, target, leaves, learningUnit, coveredCount, tier,
 /** One board card's lines: board and spec code, then what sets this spec apart. */
 const boardCard = (subject, checked, boards) => {
   const sameBoard = boards.filter((other) => other.board === subject.board).length > 1;
-  return html`<label class="tier-pick board-pick"><input type="radio" name="board" value="${subject.subject_id}" ${checked ? 'checked' : ''} /><span class="tier-pick__card"><b>${subject.board}</b><span>${sameBoard ? `${subject.subject} · ` : ''}${subject.spec_code}</span>${subject.spec_notes ? html`<small>${subject.spec_notes}</small>` : ''}</span></label>`;
+  return html`<label class="tier-pick board-pick"><input type="radio" name="board" value="${subject.subject_id}" ${checked ? 'checked' : ''} /><span class="tier-pick__card"><span class="board-pick__name"><b>${subject.board}</b> ${sameBoard ? `${subject.subject.replace(familyName(subject), '').trim() || subject.subject} · ` : ''}${subject.spec_code}</span>${subject.spec_notes ? html`<small>${subject.spec_notes}</small>` : ''}</span></label>`;
 };
 
 /**
@@ -174,13 +174,15 @@ export function subjectDialog({ mode, boards = null, loadBoard = null, ...first 
     };
   };
 
+  // Sits under the preview card on the left (owner request 2026-12-04), so the board, the card
+  // and the steps are all in view at once.
   const boardStep = showBoards
-    ? html`<fieldset class="step">
-        <legend><i>1</i>Choose your exam board</legend>
-        <p class="step__hint">${mode === 'edit'
+    ? html`<fieldset class="board-side">
+        <legend>Exam board</legend>
+        <p class="board-side__hint">${mode === 'edit'
           ? 'Switching keeps your progress on this board, so you can switch back.'
-          : 'Check the front of a past paper or ask your teacher if you are not sure.'}</p>
-        <div class="tier-picks board-picks" role="radiogroup" aria-label="Exam board" aria-required="true">
+          : 'Check the front of a past paper or ask your teacher.'}</p>
+        <div class="board-picks" role="radiogroup" aria-label="Exam board" aria-required="true">
           ${options.map((subject) => boardCard(subject, subject.subject_id === first.subject?.subject_id, options))}
         </div>
       </fieldset>`
@@ -195,23 +197,22 @@ export function subjectDialog({ mode, boards = null, loadBoard = null, ...first 
         )}
       </div>
     </fieldset>`;
-  const firstBoardStep = showBoards ? 3 : 2;
+  const firstBoardStep = 2;
   board = stepsFor(first.subject ? first : null, firstBoardStep, startTarget || '');
   const intro = showBoards
     ? `${family.level} ${familyName(family)}. You can change all of this later.`
     : `${family.level} · ${family.board} ${family.spec_code}. You can change all of this later.`;
 
-  const body = html`<div class="subject-dialog">
+  const body = html`<div class="subject-dialog${showBoards ? ' subject-dialog--boards' : ''}">
+    <aside class="subject-dialog__preview"><div data-preview-holder>${board.previewHtml}</div>${boardStep}</aside>
     <div class="subject-dialog__steps">
       <p class="muted">${intro}</p>
-      ${boardStep}
-      ${colourStep(showBoards ? 2 : 1)}
+      ${colourStep(1)}
       <div class="subject-dialog__board" data-board-steps>
-        ${board.pending ? html`<p class="board-wait" data-board-wait>Choose your exam board first. Its tiers, set texts and topics appear here.</p>` : ''}
+        ${board.pending ? html`<p class="board-wait" data-board-wait>Choose your exam board on the left first. Its tiers, set texts and topics appear here.</p>` : ''}
         ${board.steps}
       </div>
     </div>
-    <aside class="subject-dialog__preview" data-preview-holder>${board.previewHtml}</aside>
   </div>`;
 
   const title = `${mode === 'add' ? 'Add' : 'Edit'} ${showBoards ? familyName(family) : family.subject}`;
