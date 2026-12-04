@@ -21,7 +21,7 @@ if (destination) {
 const verified = [];
 for (const { specification: code, files } of matching) {
   for (const { path, sha256, bytes } of files) {
-    assert(/^(data|docs|tools)\/[\w./-]+\.(json|md|mjs|cjs|py)$/.test(path)
+    assert(/^(data|docs|tools)\/[\w./-]+\.(json|md|mjs|cjs|py|txt)$/.test(path)
       && !path.split('/').some(part => part === '.' || part === '..' || part === ''), 'Unexpected pilot path.');
     const source = join(review, code, path);
     assert(lstatSync(source).isFile(), `Expected staged file at ${path}.`);

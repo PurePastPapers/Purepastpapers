@@ -513,6 +513,161 @@
       ]
     },
     {
+      "specification": "8464",
+      "subject_id": "AQA_GCSE_COMBSCI_8464",
+      "course_control_subject_id": "EDX_GCSE_COMBSCI_1SC0",
+      "reviewed_local_checkpoint": "1324ac562fc56cac66fb6d0a0d14e728ea9e1160",
+      "question_units": 4,
+      "available_marks": 7,
+      "cropped_assets": 13,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8464_2025_JUNE_C1F",
+          "available_marks": 5,
+          "total_marks": 70
+        },
+        {
+          "paper_id": "AQA_8464_2025_JUNE_P1H",
+          "available_marks": 2,
+          "total_marks": 70
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review_and_course_tier_check",
+      "independent_source_check": "zero_findings_for_reviewed_subset",
+      "files": [
+        {
+          "path": "data/aqatrilogy-assets/AQA_8464_2025_JUNE_C1F.json",
+          "sha256": "46ebbdecc50da2e03ccc5f88433ade5c2fb55a2fe158cac897e9a3e7c61aa908",
+          "bytes": 175249
+        },
+        {
+          "path": "data/aqatrilogy-assets/AQA_8464_2025_JUNE_P1H.json",
+          "sha256": "dc981cc8ff72e8e2d2476370115a9f5032e443c0b27dfb3b0871fd136575ac61",
+          "bytes": 85936
+        },
+        {
+          "path": "data/imports/aqatrilogy/README.md",
+          "sha256": "1322c4e77c7babce5d5a578ab2a5f4edaad6008593c3f97f257682096db8b0a6",
+          "bytes": 6901
+        },
+        {
+          "path": "data/imports/aqatrilogy/catalogue-fragment.json",
+          "sha256": "0f82b11fbbf893b2264bd620871c527d13019529d07dc656e098b26f53059a98",
+          "bytes": 876
+        },
+        {
+          "path": "data/imports/aqatrilogy/june-2025-coverage.json",
+          "sha256": "fd361cbf97c85bbd1bf66a08f00c7278c7b06d6e43134fb9804f5ebec20c4464",
+          "bytes": 6218
+        },
+        {
+          "path": "data/imports/aqatrilogy/june-2025-sources.json",
+          "sha256": "712fcfa740fc112f307e643d0bb6c0f5064bedfdc41d9f2b0a9e8a6e90b94eab",
+          "bytes": 27645
+        },
+        {
+          "path": "data/imports/aqatrilogy/pack-index-fragment.json",
+          "sha256": "56b32cef18ca48ed1a43b182dfc8b66574def9872c529786d3a08fb503c35fe2",
+          "bytes": 246
+        },
+        {
+          "path": "data/imports/aqatrilogy/report-index-fragment.json",
+          "sha256": "180cbe6807fa4dea956a9b9a07c98629027455e88b282afd4102ddc25c0c683e",
+          "bytes": 473
+        },
+        {
+          "path": "data/imports/aqatrilogy/reviewed-artifact-sha256.txt",
+          "sha256": "39ded993cce5a91fcbb966563ea7b20c140eb8bc0914e035916af55764e14eb1",
+          "bytes": 1152
+        },
+        {
+          "path": "data/imports/aqatrilogy/reviewed-subset.json",
+          "sha256": "89c031352fe2acd249580628fe76172db2b7848b6f043290db629a44cca808e8",
+          "bytes": 1801
+        },
+        {
+          "path": "data/packs/aqatrilogy/AQA_8464_2025_JUNE_C1F.json",
+          "sha256": "c573f75271e2996468cdcd61d6dfca302f90388175077dfbd51dff924979aec5",
+          "bytes": 13821
+        },
+        {
+          "path": "data/packs/aqatrilogy/AQA_8464_2025_JUNE_P1H.json",
+          "sha256": "10a8b6ca7ed913ae6e972735e90675107df8cbd49e768e24a73d5ec3e88143cc",
+          "bytes": 5669
+        },
+        {
+          "path": "data/papers/AQA_GCSE_COMBSCI_8464.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/questions/AQA_GCSE_COMBSCI_8464.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqatrilogy/AQA_8464_2025_JUNE_C1F.json",
+          "sha256": "a0cc8ace47790d7071b03cb3323d143d01519daf8efb66f08b744fb77efffae3",
+          "bytes": 1149
+        },
+        {
+          "path": "data/reports/aqatrilogy/AQA_8464_2025_JUNE_P1H.json",
+          "sha256": "e7e52253bd1a41d9dc714d334c8be94c32038f132312bfde0bacd160990dd917",
+          "bytes": 717
+        },
+        {
+          "path": "data/specs/AQA_GCSE_COMBSCI_8464.json",
+          "sha256": "8075a51e1523f87e2c8cf3df1c144feb4144ddf072c4e326e92fca48997e0e0a",
+          "bytes": 131042
+        },
+        {
+          "path": "tools/aqatrilogy/audit.py",
+          "sha256": "2715a1f8f9e5369c50134dd04ce7c7b3091071f6381fc2f2de39caae59c0f81b",
+          "bytes": 4991
+        },
+        {
+          "path": "tools/aqatrilogy/browser-qa.cjs",
+          "sha256": "ef57a6ea1f82b970e1b76a5cca60429fb0cd12630e85844251cdd4975ff2f360",
+          "bytes": 9754
+        },
+        {
+          "path": "tools/aqatrilogy/build.py",
+          "sha256": "a05862984ae63002fbb546a3c243001246fbf4e69f172f7992f7647cfec6d908",
+          "bytes": 14138
+        },
+        {
+          "path": "tools/aqatrilogy/course-qa.cjs",
+          "sha256": "a3775d0c17949538a6749634881397155e006eb302584a324d537431acc30222",
+          "bytes": 3578
+        },
+        {
+          "path": "tools/aqatrilogy/layout.py",
+          "sha256": "b33a519620345e47b9f133c9d6f1be9203389b4b2052c0f30c896af550642788",
+          "bytes": 8435
+        },
+        {
+          "path": "tools/aqatrilogy/preview.py",
+          "sha256": "9718bb9cc35bfcf292145e11d3a3aebf8f07f62281fbbc7bac71d72283ed037a",
+          "bytes": 533
+        },
+        {
+          "path": "tools/aqatrilogy/reviewed_subset.py",
+          "sha256": "04c3b9c77f9bf44dee376276b03c8aac0b09e7214ae2b8ab489145b0140f2fa2",
+          "bytes": 6758
+        },
+        {
+          "path": "tools/aqatrilogy/sources.py",
+          "sha256": "1eab7464e9f8ae1601780164010522f4b1cf6110ad6059c1c2b97a665316de92",
+          "bytes": 5636
+        },
+        {
+          "path": "tools/aqatrilogy/spec.py",
+          "sha256": "68ae3b83acde258f63463a0871ee84c13b43d4d9676dead902012d1948d0519e",
+          "bytes": 4654
+        }
+      ]
+    },
+    {
       "specification": "8525",
       "subject_id": "AQA_GCSE_CS_8525",
       "course_control_subject_id": "OCR_GCSE_CS_J277",
