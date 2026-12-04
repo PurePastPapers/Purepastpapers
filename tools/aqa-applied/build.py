@@ -106,7 +106,7 @@ def component(root, code, row, paper, leaves):
     qp, ms = (row['documents'][kind] for kind in ('question_paper','mark_scheme'))
     qpath, mpath = checked_path(root,code,qp),checked_path(root,code,ms)
     ack = check_acknowledgements(root,row['year'],code)
-    units, problems = layout.extract_questions(qpath,qp,code)
+    units, problems = layout.extract_questions(qpath,qp,code,pid)
     if problems or sum(u['marks'] for u in units) != row['marks']:
         raise ValueError(f'{pid}: question marks do not reconcile {problems}')
     schemes = layout.extract_schemes(mpath,ms,code,units)

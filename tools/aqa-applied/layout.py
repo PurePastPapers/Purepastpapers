@@ -7,10 +7,19 @@ import fitz
 from tools.boards.aqa import science_layout as board
 from tools.boards.aqa.science_schemes import horizontal_rules
 
-CASE = re.compile(r'^Item ([A-D])(?:[:.–—]|$)', re.I)
-CASE_REF = re.compile(r'\bItem ([A-D])\b', re.I)
+CASE = re.compile(r'^Item ([A-E])(?:[:.–—]|$)', re.I)
+CASE_REF = re.compile(r'\bItem ([A-E])\b', re.I)
 SECTION = re.compile(r'^Section ([A-C])\b', re.I)
 SCHEME_MARK = re.compile(r'^\[\s*(\d{1,2}) marks?\s*\]$', re.I)
+# Printed wording or table rows between the relevant question labels, inspected against the PDFs.
+LEAD_IN_PARTS = {
+    'AQA_8132_2022_JUNE_01': '02.2',
+    'AQA_8132_2022_JUNE_02': '01.11',
+}
+CONTINUED_TABLE_PARTS = {
+    'AQA_8585_2022_JUNE_W': '04.5',
+    'AQA_8585_2025_JUNE_W': '02.1',
+}
 CREDIT = re.compile(r'item .*not (?:be )?reproduced|item .*cannot be reproduced|not reproduced here|copyright restrictions', re.I)
 
 
@@ -64,7 +73,7 @@ def paper_rows(doc, cover, last):
     return stream, specs
 
 
-def extract_questions(path, document, kind):
+def extract_questions(path, document, kind, paper_id):
     with fitz.open(path) as doc:
         cover = document['cover_page']
         stream, specs = paper_rows(doc, cover, document.get('last_page', len(doc)))
@@ -73,7 +82,7 @@ def extract_questions(path, document, kind):
             rail = specs[row.page][0]
             if label := label_of(row, rail):
                 markers.append((i, 'label', label))
-            elif (case := CASE.match(row.text)) and 'bold' in row.font.lower():
+            elif kind == '8132' and (case := CASE.match(row.text)) and 'bold' in row.font.lower():
                 markers.append((i, 'case', case[1]))
             elif section := SECTION.fullmatch(row.text):
                 markers.append((i, 'section', section[1]))
@@ -104,8 +113,10 @@ def extract_questions(path, document, kind):
             at, mark = marks[0]
             after, pending = board.post_tariff(raw[:at+1], raw[at+1:], stream[end] if end<len(stream) else None,
                                               specs[raw[0].page][0])
-            # Business material is held by its printed Item marker and explicit references.
-            # PE and Food may print shared context after the preceding answer grid.
+            if label == CONTINUED_TABLE_PARTS.get(paper_id):
+                if not pending:
+                    issues.append(f'{label}: expected continuation table rows')
+                after, pending = after + pending, []
             content = raw[:at+1]+after
             text = ' '.join(row.text for row in content[1:] if not SCHEME_MARK.fullmatch(row.text))
             stem, removed = stems.get(parent, ([], False))
@@ -119,11 +130,15 @@ def extract_questions(path, document, kind):
                 removed |= cases[letter][1]
             case_regions = [r for letter in sources for r in cases[letter][0]]
             context = stem + case_regions
-            if units and units[-1]['gap'] and kind != '8132':
-                gap, gap_parent = units[-1]['gap'], units[-1]['parent']
-                same_page = gap[-1]['page'] == raw[0].page + 1
-                if same_page and (gap_parent == parent or raw[0].page+1 != units[-1]['page']):
-                    context += gap
+            previous_gap = units[-1]['gap'] if units else []
+            if label == LEAD_IN_PARTS.get(paper_id):
+                if not previous_gap or previous_gap[-1]['page'] != raw[0].page+1:
+                    issues.append(f'{label}: expected an adjacent printed lead-in')
+                context += previous_gap
+            elif previous_gap and kind != '8132':
+                same_page = previous_gap[-1]['page'] == raw[0].page+1
+                if same_page and (units[-1]['parent'] == parent or raw[0].page+1 != units[-1]['page']):
+                    context += previous_gap
             removed |= any(CREDIT.search(row.text) for row in content)
             local_figures = board.figure_bands(doc, specs, content)
             for figure, num in board.FIGURE.findall(text):

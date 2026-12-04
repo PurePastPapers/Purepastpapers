@@ -11,12 +11,12 @@ const read=file=>JSON.parse(readFileSync(path.join(root,'data',file),'utf8'));
 const dir='imports/aqa-applied-scored/';
 const fragment=read(dir+'registry-fragment.json');
 const fixtures=[
-  ['AQA_8132_2025_JUNE_01','02.3'],['AQA_8132_2025_JUNE_02','02.6'],
+  ['AQA_8132_2025_JUNE_01','02.3'],['AQA_8132_2025_JUNE_02','03.8'],
   ['AQA_8582_2025_JUNE_01','10.2'],['AQA_8582_2025_JUNE_02','06'],
-  ['AQA_8585_2025_JUNE_W','02.3'],
+  ['AQA_8585_2025_JUNE_W','02.1'],
   ['AQA_8132_2024_JUNE_01','03.2'],['AQA_8582_2024_JUNE_01','10.2'],['AQA_8585_2024_JUNE_W','04.4'],
   ['AQA_8132_2023_JUNE_02','02.3'],['AQA_8582_2023_JUNE_01','10.3'],['AQA_8585_2023_JUNE_W','04.1'],
-  ['AQA_8132_2022_JUNE_02','03.4'],['AQA_8582_2022_JUNE_01','07.3'],['AQA_8585_2022_JUNE_W','03.4'],
+  ['AQA_8132_2022_JUNE_01','02.2'],['AQA_8132_2022_JUNE_02','01.11'],['AQA_8582_2022_JUNE_01','07.3'],['AQA_8585_2022_JUNE_W','04.5'],
 ];
 for (const pack of fragment.packs) {
   const {papers:[paper],questions}=read('packs/'+pack.file);
@@ -111,6 +111,10 @@ async function main() {
         const stem=card.locator(`img[data-math-image="${q.context.stem_image_url}"]`).first();
         if (!(await stem.isVisible())) await card.locator('details.question-context summary').first().click();
         await decode(stem);
+      }
+      if (q.provenance.case_regions.E) {
+        const itemE=q.context.official_resources.find(resource=>resource.label.startsWith('Official case study Item E'));
+        await card.locator(`a[href="${itemE.url}"]`).first().waitFor();
       }
       await card.locator('[data-scheme]').click();
       for (const part of parts) {

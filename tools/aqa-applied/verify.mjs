@@ -16,6 +16,18 @@ const index = createSpecIndex();
 let units = 0, marks = 0, imageCount = 0;
 const evidenceChecks = [];
 const evidenceBySpec = {};
+const itemEPages = {
+  AQA_8132_2022_JUNE_01:18,AQA_8132_2022_JUNE_02:20,
+  AQA_8132_2023_JUNE_01:20,AQA_8132_2023_JUNE_02:21,
+  AQA_8132_2024_JUNE_01:20,AQA_8132_2024_JUNE_02:21,
+  AQA_8132_2025_JUNE_01:20,AQA_8132_2025_JUNE_02:21,
+};
+const inspectedRows = {
+  AQA_8132_2022_JUNE_01:{part:'02.2',field:'context_regions',page:7,top:.08,bottom:.19},
+  AQA_8132_2022_JUNE_02:{part:'01.11',field:'context_regions',page:5,top:.27,bottom:.50},
+  AQA_8585_2022_JUNE_W:{part:'04.5',field:'source_regions',page:21,top:.08,bottom:.74},
+  AQA_8585_2025_JUNE_W:{part:'02.1',field:'source_regions',page:8,top:.19,bottom:.84},
+};
 const exemplar = new Set(['AQA_8132_2025_JUNE_01_Q01_8','AQA_8582_2025_JUNE_01_Q07','AQA_8585_2025_JUNE_W_Q01_2']);
 
 for (const subject of subjects) {
@@ -44,6 +56,24 @@ for (const subject of subjects) {
     assert.equal(paper.full_paper_pdf_url,row.documents.question_paper.url);
     assert.equal(paper.full_mark_scheme_pdf_url,row.documents.mark_scheme.url);
     assert.deepEqual(paper.question_ids,pack.questions.map(q=>q.question_id));
+    if (itemEPages[pid]) {
+      const lastQuestion = pack.questions.at(-1);
+      const item = lastQuestion.provenance.case_regions.E;
+      assert.equal(item[0].page,itemEPages[pid]);
+      assert(lastQuestion.context.official_resources.some(r=>r.label==='Official case study Item E (PDF)'
+        && r.url===paper.full_paper_pdf_url+'#page='+itemEPages[pid]));
+      for (const q of pack.questions.slice(0,-1)) {
+        assert(!q.provenance.case_regions.E);
+        for (const region of q.provenance.source_regions) {
+          assert(item.every(i=>i.page!==region.page || region.bbox[3]<=i.bbox[1] || region.bbox[1]>=i.bbox[3]));
+        }
+      }
+    }
+    if (inspectedRows[pid]) {
+      const {part,field,page,top,bottom} = inspectedRows[pid];
+      const q = pack.questions.find(q=>q.scheme_question_number===part);
+      assert(q.provenance[field].some(r=>r.page===page && r.bbox[1]<=top && r.bbox[3]>=bottom),q.question_id);
+    }
     const ledger = coverage[subject.spec_code].rows.find(p => p.paper_id===pid);
     const activeMarks = pack.questions.reduce((sum,q) => sum+q.marks,0);
     const heldMarks = ledger.excluded_questions.reduce((sum,q) => sum+q.marks,0);
