@@ -19,6 +19,9 @@ const LEVELS = [
   { id: 'level3', label: 'Level 3', level: 'Level 3' },
 ];
 
+// One availability check can fetch hundreds of packs for a single subject.
+const MAX_BROWSE_CHECKS = 2;
+
 const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 const subjectFamily = (subject) => subject.subject_family || shortName(subject.subject);
 const listNames = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
@@ -78,7 +81,8 @@ export async function mount(element, context) {
         (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
     for (const subject of list) {
-      if (!browsing || availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
+      if (!browsing || pending.size >= MAX_BROWSE_CHECKS) break;
+      if (availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
       pending.add(subject.subject_id);
       getBundle(subject.subject_id).then(bundle => {
         availability.set(subject.subject_id, questionAvailability(scopeBundle(bundle)));
