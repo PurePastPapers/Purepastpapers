@@ -511,6 +511,86 @@
           "bytes": 8360
         }
       ]
+    },
+    {
+      "specification": "8525",
+      "subject_id": "AQA_GCSE_CS_8525",
+      "course_control_subject_id": "OCR_GCSE_CS_J277",
+      "reviewed_local_checkpoint": "d47284d4a875ef8c96acc184aaad8594e51a5adf",
+      "question_units": 6,
+      "available_marks": 14,
+      "cropped_assets": 14,
+      "paper_forms": [
+        {
+          "paper_id": "AQA_8525_2025_JUNE_1B",
+          "available_marks": 14,
+          "total_marks": 90
+        }
+      ],
+      "learner_browser_check": "individual_and_build_through_saved_review",
+      "independent_source_check": "zero_findings_with_pinned_pdfium_2x_comparator",
+      "files": [
+        {
+          "path": "data/aqagcsecs-assets/AQA_8525_2025_JUNE_1B.json",
+          "sha256": "cd2cdaa79caa0a4d2e16f181817508931102f6c50e4c0e5feead51f5da2b14a0",
+          "bytes": 331664
+        },
+        {
+          "path": "data/imports/aqagcsecs/README.md",
+          "sha256": "e9bede471c31847e19f1719a79ee2b3552bcc75758a2530e77b02819e8d5b3ab",
+          "bytes": 4693
+        },
+        {
+          "path": "data/imports/aqagcsecs/pilot-coverage.json",
+          "sha256": "cfeef7f7aa9ce0f156d76e93f64d055e1fbcb505402ec49ac6e287e481ec4cb9",
+          "bytes": 1109
+        },
+        {
+          "path": "data/imports/aqagcsecs/pilot-registration.json",
+          "sha256": "69f933289ccc1de3b3f48a23d3b5039a0cf2ffba3432522f81e07aa1378f92da",
+          "bytes": 998
+        },
+        {
+          "path": "data/packs/aqagcsecs/AQA_8525_2025_JUNE_1B.json",
+          "sha256": "f484e2a7e64e43bc3a83978d128b93774b6a5f80a8945c9edf8a3f1c7b0c4ec5",
+          "bytes": 20328
+        },
+        {
+          "path": "data/papers/AQA_GCSE_CS_8525.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/questions/AQA_GCSE_CS_8525.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3
+        },
+        {
+          "path": "data/reports/aqagcsecs/AQA_8525_2025_JUNE_1B.json",
+          "sha256": "690d2b1e52a86944f76a5837c34cd535409a64adeaa4eb59587af61df35b61a1",
+          "bytes": 1131
+        },
+        {
+          "path": "data/specs/AQA_GCSE_CS_8525.json",
+          "sha256": "cbe68ef56e09fdd5e92179e7b7ce266c874eb80b0cc9a408d9367896d9baa853",
+          "bytes": 5804
+        },
+        {
+          "path": "tools/aqagcsecs/build_pilot.py",
+          "sha256": "90ec85042d04704b2ed150844bb36f53e88ecd69c0e1bf08b9605c0e3ed94ccc",
+          "bytes": 14986
+        },
+        {
+          "path": "tools/aqagcsecs/verify_pilot.py",
+          "sha256": "ff1cb252fd3c6d6f03c31414430aa31df1d4304a5414bd02f225a9383eed10ee",
+          "bytes": 5026
+        },
+        {
+          "path": "tools/browser-aqa-gcsecs-pilot.cjs",
+          "sha256": "3c698b8b056321871f2ced3d5619b57530566c177938187e98cf15f6a640d65f",
+          "bytes": 6658
+        }
+      ]
     }
   ]
 }

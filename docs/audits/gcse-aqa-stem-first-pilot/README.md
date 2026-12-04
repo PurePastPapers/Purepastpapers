@@ -23,7 +23,8 @@ The candidate paper views explicitly record partial coverage. Scope outside the 
 | 8461 Biology | June 2025 1F | 8 | 12 |
 | 8462 Chemistry | June 2025 1F, 1H, 2F and 2H | 24 | 37 |
 | 8463 Physics | June 2025 1F and 1H | 4 | 9 |
+| 8525 Computer Science | June 2025 1B Python | 6 | 14 |
 
-The independent audit decoded 114 checksum-verified cropped assets and reconstructed the recorded question, scheme and required context regions. A disposable checkout reproduced each file byte-for-byte. The proposed course keys match the four current control courses. The school-course and packaging checks passed on the draft. The synthetic school-lock controls and unchanged current course choices remain the release gate for a later active registration.
+The independent audits decoded 128 checksum-verified cropped assets and reconstructed the recorded question, scheme and required context regions. A disposable checkout reproduced each file byte-for-byte. The proposed course keys match the five current control courses. The school-course and packaging checks passed on the draft. The synthetic school-lock controls and unchanged current course choices remain the release gate for a later active registration.
 
-Trilogy and Computer Science have local browser evidence and separate pending review work. Trilogy still needs reviewed topic evidence attached to its narrow scored candidate. Computer Science requires the independent renderer and report-scope follow-up. The eight Biology parts in this package would qualify for the current marking catalogue if indexed, so check any later learner-only activation against the separate marking gate.
+Computer Science passed pixel-by-pixel reconstruction with the source renderer's 2× PDFium settings. Its report links use previously verified local source evidence. Trilogy remains separate while its reviewed subset is corrected and checked. The eight Biology parts and six Computer Science parts would qualify for the current marking catalogue if indexed. Review those candidate routes separately before enabling either a learner registration or AI marking.
