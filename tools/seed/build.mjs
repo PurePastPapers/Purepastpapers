@@ -279,7 +279,7 @@ for (const subject of subjects) {
   output.push({
     record: {
       ...rest,
-      category_group: rules?.group,
+      category_group: subject.category_group || rules?.group, // a subject can name its group (Arts) over its category's
       practice_modes: hasExam ? rules?.modes || [] : [],
       grade_scheme: subject.grade_scheme || GRADE_SCHEME[subject.level],
       has_written_exam: hasExam,

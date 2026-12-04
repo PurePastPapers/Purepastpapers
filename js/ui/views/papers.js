@@ -210,7 +210,7 @@ export async function mount(element, context) {
       <p class="muted">${subject.level} · ${subject.board} ${subject.spec_code}</p>
       <p class="muted small" style="margin-top:10px">
         ${paperType === 'real_past_paper'
-          ? html`Question papers and mark schemes are published by ${subject.board}. Open the paper there, sit it here against the clock, then log your marks.`
+          ? html`Question papers and mark schemes are published by ${subject.board}. ${hwRole === 'teacher' ? 'Open the paper there, or set it as homework for a class.' : 'Open the paper there, sit it here against the clock, then log your marks.'}`
           : `${plural(papers.length, 'paper')} available.`}
         ${hasUnverifiedCatalogue ? ' Paper details come from the specification, so check them against the board if something looks wrong.' : ''}
       </p>
