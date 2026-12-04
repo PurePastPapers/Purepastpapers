@@ -6,6 +6,8 @@ import * as api from '../../data/api.js';
 import { getBundle } from '../../data/content-repository.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { renderInkPreview } from '../ink-editor.js';
+import { teacherPaperAnswers } from '../../data/paper-answers.js?v=paper-answers-1';
+import { hydratePaperImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 import { markPicker, bindMarkPickers } from '../mark-picker.js';
 import { pageHead } from '../ui.js';
 
@@ -47,6 +49,9 @@ export async function mount(element, context) {
     answers: new Map(list(reviews[i]?.answers).map((a) => [a.question_id, a])) }))
     .sort((a, b) => a.name.localeCompare(b.name));
   submissions.forEach((s, i) => { s.anon = `Answer ${i + 1}`; });
+  const paper = new Map();
+  try { for (const row of await teacherPaperAnswers(homeworkId)) paper.set(`${row.student_id}|${row.question_id}`, row); } catch { /* other answers still show */ }
+  const paperOf = (s, partId) => paper.get(`${s.student_id}|${partId}`) || null;
   let bundle = null;
   try { bundle = await getBundle(result.snapshot.subjectId); } catch { /* Answers still show without the question bank. */ }
   let blind = localStorage.getItem(BLIND_KEY) === '1';
@@ -85,8 +90,9 @@ export async function mount(element, context) {
               <button class="btn btn--sm" type="button" data-edit="${s.student_id}">Change</button></article>`;
             return html`<article class="card stack mbq__answer" data-pupil="${s.student_id}">
               <header class="mbq__who"><h2>${who(s)}</h2><span class="small muted">${a.ai_mark != null ? `AI mark: ${a.ai_mark} / ${part.maxMarks}, check it` : a.mark == null ? 'Not self-marked' : `Self mark: ${a.mark} / ${part.maxMarks}`}</span></header>
-              ${a.typed_answer ? html`<p class="mbq__typed">${a.typed_answer}</p>` : hasInk(a.ink) ? '' : html`<p class="muted">No answer written.</p>`}
+              ${a.typed_answer ? html`<p class="mbq__typed">${a.typed_answer}</p>` : hasInk(a.ink) || paperOf(s, part.id) ? '' : html`<p class="muted">No answer written.</p>`}
               ${hasInk(a.ink) ? html`<div data-ink="${s.student_id}"></div>` : ''}
+              ${paperOf(s, part.id) ? html`<div data-paper-student="${s.student_id}">${paperPanel(paperOf(s, part.id), { title: 'Paper answer', big: true })}</div>` : ''}
               <form class="stack" data-mark-form="${s.student_id}">
                 ${markPicker({ id: s.student_id, max: part.maxMarks, value: review?.mark ?? a.ai_mark ?? '', attr: 'teacher-mark', label: `Your mark out of ${part.maxMarks}` })}
                 <label class="field"><span class="field__label">Short feedback (optional)</span><textarea class="input" name="feedback" maxlength="1000" rows="2">${review?.feedback || ''}</textarea></label>
@@ -103,12 +109,18 @@ export async function mount(element, context) {
       const s = submissions.find((x) => x.student_id === node.dataset.ink);
       try { renderInkPreview(node, inkOf(s.answers.get(part.id).ink)); } catch { node.textContent = 'Handwriting could not be displayed.'; }
     }
+    hydratePaperImages(element);
     offPickers(); offPickers = bindMarkPickers(element);
   };
 
   render();
   const offs = [
     on(element, 'change', '[data-blind]', (event, input) => { blind = input.checked; localStorage.setItem(BLIND_KEY, blind ? '1' : '0'); render(); }),
+    on(element, 'click', '[data-paper-view]', (event, button) => {
+      const s = submissions.find((x) => x.student_id === button.closest('[data-paper-student]')?.dataset.paperStudent);
+      const record = s && paperOf(s, parts[number - 1].id);
+      if (record) void openPaperViewer(record, { start: Number(button.dataset.paperView) || 0, title: blind ? s.anon : `${s.name}: paper answer` });
+    }),
     on(element, 'click', '[data-edit]', (event, button) => { submissions.find((s) => s.student_id === button.dataset.edit).editing = true; render(); }),
     on(element, 'submit', '[data-mark-form]', async (event, form) => {
       event.preventDefault();
