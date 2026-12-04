@@ -34,7 +34,7 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
 
 // Exam boards page link. SLT and site owners change the boards; other teachers can look.
 const schoolLink = school => school && (school.school_id || school.is_admin) ? html`<p class="small tt-school">
-  <a href="#/teacher/school">${school.role === 'slt' || school.is_admin ? 'Choose your school’s exam boards' : 'See your school’s exam boards'}</a>${school.school ? html` · ${school.school}${school.role === 'slt' ? ' · Senior leadership' : ''}` : ''}</p>` : '';
+  ${school.role === 'slt' || school.is_admin ? html`<a href="#/teacher/school/progress">School progress</a> · ` : ''}<a href="#/teacher/school">${school.role === 'slt' || school.is_admin ? 'Choose your school’s exam boards' : 'See your school’s exam boards'}</a>${school.school ? html` · ${school.school}${school.role === 'slt' ? ' · Senior leadership' : ''}` : ''}</p>` : '';
 
 const EXTRA_TIME = [0, 10, 25, 50, 100];
 const extraTimeSelect = m => {

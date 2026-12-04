@@ -1523,3 +1523,28 @@
 .sb-course__name { display: flex; flex-direction: column; gap: 2px; }
 .sb-course__options { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 640px) { .sb-course { grid-template-columns: 1fr; } }
+
+/* Whole-school progress (#/teacher/school/progress) */
+.sp-note { margin: 0 0 12px; max-width: 70ch; }
+.sp-tools { flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.sp-search { flex: 1 1 220px; margin: 0; }
+.sp-table td { vertical-align: middle; }
+.sp-avg { display: flex; align-items: center; gap: 8px; min-width: 170px; }
+.sp-avg .topicbar { flex: 1; }
+.sp-bar { display: inline-flex; width: 120px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); vertical-align: middle; }
+.sp-bar i { display: block; height: 100%; flex-basis: 0; }
+.sp-bar i[data-rag='red'] { background: var(--crit); }
+.sp-bar i[data-rag='amber'] { background: var(--warn); }
+.sp-bar i[data-rag='green'] { background: var(--good); }
+.sp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sp-chip { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; text-decoration: none; color: inherit; background: var(--surface); white-space: nowrap; }
+.sp-chip[data-rag='red'] { border-left-color: var(--crit); }
+.sp-chip[data-rag='amber'] { border-left-color: var(--warn); }
+.sp-chip[data-rag='green'] { border-left-color: var(--good); }
+.sp-pupils tr[hidden] { display: none; }
+.sp-dept .sp-table { table-layout: fixed; }
+.sp-dept .sp-table th:nth-child(1) { width: 36%; }
+.sp-dept .sp-table th:nth-child(2) { width: 10%; }
+.sp-dept .sp-table th:nth-child(3) { width: 30%; }
+.sp-dept .sp-table th:nth-child(4), .sp-dept .sp-table th:nth-child(5) { width: 12%; }
+@media (max-width: 700px) { .sp-dept .sp-table { table-layout: auto; } }

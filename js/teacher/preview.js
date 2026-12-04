@@ -41,6 +41,7 @@ async function rpc(name, params) {
     case 'teacher_status': return { is_teacher: true };
     case 'my_school': return null;
     case 'school_courses': return null;
+    case 'slt_school_summary': case 'slt_school_subject': throw new Error('Whole-school progress is not available in the preview.');
     case 'teacher_classes': return [klass];
     case 'teacher_class': return klass;
     case 'teacher_list_homework': return [{ homework_id: 'preview-hw', title: 'Example: memory check', kind: 'test', due_at: iso(-1) }];
