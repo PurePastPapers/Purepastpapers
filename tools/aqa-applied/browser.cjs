@@ -18,12 +18,31 @@ const fixtures=[
   ['AQA_8132_2023_JUNE_02','02.3'],['AQA_8582_2023_JUNE_01','10.3'],['AQA_8585_2023_JUNE_W','04.1'],
   ['AQA_8132_2022_JUNE_02','03.4'],['AQA_8582_2022_JUNE_01','07.3'],['AQA_8585_2022_JUNE_W','03.4'],
 ];
+for (const pack of fragment.packs) {
+  const {papers:[paper],questions}=read('packs/'+pack.file);
+  if (fixtures.some(([pid])=>pid===paper.paper_id)) continue;
+  const dependedOn=new Set(questions.flatMap(q=>q.depends_on_question_ids));
+  const question=questions.find(q=>!q.depends_on_question_ids.length && !dependedOn.has(q.question_id));
+  fixtures.push([paper.paper_id,question.scheme_question_number]);
+}
 async function decode(image) {
   await image.scrollIntoViewIfNeeded();
-  const handle=await image.elementHandle();
-  await image.page().waitForFunction(el=>el.src.startsWith('blob:'),handle);
-  await handle.evaluate(el=>el.decode());
-  assert(await handle.evaluate(el=>el.naturalWidth>0));
+  const deadline=Date.now()+10000;
+  while (Date.now()<deadline) {
+    // Practice can redraw the card and retire its Blob URL while the image is loading.
+    const decoded=await image.evaluate(async el=>{
+      if (!el.src.startsWith('blob:') || !el.complete || !el.naturalWidth) return false;
+      try {
+        await el.decode();
+        return el.isConnected;
+      } catch {
+        return false;
+      }
+    }).catch(()=>false);
+    if (decoded) return;
+    await new Promise(resolve=>setTimeout(resolve,80));
+  }
+  assert.fail('Visible official crop did not decode: '+image);
 }
 async function main() {
   const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {})});
