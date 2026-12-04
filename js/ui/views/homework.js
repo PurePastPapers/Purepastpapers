@@ -12,6 +12,8 @@ import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pd
 import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { createInkEditor } from '../ink-editor.js';
+import { MAX_PAGES, filesToPages, homeworkKey, loadPaperAnswers, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
+import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 import { openModal, pageHead, toast } from '../ui.js';
 import { scStyle } from '../subject-colours.js';
 import { homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-manage-1';
@@ -229,7 +231,17 @@ export async function mountHomeworkSession(element, context) {
   let busy = false, disposed = false, draftTimer = null, draftWrites = Promise.resolve(), saveNote = 'saved', lastTyped = null, draftStatus = { state: 'idle' };
   const allLocked = () => parts.every(part => answers.has(part.id));
   const showsScheme = id => answers.has(id) && (scheme === 'each' || (scheme === 'after_submit' && (Boolean(state.submitted_at) || (marking === 'self' && allLocked()))));
-  const hasWork = id => answers.has(id) || Boolean(drafts.get(id)?.text?.trim() || drafts.get(id)?.ink);
+  // Paper answers (PDF or photos) for each question, saved straight to the account.
+  const paperOn = Boolean(api.cloudAccountId()) && !api.inTeacherPreview();
+  const paper = new Map(), paperBusy = new Map();
+  let paperPicker = null;
+  if (paperOn) {
+    try {
+      const found = await loadPaperAnswers(parts.map(part => homeworkKey(state.homework_id, part.id)));
+      for (const part of parts) { const record = found.get(homeworkKey(state.homework_id, part.id)); if (record) paper.set(part.id, record); }
+    } catch { /* pages show again when the page is reopened */ }
+  }
+  const hasWork = id => answers.has(id) || Boolean(drafts.get(id)?.text?.trim() || drafts.get(id)?.ink || paper.get(id)?.pages?.length);
   const draftStatusText = id => id === lastTyped ? accountDrafts.statusText(draftStatus) : '';
   function refreshDraftStatus() {
     for (const line of element.querySelectorAll('[data-draft-status]')) {
@@ -291,6 +303,33 @@ export async function mountHomeworkSession(element, context) {
     if (scheme === 'never') return "Handing in locks your answers. You won't see the mark scheme for this homework.";
     return marking === 'self' ? 'Open each mark scheme and mark your answer, then hand in.' : 'Handing in locks any answers you have not checked yet.';
   }
+  function paperBlock(id, locked) {
+    const record = paper.get(id), busy = paperBusy.get(id) || '';
+    if (locked || !paperOn) return record ? paperPanel(record) : '';
+    if (!record?.pages?.length && !busy) return html`<div class="paper-attach__buttons">${attachButton()}</div>${attachHint()}`;
+    return paperPanel(record, { editable: true, busy, status: 'Saved to your account' });
+  }
+  function refreshPaper(id) {
+    const box = [...element.querySelectorAll('[data-hw-paper]')].find(node => node.dataset.hwPaper === id);
+    if (!box) return;
+    setHtml(box, paperBlock(id, answers.has(id) || Boolean(state.submitted_at)));
+    hydrateRecordImages(box, paper.get(id));
+    updateBar();
+  }
+  async function changePaper(id, makePages, busyText) {
+    if (paperBusy.has(id) || answers.has(id) || state.submitted_at || busy) return;
+    const previous = paper.get(id) || null;
+    let pages;
+    try { pages = await makePages(previous); } catch (e) { toast(e?.message || 'Could not read that file.', { type: 'error' }); return; }
+    if (!pages) return;
+    paperBusy.set(id, busyText); refreshPaper(id);
+    try {
+      const saved = await savePaperAnswer(homeworkKey(state.homework_id, id), pages, previous);
+      if (saved) paper.set(id, saved); else paper.delete(id);
+      toast(saved ? 'Paper answer saved.' : 'Paper answer removed.', { type: 'success' });
+    } catch (e) { toast(e?.message || 'Could not save your paper answer.', { type: 'error' }); }
+    finally { paperBusy.delete(id); if (!disposed) refreshPaper(id); }
+  }
   function partCard(part, i) {
     const id = part.id, q = resolved.get(id).question, answer = answers.get(id), draft = drafts.get(id) || {};
     const locked = Boolean(answer) || Boolean(state.submitted_at), review = feedback.get(id);
@@ -298,6 +337,7 @@ export async function mountHomeworkSession(element, context) {
       <h2>Question ${i + 1} <span class="small muted">· ${plural(part.maxMarks, 'mark')}</span></h2>${questionBody(q)}
       <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${id}" ${locked ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>${locked ? '' : html`<p class="draft-status small" data-draft-status="${id}" aria-live="polite" hidden></p>`}
       <details><summary>Handwritten answer${answer?.ink || draft.ink ? ' (saved)' : ''}</summary><div data-ink="${id}"></div></details>
+      <div class="paper-attach" data-hw-paper="${id}">${paperBlock(id, locked)}</div>
       ${answer ? html`<p class="small muted">Answer saved and locked.</p>` : ''}
       ${showsScheme(id) ? html`<h3>Mark scheme</h3>${markSchemeBody(q, { wholeQuestion: false })}` : ''}
       ${answer && marking === 'self' && showsScheme(id) ? html`<label class="field"><span class="field__label">Your mark out of ${part.maxMarks}</span><input class="input" type="number" min="0" max="${part.maxMarks}" step="1" data-mark="${id}" value="${answer.mark ?? draft.mark ?? ''}" ${state.submitted_at ? 'disabled' : ''}></label>` : ''}
@@ -321,6 +361,7 @@ export async function mountHomeworkSession(element, context) {
     updateBar();
     if (pickedUpAt && !state.submitted_at) element.querySelector('.hw-doing__bar')?.insertAdjacentHTML('afterend', String(html`<p class="draft-status">Carried on from another device · saved ${new Date(pickedUpAt).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</p>`));
     refreshDraftStatus();
+    for (const box of element.querySelectorAll('[data-hw-paper]')) hydrateRecordImages(box, paper.get(box.dataset.hwPaper));
     for (const details of element.querySelectorAll('details')) {
       if (details.open && details.querySelector('[data-ink]')) mountEditor(details);
     }
@@ -346,6 +387,34 @@ export async function mountHomeworkSession(element, context) {
     if (event.target.matches?.('details') && !busy) mountEditor(event.target);
   }, true);
   draw();
+  const paperId = button => button.closest('[data-hw-paper]')?.dataset.hwPaper;
+  on(element, 'click', '[data-paper-attach], [data-paper-add], [data-paper-replace]', async (_event, button) => {
+    const id = paperId(button);
+    if (!id) return;
+    const replace = button.matches('[data-paper-replace]');
+    const files = await (paperPicker ||= createFilePicker(element)).pick();
+    if (!files.length) return;
+    void changePaper(id, async previous => {
+      const kept = replace ? [] : previous?.pages || [];
+      const added = await filesToPages(files, MAX_PAGES - kept.length);
+      return added.length ? [...kept, ...added] : null;
+    }, 'Preparing and uploading…');
+  });
+  on(element, 'click', '[data-paper-remove]', (_event, button) => {
+    const id = paperId(button), index = Number(button.dataset.paperRemove);
+    if (id) void changePaper(id, async previous => (previous?.pages || []).filter((_page, i) => i !== index), 'Removing the page…');
+  });
+  on(element, 'click', '[data-paper-clear]', async (_event, button) => {
+    const id = paperId(button);
+    if (!id) return;
+    const ok = await openModal({ title: 'Remove your paper answer?', body: html`<p>The pages you attached for this question will be deleted.</p>`,
+      actions: [{ label: 'Keep it', cancel: true }, { label: 'Remove', variant: 'primary', collect: () => true }] });
+    if (ok) void changePaper(id, async () => [], 'Removing…');
+  });
+  on(element, 'click', '[data-paper-view]', (_event, button) => {
+    const record = paper.get(paperId(button));
+    if (record) void openPaperViewer(record, { start: Number(button.dataset.paperView) || 0 });
+  });
   on(element, 'click', '[data-jump]', (_event, button) => {
     element.querySelector(`#hw-q-${button.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -360,6 +429,7 @@ export async function mountHomeworkSession(element, context) {
   });
   on(element, 'click', '[data-reveal]', async (_event, button) => {
     if (busy) return;
+    if (paperBusy.size) { status('Wait for your paper answer to finish uploading.'); return; }
     // Freeze the page while the server commits the answer. On failure, no scheme is shown.
     freeze();
     try { await lock(button.dataset.reveal); void flushDrafts(); if (!disposed) draw(); }
@@ -368,6 +438,7 @@ export async function mountHomeworkSession(element, context) {
   });
   on(element, 'click', '[data-submit]', async () => {
     if (busy) return;
+    if (paperBusy.size) { status('Wait for your paper answer to finish uploading.'); return; }
     const pending = parts.filter(part => !answers.has(part.id));
     if (pending.length) {
       const blank = pending.filter(part => !hasWork(part.id)).length;
@@ -412,7 +483,7 @@ export async function mountHomeworkSession(element, context) {
     } catch (e) { if (!disposed) { draw(); status(errorText(e)); } }
     finally { busy = false; }
   });
-  return () => { clearInterval(clockTimer); disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
+  return () => { paperPicker?.destroy(); clearInterval(clockTimer); disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
 }
 
 const markText = a => a.mark == null ? 'not marked yet' : `${a.mark} / ${a.max_marks}`;
