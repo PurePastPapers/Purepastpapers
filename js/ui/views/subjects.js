@@ -88,13 +88,39 @@ export async function mount(element, context) {
       });
     }
     if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, exam board, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
+    // Adding: one card per subject, with its boards chosen in the Add window (owner request
+    // 2026-12-04). Browsing for questions keeps one card per board, as it has no window.
+    const cards = [];
+    for (const subject of list) {
+      const family = cards.find((card) => !browsing && card.name === subjectFamily(subject));
+      if (family) continue;
+      const members = browsing ? [subject] : subjects.filter((other) => other.level === wanted && pickable(other) && subjectFamily(other) === subjectFamily(subject));
+      cards.push({ name: subjectFamily(subject), subject, members });
+    }
+    const familyCard = ({ name, subject, members }, index) => {
+      const added = members.find((member) => enrolledIds.has(member.subject_id));
+      const preset = board ? members.find((member) => member.board === board) : null;
+      return html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
+        <i class="tape tape--c" aria-hidden="true"></i>
+        <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
+        <h3>${name}</h3>
+        <p class="small muted">${members.length} exam boards</p>
+        <p class="board-chips">${members.map((member) => html`<a class="board-chip${added?.subject_id === member.subject_id ? ' is-added' : ''}" href="${links.subject(member.subject_id)}" title="View ${member.board} ${member.spec_code} topics">${member.board} <span>${member.spec_code}</span></a>`)}</p>
+        ${members.some((member) => member.has_written_exam) ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
+        <footer class="row row--tight">
+          ${added
+            ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added · ${added.board}</span>`
+            : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${(preset || subject).subject_id}" ${preset ? '' : 'data-choose-in-window'}>+ Add subject</button>`}
+          <span class="small muted">${added ? 'change board with Edit' : 'choose the board next'}</span>
+        </footer>
+      </article>`;
+    };
     return html`<div class="catalogue">
-      ${list.map(
-        (subject, index) =>
+      ${cards.map((card, index) => card.members.length > 1 ? familyCard(card, index) : ((subject) =>
           html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
             <i class="tape tape--c" aria-hidden="true"></i>
             <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
-            <h3>${subject.subject}</h3>
+            <h3>${browsing ? subject.subject : card.name}</h3>
             <p>${subject.board} · ${subject.spec_code}</p>
             <p class="muted small">${subject.spec_notes}</p>
             ${subject.board_note ? html`<p class="small note">${icon('info', { size: 15 })} <span>${subject.board_note}</span></p>` : ''}
@@ -108,8 +134,7 @@ export async function mount(element, context) {
                 : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add subject</button>`}
               ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : 'View topics'}</a>`}
             </footer>
-          </article>`,
-      )}
+          </article>`)(card.subject))}
     </div>`;
   };
 
@@ -164,9 +189,7 @@ export async function mount(element, context) {
                     ({ subject, partners, boards }, index) =>
                       html`<article class="card suggestion tilt-${[2, 3, 1][index]}">
                         <div><h3>${subjectFamily(subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? [...new Set(boards.map(item => item.board))].join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
-                        ${boards.length > 1
-                          ? html`<button type="button" class="btn btn--sm btn--primary" data-choose-board="${subject.subject_id}">Choose exam board</button>`
-                          : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add</button>`}
+                        <button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}" ${boards.length > 1 ? 'data-choose-in-window' : ''}>+ Add</button>
                         <p class="hand">fits with ${listNames(partners.map((partner) => shortName(partner.subject)))}</p>
                       </article>`,
                   )}
@@ -241,31 +264,24 @@ export async function mount(element, context) {
     $('#add-title', element)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('[data-search]', element)?.focus({ preventScroll: true });
   };
-  on(element, 'click', '[data-choose-board]', (event, button) => {
-    const suggested = subjects.find(subject => subject.subject_id === button.dataset.chooseBoard);
-    const tab = LEVELS.find(option => option.level === suggested.level);
-    element.querySelector(`[data-level="${tab.id}"]`).click();
-    element.querySelector('[data-group="all"]').click();
-    const input = $('[data-search]', element);
-    search = input.value = subjectFamily(suggested);
-    redrawCatalogue();
-    goToAdd();
-  });
   on(element, 'click', '[data-add-another], [data-add-subject]', (event) => {
     event.preventDefault();
     goToAdd();
   });
   on(element, 'click', '[data-enrol]', async (event, button) => {
     const subject = subjects.find((candidate) => candidate.subject_id === button.dataset.enrol);
-    if (!(await addSubject(subject, { initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null }))) return;
+    const added = await addSubject(subject, { initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null, board: !('chooseInWindow' in button.dataset) });
+    if (!added) return;
     await draw();
     $('[data-search]', element)?.focus();
-    toast(`${subject.subject} added.`, { type: 'success' });
+    toast(`${added.subject} (${added.board} ${added.spec_code}) added.`, { type: 'success' });
   });
   on(element, 'click', '[data-edit]', async (event, button) => {
     const subject = subjects.find((candidate) => candidate.subject_id === button.dataset.edit);
-    if (!(await editSubject(subject))) return;
+    const now = await editSubject(subject);
+    if (!now) return;
     await draw();
+    if (now.subject_id !== subject.subject_id) toast(`Switched to ${now.board} ${now.spec_code}. Your ${subject.board} progress is kept.`, { type: 'success' });
   });
   on(element, 'click', '[data-switch-to]', async (event, button) => {
     const from = subjects.find((s) => s.subject_id === button.dataset.switchFrom);

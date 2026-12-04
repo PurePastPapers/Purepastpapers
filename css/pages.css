@@ -3319,3 +3319,64 @@ body.is-sorting {
 .topicrank--short .topicrank__row:first-child .topicrank__name {
   margin-top: 0;
 }
+
+/* Exam board in the Add/Edit subject window and on catalogue cards (owner request 2026-12-04) */
+.board-picks {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.board-pick .tier-pick__card b {
+  font-size: 18px;
+}
+.board-pick .tier-pick__card small {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.subject-dialog__board {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.board-wait {
+  margin: 0 0 0 38px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.board-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+.board-chip {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.board-chip span {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.board-chip:hover {
+  background: var(--surface-2);
+}
+.board-chip.is-added {
+  background: var(--highlight);
+}
+@media (max-width: 860px) {
+  .board-wait {
+    margin-left: 0;
+  }
+}
