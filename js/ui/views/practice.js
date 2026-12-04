@@ -47,6 +47,8 @@ import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
+import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
+import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
 const SOURCE_CHOICES = [
@@ -557,6 +559,11 @@ export async function mount(element, context) {
   const inkConflictPreviews = new Map();
   const practiceAi = new Map();
   const practiceAiAccepted = new Map();
+  // Paper answers (PDF or photos), keyed like handwriting: practice|<attempt id>|<part id>.
+  const paperRecords = new Map();
+  const paperBusy = new Map();
+  const paperLoading = new Set();
+  let paperPicker = null;
   let practiceCatalogue;
   let practiceAiApplyingPart = null;
   function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
@@ -616,7 +623,7 @@ export async function mount(element, context) {
   async function mountInkEditors(targets = element.querySelectorAll('[data-ink-target]')) {
     for (const target of targets) {
       const partId = target.dataset.inkTarget;
-      const button = target.parentElement.querySelector('[data-ink-toggle]');
+      const button = target.closest('.ink-answer')?.querySelector('[data-ink-toggle]');
       const cardId = button?.dataset.inkCard;
       const key = partStateKey(cardId, partId);
       if (!cardId || !state.inkOpen[key] || inkEditors.has(key) || pendingInkTargets.has(target)) continue;
@@ -832,8 +839,76 @@ export async function mount(element, context) {
       }
     }
   }
+  const paperResponseId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || state.inkAttempts[cardId]?.[partId] || null;
+  const paperKeyOf = (cardId, partId) => {
+    const responseId = paperResponseId(cardId, partId);
+    return responseId ? practiceKey(responseId, partId) : null;
+  };
+  const paperOf = (cardId, partId) => {
+    const key = paperKeyOf(cardId, partId);
+    return key ? paperRecords.get(key) || null : null;
+  };
+  // Before the pages have loaded, trust the attempt's flag so the typed box does not flicker.
+  const hasPaper = (cardId, partId) => {
+    const key = paperKeyOf(cardId, partId);
+    if (!key) return false;
+    return paperRecords.has(key) ? Boolean(paperRecords.get(key)?.pages?.length) : Boolean(partAttempt(cardId, partId)?.has_paper);
+  };
+  function paperBox(cardId, partId, open) {
+    const record = paperOf(cardId, partId);
+    const busy = paperBusy.get(partStateKey(cardId, partId)) || '';
+    const attached = Boolean(record?.pages?.length);
+    const flagged = !attached && hasPaper(cardId, partId);
+    // Beside the mark scheme the pages show large and fixed, ready to mark against.
+    const compare = attached && state.schemeQuestions.includes(cardId);
+    return html`<div class="paper-attach__buttons">
+        ${attached && !open ? '' : html`<button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button>`}
+        ${attached || busy || flagged ? '' : attachButton()}
+      </div>
+      ${attached || busy || flagged ? '' : attachHint()}
+      ${flagged && !busy ? html`<p class="small muted">Loading your paper answer…</p>` : ''}
+      ${paperPanel(record, { editable: !compare, big: compare, busy, ...(api.cloudAccountId() ? { status: 'Saved to your account' } : { note: 'Kept in this tab only. Sign in to an account to save it.' }) })}`;
+  }
   function writingControls(cardId, partId, open) {
-    return html`<div class="ink-answer"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button></div>`;
+    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div></div>`;
+  }
+  function paperBoxOf(cardId, partId) {
+    return [...element.querySelectorAll('.ink-answer[data-paper-card]')].find((box) => box.dataset.paperCard === cardId && box.dataset.paperPart === partId) || null;
+  }
+  function refreshPaper(cardId, partId) {
+    const box = paperBoxOf(cardId, partId);
+    if (!box) return;
+    const open = Boolean(state.inkOpen[partStateKey(cardId, partId)]);
+    setHtml(box.querySelector('[data-paper-box]'), paperBox(cardId, partId, open));
+    hydrateRecordImages(box, paperOf(cardId, partId));
+    const typed = box.closest('.qsplit__side')?.querySelector('.qsplit__answerfield');
+    if (typed) typed.hidden = open || hasPaper(cardId, partId);
+  }
+  async function mountPaperPanels() {
+    const boxes = [...element.querySelectorAll('.ink-answer[data-paper-card]')];
+    const wanted = new Map();
+    for (const box of boxes) {
+      const { paperCard: cardId, paperPart: partId } = box.dataset;
+      const key = paperKeyOf(cardId, partId);
+      if (key && !paperRecords.has(key) && !paperLoading.has(key)) wanted.set(key, [cardId, partId]);
+      else if (key && paperRecords.has(key)) hydrateRecordImages(box, paperRecords.get(key));
+    }
+    if (!wanted.size) return;
+    const owner = api.cloudAccountId();
+    for (const key of wanted.keys()) paperLoading.add(key);
+    try {
+      const found = await loadPaperAnswers([...wanted.keys()]);
+      if (api.cloudAccountId() !== owner) return;
+      for (const [key, [cardId, partId]] of wanted) {
+        paperRecords.set(key, found.get(key) || null);
+        refreshPaper(cardId, partId);
+        refreshPracticeAi(practiceAiKey(cardId, partId));
+      }
+    } catch {
+      /* the attach button still works; pages load next time */
+    } finally {
+      for (const key of wanted.keys()) paperLoading.delete(key);
+    }
   }
   const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
@@ -841,6 +916,7 @@ export async function mount(element, context) {
     if (timed() || !api.cloudAccountId()) return false;
     return aiMarkingCandidate(question);
   };
+  const aiHasPaper = (cardId, partId) => Boolean(paperOf(cardId, partId)?.pages?.length);
   const aiHasInk = (cardId, partId) => {
     const attempt = partAttempt(cardId, partId);
     const responseId = attempt?.attempt_id || state.inkAttempts[cardId]?.[partId];
@@ -890,12 +966,15 @@ export async function mount(element, context) {
     value.capability = !practiceCatalogue?.result ? 'checking'
       : aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
     if (value.capability === 'unavailable') return '';
-    const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
-    const hasAnswer = typed || handwritten;
+    const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId), paper = aiHasPaper(cardId, partId);
+    const sources = [typed && 'typed', handwritten && 'ink', paper && 'paper'].filter(Boolean);
+    const hasAnswer = sources.length > 0;
+    const sourceLabels = { typed: 'Typed answer', ink: 'Handwriting', paper: 'Paper answer' };
+    const imageKind = value.snapshot?.answerSource === 'paper' ? 'paper' : 'ink';
     const busy = value.pending || ['requesting', 'scoring'].includes(value.phase);
     const status = value.phase === 'error' || value.saveRetry ? value.message || 'AI marking is unavailable right now.'
-      : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
-        : value.phase === 'confirm-image' ? 'Check this is the handwriting you want to send for marking.'
+      : !hasAnswer ? 'Add a typed or handwritten answer, or attach your paper answer, before requesting a suggestion.'
+        : value.phase === 'confirm-image' ? (imageKind === 'paper' ? 'Check these are the pages you want to send for marking.' : 'Check this is the handwriting you want to send for marking.')
           : ['accepted', 'result'].includes(value.phase) ? ''
               : value.capability === 'checking' ? 'Checking availability…' : '';
     const labelText = busy ? 'Marking…' : value.phase === 'error' ? 'Retry AI marking'
@@ -904,10 +983,10 @@ export async function mount(element, context) {
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
       ${value.capability === 'available' && (showButton || value.phase === 'confirm-image') ? aiMarkingIntro(practiceCatalogue.result.privacyUrl) : ''}
-      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
-      ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || sources.length > 1 && !sources.includes(value.source) || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
+      ${sources.length > 1 ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend>${sources.map((source) => html`<label><input type="radio" name="ai-practice-source-${key}" value="${source}" data-ai-practice-source="${key}" ${value.source === source ? 'checked' : ''}> ${sourceLabels[source]}</label>`)}</fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
-      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Mark handwriting</button></div>` : ''}
+      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="${imageKind === 'paper' ? 'Preview of the paper answer pages selected for marking' : 'Preview of the handwriting selected for marking'}"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">${imageKind === 'paper' ? 'Mark these pages' : 'Mark handwriting'}</button></div>` : ''}
       ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry }) : ''}
     </section>`;
   }
@@ -982,6 +1061,7 @@ export async function mount(element, context) {
     if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
       || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
     if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && await aiTextRevision(capture.answerText) === capture.revision;
+    if (capture.source === 'paper') return Boolean(capture.snapshot) && paperRecords.get(capture.snapshot.key)?.revision === capture.snapshot.revision;
     return Boolean(capture.snapshot) && await practiceInkSnapshot.isCurrent(capture.snapshot);
   }
   function practiceAiSuggestion(result, question) {
@@ -997,9 +1077,10 @@ export async function mount(element, context) {
     const value = practiceAi.get(key);
     const question = value && bundle.questionsById.get(value.questionId);
     if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image', 'result', 'accepted'].includes(value.phase)) return;
-    const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId);
-    if (typed && handwritten && !value.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
-    const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
+    const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId), paper = aiHasPaper(value.cardId, value.partId);
+    const sources = [typed && 'typed', handwritten && 'ink', paper && 'paper'].filter(Boolean);
+    if (sources.length > 1 && !sources.includes(value.source)) return toast('Choose which answer to mark.', { type: 'info' });
+    const source = sources.length > 1 ? value.source : sources[0] || '';
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
     value.pending = true;
     const accountId = api.cloudAccountId();
@@ -1021,6 +1102,17 @@ export async function mount(element, context) {
         const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
         applyPracticeAiResult(value, question, result, capture);
+      } else if (source === 'paper') {
+        const paperKey = paperKeyOf(value.cardId, value.partId);
+        const record = paperKey && paperRecords.get(paperKey);
+        if (!record?.pages?.length) throw new Error('Attach your paper answer first.');
+        const image = await paperMarkingImage(record);
+        if (value.token !== token || api.cloudAccountId() !== accountId || paperRecords.get(paperKey)?.revision !== record.revision) return invalidatePracticeAi(value.partId, 'Your paper answer, attempt or account changed. Request a new preview.');
+        value.snapshot = { answerSource: 'paper', key: paperKey, attemptId: paperResponseId(value.cardId, value.partId), revision: record.revision, image };
+        value.phase = 'confirm-image';
+        value.pending = false;
+        refreshPracticeAi(key);
+        return;
       } else {
         const snapshot = await practiceInkSnapshot.snapshot({ cardId: value.cardId, partId: value.partId });
         if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
@@ -1055,7 +1147,7 @@ export async function mount(element, context) {
     if (!value || !question || value.pending || value.phase !== 'confirm-image' || !value.snapshot) return;
     const snapshot = value.snapshot;
     const capture = {
-      token: value.token, source: 'ink', accountId: value.accountId, cardId: value.cardId,
+      token: value.token, source: snapshot.answerSource === 'paper' ? 'paper' : 'ink', accountId: value.accountId, cardId: value.cardId,
       partId: value.partId, attemptId: snapshot.attemptId, snapshot,
     };
     const isActive = () => element.isConnected && practiceAi.get(key) === value && value.token === capture.token;
@@ -1065,14 +1157,14 @@ export async function mount(element, context) {
     try {
       const ready = await practiceAiCurrent(value, capture);
       if (!isActive()) return;
-      if (!ready) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+      if (!ready) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new preview.');
       const result = await requestAiMarking({
         action: 'score', questionId: question.question_id, attemptId: capture.attemptId,
-        revision: String(snapshot.revision), image: snapshot.image,
+        revision: snapshot.answerSource === 'paper' ? `paper-${snapshot.revision}` : String(snapshot.revision), image: snapshot.image,
       });
       const current = await practiceAiCurrent(value, capture);
       if (!isActive()) return;
-      if (!current) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new suggestion.');
+      if (!current) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
       applyPracticeAiResult(value, question, result, capture);
     } catch (error) {
       if (!isActive()) return;
@@ -1122,7 +1214,7 @@ export async function mount(element, context) {
         reattempt: !attempt,
         answer: answerOf(value.cardId, value.partId),
         groupAttemptId,
-        ...(capture.source === 'ink' ? { hasInk: true } : {}),
+        ...(capture.source === 'ink' ? { hasInk: true } : capture.source === 'paper' ? { hasPaper: true } : {}),
         markedBy: 'ai-suggested',
       });
       if (api.cloudAccountId() !== capture.accountId) throw new Error('Your account changed. Refresh the question before continuing.');
@@ -1620,7 +1712,7 @@ export async function mount(element, context) {
           </div>
           <div class="qsplit__side stack stack--sm">
             ${pupilTools ? html`${goLine(qid)}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${draftStatusLine(qid)}
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             ${aiControlsPractice(question, qid, question.question_id)}
@@ -1716,7 +1808,7 @@ export async function mount(element, context) {
                     ${linkedPartBody(part, entry)}
                   </div>`}
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
@@ -1907,6 +1999,7 @@ export async function mount(element, context) {
       setHtml($('[data-output]', element), browserResults());
     }
     void mountInkEditors();
+    void mountPaperPanels();
     void refreshPracticeAiCapabilities();
   }
 
@@ -2012,6 +2105,7 @@ export async function mount(element, context) {
       restore();
       fitOpenQuestions();
       void mountInkEditors();
+      void mountPaperPanels();
       void refreshPracticeAiCapabilities();
       return;
     }
@@ -2020,6 +2114,7 @@ export async function mount(element, context) {
     restore();
     fitOpenQuestions();
     void mountInkEditors();
+    void mountPaperPanels();
     void refreshPracticeAiCapabilities();
   }
 
@@ -2364,7 +2459,7 @@ export async function mount(element, context) {
     const partId = button.dataset.inkPart;
     const cardId = button.dataset.inkCard;
     const key = partStateKey(cardId, partId);
-    const target = button.parentElement.querySelector('[data-ink-target]');
+    const target = button.closest('.ink-answer').querySelector('[data-ink-target]');
     const typedField = button.closest('.qsplit__side').querySelector('.qsplit__answerfield');
     target.style.minBlockSize = open ? `${typedField.offsetHeight}px` : '';
     state.inkOpen[key] = open;
@@ -2393,11 +2488,92 @@ export async function mount(element, context) {
       inkConflictPreviews.delete(key);
       target.replaceChildren();
     }
+    refreshPaper(cardId, partId);
     save();
   }
   on(element, 'click', '[data-ink-toggle]', (event, button) => {
     const key = partStateKey(button.dataset.inkCard, button.dataset.inkPart);
     setWritingMode(button, !state.inkOpen[key]);
+  });
+  // Paper answers: attach a PDF or photos, add/remove pages, view full size.
+  const paperTarget = (button) => {
+    const box = button.closest('.ink-answer[data-paper-card]');
+    return box ? { cardId: box.dataset.paperCard, partId: box.dataset.paperPart } : null;
+  };
+  async function changePaper(cardId, partId, makePages, busyText) {
+    const question = bundle.questionsById.get(partId);
+    const stateKey = partStateKey(cardId, partId);
+    if (!question || paperBusy.has(stateKey)) return;
+    if (needsChoice(cardId) && !paperResponseId(cardId, partId)) autoGo(cardId);
+    const responseId = activeInkResponseId(cardId, partId);
+    const key = practiceKey(responseId, partId);
+    const owner = api.cloudAccountId();
+    const previous = paperRecords.get(key) || null;
+    let pages;
+    try {
+      pages = await makePages(previous);
+    } catch (error) {
+      toast(error?.message || 'Could not read that file.', { type: 'error' });
+      return;
+    }
+    if (!pages) return;
+    paperBusy.set(stateKey, busyText);
+    refreshPaper(cardId, partId);
+    try {
+      const saved = await savePaperAnswer(key, pages, previous);
+      if (api.cloudAccountId() !== owner) return;
+      paperRecords.set(key, saved);
+      invalidatePracticeAi(partId, 'Your paper answer changed. Request a new suggestion.');
+      paperBusy.delete(stateKey);
+      refreshPaper(cardId, partId);
+      refreshPracticeAi(practiceAiKey(cardId, partId));
+      if (api.isSignedIn()) {
+        void api.saveAnswerUnmarked(question, answerOf(cardId, partId), {
+          attemptId: responseId, groupAttemptId: groupAttemptIdFor(cardId), hasPaper: Boolean(saved),
+        }).catch(() => {});
+      }
+      toast(saved ? (previous ? 'Paper answer updated.' : 'Paper answer attached.') : 'Paper answer removed.', { type: 'success' });
+    } catch (error) {
+      toast(error?.message || 'Could not save your paper answer.', { type: 'error' });
+    } finally {
+      paperBusy.delete(stateKey);
+      refreshPaper(cardId, partId);
+    }
+  }
+  const pickPaperFiles = () => (paperPicker ||= createFilePicker(element)).pick();
+  const readingText = (files) => files.some((file) => /pdf/i.test(file.type) || /\.pdf$/i.test(file.name)) ? 'Reading your PDF and uploading…' : 'Preparing and uploading…';
+  on(element, 'click', '[data-paper-attach], [data-paper-add], [data-paper-replace]', async (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const replace = button.matches('[data-paper-replace]');
+    const files = await pickPaperFiles();
+    if (!files.length) return;
+    void changePaper(target.cardId, target.partId, async (previous) => {
+      const kept = replace ? [] : previous?.pages || [];
+      const added = await filesToPages(files, MAX_PAGES - kept.length);
+      return added.length ? [...kept, ...added] : null;
+    }, readingText(files));
+  });
+  on(element, 'click', '[data-paper-remove]', (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const index = Number(button.dataset.paperRemove);
+    void changePaper(target.cardId, target.partId, async (previous) => (previous?.pages || []).filter((_page, i) => i !== index), 'Removing the page…');
+  });
+  on(element, 'click', '[data-paper-clear]', async (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const ok = await openModal({
+      title: 'Remove your paper answer?',
+      body: html`<p>The pages you attached for this question will be deleted.</p>`,
+      actions: [{ label: 'Keep it', cancel: true }, { label: 'Remove', variant: 'primary', collect: () => true }],
+    });
+    if (ok) void changePaper(target.cardId, target.partId, async () => [], 'Removing…');
+  });
+  on(element, 'click', '[data-paper-view]', (event, button) => {
+    const target = paperTarget(button);
+    const record = target && paperOf(target.cardId, target.partId);
+    if (record) void openPaperViewer(record, { start: Number(button.dataset.paperView) || 0 });
   });
   on(element, 'pointerdown', 'textarea[data-answer]', (event, input) => {
     if (event.pointerType !== 'pen' || event.button !== 0) return;
