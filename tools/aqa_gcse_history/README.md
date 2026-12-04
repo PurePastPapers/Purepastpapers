@@ -22,7 +22,7 @@ The earlier June 2025 pilot in PR #228 covers 11 questions across Germany (24 of
 
 ## Integration
 
-The source inventory, coverage ledger, registry and index fragments are under `data/imports/aqagcsehistory/`. Add the subject next to GCSE History in `data/subjects.json`. Keep the existing OCR entry and course key. Append the pack and report fragments keyed by their exact IDs. Keep publication of raw publisher PDFs, third-party source images and examiner-report prose outside this release. Keep partial booklets in Individual Questions and Build a Test, with no full sitting.
+The source inventory, coverage ledger, registry and index fragments are under `data/imports/aqagcsehistory/`. Add the subject next to GCSE History in `data/subjects.json`. Keep the existing OCR entry and course key. Append the pack and report fragments keyed by their exact IDs. Copy the 66 reviewed report records from `data/imports/aqagcsehistory/reports/` to `data/reports/aqagcsehistory/` in the same integration change as the report-index fragment. The draft keeps these records under imports so the runtime report directory and its shared index stay in sync until activation. Keep publication of raw publisher PDFs, third-party source images and examiner-report prose outside this release. Keep partial booklets in Individual Questions and Build a Test, with no full sitting.
 
 `school-course-map-evidence.json` gives the expected additive mapping rows for this subject and for the two resource-only drafts, PRs #224 and #225. Reproduce the rows from the exact merged registry with `tools/schools/course-subjects.mjs` and review the diff through the usual integration path. The evidence file neither edits choices nor applies a migration.
 

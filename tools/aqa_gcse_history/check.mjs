@@ -19,6 +19,7 @@ const papers = read('papers/' + sid + '.json');
 const questions = read('questions/' + sid + '.json');
 const index = fragment('pack-index-fragment');
 const reports = fragment('report-index-fragment');
+const stagedReport = entry => read('imports/aqagcsehistory/reports/' + entry.file.split('/').at(-1));
 const sources = new Map(fragment('source-inventory').series.map(row => [row.sitting + '/' + row.option, row]));
 const sourceDependent = { '1A': [1, 2, 3], '1B': [1, 2], '2A': [1], '2B': [1] };
 const auditPapers = [];
@@ -66,7 +67,7 @@ for (const entry of index) {
   assert.deepEqual(paperPracticeEntries(pack.questions, byId).map(question => question.question_id), paper.question_ids);
   assert.equal(Object.keys(catalogue.assets).length, pack.questions.length * 2);
   const reportEntry = reports[paper.paper_id];
-  const report = reportEntry && read('reports/' + reportEntry.file);
+  const report = reportEntry && stagedReport(reportEntry);
   auditPapers.push({
     paper_id: paper.paper_id, state: 'partial', board: 'AQA', level: 'GCSE', spec_code: '8145',
     paper_code: option, year: paper.year, series: paper.series, total_marks: paper.total_marks,
@@ -120,7 +121,7 @@ assert.deepEqual([...checkedOptions].sort(), options.slice().sort());
 assert.equal(questions.length, reviews.size);
 for (const [option, pageNumbers] of [['1AB', [7, 8, 8]], ['2BC', [10, 11, 12]]]) {
   const paperID = `AQA_8145_2022_JUNE_${option}`;
-  const metadata = read('reports/' + reports[paperID].file);
+  const metadata = stagedReport(reports[paperID]);
   assert.deepEqual(metadata.sections.map(section => section.pages[0]), pageNumbers);
 }
 const questionsById = new Map(questions.map(question => [question.question_id, question]));

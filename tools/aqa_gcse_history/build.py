@@ -438,7 +438,7 @@ def add_pack(sitting, option, pair, fetched, repo, taxonomy, reviews, *, write):
     if write:
         write_pack(SLUG, paper, by_question, assets, repo=repo)
         if report_entry:
-            write_json(repo / 'data/reports' / SLUG / f'{paper_id}.json', report_entry)
+            write_json(repo / 'data/imports' / SLUG / 'reports' / f'{paper_id}.json', report_entry)
     return {'paper_id': paper_id, 'status': 'partial', 'total_marks': sum(tariff),
             'available_marks': paper['available_marks'], 'questions': paper['question_ids'],
             'excluded_questions': excluded, 'question_report_links': len((report_entry or {}).get('sections', [])),

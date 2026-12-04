@@ -20,7 +20,7 @@ def main():
     manifest = json.loads(args.manifest.read_text())
     fetched = {row['publisher_sha1']: row for row in manifest['fetched']}
     published = {row['url']: row for row in manifest['records'] if row['kind'] == 'examiner_report'}
-    report_dir = ROOT / 'data/reports/aqagcsehistory'
+    report_dir = ROOT / 'data/imports/aqagcsehistory/reports'
     checked = 0
     documents = {}
     with ExitStack() as stack:

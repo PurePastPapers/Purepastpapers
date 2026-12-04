@@ -23,11 +23,16 @@ try {
   const reportIndex = read('reports/index.json');
   const subjects = read('subjects.json');
   const packs = read('packs/index.json');
+  const reportFragment = fragment('report-index-fragment');
   const routes = {
     '/data/subjects.json': [...subjects.filter(row => row.subject_id !== sid), subject],
     '/data/packs/index.json': { ...packs, packs: [...packs.packs.filter(row => row.subject_id !== sid), ...fragment('pack-index-fragment')] },
-    '/data/reports/index.json': { ...reportIndex, papers: { ...reportIndex.papers, ...fragment('report-index-fragment') } },
+    '/data/reports/index.json': { ...reportIndex, papers: { ...reportIndex.papers, ...reportFragment } },
   };
+  for (const { file } of Object.values(reportFragment)) {
+    const staged = 'imports/aqagcsehistory/reports/' + file.split('/').at(-1);
+    routes['/data/reports/' + file] = read(staged);
+  }
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== base) return route.abort();
@@ -97,8 +102,8 @@ try {
   await loadedImage(`${questionRoot} .ms img`);
   await questionCard.locator('[data-report]').click();
   const reportPanel = page.locator(`[data-er-panel="${sample}"]`);
-  const report = fragment('report-index-fragment')[paperId];
-  const metadata = read('reports/' + report.file);
+  const report = reportFragment[paperId];
+  const metadata = routes['/data/reports/' + report.file];
   const pageNumber = metadata.sections.find(section => section.targets[0].q === '4').pages[0];
   await reportPanel.locator(`a[href="${report.source_url}#page=${pageNumber}"]`).first().waitFor();
   assert.equal(metadata.sections.every(section => !section.paras.length), true);
