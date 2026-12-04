@@ -1510,3 +1510,9 @@
 /* Teacher terminal preview bar (js/teacher/preview.js) */
 .preview-bar { position: sticky; top: 0; z-index: 60; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px 16px; background: var(--warn-wash); color: var(--warn-ink); border-bottom: 2px solid var(--warn-ink); font-size: 14.5px; text-align: center; }
 .preview-bar b { font-weight: 700; }
+
+/* Saved AI feedback inside the Data Hub attempts dialog. */
+.ai-saved { margin-top: 8px; display: grid; gap: 6px; }
+.ai-saved > summary { cursor: pointer; color: var(--muted, inherit); }
+.ai-saved[open] > summary { margin-bottom: 4px; }
+.ai-saved .ai-fb { margin-top: 6px; }

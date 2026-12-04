@@ -165,3 +165,22 @@ test('retrying an official paper keeps its history and timing but starts a new a
   assert.deepEqual(freshSet.answers, {});
   assert.equal(freshSet.timer.mode, 'stopwatch');
 });
+
+test('accepted AI feedback is saved with the attempt, bounded, and dropped when the answer changes', async () => {
+  globalThis.localStorage = makeStorage();
+  await api.init();
+  const { aiFeedbackRecord } = await import('../js/ui/ai-feedback.js');
+  const record = aiFeedbackRecord({ marks: 1, maxMarks: 4, band: { label: 'Level 1', min: 1, max: 2 },
+    earned: ['Good point', '', 7], missing: Array.from({ length: 30 }, () => 'x'.repeat(900)) });
+  assert.equal(record.missing.length, 12);
+  assert.equal(record.missing[0].length, 320);
+  assert.deepEqual(record.earned, ['Good point']);
+  assert.equal(aiFeedbackRecord({ marks: 1, maxMarks: 4, earned: [], missing: [] }), null);
+  const attemptId = 'synthetic-feedback-attempt';
+  await api.saveQuestionMark(q, 1, { attemptId, markedBy: 'ai-suggested', answer: 'synthetic work', aiFeedback: record });
+  assert.deepEqual(api.getProgress().question_attempts[0].ai_feedback, record);
+  await api.changeQuestionMark(attemptId, 2);
+  assert.equal(api.getProgress().question_attempts[0].ai_feedback.marks, 1, 'feedback is kept and shown as changed');
+  await api.saveQuestionMark(q, 2, { attemptId, answer: 'a different answer' });
+  assert.equal(api.getProgress().question_attempts[0].ai_feedback, undefined);
+});

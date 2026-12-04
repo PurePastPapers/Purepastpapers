@@ -14,6 +14,29 @@ export const aiMarkingLookupError = () => html`
   <p class="small muted ai-marking__status" role="status">Could not check AI marking availability.</p>
   <button type="button" class="btn btn--sm" data-ai-catalogue-retry>Retry availability check</button>`;
 
+// What is kept with an accepted attempt: marks, band label and the short feedback lines only.
+// Bounded so one attempt can never grow the progress document by more than a few KB.
+const KEPT_LINES = 12, KEPT_LINE_CHARS = 320;
+const keptLines = lines => (Array.isArray(lines) ? lines : []).filter(line => typeof line === 'string' && line.trim())
+  .slice(0, KEPT_LINES).map(line => line.trim().slice(0, KEPT_LINE_CHARS));
+export function aiFeedbackRecord(suggestion) {
+  if (!suggestion || !Number.isInteger(suggestion.marks) || !Number.isInteger(suggestion.maxMarks)) return null;
+  const earned = keptLines(suggestion.earned), missing = keptLines(suggestion.missing);
+  if (!earned.length && !missing.length) return null;
+  const band = suggestion.band && typeof suggestion.band.label === 'string'
+    ? { label: suggestion.band.label.slice(0, 80), min: Number(suggestion.band.min), max: Number(suggestion.band.max) } : null;
+  return { marks: suggestion.marks, max_marks: suggestion.maxMarks, ...(band ? { band } : {}), earned, missing, saved_at: new Date().toISOString() };
+}
+
+/** Saved AI feedback inside the Data Hub attempts dialog. Says so if the mark was changed afterwards. */
+export function savedAiFeedback(attempt) {
+  const record = attempt?.ai_feedback;
+  if (!record || (!record.earned?.length && !record.missing?.length)) return '';
+  const suggestion = { marks: record.marks, maxMarks: record.max_marks, band: record.band, earned: record.earned, missing: record.missing };
+  const changed = attempt.marks_awarded !== record.marks;
+  return html`<details class="ai-saved"><summary class="small">AI feedback · suggested ${markText(suggestion)}${changed ? ` · you changed it to ${attempt.marks_awarded}/${attempt.max_marks}` : ''}</summary>${aiFeedbackPanels(suggestion)}</details>`;
+}
+
 const markText = suggestion => `${suggestion.marks} out of ${suggestion.maxMarks}`;
 const bandText = band => band ? ` · ${band.label} (${band.min}–${band.max} marks)` : '';
 

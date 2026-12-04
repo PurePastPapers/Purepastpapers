@@ -824,7 +824,7 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self' } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self', aiFeedback = null } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
@@ -832,7 +832,10 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   if (target) {
     if (target.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
     if (hasInk !== undefined) target.has_ink = hasInk;
+    // Feedback describes one answer: a different answer, or a self-marked save, drops it.
+    if (hasText(answer) && answer !== target.answer) delete target.ai_feedback;
     if (hasText(answer)) target.answer = answer;
+    if (markedBy === 'ai-suggested' && aiFeedback) target.ai_feedback = aiFeedback;
     if (target.marks_awarded !== marks) {
       target.mark_edits = [...(target.mark_edits || []), { marks_awarded: target.marks_awarded, max_marks: target.max_marks, marked_by: target.marked_by || 'self' }];
       target.marks_awarded = marks;
@@ -847,6 +850,7 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   }
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
     difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
+  if (provenance === 'ai-suggested' && aiFeedback) attempt.ai_feedback = aiFeedback;
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;

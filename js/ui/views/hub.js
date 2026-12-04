@@ -21,6 +21,7 @@ import { attemptInSubject, loadStudent, startQuestionSet, startSingle } from '..
 import { tintPage } from '../subject-colours.js';
 import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectChoiceLabel, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
+import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-1';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
@@ -979,7 +980,7 @@ export async function mount(element, context) {
               <b>Attempt ${list.length - index}</b><span class="small muted">${whenLabel(attempt.answered_at || attempt.timestamp)}</span>
               ${attempt.waiting
                 ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
-                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>${attempt.mark_edits?.length ? html`<span class="small muted">(changed)</span>` : ''}`}
+                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>${attempt.marked_by === 'ai-suggested' ? html`<span class="tag">AI suggested</span>` : ''}${attempt.mark_edits?.length ? html`<span class="small muted">(changed)</span>` : ''}`}
               <span class="attempt-full__actions">${attempt.waiting
                 ? html`<button type="submit" class="btn btn--sm btn--primary" name="pick" value="mark:${attempt.attempt_id}">Mark it</button>`
                 : html`<button type="submit" class="btn btn--sm" name="pick" value="change:${attempt.attempt_id}">Change mark</button>`}
@@ -987,6 +988,7 @@ export async function mount(element, context) {
             </div>
             ${attempt.answer ? html`<p class="attempt-answer small">${attempt.answer}</p>` : !attempt.has_ink ? html`<p class="attempt-answer small muted">No typed answer (done on paper)</p>` : ''}
             ${attempt.has_ink ? inkPreview(attempt.attempt_id, attempt.question_id) : ''}
+            ${savedAiFeedback(attempt)}
           </li>`)}
         </ol>`,
       onOpen: (dialog) => {

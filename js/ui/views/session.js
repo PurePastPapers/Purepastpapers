@@ -21,7 +21,7 @@ import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retr
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
-import { aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-privacy-1';
+import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-1';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=marking-ink-2';
@@ -512,6 +512,7 @@ export async function mount(element, context) {
     if (session.status === 'completed' || session.mark_provenance?.[questionId] !== 'ai-suggested') return;
     delete session.marks[questionId];
     delete session.mark_provenance?.[questionId];
+    delete session.ai_feedback?.[questionId];
     const picker = element.querySelector(`[data-markbox="${CSS.escape(questionId)}"] [data-markpick]`);
     if (picker) {
       picker.dataset.rag = 'none';
@@ -544,11 +545,14 @@ export async function mount(element, context) {
     if (batch && session.marks[questionId] != null) { state.pending = false; return; }
     const previous = session.marks[questionId];
     const previousProvenance = session.mark_provenance?.[questionId];
+    const previousFeedback = session.ai_feedback?.[questionId];
     const accepted = state.suggestion.marks;
     aiApplyingMark = questionId;
     writePickerValue(questionId, accepted);
     session.marks[questionId] = accepted;
     (session.mark_provenance ||= {})[questionId] = 'ai-suggested';
+    const feedback = aiFeedbackRecord(state.suggestion);
+    if (feedback) (session.ai_feedback ||= {})[questionId] = feedback; else delete session.ai_feedback?.[questionId];
     aiApplyingMark = null;
     state.phase = 'accepted';
     try {
@@ -573,6 +577,8 @@ export async function mount(element, context) {
         aiApplyingMark = null;
         if (previousProvenance) (session.mark_provenance ||= {})[questionId] = previousProvenance;
         else delete session.mark_provenance?.[questionId];
+        if (previousFeedback) (session.ai_feedback ||= {})[questionId] = previousFeedback;
+        else delete session.ai_feedback?.[questionId];
       }
       state.phase = 'result';
       state.saveRetry = true;
@@ -1529,6 +1535,7 @@ export async function mount(element, context) {
     }
     if (aiApplyingMark !== id) {
       delete session.mark_provenance?.[id];
+      delete session.ai_feedback?.[id];
       invalidateAi(id, 'Your mark changed. Request a new suggestion if you want to compare again.');
       refreshAiBatch();
       persist();
@@ -1710,6 +1717,7 @@ export async function mount(element, context) {
       flagged: {},
       marks: {},
       mark_provenance: {},
+      ai_feedback: {},
       revealed: {},
       current_index: 0,
       status: 'in_progress',
