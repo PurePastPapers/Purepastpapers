@@ -29,3 +29,15 @@ The candidate paper views explicitly record partial coverage. Scope outside the 
 The independent audits decoded 141 checksum-verified cropped assets and reconstructed the recorded question, scheme and required context regions. A disposable checkout reproduced each file byte-for-byte. The proposed course keys match the six current control courses. The school-course and packaging checks passed on the draft. The synthetic school-lock controls and unchanged current course choices remain the release gate for a later active registration.
 
 Computer Science passed pixel-by-pixel reconstruction with the source renderer's 2× PDFium settings. Its report links use previously verified local source evidence. The Trilogy subset covers four reviewed units, including the corrected Chemistry choice and the independent isotope calculation. Its proposed registration uses the existing Combined Science (Double Award) course key and keeps Trilogy in its specification notes. The broader source-aligned candidate remains outside this package. The eight Biology parts and six Computer Science parts would qualify for the current marking catalogue if indexed. Review those candidate routes separately before enabling either a learner registration or AI marking.
+
+## Part citations and marking evidence
+
+The Computer Science 01.4 examiner-report link opens physical PDF page 4. The six Computer Science prompts and schemes carry exact first-page links and retain the separate links to the full paper and scheme.
+
+The [review-only marking pins](../../../data/imports/aqa-stem-first-pilot/marking-evidence-review.json) record the exact official source revision, part cap and crop SHA-256s for the eight Biology and six Computer Science candidates. This offline verification uses the existing server resolver with a local-only fetch stub and rejects a stale digest.
+
+```sh
+node tools/boards/qa/check-aqa-pilot-marking-evidence.mjs --check
+```
+
+Calibration and any enrollment or marking activation remain outside the draft. Independent QA should validate representative correct, partial, incorrect and incomplete answers against their published caps before enabling any route.

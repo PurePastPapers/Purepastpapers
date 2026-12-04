@@ -49,6 +49,7 @@ def source_pixels(document, regions):
 
 def verify_crops(sources):
     pack = read(f"data/packs/aqagcsecs/{PAPER}.json")
+    paper, = pack["papers"]
     assets = read(f"data/aqagcsecs-assets/{PAPER}.json")["assets"]
     verified = set()
     counts = Counter()
@@ -60,6 +61,15 @@ def verify_crops(sources):
             content, context, source = unit["content"], unit["context"], unit["provenance"]
             assert hashes["qp"] == source["question_source_sha256"]
             assert hashes["ms"] == source["scheme_source_sha256"]
+            question_pdf = paper["full_paper_pdf_url"]
+            prompt_page = source["source_regions"][0]["page"]
+            context_page = (source["context_regions"] or source["source_regions"])[0]["page"]
+            assert source["question_source_url"] == f"{question_pdf}#page={prompt_page}", unit["question_id"]
+            assert context["full_question_pdf_url"] == f"{question_pdf}#page={context_page}", unit["question_id"]
+            scheme_pdf = paper["full_mark_scheme_pdf_url"]
+            scheme_page = source["scheme_regions"][0]["page"]
+            assert source["scheme_source_url"] == f"{scheme_pdf}#page={scheme_page}", unit["question_id"]
+            assert context["full_scheme_pdf_url"] == scheme_pdf and "#" not in scheme_pdf, unit["question_id"]
             evidence = (
                 ("prompt", "qp", content["question_image_url"], source["source_regions"]),
                 ("scheme", "ms", content["mark_scheme_image_url"], source["scheme_regions"]),
@@ -84,11 +94,11 @@ def verify_crops(sources):
     return counts
 
 
-def verify_report(path):
+def verify_report(path, question_paper):
     links = read(f"data/reports/aqagcsecs/{PAPER}.json")
     assert links["coverage_status"] == "page_only"
     assert sha256(path) == links["source_sha256"]
-    with fitz.open(path) as pdf:
+    with fitz.open(path) as pdf, fitz.open(question_paper) as qp:
         assert len(pdf) == links["source_pages"]
         cover = pdf[0].get_text()
         assert "8525/1 (1A/B/C)" in cover and "June 2025" in cover
@@ -100,8 +110,15 @@ def verify_report(path):
             page, = section["pages"]
             target, = section["targets"]
             label = target.get("part", target["q"]).lstrip("0")
-            heading = rf"(?im)^\s*Question\s+{re.escape(label)}\s*$"
-            assert re.search(heading, pdf[page - 1].get_text()), section["id"]
+            text = pdf[page - 1].get_text()
+            if label == "1.4":
+                assert page == 4 and re.search(r"(?m)^\s*Question 1\s*$", pdf[page - 2].get_text())
+                continuation, match, _ = text.partition("Question 2")
+                assert match and "first of the trace tables" in " ".join(continuation.split())
+                assert "trace table" in qp[2].get_text().lower()
+            else:
+                heading = rf"(?im)^\s*Question\s+{re.escape(label)}\s*$"
+                assert re.search(heading, text), section["id"]
     return len(links["sections"])
 
 
@@ -110,8 +127,8 @@ def main():
     parser.add_argument("sources", type=Path, help="Directory of existing Paper 1B QP and shared Paper 1 MS")
     parser.add_argument("report", type=Path, help="Existing independently verified Paper 1 report PDF")
     args = parser.parse_args()
-    print(dict(verify_crops(args.sources)), "exact pixel matches with PDFium 2× and 12-pixel joins")
-    print(verify_report(args.report), "verified question/part report links, no report body")
+    print(dict(verify_crops(args.sources)), "exact pixel matches with PDFium 2× and 12-pixel joins, with verified prompt and scheme PDF anchors")
+    print(verify_report(args.report, args.sources / "AQA-85251B-QP-JUN25.PDF"), "verified question/part report links, no report body")
 
 
 if __name__ == "__main__":

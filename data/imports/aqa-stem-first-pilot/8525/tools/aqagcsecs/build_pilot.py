@@ -70,8 +70,8 @@ TOPICS = {
 
 
 def report_bundle():
-    # Only the report headings and their verified PDF page numbers are recorded.
-    entries = (("1", None, 3), ("2", None, 4), ("2", "02.2", 4))
+    # Question 1 continues on page 4, where its trace-table discussion concerns 01.4.
+    entries = (("1", None, 3), ("1", "01.4", 4), ("2", None, 4), ("2", "02.2", 4))
     sections = []
     for question, part, page in entries:
         target = {"q": question}
@@ -187,7 +187,7 @@ def build(source_dir, output):
             if label in {"02.1", "02.2"} and ("Python" not in scheme_text or re.search(r"C#|VB\.NET", scheme_text)):
                 raise ValueError(f"{label}: Python guidance is missing or mixed with another option")
             context = {"full_question_pdf_url": f"{QP}#page={(shared[stem][1] if stem else question_region)['page']}",
-                       "full_scheme_pdf_url": f"{MS}#page={scheme_regions[0]['page']}"}
+                       "full_scheme_pdf_url": MS}
             if stem:
                 context["stem_image_url"] = shared[stem][0]
             records.append({
@@ -207,9 +207,11 @@ def build(source_dir, output):
                 "scheme_scope": "part", "scheme_question_number": label,
                 "provenance": {
                     "review_status": "model_reviewed", "reviewer_type": "model",
-                    "question_source_sha256": QP_SHA, "scheme_source_sha256": MS_SHA, "source_regions": [question_region],
+                    "question_source_sha256": QP_SHA, "question_source_url": f"{QP}#page={question_region['page']}",
+                    "scheme_source_sha256": MS_SHA, "source_regions": [question_region],
                     "context_regions": [shared[stem][1]] if stem else [], "scheme_regions": scheme_regions,
-                    "original_parts": [label], "original_tariff_indices": [0], "scheme_source_url": MS,
+                    "original_parts": [label], "original_tariff_indices": [0],
+                    "scheme_source_url": f"{MS}#page={scheme_regions[0]['page']}",
                 },
             })
 

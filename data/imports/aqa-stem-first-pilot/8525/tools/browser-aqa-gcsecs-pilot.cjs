@@ -65,7 +65,9 @@ async function loaded(image) {
     await contextPart.locator('[data-er-body] a[href="' + paper.examiner_report_url + '#page=4"]').first().waitFor();
     const tracedPart = page.locator('[data-card="' + paper.paper_id + '_Q01_P4"]');
     await tracedPart.locator('[data-report]').click();
-    await tracedPart.locator('[data-er-body] a[href="' + paper.examiner_report_url + '#page=3"]').first().waitFor();
+    const traceReportSource = tracedPart.locator('[data-er-body] .erpanel__src a');
+    await traceReportSource.waitFor();
+    assert.equal(await traceReportSource.getAttribute('href'), paper.examiner_report_url + '#page=4');
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 1000});
       await page.waitForFunction(w => document.documentElement.scrollWidth <= w, width);
