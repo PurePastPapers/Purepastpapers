@@ -100,3 +100,23 @@ GCSE and A-level routes and the existing Reach board restrictions.
 - **Release gate.** Keep the database course map aligned before a new option is live.
   The Art mapping adds only the new specification to the current course. It does not
   write individual school selections.
+
+### OCR GCSE Psychology source links
+
+The J203 catalogue links both untiered, 90-mark components for November 2021
+and June 2022–2025, plus the two official specimen components. The November
+2021 reports remain unresolved. The eight public reports for June 2022–2025
+link from their paper pages. June 2022 Component 2 links OCR’s correction
+for Q14(d). The [source inventory](J203-source-inventory.json) records the
+official URLs and checksums, and the [coverage record](J203-coverage.json)
+lists the exact sources and holds. The handoff comes from
+[PR #221](https://github.com/PurePastPapers/Purepastpapers/pull/221).
+
+The integrated catalogue has no scored units. The user-created tests and
+written question bank remain held pending an applicable J203 permission
+and source comparison. [OCR publication policy](https://www.ocr.org.uk/about/our-policies/copyright/).
+
+Independent source rechecks matched all 31 distinct OCR PDFs to the inventory
+hashes. Chromium opened the board from the GCSE subject chooser, verified the
+official links on all 12 paper pages, including the correction, and confirmed
+both scored Practice routes show the pending question-bank state.
