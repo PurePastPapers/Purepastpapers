@@ -202,11 +202,10 @@
     {
       "qualification": "J203",
       "board": "OCR",
-      "status": "assessment_links_passed_custom_test_gated",
+      "status": "assessment_link_release_merged_custom_test_gated",
       "openEvidence": [
-        "applicable written J203 custom-test grant",
-        "162 unmatched scheme caps",
-        "stable scored pack"
+        "applicable written J203 custom-test permission",
+        "November 2021 Paper 1 questions 17 and 19 have conflicting printed tariffs"
       ],
       "officialResources": "https://www.ocr.org.uk/qualifications/gcse/psychology-j203-from-2017/assessment/",
       "correction": "https://www.ocr.org.uk/Images/685758-question-paper-studies-and-applications-in-psychology-2-post-exam-correction.pdf"
@@ -335,6 +334,45 @@
       "unmatchedCaps": 162,
       "reportHeadingTargets": 320,
       "releaseScope": "licence_required_for_J203_custom_tests"
+    },
+    "revised": {
+      "head": "eb08794bf0d3e409e314d992323ae681780f4850",
+      "tree": "11d243d496ceba7be91d3e6977cfc1f69a46038c",
+      "verifyRun": "https://github.com/PurePastPapers/Purepastpapers/actions/runs/47298677784",
+      "ocrAlignmentRerun": "byte_identical",
+      "resourceRoutesPassed": 47,
+      "scoredPracticeModesAdded": 0,
+      "detectedTariffs": 495,
+      "matchedSchemeCaps": 493,
+      "reportHeadingTargets": 335,
+      "june2023Matches": {
+        "component01": {
+          "expected": 42,
+          "matched": 42
+        },
+        "component02": {
+          "expected": 44,
+          "matched": 44
+        }
+      },
+      "november2021P1TariffHolds": [
+        {
+          "question": 17,
+          "questionCap": 1,
+          "schemeCap": 2,
+          "questionPage": 13,
+          "schemePage": 12
+        },
+        {
+          "question": 19,
+          "questionCap": 3,
+          "schemeCap": 2,
+          "questionPage": 14,
+          "schemePage": 12
+        }
+      ],
+      "officialQuestionPaper": "https://www.ocr.org.uk/Images/667675-question-paper-studies-and-applications-in-psychology-1.pdf",
+      "officialScheme": "https://www.ocr.org.uk/Images/667678-mark-scheme-studies-and-applications-in-psychology-1.pdf"
     }
   },
   "stemSourceLinkReview": {
@@ -364,5 +402,94 @@
     },
     "interactiveRegistrations": 0,
     "publicationHold": "written_permission_scope_unverified"
-  }
+  },
+  "ocrPsychologyIntegration": {
+    "pullRequest": 222,
+    "head": "e77b7f7f967651da7e679ab61759aea6a8bf7b55",
+    "tree": "92f6048c9015fe100f71cdacd5105e5d5319b20d",
+    "merged": "dde1bc403c3378e2146656eda17b2d08c8cfb9c6",
+    "localResourceBrowser": "passed",
+    "resourceRoutes": 12,
+    "publishedReportLinks": 8,
+    "correctionLinks": 1,
+    "verifiedSourceDigests": 31,
+    "preservedPreExistingRegistrations": 63,
+    "existingArtBrowserRegression": "passed",
+    "scoredPracticeModesAdded": 0,
+    "sourceInventoryMatchesLatestWorker": true,
+    "coverageDiffFromLatestWorker": "The older exact source snapshot predates the explicit report_status field on all 12 coverage rows.",
+    "scopeFlag": {
+      "file": "supabase/migrations/20261204082700_gcse_ocr_psychology_course_subject.sql",
+      "effect": "Adds J203 to the private school-course mapping used by teacher board eligibility.",
+      "databaseApplication": "outside_learner_QA_scope_and_unverified"
+    },
+    "productionAtInitialCheck": "previous_registry_observed",
+    "productionBuild": "https://dash.cloudflare.com/744e141b1e36314dce420ed6d18349d5/workers/services/view/purepastpapers/production/builds/2ecb4b71-03af-482c-850e-5979b2f1e3fc",
+    "hostedPreview": "not_independently_replayed",
+    "production": {
+      "status": "verified_official_resources",
+      "url": "https://www.purepastpapers.com/#/papers?subject=OCR_GCSE_PSYCH_J203",
+      "registrySha256": "cc40cb0d5ff7b7fc92440def421a74a25646c7d0ede8633d919eb2417a8e6cd1",
+      "guestReplay": "passed",
+      "emulatedCssPixelWidth": 390,
+      "resourceRoutes": 12,
+      "publishedReportLinks": 8,
+      "correctionLinks": 1,
+      "scoredModesHeld": 2,
+      "mergeVerifyRun": "https://github.com/PurePastPapers/Purepastpapers/actions/runs/47299855589"
+    }
+  },
+  "humanitiesLocalReview": [
+    {
+      "qualification": "1HI0",
+      "state": "local_pilot_browser_pass_and_packaging_fix_before_release",
+      "paperId": "EDX_1HI0_2025_JUNE_P2_B2",
+      "verifiedPackSha256": "caf11dde0a82c0b8474bfc0120c34e329b6e08a819e0073f26effe04a6492109",
+      "scoredPartsAcrossAllOptions": 11,
+      "validOptionWays": 6,
+      "invalidOptionSetsRejected": 5,
+      "responsesPerLegalSitting": 9,
+      "attainableMarks": 64,
+      "reportTargetsIndependentlyConfirmed": 7,
+      "nextFix": "Keep the raw EDX_1HI0_2025_JUNE_P2B2.json drafts outside data/packs/edxgcsehistory and the existing data/packs/gcsehist namespace; register only the native, underscore-delimited pilot.",
+      "scopeHold": "Other historical components, series and option pairs are outside this pilot."
+    },
+    {
+      "qualification": "1GB0",
+      "state": "local_partial_pilot_browser_pass",
+      "paperId": "EDX_1GB0_2025_JUNE_01",
+      "verifiedPackSha256": "e80967e8d3a43f19237355fbe533e62c8e9e7e27cfa2b41d6d4d9fe6f6508d0b",
+      "verifiedSourcePairs": 24,
+      "localParts": 8,
+      "availableMarks": 23,
+      "printedMarks": 94,
+      "reportTargetsIndependentlyConfirmed": 8,
+      "fullPaperInteractiveEnabled": false
+    },
+    {
+      "qualification": "1GA0",
+      "state": "official_inventory_only",
+      "verifiedSourcePairs": 23,
+      "unidentifiedSourcePairs": 1,
+      "restrictedSourcePairs": 3,
+      "scoredPilotPacks": 0
+    },
+    {
+      "qualification": "C120QS",
+      "state": "local_route_B_and_structural_QA_pass_rights_and_parser_holds",
+      "verifiedPackIndexSHA256": "ccbf7678dc62e2e0474a22d60c1d4f7539dca3e347ae292f2e048100bea957f7",
+      "verifiedPublicPairs": 71,
+      "pilotPacks": 54,
+      "locallyVerifiedParts": 510,
+      "routeBSavedTestParts": 21,
+      "routeBPilotPaperMarks": 96,
+      "verifiedPairsHeldByExtraction": 17,
+      "heldMissingPair": {
+        "year": 2021,
+        "series": "Autumn",
+        "component": "C120U70-1"
+      },
+      "nextFix": "Independently reconcile the 17 held components with their publisher scheme rows and prompt tariffs before admitting an expanded batch."
+    }
+  ]
 }
