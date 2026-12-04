@@ -463,3 +463,34 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   assert.match(scores[1].image.dataUrl, /^data:image\/jpeg;base64,/);
   assert.equal(Object.hasOwn(scores[1], 'answerText'), false);
 });
+
+test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1194, height: 834 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const attempt = {
+      attempt_id: 'att_fb_1', question_id: vector, subject_id: subject, source_type: 'real_past_paper', difficulty: 'medium',
+      marks_awarded: 2, max_marks: 3, timestamp: '2026-12-01T10:00:00Z', marked_by: 'ai-suggested', answer: 'Synthetic saved answer',
+      ai_feedback: { marks: 2, max_marks: 3, earned: ['Synthetic good line'], missing: ['Synthetic next-time line'], saved_at: '2026-12-01T10:00:00Z' },
+    };
+    await mockAccount(page, paper, subject, 'maths', { initialProgress: { enrolled_subjects: [subject], question_attempts: [attempt] } });
+    await page.goto(base + '/#/hub');
+    await page.getByRole('link', { name: 'AI feedback', exact: true }).click();
+    await page.getByText('Synthetic good line').waitFor();
+    assert.equal(await page.getByText('Synthetic next-time line').isVisible(), true);
+    assert.equal(await page.getByText('Synthetic saved answer').isVisible(), true);
+    await page.reload();
+    await page.getByText('Synthetic good line').waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});

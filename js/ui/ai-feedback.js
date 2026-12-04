@@ -29,12 +29,12 @@ export function aiFeedbackRecord(suggestion) {
 }
 
 /** Saved AI feedback inside the Data Hub attempts dialog. Says so if the mark was changed afterwards. */
-export function savedAiFeedback(attempt) {
+export function savedAiFeedback(attempt, { open = false } = {}) {
   const record = attempt?.ai_feedback;
   if (!record || (!record.earned?.length && !record.missing?.length)) return '';
   const suggestion = { marks: record.marks, maxMarks: record.max_marks, band: record.band, earned: record.earned, missing: record.missing };
   const changed = attempt.marks_awarded !== record.marks;
-  return html`<details class="ai-saved"><summary class="small">AI feedback · suggested ${markText(suggestion)}${changed ? ` · you changed it to ${attempt.marks_awarded}/${attempt.max_marks}` : ''}</summary>${aiFeedbackPanels(suggestion)}</details>`;
+  return html`<details class="ai-saved" ${open ? 'open' : ''}><summary class="small">AI feedback · suggested ${markText(suggestion)}${changed ? ` · you changed it to ${attempt.marks_awarded}/${attempt.max_marks}` : ''}</summary>${aiFeedbackPanels(suggestion)}</details>`;
 }
 
 const markText = suggestion => `${suggestion.marks} out of ${suggestion.maxMarks}`;

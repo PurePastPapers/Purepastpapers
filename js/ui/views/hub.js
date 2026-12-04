@@ -21,7 +21,7 @@ import { attemptInSubject, loadStudent, startQuestionSet, startSingle } from '..
 import { tintPage } from '../subject-colours.js';
 import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectChoiceLabel, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
-import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-2';
+import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-3';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
@@ -36,6 +36,8 @@ const ALL_TABS = [
   { id: 'papers', label: 'Papers and tests', module: 'tab.papers' },
   { id: 'flashcards', label: 'Flashcards', module: 'tab.flashcards' },
 ];
+// Shown only once an attempt has saved AI feedback. Not a preset module: it is not something to switch off.
+const AI_TAB = { id: 'ai', label: 'AI feedback' };
 
 const BREAKDOWN_VIEWS = [
   { id: 'topics', label: 'By topic', module: 'breakdown.topics' },
@@ -76,6 +78,7 @@ export async function mount(element, context) {
     return items.slice().sort((a, b) => order.indexOf(key(a)) - order.indexOf(key(b)));
   };
   const TABS = has('tabs') ? [ALL_TABS[0], ...byOrder('tabs', (item) => item.module)(ALL_TABS.slice(1).filter((item) => has(item.module)))] : [];
+  if (TABS.length && progress.question_attempts.some((attempt) => attempt.ai_feedback)) TABS.push(AI_TAB);
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
   const subjectId = bundles.has(context.query.subject) ? context.query.subject : 'all';
   const scope = subjectId === 'all' ? [...bundles.values()] : [bundles.get(subjectId)];
@@ -96,6 +99,8 @@ export async function mount(element, context) {
   };
 
   const attempts = progress.question_attempts.filter((attempt) => scope.some((bundle) => attemptInSubject(attempt, bundle)));
+  const aiList = progress.question_attempts.filter((attempt) => attempt.ai_feedback && scope.some((bundle) => attemptInSubject(attempt, bundle)))
+    .sort((a, b) => ((a.edited_at || a.timestamp) < (b.edited_at || b.timestamp) ? 1 : -1));
   const latest = latestByQuestion(attempts);
   const latestList = [...latest.values()].sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1));
   // Answers saved to mark later: done, but with no score yet.
@@ -779,6 +784,28 @@ export async function mount(element, context) {
     </div>`;
   }
 
+  function aiFeedbackTab() {
+    return html`<section class="card ruled tilt-2">
+          <i class="tape tape--l" aria-hidden="true"></i>
+      <div class="card__head"><h2 class="card__title">AI feedback you kept</h2><span class="small muted">Only suggestions you used are saved here</span></div>
+      ${aiList.length ? html`<ol class="ai-list">${aiList.slice(0, 100).map((attempt) => {
+        const found = find(attempt.question_id);
+        return html`<li class="ai-list__item">
+          <div class="ai-list__head">
+            ${found
+              ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
+                  <span class="qcell__text">${questionSnippet(found.question, 120)}</span>`
+              : html`<span class="muted">Question no longer in the bank</span>`}
+            <span class="small muted">${fmtRelative(attempt.edited_at || attempt.timestamp)} · <b class="num">${attempt.marks_awarded}/${attempt.max_marks}</b> <span class="tag">AI suggested</span></span>
+          </div>
+          ${attempt.answer ? html`<p class="attempt-answer small">${attempt.answer}</p>` : ''}
+          ${savedAiFeedback(attempt, { open: true })}
+          ${found ? html`<button type="button" class="btn btn--sm btn--ghost" data-attempts="${attempt.question_id}">All attempts</button>` : ''}
+        </li>`;
+      })}</ol>` : html`<p class="muted small">No saved AI feedback for this subject yet.</p>`}
+    </section>`;
+  }
+
   function papersTab() {
     const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     const trend = has('papers.trend') && html`<section class="card ruled tilt-3">
@@ -855,7 +882,9 @@ export async function mount(element, context) {
         ? breakdownTab()
         : tab === 'papers'
           ? papersTab()
-          : overview();
+          : tab === 'ai'
+            ? aiFeedbackTab()
+            : overview();
 
   tintPage(subjectId === 'all' ? null : bundles.get(subjectId).subject);
   setHtml(
