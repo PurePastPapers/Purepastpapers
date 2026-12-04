@@ -184,8 +184,19 @@ try {
     await card.locator('button[data-scheme]').click();
     await loadImage(card.locator('.ms img').first());
     await card.locator('button[data-report]').click();
-    const reportPage = report.sections.find(section => section.id === `q-${label}`).pages[0];
-    assert(await card.locator(`[data-er-body] a[href$="#page=${reportPage}"]`).count());
+    const reportPage = report.sections.find(section => section.id === `q-${label}`)?.pages[0];
+    assert(Number.isInteger(reportPage), `${pid} ${label}: missing official report page in the staged bundle`);
+    const expectedReportLink = `${report.source_url.split('#')[0]}#page=${reportPage}`;
+    const reportBody = card.locator('[data-er-body]');
+    try {
+      await reportBody.locator(`a[href="${expectedReportLink}"]`).first().waitFor({ state: 'visible' });
+    } catch (cause) {
+      const foundLinks = await reportBody.locator('a').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+      throw new Error(
+        `${pid} ${label}: expected visible report link ${expectedReportLink}; observed ${JSON.stringify(foundLinks)}`,
+        { cause },
+      );
+    }
   }
   console.log(`Individual Questions ${form}: ${partCount} ${tier} parts and official level, diagram, scheme, report and periodic-table access`);
 
