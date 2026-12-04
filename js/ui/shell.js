@@ -158,7 +158,7 @@ function frame() {
     </nav>` : ''}
     <main id="outlet"></main>
     <footer class="site-foot">
-      <p class="site-foot__sign">good luck with your revision ✎</p>
+      <p class="site-foot__sign" data-foot-sign>good luck with your revision ✎</p>
       <p>
         Pure Past Papers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark
         schemes remain the copyright of their exam boards.
@@ -297,6 +297,10 @@ export function setRoute(path, layout = null, full = path) {
   $('[data-menu]', root)?.removeAttribute('open');
   const count = $('[data-answered]', root);
   if (count) count.textContent = `${answeredCount()} answered`;
+  // The sign-off wishes pupils luck; on teacher pages (and Practice in teacher mode) it speaks to teachers.
+  const sign = $('[data-foot-sign]', root);
+  const teacherPage = /^\/teacher(?:\/|$)/.test(path) || (path === '/practice' && /[?&]homework=/.test(full));
+  if (sign) sign.textContent = teacherPage ? 'happy teaching ✎' : 'good luck with your revision ✎';
   setActive(path);
   refreshBell();
 }

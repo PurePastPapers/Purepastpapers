@@ -389,7 +389,7 @@ def subject():
     return {"subject_id": SID, "level": "A-Level", "subject": "Drama and Theatre",
             "board": "Edexcel", "spec_code": "9DR0", "sp_prefix": "EDX_DRAMA", "id_stem": "EDX_9DR0",
             "spec_notes": "Component 3: Theatre Makers in Practice · written paper",
-            "subject_category": "Humanities (Essay)", "category_group": "humanities",
+            "subject_category": "Humanities (Essay)", "category_group": "arts",
             "official_url": COURSE, "practice_modes": ["individual"], "grade_scheme": "alevel",
             "has_written_exam": True, "has_catalogue": True, "extra_hard": False,
             "qualifications": [{"code": "9DR0", "label": "A-Level", "is_as": False}]}

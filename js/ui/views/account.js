@@ -11,6 +11,7 @@ import { banner, confirmDialog, pageHead, toast } from '../ui.js';
 import { PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { links } from '../../core/links.js';
 import { mountTeacherSubjects } from '../teacher-subjects.js';
+import { isStaffAccount } from '../teacher-homework-draft.js';
 import { EXTRA_TIME_MAX, extraTimeOf, normaliseExtraTime, withExtraTime } from '../../engine/extra-time.js';
 
 export async function mount(element, context) {
@@ -25,6 +26,8 @@ export async function mount(element, context) {
   const avatarColour = progress.preferences.avatarColour || 'yellow';
   const studying = progress.preferences.studyLevel || '';
   const extraPct = extraTimeOf(progress.preferences);
+  // Extra time is a pupil access arrangement; teacher accounts (not administrators) never sit timed work.
+  const teacherOnly = isStaffAccount() && !isOwner;
   const EXTRA_PRESETS = [0, 10, 25, 50];
   const toggle = (name, label, hint) =>
     html`<div class="setting">
@@ -110,7 +113,7 @@ export async function mount(element, context) {
             </div>
             <p class="small muted" style="margin-top:10px">These display settings are saved on this device.</p>
           </section>
-          <section class="card ruled tilt-3" data-extra-time-card>
+          ${teacherOnly ? '' : html`<section class="card ruled tilt-3" data-extra-time-card>
             <i class="tape tape--r" aria-hidden="true"></i>
             <h2 class="card__title">Extra time</h2>
             <p class="small muted" style="margin-top:6px">If you get extra time in exams (an access arrangement), set it here. Every timed paper and timed test on the site will give you that much longer.</p>
@@ -126,7 +129,7 @@ export async function mount(element, context) {
               </div>
             </div>
             <p class="small muted" style="margin-top:10px">Saved to your account. Only you can see it. Timed homework uses the extra time your teacher sets for you.</p>
-          </section>
+          </section>`}
         </div>
         <div class="account-col">
           ${user.hide_teacher_terminal ? '' : html`<section class="card ruled tilt-1" data-teacher-subjects hidden></section>`}

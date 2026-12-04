@@ -210,7 +210,7 @@ export async function mount(element, context) {
       <p class="muted">${subject.level} · ${subject.board} ${subject.spec_code}</p>
       <p class="muted small" style="margin-top:10px">
         ${paperType === 'real_past_paper'
-          ? html`Question papers and mark schemes are published by ${subject.board}. Open the paper there, sit it here against the clock, then log your marks.`
+          ? html`Question papers and mark schemes are published by ${subject.board}. ${hwRole === 'teacher' ? 'Open the paper there, or set it as homework for a class.' : 'Open the paper there, sit it here against the clock, then log your marks.'}`
           : `${plural(papers.length, 'paper')} available.`}
         ${hasUnverifiedCatalogue ? ' Paper details come from the specification, so check them against the board if something looks wrong.' : ''}
       </p>
@@ -226,10 +226,10 @@ export async function mount(element, context) {
       ${tiers.length > 1 && !tieredSubject ? filterGroup('tier', 'Tier', [['all', 'Both'], ...tiers.map((tier) => [tier, tier])]) : ''}
       ${filterGroup('year', 'Year', [['all', 'All'], ...years.map((year) => [String(year), String(year)])])}
       ${codes.length > 1 ? filterGroup('code', 'Paper', [['all', 'All'], ...codes.map((code) => [code, papers.find((paper) => paper.paper_code === code)?.official_paper_code?.split('/')[1] || (/^P\d+$/.test(code) ? `Paper ${code.slice(1)}` : code)])]) : ''}
-      ${filterGroup('status', 'Status', [['all', 'All'], ['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'],
+      ${hwRole === 'teacher' ? '' : filterGroup('status', 'Status', [['all', 'All'], ['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'],
         ...(papers.some(paper => paper.resources_only) ? [['resources', 'Resources only']] : [])])}
     </div>
-    <div class="card tilt-1 side-progress">
+    ${hwRole === 'teacher' ? '' : html`<div class="card tilt-1 side-progress">
       <i class="tape tape--r" aria-hidden="true"></i>
       <h2 class="h3">Completed</h2>
       ${(() => {
@@ -238,7 +238,7 @@ export async function mount(element, context) {
         return html`<p class="side-progress__row"><span class="muted small">papers sat${tieredSubject && filters.tier !== 'all' ? ` · ${filters.tier}` : ''}</span><b>${completed} <span>of ${shown.length}</span></b></p>
           ${meter(shown.length ? (completed / shown.length) * 100 : 0, 'accent', `${completed} of ${shown.length} papers completed`)}`;
       })()}
-    </div>`;
+    </div>`}`;
 
   // The visible tier control above the list (tiered GCSEs).
   const tierBar = () => (tieredSubject && !needsTier

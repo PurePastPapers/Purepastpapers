@@ -148,6 +148,8 @@ export async function mount(element, context) {
   const hwRole = teaching || !user ? 'none' : await homeworkRole();
   const canSetHw = hwRole !== 'none';
   const canStart = hwRole !== 'teacher';
+  // Answer boxes, marking and attempt tags are for pupils; teachers only browse and pick.
+  const pupilTools = !teaching && canStart;
   const subjectIds = api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
@@ -164,7 +166,7 @@ export async function mount(element, context) {
       : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
   const teacherHref = (path = '') => `#/teacher/class/${encodeURIComponent(teacherClass.id)}${path}`;
   const head = (crumb) => teaching ? html`<div class="hw-banner" role="note"><div><b>Teacher mode:</b> setting homework for <b>${teacherClass.name}</b>.
-      ${context.query.mode === 'timed_test' ? html`Build the test, then press <b>Set as homework</b>.` : html`Tick the questions you want, then press <b>Set as homework</b>.`} Nothing here counts towards your own progress.</div>
+      ${context.query.mode === 'timed_test' ? html`Build the test, then press <b>Set as homework</b>.` : html`Tick the questions you want, then press <b>Set as homework</b>.`} Open a mark scheme to see what a question rewards.</div>
       <a class="btn btn--sm" href="${teacherHref('/homework')}">Back to Set homework</a></div>
     ${pageHead({
       title: context.query.mode === 'timed_test' ? 'Build a test' : 'Pick questions',
@@ -339,6 +341,9 @@ export async function mount(element, context) {
   if (teaching) {
     // Homework is built from the whole bank, never from the teacher's own history.
     Object.assign(state, { markStatuses: [], learnedOnly: false, preferUnseen: false, prioritiseWeak: false, stopwatch: false });
+  } else if (!pupilTools && user) {
+    // Teachers get no Progress filter or covered-topics switch, so neither may narrow the list.
+    Object.assign(state, { markStatuses: [], learnedOnly: false });
   }
   delete state.markStatus;
   if (!state.drafts || typeof state.drafts !== 'object') state.drafts = {};
@@ -1336,7 +1341,7 @@ export async function mount(element, context) {
 
   // The "Only topics I've covered" switch shown on the filter bar and the test builder.
   function coveredSwitch(builder) {
-    if (teaching) return '';
+    if (!pupilTools) return '';
     const on = coveredOnly();
     const ticked = hasLearning(textbookMode());
     const hint = !ticked
@@ -1457,7 +1462,7 @@ export async function mount(element, context) {
       <fieldset class="card ruled builder__card tilt-3">
         <i class="tape tape--c" aria-hidden="true"></i>
         <legend class="builder__title">Length</legend>
-        <p class="hand builder__note">roughly how long you have</p>
+        <p class="hand builder__note">${!pupilTools ? 'roughly how long pupils have' : 'roughly how long you have'}</p>
         <div class="chips">
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
           <label class="row row--tight row--nowrap small">
@@ -1486,7 +1491,7 @@ export async function mount(element, context) {
         <h2 class="builder__title">Topics</h2>
         <button type="button" class="btn btn--sm filter-reset" data-reset-filters>Reset filters</button>
         ${coveredSwitch(true)}
-        <p class="hand builder__note">${teaching ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
+        <p class="hand builder__note">${!pupilTools ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
         <div class="stack">${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
       </div>
       ${teaching ? '' : html`<fieldset class="card ruled builder__card tilt-1">
@@ -1528,18 +1533,18 @@ export async function mount(element, context) {
     }
     return html`<div class="card testpreview tilt-2">
       ${doodle('paperclip', 'testpreview__clip')}
-      <header class="testpreview__band"><h2>${teaching ? 'This homework' : 'Your test'}</h2><span class="hand">${teaching ? 'same test for every pupil' : 'ready when you are'}</span></header>
+      <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
           <div><b>${test.total_marks}</b><span>marks</span></div>
           <div><b>${test.total_minutes}</b><span>minutes</span></div>
         </div>
-        ${extraTimeOf(api.getProgress().preferences)
+        ${pupilTools && extraTimeOf(api.getProgress().preferences)
           ? html`<p class="small muted">${icon('clock', { size: 14 })} With your ${extraTimeOf(api.getProgress().preferences)}% extra time, the clock gives you <strong class="nowrap">${fmtMinutes(withExtraTime(test.time_limit_minutes, extraTimeOf(api.getProgress().preferences)))}</strong>. <a href="${links.account()}">Change</a></p>`
           : ''}
         ${test.time_limit_minutes > test.target_minutes
-          ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give you.`)
+          ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give ${pupilTools ? 'you' : 'pupils'}.`)
           : ''}
         ${test.short
           ? banner(
@@ -1572,7 +1577,7 @@ export async function mount(element, context) {
         ${teaching || !canStart ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>`}
         <p class="small muted">
-          ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
+          ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : !pupilTools ? `Set it as homework and every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
       </div>
@@ -1610,7 +1615,7 @@ export async function mount(element, context) {
           <div class="filter-grid filter-grid--two">${[['markMin', 'Minimum'], ['markMax', 'Maximum']].map(([key, label]) => html`<label class="field"><span class="field__label">${label}</span><input type="number" class="input" min="0" step="1" value="${state[key]}" data-filter="${key}" /></label>`)}</div>
           ${state.markMin !== '' && state.markMax !== '' && Number(state.markMin) > Number(state.markMax) ? html`<p class="form-error" role="status">Minimum must not exceed maximum. No questions match this range.</p>` : ''}
         </fieldset>`)}
-        ${teaching ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
+        ${!pupilTools ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
           ${Object.entries(PROGRESS_FILTERS).map(([value, label]) => html`<label class="check checkpoint"><input type="checkbox" data-progress="${value}" ${state.markStatuses.includes(value) ? 'checked' : ''} /><span>${label}</span></label>`)}
         </div><p class="field__hint">Leave all unticked to see every question.</p></fieldset>`)}
         ${pop('more', 'More', moreCount ? `${moreCount} set` : 'Year, paper', html`<div class="stack">${metadataControls(true)}</div>`, true)}
@@ -1684,7 +1689,7 @@ export async function mount(element, context) {
         <input type="checkbox" class="tree__check" data-select="${question.question_id}" ${selected ? 'checked' : ''} aria-label="Add ${questionRef(question, bundle.papersById)} to set" />
       </span>
       <div style="min-width:0">
-        <p class="qcard__ref">${questionRef(question, bundle.papersById)} ${attempt ? html`<span class="tag">Saved ${attempt.marks_awarded}/${attempt.max_marks}</span>` : ''}${waiting.has(qid) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : attempt ? '' : html`<span class="tag">Not tried yet</span>`}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}</p>
+        <p class="qcard__ref">${questionRef(question, bundle.papersById)} ${!pupilTools ? '' : html`${attempt ? html`<span class="tag">Saved ${attempt.marks_awarded}/${attempt.max_marks}</span>` : ''}${waiting.has(qid) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : attempt ? '' : html`<span class="tag">Not tried yet</span>`}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}`}</p>
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
@@ -1706,7 +1711,7 @@ export async function mount(element, context) {
             ${reportOpen ? reportPanel({ key: qid, units: [question], paper, view: schemeOpen ? 'scheme' : 'question', label: reportQuestionLabel(question), closeAttr: html`data-report="${qid}"` }) : ''}
           </div>
           <div class="qsplit__side stack stack--sm">
-            ${goLine(qid)}
+            ${pupilTools ? html`${goLine(qid)}
             <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${draftStatusLine(qid)}
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
@@ -1714,11 +1719,11 @@ export async function mount(element, context) {
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
               ${markFoot(qid, { saved: changing && current && !current.waiting ? `Saved ${current.marks_awarded}/${question.marks}` : '', canUndo })}
-            </section>` : ''}
+            </section>` : ''}` : ''}
             <div class="row row--tight">
               <button type="button" class="btn btn--sm ${schemeOpen ? '' : 'btn--primary'}" data-scheme="${question.question_id}" aria-expanded="${schemeOpen}">${schemeOpen ? html`${icon('chevronLeft', { size: 15 })} Back to question` : html`${icon('eye', { size: 15 })} Show mark scheme`}</button>
               ${reportButton(qid, paper)}
-              <button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>
+              ${pupilTools ? html`<button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
               ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, question.paper_id)}">View full paper</a>` : ''}
             </div>
           </div>
@@ -1772,14 +1777,14 @@ export async function mount(element, context) {
         <input type="checkbox" class="tree__check" data-select="${id}" ${selected ? 'checked' : ''} aria-label="Add ${ref} to set" />
       </span>
       <div style="min-width:0">
-        <p class="qcard__ref">${ref} ${saved
+        <p class="qcard__ref">${ref} ${!pupilTools ? '' : html`${saved
           ? html`<span class="tag">Saved ${attempts.reduce((sum, attempt) => sum + attempt.marks_awarded, 0)}/${entry.marks}</span>`
-          : attempts.some(Boolean) ? html`<span class="tag">Partly marked</span>` : entry.parts.some((part) => waiting.has(part.question_id)) ? '' : html`<span class="tag">Not tried yet</span>`}${entry.parts.some((part) => waiting.has(part.question_id)) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : ''}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}</p>
+          : attempts.some(Boolean) ? html`<span class="tag">Partly marked</span>` : entry.parts.some((part) => waiting.has(part.question_id)) ? '' : html`<span class="tag">Not tried yet</span>`}${entry.parts.some((part) => waiting.has(part.question_id)) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : ''}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}`}</p>
         <p class="small muted">${subject.board} · ${subject.subject} · ${entry.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
         ${open ? html`${linkedNote(entry)}
-          ${goLine(id)}
+          ${pupilTools ? goLine(id) : ''}
           <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
@@ -1799,33 +1804,33 @@ export async function mount(element, context) {
                     </div>
                   </div>`
                   : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
-                    <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
+                    <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses ${pupilTools ? 'your answer to' : 'the answer to'} ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
                     ${linkedPartBody(part, entry)}
                   </div>`}
-                <div class="qsplit__side stack stack--sm">
+                ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
                   <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
-                </div>
+                </div>` : ''}
               </div>
             </section>`;
           })}
           ${reportOpen ? reportPanel({ key: id, units: entry.parts, paper, view: schemeOpen ? 'scheme' : 'question', label: `${entry.parts.length} parts`, group: true, closeAttr: html`data-report="${id}"` }) : ''}
           <div class="qgroup__foot">
             ${schemeOpen
-              ? html`<p class="qgroup__total" data-group-total>Total <b>${total}</b> / ${entry.marks}</p>
-                ${markFoot(id, { saved: changing ? `Saved ${go.awarded}/${entry.marks}` : '', canUndo, group: true })}
+              ? html`${pupilTools ? html`<p class="qgroup__total" data-group-total>Total <b>${total}</b> / ${entry.marks}</p>` : ''}
+                ${pupilTools ? markFoot(id, { saved: changing ? `Saved ${go.awarded}/${entry.marks}` : '', canUndo, group: true }) : ''}
                 <div class="row row--tight">
                   <button type="button" class="btn btn--sm" data-scheme="${id}" aria-expanded="true">${icon('chevronLeft', { size: 15 })} Back to question</button>
                   ${reportButton(id, paper)}
-                  <button type="button" class="btn btn--sm btn--primary" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
+                  ${pupilTools ? html`<button type="button" class="btn btn--sm btn--primary" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
                 </div>`
-              : html`<p class="small muted">Answer all ${entry.parts.length} parts, then check them together.</p>
+              : html`${pupilTools ? html`<p class="small muted">Answer all ${entry.parts.length} parts, then check them together.</p>` : ''}
                 <div class="row row--tight">
                   <button type="button" class="btn btn--primary btn--sm" data-scheme="${id}" aria-expanded="false">${icon('eye', { size: 15 })} Show mark scheme for all parts</button>
                   ${reportButton(id, paper)}
-                  <button type="button" class="btn btn--sm" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
+                  ${pupilTools ? html`<button type="button" class="btn btn--sm" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
                   ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, entry.paper_id)}">View full paper</a>` : ''}
                 </div>`}
           </div>` : ''}
