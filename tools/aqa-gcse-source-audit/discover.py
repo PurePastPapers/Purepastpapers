@@ -83,6 +83,9 @@ def qualification_resources(html, spec_code):
 
 
 def catalogue_row(spec_code, record, as_of):
+    record_id = record.get("_id", "")
+    if record_id.lower().startswith("aam."):
+        return None  # AQA routes these separately listed teaching records to access-denied.
     asset = (record.get("file") or {}).get("asset") or {}
     if asset.get("extension") != "pdf":
         return None
@@ -98,7 +101,8 @@ def catalogue_row(spec_code, record, as_of):
     if spec_code == "8464" and (final_scheme := TRILOGY_FINAL_SCHEME.match(canonical_name)):
         component = "".join(final_scheme.groups())
         kind_code = "MS"
-    shared_specs = ["8464", "8465"] if re.search(r"8464[-+]8465", canonical_name) else []
+    shared_science = re.search(r"(?:8462[-+])?8464[-+]8465", canonical_name)
+    shared_specs = re.split(r"[-+]", shared_science[0]) if shared_science else []
     if spec_code in shared_specs:
         source_spec = spec_code
     filename_kind = KINDS.get(kind_code)
@@ -135,7 +139,6 @@ def catalogue_row(spec_code, record, as_of):
         return None
 
     sha1 = asset["sha1hash"]
-    record_id = record["_id"]
     if not re.fullmatch(r"[a-f0-9]{40}", sha1) or not re.fullmatch(r"[A-Za-z0-9._-]+", record_id):
         raise ValueError(f"Unrecognised AQA asset metadata for {filename}")
     row = {
@@ -153,6 +156,15 @@ def catalogue_row(spec_code, record, as_of):
         "sha1": sha1,
         "bytes": asset["size"],
     }
+    if kind in {"formulae_sheet", "equations_sheet", "periodic_table", "insert"} and not component:
+        tiers = [tier for tier in ("Foundation", "Higher") if re.search(rf"\b{tier}\b", title, re.I)]
+        if tiers:
+            row["applicableTiers"] = tiers
+    if source_spec == "8525":
+        if "first exam 2027" in title.lower() or re.fullmatch(r"20(?:2[7-9]|[3-9]\d)-\d{2}", series or ""):
+            row["assessmentEdition"] = "from-2027"
+        elif "last exam 2026" in title.lower() or re.fullmatch(r"20(?:1\d|2[0-6])-\d{2}", series or ""):
+            row["assessmentEdition"] = "through-2026"
     if filename_kind and filename_kind != kind:
         row["filenameKind"] = filename_kind
     return row
