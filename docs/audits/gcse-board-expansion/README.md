@@ -117,6 +117,20 @@ resource material, mark schemes and examiner reports) comes from
 For Summer 2022, Summer 2023 and Autumn 2022 Component 2, Eduqas lists one booklet
 (the `-1A` file), which is linked as the paper. All four have zero scored units.
 
+### Subject expansion (December 2026): AQA official-link catalogues
+
+`tools/boards/aqa/gcse_written_catalogue.py` now also reads the codes in
+`tools/boards/aqa/written_catalogue_quals.json`, at GCSE and A-level. `--refresh CODE ...`
+rescrapes only those codes into the shared [resource index](aqa-written-resources.json).
+Inserts (case studies and source texts) are linked on each paper. Undated examiner reports and
+dated sample files are left out as mislabelled uploads. Browser check:
+`PPP_LOCAL_URL=http://127.0.0.1:5174/ node tools/boards/qa/gcse-resource-catalogue.cjs <spec codes>`.
+
+Batch 1: GCSE French 8652 and German 8662 (Sample set 1, both tiers, official audio and
+transcripts), GCSE Sociology 8192 (14 papers), A-level Economics 7136 (21), Business 7132 (21)
+and English Language 7702 (14). Pearson, OCR and WJEC sites cannot be reached from the cloud
+build environment, so their specifications wait.
+
 ### OCR GCSE Psychology source links
 
 The J203 catalogue links both untiered, 90-mark components for November 2021
