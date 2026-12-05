@@ -510,6 +510,13 @@ const subjectLabels = {
   EDX_GCSE_CHEM_1CH0: 'Chemistry',
   EDX_GCSE_PHYS_1PH0: 'Physics',
   EDX_GCSE_COMBSCI_1SC0: 'Combined Science',
+  AQA_GCSE_BIOL_8461: 'Biology',
+  AQA_GCSE_CHEM_8462: 'Chemistry',
+  AQA_GCSE_PHYS_8463: 'Physics',
+  AQA_GCSE_COMBSCI_8464: 'Combined Science: Trilogy',
+  AQA_GCSE_COMBSCI_8465: 'Combined Science: Synergy',
+  AQA_GCSE_MATH_8300: 'Mathematics',
+  AQA_GCSE_CS_8525: 'Computer Science',
   AQA_ALEVEL_GEOG_7037: 'Geography',
   OCR_GCSE_CS_J277: 'Computer Science',
   OCR_L3_IT_AAQ: 'IT: Data Analytics',
@@ -543,6 +550,11 @@ const subjectLabels = {
   AQA_GCSE_PSYCH_8182: 'Psychology',
   EDUQAS_ALEVEL_FILM_A670QS: 'Film Studies',
   AQA_GCSE_ENGLANG_8700: 'English Language',
+  OCR_ALEVEL_PSYCH_H569: 'Psychology',
+  OCR_ALEVEL_SOC_H583: 'Sociology',
+  EDX_ALEVEL_GEOG_9GE0: 'Geography',
+  AQA_ALEVEL_ART_7202: 'Fine Art',
+  OCR_ALEVEL_ART_H601: 'Fine Art',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
