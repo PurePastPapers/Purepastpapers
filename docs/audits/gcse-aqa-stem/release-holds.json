@@ -1,0 +1,225 @@
+{
+  "asOf": "2026-12-04",
+  "board": "AQA",
+  "scope": "GCSE STEM",
+  "change": "internal_source_audit_only",
+  "publicSourceInventory": "official-resources.json",
+  "interactiveHold": {
+    "status": "held",
+    "reason": "applicable_publication_rights_unverified",
+    "policyUrl": "https://www.aqa.org.uk/about-us/who-we-are/our-standards/copyright-and-intellectual-property-policy",
+    "questionUnitsAdded": 0,
+    "practicePacksAdded": 0,
+    "courseRegistrationsAdded": 0
+  },
+  "seriesHolds": [
+    {
+      "series": "2026-06",
+      "specifications": [
+        "8300",
+        "8461",
+        "8462",
+        "8463",
+        "8464",
+        "8465",
+        "8525"
+      ],
+      "reason": "not_yet_public",
+      "publicRelease": "2027-07-09",
+      "sourceUrl": "https://www.aqa.org.uk/exams-administration/exams/whats-available-when"
+    },
+    {
+      "series": "2026-11",
+      "specifications": [
+        "8300"
+      ],
+      "reason": "no_public_assessment_release_date_listed",
+      "sourceUrl": "https://www.aqa.org.uk/exams-administration/exams/whats-available-when"
+    }
+  ],
+  "qualifications": [
+    {
+      "specification": "8300",
+      "role": "target",
+      "control": "1MA1",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "1F",
+        "1H",
+        "2F",
+        "2H",
+        "3F",
+        "3H"
+      ],
+      "notes": "8300.md"
+    },
+    {
+      "specification": "8464",
+      "role": "target",
+      "control": "1SC0",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "B/1F",
+        "B/1H",
+        "B/2F",
+        "B/2H",
+        "C/1F",
+        "C/1H",
+        "C/2F",
+        "C/2H",
+        "P/1F",
+        "P/1H",
+        "P/2F",
+        "P/2H"
+      ],
+      "notes": "8464.md"
+    },
+    {
+      "specification": "8461",
+      "role": "target",
+      "control": "1BI0",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "1F",
+        "1H",
+        "2F",
+        "2H"
+      ],
+      "notes": "8461.md"
+    },
+    {
+      "specification": "8462",
+      "role": "target",
+      "control": "1CH0",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "1F",
+        "1H",
+        "2F",
+        "2H"
+      ],
+      "notes": "8462.md"
+    },
+    {
+      "specification": "8463",
+      "role": "target",
+      "control": "1PH0",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "1F",
+        "1H",
+        "2F",
+        "2H"
+      ],
+      "notes": "8463.md"
+    },
+    {
+      "specification": "8525",
+      "role": "target",
+      "control": "J277",
+      "tiers": [],
+      "components": [
+        "1A",
+        "1B",
+        "1C",
+        "2"
+      ],
+      "notes": "8525.md"
+    },
+    {
+      "specification": "8465",
+      "role": "separate_comparison",
+      "control": "1SC0",
+      "tiers": [
+        "Foundation",
+        "Higher"
+      ],
+      "components": [
+        "1F",
+        "1H",
+        "2F",
+        "2H",
+        "3F",
+        "3H",
+        "4F",
+        "4H"
+      ],
+      "notes": "8464.md"
+    }
+  ],
+  "componentHolds": [
+    {
+      "specification": "8300",
+      "series": "2019-06",
+      "component": "3F",
+      "reason": "public_question_paper_and_report_unlisted_mark_scheme_route_access_denied"
+    },
+    {
+      "specification": "8461",
+      "series": "2024-06",
+      "component": "1F",
+      "reason": "copyright_redacted_question_paper_requires_part_audit",
+      "parts": [
+        "01.7",
+        "01.8",
+        "01.9"
+      ],
+      "printedPages": [
+        6
+      ],
+      "directSourcePart": "01.7"
+    },
+    {
+      "specification": "8461",
+      "series": "2024-06",
+      "component": "1H",
+      "reason": "copyright_redacted_question_paper_requires_part_audit",
+      "parts": [
+        "04.4",
+        "04.5",
+        "04.6"
+      ],
+      "printedPages": [
+        16,
+        17
+      ]
+    },
+    {
+      "specification": "8462",
+      "series": "2021-11",
+      "component": "1H",
+      "reason": "catalogue_mark_scheme_label_conflicts_with_filename_and_cover"
+    },
+    {
+      "specification": "8525",
+      "series": "2027-06",
+      "component": "2",
+      "reason": "revised_specification_specimen_only_as_of_audit"
+    }
+  ],
+  "sourceAvailabilityHolds": [
+    {
+      "specification": "8300",
+      "recordFamily": "aam",
+      "catalogueEntries": 59,
+      "questionPaperRecords": 27,
+      "markSchemeRecords": 32,
+      "reason": "publisher_route_access_denied"
+    }
+  ]
+}
