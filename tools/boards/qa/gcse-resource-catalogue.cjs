@@ -28,15 +28,29 @@ const checks = [
       await row.getByRole('link', { name: 'Questions coming soon' }).click();
       await page.getByRole('link', { name: 'Full past papers' }).click();
       const resources = page.getByRole('link', { name: 'View resources' });
-      await resources.last().waitFor();
-      assert.equal(await resources.count(), lines.length, subject.subject_id);
+      if (subject.tiers?.length) {
+        // Tiered subjects list one tier at a time.
+        let listed = 0;
+        for (const tier of subject.tiers) {
+          const pick = page.getByRole('button', { name: tier, exact: true }).or(page.getByRole('link', { name: tier, exact: true }))
+            .or(page.getByRole('radio', { name: tier, exact: true }));
+          await pick.first().click();
+          await resources.last().waitFor();
+          listed += await resources.count();
+        }
+        assert.equal(listed, lines.length, subject.subject_id);
+      } else {
+        await resources.last().waitFor();
+        assert.equal(await resources.count(), lines.length, subject.subject_id);
+      }
       await resources.first().click();
       await page.waitForURL(`**/#/paper/${subject.subject_id}/**`);
       for (const paper of lines) {
         await page.goto(base + `#/paper/${subject.subject_id}/${paper.paper_id}`);
         await page.getByRole('heading', { name: 'Official links' }).waitFor();
         assert.equal(await page.getByRole('link', { name: 'Question paper (PDF)' }).getAttribute('href'), paper.full_paper_pdf_url);
-        assert.equal(await page.getByRole('link', { name: 'Mark scheme (PDF)' }).getAttribute('href'), paper.full_mark_scheme_pdf_url);
+        if (paper.full_mark_scheme_pdf_url) assert.equal(await page.getByRole('link', { name: 'Mark scheme (PDF)' }).getAttribute('href'), paper.full_mark_scheme_pdf_url);
+        else assert.equal(await page.getByRole('link', { name: 'Mark scheme (PDF)' }).count(), 0, paper.paper_id);
         if (paper.examiner_report_url) assert.ok(await page.locator(`a[href="${paper.examiner_report_url}"]`).count(), paper.paper_id);
         for (const resource of paper.assessment_resources || []) {
           assert.ok(await page.locator(`a[href="${resource.url}"]`).count(), paper.paper_id);
@@ -50,7 +64,7 @@ const checks = [
       }
       for (const width of [320,390,768,1440]) {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto(base + `#/papers?subject=${subject.subject_id}`);
+        await page.goto(base + `#/papers?subject=${subject.subject_id}${subject.tiers?.length ? '&tier=' + subject.tiers[0] : ''}`);
         await resources.first().waitFor();
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), subject.spec_code + ':' + width);
       }
