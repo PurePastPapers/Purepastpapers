@@ -526,7 +526,6 @@ const setVariants = {
   _CONTEXT: ['Context', 'Context and themes linked to the set texts.'],
   _CRITICS: ['Critics and interpretations', 'Critical views and ways to read the texts.'],
   _MARK: ['Exam technique', 'Model answers, marking points and common traps.'],
-  _ATOMIC: ['Key knowledge', 'One fact per card from the specification.'],
   _EXAM: ['Exam knowledge', 'One fact per card that you can use as evidence in an exam answer.'],
   _BACK: ['Background knowledge', 'Context and detail that is not needed as exam evidence. No card is also in Exam knowledge.'],
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
