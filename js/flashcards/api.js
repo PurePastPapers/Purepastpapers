@@ -559,6 +559,7 @@ const setVariants = {
   _TERMS: ['Key terminology', 'One drama term per card: character, voice, movement, rehearsal, staging, design and structure.'],
   _CASES: ['Case studies', 'Facts from widely taught case studies. Check they match the ones your class uses.'],
   _VOCAB: ['Vocabulary list', 'Every word on the official vocabulary list, grouped by word type and tier.'],
+  _GRAMMAR: ['Grammar', 'Verb forms, tenses, pronouns and structures, one rule or form per card.'],
   _AIC: ['An Inspector Calls characters', 'Each character from a performer\'s, director\'s and designer\'s point of view.'],
   _BACKGROUND: ['Background knowledge', 'Useful context, such as election winners and book titles. No card is also in Key content or Exam examples.'],
 };
