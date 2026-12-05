@@ -507,6 +507,16 @@ const subjectLabels = {
   OCR_GCSE_HIST_J411: 'History',
   EDUQAS_GCSE_ENGLIT_C720QS: 'English Literature',
   EDUQAS_GCSE_DRAMA_C690QS: 'Drama',
+  OCR_ALEVEL_CS_H446: 'Computer Science',
+  OCR_L3_SPORT_CTEC: 'Sport',
+  OCR_L3_BUS_CTEC: 'Business',
+  OCR_GCSE_SPORT_J829: 'Sport Studies',
+  OCR_GCSE_SPORT_J828: 'Sport Science',
+  AQA_GCSE_RS_8062: 'Religious Studies',
+  EDX_GCSE_BUS_1BS0: 'Business',
+  AQA_GCSE_PSYCH_8182: 'Psychology',
+  EDUQAS_ALEVEL_FILM_A670QS: 'Film Studies',
+  AQA_GCSE_ENGLANG_8700: 'English Language',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
