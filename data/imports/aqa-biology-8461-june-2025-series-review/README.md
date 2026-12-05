@@ -17,7 +17,7 @@ There are 106 exact part-level examiner report anchors. The 1F report omits a se
 
 ## Staging and verification
 
-This package is based directly on `891daba6251189ed44595f3dbf9860ba7e46b435`. Its nested `data/` files follow the app’s native structure. The package directory and its board-only tools are excluded by confirmed-main `.assetsignore`. The 1F pack and report match #237 byte for byte. Supply the existing #237 Foundation crop catalogue separately for preview and audit. Its expected SHA-256 is `1c7a89316053da0f5c3337996b793f64ba39d01bec1ca0af6116ebe36e537602`. The builder reconstructs that catalogue in temporary scratch storage and verifies the hash. The 16 Q04–05 records and all 39 previously reviewed 1H crop streams match #238 byte for byte.
+This package is based directly on `891daba6251189ed44595f3dbf9860ba7e46b435`. Its nested `data/` files follow the app’s native structure. The package directory and its board-only tools are excluded by confirmed-main `.assetsignore`. The 1F pack and report match #237 byte for byte. The #237 Foundation crop catalogue is now included here as `data/aqagcsebio-assets/AQA_8461_2025_JUNE_1F.json`, so this package stands alone and supersedes #237 and #238. Its SHA-256 is `1c7a89316053da0f5c3337996b793f64ba39d01bec1ca0af6116ebe36e537602`. The builder reconstructs that catalogue in temporary scratch storage and verifies the hash. The 16 Q04–05 records and all 39 previously reviewed 1H crop streams match #238 byte for byte.
 
 ```sh
 python -m tools.aqagcsebiojune25.build --cache /path/to/qp-ms-cache
