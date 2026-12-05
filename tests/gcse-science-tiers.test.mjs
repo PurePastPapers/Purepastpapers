@@ -41,8 +41,10 @@ test('the four GCSE sciences are four separate registry subjects that each decla
     assert(isTiered(record) && tierRequired(record));
     assert.equal(record.spec_code, SCIENCES[record.subject_id].code);
   }
-  // No duplicate "Foundation/Higher Combined Science" catalogue entries.
-  assert.equal(registry.filter(r => /Combined Science/.test(r.subject)).length, 1);
+  // No duplicate "Foundation/Higher Combined Science" catalogue entries: one record per specification.
+  const combined = registry.filter(r => /Combined Science/.test(r.subject)).map(r => r.spec_code);
+  assert.equal(new Set(combined).size, combined.length);
+  assert(combined.includes('1SC0'));
   // GCSE Maths keeps its optional tier ("Not decided yet" stays available).
   const maths = subjectOf('EDX_GCSE_MATH_1MA1');
   assert(isTiered(maths) && !tierRequired(maths));
