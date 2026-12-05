@@ -131,6 +131,15 @@ transcripts), GCSE Sociology 8192 (14 papers), A-level Economics 7136 (21), Busi
 and English Language 7702 (14). Pearson, OCR and WJEC sites cannot be reached from the cloud
 build environment, so their specifications wait.
 
+Batch 2: GCSE Statistics 8382 (tiered), Level 2 Further Mathematics 8365, Economics 8136, Media
+Studies 8572, Design and Technology 8552, Music 8271 (Component 1 with audio) and Dance 8236
+(Component 2); A-level Law 7162, Religious Studies 7062 (all Paper 2 religions), PE 7582, Media
+Studies 7572, French 7652 and German 7662 (Papers 1 and 2, with audio, transcripts and inserts),
+Music 7272 (Component 1), Design and Technology: Product Design 7552, Philosophy 7172, Accounting
+7127, Environmental Science 7447, Further Mathematics 7367 (Paper 3 options) and Dance 7237.
+`comp_alias` in the config joins component codes that AQA renamed between series; `skip_comps`
+drops NEA and speaking components.
+
 ### OCR GCSE Psychology source links
 
 The J203 catalogue links both untiered, 90-mark components for November 2021

@@ -27,8 +27,10 @@ AQA = "https://www.aqa.org.uk/subjects"
 SERIES = {"JUN": "June", "NOV": "November"}
 KINDS = {"QP": "question_paper", "SQP": "question_paper", "MS": "mark_scheme", "W-MS": "mark_scheme",
          "SMS": "mark_scheme", "WRE": "examiner_report", "STR": "listening_transcript", "SSF": "listening_audio",
-         "STB": "speaking_materials", "INS": "insert", "SIN": "insert", "SINS": "insert"}
-FILE = re.compile(r"^AQA-(?P<code>\d{4})-?(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|SINS|SIN|INS|QP|MS)"
+         "STB": "speaking_materials", "INS": "insert", "SIN": "insert", "SINS": "insert",
+         "TR": "listening_transcript", "SF": "listening_audio", "SOUND": "listening_audio"}
+SAMPLE_KINDS = {"SQP", "SMS", "SIN", "SINS", "STR", "SSF", "STB", "SOUND"}
+FILE = re.compile(r"^AQA-(?P<code>\d{4})-?(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|SINS|SIN|INS|SOUND|SF|TR|QP|MS)(?:-UNTRACKED)?"
                   r"(?:-(?P<mon>JUN|NOV)(?P<yy>\d\d))?(?:-[A-Z0-9]+)*\.(?:PDF|MP3)$", re.I)
 
 QUALS = {
@@ -84,7 +86,13 @@ def flight_records(html):
 
 def cover(url):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
-        tmp.write(urllib.request.urlopen(url, timeout=60).read())
+        for attempt in range(4):
+            try:
+                tmp.write(urllib.request.urlopen(url, timeout=90).read())
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
         tmp.flush()
         text = subprocess.run(["pdftotext", "-l", "2", tmp.name, "-"], capture_output=True, text=True).stdout
     text = re.sub(r"\s+", " ", text)
@@ -99,6 +107,7 @@ def refresh(codes=()):
     from datetime import date
     index = read(INDEX) if INDEX.exists() else {"qualifications": {}}
     index["asOf"] = date.today().isoformat()
+    known = {r["url"]: r for q in index["qualifications"].values() for r in q["resources"] if "minutes" in r}
     for code, qual in QUALS.items():
         if codes and code not in codes:
             continue
@@ -111,10 +120,11 @@ def refresh(codes=()):
             if not m or m["code"] != code or "MQP" in name.upper() or "modified" in (obj.get("title") or "").lower():
                 continue
             comp = (m["comp"] or qual.get("default_comp", "")).upper()
+            comp = qual.get("comp_alias", {}).get(comp, comp)
             if code == "8261" and comp != "W":
                 continue  # NEA components: practical, no written paper
             if comp in qual.get("skip_comps", []) or (m["mon"] is None and m["kind"].upper() == "WRE") \
-                    or (m["mon"] and m["kind"].upper().startswith("S")):
+                    or (m["mon"] and m["kind"].upper() in SAMPLE_KINDS):
                 continue  # NEA components; undated reports or dated samples are mislabelled uploads
             series = f"20{m['yy']}-{'06' if m['mon'].upper() == 'JUN' else '11'}" if m["mon"] else "sample"
             rows[name] = {"series": series, "component": comp, "kind": KINDS[m["kind"].upper()], "title": obj.get("title"),
@@ -122,7 +132,8 @@ def refresh(codes=()):
                           "sha1": asset.get("sha1hash"), "bytes": asset.get("size")}
         for row in rows.values():
             if row["kind"] == "question_paper":
-                row["minutes"], row["marks"] = cover(row["url"])
+                old = known.get(row["url"])
+                row["minutes"], row["marks"] = (old["minutes"], old["marks"]) if old else cover(row["url"])
         index["qualifications"][code] = {"sourceUrl": page, "resources": sorted(rows.values(), key=lambda r: r["filename"])}
         print(code, len(rows), "resources")
     INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n")
