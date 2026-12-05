@@ -540,6 +540,7 @@ const setVariants = {
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
   _CONTENT: ['Key content', 'Definitions, concepts, institutions and thinkers\' ideas from the specification.'],
   _EXAMPLES: ['Exam examples', 'Acts, cases, events and figures you can use as evidence. Updated every week.'],
+  _SETTEXTS: ['Set texts', 'Plot, characters, context and original staging for your set texts.'],
   _TERMS: ['Key terminology', 'One drama term per card: character, voice, movement, rehearsal, staging, design and structure.'],
   _CASES: ['Case studies', 'Facts from widely taught case studies. Check they match the ones your class uses.'],
   _VOCAB: ['Vocabulary list', 'Every word on the official vocabulary list, grouped by word type and tier.'],
