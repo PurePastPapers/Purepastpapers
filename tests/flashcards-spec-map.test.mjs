@@ -19,6 +19,8 @@ test('catalogue spec tags map to the site spec points', () => {
   const bio = createTagMapper('EDX_ALEVEL_BIOL_9BN0', index);
   assert.deepEqual(bio('spec::1.4::ii'), ['EDX_BIOL_OFF_T1_1.4']);
   assert.deepEqual(bio('spec::1.10'), ['EDX_BIOL_OFF_T1_1.10']);
+  assert.deepEqual(bio('spec::cp::03'), ['EDX_BIOL_OFF_CP3']);
+  assert.deepEqual(bio('spec::cp::17'), ['EDX_BIOL_OFF_CP17']);
   const phys = createTagMapper('EDX_ALEVEL_PHYS_9PH0', index);
   assert.deepEqual(phys('spec::002'), ['EDX_PHYS_S002']);
   const maths = createTagMapper('EDX_ALEVEL_MATH_9MA0', index);
@@ -27,7 +29,7 @@ test('catalogue spec tags map to the site spec points', () => {
 
 test('exam skills tags and other tags match nothing', () => {
   const bio = createTagMapper('EDX_ALEVEL_BIOL_9BN0', index);
-  for (const tag of ['spec::appendix7', 'spec::cp::01', 'audit_purity::DirectSpec', 'topic::1']) assert.deepEqual(bio(tag), [], tag);
+  for (const tag of ['spec::appendix7', 'audit_purity::DirectSpec', 'topic::1']) assert.deepEqual(bio(tag), [], tag);
   assert.equal(isSpecTag('spec::1.1'), true);
   assert.equal(isSpecTag('audit_purity::DirectSpec'), false);
   // A tag from another subject never maps.

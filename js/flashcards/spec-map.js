@@ -4,10 +4,12 @@
 // The catalogue decks tag cards in a few house styles:
 //   AQA        PPP::Spec::AQA_PSYCH_4.1.1_b01  → AQA_PSYCH_4.1.1_b1
 //   Biology    spec::1.4::ii                   → EDX_BIOL_OFF_T1_1.4
+//              spec::cp::03                    → EDX_BIOL_OFF_CP3 (core practical)
 //   Physics    spec::002                       → EDX_PHYS_S002
 //   AS Maths   spec::2.3                       → the Pure point whose id ends _2.3
-// Tags that match no spec point (command words, notation appendices, core
-// practicals) are "exam skills": they are not tied to a topic.
+// Biology core practicals (spec::cp::NN) map to the CP spec points. Tags that
+// match no spec point (command words, notation appendices) are "exam skills":
+// they are not tied to a topic.
 
 const SPEC_TAG = /^(?:ppp::)?spec::(.+)$/i;
 
@@ -15,6 +17,8 @@ export const isSpecTag = (tag) => SPEC_TAG.test(String(tag));
 
 const RULES = {
   EDX_ALEVEL_BIOL_9BN0: (value) => {
+    const practical = /^cp::0*(\d+)$/i.exec(value);
+    if (practical) return [`EDX_BIOL_OFF_CP${practical[1]}`];
     const match = /^(\d+)\.(\d+)(?:::|$)/.exec(value);
     return match ? [`EDX_BIOL_OFF_T${match[1]}_${match[1]}.${match[2]}`] : [];
   },
