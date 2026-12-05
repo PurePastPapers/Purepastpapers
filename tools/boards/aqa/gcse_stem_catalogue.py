@@ -75,7 +75,15 @@ def tiered_code(qual):
     return not qual.get("untiered")
 
 
-def papers(qual, resources):
+def packed_papers():
+    """Paper IDs that an active pack supplies questions for: these are sittable, not resources only."""
+    ids = set()
+    for row in read(DATA / "packs/index.json")["packs"]:
+        ids.update(paper["paper_id"] for paper in read(DATA / "packs" / row["file"]).get("papers", []))
+    return ids
+
+
+def papers(qual, resources, packed=frozenset()):
     code, sid = qual["code"], qual["sid"]
     std = [r for r in resources if not r["variant"] and r["sourceSpec"] == code]
     by = {}
@@ -117,6 +125,8 @@ def papers(qual, resources):
             "full_mark_scheme_pdf_url": latest("mark_scheme")["url"] if "mark_scheme" in kinds else None,
             "official_source_url": f"{AQA}/{qual['page']}/assessment-resources",
         }
+        if pid in packed:
+            del record["resources_only"]
         if "examiner_report" in kinds:
             record["examiner_report_url"] = latest("examiner_report")["url"]
         if extras:
@@ -128,6 +138,10 @@ def papers(qual, resources):
     return out
 
 
+def has_packs(sid):
+    return any(row["subject_id"] == sid for row in read(DATA / "packs/index.json")["packs"])
+
+
 def subject(qual, spec):
     first = spec["sections"][0]["topics"][0]
     point = (first.get("points") or [first])[0]["id"]
@@ -136,9 +150,10 @@ def subject(qual, spec):
         "spec_notes": qual["notes"], "subject_category": qual.get("category", "STEM"), "category_group": "stem",
         "sp_prefix": point.rsplit("_", 1)[0], "id_stem": f"AQA_{qual['code']}",
         "official_url": f"{AQA}/{qual['page']}/assessment-resources",
-        "practice_modes": [], "grade_scheme": qual.get("grade_scheme", "gcse"), "has_written_exam": True,
+        "practice_modes": ["timed_test", "individual"] if has_packs(qual["sid"]) else [], "grade_scheme": qual.get("grade_scheme", "gcse"), "has_written_exam": True,
         "extra_hard": False, "has_catalogue": True,
-        "catalogue_note": "Official question paper, mark scheme and examiner report links from AQA's public assessment resources.",
+        "catalogue_note": "Official question paper, mark scheme and examiner report links from AQA's public assessment resources."
+                          + (" Reviewed June 2025 papers can be practised here." if has_packs(qual["sid"]) else ""),
     }
     if not qual.get("untiered"):
         record["tiers"] = TIERS
@@ -152,11 +167,12 @@ def main(codes):
     index = read(INDEX)["qualifications"]
     registry = read(DATA / "subjects.json")
     at = {row["subject_id"]: i for i, row in enumerate(registry)}
+    packed = packed_papers()
     for code in codes or QUALS:
         qual = QUALS[code]
         sid = qual["sid"]
         spec = read(DATA / "specs" / f"{sid}.json")
-        rows = papers(qual, index[code]["resources"])
+        rows = papers(qual, index[code]["resources"], packed)
         (DATA / "papers" / f"{sid}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
         questions = DATA / "questions" / f"{sid}.json"
         if not questions.exists():
