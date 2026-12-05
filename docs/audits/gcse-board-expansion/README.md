@@ -101,6 +101,22 @@ GCSE and A-level routes and the existing Reach board restrictions.
   The Art mapping adds only the new specification to the current course. It does not
   write individual school selections.
 
+### Last four boards: official-link catalogues
+
+AQA English Literature 8702 (18 papers, November 2020 to June 2025, the 2021/22 adapted
+1M/1N/1P papers and Sample set 1), AQA Drama 8261 Component 1 (7 papers) and AQA Spanish
+8692 (Sample set 1, Listening, Reading and Writing at both tiers, with the official audio and
+transcripts; Speaking materials on the subject record) come from
+`python3 tools/boards/aqa/gcse_written_catalogue.py` and its saved
+[resource index](aqa-written-resources.json). Times and marks are read from each question
+paper cover. AQA has not yet published June 2026 papers for these codes.
+
+Eduqas English Language C700QS (30 component papers, Summer 2017 to Summer 2025, with
+resource material, mark schemes and examiner reports) comes from
+`python3 tools/boards/eduqas/gcse_english_language.py` and its [index](C700QS-resources.json).
+For Summer 2022, Summer 2023 and Autumn 2022 Component 2, Eduqas lists one booklet
+(the `-1A` file), which is linked as the paper. All four have zero scored units.
+
 ### OCR GCSE Psychology source links
 
 The J203 catalogue links both untiered, 90-mark components for November 2021
