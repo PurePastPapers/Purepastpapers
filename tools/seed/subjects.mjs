@@ -395,6 +395,16 @@ export const subjects = [
     ] },
   },
   {
+    subject_id: 'AQA_GCSE_BUS_8132', level: 'GCSE', subject: 'Business', board: 'AQA', spec_code: '8132',
+    spec_notes: 'Operations and HRM (Paper 1), Marketing and finance (Paper 2)', subject_category: 'Humanities / Mixed',
+    sp_prefix: 'AQA_GCSE_BUS', id_stem: 'AQA_8132',
+    official_url: `${AQA}/business/gcse/business-8132/assessment-resources`,
+    catalogue: { first: 2019, pattern: 'summer', papers: [
+      ['P1', 'Paper 1: Influences of operations and HRM on business activity', 90, 105],
+      ['P2', 'Paper 2: Influences of marketing and finance on business activity', 90, 105],
+    ] },
+  },
+  {
     subject_id: 'AQA_GCSE_PSYCH_8182', level: 'GCSE', subject: 'Psychology', board: 'AQA', spec_code: '8182',
     spec_notes: 'Cognition & Behaviour (Paper 1), Social Context & Behaviour (Paper 2)', subject_category: 'Humanities / Mixed',
     sp_prefix: 'AQA_GCSE_PSYCH', id_stem: 'AQA_8182',
