@@ -543,6 +543,11 @@ const subjectLabels = {
   AQA_GCSE_PSYCH_8182: 'Psychology',
   EDUQAS_ALEVEL_FILM_A670QS: 'Film Studies',
   AQA_GCSE_ENGLANG_8700: 'English Language',
+  OCR_ALEVEL_PSYCH_H569: 'Psychology',
+  OCR_ALEVEL_SOC_H583: 'Sociology',
+  EDX_ALEVEL_GEOG_9GE0: 'Geography',
+  AQA_ALEVEL_ART_7202: 'Fine Art',
+  OCR_ALEVEL_ART_H601: 'Fine Art',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
