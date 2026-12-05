@@ -555,6 +555,16 @@ const subjectLabels = {
   EDX_ALEVEL_GEOG_9GE0: 'Geography',
   AQA_ALEVEL_ART_7202: 'Fine Art',
   OCR_ALEVEL_ART_H601: 'Fine Art',
+  AQA_GCSE_HIST_8145: 'History',
+  EDX_GCSE_HIST_1HI0: 'History',
+  EDX_GCSE_GEOG_1GA0: 'Geography A',
+  EDX_GCSE_GEOG_1GB0: 'Geography B',
+  AQA_GCSE_ENGLIT_8702: 'English Literature',
+  EDUQAS_GCSE_ENGLANG_C700QS: 'English Language',
+  AQA_GCSE_SPAN_8692: 'Spanish',
+  EDUQAS_GCSE_RS_C120QS: 'Religious Studies',
+  AQA_GCSE_DRAMA_8261: 'Drama',
+  AQA_GCSE_FOOD_8585: 'Food Preparation and Nutrition',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
