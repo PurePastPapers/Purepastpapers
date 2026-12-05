@@ -131,7 +131,8 @@ def extract_questions(path, cover=1, last=None):
             nxt = stream[end] if end < len(stream) else None
             after, pending = board.post_tariff(raw[:at+1], raw[at+1:], nxt, rail)
             cut = next((i for i, r in enumerate(after) if GROUP_HEADING.match(r.text) or SECTION.match(r.text)
-                        or r.text.strip() in ('EITHER', 'OR', 'Either', 'Or')), len(after))
+                        or r.text.strip() in ('EITHER', 'OR', 'Either', 'Or')
+                        or re.match(r'(?i)extra space|Total for this|Do not answer|END OF', r.text)), len(after))
             after, pending = after[:cut], after[cut:] + pending
             content = raw[:at+1] + after
             text = ' '.join(r.text for r in content[1:] if not TARIFF.fullmatch(r.text))
@@ -206,6 +207,7 @@ def choice_groups(units, sections, total=None):
     return best if best else ([], [], _count(units, [], []))
 
 
+MS_STOP = re.compile(r'^(?:Assessment [Oo]bjectives? grid|Assessment Objectives|Distribution of marks|Paper [Tt]otal|Total for this (?:essay|context|section)|Essay \d+\s*$|Context \d+\s*$|Section [A-E]\s*$|SECTION [A-E]\b)')
 LEFT_LABEL = re.compile(r'^\s*(?:Q(?:uestion)?\s*)?(\d)\s*(\d)\s*(?:\.\s*(\d{1,2}))?(?=\s|$|[A-Z])')
 
 
@@ -341,6 +343,9 @@ def extract_schemes(path, units, cover=1):
                     start = max((r[0] for r in rules[number] if y-14 < r[0] < y), default=start) - .75
                 if number == stop_page and index+1 < len(markers):
                     end = max((r[0] for r in rules[number] if stop_y-16 < r[0] < stop_y), default=end) - .75
+                tail = [r.box.y0 for r in rows if start + 6 < r.box.y0 < end and MS_STOP.match(r.text)]
+                if tail:
+                    end, stop_page = min(tail) - 2, number
                 body = [r for r in rows if start-1 <= r.box.y0 < end]
                 if not body:
                     continue
@@ -349,6 +354,8 @@ def extract_schemes(path, units, cover=1):
                     start = max(start, min(r.box.y0 for r in body) - 4)
                 if low > start + 2:
                     regions.append(board.source_region(doc, number, fitz.Rect(36, start, p.rect.width-32, low)))
+                if number == stop_page:
+                    break
             if not regions:
                 raise ValueError(f'{label}: empty scheme')
             schemes[label] = regions
