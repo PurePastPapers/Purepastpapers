@@ -125,5 +125,5 @@ test('Psychology packs validate against the schema and are wired to the subject'
   assert.equal(live.filter(f => f.startsWith('psychology/')).length, coverage.published ? 35 : 0);
   assert.equal(Object.keys(read('data/imports/psychology/identities.json').units).length, 653);
   const years = read('data/curriculum/index.json').mappings.find(m => m.subject_id === 'AQA_ALEVEL_PSYCH_7182');
-  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 48], [13, 36]]);
+  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 48], [13, 69]]);
 });

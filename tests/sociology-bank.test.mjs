@@ -100,5 +100,5 @@ test('Sociology packs validate against the schema and are wired to the subject',
   assert.equal(live.filter(f => f.startsWith('sociology/')).length, coverage.published ? 31 : 0);
   assert.equal(Object.keys(read('data/imports/sociology/identities.json').units).length, 191);
   const years = read('data/curriculum/index.json').mappings.find(m => m.subject_id === 'AQA_ALEVEL_SOC_7192');
-  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 15], [13, 15]]);
+  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 30], [13, 31]]);
 });
