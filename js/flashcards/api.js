@@ -524,6 +524,7 @@ const subjectLabels = {
   OCR_ALEVEL_FILM_H410: 'Film Studies',
   EDX_ALEVEL_DRAMA_9DR0: 'Drama',
   AQA_ALEVEL_DRAMA_7262: 'Drama',
+  EDX_ALEVEL_SPAN_9SP0: 'Spanish',
   AQA_GCSE_RS_8062: 'Religious Studies',
   EDX_GCSE_BUS_1BS0: 'Business',
   AQA_GCSE_PSYCH_8182: 'Psychology',
