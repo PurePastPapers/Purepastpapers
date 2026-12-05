@@ -1,0 +1,1583 @@
+{
+  "format": "food-scheme-tail-repair-v1",
+  "baseline_commit": "fb75089d102de02de3752cad8da13fb7bd52304c",
+  "independent_audit_sha256": "a8936d2190697d12d24e44fb3d0b6cf8e9ec449089b76dd7915d9023ad091338",
+  "crop_count": 47,
+  "papers": [
+    {
+      "paper_id": "AQA_8585_2022_JUNE_W",
+      "scheme_pdf_sha256": "5b9faf621a5ed221a9ae80f680f2d1a2adec2a61628ee170000240be8074b422",
+      "repairs": [
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q02_1",
+          "part_label": "02.1",
+          "marks": 2,
+          "asset": "Q02_1_scheme.webp",
+          "removed_region": {
+            "page": 7,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.114629
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "f4071f365c376503ff787ee8814e08e36ef1455749f750aeb81457c2ae56688f",
+          "before": {
+            "sha256": "a70dcf99a42b0f319580bfeca601e52e62b4aac959d979532bc2f58b440d8919",
+            "size": [
+              853,
+              650
+            ]
+          },
+          "after": {
+            "sha256": "80acc5b8bf8c7f5358eae5a553b3ccebe7231106b99b4ba185b8b41b42dfad2e",
+            "size": [
+              853,
+              569
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q02_2",
+          "part_label": "02.2",
+          "marks": 6,
+          "asset": "Q02_2_scheme.webp",
+          "removed_region": {
+            "page": 9,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "69de9f66dcee6750523e4383166139dd6a193af8626ed3b40d7546050fcc00f5",
+          "before": {
+            "sha256": "4b71f8c200aeb3b673d6f976ca4975831f55e852b7c5c78a4934c318fc43728a",
+            "size": [
+              853,
+              1659
+            ]
+          },
+          "after": {
+            "sha256": "a9e445de48cc4c41d85be7b06dbc98f3fa298675c34ddecc449dc56d568539b7",
+            "size": [
+              853,
+              1577
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q02_3",
+          "part_label": "02.3",
+          "marks": 12,
+          "asset": "Q02_3_scheme.webp",
+          "removed_region": {
+            "page": 12,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "5231c2df16f914e994356794247f649a896c143d026b4b9ab6de53ad254c0e71",
+          "before": {
+            "sha256": "9a98cddc5444d6b632ad71eb556afc0a1d2e5ba9759c193aa37627c6d5421494",
+            "size": [
+              853,
+              3176
+            ]
+          },
+          "after": {
+            "sha256": "198f487947c1d3c083444610248cc821f6992dcfb25fb5cf4671071a65be37b6",
+            "size": [
+              853,
+              3094
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q03_2",
+          "part_label": "03.2",
+          "marks": 2,
+          "asset": "Q03_2_scheme.webp",
+          "removed_region": {
+            "page": 15,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "bb6d9a57ba6af1187f869263e8645a56b65a93f60532888696d37c651178709d",
+          "before": {
+            "sha256": "7a582dc164f3613ca9c5b7e6d1dc40369d35f165561df3e437105c4949d9bab2",
+            "size": [
+              853,
+              875
+            ]
+          },
+          "after": {
+            "sha256": "afb21f8b51266d9c39595959f5e4f30eda95967460e264918555c98c0d891c6b",
+            "size": [
+              853,
+              793
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q03_3",
+          "part_label": "03.3",
+          "marks": 6,
+          "asset": "Q03_3_scheme.webp",
+          "removed_region": {
+            "page": 17,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "40d579ed13fbb052f8befb7473edb8fbba769da2564b64bc03220fe92831eae4",
+          "before": {
+            "sha256": "71970d5193c2809869c7267c37191e7807b1fdc5289667b7bf58fa39fa1f58a3",
+            "size": [
+              853,
+              1740
+            ]
+          },
+          "after": {
+            "sha256": "17fb6d43653fd7d514aab17854b98bd0da5f8484dce1173cfbeac5641e15a60a",
+            "size": [
+              853,
+              1658
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q03_4",
+          "part_label": "03.4",
+          "marks": 6,
+          "asset": "Q03_4_scheme.webp",
+          "removed_region": {
+            "page": 19,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "d2ee09ecf951f2d10e2f165e7bf8287172106fcc39e64e569754b5d413df853e",
+          "before": {
+            "sha256": "25693a61d92bb48819fc36ed6793568023f20ea128192a37df22bc22384f94a4",
+            "size": [
+              853,
+              1630
+            ]
+          },
+          "after": {
+            "sha256": "bd9051b6da20b615bcddbf4c2a779e7975d9216bd7f9d57aaba3b5c8d7e29583",
+            "size": [
+              853,
+              1548
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q04_1",
+          "part_label": "04.1",
+          "marks": 2,
+          "asset": "Q04_1_scheme.webp",
+          "removed_region": {
+            "page": 23,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "bbd0c282cc55b12a625f1b72fc2a35fe9dac2e1acdee2e17a81a531ca1dcda6a",
+          "before": {
+            "sha256": "eba319a8e3f4cf12e235b30ee5475d69760817a05acc08bd86b5cd5f4ccf1c85",
+            "size": [
+              853,
+              665
+            ]
+          },
+          "after": {
+            "sha256": "42db7869a976b322443af0d394f86472b668e56713bbe7358f20a0c87b40a61e",
+            "size": [
+              853,
+              583
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q04_2",
+          "part_label": "04.2",
+          "marks": 4,
+          "asset": "Q04_2_scheme.webp",
+          "removed_region": {
+            "page": 24,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "5ef59939062410ee561b95382f4e282af3ff115891d9f86411d8959ca73ce91d",
+          "before": {
+            "sha256": "d9e8e726d3dd518cbcf2def7944ee5c97c927d5b8a98b298024d459ea7efe191",
+            "size": [
+              853,
+              718
+            ]
+          },
+          "after": {
+            "sha256": "e08744130cb8ad7c417be392b49e07744d99376bc8a7b01c065b8fd02684ed1a",
+            "size": [
+              853,
+              636
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q04_5",
+          "part_label": "04.5",
+          "marks": 6,
+          "asset": "Q04_5_scheme.webp",
+          "removed_region": {
+            "page": 28,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.118905
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "dd9aaa7b2eb3b347f3fcb13515aa7d435c037a1bc1a0548f1e5311534dcbb8f8",
+          "before": {
+            "sha256": "d75aeed67051fb6bf7a66eafb74f6cd9113c1007af457cf852d7469e70bfe027",
+            "size": [
+              853,
+              2097
+            ]
+          },
+          "after": {
+            "sha256": "82abbba6b18ebe3d6dc0c44e645b3792844c42b402975547a7f684329610e774",
+            "size": [
+              853,
+              2010
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q05",
+          "part_label": "05",
+          "marks": 4,
+          "asset": "Q05_scheme.webp",
+          "removed_region": {
+            "page": 29,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.117765
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "1467b260c1e02df8235226cc68e20367c264c1e541625a2850559a425acaeb80",
+          "before": {
+            "sha256": "ccdb6eec859aa0418ac212308fa286dc194f33134ea8af18e673b607776354d6",
+            "size": [
+              853,
+              845
+            ]
+          },
+          "after": {
+            "sha256": "119f95757f39884922443d518ed967be525741ba5b72b680a38f37debea18c1d",
+            "size": [
+              853,
+              760
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2022_JUNE_W_Q06_1",
+          "part_label": "06.1",
+          "marks": 2,
+          "asset": "Q06_1_scheme.webp",
+          "removed_region": {
+            "page": 30,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "6e2ed4ab36c1b7743979db97ca157f89f068128b57b3c8f3da9f95e30bc69720",
+          "before": {
+            "sha256": "1e4800ddb9999d3ca6963400401e6a31c16ec5723c6b426f468383c0aee92b6c",
+            "size": [
+              853,
+              734
+            ]
+          },
+          "after": {
+            "sha256": "dcbe9a9132da213f0a5549ece644dc8a796061305e55b6c676466b3c092891ca",
+            "size": [
+              853,
+              652
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "AQA_8585_2023_JUNE_W",
+      "scheme_pdf_sha256": "481a846390ec0eb5ab92c09c58846044a09bdb4599db5bf10c90c31d1b639593",
+      "repairs": [
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q02_1",
+          "part_label": "02.1",
+          "marks": 4,
+          "asset": "Q02_1_scheme.webp",
+          "removed_region": {
+            "page": 7,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "582845c4408952a7df1d3f924a3d27e9c9417f029e0ae19f174ebf1fa6c2be21",
+          "before": {
+            "sha256": "6642482186c148463c02e63cde16a40a8433eb229db7b44cc3d47f9a946574d9",
+            "size": [
+              853,
+              1134
+            ]
+          },
+          "after": {
+            "sha256": "2600763b92e8890cd09b7a67d747d12cafe94bb583f59d7d0455dfd75d2cebe6",
+            "size": [
+              853,
+              1052
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q02_2",
+          "part_label": "02.2",
+          "marks": 6,
+          "asset": "Q02_2_scheme.webp",
+          "removed_region": {
+            "page": 9,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.130735
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "1933712c03a6a59a48d0c35cd21812a5921225df85a37323454b1b901dd96353",
+          "before": {
+            "sha256": "c03dda193697fc7328ecd728de50dd144c789d03fb53fa66161ccced1145524c",
+            "size": [
+              853,
+              1449
+            ]
+          },
+          "after": {
+            "sha256": "ec2f0d04b3d4f63c230bd2bc8cce6d9ae788a0e4c4618a55bc07aca84640b379",
+            "size": [
+              853,
+              1346
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q02_3",
+          "part_label": "02.3",
+          "marks": 6,
+          "asset": "Q02_3_scheme.webp",
+          "removed_region": {
+            "page": 10,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "56e55264e0ecc9cfe95bef174ce97175d3aaa335fbf8dc6dacb403ac601ecaa5",
+          "before": {
+            "sha256": "4e47cc66ac81db81dfe7775325c0b4969f99f388de2fa7c0074483388909bb4b",
+            "size": [
+              853,
+              1185
+            ]
+          },
+          "after": {
+            "sha256": "d97736b0bb005e31c6497ba64fadd761cfd3f847a90e5469b2c84e13be882b61",
+            "size": [
+              853,
+              1103
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q02_4",
+          "part_label": "02.4",
+          "marks": 4,
+          "asset": "Q02_4_scheme.webp",
+          "removed_region": {
+            "page": 11,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "8ad1321027c8e015af13452b5f776d416e1b0099fccfa0e2a6cd04d9e75339b7",
+          "before": {
+            "sha256": "2e816fd54abef3ba4fa788aa8e4e4c67f953d6222263fe15036e2d7c82a09550",
+            "size": [
+              853,
+              1087
+            ]
+          },
+          "after": {
+            "sha256": "4a0df15e9a138e2a69dbd9e3e818e4fb6cc916a5c6c2750627d37785a26885c4",
+            "size": [
+              853,
+              1005
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q03_2",
+          "part_label": "03.2",
+          "marks": 4,
+          "asset": "Q03_2_scheme.webp",
+          "removed_region": {
+            "page": 13,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "1e2419e189f4a65cd1480c0df5f05454d3d50cbea6b556add34c4379372eaeec",
+          "before": {
+            "sha256": "ba56b6b3ec7a65da5d95bb650a9ef43746680571b48052ce29db995e1565d201",
+            "size": [
+              853,
+              706
+            ]
+          },
+          "after": {
+            "sha256": "4ce7556372c1944db70669c6f5d8452dcb10dc8b41d5c6a4bcdede4aad0c5f34",
+            "size": [
+              853,
+              624
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q03_3",
+          "part_label": "03.3",
+          "marks": 12,
+          "asset": "Q03_3_scheme.webp",
+          "removed_region": {
+            "page": 16,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "cf9f7c0a896bca1c1e55f007c1baf8a0b6049aa03979f7750e66221d0b5e02fc",
+          "before": {
+            "sha256": "1c61e63dc2dcd68f7780a9a168fa2c0b01f0158f6bf7512a796e1670350d4b16",
+            "size": [
+              853,
+              3363
+            ]
+          },
+          "after": {
+            "sha256": "f38774fd3853b702df6d4ea1c84444a103a87fcde42826080bd03457feca5d63",
+            "size": [
+              853,
+              3281
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q04_1",
+          "part_label": "04.1",
+          "marks": 3,
+          "asset": "Q04_1_scheme.webp",
+          "removed_region": {
+            "page": 17,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "d61eed997473bceeb1f830257a4466c96eebb9072e410e623692986a4292bb9c",
+          "before": {
+            "sha256": "33bcd5abfe7fd5d73e4b2e83e6c38c5d830ec4cff688a1f271dae77f87db0f6c",
+            "size": [
+              853,
+              1030
+            ]
+          },
+          "after": {
+            "sha256": "d105c6ebc612b62bf235b1502ba8bfbb5d9f87d05948029562b7f1174e1d537f",
+            "size": [
+              853,
+              948
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q04_2",
+          "part_label": "04.2",
+          "marks": 3,
+          "asset": "Q04_2_scheme.webp",
+          "removed_region": {
+            "page": 18,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "78ab851d643e616381059a322adc4b3f8528143a287939929196918908fedb46",
+          "before": {
+            "sha256": "286398915225fecc784ddbc0f0533bafbe2a94bfa3597a26d7c4bfdfbf42d7b9",
+            "size": [
+              853,
+              853
+            ]
+          },
+          "after": {
+            "sha256": "5e5b3fafcd8b5ca24d88444004234ed7426aba4a4edfb4c5fd37082f9c03907a",
+            "size": [
+              853,
+              771
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q04_3",
+          "part_label": "04.3",
+          "marks": 8,
+          "asset": "Q04_3_scheme.webp",
+          "removed_region": {
+            "page": 21,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "02d8df45f170121cb67239adbff7739590101fb466168b57b00ab3b8d5c890b4",
+          "before": {
+            "sha256": "6b0336efe41a76b88d595c7e1ea3b7c1622441901717f4cf05e26f2e85eb01d6",
+            "size": [
+              853,
+              2797
+            ]
+          },
+          "after": {
+            "sha256": "29c39b9a163a817ec0180ac55ea7f6fcd80036323c5c5fc827fe627e4e43f461",
+            "size": [
+              853,
+              2715
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q05_1",
+          "part_label": "05.1",
+          "marks": 4,
+          "asset": "Q05_1_scheme.webp",
+          "removed_region": {
+            "page": 22,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "0e1e2b22e348137a9112b39e09d673a09eeaccaef089d51117830ef1c376e54b",
+          "before": {
+            "sha256": "5118b42036b99fc8cf672fa81c01e1ab5216e8b480e249e62abd7d830056cf24",
+            "size": [
+              853,
+              751
+            ]
+          },
+          "after": {
+            "sha256": "0a6c71d7728dcd8a4c3d2207a77a6eb358261a58781a83a5c6fe5a42d8aab94f",
+            "size": [
+              853,
+              669
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q05_2",
+          "part_label": "05.2",
+          "marks": 6,
+          "asset": "Q05_2_scheme.webp",
+          "removed_region": {
+            "page": 24,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3f188dde567b74b1af30ff78dcfa9f10c69a1a249b0cba921f30e02beb45ff12",
+          "before": {
+            "sha256": "7824d51f86de392aa065e268522cbc3367a46ef1366a56d7b93fccc32ffed001",
+            "size": [
+              853,
+              1613
+            ]
+          },
+          "after": {
+            "sha256": "98e9c3592558472075abf817f2ac44db507fa2e4dbdef4e1f4f5fce81fb5dfe0",
+            "size": [
+              853,
+              1531
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2023_JUNE_W_Q05_3",
+          "part_label": "05.3",
+          "marks": 4,
+          "asset": "Q05_3_scheme.webp",
+          "removed_region": {
+            "page": 25,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115627
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "b6093ff323d09a4cddbed4b73fc1dd631f0c37417b57868f534f6a653d99ac6d",
+          "before": {
+            "sha256": "f4528f94e55c818377b931ce9cff846e53f5fd1950e76827c6da7d7cd07136b3",
+            "size": [
+              853,
+              835
+            ]
+          },
+          "after": {
+            "sha256": "fbe4f49cdacad32ec9a098a52d06e850bafc749bd3ca192e50a2126e3c7b12a5",
+            "size": [
+              853,
+              753
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "AQA_8585_2024_JUNE_W",
+      "scheme_pdf_sha256": "5500c46059c3674c86c838d82637f26d048a2d1f93b52401dc0cae4d326d63d2",
+      "repairs": [
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q02_1",
+          "part_label": "02.1",
+          "marks": 2,
+          "asset": "Q02_1_scheme.webp",
+          "removed_region": {
+            "page": 8,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "f57e233ae9e426c98dcd65764cf89f8f81664da160342496f6449599a51096e8",
+          "before": {
+            "sha256": "17f6fe0b721a9bfd84f0106385a7edcfb0c693b8d8c54c360201463f9a1717da",
+            "size": [
+              853,
+              668
+            ]
+          },
+          "after": {
+            "sha256": "9a34378440beafb0e35f909b6ef8147f2246ca2d78dcf31773ed3defb4f1ce91",
+            "size": [
+              853,
+              589
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q02_3",
+          "part_label": "02.3",
+          "marks": 6,
+          "asset": "Q02_3_scheme.webp",
+          "removed_region": {
+            "page": 12,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "b7349f51cb3ce865c47fada887d0d91519cc0d927e291d9cfd84ffc2d4fa7415",
+          "before": {
+            "sha256": "fc9c3fc55ebddf4de983399a9c07961ae5b572c81987391b6cb2240887e77324",
+            "size": [
+              853,
+              4012
+            ]
+          },
+          "after": {
+            "sha256": "3affee0f8572b4b578dd82a02ef0987161cc9a132baa169ce915ac61698ecc0d",
+            "size": [
+              853,
+              3933
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q02_4",
+          "part_label": "02.4",
+          "marks": 4,
+          "asset": "Q02_4_scheme.webp",
+          "removed_region": {
+            "page": 13,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "8bdb8942ae5ba72e1f218912a4054ee87f52ee2fc827b84f17565a40c7b79c07",
+          "before": {
+            "sha256": "a89f32d4596d071379a5893d255b9418a571131d4c354596a17903868d92326c",
+            "size": [
+              853,
+              813
+            ]
+          },
+          "after": {
+            "sha256": "37b342ea7641a1bf468c0dbd9c917e7ca810b35c1d8366cec90f028d1ecf0e14",
+            "size": [
+              853,
+              734
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q03_1",
+          "part_label": "03.1",
+          "marks": 6,
+          "asset": "Q03_1_scheme.webp",
+          "removed_region": {
+            "page": 15,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.143693
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "d19f687a418dc9bae5a566753c37f4c25fe9311c26d0f3651700a296e7310af0",
+          "before": {
+            "sha256": "23b55c13a1cd85c0014c4c64c46850bd722c8ab19c473d3903cda72e63892c5d",
+            "size": [
+              853,
+              2315
+            ]
+          },
+          "after": {
+            "sha256": "ed6c07ece4c3503d476edcb57f67bf07106d6df51ebc86518edd0c807bb43bae",
+            "size": [
+              853,
+              2194
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q03_2",
+          "part_label": "03.2",
+          "marks": 6,
+          "asset": "Q03_2_scheme.webp",
+          "removed_region": {
+            "page": 16,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.128731
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "79a00449efc74af83fb62735b5915d5103d399e85efdd30aae57f1713999856d",
+          "before": {
+            "sha256": "fa4dd1eb5861b19f5ab9429834fc774f92c61ef1d70c3fa5ba86e305c94eec6a",
+            "size": [
+              853,
+              1166
+            ]
+          },
+          "after": {
+            "sha256": "16dd86ae76e190518647d39e61171ff6123538f35c4ad3345d1873dffb515c61",
+            "size": [
+              853,
+              1066
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q03_3",
+          "part_label": "03.3",
+          "marks": 12,
+          "asset": "Q03_3_scheme.webp",
+          "removed_region": {
+            "page": 20,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "be2e5bf40868caf1cd68e06146724c27fd4b69ffea82a22bacf9e018990edf09",
+          "before": {
+            "sha256": "295ef33736bfaebe1f1de53fa52434280816310af5bf9d7d9cd6a0f84c133bca",
+            "size": [
+              853,
+              4425
+            ]
+          },
+          "after": {
+            "sha256": "9bfdcaa3efe95611b4438105416ed45cacff00a66e395b0a0d4dab12b3cce4f4",
+            "size": [
+              853,
+              4346
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q04_2",
+          "part_label": "04.2",
+          "marks": 8,
+          "asset": "Q04_2_scheme.webp",
+          "removed_region": {
+            "page": 24,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "df6a10beb82363b53ee5e1c64c507678f614db137da477f47c6b60642daae44e",
+          "before": {
+            "sha256": "1418a96b99a67988c801ad41af9fb0cff6e17de98cf398df929f82e8dbc26de7",
+            "size": [
+              853,
+              3454
+            ]
+          },
+          "after": {
+            "sha256": "1ce4ae9ca4d018b39b65376316571234966310b3cf05fb21de47305e5d4369a6",
+            "size": [
+              853,
+              3375
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q04_3",
+          "part_label": "04.3",
+          "marks": 2,
+          "asset": "Q04_3_scheme.webp",
+          "removed_region": {
+            "page": 25,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3cf188dd5e7243cc7679cf0556dcde82fbdc008ec19c28149de2efb54549701f",
+          "before": {
+            "sha256": "1f67f93c03a28c31a4d762d7ca0544588f980cc5366c8891e5d2d1181a26a124",
+            "size": [
+              853,
+              726
+            ]
+          },
+          "after": {
+            "sha256": "d89da17d2fc528b774877962393dc439ef0403b8921356b8a8e33c85f8292cbf",
+            "size": [
+              853,
+              647
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q04_4",
+          "part_label": "04.4",
+          "marks": 6,
+          "asset": "Q04_4_scheme.webp",
+          "removed_region": {
+            "page": 26,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3ed877471198e3a82e7edaf69bbd08e65fa017606d1b801ad9a3cb35e3178051",
+          "before": {
+            "sha256": "14490c4db5b88a86fb4f582edc6f8093f58fd2412363f2f7ce3e1947aa95fb01",
+            "size": [
+              853,
+              1130
+            ]
+          },
+          "after": {
+            "sha256": "cf658bba2da38b0a6648fe43f810f7c0681fae9a23b7b514ff8e232d6ef8b951",
+            "size": [
+              853,
+              1051
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q05_1",
+          "part_label": "05.1",
+          "marks": 4,
+          "asset": "Q05_1_scheme.webp",
+          "removed_region": {
+            "page": 27,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "0da31d6a9b1fb720dac1f939ee8e0a6b8bae22fab1fc496525c9f827fe020e89",
+          "before": {
+            "sha256": "0a3ce1bdbf9bd9b046f970365641249191aeb699463649baf7fa0825a1802f45",
+            "size": [
+              853,
+              922
+            ]
+          },
+          "after": {
+            "sha256": "5bae7ddb1a8e467dbe026339b8a4ef1389dbd028e15e827cdacdc7f325ce6c78",
+            "size": [
+              853,
+              843
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q05_2",
+          "part_label": "05.2",
+          "marks": 4,
+          "asset": "Q05_2_scheme.webp",
+          "removed_region": {
+            "page": 28,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "1191659645267dab508bc47648398d0e3baee9446b03b24d2481bd78335e9568",
+          "before": {
+            "sha256": "77e7b605b36b4abf6d466c5ce3bc1dae12d067fea5e827309ea8d8b8221c91ac",
+            "size": [
+              853,
+              898
+            ]
+          },
+          "after": {
+            "sha256": "2aa5fd985068d0d4063bb2d2213a2ea945426410c04edea0e1b8267788e1f7dc",
+            "size": [
+              853,
+              819
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q06_1",
+          "part_label": "06.1",
+          "marks": 6,
+          "asset": "Q06_1_scheme.webp",
+          "removed_region": {
+            "page": 29,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "ea3630d67bca7ad873b1f83bf32625320f62cf94fad0581ed930a4084bbc54f5",
+          "before": {
+            "sha256": "42ee0ab6bb9e4977086aa82612fb1cd7cc5e32b229d2be086548c3a49a6619a4",
+            "size": [
+              853,
+              1132
+            ]
+          },
+          "after": {
+            "sha256": "088e8e274ae07a827661048a9704b155cf2d2106b544f3bc5e2ce1a51efa1920",
+            "size": [
+              853,
+              1053
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2024_JUNE_W_Q06_2",
+          "part_label": "06.2",
+          "marks": 4,
+          "asset": "Q06_2_scheme.webp",
+          "removed_region": {
+            "page": 30,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113623
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3a2dff780d415ce1a69558e0c936361d53332baf466bf851756b14861bf8f826",
+          "before": {
+            "sha256": "56c519d8115c28998b78b41c1e382870d511d6b19444abae9be05b90bda87d79",
+            "size": [
+              853,
+              750
+            ]
+          },
+          "after": {
+            "sha256": "7e9070e38876aa627cc0e1ef2cedeeb03ed2cf20123cf998e0abaddea4c1062a",
+            "size": [
+              853,
+              671
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "AQA_8585_2025_JUNE_W",
+      "scheme_pdf_sha256": "75260aa25c58216625bdb525cad5ee3dc32bf089d90aa01de3ee0d968bf9705b",
+      "repairs": [
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q02_1",
+          "part_label": "02.1",
+          "marks": 6,
+          "asset": "Q02_1_scheme.webp",
+          "removed_region": {
+            "page": 9,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.112701
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "2a586910006174db6ecdb1ab0d5eceaedcf8d82d5d82cd4f193f410ff67969ee",
+          "before": {
+            "sha256": "a6429f893003e2a7b131cd84f76ead8838fcdd6229a99cfbc2187016b12b98c6",
+            "size": [
+              853,
+              1353
+            ]
+          },
+          "after": {
+            "sha256": "688c1670607687c10fdf0129ea4f8a41a9f7e90b4a544768be8484736ba065fb",
+            "size": [
+              853,
+              1275
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q02_2",
+          "part_label": "02.2",
+          "marks": 6,
+          "asset": "Q02_2_scheme.webp",
+          "removed_region": {
+            "page": 10,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "4e451a8fb5fb877e994fc16b8f1cdeebe7df5b6253584799b1a7c4d6c80c315a",
+          "before": {
+            "sha256": "6bb567163b3cdbf7ca74eda784c63d3945f99d0ce90acc043df8539bd6873fea",
+            "size": [
+              853,
+              1235
+            ]
+          },
+          "after": {
+            "sha256": "734793c9350b53c8387e6c5d7a27551c942009fdc612ed7ce167c021f77d7627",
+            "size": [
+              853,
+              1156
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q02_3",
+          "part_label": "02.3",
+          "marks": 6,
+          "asset": "Q02_3_scheme.webp",
+          "removed_region": {
+            "page": 12,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.112772
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "5a0029cf38f523b675c360fa7e28b187ab4addf96600aa48e1edbcf0b8f4c43b",
+          "before": {
+            "sha256": "a055dd6af8cb739a4cd226fa3b8dec7229e3d29a3aa3bb2206073f08e33798f0",
+            "size": [
+              853,
+              1429
+            ]
+          },
+          "after": {
+            "sha256": "0a832855577cd3ca88f9d196913d4cec0f542a13366801a8c2c1e0517cc4320a",
+            "size": [
+              853,
+              1351
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q02_4",
+          "part_label": "02.4",
+          "marks": 8,
+          "asset": "Q02_4_scheme.webp",
+          "removed_region": {
+            "page": 15,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "318bb349abc4a7af9083e1992a0c32a4f082b24348eb3df47e3dd75b90939103",
+          "before": {
+            "sha256": "37012f3549db0f269a37bd83f96ef899a0a2bada613a2c8d8df3be00823b5b3d",
+            "size": [
+              853,
+              3045
+            ]
+          },
+          "after": {
+            "sha256": "7027d8410fd378a67a668341e2674c75b6a04f9a8a209d574cf586c824ba8bfc",
+            "size": [
+              853,
+              2966
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q03_2",
+          "part_label": "03.2",
+          "marks": 2,
+          "asset": "Q03_2_scheme.webp",
+          "removed_region": {
+            "page": 16,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.115053
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "156b7e6b785452df57fe36b9a9d987dbf67f5eafea675981b96a49f3ecb2d244",
+          "before": {
+            "sha256": "a6361bb3069ccff2207d3cf81fb25e72dead929ea02c562607c6fd6ab0acb58a",
+            "size": [
+              853,
+              668
+            ]
+          },
+          "after": {
+            "sha256": "5a9b95c82f3963bc1516d5b7c55919085ca2cb4e7c2d773ef432f3e78b6814fa",
+            "size": [
+              853,
+              587
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q03_3",
+          "part_label": "03.3",
+          "marks": 3,
+          "asset": "Q03_3_scheme.webp",
+          "removed_region": {
+            "page": 17,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "bf8caf9080d8f5f83481ee7e46b094acf025fe594a36a090d861d54d93bff1da",
+          "before": {
+            "sha256": "1571a909dbaa51f0b2cc776beb39bee3f3bb51d8d7047205b11584da94e55bbe",
+            "size": [
+              853,
+              915
+            ]
+          },
+          "after": {
+            "sha256": "ef2db08e94a9e19ace954420e66daa2b7839bbe3d2207bd2bae5bfe272ef8283",
+            "size": [
+              853,
+              836
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q03_4",
+          "part_label": "03.4",
+          "marks": 3,
+          "asset": "Q03_4_scheme.webp",
+          "removed_region": {
+            "page": 18,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3fbfaa90627d9b774a16f5169384261c7266fb1b6f70dc65385358a8a43ef414",
+          "before": {
+            "sha256": "0fb514f4284fe3878d8ae35e860368c64f1f91180c4d8022bf6da6ad56e0cf19",
+            "size": [
+              853,
+              805
+            ]
+          },
+          "after": {
+            "sha256": "f3adabe4111f8d1c9e915e48cc87380af2e0eeac7bdfe55708421a666b702c7a",
+            "size": [
+              853,
+              726
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q03_5",
+          "part_label": "03.5",
+          "marks": 6,
+          "asset": "Q03_5_scheme.webp",
+          "removed_region": {
+            "page": 19,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.128667
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "e8461253859a706653c7c789580e4cee39756595e9a49b345003f33ea488197b",
+          "before": {
+            "sha256": "e59b66ac8347b9e23ef911da405b6c9381dfb3eddddd1b3558990d352dce2e97",
+            "size": [
+              853,
+              1199
+            ]
+          },
+          "after": {
+            "sha256": "456497599aae8f7a3d5c94613129384aac1bfb47b0bf3694cc99dbb8a5142629",
+            "size": [
+              853,
+              1099
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q03_6",
+          "part_label": "03.6",
+          "marks": 3,
+          "asset": "Q03_6_scheme.webp",
+          "removed_region": {
+            "page": 21,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.112345
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "6fce4ab7cabe22cc373f3324f55742e56a7b1846961a808c5ee764409bddbf17",
+          "before": {
+            "sha256": "afb6428dd49f353467843aeb97a34bdf99ec61bcfb2d5d0736b5bee38f60b172",
+            "size": [
+              853,
+              1488
+            ]
+          },
+          "after": {
+            "sha256": "e3504576008409c589f8788834030eceebb681fe27bf9229a8f155bbf51219a2",
+            "size": [
+              853,
+              1410
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q05_2",
+          "part_label": "05.2",
+          "marks": 6,
+          "asset": "Q05_2_scheme.webp",
+          "removed_region": {
+            "page": 27,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "fafc125c0436c6c1fbd646fd5edf8ecb1b3891b2ee3ccb71ce5976aac0eb0954",
+          "before": {
+            "sha256": "a0604f35bd9f182241ab323f31e0dedc39aba39f3bcc18332a935ca503abd583",
+            "size": [
+              853,
+              3376
+            ]
+          },
+          "after": {
+            "sha256": "5e9215faa0cbd0edc85c9114137a4ff5936e6a06c1c9d8e6714b74e6ae6de9e2",
+            "size": [
+              853,
+              3297
+            ]
+          }
+        },
+        {
+          "question_id": "AQA_8585_2025_JUNE_W_Q06_1",
+          "part_label": "06.1",
+          "marks": 3,
+          "asset": "Q06_1_scheme.webp",
+          "removed_region": {
+            "page": 28,
+            "bbox": [
+              0.068871,
+              0.064139,
+              0.936169,
+              0.113699
+            ]
+          },
+          "removed_words": [
+            "total"
+          ],
+          "retained_rgb_sha256": "3df7f0fc48eeead349db524888f40b5a649f2c5cfb10ff56ec7eb7b6f8986cfd",
+          "before": {
+            "sha256": "76635c3aaa886fcfe3a750f8c705baf972ef2a3193da50edea05c18c1758934b",
+            "size": [
+              853,
+              902
+            ]
+          },
+          "after": {
+            "sha256": "e069a3dc0c4f94d71fc3f125fc702015b07f9fce8f99fe91f91c1f3df0fda585",
+            "size": [
+              853,
+              823
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
