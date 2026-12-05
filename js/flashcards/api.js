@@ -502,6 +502,7 @@ const subjectLabels = {
   AQA_ALEVEL_PSYCH_7182: 'Psychology',
   AQA_ALEVEL_SOC_7192: 'Sociology',
   EDX_ALEVEL_HIST_9HI0: 'History',
+  AQA_ALEVEL_HIST_7042: 'History',
   AQA_ALEVEL_POL_7152: 'Politics',
   EDX_ALEVEL_ENGLIT_9ET0: 'English Literature',
   OCR_GCSE_HIST_J411: 'History',

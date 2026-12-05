@@ -21,15 +21,16 @@ const ROUTE = ['4.3.4', '4.3.5', '4.3.9'];
 test('Psychology leaves are the Version 1.4 specification bullets in printed order', () => {
   assert.equal(spec.official_source.sha256, 'db561ba9c36a9109830bcb03bb16d138b85907f068620cce01eff70fdee6ad4d');
   assert.equal(spec.official_source.version, 'Version 1.4');
-  assert.equal(leaves.size, 84);
+  assert.equal(leaves.size, 117);
   assert.deepEqual([...leaves.keys()], spec.point_order);
   for (const [id, p] of leaves) {
     const [, section, bullet] = /^AQA_PSYCH_([\d.]+)_b(\d+)$/.exec(id);
     assert.equal(p.code, `${section} (${bullet})`);
     assert(p.content.length && p.official_reference.source_pages.length, id);
   }
-  assert.deepEqual(topics.filter(t => t.kind === 'option').map(t => t.code), ROUTE);
-  assert.deepEqual(Object.keys(spec.options_not_in_scope), ['4.3.2', '4.3.3', '4.3.6', '4.3.7', '4.3.8', '4.3.10']);
+  // Every Paper 3 option is in the spec tree (for flashcards); the question bank keeps to ROUTE.
+  assert.deepEqual(topics.filter(t => t.kind === 'option').map(t => t.code), ['4.3.2', '4.3.3', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.3.10']);
+  assert.deepEqual(Object.keys(spec.options_not_in_scope), []);
   assert.equal(asShared.size, 48);
   for (const target of Object.values(LEGACY_SPEC_IDS).flat()) if (String(target).startsWith('AQA_PSYCH_')) assert(leaves.has(target), target);
 });
@@ -124,5 +125,5 @@ test('Psychology packs validate against the schema and are wired to the subject'
   assert.equal(live.filter(f => f.startsWith('psychology/')).length, coverage.published ? 35 : 0);
   assert.equal(Object.keys(read('data/imports/psychology/identities.json').units).length, 653);
   const years = read('data/curriculum/index.json').mappings.find(m => m.subject_id === 'AQA_ALEVEL_PSYCH_7182');
-  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 48], [13, 36]]);
+  assert.deepEqual(years.years.map(y => [y.year, y.coverage.length]), [[12, 48], [13, 69]]);
 });
