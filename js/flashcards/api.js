@@ -507,6 +507,15 @@ const subjectLabels = {
   OCR_GCSE_HIST_J411: 'History',
   EDUQAS_GCSE_ENGLIT_C720QS: 'English Literature',
   EDUQAS_GCSE_DRAMA_C690QS: 'Drama',
+  OCR_ALEVEL_CS_H446: 'Computer Science',
+  OCR_L3_SPORT_CTEC: 'Sport',
+  OCR_L3_BUS_CTEC: 'Business',
+  OCR_GCSE_SPORT_J829: 'Sport Studies',
+  AQA_GCSE_RS_8062: 'Religious Studies',
+  EDX_GCSE_BUS_1BS0: 'Business',
+  AQA_GCSE_PSYCH_8182: 'Psychology',
+  EDUQAS_ALEVEL_FILM_A670QS: 'Film Studies',
+  AQA_GCSE_ENGLANG_8700: 'English Language',
 };
 
 // Some subjects offer more than one atomic set. The catalogue id suffix names
@@ -517,6 +526,7 @@ const setVariants = {
   _CONTEXT: ['Context', 'Context and themes linked to the set texts.'],
   _CRITICS: ['Critics and interpretations', 'Critical views and ways to read the texts.'],
   _MARK: ['Exam technique', 'Model answers, marking points and common traps.'],
+  _ATOMIC: ['Key knowledge', 'One fact per card from the specification.'],
   _EXAM: ['Exam knowledge', 'One fact per card that you can use as evidence in an exam answer.'],
   _BACK: ['Background knowledge', 'Context and detail that is not needed as exam evidence. No card is also in Exam knowledge.'],
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
