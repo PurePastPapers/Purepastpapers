@@ -22,7 +22,7 @@ const checks = [
     page.on('pageerror', error => pageErrors.push(String(error)));
     for (const subject of entries) {
       const lines = JSON.parse(readFileSync(`data/papers/${subject.subject_id}.json`, 'utf8'));
-      await page.goto(base + '#/subjects?level=gcse&browse=1');
+      await page.goto(base + `#/subjects?level=${subject.level === 'A-Level' ? 'alevel' : 'gcse'}&browse=1`);
       await page.getByRole('searchbox', { name: 'Search subjects' }).fill(subject.subject.replace(/ [AB]$/, ''));
       const row = page.locator('.catalogue-card').filter({ hasText: `${subject.board} · ${subject.spec_code}` });
       await row.getByRole('link', { name: 'Questions coming soon' }).click();

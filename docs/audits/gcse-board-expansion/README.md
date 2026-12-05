@@ -117,6 +117,29 @@ resource material, mark schemes and examiner reports) comes from
 For Summer 2022, Summer 2023 and Autumn 2022 Component 2, Eduqas lists one booklet
 (the `-1A` file), which is linked as the paper. All four have zero scored units.
 
+### Subject expansion (December 2026): AQA official-link catalogues
+
+`tools/boards/aqa/gcse_written_catalogue.py` now also reads the codes in
+`tools/boards/aqa/written_catalogue_quals.json`, at GCSE and A-level. `--refresh CODE ...`
+rescrapes only those codes into the shared [resource index](aqa-written-resources.json).
+Inserts (case studies and source texts) are linked on each paper. Undated examiner reports and
+dated sample files are left out as mislabelled uploads. Browser check:
+`PPP_LOCAL_URL=http://127.0.0.1:5174/ node tools/boards/qa/gcse-resource-catalogue.cjs <spec codes>`.
+
+Batch 1: GCSE French 8652 and German 8662 (Sample set 1, both tiers, official audio and
+transcripts), GCSE Sociology 8192 (14 papers), A-level Economics 7136 (21), Business 7132 (21)
+and English Language 7702 (14). Pearson, OCR and WJEC sites cannot be reached from the cloud
+build environment, so their specifications wait.
+
+Batch 2: GCSE Statistics 8382 (tiered), Level 2 Further Mathematics 8365, Economics 8136, Media
+Studies 8572, Design and Technology 8552, Music 8271 (Component 1 with audio) and Dance 8236
+(Component 2); A-level Law 7162, Religious Studies 7062 (all Paper 2 religions), PE 7582, Media
+Studies 7572, French 7652 and German 7662 (Papers 1 and 2, with audio, transcripts and inserts),
+Music 7272 (Component 1), Design and Technology: Product Design 7552, Philosophy 7172, Accounting
+7127, Environmental Science 7447, Further Mathematics 7367 (Paper 3 options) and Dance 7237.
+`comp_alias` in the config joins component codes that AQA renamed between series; `skip_comps`
+drops NEA and speaking components.
+
 ### OCR GCSE Psychology source links
 
 The J203 catalogue links both untiered, 90-mark components for November 2021

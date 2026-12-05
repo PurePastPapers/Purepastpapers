@@ -27,8 +27,10 @@ AQA = "https://www.aqa.org.uk/subjects"
 SERIES = {"JUN": "June", "NOV": "November"}
 KINDS = {"QP": "question_paper", "SQP": "question_paper", "MS": "mark_scheme", "W-MS": "mark_scheme",
          "SMS": "mark_scheme", "WRE": "examiner_report", "STR": "listening_transcript", "SSF": "listening_audio",
-         "STB": "speaking_materials"}
-FILE = re.compile(r"^AQA-(?P<code>\d{4})(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|QP|MS)"
+         "STB": "speaking_materials", "INS": "insert", "SIN": "insert", "SINS": "insert",
+         "TR": "listening_transcript", "SF": "listening_audio", "SOUND": "listening_audio"}
+SAMPLE_KINDS = {"SQP", "SMS", "SIN", "SINS", "STR", "SSF", "STB", "SOUND"}
+FILE = re.compile(r"^AQA-(?P<code>\d{4})-?(?P<comp>[0-9A-Z]*)-(?P<kind>W-MS|WRE|SQP|SMS|STR|SSF|STB|SINS|SIN|INS|SOUND|SF|TR|QP|MS)(?:-UNTRACKED)?"
                   r"(?:-(?P<mon>JUN|NOV)(?P<yy>\d\d))?(?:-[A-Z0-9]+)*\.(?:PDF|MP3)$", re.I)
 
 QUALS = {
@@ -48,9 +50,13 @@ QUALS = {
                  note="Official AQA sample assessment materials for both tiers. Listening needs the official recording, "
                       "linked on each Listening paper. Speaking is for partner or teacher practice."),
 }
-PAPER_NAMES = {"8692": {"L": "Paper 1 Listening", "S": "Paper 2 Speaking", "R": "Paper 3 Reading", "W": "Paper 4 Writing"}}
+# More AQA GCSE and A-level codes (subject expansion, December 2026) live in a JSON config.
+QUALS.update(json.loads((Path(__file__).with_name("written_catalogue_quals.json")).read_text()))
+LANG = {"L": "Paper 1 Listening", "S": "Paper 2 Speaking", "R": "Paper 3 Reading", "W": "Paper 4 Writing"}
+PAPER_NAMES = {c: LANG for c, q in QUALS.items() if q.get("group") == "languages" and q.get("level", "GCSE") == "GCSE"}
 # Transcripts are shown on the paper page beside the mark scheme (kind "transcript" is review-only).
-AUDIO_LABEL = {"listening_audio": "Listening audio (MP3)", "listening_transcript": "Listening transcript (PDF)"}
+AUDIO_LABEL = {"insert": "Insert (PDF)", "listening_audio": "Listening audio (MP3)",
+               "listening_transcript": "Listening transcript (PDF)"}
 
 
 def read(path):
@@ -80,7 +86,13 @@ def flight_records(html):
 
 def cover(url):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
-        tmp.write(urllib.request.urlopen(url, timeout=60).read())
+        for attempt in range(4):
+            try:
+                tmp.write(urllib.request.urlopen(url, timeout=90).read())
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
         tmp.flush()
         text = subprocess.run(["pdftotext", "-l", "2", tmp.name, "-"], capture_output=True, text=True).stdout
     text = re.sub(r"\s+", " ", text)
@@ -91,11 +103,14 @@ def cover(url):
     return minutes, int(marks.group(1)) if marks else None
 
 
-def refresh():
-    index = {"asOf": None, "qualifications": {}}
+def refresh(codes=()):
     from datetime import date
+    index = read(INDEX) if INDEX.exists() else {"qualifications": {}}
     index["asOf"] = date.today().isoformat()
+    known = {r["url"]: r for q in index["qualifications"].values() for r in q["resources"] if "minutes" in r}
     for code, qual in QUALS.items():
+        if codes and code not in codes:
+            continue
         page = f"{AQA}/{qual['page']}/assessment-resources"
         html = urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
         rows = {}
@@ -105,23 +120,30 @@ def refresh():
             if not m or m["code"] != code or "MQP" in name.upper() or "modified" in (obj.get("title") or "").lower():
                 continue
             comp = (m["comp"] or qual.get("default_comp", "")).upper()
+            comp = qual.get("comp_alias", {}).get(comp, comp)
             if code == "8261" and comp != "W":
                 continue  # NEA components: practical, no written paper
+            if comp in qual.get("skip_comps", []) or (m["mon"] is None and m["kind"].upper() == "WRE") \
+                    or (m["mon"] and m["kind"].upper() in SAMPLE_KINDS):
+                continue  # NEA components; undated reports or dated samples are mislabelled uploads
             series = f"20{m['yy']}-{'06' if m['mon'].upper() == 'JUN' else '11'}" if m["mon"] else "sample"
             rows[name] = {"series": series, "component": comp, "kind": KINDS[m["kind"].upper()], "title": obj.get("title"),
                           "filename": name, "published": obj.get("publicationDate"), "url": asset["url"],
                           "sha1": asset.get("sha1hash"), "bytes": asset.get("size")}
         for row in rows.values():
             if row["kind"] == "question_paper":
-                row["minutes"], row["marks"] = cover(row["url"])
+                old = known.get(row["url"])
+                row["minutes"], row["marks"] = (old["minutes"], old["marks"]) if old else cover(row["url"])
         index["qualifications"][code] = {"sourceUrl": page, "resources": sorted(rows.values(), key=lambda r: r["filename"])}
         print(code, len(rows), "resources")
     INDEX.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n")
 
 
 def comp_name(code, comp, title):
-    if code in PAPER_NAMES:
+    if code in PAPER_NAMES and comp[:1] in PAPER_NAMES[code]:
         return f"{PAPER_NAMES[code][comp[0]]} ({'Higher' if comp.endswith('H') else 'Foundation'})"
+    if QUALS[code].get("paper_names", {}).get(comp):
+        return QUALS[code]["paper_names"][comp]
     name = re.sub(r"^.*?:\s*", "", title or "")
     name = re.sub(r"\s+-\s+(Sample|June|November).*$", "", name, flags=re.I).strip()
     return name[0].upper() + name[1:]
@@ -150,7 +172,7 @@ def papers(code, qual, resources):
         when = "Official specimen" if year is None else f"{label} {year}"
         tier = ("Higher" if comp.endswith("H") else "Foundation") if qual.get("tiered") else None
         record = {
-            "subject_id": qual["sid"], "subject": qual["subject"], "board": "AQA", "level": "GCSE", "spec_code": code,
+            "subject_id": qual["sid"], "subject": qual["subject"], "board": "AQA", "level": qual.get("level", "GCSE"), "spec_code": code,
             "paper_id": pid, "paper_type": "real_past_paper", "is_sample": False, "is_official_sample": year is None,
             "is_as": False, "qualification_code": code, "paper_code": comp, "official_paper_code": f"{code}/{comp}",
             "tier": tier, "title": f"{when} · {comp_name(code, comp, qp['title'])}",
@@ -166,6 +188,10 @@ def papers(code, qual, resources):
         if extras:
             record["assessment_resources"] = extras
         out.append(record)
+    for record in out:  # a few sample covers word the maximum mark differently: use the live papers' value
+        if record["total_marks"] is None:
+            same = {r["total_marks"] for r in out if r["paper_code"] == record["paper_code"] and r["total_marks"]}
+            record["total_marks"] = same.pop() if len(same) == 1 else None
     return out
 
 
@@ -175,7 +201,8 @@ def spec_tree(code, qual, rows):
     for r in rows:
         comps.setdefault(r["paper_code"], r["title"].split(" · ", 1)[1])
     points = [{"id": f"{stem}_COMPONENT_{c}", "code": c, "title": t} for c, t in sorted(comps.items())]
-    return {"subject_id": qual["sid"], "title": f"AQA GCSE {qual['subject']} ({code})",
+    level = "A-level" if qual.get("level") == "A-Level" else "GCSE"
+    return {"subject_id": qual["sid"], "title": f"AQA {level} {qual['subject']} ({code})",
             "source_url": f"{AQA}/{qual['page']}/specification",
             "sections": [{"id": f"{stem}_WRITTEN", "code": "", "title": "Written assessment",
                           "topics": [{"id": f"{stem}_COMPONENTS", "code": "", "title": "Paper components", "points": points}]}]}
@@ -183,10 +210,10 @@ def spec_tree(code, qual, rows):
 
 def subject(code, qual, spec):
     record = {
-        "subject_id": qual["sid"], "level": "GCSE", "subject": qual["subject"], "board": "AQA", "spec_code": code,
+        "subject_id": qual["sid"], "level": qual.get("level", "GCSE"), "subject": qual["subject"], "board": "AQA", "spec_code": code,
         "spec_notes": qual["notes"], "subject_category": qual["category"], "category_group": qual["group"],
         "sp_prefix": f"AQA_{code}_COMPONENT", "id_stem": f"AQA_{code}",
-        "official_url": f"{AQA}/{qual['page']}/assessment-resources", "practice_modes": [], "grade_scheme": "gcse",
+        "official_url": f"{AQA}/{qual['page']}/assessment-resources", "practice_modes": [], "grade_scheme": "alevel" if qual.get("level") == "A-Level" else "gcse",
         "has_written_exam": True, "extra_hard": False, "has_catalogue": True, "catalogue_note": qual["note"],
     }
     if qual.get("tiered"):
@@ -195,7 +222,8 @@ def subject(code, qual, spec):
 
 
 def speaking_refs(resources):
-    labels = {"speaking_materials": "Speaking teacher booklet (sample)", "mark_scheme": "Speaking mark scheme (sample)"}
+    labels = {"speaking_materials": "Speaking teacher booklet (sample)",
+              "mark_scheme": "Speaking mark scheme (sample)"}
     return [{"kind": "official_resource", "label": labels[r["kind"]], "url": r["url"]}
             for r in resources if r["component"].startswith("S") and r["kind"] in labels]
 
@@ -214,7 +242,7 @@ def main(codes):
         spec = spec_tree(code, qual, rows)
         (DATA / "specs" / f"{sid}.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
         record = subject(code, qual, spec)
-        refs = speaking_refs(index[code]["resources"]) if code == "8692" else []
+        refs = speaking_refs(index[code]["resources"]) if code in PAPER_NAMES else []
         if refs:
             record["assessment_references"] = refs
         if sid in at:
@@ -229,6 +257,6 @@ def main(codes):
 
 if __name__ == "__main__":
     if "--refresh" in sys.argv:
-        refresh()
+        refresh([c for c in sys.argv[1:] if c != "--refresh"])
     else:
         main(sys.argv[1:])
