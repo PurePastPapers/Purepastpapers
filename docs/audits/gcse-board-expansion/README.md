@@ -120,3 +120,38 @@ Independent source rechecks matched all 31 distinct OCR PDFs to the inventory
 hashes. Chromium opened the board from the GCSE subject chooser, verified the
 official links on all 12 paper pages, including the correction, and confirmed
 both scored Practice routes show the pending question-bank state.
+
+### Humanities official paper catalogue candidate
+
+The student-side candidate prepares 237 official paper and scheme pairs through
+2025. Edexcel Geography A (1GA0) and B (1GB0) have separate catalogues with 23 and
+24 pairs. Edexcel History (1HI0) has 119 option or booklet links. Paper 2 booklets
+that carry a combined time label retain that label and explain that the entry
+requires both booklets. The Eduqas C120QS full-course catalogue covers 71
+booklets across Routes A and B, with one listing for the shared Judaism booklet.
+It links the applicable route or series examiner report where available.
+
+[Exact coverage and excluded components](humanities-resource-coverage.json).
+Pearson's June 2026 entries flagged as restricted stay excluded, as do
+Geography A June 2022 Paper 2, the unmatched November 2021 History rows and
+Eduqas Autumn 2021 C120U70-1. There are zero scored units. The assessment
+catalogue uses official URLs and does not contain publisher PDFs, extracts or
+question images.
+
+The student registrations depend on the established school course map. The static
+website deployment does not run database migrations. Keep the candidate unmerged
+until the course-map owner confirms the corresponding mappings through the
+normal release process. The current OCR History registration and existing
+student records are preserved.
+
+On the isolated integration checkout, the native validator reported zero errors
+and the 197 existing warnings. Chromium opened all 237 paper pages via the
+student catalogue and direct paper routes, checked their publisher links, and
+confirmed the two pending Practice routes and catalogue layouts at 320, 390,
+768 and 1440 pixels. It also replayed OCR History, GCSE Maths, and A-level Maths
+and Biology. Reproduce with a local server.
+
+```bash
+PORT=5484 npm start
+PPP_LOCAL_URL=http://127.0.0.1:5484/ node tools/boards/qa/gcse-resource-catalogue.cjs 1GA0 1GB0 1HI0 C120QS
+```
