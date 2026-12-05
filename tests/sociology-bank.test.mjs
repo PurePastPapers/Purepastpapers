@@ -20,7 +20,7 @@ const byId = new Map(units.map(q => [q.question_id, q]));
 test('Sociology leaves are the Version 1.2 specification bullets in printed order', () => {
   assert.equal(spec.official_source.sha256, '914de53681e7f64301b44b72e952ddd12f50c25b23e96ac40035c87deff5c62a');
   assert.equal(spec.official_source.version, 'Version 1.2');
-  assert.equal(leaves.size, 30);
+  assert.equal(leaves.size, 61);
   assert.deepEqual([...leaves.keys()], spec.point_order);
   for (const [id, p] of leaves) {
     const [, section, bullet] = /^AQA_SOC_([\d.]+)_b(\d+)$/.exec(id);
@@ -29,7 +29,7 @@ test('Sociology leaves are the Version 1.2 specification bullets in printed orde
   }
   // Theory and Methods is printed twice (4.1.3, 4.3.2); it is one set of leaves.
   assert(!spec.point_order.some(id => id.startsWith('AQA_SOC_4.3.2')));
-  assert.deepEqual(topics.filter(t => t.kind === 'option').map(t => t.code), ['4.2.2', '4.2.5']);
+  assert.deepEqual(topics.filter(t => t.kind === 'option').map(t => t.code), ['4.2.1', '4.2.2', '4.2.3', '4.2.4', '4.2.5', '4.2.6', '4.2.7', '4.2.8']);
   assert.equal(asShared.size, 15);
   for (const target of Object.values(LEGACY_SPEC_IDS).flat()) if (String(target).startsWith('AQA_SOC_')) assert(leaves.has(target), target);
 });
