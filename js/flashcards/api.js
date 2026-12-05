@@ -514,6 +514,7 @@ const subjectLabels = {
   OCR_GCSE_SPORT_J828: 'Sport Science',
   AQA_GCSE_BUS_8132: 'Business',
   AQA_GCSE_GEOG_8035: 'Geography',
+  EDUQAS_ALEVEL_DRAMA_A690QS: 'Drama',
   AQA_GCSE_RS_8062: 'Religious Studies',
   EDX_GCSE_BUS_1BS0: 'Business',
   AQA_GCSE_PSYCH_8182: 'Psychology',
