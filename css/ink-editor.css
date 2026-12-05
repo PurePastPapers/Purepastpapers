@@ -270,6 +270,7 @@
 
 /* Paper answers: PDF or photos of an answer written on paper (js/ui/paper-answer.js). */
 .paper-attach__buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ink-answer [data-paper-attach] { white-space: normal; }
 .paper-attach__hint { margin: 0; color: var(--ink-2); }
 .paper-answer { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: .8rem .9rem; display: grid; gap: .6rem; box-shadow: var(--card-shadow); min-width: 0; }
 .paper-answer__head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
