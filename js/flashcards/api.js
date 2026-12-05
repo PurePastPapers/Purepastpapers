@@ -525,6 +525,7 @@ const subjectLabels = {
   EDX_ALEVEL_DRAMA_9DR0: 'Drama',
   AQA_ALEVEL_DRAMA_7262: 'Drama',
   EDX_ALEVEL_SPAN_9SP0: 'Spanish',
+  AQA_ALEVEL_SPAN_7692: 'Spanish',
   AQA_GCSE_RS_8062: 'Religious Studies',
   EDX_GCSE_BUS_1BS0: 'Business',
   AQA_GCSE_PSYCH_8182: 'Psychology',
