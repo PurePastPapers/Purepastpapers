@@ -500,6 +500,8 @@ const subjectLabels = {
   EDX_ALEVEL_PHYS_9PH0: 'Physics',
   EDX_ALEVEL_MATH_9MA0: 'Mathematics',
   EDX_GCSE_MATH_1MA1: 'Mathematics',
+  AQA_ALEVEL_ENGLIT_7712: 'English Literature A',
+  AQA_ALEVEL_ENGLIT_7717: 'English Literature B',
   AQA_ALEVEL_PSYCH_7182: 'Psychology',
   AQA_ALEVEL_SOC_7192: 'Sociology',
   EDX_ALEVEL_HIST_9HI0: 'History',
