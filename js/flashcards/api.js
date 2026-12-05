@@ -513,6 +513,7 @@ const subjectLabels = {
   OCR_GCSE_SPORT_J829: 'Sport Studies',
   OCR_GCSE_SPORT_J828: 'Sport Science',
   AQA_GCSE_BUS_8132: 'Business',
+  AQA_GCSE_GEOG_8035: 'Geography',
   AQA_GCSE_RS_8062: 'Religious Studies',
   EDX_GCSE_BUS_1BS0: 'Business',
   AQA_GCSE_PSYCH_8182: 'Psychology',
@@ -534,6 +535,7 @@ const setVariants = {
   _CONTENT: ['Key content', 'Definitions, concepts, institutions and thinkers\' ideas from the specification.'],
   _EXAMPLES: ['Exam examples', 'Acts, cases, events and figures you can use as evidence. Updated every week.'],
   _TERMS: ['Key terminology', 'One drama term per card: character, voice, movement, rehearsal, staging, design and structure.'],
+  _CASES: ['Case studies', 'Facts from widely taught case studies. Check they match the ones your class uses.'],
   _AIC: ['An Inspector Calls characters', 'Each character from a performer\'s, director\'s and designer\'s point of view.'],
   _BACKGROUND: ['Background knowledge', 'Useful context, such as election winners and book titles. No card is also in Key content or Exam examples.'],
 };
