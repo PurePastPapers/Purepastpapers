@@ -1,6 +1,7 @@
 """Download cache for board PDFs: PPP_PDF_CACHE (default /tmp/ppp-pdf-cache), keyed by URL."""
 import hashlib
 import os
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -18,7 +19,8 @@ def fetch(url, retries=3):
     CACHE.mkdir(parents=True, exist_ok=True)
     for _ in range(retries):
         try:
-            data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90).read()
+            safe = urllib.parse.quote(url, safe=":/?=&%")
+            data = urllib.request.urlopen(urllib.request.Request(safe, headers={"User-Agent": "Mozilla/5.0"}), timeout=90).read()
             path.write_bytes(data)
             return data
         except OSError:

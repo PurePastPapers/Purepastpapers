@@ -13,7 +13,8 @@ export const MAX_PAGES = 6;
 const BUCKET = 'paper-answers';
 const LONG_SIDE = 1600;
 const PAGE_BYTES = 450_000;
-const PDF_VERSION = '6.5.438';
+// The compatibility build supports Chrome versions without newer typed-array methods.
+const PDF_BUILD = '6.5.438.legacy';
 
 export const practiceKey = (responseId, partId) => `practice|${responseId}|${partId}`;
 export const homeworkKey = (homeworkId, questionId) => `homework|${homeworkId}|${questionId}`;
@@ -66,8 +67,8 @@ async function imagePage(file) {
 let pdfjs;
 async function loadPdfJs() {
   if (!pdfjs) {
-    pdfjs = import(`../vendor/pdfjs/pdf-${PDF_VERSION}.min.mjs`).then((module) => {
-      module.GlobalWorkerOptions.workerSrc = new URL(`../vendor/pdfjs/pdf-${PDF_VERSION}.worker.min.mjs`, import.meta.url).href;
+    pdfjs = import(`../vendor/pdfjs/pdf-${PDF_BUILD}.min.mjs`).then((module) => {
+      module.GlobalWorkerOptions.workerSrc = new URL(`../vendor/pdfjs/pdf-${PDF_BUILD}.worker.min.mjs`, import.meta.url).href;
       return module;
     });
     pdfjs.catch(() => { pdfjs = null; });
