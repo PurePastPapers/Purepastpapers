@@ -243,3 +243,11 @@ existing warnings.
 PORT=5485 npm start
 PPP_LOCAL_URL=http://127.0.0.1:5485/ node tools/boards/qa/gcse-resource-catalogue.cjs 8132 8582 8585
 ```
+
+## Eduqas practice banks (`tools/boards/eduqas/bank.py`)
+
+`python3 tools/boards/eduqas/bank.py SUBJECT_ID SLUG [--only PAPER_ID ...]` chops an Eduqas question paper
+and mark scheme (cached via `boards_cache.py`) into image-backed practice packs (`data/packs/<slug>/`,
+`data/<slug>-assets/`). A paper is only packed when its tariffs reconcile with the cover maximum and every
+part has a mark-scheme heading; otherwise it stays `resources_only`. Results per paper are logged in
+`eduqas-banks.json`. GCSE Music C660QS stays link-only (listening paper: needs the audio).
