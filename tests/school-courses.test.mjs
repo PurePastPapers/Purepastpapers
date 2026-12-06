@@ -26,7 +26,7 @@ test('every subject has the same course in the database as on the site', () => {
 
 test('courses group boards and specs of the same qualification', () => {
   const byKey = new Map(groupCourses(subjects).map((c) => [c.course, c.options.map((s) => s.subject_id)]));
-  assert.deepEqual(byKey.get('a-level-physics').sort(), ['AQA_ALEVEL_PHYS_7408', 'EDX_ALEVEL_PHYS_9PH0', 'OCR_ALEVEL_PHYS_H556']);
+  assert.deepEqual(byKey.get('a-level-physics').sort(), ['AQA_ALEVEL_PHYS_7408', 'EDX_ALEVEL_PHYS_9PH0', 'OCR_ALEVEL_PHYS_H556', 'OCR_ALEVEL_PHYS_H557']);
   // AQA lists English Literature A and B separately; they are one course with Edexcel's.
   assert.deepEqual(byKey.get('a-level-english-literature').sort(), ['AQA_ALEVEL_ENGLIT_7712', 'AQA_ALEVEL_ENGLIT_7717', 'EDUQAS_ALEVEL_ENGLIT_A720QS', 'EDX_ALEVEL_ENGLIT_9ET0', 'OCR_ALEVEL_ENGLIT_H472']);
   // GCSE Physics and A-level Physics stay separate.
