@@ -27,7 +27,7 @@ FURNITURE = re.compile(r'^(\*?P\d{4,6}\w*\*?|\d{1,2}|Turn over\.?|Examiner|only|
                        r'\(Total for Question \d+ ?= ?\d+ marks?\)|You are advised to spend.*|QUESTION \d+ BEGINS ON.*|Section [A-Z] ?[–-].*|SECTION [A-Z]:?.*)$', re.I)
 STOP = re.compile(r'^(END OF PAPER|END OF EXAMINATION|TOTAL FOR PAPER|Additional page|Question number Additional)', re.I)
 OPTION = re.compile(r'^[A-E](\s+\S|$)')
-MS_TRIM = re.compile(r'^(Question( Answer.*)?|Number( Guidance)?|Total (for question \d+ ?= ?)?\d+ marks?|BTEC Mark Scheme.*|Owner:.*|Issue \d+|DCL\d|Page \d+ of \d+.*|\d{1,2}|© ?WJEC.*|Additional Mark|Guidance)$', re.I)
+MS_TRIM = re.compile(r'^(Question( Answer.*| Indicative.*| .*Mark)?|Pearson Education Limited.*|with its registered office.*|Number( Guidance)?|Total (for question \d+ ?= ?)?\d+ marks?|BTEC Mark Scheme.*|Owner:.*|Issue \d+|DCL\d|Page \d+ of \d+.*|\d{1,2}|© ?WJEC.*|Additional Mark|Guidance)$', re.I)
 ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x']
 MS_END = re.compile(r'^(END OF (MARK SCHEME|PAPER)|Assessment Objectives? grid|Section [A-Z]: Assessment|'
                     r'Levels-based mark scheme|Unit \d+ ?: Assessment Grid)', re.I)
@@ -253,23 +253,45 @@ def extract_paper(path, style):
 def extract_scheme(path, units):
     with pdfplumber.open(path) as pdf:
         rows = all_lines(pdf, start_page=0)
-    # candidate anchors: (row index, label) using a lenient state machine
-    cands, state, ends = [], (0, None, None), []
+    # candidate anchors (row index, label), read without sequence rules; the chain is chosen below
+    qset = {u['q'] for u in units}
+    cands, ends, last = [], [], (None, None)
     end = len(rows)
+    FULL = re.compile(r'^(\d{1,2})\.?\s?(?:\(?([a-h]|[j-u])\)?)?\s?(?:\(?(iv|v?i{1,3}|v|ix|x)\)?)?(?=\s|$)')
+    PART = re.compile(r'^\(([a-z])\)\s*(?:\(([ivx]{1,4})\))?(?=\s|$)|^\(([ivx]{1,4})\)(?=\s|$)')
     for k, r in enumerate(rows):
         text = re.sub(r'^Question\s*(Number\s*)?', '', r['text']).strip()
         if MS_END.match(text):
             ends.append(k)
             continue
-        lab = parse_label(text, state, r['x0'], r['W'], strict=False, last_q=max(u['q'] for u in units))
-        if lab is None and state[0]:
-            # schemes repeat the question number on each row ("1 (b)(i)")
-            m = re.match(r'^(\d{1,2})\s*\(([a-z])\)\s*(?:\(([ivx]+)\))?(?=\s|$)', text)
-            if m and int(m.group(1)) == state[0]:
-                lab = (state[0], m.group(2), m.group(3))
+        lab = None
+        m = FULL.match(text)
+        if m and r['x0'] < 0.18 * r['W'] and int(m.group(1)) in qset and not re.match(r'^\d{1,2}\.?\s+marks?\b', text):
+            q, part, sub = int(m.group(1)), m.group(2), m.group(3)
+            if part == 'i' and not sub and last[1] != 'h':
+                part, sub = last[1] if last[0] == q else None, 'i'
+            lab = (q, part, sub)
+        elif last[0] and r['x0'] < 0.3 * r['W']:
+            m = PART.match(text)
+            if m:
+                part, sub, alone = m.groups()
+                if alone and not (alone == 'i' and last[1] == 'h'):
+                    lab = (last[0], last[1], alone)
+                else:
+                    lab = (last[0], part or alone, sub)
         if lab:
-            state = lab
+            last = (lab[0], lab[1])
             cands.append((k, label_str(*lab)))
+            both = re.match(r'^\d{1,2} ?\(?[a-h]\)?(?:\(?[ivx]+\)?)? ?(?:&|and|/|,) ?(?:\d{1,2})? ?\(?([a-h])\)?(?:\(?([ivx]+)\)?)?(?=\s|$)', text)
+            if both and lab[1]:
+                cands.append((k, label_str(lab[0], both.group(1), both.group(2))))
+    rowsets = {}
+    for k, lab in cands:
+        rowsets.setdefault(k, set()).add(lab)
+
+    def shared(k):
+        return len(rowsets.get(k, ())) > 1
+
     occ = {}
     for k, lab in cands:
         occ.setdefault(lab, []).append(k)
@@ -290,7 +312,7 @@ def extract_scheme(path, units):
             if i == 0:
                 best[i][k] = (0, None)
                 continue
-            prev = [(sc + min(k - pk, 25), pk) for pk, (sc, _) in best[i - 1].items() if pk < k]
+            prev = [(sc + min(k - pk, 25), pk) for pk, (sc, _) in best[i - 1].items() if pk < k or (pk == k and shared(k))]
             if prev:
                 best[i][k] = max(prev)
     found = {}

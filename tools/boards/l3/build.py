@@ -332,6 +332,14 @@ def main():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(cat, separators=(',', ':')) + '\n')
             index['packs'].append({'file': f'{slug}/{pid}.json', 'subject_id': sid})
+        # papers Pearson keeps behind sign-in are not listed; fill unprinted cover values from the same unit
+        catalogue = [p for p in catalogue if rows[p['paper_id']] != 'question paper not public']
+        for p in catalogue:
+            for key in ('total_marks', 'duration_minutes'):
+                if not p.get(key):
+                    same = sorted(q[key] for q in catalogue if q['paper_code'] == p['paper_code'] and q.get(key))
+                    p[key] = same[len(same) // 2] if same else None
+        catalogue = [p for p in catalogue if p['total_marks'] and p['duration_minutes']]
         catalogue.sort(key=lambda p: (p['paper_code'], -p['year'], p['series']))
         for p in catalogue:
             p['question_ids'] = []
