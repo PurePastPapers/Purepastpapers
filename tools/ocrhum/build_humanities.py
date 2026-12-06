@@ -80,9 +80,9 @@ def split_label(words, q, parts):
     x = words[0][0]
     out_q, out_parts, used = None, None, 0
     first = tokens[0]
-    if x < 80 and (m := COMPACT.fullmatch(first)):
+    if x < 64 and (m := COMPACT.fullmatch(first)):
         out_q, out_parts, used = int(m[1]), re.findall(r"\(([a-z]{1,4})\)", m[2]), 1
-    elif x < 80 and (m := QNUM.fullmatch(first)) and (len(tokens) == 1 or not tokens[1][:1].isdigit()):
+    elif x < 64 and (m := QNUM.fullmatch(first)) and (len(tokens) == 1 or not tokens[1][:1].isdigit()):
         out_q, out_parts, used = int(m[1]), [], 1
     if out_q is not None and out_q != q + 1 and not (
             out_q == q and (out_parts or (len(tokens) > used and PART.fullmatch(tokens[used])))):
@@ -113,11 +113,18 @@ def split_label(words, q, parts):
     return out_q, level
 
 
+def trailing_belongs(current, rows_after):
+    text = " ".join(r[3] for r in rows_after)
+    prompt = " ".join(r[3] for r in current["rows"])
+    return len(text) >= 220 and re.search(r"\b(?:passages?|interpretations?|sources?|extracts?|texts?|poems?)\b", prompt, re.I) and re.search(r"\b(?:passages?|interpretations?|sources?|extracts?|texts?|poems?)\b", text[:200], re.I)
+
+
 def layout(path, source):
     """Return the ordered event list for a question paper."""
     docs = source["documents"]["question_paper"]
     cover, end = docs["cover_page"], docs.get("last_page", 10_000)
     events, q, parts, pending, section = [], 0, [], [], None
+    trailing = {}
     current = None
     with fitz.open(path) as doc:
         for page in doc:
@@ -134,6 +141,12 @@ def layout(path, source):
                 line = (page.number, min(w[1] for w in words), max(w[3] for w in words), text, words)
                 if (m := SECTION.match(text)) and words[0][0] < 300 and "next page" not in text:
                     section = m[1]
+                    if current and current["since"] and trailing_belongs(current, current["since"]):
+                        trailing[current["q"]] = current["since"]
+                    if not any(e[0] == "unit" for e in events):
+                        # Numbered lists before the first tariff (e.g. phonetic charts) are not questions.
+                        events = [e for e in events if e[0] != "question"]
+                        q, parts = 0, []
                     events.append(("section", section, line))
                     pending = [line]
                     current = None
@@ -146,6 +159,9 @@ def layout(path, source):
                     new_q, new_parts = found
                     if new_q != q:
                         leftover = current["since"] if current else []
+                        if leftover and trailing_belongs(current, leftover):
+                            trailing[current["q"]] = leftover
+                            leftover = []
                         events.append(("question", new_q, line, pending + leftover))
                         pending = []
                         current = {"q": new_q, "rows": [], "since": [], "stem": None, "tariffs": 0, "marked": -1}
@@ -188,8 +204,10 @@ def layout(path, source):
             stem_text = " ".join(r[3] for r in stem)
             unit["stem_regions"] = regions_of(doc, stem) if len(stem_text) > 30 else []
             unit["stem_text"] = stem_text
+        rubrics = {}
         for e in events:
             if e[0] == "question":
+                rubrics[e[1]] = " ".join(r[3] for r in e[3])
                 pre = [r for r in e[3] if not SECTION.match(r[3])]
                 text = " ".join(r[3] for r in pre)
                 e[3][:] = [] if len(text) < 220 else pre
@@ -197,7 +215,13 @@ def layout(path, source):
         for e in events:
             if e[0] == "question" and e[3]:
                 contexts[e[1]] = {"regions": regions_of(doc, e[3]), "text": " ".join(r[3] for r in e[3])}
-    return events, units, contexts
+        for q, rows_after in trailing.items():
+            # Passages printed after a question's tariff belong to that question.
+            if q in contexts:
+                continue
+            contexts[q] = {"regions": regions_of(doc, rows_after), "text": " ".join(r[3] for r in rows_after),
+                           "after": True}
+    return events, units, contexts, rubrics
 
 
 def structure(events, units):
@@ -267,7 +291,7 @@ def question_options(units, part_alt):
     return combos
 
 
-def sitting(paper_total, order, questions, sections, q_alt, part_alt, context_starts=()):
+def sitting(paper_total, order, questions, sections, q_alt, part_alt, context_starts=(), rubrics=None):
     """Return choice groups and choose counts reproducing the printed paper total."""
     qopts = {q: question_options(questions[q], part_alt) for q in order}
     for q, opts in qopts.items():
@@ -309,7 +333,7 @@ def sitting(paper_total, order, questions, sections, q_alt, part_alt, context_st
     def partitions(its):
         yield [[i] for i in its]
         cuts = [n for n, i in enumerate(its) if n and not i[1] and i[0][0] in context_starts]
-        if cuts:
+        if cuts and len(cuts) < len(its) - 1:
             bounds = [0, *cuts, len(its)]
             yield [its[bounds[n]:bounds[n + 1]] for n in range(len(bounds) - 1)]
 
@@ -329,9 +353,27 @@ def sitting(paper_total, order, questions, sections, q_alt, part_alt, context_st
         return t
 
     solutions = [c for c in product(*choices) if total_for(c) == paper_total]
+    secs = list(items)
+    sec_sums = {sec: sum(marks_of(i) for i in items[sec]) for sec in secs}
+    if not solutions and len(secs) > 1 and len(set(sec_sums.values())) == 1 \
+            and paper_total % sec_sums[secs[0]] == 0 and paper_total < sum(sec_sums.values()):
+        # Whole sections are alternatives (e.g. comprehension OR prose composition).
+        k = paper_total // sec_sums[secs[0]]
+        return [[o for sec in secs for o in block_options(items[sec])]], [k]
     if not solutions:
         raise ValueError(f"No sitting reproduces the printed {paper_total} marks")
-    rank = lambda c: sum(1 for x in c if x[2] is not None)
+    words = {"one": 1, "two": 2, "three": 3, "four": 4, "1": 1, "2": 2, "3": 3, "4": 4}
+    expected = {}
+    for sec, its in items.items():
+        text = (rubrics or {}).get(its[0][0][0], "")
+        if m := re.search(r"\bAnswer\s+(?:any\s+|ONE\s+question\s+from\s+)?(one|two|three|four|[1-4])\b", text, re.I):
+            expected[sec] = words[m[1].lower()]
+
+    def rank(c):
+        miss = sum(1 for sec, blocks, k in c if sec in expected
+                   and (k if k is not None else len(items[sec])) != expected[sec])
+        return (miss, sum(1 for x in c if x[2] is not None),
+                -sum(len(b) for x in c if x[1] for b in x[1] if len(b) > 1))
     solutions.sort(key=rank)
     if len(solutions) > 1 and rank(solutions[0]) == rank(solutions[1]):
         raise ValueError("Ambiguous choice structure")
@@ -383,6 +425,17 @@ def scheme_labels(words):
     return label_of(q, level), joined
 
 
+def words_of(text):
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower())}
+
+
+def similarity(unit, lines, index):
+    following = " ".join(" ".join(w[4] for w in l[3]) for l in lines[index:index + 3])
+    prompt = words_of(re.sub(r"\[\d+\]", "", unit["text"])[:400])
+    found = words_of(following)
+    return len(prompt & found) / max(1, min(len(prompt), 12))
+
+
 def locate_schemes(path, source, units):
     docs = source["documents"]["mark_scheme"]
     cover = docs["cover_page"]
@@ -400,25 +453,52 @@ def locate_schemes(path, source, units):
                 break
             for r in page_rows:
                 lines.append((page.number, min(w[1] for w in r), max(w[3] for w in r), r))
+        table_pages = {l[0] for l in lines if re.search(r"^Question\b.*\b(?:Answer|Marks|Guidance|Indicative)",
+                                                         " ".join(w[4] for w in l[3]), re.I)}
         candidates = defaultdict(list)
         for i, (p, top, bottom, r) in enumerate(lines):
             found = scheme_labels(r)
             if found and (found[0] in wanted or found[0] in qlevel):
+                bare = [w[4] for w in r[1:3]]
+                if found[0] in qlevel and bare and re.fullmatch(r"[a-h]|[ivx]{1,4}", bare[0]):
+                    # Bare part letters ("7 a Dative") when the paper prints 7(a).
+                    alt = f"{found[0]}({bare[0]})"
+                    if len(bare) > 1 and re.fullmatch(r"[ivx]{1,4}", bare[1]) and f"{alt}({bare[1]})" in wanted:
+                        alt = f"{alt}({bare[1]})"
+                    if alt in wanted:
+                        candidates[alt].append(i)
                 candidates[found[0]].append(i)
-        starts, last = [], -1
+        tabled = lambda i: lines[i][0] in table_pages
+        states = []
         for u in units:
-            options = [i for i in candidates[u["label"]] if i > last]
-            if not options and "(" in u["label"]:
+            opts = [(i, False, similarity(u, lines, i) + (.4 if tabled(i) else 0)) for i in candidates[u["label"]]]
+            if not opts and "(" in u["label"]:
                 # Some schemes print the parent label once for all parts.
-                parent = str(u["q"])
-                options = [i for i in candidates[parent] if i >= max(last, 0)]
-                if options and starts and starts[-1][1] == options[0]:
-                    starts.append((u["label"], options[0], True))
-                    continue
-            if not options:
+                opts = [(i, True, .2 + (.4 if tabled(i) else 0)) for i in candidates[str(u["q"])]]
+            if not opts:
                 raise ValueError(f"No scheme locator for {u['label']}")
-            starts.append((u["label"], options[0], False))
-            last = options[0]
+            states.append(opts)
+        best = [{} for _ in units]  # option position -> (score, previous position)
+        for n, opts in enumerate(states):
+            for k, (i, shared, score) in enumerate(opts):
+                if n == 0:
+                    best[n][k] = (score, None)
+                    continue
+                prev = [(best[n - 1][j][0] - (2 if lines[i][0] - lines[pi][0] > 5 else 0), j)
+                        for j, (pi, ps, _) in enumerate(states[n - 1])
+                        if j in best[n - 1] and (pi < i or (shared and pi == i))]
+                if prev:
+                    top = max(prev, key=lambda x: (x[0], -x[1]))
+                    best[n][k] = (top[0] + score, top[1])
+        if not best[-1]:
+            raise ValueError("No ordered scheme locators")
+        k = max(best[-1], key=lambda j: (best[-1][j][0], -j))
+        chosen = []
+        for n in range(len(units) - 1, -1, -1):
+            chosen.append(k)
+            k = best[n][k][1]
+        chosen.reverse()
+        starts = [(u["label"], states[n][k][0], states[n][k][1]) for n, (u, k) in enumerate(zip(units, chosen))]
         distinct = sorted({s[1] for s in starts})
         first_start = lines[distinct[0]][0]
         # Shared level grids: pages after the subject-specific heading and before the first answer.
@@ -433,6 +513,12 @@ def locate_schemes(path, source, units):
             p0, top = lines[index][0], lines[index][1] - 4
             if stop is not None:
                 p1, bottom = lines[stop][0], lines[stop][1] - 3
+                above = [l for l in lines if l[0] == p1 and bottom - 70 < l[1] < bottom
+                         and (p1 > p0 or l[1] > top + 8) and re.search(
+                    r"^(?:Question\b.*\b(?:Answer|Marks|Guidance)|Section\s+[A-D]\b|SECTION\s+[A-D]\b|Y\d{3}$|H\d{3}/)",
+                    " ".join(w[4] for w in l[3]))]
+                if above:
+                    bottom = min(l[1] for l in above) - 3
             else:
                 p1 = min(p0 + 3, (end - 1) if end else len(doc) - 1)
                 tail = [l for l in lines if l[0] == p1]
@@ -483,7 +569,7 @@ def make_paper(source, paper, cfg, cache, output):
         if kind in ("question_paper", "mark_scheme", "insert") and sha256(path) != docs[kind]["sha256"]:
             raise ValueError(f"{pid}: {kind} differs from the source ledger")
     qp, ms = paths["question_paper"], paths["mark_scheme"]
-    events, units, contexts = layout(qp, source)
+    events, units, contexts, rubrics = layout(qp, source)
     if not units:
         raise ValueError("No printed tariffs found")
     labels = [u["label"] for u in units]
@@ -494,7 +580,8 @@ def make_paper(source, paper, cfg, cache, output):
         if not re.fullmatch(r"[A-Z0-9_]+", u["qid"]):
             raise ValueError(f"Unsupported label {u['label']}")
     order, questions, sections, q_alt, part_alt = structure(events, units)
-    groups, choose = sitting(paper["total_marks"], order, questions, sections, q_alt, part_alt, set(contexts))
+    groups, choose = sitting(paper["total_marks"], order, questions, sections, q_alt, part_alt,
+                             set(contexts) | {q for q, t in rubrics.items() if re.search(r"\bPart\s+[1-4]\b|\bOption\s+[1-9A-D]\b", t)}, rubrics)
     scheme = locate_schemes(ms, source, units)
     assets, records = {}, []
     prefix = f'assets/{cfg["slug"]}/{pid}/'
@@ -547,8 +634,8 @@ def make_paper(source, paper, cfg, cache, output):
                 "extended_response": u["extended"] or marks >= 10, "scheme_scope": "part",
                 "scheme_question_number": q, "context": {"figures": figures} if figures else {},
                 "content": {
-                    "question_image_url": image(f"Q{slug}", qpdf, u["regions"]),
-                    "mark_scheme_image_url": image(f"Q{slug}_scheme", mpdf, scheme_regions),
+                    "question_image_url": image(slug, qpdf, u["regions"]),
+                    "mark_scheme_image_url": image(f"{slug}_scheme", mpdf, scheme_regions),
                 },
                 "provenance": {
                     "review_status": "model_reviewed", "reviewer_type": "model",

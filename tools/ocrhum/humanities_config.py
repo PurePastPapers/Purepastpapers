@@ -21,8 +21,8 @@ QUALS = {
     "H460": ("Economics", "OCR_ALEVEL_ECON_H460", "ocreconomics", "Humanities (Essay)", "economics-h060-h460-from-2019"),
     "H431": ("Business", "OCR_ALEVEL_BUS_H431", "ocrbusiness", "Humanities (Essay)", "business-h031-h431-from-2015"),
     "H418": ("Law", "OCR_ALEVEL_LAW_H418", "ocrlaw", "Humanities (Essay)", "law-h018-h418-from-2020"),
-    "H470": ("English Language", "OCR_ALEVEL_ENGLANG_H470", "ocrenglang", "English", "english-language-h070-h470-from-2015"),
-    "H472": ("English Literature", "OCR_ALEVEL_ENGLIT_H472", "ocrenglit", "English", "english-literature-h072-h472-from-2015"),
+    "H470": ("English Language", "OCR_ALEVEL_ENGLANG_H470", "ocrenglang", "Humanities (Essay)", "english-language-h070-h470-from-2015"),
+    "H472": ("English Literature", "OCR_ALEVEL_ENGLIT_H472", "ocrenglit", "Humanities (Essay)", "english-literature-h072-h472-from-2015"),
     "H573": ("Religious Studies", "OCR_ALEVEL_RS_H573", "ocrrs", "Humanities (Essay)", "religious-studies-h173-h573-from-2016"),
     "H505": ("History", "OCR_ALEVEL_HIST_H505", "ocrhistory", "Humanities (Essay)", "history-a-h105-h505-from-2015"),
     "H481": ("Geography", "OCR_ALEVEL_GEOG_H481", "ocrgeography", "Humanities / Mixed", "geography-h081-h481-from-2016"),
@@ -123,6 +123,7 @@ def main():
             "subject": subject, "id": sid, "slug": slug, "category": category, "path": path,
             "qualification_number": None, "first_exam": min(years) if years else 2026,
             "specification": spec, "version": version or "current",
+            **{k: config.get(code, {})[k] for k in ("category_group",) if k in config.get(code, {})},
             "component_codes": [c[0] for c in components],
             "components": [c[1:] for c in components],
         }
