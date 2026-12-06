@@ -8,6 +8,9 @@ import { MIXED_RATIO, RAG } from '../config/app.config.js';
 import { mulberry32, sum } from '../core/utils.js';
 
 const DIFFICULTY_ORDER = { easy: 0, medium: 1, hard: 2, extra_hard: 3 };
+// Fractional question estimates can add up a few machine rounding units past the budget.
+const TIME_PRECISION = 1e9;
+const stableMinutes = minutes => Math.round(minutes * TIME_PRECISION) / TIME_PRECISION;
 
 export const minutesOf = (question) => question.estimated_minutes || Math.max(1, Math.round((question.marks || 1) * 1.2));
 
@@ -81,7 +84,7 @@ export function buildTest(pool, options) {
       a.marks - b.marks ||
       a.question_id.localeCompare(b.question_id),
   );
-  const totalMinutes = sum(questions, minutesOf);
+  const totalMinutes = stableMinutes(sum(questions, minutesOf));
   const mix = {};
   for (const question of questions) mix[question.difficulty] = (mix[question.difficulty] || 0) + 1;
 
@@ -92,7 +95,7 @@ export function buildTest(pool, options) {
     total_marks: sum(questions, (question) => question.marks),
     target_minutes: minutes,
     time_limit_minutes: oversized ? Math.ceil(totalMinutes) : minutes,
-    available_minutes: availableMinutes,
+    available_minutes: stableMinutes(availableMinutes),
     candidate_count: candidates.length,
     // true when the pool simply does not hold enough matching questions to fill the time
     short: totalMinutes < minutes - tolerance,
@@ -116,7 +119,7 @@ function assemble({ candidates, minutes, tolerance, mixed, ratio, random, priori
       let pick = null;
       let pickWeight = Infinity;
       for (const question of bucket) {
-        if (used.has(question.question_id) || minutesOf(question) > remaining
+        if (used.has(question.question_id) || minutesOf(question) > remaining + 1 / TIME_PRECISION
           || (question.part_ids || [question.question_id]).some((id) => usedParts.has(id))) continue;
         const weight = priority(question) + random() + 0.75 * (perTopic.get(topicOf(question)) || 0);
         if (weight < pickWeight) {

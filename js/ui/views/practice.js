@@ -20,6 +20,7 @@ import { resolvePracticeMode, testEntries, testPool } from '../../engine/practic
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
+import { furtherMathsOptionBooklet } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -1535,6 +1536,7 @@ export async function mount(element, context) {
       ${doodle('paperclip', 'testpreview__clip')}
       <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
+        ${furtherMathsOptionBooklet(test.question_ids.map(id => bundle.papersById.get(bundle.questionsById.get(id)?.paper_id)))}
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
           <div><b>${test.total_marks}</b><span>marks</span></div>
@@ -1693,7 +1695,7 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`<div class="qsplit" data-qfit>
+        ${open ? html`${furtherMathsOptionBooklet([paper])}<div class="qsplit" data-qfit>
           ${schemeOpen
             // With the mark scheme open, the question stays above it so the two can be compared.
             ? html`<div class="qsplit__main is-scheme is-compare">
@@ -1783,7 +1785,8 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${entry.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
-        ${open ? html`${linkedNote(entry)}
+        ${open ? html`${furtherMathsOptionBooklet([paper])}
+          ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}
           <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {

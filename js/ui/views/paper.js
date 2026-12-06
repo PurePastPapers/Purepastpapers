@@ -14,7 +14,7 @@ import { gradeFor, isCompletePaper, latestByQuestion, paperHistory, ragFor, TARG
 import { missingSpecPoints, questionStatus } from '../../engine/filter-engine.js';
 import { expandLinkedIds } from '../../engine/linked-parts.js';
 import { levelLabel, qualificationCode } from '../../engine/paper-identity.js';
-import { DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
+import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, DISTINCT_WORKS, paperChoiceGroups, paperQuestionSelection, paperSessionQuestionIds, canSitPaper, paperPracticeEntries } from '../../engine/paper-choice.js';
 import { doodle } from '../doodles.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { icon } from '../icons.js';
@@ -118,8 +118,12 @@ export async function mount(element, context) {
   }
 
   const time = `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
+  const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+  const practiceMinutes = paperPracticeMinutes(paper);
   const extraPct = extraTimeOf(progress.preferences);
-  const timedLabel = extraPct && paper.duration_minutes ? `${fmtMinutes(withExtraTime(paper.duration_minutes, extraPct))}, with ${extraPct}% extra time` : time;
+  const timedLabel = extraPct && practiceMinutes
+    ? `${fmtMinutes(withExtraTime(practiceMinutes, extraPct))}, with ${extraPct}% extra time`
+    : optionPractice ? fmtMinutes(practiceMinutes) : time;
   const availableMarks = Number.isFinite(paper.available_marks) ? paper.available_marks : null;
   const incomplete = !isCompletePaper(paper);
   const canSit = canSitPaper(paper, {
@@ -134,7 +138,7 @@ export async function mount(element, context) {
   const settable = !paper.is_sample && paper.question_ids?.length
     && (paperChoiceGroups(paper).length || (!paper.choice_rule && paperSessionQuestionIds(paper, paper.question_ids, bundle.questionsById).length));
   const hwButton = hwRole !== 'none' && settable ? html`<button type="button" class="btn ${hwRole === 'teacher' ? 'btn--primary' : ''}" data-hw-paper>${icon('cap', { size: 16 })} Set as homework</button>` : '';
-  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, time, paper.tier ? `${paper.tier} tier` : null]
+  const facts = [levelLabel(paper, subject, bundle.papers), subject.board, paper.official_paper_code || `${qualificationCode(paper, subject)}${paper.paper_code ? `/${paper.paper_code}` : ''}`, paper.pearson_series || (paper.year ? `${paper.series} ${paper.year}` : null), `${paper.total_marks} marks`, optionPractice ? 'one Paper 3 option' : time, paper.tier ? `${paper.tier} tier` : null]
     .filter(Boolean)
     .join(' · ');
 
@@ -153,8 +157,8 @@ export async function mount(element, context) {
           : openSession
           ? html`<a class="btn btn--primary" href="${links.session(openSession.session_id)}">${icon('play', { size: 16 })} Resume paper</a>
               <button type="button" class="btn" data-discard-open>${icon('x', { size: 16 })} Discard attempt</button>`
-          : paper.resources_only ? '' : html`${hwButton}${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} Sit timed (${timedLabel})</button>
-              <button type="button" class="btn" data-start="untimed">Sit untimed</button>` : ''}
+          : paper.resources_only ? '' : html`${hwButton}${canSit ? html`<button type="button" class="btn btn--primary" data-start="timed">${icon('clock')} ${optionPractice ? 'Practise option timed' : 'Sit timed'} (${timedLabel})</button>
+              <button type="button" class="btn" data-start="untimed">${optionPractice ? 'Practise option untimed' : 'Sit untimed'}</button>` : ''}
               <button type="button" class="btn" data-log>Log a score</button>`,
       })}
       <p class="row row--tight paper-facts">
@@ -162,6 +166,7 @@ export async function mount(element, context) {
         ${sourceBadge(paper)}
         <span class="muted">${facts}</span>
       </p>
+      ${optionPractice ? html`<p class="small muted">${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
       ${paper.duration_note ? html`<p class="small muted">${paper.duration_note}</p>` : ''}
       ${paper.is_sample ? banner(paper.sample_note || 'Demo content.', { type: 'demo' }) : ''}
       <div class="split paper-layout">
@@ -313,7 +318,7 @@ export async function mount(element, context) {
       question_ids: questionIds,
       paper_id: paper.paper_id,
       paper_type: paper.paper_type,
-      time_limit_minutes: timed ? paper.duration_minutes : null,
+      time_limit_minutes: timed ? practiceMinutes : null,
       timer: timed ? 'countdown' : 'off',
       extra_time_pct: timed ? extraTimeOf(progress.preferences) : 0,
       mark_mode: 'end',
