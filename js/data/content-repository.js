@@ -13,6 +13,7 @@ import { createSpecIndex } from '../engine/spec-index.js';
 import { createCurriculumMap } from '../engine/curriculum-map.js';
 import { createTextbookIndex } from '../engine/textbook-index.js';
 import { linkGroups } from '../engine/linked-parts.js';
+import { questionPracticeMinutes } from '../engine/paper-choice.js';
 
 const DATA_ROOT = new URL('../../data/', import.meta.url);
 const LOCAL_PACK_KEY = `${APP.storageNamespace}:content-pack`;
@@ -173,6 +174,13 @@ async function loadBundle(subjectId) {
   const textbooks = await getTextbooks(subjectId);
   if (textbooks) for (const [id, question] of questionsById) {
     questionsById.set(id, textbooks.index.attach(question, textbooks.links[id]));
+  }
+
+  for (const [id, question] of questionsById) {
+    const estimatedMinutes = questionPracticeMinutes(question, papersById.get(question.paper_id));
+    if (estimatedMinutes !== question.estimated_minutes) {
+      questionsById.set(id, { ...question, estimated_minutes: estimatedMinutes });
+    }
   }
 
   // Parts that build on each other's answers are offered together as one question, and
