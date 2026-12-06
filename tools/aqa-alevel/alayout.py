@@ -37,7 +37,8 @@ INSTRUCTION = re.compile(
     r'Either\b|Or\b|EITHER\b|OR\b|Section [A-E]\b|In this section|Use (?:black|the)|There are|This (?:section|question)|'
     r'Context \d+\s*$|Essay \d+\s*$|Turn over|Spend about|It is recommended|Questions? \d|Extra space|'
     r'In Questions? \d+(?:\s*(?:and|to)\s*\d+)?,? you|CORRECT METHOD|WRONG METHODS?|If you want to|If you wish to|as shown)', re.I)
-PERSIST = re.compile(r'\b(?:Extract|Source|Item|Text|Figure|Table|Scenario|Case study|Data|Insert|Article|Passage)\b', re.I)
+PERSIST = re.compile(r'\b(?:Extracts?|Sources?|Items?|Texts?|Scenario|Case study|Insert|Article|Passage)\b', re.I)
+PART_CHOICE = re.compile(r'\bone of the following\b|\bAnswer either\b|\banswer (?:only )?one of\b', re.I)
 TOTAL_FOR = re.compile(r'^Total for this (context|essay|option|topic|question|section|text)', re.I)
 CHOOSE = re.compile(r'\bAnswer\s+(?:(EITHER)\b|(one|two|three|1|2|3)\s+(?:essay|question|context|topic|option)s?\b'
                     r'(?!\s+(?:on|about)\s+each))', re.I)
@@ -73,6 +74,7 @@ def extract_questions(path, cover=1, last=None):
             elif (sec := SECTION.match(row.text)) and len(row.text) < 60:
                 markers.append((i, 'section', sec[1].upper()))
         units, issues, stems = [], [], {}
+        lead_text, lead_parent, choice_parents = '', None, {}
         sections = OrderedDict()
         section = 'A'
         group = None
@@ -145,6 +147,7 @@ def extract_questions(path, cover=1, last=None):
             if context_rows and context_owner[0] is None:
                 context_owner[0] = parent
             live = context_rows if (context_owner[1] or context_owner[0] == parent) else []
+            stem_text = ' '.join(r.text for r in stem_rows) + ' ' + (lead_text if lead_parent == parent else '')
             context = list(live)
             if stem_rows:
                 context += stem_rows
@@ -153,8 +156,13 @@ def extract_questions(path, cover=1, last=None):
             ctx_regions = board.merge_regions(board.source_regions(doc, specs, context)) if context else []
             units.append({'label': label, 'parent': parent, 'text': text, 'marks': marks, 'section': section,
                           'group': group, 'page': raw[0].page+1, 'regions': own, 'context_regions': ctx_regions,
-                          'removed': removed, 'context_text': ' '.join(r.text for r in context)[:4000]})
+                          'removed': removed, 'part_choice': choice_parents.setdefault(parent, bool(PART_CHOICE.search(stem_text))), 'context_text': ' '.join(r.text for r in context)[:4000]})
             note_rows(pending)
+            lead_text = ' '.join(r.text for r in pending)
+            nxt_label = gcse.label_of(nxt, specs[nxt.page][0]) if nxt is not None else None
+            lead_parent = nxt_label.partition('.')[0] if nxt_label else None
+            if lead_parent == parent:
+                lead_text = ''
             if block := substantial(pending):
                 context_rows = block
                 context_owner = [None, persistent(block) or group is not None]
@@ -166,7 +174,7 @@ def _count(units, groups, choose):
     optional = {l for g in groups for o in g for l in o}
     counted = sum(m for l, m in marks.items() if l not in optional)
     for g, k in zip(groups, choose):
-        counted += sum(sorted((sum(marks[l] for l in o) for o in g), reverse=True)[:k])
+        counted += sum(sorted((sum(marks.get(l, 0) for l in o) for o in g), reverse=True)[:k])
     return counted
 
 
@@ -200,6 +208,13 @@ def choice_groups(units, sections, total=None):
         options = [o for o in options if len(o) > k]
         if options:
             plan.append((options, k))
+    parts = OrderedDict()
+    for u in units:
+        if u.get('part_choice') and '.' in u['label']:
+            parts.setdefault(u['parent'], []).append([u['label']])
+    for options in parts.values():
+        if len(options) > 1:
+            plan.append(([options], 1))
     import itertools
     best = None
     for combo in itertools.product(*[opts for opts, _ in plan]) if plan else [()]:
@@ -209,6 +224,12 @@ def choice_groups(units, sections, total=None):
             best = (groups, choose, counted)
         if total is not None and counted == total:
             return groups, choose, counted
+    marks = {u['marks'] for u in units}
+    if total and (best is None or best[2] != total) and len(marks) == 1 and len(units) > 1:
+        m = marks.pop()
+        k = total // m
+        if k * m == total and k < len(units):
+            return [[[u['label']] for u in units]], [k], total
     return best if best else ([], [], _count(units, [], []))
 
 
@@ -236,7 +257,7 @@ def left_lines(page):
     return rows
 
 
-ACC_LABEL = re.compile(r'^\s*(\d{1,2})\s{2,}(\d)\s{2,}\S')
+ACC_LABEL = re.compile(r'^\s*(\d{1,2})\s{2,}(\d)(?:\s{2,}|\s*$)')
 
 
 def label_hits(doc, cover):
@@ -245,10 +266,13 @@ def label_hits(doc, cover):
         for r in left_lines(page):
             if r['x'] > 130:
                 continue
-            if m := LEFT_LABEL.match(r['text']):
-                label = f"{int(m[1] + m[2]):02}" + (f'.{int(m[3])}' if m[3] else '')
-            elif (m := ACC_LABEL.match(r['text'])) and r['bold']:
+            bulleted = re.match(r'^[•\s]+(?=\d)', r['text'])
+            if bulleted:
+                r = {**r, 'text': r['text'][bulleted.end():], 'bold': True}
+            if m := ACC_LABEL.match(r['text']):
                 label = f'{int(m[1]):02}.{int(m[2])}'
+            elif m := LEFT_LABEL.match(r['text']):
+                label = f"{int(m[1] + m[2]):02}" + (f'.{int(m[3])}' if m[3] else '')
             elif r['bold'] and re.fullmatch(r'\s*\d{2}\s*', r['text']):
                 label = f"{int(r['text']):02}"
             else:
@@ -315,7 +339,7 @@ def answer_keys(doc):
     keys = {}
     for page in doc:
         text = page.get_text()
-        if not re.search(r'KEY LIST|Keys?\b|Answer key', text, re.I):
+        if not re.search(r'KEY LIST|Keys?\b|Answer key|Multiple[- ]choice', text, re.I):
             continue
         for number, letter in re.findall(r'(?m)^\s*(\d{1,2})\s*\n\s*([A-D])\s*$', text):
             keys.setdefault(int(number), letter)
@@ -332,7 +356,8 @@ def extract_schemes(path, units, cover=1):
                 schemes[u['label']] = {'key': keys[int(u['label'])]}
         expected = [u['label'] for u in units if u['label'] not in schemes]
         markers, missing = scheme_markers(doc, [u for u in units if u['label'] in expected], cover)
-        if missing:
+        if missing and (not markers or missing[0] == expected[0] and markers[0][2] != expected[0]
+                        or len(missing) > max(1, len(expected) // 4)):
             raise ValueError(f'scheme labels missing: {missing}')
         rules = {p.number: horizontal_rules(p) for p in doc}
         for index, (page, y, label) in enumerate(markers):
@@ -341,7 +366,7 @@ def extract_schemes(path, units, cover=1):
             for number in range(page, stop_page+1):
                 p = doc[number]
                 rows = [r for r in board.lines(p) if 45 < r.box.y0 < p.rect.height-48
-                        and not re.match(r'^(?:Copyright|MARK SCHEME)', r.text)]
+                        and not re.match(r'^(?:Copyright|MARK SCHEME|Qu(?:estion)?\s+(?:Part|Answers?|Marking guidance)\b)', r.text)]
                 start = y - 3 if number == page else 50
                 end = stop_y - 3 if number == stop_page else p.rect.height - 50
                 if number == page:
@@ -364,4 +389,15 @@ def extract_schemes(path, units, cover=1):
             if not regions:
                 raise ValueError(f'{label}: empty scheme')
             schemes[label] = regions
+        shared = {}
+        last = None
+        for label in expected:
+            if label in schemes and label not in missing:
+                last = label
+            elif label in missing:
+                if last is None:
+                    raise ValueError(f'scheme labels missing: {missing}')
+                schemes[label] = schemes[last]
+                shared[label] = last
+        schemes['__shared__'] = shared
         return schemes

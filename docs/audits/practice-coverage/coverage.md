@@ -1,19 +1,14 @@
-Papers listed: 3663; with practice questions: 2019; missing: 1644
+Papers listed: 3837; with practice questions: 2591; missing: 1246
 
 | Subject | Board | Level | Spec | Papers | In practice | Missing | Questions | Being built by |
 |---|---|---|---|---:|---:|---:|---:|---|
 | History | Edexcel | GCSE | 1HI0 | 119 | 0 | 119 | 0 | Edexcel humanities and Eduqas RS thread |
-| History | WJEC Eduqas | GCSE | C100QS | 116 | 0 | 116 | 0 | Eduqas GCSE humanities thread |
 | Mathematics | AQA | GCSE | 8300 | 101 | 6 | 95 | 217 | AQA GCSE Maths and CS thread (PR #230) |
-| Combined Science (Double Award) | AQA | GCSE | 8464 | 85 | 12 | 73 | 376 | AQA GCSE STEM thread (PR #279) |
 | Religious Studies (RE) | WJEC Eduqas | GCSE | C120QS | 71 | 0 | 71 | 0 | Edexcel humanities and Eduqas RS thread |
 | Religious Studies | WJEC Eduqas | A-Level | A120QS | 60 | 0 | 60 | 0 | Eduqas A-level essay subjects thread |
-| Combined Science (Double Award) | AQA | GCSE | 8465 | 58 | 0 | 58 | 0 | AQA GCSE STEM thread (PR #279) |
 | Religious Studies | AQA | A-Level | 7062 | 42 | 0 | 42 | 0 | AQA A-level specs threads |
 | Further Mathematics | AQA | A-Level | 7367 | 40 | 0 | 40 | 0 | AQA A-level specs threads |
-| Physics (Triple / Separate Science) | AQA | GCSE | 8463 | 33 | 2 | 31 | 97 | AQA GCSE STEM thread (PR #279) |
 | Statistics | AQA | GCSE | 8382 | 31 | 0 | 31 | 0 | Second half of AQA GCSE specs thread |
-| Chemistry (Triple / Separate Science) | AQA | GCSE | 8462 | 34 | 4 | 30 | 204 | AQA GCSE STEM thread (PR #279) |
 | English Language | WJEC Eduqas | GCSE | C700QS | 30 | 0 | 30 | 0 | GCSE English, Drama and Spanish thread |
 | Latin | WJEC Eduqas | GCSE | C990QS | 30 | 0 | 30 | 0 | Blocked: WJEC paper host unreachable |
 | Further Mathematics | OCR | A-Level | H645 | 62 | 34 | 28 | 1030 | OCR A-levels thread (PR #200) |
@@ -24,20 +19,14 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | English Literature | WJEC Eduqas | A-Level | A720QS | 27 | 0 | 27 | 0 | Eduqas A-level essay subjects thread |
 | Sociology | WJEC Eduqas | A-Level | A200QS | 27 | 0 | 27 | 0 | Eduqas A-level essay subjects thread |
 | Geography | WJEC Eduqas | A-Level | A110QS | 24 | 0 | 24 | 0 | Eduqas A-level essay subjects thread |
-| Geography B | WJEC Eduqas | GCSE | C112QS | 24 | 0 | 24 | 0 | Eduqas GCSE humanities thread |
 | Geography B | Edexcel | GCSE | 1GB0 | 24 | 0 | 24 | 0 | Edexcel humanities and Eduqas RS thread |
-| Biology (Triple / Separate Science) | AQA | GCSE | 8461 | 27 | 4 | 23 | 108 | AQA GCSE STEM thread (PR #279) |
 | Geography A | Edexcel | GCSE | 1GA0 | 23 | 0 | 23 | 0 | Edexcel humanities and Eduqas RS thread |
 | Geology | WJEC Eduqas | A-Level | A480QS | 21 | 0 | 21 | 0 | Blocked: WJEC paper host unreachable |
 | Law | WJEC Eduqas | A-Level | A150QS | 21 | 0 | 21 | 0 | Eduqas A-level essay subjects thread |
-| Geography A | WJEC Eduqas | GCSE | C111QS | 21 | 0 | 21 | 0 | Eduqas GCSE humanities thread |
 | English Literature | AQA | GCSE | 8702 | 18 | 0 | 18 | 0 | GCSE English, Drama and Spanish thread |
 | Psychology | WJEC Eduqas | A-Level | A290QS | 18 | 0 | 18 | 0 | Eduqas A-level essay subjects thread |
 | French | WJEC Eduqas | A-Level | A800QS | 17 | 0 | 17 | 0 | Blocked: WJEC paper host unreachable |
 | Computer Science | AQA | GCSE | 8525 | 20 | 4 | 16 | 156 | AQA GCSE Maths and CS thread (PR #230) |
-| Accounting | AQA | A-Level | 7127 | 14 | 0 | 14 | 0 | AQA A-level thread (PR #281) |
-| Environmental Science | AQA | A-Level | 7447 | 14 | 0 | 14 | 0 | AQA A-level thread (PR #281) |
-| French | AQA | A-Level | 7652 | 14 | 0 | 14 | 0 | AQA A-level thread (PR #281) |
 | German | AQA | A-Level | 7662 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
 | Media Studies | AQA | A-Level | 7572 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
 | Physical Education (PE) | AQA | A-Level | 7582 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
@@ -47,13 +36,13 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | Electronics | WJEC Eduqas | A-Level | A490QS | 14 | 0 | 14 | 0 | Eduqas A-level creative subjects thread |
 | German | WJEC Eduqas | A-Level | A820QS | 14 | 0 | 14 | 0 | Blocked: WJEC paper host unreachable |
 | Media Studies | WJEC Eduqas | A-Level | A680QS | 14 | 0 | 14 | 0 | Eduqas A-level creative subjects thread |
-| Business | WJEC Eduqas | GCSE | C510QS | 14 | 0 | 14 | 0 | Eduqas GCSE humanities thread |
+| Geography B | WJEC Eduqas | GCSE | C112QS | 24 | 10 | 14 | 267 | Eduqas GCSE humanities thread |
 | Media Studies | AQA | GCSE | 8572 | 13 | 0 | 13 | 0 | Second half of AQA GCSE specs thread |
 | Level 2 Further Mathematics | AQA | GCSE | 8365 | 12 | 0 | 12 | 0 | Second half of AQA GCSE specs thread |
+| Geography A | WJEC Eduqas | GCSE | C111QS | 21 | 10 | 11 | 274 | Eduqas GCSE humanities thread |
 | Geology | WJEC Eduqas | GCSE | C480QS | 11 | 0 | 11 | 0 | Blocked: WJEC paper host unreachable |
 | Biology | OCR | A-Level | H420 | 30 | 19 | 11 | 819 | OCR A-levels thread (PR #200) |
 | Physics | OCR | A-Level | H556 | 30 | 19 | 11 | 743 | OCR A-levels thread (PR #200) |
-| Design and Technology: Product Design | AQA | A-Level | 7552 | 14 | 6 | 8 | 109 |  |
 | Music | WJEC Eduqas | A-Level | A660QS | 8 | 0 | 8 | 0 | Eduqas A-level creative subjects thread |
 | Physical Education (PE) | WJEC Eduqas | A-Level | A550QS | 8 | 0 | 8 | 0 | Blocked: WJEC paper host unreachable |
 | Electronics | WJEC Eduqas | GCSE | C490QS | 14 | 6 | 8 | 190 | Blocked: WJEC paper host unreachable |
@@ -62,21 +51,29 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | Drama | AQA | GCSE | 8261 | 7 | 0 | 7 | 0 | GCSE English, Drama and Spanish thread |
 | Design and Technology | AQA | GCSE | 8552 | 7 | 0 | 7 | 0 | New AQA specs thread |
 | Design and Technology | WJEC Eduqas | GCSE | C600QS | 7 | 0 | 7 | 0 | Blocked: WJEC paper host unreachable |
-| Physical Education (PE) | WJEC Eduqas | GCSE | C550QS | 7 | 0 | 7 | 0 | Blocked: WJEC paper host unreachable |
 | Geography | Edexcel | A-Level | 9GE0 | 27 | 20 | 7 | 288 | Edexcel A-levels threads |
-| Business | AQA | A-Level | 7132 | 21 | 15 | 6 | 175 | AQA A-level thread (PR #281) |
+| Design and Technology: Product Design | AQA | A-Level | 7552 | 14 | 8 | 6 | 145 |  |
 | Music | AQA | A-Level | 7272 | 6 | 0 | 6 | 0 | AQA A-level specs threads |
 | French | AQA | GCSE | 8652 | 6 | 0 | 6 | 0 | New AQA specs thread |
 | German | AQA | GCSE | 8662 | 6 | 0 | 6 | 0 | New AQA specs thread |
 | Music | AQA | GCSE | 8271 | 6 | 0 | 6 | 0 | Second half of AQA GCSE specs thread |
 | Physical Education (PE) | AQA | GCSE | 8582 | 14 | 8 | 6 | 238 | Staged PRs #265/#227 |
 | Spanish | AQA | GCSE | 8692 | 6 | 0 | 6 | 0 | GCSE English, Drama and Spanish thread |
-| Economics | AQA | A-Level | 7136 | 21 | 18 | 3 | 366 | AQA A-level thread (PR #281) |
+| Environmental Science | AQA | A-Level | 7447 | 14 | 9 | 5 | 322 | AQA A-level thread (PR #281) |
+| Business | WJEC Eduqas | GCSE | C510QS | 14 | 9 | 5 | 212 | Eduqas GCSE humanities thread |
+| Urdu | Edexcel | GCSE | 1UR0 | 42 | 38 | 4 | 340 |  |
+| Business | AQA | A-Level | 7132 | 21 | 18 | 3 | 240 | AQA A-level thread (PR #281) |
 | Food Preparation & Nutrition | AQA | GCSE | 8585 | 7 | 4 | 3 | 143 | Staged PRs #265/#227 |
+| Accounting | AQA | A-Level | 7127 | 14 | 12 | 2 | 255 | AQA A-level thread (PR #281) |
+| French | AQA | A-Level | 7652 | 14 | 12 | 2 | 443 | AQA A-level thread (PR #281) |
 | Film Studies | WJEC Eduqas | GCSE | C670QS | 14 | 12 | 2 | 132 | Blocked: WJEC paper host unreachable |
 | Media Studies | WJEC Eduqas | GCSE | C680QS | 14 | 12 | 2 | 95 | Blocked: WJEC paper host unreachable |
 | Sociology | WJEC Eduqas | GCSE | C200QS | 14 | 12 | 2 | 276 | Eduqas GCSE humanities thread |
+| Arabic | Edexcel | GCSE | 1AA0 | 42 | 40 | 2 | 363 |  |
+| Chinese | Edexcel | GCSE | 1CN0 | 39 | 37 | 2 | 329 |  |
 | Dance | AQA | A-Level | 7237 | 6 | 5 | 1 | 71 |  |
+| Economics | AQA | A-Level | 7136 | 21 | 20 | 1 | 390 | AQA A-level thread (PR #281) |
+| Chemistry (Triple / Separate Science) | AQA | GCSE | 8462 | 34 | 33 | 1 | 1642 | AQA GCSE STEM thread (PR #279) |
 | History | AQA | GCSE | 8145 | 94 | 93 | 1 | 245 |  |
 | Biology | AQA | A-Level | 7402 | 27 | 27 | 0 | 903 |  |
 | Chemistry | AQA | A-Level | 7405 | 27 | 27 | 0 | 1316 |  |
@@ -94,9 +91,13 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | Psychology | AQA | A-Level | 7182 | 35 | 35 | 0 | 653 |  |
 | Sociology | AQA | A-Level | 7192 | 31 | 31 | 0 | 191 |  |
 | Spanish | AQA | A-Level | 7692 | 14 | 14 | 0 | 529 |  |
+| Biology (Triple / Separate Science) | AQA | GCSE | 8461 | 27 | 27 | 0 | 1273 | AQA GCSE STEM thread (PR #279) |
 | Business | AQA | GCSE | 8132 | 14 | 14 | 0 | 347 |  |
+| Combined Science (Double Award) | AQA | GCSE | 8464 | 85 | 85 | 0 | 2901 | AQA GCSE STEM thread (PR #279) |
+| Combined Science (Double Award) | AQA | GCSE | 8465 | 58 | 58 | 0 | 2740 | AQA GCSE STEM thread (PR #279) |
 | English Language | AQA | GCSE | 8700 | 21 | 21 | 0 | 85 |  |
 | Geography | AQA | GCSE | 8035 | 21 | 21 | 0 | 676 |  |
+| Physics (Triple / Separate Science) | AQA | GCSE | 8463 | 33 | 33 | 0 | 1504 | AQA GCSE STEM thread (PR #279) |
 | Psychology | AQA | GCSE | 8182 | 5 | 5 | 0 | 86 |  |
 | Religious Studies (RE) | AQA | GCSE | 8062 | 27 | 27 | 0 | 450 |  |
 | Drama and Theatre | WJEC Eduqas | A-Level | A690QS | 10 | 10 | 0 | 163 |  |
@@ -104,6 +105,8 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | Drama | WJEC Eduqas | GCSE | C690QS | 10 | 10 | 0 | 76 |  |
 | English Literature | WJEC Eduqas | GCSE | C720QS | 18 | 18 | 0 | 48 |  |
 | Food Preparation & Nutrition | WJEC Eduqas | GCSE | C560P1 | 8 | 8 | 0 | 206 |  |
+| History | WJEC Eduqas | GCSE | C100QS | 116 | 116 | 0 | 640 | Eduqas GCSE humanities thread |
+| Physical Education (PE) | WJEC Eduqas | GCSE | C550QS | 7 | 7 | 0 | 282 | Blocked: WJEC paper host unreachable |
 | Biology | Edexcel | A-Level | 9BN0 | 52 | 52 | 0 | 1951 |  |
 | Drama and Theatre | Edexcel | A-Level | 9DR0 | 9 | 9 | 0 | 288 |  |
 | English Literature | Edexcel | A-Level | 9ET0 | 45 | 45 | 0 | 142 |  |
@@ -117,6 +120,9 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | Business | Edexcel | GCSE | 1BS0 | 16 | 16 | 0 | 414 |  |
 | Chemistry (Triple / Separate Science) | Edexcel | GCSE | 1CH0 | 24 | 24 | 0 | 1253 |  |
 | Combined Science (Double Award) | Edexcel | GCSE | 1SC0 | 72 | 72 | 0 | 2221 |  |
+| French | Edexcel | GCSE | 1FR1 | 6 | 6 | 0 | 52 |  |
+| German | Edexcel | GCSE | 1GN1 | 6 | 6 | 0 | 52 |  |
+| Italian | Edexcel | GCSE | 1IN0 | 39 | 39 | 0 | 353 |  |
 | Mathematics | Edexcel | GCSE | 1MA1 | 60 | 60 | 0 | 2138 |  |
 | Physics (Triple / Separate Science) | Edexcel | GCSE | 1PH0 | 24 | 24 | 0 | 1185 |  |
 | Spanish | Edexcel | GCSE | 1SP1 | 6 | 6 | 0 | 52 |  |
@@ -138,7 +144,7 @@ Papers listed: 3663; with practice questions: 2019; missing: 1644
 | IT: Data Analytics | OCR | Level 3 | H119 | 2 | 2 | 0 | 49 |  |
 | Sport | OCR | Level 3 | Cambridge Technical | 18 | 18 | 0 | 400 |  |
 
-Not counted: 20 speaking or NEA components with no written paper.
+Not counted: 64 speaking or NEA components with no written paper.
 Not counted: 33 year placeholders whose paper the board no longer publishes (AQA_ALEVEL_SPAN_7692, AQA_GCSE_ENGLANG_8700, AQA_GCSE_RS_8062).
 
 Subjects with no papers listed (4): AQA_ALEVEL_ART_7202, AQA_GCSE_ART_8201, OCR_ALEVEL_ART_H601, EDX_GCSE_ART_1AD0
