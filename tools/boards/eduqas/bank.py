@@ -66,13 +66,14 @@ def lines(pdf, first, right=RIGHT):
             continue
         for line in page.extract_text_lines():
             text = re.sub(r"\s+(?:Examiner\s+)?only$|\s+Examiner$", "", line["text"].strip())
+            text = re.sub(r"^QUESTION ([1-9]\d?)$", r"\1.", text)   # History: "QUESTION 3" heads a question
             if line["top"] < 50 or line["bottom"] > page.height - 42 or line["x0"] > right - 8 or NOISE.match(text):
                 continue
             if STOP.match(text):
                 return out
             if BLANK.match(text):
                 continue
-            out.append({"page": pi, "top": line["top"], "bottom": line["bottom"], "x0": line["x0"], "text": text})
+            out.append({"page": pi, "top": line["top"], "bottom": line["bottom"], "x0": LEFT if re.fullmatch(r"[1-9]\d?\.", text) and line["text"].startswith("QUESTION") else line["x0"], "text": text})
     return out
 
 
@@ -173,6 +174,13 @@ def extract(path):
                 level = new
             buf.append(row)
             t = TARIFF.search(row["text"])
+            if t and q and units and units[-1]["q"] == q and re.search(r"spelling, punctuation|\bSPaG\b", " ".join(r["text"] for r in buf), re.I) \
+                    and not re.search(r"\?", " ".join(r["text"] for r in buf)):
+                units[-1]["marks"] += int(t.group(1))   # "Marks for spelling, punctuation ... [3]": SPaG on the essay above
+                units[-1]["rows"] += buf
+                units[-1]["regions"] = regions(units[-1]["rows"], pdf)
+                buf, level = [], None
+                continue
             if t and q:
                 stem = (q, part) if sub and (q, part) in stems else (q, None) if (q, None) in stems else None
                 units.append({"label": label_of(q, part, sub), "q": q, "part": part, "sub": sub,

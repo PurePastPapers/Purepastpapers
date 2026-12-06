@@ -251,6 +251,10 @@ and mark scheme (cached via `boards_cache.py`) into image-backed practice packs 
 `data/<slug>-assets/`). A paper is only packed when its tariffs reconcile with the cover maximum and every
 part has a mark-scheme heading; otherwise it stays `resources_only`. Results per paper are logged in
 `eduqas-banks.json`. GCSE Music C660QS stays link-only (listening paper: needs the audio).
+History C100QS papers head questions with a centred "QUESTION n" and print SPaG as a second tariff
+("Marks for spelling, punctuation ... [3]"); bank.py reads the heading as the question number and adds
+the SPaG tariff to the essay above it. Packed so far: Geography A C111QS, Geography B C112QS, Business
+C510QS, History C100QS (all 116 components), PE C550QS.
 
 ### Subject expansion: AQA GCSE practice banks from official PDFs
 
@@ -263,3 +267,7 @@ Per-paper outcome: [aqa-written-banks-gcse.json](aqa-written-banks-gcse.json).
 
 First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen has no text layer), Economics 8136
 (14), French 8652 and German 8662 (Sample set 1, all six components each).
+
+Second batch ([aqa-written-banks-gcse-2.json](aqa-written-banks-gcse-2.json)): Level 2 Further Maths 8365 (12/12),
+Statistics 8382 (26/31; 2019 Paper 1 has no published scheme), Sociology 8192 (14/14), Media Studies 8572 (13/13).
+Music 8271 stays link-only (Section A is a listening paper and needs the audio).
