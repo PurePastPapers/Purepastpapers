@@ -265,6 +265,7 @@ J310 (01), Latin J282, Classical Civilisation J199 and Ancient History J198.
 ```bash
 python3 -m tools.boards.ocr.gcse_catalogue J351 J352 J316 J309 J310 J282 J199 J198 --sources /tmp/ocr-src
 python3 -m tools.boards.ocr.gcse_written_bank J351 ... --sources /tmp/ocr-src --report docs/audits/gcse-board-expansion/ocr-gcse-written-report.json --write
+python3 -m tools.boards.ocr.gcse_choices ocrgcseenglang ocrgcseenglit ocrgcselatin ocrgcseclassciv ocrgcseanchist
 python3 tools/assets/compact.py --slug ocrgcsefood   # and the other ocrgcse* slugs
 ```
 
@@ -276,5 +277,9 @@ cover total; schemes printed out of paper order (English Literature prints every
 are matched label by label, and a part never borrows another question's scheme. For J352 the extracts
 printed after a question's parts are cropped with that question. Per-paper results are in
 `ocr-gcse-written-report.json`; papers that do not chop cleanly stay as official links.
+`gcse_choices.py` then adds "answer one of" choice groups where every option is printed: a pack is only
+given groups when one reading of its sections (compulsory, one question, one of the closing essays, or one
+of several equal sections) matches the cover total exactly; otherwise it is marked `coverage_status:
+partial`, so its questions are practised one by one but it is never sat as a full paper.
 
 Art and Design J170 has no written exam (portfolio plus externally set task), so it is not included.
