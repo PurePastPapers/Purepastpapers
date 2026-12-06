@@ -146,7 +146,8 @@ def extract_questions(path, cover=1, last=None):
             nxt = stream[end] if end < len(stream) else None
             after, pending = board.post_tariff(raw[:at+1], raw[at+1:], nxt, rail)
             cut = next((i for i, r in enumerate(after) if GROUP_HEADING.match(r.text) or SECTION.match(r.text)
-                        or r.text.strip() in ('EITHER', 'OR', 'Either', 'Or')), len(after))
+                        or r.text.strip() in ('EITHER', 'OR', 'Either', 'Or')
+                        or re.match(r'(?i)extra space|Total for this|Do not answer|END OF', r.text)), len(after))
             after, pending = after[:cut], after[cut:] + pending
             content = raw[:at+1] + after
             text = ' '.join(r.text for r in content[1:] if not TARIFF.fullmatch(r.text))
