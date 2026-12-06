@@ -50,7 +50,7 @@ def prompt_events(document, pages):
                 continue
             words = row.words
             first = words[0]
-            if first[4] == str(next_question) and 29 < first[0] < 64:
+            if first[4].rstrip('*') == str(next_question) and 29 < first[0] < 64:
                 if previous_x is None or abs(previous_x - first[0]) < 9:
                     x = first[0]
                     if len(words) > 1 or abs(x - (previous_x or x)) < 2:
@@ -62,13 +62,20 @@ def prompt_events(document, pages):
                 for i, word in enumerate(words[:4]):
                     token = word[4].rstrip('*')
                     labels = LABEL.findall(token)
+                    if labels and not all(re.fullmatch(r'[a-h]|i{1,3}|iv|vi{0,3}|ix|x', lb) for lb in labels):
+                        break
                     if not labels or ''.join(f'({label})' for label in labels) != token or word[0] > previous_x + 91:
                         break
                     if word[0] >= previous_x - 3:
                         events.append((Location(index, word[1]), 'label', (labels, word[0]-previous_x, i), word[3]))
             for word in words:
                 if word[2] >= page.rect.width * 0.852 and (match := MARK.fullmatch(word[4])):
-                    events.append((Location(index, word[1]), 'marks', int(match[1]), word[3]))
+                    spag = re.search(r'grammar|spelling|SPaG|specialist terminology', row.text, re.I)
+                    last = next((e for e in reversed(events) if e[1] != 'label'), None)
+                    if spag and last and last[1] == 'marks' and last[0].page == index and word[1] - last[0].y < 70:
+                        events[events.index(last)] = (last[0], 'marks', last[2] + int(match[1]), word[3])
+                    else:
+                        events.append((Location(index, word[1]), 'marks', int(match[1]), word[3]))
     return events, bounds
 
 
@@ -155,7 +162,7 @@ def local(sources, code, url):
     return sources / code / urlparse(url).path.rsplit('/', 1)[-1]
 
 
-COVER_MARKS = re.compile(r'total mark (?:for this paper )?is (\d+)', re.I)
+COVER_MARKS = re.compile(r'total (?:number of )?marks? (?:for this paper )?is (\d+)', re.I)
 HOURS = re.compile(r'(\d+)\s*hours?(?:\s*(?:and\s*)?(\d+)\s*min)?|(\d+)\s*minutes', re.I)
 
 

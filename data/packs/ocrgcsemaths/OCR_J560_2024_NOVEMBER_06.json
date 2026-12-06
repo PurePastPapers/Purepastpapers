@@ -34,6 +34,7 @@
         "OCR_J560_2024_NOVEMBER_06_Q06_U03",
         "OCR_J560_2024_NOVEMBER_06_Q07",
         "OCR_J560_2024_NOVEMBER_06_Q08_U01",
+        "OCR_J560_2024_NOVEMBER_06_Q08_U02",
         "OCR_J560_2024_NOVEMBER_06_Q09_U01",
         "OCR_J560_2024_NOVEMBER_06_Q09_U02",
         "OCR_J560_2024_NOVEMBER_06_Q10",
@@ -64,7 +65,7 @@
       "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
       "scheme_source_sha256": "762c581bbecb77908843e7c61e090026ef8c046c5e2d659609472a88026044f0",
       "coverage_status": "partial",
-      "available_marks": 96
+      "available_marks": 97
     }
   ],
   "questions": [
@@ -1232,13 +1233,126 @@
               36,
               376.5417785644531,
               805.9199829101562,
-              529.0
+              423.4617614746094
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order"
       },
       "part_label": "(a)",
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08"
+    },
+    {
+      "question_id": "OCR_J560_2024_NOVEMBER_06_Q08_U02",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2024,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2024_NOVEMBER_06",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "06",
+      "tier": "Higher",
+      "question_number": "8",
+      "scheme_question_number": "8(b)(i)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "OCR_J560_COMPONENT_06"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "(i) To try and find the passcode, a computer hacker multiplies the highest common factor (HCF) of 198 and 495 by 5 and uses this as the lowest common multiple (",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf",
+        "official_scheme_required": true,
+        "stem_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_U02_context.webp",
+        "full_question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_full.webp"
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_U02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2024_NOVEMBER_06/Q08_U02_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "component_only",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
+        "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
+        "scheme_source_sha256": "762c581bbecb77908843e7c61e090026ef8c046c5e2d659609472a88026044f0",
+        "printed_tariffs": [
+          1
+        ],
+        "original_parts": [
+          "(b)(i)"
+        ],
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              27,
+              343.1095275878906,
+              568.2760009765625,
+              484.37353515625
+            ]
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              27,
+              291.10150146484375,
+              568.2760009765625,
+              340.79052734375
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              27,
+              289.34344482421875,
+              568.2760009765625,
+              340.79052734375
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              36,
+              423.4617614746094,
+              805.9199829101562,
+              529.0
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order"
+      },
+      "part_label": "(b)(i)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08"
     },
     {
