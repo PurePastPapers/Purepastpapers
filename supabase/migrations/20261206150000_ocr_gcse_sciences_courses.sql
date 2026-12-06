@@ -6,5 +6,6 @@ insert into ppp_teacher_private.course_subjects(subject_id, course) values
   ('OCR_GCSE_CHEM_J258', 'gcse-chemistry-triple-separate-science'),
   ('OCR_GCSE_COMBSCI_J250', 'gcse-combined-science-double-award'),
   ('OCR_GCSE_PHYS_J249', 'gcse-physics-triple-separate-science'),
+  ('OCR_GCSE_COMBSCI_J260', 'gcse-combined-science-double-award'),
   ('OCR_GCSE_PHYS_J259', 'gcse-physics-triple-separate-science')
 on conflict (subject_id) do update set course = excluded.course;
