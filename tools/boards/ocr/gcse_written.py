@@ -193,7 +193,7 @@ def mcq_keys(pdf):
 
 
 REF = re.compile(r'^(\d{1,2})?\s*((?:\([a-z]{1,4}\)\s*)*)$')
-STOP = re.compile(r'Assessment Objectives? \(?AO\)? (?:grid|weighting)|AO grid|Summary of updates|^APPENDIX', re.I | re.M)
+STOP = re.compile(r'Assessment Objectives? \(?AO\)? (?:grid|weighting)|AO grid|Summary of updates|^APPENDIX|^Appendix|OCR \(Oxford Cambridge and RSA Examinations\)', re.M)
 
 
 def find_schemes(pdf, units, skip=()):
@@ -256,9 +256,8 @@ def find_schemes(pdf, units, skip=()):
             _, top, bottom, w = info[p]
             y0 = y if p == page else top
             y1 = end_y if (p == end_page and end_y is not None) else bottom
-            if p == end_page and end_y is None and p != page and not any(
-                    x[0] > 140 and top < x[1] < bottom for x in pdf[p].get_text('words')):
-                break
+            if end_y is None and p != page and (top <= 45 or STOP.search(pdf[p].get_text())):
+                break  # the last part only runs on to pages that repeat the table header
             if y1 > y0 + 4:
                 regions.append({'page': p + 1, 'bbox': [36, y0, w - 36, y1]})
         if regions:
