@@ -228,3 +228,16 @@ existing warnings.
 PORT=5485 npm start
 PPP_LOCAL_URL=http://127.0.0.1:5485/ node tools/boards/qa/gcse-resource-catalogue.cjs 8132 8582 8585
 ```
+
+### Practice banks for Edexcel 1GA0, 1GB0, 1HI0 and Eduqas C120QS (December 2026)
+
+`python3 tools/boards/written/chop.py SUBJECT_ID` turns each catalogued paper into practice units:
+one unit per lettered part (Pearson, Eduqas), cropped from the official question paper with its
+mark-scheme entry. Tariffs are read from the paper and cross-checked against the scheme's mark column;
+units whose scheme entry cannot be found, or whose scheme marks disagree, are left out and listed in
+`data/imports/<slug>/chop-report.json`. Optional questions become `choice_groups` from the printed
+"answer two of" / "EITHER ... OR" instructions. Then `tools/assets/compact.py --slug <slug>` and
+`tools/boards/apply_fragments.py data/imports/<slug>`.
+
+Result: Geography A 583 units (23 papers), Geography B 454 (24), History 614 (118), Religious
+Studies 596 (71). Papers whose units do not reach the paper total carry `coverage_status: partial`.
