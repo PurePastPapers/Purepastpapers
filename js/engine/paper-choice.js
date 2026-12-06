@@ -10,6 +10,27 @@ export function canSitPaper(paper, { hasQuestions, hasPaperPdf }) {
   return !paper.resources_only && isCompletePaper(paper) && (hasQuestions || hasPaperPdf);
 }
 
+// AQA prints the shared two-booklet duration on each 50-mark option.
+// Derive practice pacing from the official metadata so catalogue imports keep their original values.
+export function isAqaFurtherMathsPaper3Option(paper) {
+  return paper?.subject_id === 'AQA_ALEVEL_FMATH_7367' && /^3[DMS]$/.test(paper.paper_code)
+    && paper.total_marks === 50 && paper.duration_minutes === 120;
+}
+
+export const AQA_FURTHER_MATHS_PAPER_3_NOTE =
+  'AQA Paper 3 combines two options for 100 marks in 2 hours. Suggested practice for this 50-mark option is 1 hour.';
+
+export function paperPracticeMinutes(paper) {
+  return isAqaFurtherMathsPaper3Option(paper) ? 60 : paper.duration_minutes;
+}
+
+/** Derive option time from the mark tariff rather than scaling the imported estimate. */
+export function questionPracticeMinutes(question, paper) {
+  return question.source_type === 'real_past_paper' && isAqaFurtherMathsPaper3Option(paper)
+    ? question.marks * paperPracticeMinutes(paper) / paper.total_marks
+    : question.estimated_minutes;
+}
+
 // A paper option may be one essay or several scored parts of a numbered question.
 export const DISTINCT_WORKS = 'two_distinct_works';
 
