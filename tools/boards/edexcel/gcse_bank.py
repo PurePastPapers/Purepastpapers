@@ -268,12 +268,15 @@ def build_paper(sid, cfg, row, cache, write):
         schemes = chop.extract_scheme(ms, units)
     except Exception as e:  # noqa: BLE001
         return paper, None, f'mark scheme unreadable: {e}'
-    missing = [u['label'] for u in units if u['label'] not in schemes]
+    def thin(regions):  # a crop of one stacked label cell ("(i)") is not the part's marking
+        return sum(r['bbox'][3] - r['bbox'][1] for r in regions) < 0.03
+
+    missing = [u['label'] for u in units if u['label'] not in schemes or thin(schemes[u['label']][1])]
     if missing:  # mark the question as a whole where the scheme does not label its parts
         units, more = merge_unreconciled(units, info, force={u['q'] for u in units if u['label'] in missing})
         merged = sorted(set(merged) | set(more))
         schemes = chop.extract_scheme(ms, units)
-        missing = [u['label'] for u in units if u['label'] not in schemes]
+        missing = [u['label'] for u in units if u['label'] not in schemes or thin(schemes[u['label']][1])]
     if missing:
         return paper, None, f'mark scheme labels not found: {missing[:6]}'
     if not paper['duration_minutes'] or not paper['total_marks']:

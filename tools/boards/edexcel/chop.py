@@ -233,10 +233,11 @@ def extract_paper(path, style):
                 k = max((n for n, x in enumerate(pending[:-1]) if parse_label(x['text'], (lab[0], None, None), x['x0'], x['W']) or
                          re.match(r'^\(' + lab[1] + r'\)', x['text'])), default=None)
                 leads[(lab[0], lab[1])] = pending[k:-1] if k is not None else []
-            if lab[1] and stems.get(lab[0]) is None:
+            if (lab[1] or lab[2]) and stems.get(lab[0]) is None:
                 # stem = lines of this question before its first part label (excluding the label line itself)
                 qrows = [x for x in pending[:-1]]
-                stems[lab[0]] = qrows if (lab[1] == 'a' and len(pending) > 1) else []
+                first = lab[1] == 'a' or (lab[1] is None and lab[2] == 'i')
+                stems[lab[0]] = qrows if (first and len(pending) > 1) else []
             state = lab
             rows_since_label = 1
             i += 1
