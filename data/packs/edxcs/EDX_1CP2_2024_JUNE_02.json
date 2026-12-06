@@ -20,21 +20,28 @@
    "duration_minutes": 120,
    "year": 2024,
    "series": "June",
-   "resources_only": false,
-   "question_ids": [
-    "EDX_1CP2_2024_JUNE_02_Q01_P01",
-    "EDX_1CP2_2024_JUNE_02_Q02_P02",
-    "EDX_1CP2_2024_JUNE_02_Q03_P03",
-    "EDX_1CP2_2024_JUNE_02_Q04_P04",
-    "EDX_1CP2_2024_JUNE_02_Q05_P05",
-    "EDX_1CP2_2024_JUNE_02_Q06_P06"
-   ],
+   "resources_only": true,
+   "question_ids": [],
    "official_source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/computer-science-2020.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
    "full_paper_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-Science/2020/Exam-materials/1cp2-02-que-20240702.pdf",
    "full_mark_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-rms-20240822.pdf",
    "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-pef-20240822.pdf",
    "question_source_sha256": "79f32055e84b7363111ec0a93e5989b197307eefc15b2a9ef17c3d897a52193b",
-   "scheme_source_sha256": "9354f2ee0e23679938aaf5ec77b58347a65b2fe5ce5f87266f2cd9788647006e"
+   "scheme_source_sha256": "9354f2ee0e23679938aaf5ec77b58347a65b2fe5ce5f87266f2cd9788647006e",
+   "catalogue_verified": true,
+   "assessment_resources": [
+    {
+     "kind": "coding_files",
+     "label": "Official coding files (ZIP)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer%20Science/2020/exam-materials/data-files-june-2024-1cp2-02.zip"
+    },
+    {
+     "kind": "programming_language_subset",
+     "label": "Official Programming Language Subset (PDF)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer%20Science/2020/exam-materials/1cp2-02-programming-language-subset-pls-version-5-summer-2024.pdf"
+    }
+   ],
+   "assessment_note": "Interactive practice is on hold while the question crops are checked. Use the official paper, coding files and Programming Language Subset for offline practice."
   }
  ],
  "questions": [
@@ -67,7 +74,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 10 minutes 1 A program is written to provide information about the rainbow. Colours and wavelengths are stored in arrays. For example, the colour Violet is produced when the wavelength is from 380 to 424 The user enters an i",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -124,7 +131,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2024_JUNE_02_Q02_P02",
@@ -155,7 +163,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "2 P75441RA  Suggested time: 15 minutes 2 A program encrypts a message using a Caesar cipher. The letters of the alphabet are shifted a set number of places. A positive shift moves the letters to the right. A negative shift moves the",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -248,7 +256,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2024_JUNE_02_Q03_P03",
@@ -279,7 +288,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "P75441RA 3  Turn over Suggested time: 20 minutes 3 A program is required to calculate the total cost of items purchased. Items are sold by count or by weight. The user enters the number 1 if the purchase is by count or the number 5 ",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -354,7 +363,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2024_JUNE_02_Q04_P04",
@@ -385,7 +395,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "4 P75441RA  P75441RA 5  Turn over Suggested time: 25 minutes 4 A small café provides cheese rolls and crisps for community events. The table shows the amount of ingredients for each adult and each child attending an event. I",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -487,7 +497,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2024_JUNE_02_Q05_P05",
@@ -518,7 +529,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "6 P75441RA  Start Calculate grams of cheese required Get adults Get children Is grams of Calculate partial bags of cheese less crisps required than or equal No to the Display partial bags minimum? of crisps required Yes Determine wh",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -656,7 +667,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2024_JUNE_02_Q06_P06",
@@ -687,7 +699,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "8 P75441RA  Suggested time: 25 minutes 6 A program is required to process data about cows. The data is stored in a comma separated value text file named Cows.txt The columns in the data file are: • name • breed • tag number. Open fi",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -753,8 +765,9 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   }
  ],
- "build_signature": "516a09345896c6afecd50109476f674daf8be2fbf072428271c0dcf88dbf44bc"
+ "build_signature": "5d7375532a6513528950f4dedbf300d10fde778ce5a8a127527c6318dbd71c8c"
 }

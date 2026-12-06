@@ -20,21 +20,28 @@
    "duration_minutes": 120,
    "year": 2022,
    "series": "June",
-   "resources_only": false,
-   "question_ids": [
-    "EDX_1CP2_2022_JUNE_02_Q01_P01",
-    "EDX_1CP2_2022_JUNE_02_Q02_P02",
-    "EDX_1CP2_2022_JUNE_02_Q03_P03",
-    "EDX_1CP2_2022_JUNE_02_Q04_P04",
-    "EDX_1CP2_2022_JUNE_02_Q05_P05",
-    "EDX_1CP2_2022_JUNE_02_Q06_P06"
-   ],
+   "resources_only": true,
+   "question_ids": [],
    "official_source_url": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/computer-science-2020.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FExam-materials",
    "full_paper_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-que-20220528.pdf",
    "full_mark_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-rms-20220825.pdf",
    "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-pef-20220825.pdf",
    "question_source_sha256": "24aed3fa0635052a479efd89538fff951ecc74db7957c92fc16b26a6f9ab70d9",
-   "scheme_source_sha256": "7ca8ff23ccd9b44f17de2ceaecb08aa0108bf0b933056759a7126f4e13bde31c"
+   "scheme_source_sha256": "7ca8ff23ccd9b44f17de2ceaecb08aa0108bf0b933056759a7126f4e13bde31c",
+   "catalogue_verified": true,
+   "assessment_resources": [
+    {
+     "kind": "coding_files",
+     "label": "Official coding files (ZIP)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/1cp2-02-june-2022-data-files.zip"
+    },
+    {
+     "kind": "programming_language_subset",
+     "label": "Official Programming Language Subset (PDF)",
+     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer-science/2020/Exam-materials/gcse-l1-l2-computer-science-2020-programming-language-subset-pls-2022-version-2.pdf"
+    }
+   ],
+   "assessment_note": "Interactive practice is on hold while the question crops are checked. Use the official paper, coding files and Programming Language Subset for offline practice."
   }
  ],
  "questions": [
@@ -67,7 +74,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 15 minutes 1 A program is required to convert numbers entered by the user to their alphabetic equivalent. Only numbers from 5 to 30 are valid. Adding 60 to the number and then applying the function chr() generates the equiva",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -124,7 +131,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2022_JUNE_02_Q02_P02",
@@ -155,7 +163,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 15 minutes 2 A program uses turtle graphics to draw a simple image. This is the image that must be produced. Both the circle and the outside square are centred on the horizontal and vertical grid lines. The outside square is",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -212,7 +220,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2022_JUNE_02_Q03_P03",
@@ -243,7 +252,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 20 minutes 3 A circle is cut out of a square of card. A program is needed to calculate the area of the excess card. The image shows the excess card in light grey. The required formulae are: area of a square = s2 diameter of ",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -318,7 +327,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2022_JUNE_02_Q04_P04",
@@ -349,7 +359,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 20 minutes 4 A program converts a binary pattern to a positive denary integer. The user enters the binary pattern. The program loops continually until the user inputs an empty pattern to stop the program. A multiplier double",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -415,7 +425,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2022_JUNE_02_Q05_P05",
@@ -446,7 +457,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 20 minutes 5 A program uses a one-dimensional data structure to record the number of kilograms of coffee used each day by the local cafe. The data needs to be saved to a file. Each line of the file represents one week’s wort",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -521,7 +532,8 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   },
   {
    "question_id": "EDX_1CP2_2022_JUNE_02_Q06_P06",
@@ -552,7 +564,7 @@
    ],
    "crossover_spec_points": [],
    "preview_text": "Suggested time: 30 minutes 6 In a board game, users build words from letter tiles. Each letter tile has a points value. There are 107 valid two-letter words. A program is required to check that each two-letter word placed on the board is va",
-   "include_in_custom_pool": true,
+   "include_in_custom_pool": false,
    "extended_response": true,
    "multiple_choice": false,
    "content": {
@@ -609,8 +621,9 @@
       ]
      }
     ]
-   }
+   },
+   "historical_only": true
   }
  ],
- "build_signature": "bec64f2c8dcbcd3449c55e0e54fa76169f8e7bd7820e3cb018300e3dbdcb753d"
+ "build_signature": "b16524f6fadcff99dc49afd02cb397e5487942a00c4b43249017ec2b3b6e2e7d"
 }
