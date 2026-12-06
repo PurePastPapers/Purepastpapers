@@ -1,4 +1,4 @@
-Papers listed: 3837; with practice questions: 2591; missing: 1246
+Papers listed: 3837; with practice questions: 2719; missing: 1118
 
 | Subject | Board | Level | Spec | Papers | In practice | Missing | Questions | Being built by |
 |---|---|---|---|---:|---:|---:|---:|---|
@@ -6,8 +6,6 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Mathematics | AQA | GCSE | 8300 | 101 | 6 | 95 | 217 | AQA GCSE Maths and CS thread (PR #230) |
 | Religious Studies (RE) | WJEC Eduqas | GCSE | C120QS | 71 | 0 | 71 | 0 | Edexcel humanities and Eduqas RS thread |
 | Religious Studies | WJEC Eduqas | A-Level | A120QS | 60 | 0 | 60 | 0 | Eduqas A-level essay subjects thread |
-| Religious Studies | AQA | A-Level | 7062 | 42 | 0 | 42 | 0 | AQA A-level specs threads |
-| Further Mathematics | AQA | A-Level | 7367 | 40 | 0 | 40 | 0 | AQA A-level specs threads |
 | Statistics | AQA | GCSE | 8382 | 31 | 0 | 31 | 0 | Second half of AQA GCSE specs thread |
 | English Language | WJEC Eduqas | GCSE | C700QS | 30 | 0 | 30 | 0 | GCSE English, Drama and Spanish thread |
 | Latin | WJEC Eduqas | GCSE | C990QS | 30 | 0 | 30 | 0 | Blocked: WJEC paper host unreachable |
@@ -27,10 +25,6 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Psychology | WJEC Eduqas | A-Level | A290QS | 18 | 0 | 18 | 0 | Eduqas A-level essay subjects thread |
 | French | WJEC Eduqas | A-Level | A800QS | 17 | 0 | 17 | 0 | Blocked: WJEC paper host unreachable |
 | Computer Science | AQA | GCSE | 8525 | 20 | 4 | 16 | 156 | AQA GCSE Maths and CS thread (PR #230) |
-| German | AQA | A-Level | 7662 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
-| Media Studies | AQA | A-Level | 7572 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
-| Physical Education (PE) | AQA | A-Level | 7582 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
-| Philosophy | AQA | A-Level | 7172 | 14 | 0 | 14 | 0 | AQA A-level specs threads |
 | Economics | AQA | GCSE | 8136 | 14 | 0 | 14 | 0 | New AQA specs thread |
 | Sociology | AQA | GCSE | 8192 | 14 | 0 | 14 | 0 | Second half of AQA GCSE specs thread |
 | Electronics | WJEC Eduqas | A-Level | A490QS | 14 | 0 | 14 | 0 | Eduqas A-level creative subjects thread |
@@ -39,6 +33,7 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Geography B | WJEC Eduqas | GCSE | C112QS | 24 | 10 | 14 | 267 | Eduqas GCSE humanities thread |
 | Media Studies | AQA | GCSE | 8572 | 13 | 0 | 13 | 0 | Second half of AQA GCSE specs thread |
 | Level 2 Further Mathematics | AQA | GCSE | 8365 | 12 | 0 | 12 | 0 | Second half of AQA GCSE specs thread |
+| Further Mathematics | AQA | A-Level | 7367 | 40 | 29 | 11 | 681 | AQA A-level specs threads |
 | Geography A | WJEC Eduqas | GCSE | C111QS | 21 | 10 | 11 | 274 | Eduqas GCSE humanities thread |
 | Geology | WJEC Eduqas | GCSE | C480QS | 11 | 0 | 11 | 0 | Blocked: WJEC paper host unreachable |
 | Biology | OCR | A-Level | H420 | 30 | 19 | 11 | 819 | OCR A-levels thread (PR #200) |
@@ -53,7 +48,6 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Design and Technology | WJEC Eduqas | GCSE | C600QS | 7 | 0 | 7 | 0 | Blocked: WJEC paper host unreachable |
 | Geography | Edexcel | A-Level | 9GE0 | 27 | 20 | 7 | 288 | Edexcel A-levels threads |
 | Design and Technology: Product Design | AQA | A-Level | 7552 | 14 | 8 | 6 | 145 |  |
-| Music | AQA | A-Level | 7272 | 6 | 0 | 6 | 0 | AQA A-level specs threads |
 | French | AQA | GCSE | 8652 | 6 | 0 | 6 | 0 | New AQA specs thread |
 | German | AQA | GCSE | 8662 | 6 | 0 | 6 | 0 | New AQA specs thread |
 | Music | AQA | GCSE | 8271 | 6 | 0 | 6 | 0 | Second half of AQA GCSE specs thread |
@@ -61,6 +55,7 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Spanish | AQA | GCSE | 8692 | 6 | 0 | 6 | 0 | GCSE English, Drama and Spanish thread |
 | Environmental Science | AQA | A-Level | 7447 | 14 | 9 | 5 | 322 | AQA A-level thread (PR #281) |
 | Business | WJEC Eduqas | GCSE | C510QS | 14 | 9 | 5 | 212 | Eduqas GCSE humanities thread |
+| German | AQA | A-Level | 7662 | 14 | 10 | 4 | 360 | AQA A-level specs threads |
 | Urdu | Edexcel | GCSE | 1UR0 | 42 | 38 | 4 | 340 |  |
 | Business | AQA | A-Level | 7132 | 21 | 18 | 3 | 240 | AQA A-level thread (PR #281) |
 | Food Preparation & Nutrition | AQA | GCSE | 8585 | 7 | 4 | 3 | 143 | Staged PRs #265/#227 |
@@ -73,6 +68,7 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | Chinese | Edexcel | GCSE | 1CN0 | 39 | 37 | 2 | 329 |  |
 | Dance | AQA | A-Level | 7237 | 6 | 5 | 1 | 71 |  |
 | Economics | AQA | A-Level | 7136 | 21 | 20 | 1 | 390 | AQA A-level thread (PR #281) |
+| Music | AQA | A-Level | 7272 | 6 | 5 | 1 | 145 | AQA A-level specs threads |
 | Chemistry (Triple / Separate Science) | AQA | GCSE | 8462 | 34 | 33 | 1 | 1642 | AQA GCSE STEM thread (PR #279) |
 | History | AQA | GCSE | 8145 | 94 | 93 | 1 | 245 |  |
 | Biology | AQA | A-Level | 7402 | 27 | 27 | 0 | 903 |  |
@@ -86,9 +82,13 @@ Papers listed: 3837; with practice questions: 2591; missing: 1246
 | History | AQA | A-Level | 7042 | 231 | 231 | 0 | 827 |  |
 | Law | AQA | A-Level | 7162 | 28 | 28 | 0 | 308 |  |
 | Mathematics | AQA | A-Level | 7357 | 24 | 24 | 0 | 959 |  |
+| Media Studies | AQA | A-Level | 7572 | 14 | 14 | 0 | 72 | AQA A-level specs threads |
+| Physical Education (PE) | AQA | A-Level | 7582 | 14 | 14 | 0 | 329 | AQA A-level specs threads |
+| Philosophy | AQA | A-Level | 7172 | 14 | 14 | 0 | 140 | AQA A-level specs threads |
 | Physics | AQA | A-Level | 7408 | 72 | 72 | 0 | 1744 |  |
 | Government & Politics | AQA | A-Level | 7152 | 20 | 20 | 0 | 137 |  |
 | Psychology | AQA | A-Level | 7182 | 35 | 35 | 0 | 653 |  |
+| Religious Studies | AQA | A-Level | 7062 | 42 | 42 | 0 | 336 | AQA A-level specs threads |
 | Sociology | AQA | A-Level | 7192 | 31 | 31 | 0 | 191 |  |
 | Spanish | AQA | A-Level | 7692 | 14 | 14 | 0 | 529 |  |
 | Biology (Triple / Separate Science) | AQA | GCSE | 8461 | 27 | 27 | 0 | 1273 | AQA GCSE STEM thread (PR #279) |

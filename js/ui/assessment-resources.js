@@ -1,8 +1,21 @@
 import { html, isSafeUrl } from '../core/dom.js';
+import { isAqaFurtherMathsPaper3Option } from '../engine/paper-choice.js';
+
+const fmfb16 = {
+  url: 'https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF',
+  label: 'Formulae booklet (FMFB16)',
+};
+
+export function furtherMathsOptionBooklet(papers) {
+  return papers.some(isAqaFurtherMathsPaper3Option)
+    ? html`<div class="row row--tight"><a class="btn btn--sm btn--fmfb16" href="${fmfb16.url}" target="_blank" rel="noopener">${fmfb16.label}</a></div>`
+    : '';
+}
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
   const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
   if (!review) {
+    if (isAqaFurtherMathsPaper3Option(paper)) resources.unshift(fmfb16);
     resources.push(
       { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
       { url: paper?.resource_booklet_pdf_url, label: 'Official resource booklet (PDF)' },
@@ -14,7 +27,7 @@ export function assessmentResourceLinks(paper, { review = false, className = 'bt
     if (!isSafeUrl(url) || seen.has(url)) return false;
     seen.add(url);
     return true;
-  }).map(({ label, url }) => html`<a class="${className}" href="${url}" target="_blank" rel="noopener">${label}</a>`);
+  }).map(({ label, url }) => html`<a class="${className}${url === fmfb16.url ? ' btn--fmfb16' : ''}" href="${url}" target="_blank" rel="noopener">${label}</a>`);
 }
 
 export function installAssessmentAudioBounds(root = document) {
