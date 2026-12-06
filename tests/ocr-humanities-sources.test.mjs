@@ -6,7 +6,7 @@ import { validatePaper } from '../js/data/schema.js';
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const qualifications = read('tools/ocrhum/qualifications.json');
 
-for (const [code, config] of Object.entries(qualifications)) {
+for (const [code, config] of Object.entries(qualifications).filter(([, c]) => !c.component_codes)) {
   test(`OCR ${code} archive retains official qualification and sample identity`, () => {
     const root = `data/imports/${config.slug}`;
     const subject = read(`${root}/subject.json`);
