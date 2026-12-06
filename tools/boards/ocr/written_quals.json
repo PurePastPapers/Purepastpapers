@@ -1,0 +1,28 @@
+{
+  "J203": {
+    "sid": "OCR_GCSE_PSYCH_J203",
+    "slug": "ocrgcsepsych",
+    "topics": {
+      "criminal": "CRIM",
+      "development": "DEV",
+      "psychological problems": "PROB",
+      "social influence": "SOC",
+      "memory": "MEM",
+      "sleep": "SLEEP",
+      "brain": "BRAIN",
+      "neuropsych": "BRAIN",
+      "research methods": "RM"
+    },
+    "default_topic": "RM",
+    "point_rules": {
+      "RM": [
+        ["\\b(mean|median|mode|range|graph|percentage|ratio|fraction|calculate|correlation|data|table|standard deviation|decimal|significant figures|estimate)\\b", "3"],
+        ["\\b(sampl\\w*|ethic\\w*|consent|deception|questionnaire|interview|observation|case study|laboratory|field experiment|reliab\\w*|valid\\w*)\\b", "2"]
+      ],
+      "*": [
+        ["\\(\\d{4}\\)|\\bet al\\b|\\bstudy\\b", "2"],
+        ["\\b(source|scenario|application|apply|campaign|therapy|treatment|intervention|improve|reduce|help)\\b", "3"]
+      ]
+    }
+  }
+}
