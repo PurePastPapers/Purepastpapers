@@ -32,7 +32,7 @@ VERSION = 'aqa-written-bank-v1'
 MATHS = {'8365', '7367', '8382'}
 
 TARIFF = re.compile(r'\[(?:(\d) ?[x×] ?)?(\d{1,2}) marks?\]')
-BOXED = re.compile(r'^(\d) (\d)(?: ?\.)?(?: (\d)(?: (\d))?)?(?=\s|$)')
+BOXED = re.compile(r'^(\d) ?(\d)(?: ?\.)?(?: ?(\d)(?: (\d))?)?(?=\s|$)')   # "0 1 . 1" boxes, or "01" (2025 layout)
 MATHSLABEL = re.compile(r'^(\d{1,2})(?:\s*\(([a-z])\))?(?:\s*\(([ivx]+)\))?(?=\s|$)')
 OPTION = re.compile(r'^[A-D]\s+\S|^[A-D]$')
 SECTION = re.compile(r'^Section [A-D]\b')
@@ -233,7 +233,10 @@ def ms_patterns(label, maths, relaxed=False):
         q, rest = m.group(1), m.group(2)
         parts = re.findall(r'\(([a-z]+)\)', rest)
         body = r'\s?'.join([re.escape(q)] + [rf'\(\s?{p}\s?\)' for p in parts])
-        return re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{body}(?![\d(])'), re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{q}(?![\d.])')
+        # Maths schemes print the label alone in the first column (pdfplumber may join a mark code on the same line).
+        tail = r'(?=\s*$|\s*\t|\s+(?:[MAB]\d|M\d?dep|B\d?ft|A\d?ft|SC\d|oe\b))'
+        return (re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{body}{tail}'),
+                re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{q}(?:\s?\(\s?[a-z]+\s?\))*{tail}'))
     q, _, p = label.partition('.')
     q = int(q)
     qre = rf'(?:0\s?{q}|{q})' if q >= 10 or relaxed else rf'0\s?{q}'
@@ -246,7 +249,22 @@ def ms_patterns(label, maths, relaxed=False):
     return part, whole
 
 
-def scheme_lines(path):
+def gapped(row, gap=9):
+    """Line text with a tab where the printed gap is wide (a table column break)."""
+    chars = [c for c in row.get('chars', []) if c['text'].strip()]
+    if not chars:
+        return row['text']
+    out, prev = [], None
+    for c in chars:
+        if prev is not None:
+            d = c['x0'] - prev['x1']
+            out.append('\t' if d > gap else (' ' if d > 1.5 else ''))
+        out.append(c['text'])
+        prev = c
+    return ''.join(out)
+
+
+def scheme_lines(path, maths=False):
     """Scheme lines in reading order. A line in the first column of a table row carries the row's top
     (cell_top), because AQA centres the question number vertically in multi-line rows."""
     import pdfplumber
@@ -263,19 +281,32 @@ def scheme_lines(path):
             except Exception:  # noqa: BLE001
                 rows = []
             for row in page.extract_text_lines():
-                if 40 < row['top'] < page.height - 40 and not re.fullmatch(r'\d{1,2}', row['text'].strip()) \
-                        and not MS_HEAD.match(row['text'].strip()):
+                if 40 < row['top'] < page.height - 40 and not MS_HEAD.match(row['text'].strip()):
+                    cell = None
                     if row['x0'] < 130:
                         cell = [r for r in rows if r[1] - 1 <= row['top'] <= r[3] and r[3] - r[1] < page.height * 0.8]
                         if cell:
                             row = dict(row, cell_top=min(c[1] for c in cell))
+                    if maths and row['x0'] < 100:
+                        row = dict(row, text=gapped(row))
+                    if re.fullmatch(r'\d{1,2}', row['text'].strip()) and not (cell and row['x0'] < 100):
+                        continue   # page numbers; a bare question number in a table's first column is a label
                     stream.append((pi, row))
-    return stream, dims
+    # "5 / cont" in the first column marks a continued row, not the start of question 5's scheme.
+    keep = []
+    for i, (pi, row) in enumerate(stream):
+        nxt = next(((q, r) for q, r in stream[i + 1:i + 6] if r['x0'] < 130), None)
+        if nxt and nxt[0] == pi and re.match(r'^cont(?:inued|\.|d)?\b', nxt[1]['text'].strip(), re.I) and nxt[1]['top'] - row['bottom'] < 15:
+            continue
+        keep.append((pi, row))
+    return keep, dims
 
 
 def regions_between(stream, dims, a, b):
     bands = {}
     end_page, end_top = (stream[b][0], stream[b][1].get('cell_top')) if b < len(stream) else (None, None)
+    if end_top is not None and a < len(stream) and stream[a][0] == end_page and end_top <= stream[a][1]['top'] + 1:
+        end_top = stream[b][1]['top']   # the table reader merged both rows: stop at the next label's own line
     for pi, row in stream[a:b]:
         if MS_END.match(row['text']):
             break
@@ -317,7 +348,7 @@ def best_chain(stream, patterns):
 
 
 def extract_scheme(path, units, maths):
-    stream, dims = scheme_lines(path)
+    stream, dims = scheme_lines(path, maths)
     return scheme_from(stream, dims, units, maths, False) or (None if maths else scheme_from(stream, dims, units, maths, True))
 
 
@@ -355,6 +386,9 @@ def scheme_from(stream, dims, units, maths, relaxed):
                 hit = next((i for i in range(a + 1, end) if stream[i][1]['x0'] < 130 and own and own.match(stream[i][1]['text'].strip())), None)
                 if hit is not None:
                     a, scope = hit, 'question'
+                else:
+                    out = None    # never show another question's scheme: try the question-level reading
+                    break
             later = [whole[x] for x in qs_all if x > q and whole[x]]
             cut = next((i for i in range(a + 1, end) if stream[i][1]['x0'] < 130 and any(w.match(stream[i][1]['text'].strip()) for w in later)), None)
             if cut is not None:
@@ -373,7 +407,8 @@ def scheme_from(stream, dims, units, maths, relaxed):
                     while b + 1 < len(stream) and stream[b + 1][0] == pg and stream[b + 1][1]['top'] - top < 16:
                         b += 1
                     out[label] = ('part', regions_between(stream, dims, a, b + 1))
-        return out
+        if out is not None:
+            return out
     # Question-level fallback.
     qs = []
     for u in units:
@@ -389,6 +424,7 @@ def scheme_from(stream, dims, units, maths, relaxed):
         a = qfound[j]
         nxt = [v for v in qstarts if v > a]
         qreg[q] = regions_between(stream, dims, a, nxt[0] if nxt else len(stream))
+    out = {}
     for u in units:
         out[u['label']] = ('question', qreg[u['q']])
     return out
@@ -480,6 +516,8 @@ def build_paper(paper, sources, spec_points, subject, write):
         return None, f'mark scheme unreadable: {e}'
     if not schemes:
         return None, 'mark scheme labels not found'
+    if any(not schemes.get(u['label'], (None, []))[1] for u in units):
+        return None, 'empty mark scheme crop'
     pid = paper['paper_id']
     point = spec_points.get(paper['paper_code'])
     if not point:
