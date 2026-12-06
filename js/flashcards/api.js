@@ -551,6 +551,8 @@ const subjectLabels = {
   EDX_GCSE_CHIN_1CN0: 'Chinese',
   EDX_GCSE_ARAB_1AA0: 'Arabic',
   EDX_GCSE_URDU_1UR0: 'Urdu',
+  EDX_GCSE_ENGLANG_1EN0: 'English Language',
+  EDX_GCSE_ENGLIT_1ET0: 'English Literature',
   EDUQAS_GCSE_FOOD_C560P1: 'Food Preparation and Nutrition',
   EDX_ALEVEL_POL_9PL0: 'Politics',
   OCR_ALEVEL_PSYCH_H567: 'Psychology',
