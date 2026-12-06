@@ -131,7 +131,7 @@ def question_pages(doc):
                 # MuPDF may combine a separate (iii) label with the first sentence.
                 number, part = str(int(label.group(1))), re.sub(r'\s+', '', label.group(2))
                 has_prompt = bool(line.text[label.end():].strip())
-                nearby = [other for other in lines if 101 <= other.box[0] < right and
+                nearby = [other for other in lines if min(101, left + 50) <= other.box[0] < right and
                           other.box[1] <= y + 8 and
                           (other.box[3] >= y - 2 or
                            (other.box[3] >= y - 5 and RADICAL_BAR.fullmatch(other.text))) and

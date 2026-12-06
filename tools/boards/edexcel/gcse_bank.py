@@ -419,7 +419,7 @@ def main():
         subjects.insert(at, entry)
     if a.write:
         index_path.write_text(json.dumps(index, indent=2) + '\n')
-        (REPO / 'data/subjects.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=1) + '\n')
+        (REPO / 'data/subjects.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + '\n')
     AUDIT.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
 

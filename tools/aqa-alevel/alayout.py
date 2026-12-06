@@ -24,6 +24,7 @@ gcse = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gcse)
 
 SECTION = re.compile(r'^Section ([A-E])\b', re.I)
+SECTION_HEAD = re.compile(r'^Section ([A-E])\s*(?:$|[:–—-])', re.I)
 TARIFF = re.compile(r'^\[\s*(\d{1,2}) marks?\s*\]$', re.I)
 HEADING = re.compile(r'^(Context|Essay|Option|Topic|Area of study|Text|Source|Extract|Item|Part)\s+([0-9A-Z]{1,2})\b', re.I)
 GROUP_HEADING = re.compile(r'^(Context|Essay|Option|Topic|Area of study|Part)\s+([0-9A-Z]{1,2})\s*[:.–—-]?', re.I)
@@ -32,10 +33,14 @@ INSTRUCTION = re.compile(
     r'Either\b|Or\b|EITHER\b|OR\b|Section [A-E]\b|In this section|Use (?:black|the)|There are|This (?:section|question)|'
     r'Context \d+\s*$|Essay \d+\s*$|Turn over|Spend about|It is recommended|Questions? \d|Extra space|'
     r'In Questions? \d+(?:\s*(?:and|to)\s*\d+)?,? you|CORRECT METHOD|WRONG METHODS?|If you want to|If you wish to|as shown)', re.I)
-PERSIST = re.compile(r'\b(?:Extract|Source|Item|Text|Figure|Table|Scenario|Case study|Data|Insert|Article|Passage)\b', re.I)
+PERSIST = re.compile(r'\b(?:Extracts?|Sources?|Items?|Texts?|Scenario|Case study|Insert|Article|Passage)\b', re.I)
+PART_CHOICE = re.compile(r'\bone of the following\b|\bAnswer either\b|\banswer (?:only )?one of\b', re.I)
 TOTAL_FOR = re.compile(r'^Total for this (context|essay|option|topic|question|section|text)', re.I)
 CHOOSE = re.compile(r'\bAnswer\s+(?:(EITHER)\b|(one|two|three|1|2|3)\s+(?:essay|question|context|topic|option)s?\b'
                     r'(?!\s+(?:on|about)\s+each))', re.I)
+OTHER = re.compile(r'\ball (?:\w+ )?questions in (one|two|three) other\b', re.I)
+SECTION_TARIFF = re.compile(r'\[\s*(\d{1,2}) marks?\s*\]', re.I)
+REF = re.compile(r'\b(Figure|Source|Item|Extract|Text|Table|Insert|Article|Passage)\s+([0-9A-Z]{1,2})\b')
 WORDS = {'one': 1, 'two': 2, 'three': 3, '1': 1, '2': 2, '3': 3, 'either': 1}
 CREDIT = re.compile(r'not (?:be )?reproduced|cannot be reproduced|copyright restrictions|has been removed', re.I)
 
@@ -65,18 +70,23 @@ def extract_questions(path, cover=1, last=None):
             rail = specs[row.page][0]
             if label := gcse.label_of(row, rail):
                 markers.append((i, 'label', label))
-            elif (sec := SECTION.match(row.text)) and len(row.text) < 60:
+            elif (sec := SECTION_HEAD.match(row.text)) and len(row.text) < 60:
                 markers.append((i, 'section', sec[1].upper()))
         units, issues, stems = [], [], {}
+        lead_text, lead_parent, choice_parents = '', None, {}
         sections = OrderedDict()
         section = 'A'
+        section_tariff = {}
         group = None
         context_rows = []
 
         def note_rows(rows):
             nonlocal group
             for r in rows:
-                if (m := CHOOSE.search(r.text)):
+                if (m := OTHER.search(r.text)):
+                    info = sections.setdefault(section, {'choose': None, 'by_heading': False})
+                    info.update(choose=WORDS[m[1].lower()], by_heading=True, skip_first=True)
+                elif (m := CHOOSE.search(r.text)):
                     info = sections.setdefault(section, {'choose': None, 'by_heading': False})
                     info['choose'] = WORDS[(m[1] or m[2]).lower()]
                     if m[1]:
@@ -105,6 +115,8 @@ def extract_questions(path, cover=1, last=None):
             raw = stream[start:end]
             if kind == 'section':
                 section = label
+                if (st := SECTION_TARIFF.search(raw[0].text)):
+                    section_tariff[section] = int(st[1])
                 sections.setdefault(section, {'choose': None, 'by_heading': False})
                 group = None
                 note_rows(raw)
@@ -115,6 +127,11 @@ def extract_questions(path, cover=1, last=None):
             rail = specs[raw[0].page][0]
             tariffs = [(i, m) for i, r in enumerate(raw) if (m := TARIFF.fullmatch(r.text))
                        and r.box.x1 > rail.x1 - 110]
+            follows = markers[cursor+1][2] if cursor+1 < len(markers) else ''
+            if (not tariffs and '.' not in label and section in section_tariff
+                    and not str(follows).startswith(parent + '.')):
+                # One tariff printed in the section heading ("Section C: Essay [30 marks]") for each essay.
+                tariffs = [(len(raw) - 1, [None, str(section_tariff[section])])]
             if not tariffs and '.' not in label:
                 if len(raw) > 1:
                     stems[parent] = raw
@@ -140,6 +157,15 @@ def extract_questions(path, cover=1, last=None):
             if context_rows and context_owner[0] is None:
                 context_owner[0] = parent
             live = context_rows if (context_owner[1] or context_owner[0] == parent) else []
+            if live and context_owner[0] != parent:
+                # Persistent material named "Figure 1" / "Source A" only follows parts that cite it.
+                head = ' '.join(r.text for r in live[:3])
+                refs = {f'{a.lower()} {b}' for a, b in REF.findall(head)}
+                own_text = (text + ' ' + ' '.join(r.text for r in stems.get(parent, []))).lower()
+                if refs and not any(re.search(rf'\b{re.escape(ref)}s?\b', own_text) for ref in refs) \
+                        and not re.search(r'\b(?:extracts?|sources?|items?|figures?|texts?)\b', own_text):
+                    live = []
+            stem_text = ' '.join(r.text for r in stem_rows) + ' ' + (lead_text if lead_parent == parent else '')
             context = list(live)
             if stem_rows:
                 context += stem_rows
@@ -148,11 +174,27 @@ def extract_questions(path, cover=1, last=None):
             ctx_regions = board.merge_regions(board.source_regions(doc, specs, context)) if context else []
             units.append({'label': label, 'parent': parent, 'text': text, 'marks': marks, 'section': section,
                           'group': group, 'page': raw[0].page+1, 'regions': own, 'context_regions': ctx_regions,
-                          'removed': removed, 'context_text': ' '.join(r.text for r in context)[:4000]})
+                          'removed': removed, 'part_choice': choice_parents.setdefault(parent, bool(PART_CHOICE.search(stem_text))), 'context_text': ' '.join(r.text for r in context)[:4000]})
             note_rows(pending)
+            lead_text = ' '.join(r.text for r in pending)
+            nxt_label = gcse.label_of(nxt, specs[nxt.page][0]) if nxt is not None else None
+            lead_parent = nxt_label.partition('.')[0] if nxt_label else None
+            if lead_parent == parent:
+                lead_text = ''
             if block := substantial(pending):
                 context_rows = block
                 context_owner = [None, persistent(block) or group is not None]
+        # Cover rubric per section ("Section A: Answer all questions in Area of study 1 and all questions in two
+        # other Areas of study") when the section page itself does not repeat it.
+        cover_text = ' '.join(doc[0].get_text().split()) if cover else ''
+        for sec, rule in re.findall(r'Section ([A-E]):\s*(Answer[^•]*)', cover_text):
+            info = sections.get(sec)
+            if info is None or info.get('choose'):
+                continue
+            if (m := OTHER.search(rule)):
+                info.update(choose=WORDS[m[1].lower()], by_heading=True, skip_first=True)
+            elif (m := CHOOSE.search(rule)):
+                info['choose'] = WORDS[(m[1] or m[2]).lower()]
         return units, sections, issues
 
 
@@ -161,7 +203,7 @@ def _count(units, groups, choose):
     optional = {l for g in groups for o in g for l in o}
     counted = sum(m for l, m in marks.items() if l not in optional)
     for g, k in zip(groups, choose):
-        counted += sum(sorted((sum(marks[l] for l in o) for o in g), reverse=True)[:k])
+        counted += sum(sorted((sum(marks.get(l, 0) for l in o) for o in g), reverse=True)[:k])
     return counted
 
 
@@ -190,11 +232,18 @@ def choice_groups(units, sections, total=None):
         for u in members:
             by_parent.setdefault(u['parent'], []).append(u['label'])
         parents = list(by_parent.values())
-        options = [list(keyed.values())]
+        options = [list(keyed.values())[1:] if info.get('skip_first') else list(keyed.values())]
         options += [_chunks(parents, n) for n in range(2, len(parents)+1) if len(parents) % n == 0 and n > k]
         options = [o for o in options if len(o) > k]
         if options:
             plan.append((options, k))
+    parts = OrderedDict()
+    for u in units:
+        if u.get('part_choice') and '.' in u['label']:
+            parts.setdefault(u['parent'], []).append([u['label']])
+    for options in parts.values():
+        if len(options) > 1:
+            plan.append(([options], 1))
     import itertools
     best = None
     for combo in itertools.product(*[opts for opts, _ in plan]) if plan else [()]:
@@ -204,10 +253,15 @@ def choice_groups(units, sections, total=None):
             best = (groups, choose, counted)
         if total is not None and counted == total:
             return groups, choose, counted
+    marks = {u['marks'] for u in units}
+    if total and (best is None or best[2] != total) and len(marks) == 1 and len(units) > 1:
+        m = marks.pop()
+        k = total // m
+        if k * m == total and k < len(units):
+            return [[[u['label']] for u in units]], [k], total
     return best if best else ([], [], _count(units, [], []))
 
 
-MS_STOP = re.compile(r'^(?:Assessment [Oo]bjectives? grid|Assessment Objectives|Distribution of marks|Paper [Tt]otal|Total for this (?:essay|context|section)|Essay \d+\s*$|Context \d+\s*$|Section [A-E]\s*$|SECTION [A-E]\b)')
 LEFT_LABEL = re.compile(r'^\s*(?:Q(?:uestion)?\s*)?(\d)\s*(\d)\s*(?:\.\s*(\d{1,2}))?(?=\s|$|[A-Z])')
 
 
@@ -219,10 +273,18 @@ def left_lines(page):
             for span in line['spans']:
                 if span['text'].strip() and span['bbox'][0] < 175 and 40 < span['bbox'][1] < page.rect.height - 40:
                     spans.append(span)
-    spans.sort(key=lambda s: (round(s['bbox'][1]), s['bbox'][0]))
+    spans.sort(key=lambda s: s['bbox'][1])
+    # Cluster spans on one baseline (a label can sit 2pt below its prompt), then read each left to right.
+    clusters = []
+    for span in spans:
+        if clusters and abs(clusters[-1][0]['bbox'][1] - span['bbox'][1]) < 3:
+            clusters[-1].append(span)
+        else:
+            clusters.append([span])
+    spans = [s for c in clusters for s in sorted(c, key=lambda s: s['bbox'][0])]
     rows = []
     for span in spans:
-        if rows and abs(rows[-1]['y'] - span['bbox'][1]) < 3 and span['bbox'][0] - rows[-1]['x1'] < 40:
+        if rows and abs(rows[-1]['y'] - span['bbox'][1]) < 3 and 0 <= span['bbox'][0] - rows[-1]['x1'] + 2 < 42:
             rows[-1]['text'] += ' ' + span['text']
             rows[-1]['x1'] = span['bbox'][2]
         else:
@@ -231,7 +293,7 @@ def left_lines(page):
     return rows
 
 
-ACC_LABEL = re.compile(r'^\s*(\d{1,2})\s{2,}(\d)\s{2,}\S')
+ACC_LABEL = re.compile(r'^\s*(\d{1,2})\s{2,}(\d)(?:\s{2,}|\s*$)')
 
 
 def label_hits(doc, cover):
@@ -240,10 +302,13 @@ def label_hits(doc, cover):
         for r in left_lines(page):
             if r['x'] > 130:
                 continue
-            if m := LEFT_LABEL.match(r['text']):
-                label = f"{int(m[1] + m[2]):02}" + (f'.{int(m[3])}' if m[3] else '')
-            elif (m := ACC_LABEL.match(r['text'])) and r['bold']:
+            bulleted = re.match(r'^[•\s]+(?=\d)', r['text'])
+            if bulleted:
+                r = {**r, 'text': r['text'][bulleted.end():], 'bold': True}
+            if m := ACC_LABEL.match(r['text']):
                 label = f'{int(m[1]):02}.{int(m[2])}'
+            elif m := LEFT_LABEL.match(r['text']):
+                label = f"{int(m[1] + m[2]):02}" + (f'.{int(m[3])}' if m[3] else '')
             elif r['bold'] and re.fullmatch(r'\s*\d{2}\s*', r['text']):
                 label = f"{int(r['text']):02}"
             else:
@@ -310,7 +375,7 @@ def answer_keys(doc):
     keys = {}
     for page in doc:
         text = page.get_text()
-        if not re.search(r'KEY LIST|Keys?\b|Answer key', text, re.I):
+        if not re.search(r'KEY LIST|Keys?\b|Answer key|Multiple[- ]choice', text, re.I):
             continue
         for number, letter in re.findall(r'(?m)^\s*(\d{1,2})\s*\n\s*([A-D])\s*$', text):
             keys.setdefault(int(number), letter)
@@ -327,7 +392,8 @@ def extract_schemes(path, units, cover=1):
                 schemes[u['label']] = {'key': keys[int(u['label'])]}
         expected = [u['label'] for u in units if u['label'] not in schemes]
         markers, missing = scheme_markers(doc, [u for u in units if u['label'] in expected], cover)
-        if missing:
+        if missing and (not markers or missing[0] == expected[0] and markers[0][2] != expected[0]
+                        or len(missing) > max(1, len(expected) // 4)):
             raise ValueError(f'scheme labels missing: {missing}')
         rules = {p.number: horizontal_rules(p) for p in doc}
         for index, (page, y, label) in enumerate(markers):
@@ -336,16 +402,13 @@ def extract_schemes(path, units, cover=1):
             for number in range(page, stop_page+1):
                 p = doc[number]
                 rows = [r for r in board.lines(p) if 45 < r.box.y0 < p.rect.height-48
-                        and not re.match(r'^(?:Copyright|MARK SCHEME)', r.text)]
+                        and not re.match(r'^(?:Copyright|MARK SCHEME|Qu(?:estion)?\s+(?:Part|Answers?|Marking guidance)\b)', r.text)]
                 start = y - 3 if number == page else 50
                 end = stop_y - 3 if number == stop_page else p.rect.height - 50
                 if number == page:
                     start = max((r[0] for r in rules[number] if y-14 < r[0] < y), default=start) - .75
                 if number == stop_page and index+1 < len(markers):
                     end = max((r[0] for r in rules[number] if stop_y-16 < r[0] < stop_y), default=end) - .75
-                tail = [r.box.y0 for r in rows if start + 6 < r.box.y0 < end and MS_STOP.match(r.text)]
-                if tail:
-                    end, stop_page = min(tail) - 2, number
                 body = [r for r in rows if start-1 <= r.box.y0 < end]
                 if not body:
                     continue
@@ -354,9 +417,18 @@ def extract_schemes(path, units, cover=1):
                     start = max(start, min(r.box.y0 for r in body) - 4)
                 if low > start + 2:
                     regions.append(board.source_region(doc, number, fitz.Rect(36, start, p.rect.width-32, low)))
-                if number == stop_page:
-                    break
             if not regions:
                 raise ValueError(f'{label}: empty scheme')
             schemes[label] = regions
+        shared = {}
+        last = None
+        for label in expected:
+            if label in schemes and label not in missing:
+                last = label
+            elif label in missing:
+                if last is None:
+                    raise ValueError(f'scheme labels missing: {missing}')
+                schemes[label] = schemes[last]
+                shared[label] = last
+        schemes['__shared__'] = shared
         return schemes
