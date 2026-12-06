@@ -37,7 +37,7 @@ from tools.boards.common.packs import ROOT, write_json, write_pack
 QUALS = Path(__file__).resolve().parent / 'gcse_quals.json'
 VERSION = 'ocr-gcse-written-bank-v1'
 
-TARIFF = re.compile(r'\[(\d{1,2})\]\s*$')
+TARIFF = re.compile(r'\[(\d{1,2})\]\*?\s*$')
 QLABEL = re.compile(r'^(\d{1,2})\*?(?:\s*\(\s?([a-z])\s?\))?(?:\s*\(\s?([ivx]+)\s?\))?\*?(?=\s|$)')
 PLABEL = re.compile(r'^\(\s?([a-z])\s?\)(?:\s*\(\s?([ivx]+)\s?\))?\*?(?=\s|$)')
 RLABEL = re.compile(r'^\(\s?([ivx]+)\s?\)\*?(?=\s|$)')
@@ -46,6 +46,7 @@ STOP = re.compile(r'^(END OF QUESTION PAPER|ADDITIONAL ANSWER SPACE|Copyright In
 NOISE = re.compile(r'^(©\s?OCR.*|Turn over.*|\d{1,2}$|PLEASE DO NOT WRITE.*|DO NOT WRITE.*|\*\s*\S*\s*\*$|BLANK PAGE.*)', re.I)
 TOTAL = re.compile(r'total mark for this paper is (\d+)', re.I)
 MS_END = re.compile(r'^(Need to get in touch|Appendix|Assessment Objectives? grid|APPENDIX)', re.I)
+QHEAD = re.compile(r'^\*?Question\s+\d')
 ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii']
 
 
@@ -117,15 +118,19 @@ class Labeller:
         return f'{self.q}' + (f'({self.p})' if self.p else '') + (f'({self.r})' if self.r else '')
 
 
-def extract_paper(pdf, last_page=None):
+def extract_paper(pdf, last_page=None, trailing=False):
     """Returns (units, total) where units are [{label, q, marks, regions, section}]."""
     dims = [(p.width, p.height) for p in pdf.pages]
-    cover = ' '.join(r['text'] for r in rows_of(pdf.pages[0]))
-    t = TOTAL.search(cover)
-    total = int(t.group(1)) if t else None
+    # Specimen PDFs can open with a title page or contents: the cover is the page printing the total.
+    first, total = 0, None
+    for i, page in enumerate(pdf.pages[:6]):
+        t = TOTAL.search(' '.join(r['text'] for r in rows_of(page)))
+        if t:
+            first, total = i, int(t.group(1))
+            break
     stream = []
-    pages = pdf.pages[1:last_page] if last_page else pdf.pages[1:]
-    for pi, page in enumerate(pages, start=1):
+    pages = pdf.pages[first + 1:last_page] if last_page else pdf.pages[first + 1:]
+    for pi, page in enumerate(pages, start=first + 1):
         rows = rows_of(page)
         if any(STOP.match(r['text']) for r in rows):
             stream += [(pi, r) for r in rows[:next(i for i, r in enumerate(rows) if STOP.match(r['text']))]]
@@ -137,6 +142,7 @@ def extract_paper(pdf, last_page=None):
     qmargin = min(starts) if starts else 50
     lab = Labeller()
     units, band, label, section, heading_next = [], None, None, None, False
+    extra = {}
     for pi, row in stream:
         if 'gfx' in row:
             continue
@@ -152,9 +158,15 @@ def extract_paper(pdf, last_page=None):
                 heading_next = False
                 continue
             heading_next = False
+        prev_q = lab.q
         got = lab.read(text, row['x0'], qmargin)
         if got:
             label = got
+            if trailing and lab.q != prev_q and band:
+                # Extracts printed after a question's last part belong to that question, not the next.
+                if units and units[-1]['q'] == prev_q:
+                    extra.setdefault(prev_q, []).extend(band)
+                band = None
         if NOISE.match(text) and not TARIFF.search(text):
             continue
         if band is None:
@@ -166,6 +178,8 @@ def extract_paper(pdf, last_page=None):
                           'section': dict(section) if section else None,
                           'text': ' '.join(r['text'] for _, r in band)})
             band = None
+    for u in units:
+        u['rows'] = u['rows'] + extra.get(u['q'], [])
     gfx_by_page = {pi: row['gfx'] for pi, row in stream if 'gfx' in row}
     prev_end = {}
     for u in units:
@@ -197,16 +211,16 @@ def extract_paper(pdf, last_page=None):
     return units, total
 
 
-def ms_pattern(label):
+def ms_pattern(label, full_only=False):
     """Scheme label: the full form ("4 (a) (ii)", "4 a ii"), or a short continuation row that
     prints only the new part ("ii", "(b)") in split label columns."""
     if '#' in label:
         return None
     m = re.match(r'(\d+)((?:\([a-z]+\))*)$', label)
     q, parts = m.group(1), re.findall(r'\(([a-z]+)\)', m.group(2))
-    full = r'\s*'.join([re.escape(q)] + [rf'\(?\s?{p}\s?\)?' for p in parts])
-    alts = [rf'(?:Q(?:uestion)?\.?\s*)?{full}']
-    if parts:
+    full = r'\s*'.join([re.escape(q) + r'\.?'] + [rf'\(?\s?{p}\s?\)?' for p in parts])
+    alts = [rf'\*?(?:Q(?:uestion)?\.?\s*)?\*?{full}']
+    if parts and not full_only:
         alts.append(r'\s*'.join(rf'\(?\s?{p}\s?\)?' for p in parts))
         if len(parts) == 2:
             alts.append(rf'\(?\s?{parts[1]}\s?\)?')
@@ -222,7 +236,7 @@ def scheme_stream(pdf, first_page=0):
         rows = rows_of(page)
         if not started:
             # The marking table starts on the first page with a "Question ... Mark" header.
-            if any(re.match(r'^Question\b.*\b(Answer|Mark)', r['text']) for r in rows):
+            if any(re.match(r'^(\*?Question\s*\d|Quest(?:ion)?\b.*\b(Answer|Mark|Indicative))', r['text']) for r in rows):
                 started = True
             else:
                 continue
@@ -251,7 +265,8 @@ def regions_between(stream, dims, a, b):
 
 
 def best_chain(stream, patterns, margin):
-    cands = [[i for i, (_, row) in enumerate(stream) if pat and row['x0'] < margin and pat.match(row['text'])]
+    cands = [[i for i, (_, row) in enumerate(stream) if pat and (row['x0'] < margin or QHEAD.match(row['text']))
+              and pat.match(row['text'])]
              for pat in patterns]
     best, top = {}, (0, ())
     for k, lines in enumerate(cands):
@@ -273,9 +288,25 @@ def extract_scheme(pdf, units, first_page=0):
     stream, dims = scheme_stream(pdf, first_page)
     if not stream:
         return None
-    margin = min(r['x0'] for _, r in stream) + 40
+    heads = sorted(r['x0'] for _, r in stream if re.match(r'^Question\b', r['text']))
+    # The label column sits under the "Question" header; level grids further down can start further left.
+    margin = (heads[len(heads) // 2] if heads else min(r['x0'] for _, r in stream)) + 40
     labels = [u['label'] for u in units]
-    found = best_chain(stream, [ms_pattern(l) for l in labels], margin)
+    patterns = [ms_pattern(l) for l in labels]
+    found = best_chain(stream, patterns, margin)
+    if len(found) < sum(p is not None for p in patterns):
+        # Some schemes print parts out of paper order (every (a) before every (b)): match each label's
+        # full printed form wherever it first appears instead.
+        used, loose = set(), {}
+        for k, label in enumerate(labels):
+            pat = ms_pattern(label, full_only=True)
+            hit = next((i for i, (_, row) in enumerate(stream) if pat and i not in used
+                        and (row['x0'] < margin or QHEAD.match(row['text'])) and pat.match(row['text'])), None)
+            if hit is not None:
+                loose[k] = hit
+                used.add(hit)
+        if len(loose) > len(found):
+            found = loose
     if 0 not in found or len(found) < 0.6 * len(labels):
         # Question-level fallback.
         qs = list(dict.fromkeys(u['q'] for u in units))
@@ -293,6 +324,8 @@ def extract_scheme(pdf, units, first_page=0):
     out = {}
     for k, label in enumerate(labels):
         j = max(i for i in found if i <= k)
+        if units[j]['q'] != units[k]['q']:
+            return None  # never borrow another question's scheme
         a = found[j]
         nxt = [v for v in starts if v > a]
         out[label] = ('part' if j == k else 'shared', regions_between(stream, dims, a, nxt[0] if nxt else len(stream)))
@@ -353,7 +386,8 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         return None, 'source PDF not available'
     try:
         with pdfplumber.open(qp) as pdf:
-            units, total = extract_paper(pdf, (ms_page - 1) if ms_page and msname == qname else None)
+            units, total = extract_paper(pdf, (ms_page - 1) if ms_page and msname == qname else None,
+                                         trailing=cfg.get('extracts_follow', False))
     except Exception as e:  # noqa: BLE001
         return None, f'question paper unreadable: {e}'
     total = total or paper.get('total_marks')
