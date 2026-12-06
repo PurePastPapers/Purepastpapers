@@ -24,7 +24,12 @@ gcse = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gcse)
 
 SECTION = re.compile(r'^Section ([A-E])\b', re.I)
-TARIFF = re.compile(r'^\[\s*(\d{1,2}) marks?\s*\]$', re.I)
+TARIFF = re.compile(r'^\[\s*(?:(\d{1,2})\s*[x×]\s*)?(\d{1,2}) marks?\s*\]$', re.I)   # "[6 marks]", "[2 x 2 marks]"
+
+
+def tariff_marks(m):
+    return int(m[2]) * (int(m[1]) if m[1] else 1)
+
 HEADING = re.compile(r'^(Context|Essay|Option|Topic|Area of study|Text|Source|Extract|Item|Part)\s+([0-9A-Z]{1,2})\b', re.I)
 GROUP_HEADING = re.compile(r'^(Context|Essay|Option|Topic|Area of study|Part)\s+([0-9A-Z]{1,2})\s*[:.–—-]?', re.I)
 INSTRUCTION = re.compile(
@@ -125,9 +130,9 @@ def extract_questions(path, cover=1, last=None):
             if len(tariffs) > 1:
                 # Several tariffs inside one label: AQA sometimes prints (a)/(b) without sub-labels. Keep the sum.
                 at = tariffs[-1][0]
-                marks = sum(int(m[1]) for _, m in tariffs)
+                marks = sum(tariff_marks(m) for _, m in tariffs)
             else:
-                at, marks = tariffs[0][0], int(tariffs[0][1][1])
+                at, marks = tariffs[0][0], tariff_marks(tariffs[0][1])
             nxt = stream[end] if end < len(stream) else None
             after, pending = board.post_tariff(raw[:at+1], raw[at+1:], nxt, rail)
             cut = next((i for i, r in enumerate(after) if GROUP_HEADING.match(r.text) or SECTION.match(r.text)

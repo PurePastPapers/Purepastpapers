@@ -77,14 +77,17 @@ def main():
         papers, counts = visible(sid, packs[sid], args.include_samples)
         papers = [p for p in papers if args.include_samples or p.get('paper_type', 'real_past_paper') == 'real_past_paper']
         na = [p for p in papers if not counts.get(p['paper_id']) and NOT_WRITTEN.search(p.get('title') or '')]
-        papers = [p for p in papers if p not in na]
+        # Seeded year placeholders with no official paper: the board no longer publishes them, so the
+        # page offers only "Find official source" and score logging. Nothing to chop.
+        nosrc = [p for p in papers if not counts.get(p['paper_id']) and p.get('catalogue_generated') and not p.get('full_paper_pdf_url')]
+        papers = [p for p in papers if p not in na and p not in nosrc]
         missing = [p for p in papers if not counts.get(p['paper_id'])]
         n, c = len(papers), len(papers) - len(missing)
         total += n; covered_total += c
         rows.append({
             'subject_id': sid, 'board': s.get('board'), 'level': s.get('level'), 'subject': s.get('subject'),
             'spec_code': s.get('spec_code'), 'has_written_exam': s.get('has_written_exam', True),
-            'papers': n, 'covered': c, 'not_written': len(na), 'owner': owners.get(s.get('spec_code'), ''), 'questions': sum(counts.values()),
+            'papers': n, 'covered': c, 'not_written': len(na), 'no_public_paper': len(nosrc), 'owner': owners.get(s.get('spec_code'), ''), 'questions': sum(counts.values()),
             'missing': [{'paper_id': p['paper_id'], 'title': p.get('title'), 'year': p.get('year'),
                          'resources_only': p.get('resources_only', False)} for p in missing],
         })
@@ -103,6 +106,10 @@ def main():
     skipped = sum(r['not_written'] for r in rows)
     if skipped:
         print(f"\nNot counted: {skipped} speaking or NEA components with no written paper.")
+    nosrc = sum(r['no_public_paper'] for r in rows)
+    if nosrc:
+        print(f"Not counted: {nosrc} year placeholders whose paper the board no longer publishes "
+              f"({', '.join(sorted(r['subject_id'] for r in rows if r['no_public_paper']))}).")
     none = [r['subject_id'] for r in rows if not r['papers']]
     if none:
         print(f"\nSubjects with no papers listed ({len(none)}): {', '.join(none)}")
