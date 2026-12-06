@@ -140,6 +140,21 @@ Music 7272 (Component 1), Design and Technology: Product Design 7552, Philosophy
 `comp_alias` in the config joins component codes that AQA renamed between series; `skip_comps`
 drops NEA and speaking components.
 
+### Subject expansion batch 3: Eduqas official-link catalogues
+
+`python3 tools/boards/eduqas/catalogue.py --refresh --covers [CODE ...]` reads the public Past
+Papers and Key Documents tabs for the 30 codes in `tools/boards/eduqas/catalogue_quals.json`
+(GCSE C200QS, C510QS, C111QS, C112QS, C100QS, C680QS, C660QS, C670QS, C990QS, C490QS, C600QS,
+C550QS, C480QS; A-level A200QS, A700QS, A150QS, A680QS, A520QS, A510QS, A120QS, A550QS, A290QS,
+A660QS, A110QS, A490QS, A480QS, A710QS, A720QS, A800QS, A820QS) into the
+[resource index](eduqas-resources.json); without arguments it writes data/. Times and maximum
+marks come from each question paper cover (PDFs cached under `PPP_PDF_CACHE`). Covers without a
+mark grid use "carries N marks" statements or, for all-compulsory papers, the tariff sum;
+`component_marks` in the config records the remaining totals worked out from each paper's
+choice rules. `first_year` drops the AS papers Eduqas lists on A-level pages. Modified, braille
+and Welsh-medium files are left out; NEA and speaking components are skipped. A-level
+Psychology Component 3 is not listed yet (its choice rule needs checking).
+
 ### OCR GCSE Psychology source links
 
 The J203 catalogue links both untiered, 90-mark components for November 2021
@@ -229,6 +244,13 @@ PORT=5485 npm start
 PPP_LOCAL_URL=http://127.0.0.1:5485/ node tools/boards/qa/gcse-resource-catalogue.cjs 8132 8582 8585
 ```
 
+## Eduqas practice banks (`tools/boards/eduqas/bank.py`)
+
+`python3 tools/boards/eduqas/bank.py SUBJECT_ID SLUG [--only PAPER_ID ...]` chops an Eduqas question paper
+and mark scheme (cached via `boards_cache.py`) into image-backed practice packs (`data/packs/<slug>/`,
+`data/<slug>-assets/`). A paper is only packed when its tariffs reconcile with the cover maximum and every
+part has a mark-scheme heading; otherwise it stays `resources_only`. Results per paper are logged in
+`eduqas-banks.json`. GCSE Music C660QS stays link-only (listening paper: needs the audio).
 ### Practice banks for Edexcel 1GA0, 1GB0, 1HI0 and Eduqas C120QS (December 2026)
 
 `python3 tools/boards/written/chop.py SUBJECT_ID` turns each catalogued paper into practice units:

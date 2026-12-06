@@ -70,7 +70,7 @@ The Flashcards home has an All tab and one tab per enrolled subject. PurePastPap
 Each PurePastPapers set starts with **Only what I’ve learnt**. `js/flashcards/spec-map.js` maps card spec tags to the site’s spec ids:
 
 - AQA: `PPP::Spec::AQA_PSYCH_4.1.1_b01` becomes `AQA_PSYCH_4.1.1_b1`.
-- Biology: `spec::1.4::ii` becomes `EDX_BIOL_OFF_T1_1.4`.
+- Biology: `spec::1.4::ii` becomes `EDX_BIOL_OFF_T1_1.4`, and core practical `spec::cp::03` becomes `EDX_BIOL_OFF_CP3`.
 - Physics: `spec::002` becomes `EDX_PHYS_S002`.
 - AS Maths: `spec::2.3` becomes the Pure point that ends in `_2.3`.
 
