@@ -1,4 +1,4 @@
-Papers listed: 3837; with practice questions: 2719; missing: 1118
+Papers listed: 3951; with practice questions: 2787; missing: 1164
 
 | Subject | Board | Level | Spec | Papers | In practice | Missing | Questions | Being built by |
 |---|---|---|---|---:|---:|---:|---:|---|
@@ -7,6 +7,7 @@ Papers listed: 3837; with practice questions: 2719; missing: 1118
 | Religious Studies (RE) | WJEC Eduqas | GCSE | C120QS | 71 | 0 | 71 | 0 | Edexcel humanities and Eduqas RS thread |
 | Religious Studies | WJEC Eduqas | A-Level | A120QS | 60 | 0 | 60 | 0 | Eduqas A-level essay subjects thread |
 | Statistics | AQA | GCSE | 8382 | 31 | 0 | 31 | 0 | Second half of AQA GCSE specs thread |
+| Applied Science | Pearson | Level 3 | BTEC National (2016) | 59 | 28 | 31 | 448 |  |
 | English Language | WJEC Eduqas | GCSE | C700QS | 30 | 0 | 30 | 0 | GCSE English, Drama and Spanish thread |
 | Latin | WJEC Eduqas | GCSE | C990QS | 30 | 0 | 30 | 0 | Blocked: WJEC paper host unreachable |
 | Further Mathematics | OCR | A-Level | H645 | 62 | 34 | 28 | 1030 | OCR A-levels thread (PR #200) |
@@ -38,6 +39,7 @@ Papers listed: 3837; with practice questions: 2719; missing: 1118
 | Geology | WJEC Eduqas | GCSE | C480QS | 11 | 0 | 11 | 0 | Blocked: WJEC paper host unreachable |
 | Biology | OCR | A-Level | H420 | 30 | 19 | 11 | 819 | OCR A-levels thread (PR #200) |
 | Physics | OCR | A-Level | H556 | 30 | 19 | 11 | 743 | OCR A-levels thread (PR #200) |
+| Business | Pearson | Level 3 | BTEC National (2016) | 13 | 5 | 8 | 92 |  |
 | Music | WJEC Eduqas | A-Level | A660QS | 8 | 0 | 8 | 0 | Eduqas A-level creative subjects thread |
 | Physical Education (PE) | WJEC Eduqas | A-Level | A550QS | 8 | 0 | 8 | 0 | Blocked: WJEC paper host unreachable |
 | Electronics | WJEC Eduqas | GCSE | C490QS | 14 | 6 | 8 | 190 | Blocked: WJEC paper host unreachable |
@@ -59,8 +61,11 @@ Papers listed: 3837; with practice questions: 2719; missing: 1118
 | Urdu | Edexcel | GCSE | 1UR0 | 42 | 38 | 4 | 340 |  |
 | Business | AQA | A-Level | 7132 | 21 | 18 | 3 | 240 | AQA A-level thread (PR #281) |
 | Food Preparation & Nutrition | AQA | GCSE | 8585 | 7 | 4 | 3 | 143 | Staged PRs #265/#227 |
+| Criminology | WJEC | Level 3 | 4543 | 18 | 15 | 3 | 205 |  |
 | Accounting | AQA | A-Level | 7127 | 14 | 12 | 2 | 255 | AQA A-level thread (PR #281) |
 | French | AQA | A-Level | 7652 | 14 | 12 | 2 | 443 | AQA A-level thread (PR #281) |
+| Information Technology | Pearson | Level 3 | BTEC National (2016) | 13 | 11 | 2 | 182 |  |
+| Sport | Pearson | Level 3 | BTEC National (2016) | 11 | 9 | 2 | 224 |  |
 | Film Studies | WJEC Eduqas | GCSE | C670QS | 14 | 12 | 2 | 132 | Blocked: WJEC paper host unreachable |
 | Media Studies | WJEC Eduqas | GCSE | C680QS | 14 | 12 | 2 | 95 | Blocked: WJEC paper host unreachable |
 | Sociology | WJEC Eduqas | GCSE | C200QS | 14 | 12 | 2 | 276 | Eduqas GCSE humanities thread |
