@@ -161,7 +161,7 @@ MISSING = set()
 
 def fetch(url, cache):
     path = cache / urllib.parse.unquote(url.rsplit('/', 1)[-1])
-    if url in MISSING:
+    if url in MISSING or path.exists() and path.read_bytes()[:5] != b'%PDF-':
         return None
     if not path.exists():
         cache.mkdir(parents=True, exist_ok=True)
@@ -232,7 +232,7 @@ def build_paper(sid, cfg, row, cache, write):
     qp = next((p for p in (fetch(u, cache) for u in qps) if p), None)
     ms = next((p for p in (fetch(u, cache) for u in mss) if p), None)
     qurl = next((u for u in qps if fetch(u, cache) == qp), qps[0]) if qp else qps[0]
-    murl = next((u for u in mss if fetch(u, cache) == ms), None) if ms else (mss[0] if mss else None)
+    murl = next((u for u in mss if fetch(u, cache) == ms), None) if ms else None
     tier = ({'F': 'Foundation', 'H': 'Higher'}.get(comp[-1]) if cfg.get('tiers') else None)
     paper = {'subject_id': sid, 'subject': cfg['subject'], 'board': 'Edexcel', 'level': 'GCSE', 'spec_code': code,
              'paper_id': pid, 'paper_type': 'real_past_paper', 'is_sample': False, 'is_official_sample': False, 'is_as': False,
@@ -363,6 +363,13 @@ def main():
         catalogue, results, rows = [], [], {}
         with Pool() as pool:
             built = pool.starmap(build_paper, [(sid, cfg, row, a.cache, a.write) for row in inv.get(sid, [])])
+        built = [b for b in built if not b[2].startswith(('question paper not public', 'question paper unreadable'))]
+        for paper, _, _ in built:  # a cover the chopper cannot read takes its component's usual total and time
+            for key in ('total_marks', 'duration_minutes'):
+                if not paper[key]:
+                    same = [p[key] for p, _, _ in built if p['paper_code'] == paper['paper_code'] and p[key]]
+                    paper[key] = max(set(same), key=same.count) if same else None
+        built = [b for b in built if b[0]['total_marks'] and b[0]['duration_minutes']]
         for paper, res, why in built:
             catalogue.append(paper)
             rows[paper['paper_id']] = why if res is None else f"ok {len(res['questions'])} units{why[2:]}"
