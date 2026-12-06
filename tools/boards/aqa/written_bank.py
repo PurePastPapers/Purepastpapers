@@ -31,7 +31,7 @@ QUALS = Path(__file__).resolve().parent / 'written_catalogue_quals.json'
 VERSION = 'aqa-written-bank-v1'
 MATHS = {'8365', '7367', '8382'}
 
-TARIFF = re.compile(r'\[(\d{1,2}) marks?\]')
+TARIFF = re.compile(r'\[(?:(\d) ?[x×] ?)?(\d{1,2}) marks?\]')
 BOXED = re.compile(r'^(\d) (\d)(?: ?\.)?(?: (\d)(?: (\d))?)?(?=\s|$)')
 MATHSLABEL = re.compile(r'^(\d{1,2})(?:\s*\(([a-z])\))?(?:\s*\(([ivx]+)\))?(?=\s|$)')
 OPTION = re.compile(r'^[A-D]\s+\S|^[A-D]$')
@@ -42,10 +42,13 @@ RUBRIC = re.compile(r'^(Section [A-D]\b.*|Answer (all|either|one|two|both|questi
                     r'Only one answer per question.*|For each question completely.*|CORRECT METHOD.*|If you want to change.*|'
                     r'If you wish to return.*|as shown\.?$|End of (Question \d+|Section [A-D]).*|\*\s*\*?$|\d{1,2}$|_{4,}.*|\.{5,}.*|'
                     r'Answer\s*\S{0,12}$|Specimen material.*|Version \d\.\d$|Shade the circle.*|You must answer.*|Turn over for.*|'
-                    r'If you (choose|answer|have answered)\b.*|There are \d+ questions?.*)')
+                    r'If you (choose|answer|have answered)\b.*|There are \d+ questions?.*|There are no questions printed.*)')
 FOOTER = re.compile(r'^(IB/[A-Z]/|G/[A-Z/]|[A-Z]{1,3}/[A-Za-z]{2,}/|\(?[A-Z]{3,5}\d{2}\d{4}\w*\)?$|\*\d{2}\*?$)')
-STOP = re.compile(r'^(END OF QUESTIONS|There are no questions printed|Copyright information|Additional page|Question number|'
+ANSWER_FIELD = re.compile(r'_{5,}|\.{8,}|…{3,}')
+CONTEXT = re.compile(r'^(Item|Figure|Fig\.|Table|Source|Text|Extract|Diagram|Read|Study|Look|Photo|Image|Case|Insert|Question|Either|Or)\b', re.I)
+STOP = re.compile(r'^(END OF QUESTIONS|Copyright information|Additional page|Question number|'
                   r'Additional pages?\b)', re.I)
+MS_HEAD = re.compile(r'^(Qu(?:estion)?s?\.?\s+(?:Part|Pt|Marking|Answers?|Mark|Accept|Key idea)\b.*|Question Answers?\b.*|Marking guidance.*|(?:Total )?marks$|Total$|AO\d? ?Marks?$)', re.I)
 MS_END = re.compile(r'^(Copyright information|There are no|END OF|Assessment Objective grid|Assessment objectives? grid)', re.I)
 
 
@@ -139,7 +142,7 @@ def extract_paper(path, maths):
             stream.append((pi, {'gfx': gfx}))
     lab = Labeller(maths)
     current, start, section, sections = None, None, None, {}
-    pending_mc = None
+    pending_mc = translate = None
     for idx, (pi, row) in enumerate(stream):
         if 'gfx' in row:
             continue
@@ -154,25 +157,35 @@ def extract_paper(path, maths):
             current = got
             if section and got['q'] not in sections[section]['questions']:
                 sections[section]['questions'].append(got['q'])
-            if pending_mc is not None:
-                pending_mc = None
-        elif pending_mc is not None and OPTION.match(text) and row['x0'] > 60:
-            units[pending_mc]['rows'].append((pi, row))
-            continue
-        else:
             pending_mc = None
+        elif pending_mc is not None and OPTION.match(text) and row['x0'] > 60 and (
+                not start or (all(spi == pi for spi, _ in start) and any(re.search(r'circle|Shade|Diagram|Figure', r['text'], re.I) for _, r in start))):
+            # Options printed after a multiple-choice tariff (with any figure or instruction between) stay with it.
+            units[pending_mc]['rows'].extend(start or [])
+            units[pending_mc]['rows'].append((pi, row))
+            start = None
+            continue
+        if ANSWER_FIELD.search(text) and not TARIFF.search(text):
+            continue
         if RUBRIC.match(text) or FOOTER.match(text):
             if not TARIFF.search(text):
                 continue
+        if translate is not None and not got and not SECTION.match(text) and not CONTEXT.match(text) and not CHOICE.search(text):
+            units[translate]['rows'].append((pi, row))   # sentences printed under "Translate ... [10 marks]"
+            continue
+        translate = None
+        if not start and not got and not TARIFF.search(text) and len(text.split()) <= 5 and not CONTEXT.match(text):
+            continue   # answer-field captions left from the previous part ("Objective 1", "Income after tax = £")
         if start is None:
             start = []
         start.append((pi, row))
         t = TARIFF.search(text)
         if t and current and not re.search(r'Total', text, re.I):
-            units.append({'label': current['label'], 'q': current['q'], 'marks': int(t.group(1)), 'rows': start,
+            units.append({'label': current['label'], 'q': current['q'], 'marks': int(t.group(1) or 1) * int(t.group(2)), 'rows': start,
                           'section': section})
-            start = None
             pending_mc = len(units) - 1 if not maths else None
+            translate = len(units) - 1 if units[-1]['marks'] >= 5 and any(re.match(r'^(?:\d \d(?: \. \d)? )?Translate\b', r['text']) for _, r in start) else None
+            start = None
     # Graphics above a band's first line on a page belong to it if nothing else is between.
     gfx_by_page = {pi: row['gfx'] for pi, row in stream if 'gfx' in row}
     prev_end = {}
@@ -182,14 +195,20 @@ def extract_paper(path, maths):
             b = bands.setdefault(pi, [row['top'], row['bottom']])
             b[0], b[1] = min(b[0], row['top']), max(b[1], row['bottom'])
         regions = []
-        for pi in sorted(bands):
+        pages = sorted(bands)
+        for pi in pages:
             top, bottom = bands[pi]
+            if pi != pages[-1]:
+                # The unit continues overleaf: figures printed below its last line on this page are part of it.
+                below = [gb for gt, gb in gfx_by_page.get(pi, []) if gt >= bottom - 2]
+                if below:
+                    bottom = max(bottom, max(below))
             floor = prev_end.get(pi, 45)
             for gt, gb in gfx_by_page.get(pi, []):
                 if gt >= floor - 1 and gb <= top + 2 and gt < top:
                     top = min(top, gt)
-                if top < gt < bottom and gb > bottom and gb - bottom < 400:
-                    bottom = gb   # a figure starting inside the band
+                if pi != pages[-1] and top < gt < bottom and gb > bottom and gb - bottom < 400:
+                    bottom = gb   # a figure starting inside the band (below the tariff is answer space)
             w, h = dims[pi]
             regions.append({'page': pi + 1, 'bbox': [round(15 / w, 5), round(max(40, top - 5) / h, 5),
                                                      round((w - 15) / w, 5), round(min(h - 40, bottom + 5) / h, 5)]})
@@ -206,7 +225,7 @@ def extract_paper(path, maths):
     return units, sections
 
 
-def ms_patterns(label, maths):
+def ms_patterns(label, maths, relaxed=False):
     if '#' in label:
         return None, None
     if maths:
@@ -217,7 +236,7 @@ def ms_patterns(label, maths):
         return re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{body}(?![\d(])'), re.compile(rf'^(?:Q(?:u(?:estion)?)?\.?\s*)?{q}(?![\d.])')
     q, _, p = label.partition('.')
     q = int(q)
-    qre = rf'(?:0\s?{q}|{q})' if q >= 10 else rf'0\s?{q}'
+    qre = rf'(?:0\s?{q}|{q})' if q >= 10 or relaxed else rf'0\s?{q}'
     qword = rf'(?:Qu(?:estion)?s?\.?\s*(?:0?{q})|{qre})'
     if p:
         part = re.compile(rf'^{qword}\s?(?:\.\s?|\s){p}(?!\d)')
@@ -228,6 +247,8 @@ def ms_patterns(label, maths):
 
 
 def scheme_lines(path):
+    """Scheme lines in reading order. A line in the first column of a table row carries the row's top
+    (cell_top), because AQA centres the question number vertically in multi-line rows."""
     import pdfplumber
     stream, dims = [], []
     with pdfplumber.open(path) as pdf:
@@ -235,19 +256,36 @@ def scheme_lines(path):
             dims.append((page.width, page.height))
             if pi < 2:
                 continue
+            rows = []
+            try:
+                for table in page.find_tables():
+                    rows += [r.bbox for r in table.rows if r.bbox[0] < 130]
+            except Exception:  # noqa: BLE001
+                rows = []
             for row in page.extract_text_lines():
-                if 40 < row['top'] < page.height - 40 and not re.fullmatch(r'\d{1,2}', row['text'].strip()):
+                if 40 < row['top'] < page.height - 40 and not re.fullmatch(r'\d{1,2}', row['text'].strip()) \
+                        and not MS_HEAD.match(row['text'].strip()):
+                    if row['x0'] < 130:
+                        cell = [r for r in rows if r[1] - 1 <= row['top'] <= r[3] and r[3] - r[1] < page.height * 0.8]
+                        if cell:
+                            row = dict(row, cell_top=min(c[1] for c in cell))
                     stream.append((pi, row))
     return stream, dims
 
 
 def regions_between(stream, dims, a, b):
     bands = {}
+    end_page, end_top = (stream[b][0], stream[b][1].get('cell_top')) if b < len(stream) else (None, None)
     for pi, row in stream[a:b]:
         if MS_END.match(row['text']):
             break
+        if end_top is not None and pi == end_page and row['top'] >= end_top - 1:
+            continue   # the next row's lines printed above its centred label
         box = bands.setdefault(pi, [row['top'], row['bottom']])
         box[0], box[1] = min(box[0], row['top']), max(box[1], row['bottom'])
+    first = stream[a][1].get('cell_top') if a < len(stream) else None
+    if first is not None and stream[a][0] in bands:
+        bands[stream[a][0]][0] = min(bands[stream[a][0]][0], first + 6)
     out = []
     for pi in sorted(bands):
         w, h = dims[pi]
@@ -280,25 +318,68 @@ def best_chain(stream, patterns):
 
 def extract_scheme(path, units, maths):
     stream, dims = scheme_lines(path)
+    return scheme_from(stream, dims, units, maths, False) or (None if maths else scheme_from(stream, dims, units, maths, True))
+
+
+def scheme_from(stream, dims, units, maths, relaxed):
     labels = [u['label'] for u in units]
-    pats = [ms_patterns(l, maths) for l in labels]
+    pats = [ms_patterns(l, maths, relaxed) for l in labels]
     found = best_chain(stream, [p for p, _ in pats])
     out = {}
+    lead = min(found) if found else 0
+    if found and lead and all(u['marks'] == 1 for u in units[:lead]) and len(found) >= 0.6 * (len(labels) - lead):
+        # Multiple-choice keys printed as a grid ("KEY LIST") that the label reader cannot split: the
+        # whole grid is each multiple-choice unit's scheme.
+        first = found[lead]
+        keys = [i for i in range(first) if re.match(r'^(KEY LIST|Answer key|Key list|Multiple[- ]choice (?:answers|key))', stream[i][1]['text'], re.I)]
+        if keys:
+            grid = regions_between(stream, dims, keys[-1], first)
+            for u in units[:lead]:
+                out[u['label']] = ('shared', grid)
+            found[0] = first   # the later loop then treats unit 0 as found; its entry is replaced below
     if 0 in found and len(found) >= 0.6 * len(labels):
+        qs_all = sorted({u['q'] for u in units})
+        whole = {x: ms_patterns(str(x), maths, relaxed)[1] for x in qs_all}
         starts = sorted(found.values())
         for k, label in enumerate(labels):
             j = max(i for i in found if i <= k)
             a = found[j]
             nxt = [v for v in starts if v > a]
             end = nxt[0] if nxt else len(stream)
-            out[label] = ('part' if j == k else 'shared', regions_between(stream, dims, a, end))
+            if label in out and k < lead:
+                continue
+            scope = 'part' if j == k else 'shared'
+            q = units[k]['q']
+            if j != k and q != units[j]['q']:
+                own = whole[q]
+                hit = next((i for i in range(a + 1, end) if stream[i][1]['x0'] < 130 and own and own.match(stream[i][1]['text'].strip())), None)
+                if hit is not None:
+                    a, scope = hit, 'question'
+            later = [whole[x] for x in qs_all if x > q and whole[x]]
+            cut = next((i for i in range(a + 1, end) if stream[i][1]['x0'] < 130 and any(w.match(stream[i][1]['text'].strip()) for w in later)), None)
+            if cut is not None:
+                end = cut
+            out[label] = (scope, regions_between(stream, dims, a, end))
+            if j != k and units[k]['marks'] == 1 and not maths:
+                # Answer grids print a second column of multiple-choice keys mid-line ("01 D ... 06 A").
+                q = units[k]['q']
+                grid = re.compile(rf'(?:^|\s)(?:0\s?{q}|{q})\s?(?:\.\s?\d\s)?\s*[A-D](?:\s|$)' if q >= 10 else rf'(?:^|\s)0\s?{q}\s+[A-D](?:\s|$)')
+                hits = [i for i, (_, row) in enumerate(stream) if grid.search(row['text'])]
+                if len(hits) == 1:
+                    a = b = hits[0]
+                    pg, top = stream[a][0], stream[a][1]['top']
+                    while a > 0 and stream[a - 1][0] == pg and top - stream[a - 1][1]['top'] < 16:
+                        a -= 1
+                    while b + 1 < len(stream) and stream[b + 1][0] == pg and stream[b + 1][1]['top'] - top < 16:
+                        b += 1
+                    out[label] = ('part', regions_between(stream, dims, a, b + 1))
         return out
     # Question-level fallback.
     qs = []
     for u in units:
         if u['q'] not in qs:
             qs.append(u['q'])
-    qfound = best_chain(stream, [ms_patterns(str(q), maths)[1] for q in qs])
+    qfound = best_chain(stream, [ms_patterns(str(q), maths, relaxed)[1] for q in qs])
     if 0 not in qfound or len(qfound) < 0.8 * len(qs):
         return None
     qstarts = sorted(qfound.values())
@@ -321,7 +402,15 @@ def choices(units, sections, total):
     groups, choose = [], []
     for name, sec in sections.items():
         rub = sec['rubric']
-        if not rub or len(sec['questions']) < 2:
+        if not rub:
+            continue
+        alt = re.findall(r'Question (\d+\.\d+) or (?:Question )?(\d+\.\d+)', rub)
+        if alt:
+            for x, y in dict.fromkeys(alt):
+                groups.append([[x], [y]])
+                choose.append(1)
+            continue
+        if len(sec['questions']) < 2:
             continue
         n = 2 if re.search(r'\bAnswer (?:two|2)\b', rub, re.I) else 1
         qs = sec['questions']
@@ -400,7 +489,7 @@ def build_paper(paper, sources, spec_points, subject, write):
     questions, assets = [], {}
     per_min = paper['duration_minutes'] / paper['total_marks']
     resources = [{'label': r['label'].replace(' (PDF)', ''), 'url': r['url']} for r in paper.get('assessment_resources', [])
-                 if r.get('url', '').startswith('https://') and r.get('kind') in ('insert', 'source_booklet', 'pre_release', 'resource')]
+                 if r.get('url', '').startswith('https://') and r.get('kind') in ('insert', 'source_booklet', 'pre_release', 'resource', 'listening_audio')]
     for n, u in enumerate(units):
         safe = re.sub(r'[^0-9A-Za-z]+', '_', u['label']).strip('_').upper()
         qn = f"Q{u['q']:02d}"
@@ -490,11 +579,11 @@ def main():
             if p['paper_id'] in done:
                 p['resources_only'] = False
                 p['question_ids'] = []
-        papers_path.write_text(json.dumps(papers, ensure_ascii=False, indent=1) + '\n')
+        papers_path.write_text(json.dumps(papers, ensure_ascii=False, indent=2) + '\n')
         subject['practice_modes'] = ['picker', 'timed_test']
     if a.write:
         index_path.write_text(json.dumps(index, indent=2) + '\n')
-        (REPO / 'data/subjects.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=1) + '\n')
+        (REPO / 'data/subjects.json').write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + '\n')
     if a.report:
         a.report.parent.mkdir(parents=True, exist_ok=True)
         a.report.write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
