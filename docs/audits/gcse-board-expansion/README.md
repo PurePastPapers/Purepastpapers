@@ -251,3 +251,15 @@ and mark scheme (cached via `boards_cache.py`) into image-backed practice packs 
 `data/<slug>-assets/`). A paper is only packed when its tariffs reconcile with the cover maximum and every
 part has a mark-scheme heading; otherwise it stays `resources_only`. Results per paper are logged in
 `eduqas-banks.json`. GCSE Music C660QS stays link-only (listening paper: needs the audio).
+
+### Subject expansion: AQA GCSE practice banks from official PDFs
+
+`python3 tools/boards/aqa/written_bank.py CODE ... --sources DIR [--write]` chops each catalogue paper's
+official question paper and mark scheme into one scored unit per printed tariff (source-pixel crops), with the
+part's own mark scheme crop (the whole question, or the neighbouring rows, where AQA's scheme does not split it;
+`scheme_scope` records which). A paper is imported only when its tariffs reconcile to the cover maximum, counting
+optional questions once. Listening units link the official audio. Spec tagging is component level.
+Per-paper outcome: [aqa-written-banks-gcse.json](aqa-written-banks-gcse.json).
+
+First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen has no text layer), Economics 8136
+(14), French 8652 and German 8662 (Sample set 1, all six components each).
