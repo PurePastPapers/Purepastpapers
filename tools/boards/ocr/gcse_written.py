@@ -466,9 +466,15 @@ def build(sources, codes):
             list(pool.map(lambda job: fetch(*job), jobs))
         papers, ledger, published = [], [], 0
         index['packs'] = [e for e in index['packs'] if e['subject_id'] != qual['sid']]
+        covers = {id(r): cover(local(sources, code, r['question_paper']['url'])) for r in rows}
+        for row in rows:  # a cover the text layer cannot read takes its component's printed values
+            if None in covers[id(row)]:
+                same = {covers[id(r)] for r in rows if r['component'] == row['component'] and None not in covers[id(r)]}
+                if len(same) == 1:
+                    covers[id(row)] = same.pop()
         for row in rows:
             paper = paper_meta(code, row)
-            paper['total_marks'], paper['duration_minutes'] = cover(local(sources, code, row['question_paper']['url']))
+            paper['total_marks'], paper['duration_minutes'] = covers[id(row)]
             papers.append(paper)
             if 'mark_scheme' not in row:
                 ledger.append({'paper_id': paper['paper_id'], 'status': 'catalogue_only', 'reason': 'no public mark scheme'})
