@@ -295,3 +295,15 @@ of several equal sections) matches the cover total exactly; otherwise it is mark
 partial`, so its questions are practised one by one but it is never sat as a full paper.
 
 Art and Design J170 has no written exam (portfolio plus externally set task), so it is not included.
+
+### Subject expansion: AQA GCSE practice banks from official PDFs
+
+`python3 tools/boards/aqa/written_bank.py CODE ... --sources DIR [--write]` chops each catalogue paper's
+official question paper and mark scheme into one scored unit per printed tariff (source-pixel crops), with the
+part's own mark scheme crop (the whole question, or the neighbouring rows, where AQA's scheme does not split it;
+`scheme_scope` records which). A paper is imported only when its tariffs reconcile to the cover maximum, counting
+optional questions once. Listening units link the official audio. Spec tagging is component level.
+Per-paper outcome: [aqa-written-banks-gcse.json](aqa-written-banks-gcse.json).
+
+First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen has no text layer), Economics 8136
+(14), French 8652 and German 8662 (Sample set 1, all six components each).
