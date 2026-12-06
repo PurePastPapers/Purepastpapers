@@ -255,3 +255,19 @@ History C100QS papers head questions with a centred "QUESTION n" and print SPaG 
 ("Marks for spelling, punctuation ... [3]"); bank.py reads the heading as the question number and adds
 the SPaG tariff to the essay above it. Packed so far: Geography A C111QS, Geography B C112QS, Business
 C510QS, History C100QS (all 116 components), PE C550QS.
+
+### Subject expansion: AQA GCSE practice banks from official PDFs
+
+`python3 tools/boards/aqa/written_bank.py CODE ... --sources DIR [--write]` chops each catalogue paper's
+official question paper and mark scheme into one scored unit per printed tariff (source-pixel crops), with the
+part's own mark scheme crop (the whole question, or the neighbouring rows, where AQA's scheme does not split it;
+`scheme_scope` records which). A paper is imported only when its tariffs reconcile to the cover maximum, counting
+optional questions once. Listening units link the official audio. Spec tagging is component level.
+Per-paper outcome: [aqa-written-banks-gcse.json](aqa-written-banks-gcse.json).
+
+First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen has no text layer), Economics 8136
+(14), French 8652 and German 8662 (Sample set 1, all six components each).
+
+Second batch ([aqa-written-banks-gcse-2.json](aqa-written-banks-gcse-2.json)): Level 2 Further Maths 8365 (12/12),
+Statistics 8382 (26/31; 2019 Paper 1 has no published scheme), Sociology 8192 (14/14), Media Studies 8572 (13/13).
+Music 8271 stays link-only (Section A is a listening paper and needs the audio).
