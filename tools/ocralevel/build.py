@@ -71,7 +71,7 @@ def spec_document(config, tree):
     sections = []
     for s in tree['sections']:
         sid = f"{prefix}_{ident(s['code'])}"
-        topics = [{'id': f"{prefix}_T{ident(t['code'])}", 'code': t['code'], 'title': t['title'], 'kind': 'topic'}
+        topics = [{'id': f"{prefix}_T{ident(t['code'])}", 'code': t['code'], 'title': t['title'], 'kind': 'topic', 'points': []}
                   for t in s['topics']]
         sections.append({'id': sid, 'code': s['code'], 'title': s['title'], 'topics': topics})
     return {'subject_id': config['subject_id'],

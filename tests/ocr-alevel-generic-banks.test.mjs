@@ -25,6 +25,8 @@ test('OCR A-level banks built by tools/ocralevel are registered with practice qu
 test('each OCR A-level pack reconciles printed marks, crops and topic tags', () => {
   for (const config of configs) {
     const spec = json(`data/specs/${config.subject_id}.json`);
+    // The spec tree UI reads topic.points; an empty list makes the topic itself selectable.
+    assert.ok(spec.sections.every((section) => section.topics.every((topic) => Array.isArray(topic.points))), config.subject_id);
     const topics = new Set(spec.sections.flatMap((section) => section.topics.map((topic) => topic.id)));
     for (const entry of index.filter((item) => item.file.startsWith(`${config.slug}/`))) {
       const pack = json(`data/packs/${entry.file}`);
