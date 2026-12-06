@@ -123,6 +123,8 @@ insert into ppp_teacher_private.course_subjects(subject_id, course) values
   ('EDX_GCSE_CS_1CP2', 'gcse-computer-science'),
   ('EDX_GCSE_DRAMA_1DR0', 'gcse-drama'),
   ('EDX_GCSE_DT_1DT0', 'gcse-design-and-technology'),
+  ('EDX_GCSE_ENGLANG_1EN0', 'gcse-english-language'),
+  ('EDX_GCSE_ENGLIT_1ET0', 'gcse-english-literature'),
   ('EDX_GCSE_FREN_1FR1', 'gcse-french'),
   ('EDX_GCSE_GEOG_1GA0', 'gcse-geography'),
   ('EDX_GCSE_GEOG_1GB0', 'gcse-geography'),
