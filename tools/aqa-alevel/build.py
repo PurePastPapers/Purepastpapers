@@ -56,6 +56,7 @@ def build_paper(code, paper, docs, sources, subject):
     if counted != paper['total_marks']:
         raise ValueError(f"marks {counted} != printed total {paper['total_marks']}")
     schemes = alayout.extract_schemes(mpath, units)
+    shared = schemes.pop('__shared__', {})
     slug = slug_of(code)
     point = f"{subject['sp_prefix']}_{paper['paper_code']}"
     insert = docs.get('insert')
@@ -78,6 +79,12 @@ def build_paper(code, paper, docs, sources, subject):
                           'url': page_url(qp['url'], u['page'])}]
             if insert:
                 resources.append({'kind': 'source_booklet', 'label': 'Official insert (PDF)', 'url': insert['url']})
+            if u['section'] == 'A':  # language papers: Section A is listening
+                for extra in paper.get('assessment_resources') or []:
+                    if extra['kind'] == 'listening_audio':
+                        resources.append({'kind': 'audio', 'label': 'Official listening recording (MP3)', 'url': extra['url']})
+                    elif extra['kind'] == 'listening_transcript':
+                        resources.append({'kind': 'transcript', 'label': 'Official transcript (PDF)', 'url': extra['url']})
             ctx = {'official_resources': resources, 'full_question_pdf_url': page_url(qp['url'], u['page']),
                    'full_scheme_pdf_url': ms['url'], 'official_scheme_required': True}
             if u['context_regions']:
@@ -91,7 +98,9 @@ def build_paper(code, paper, docs, sources, subject):
                 scheme_regions, scheme_page = [], None
             else:
                 content = {'question_html': '', 'question_image_url': crop(qdoc, u['regions'], f'{name}.webp'),
-                           'mark_scheme_html': '', 'mark_scheme_image_url': crop(mdoc, scheme, f'{name}_scheme.webp')}
+                           'mark_scheme_html': '', 'mark_scheme_image_url': ''}
+                scheme_name = f"Q{shared[label].replace('.', '_')}_scheme.webp" if label in shared else f'{name}_scheme.webp'
+                content['mark_scheme_image_url'] = crop(mdoc, scheme, scheme_name)
                 scheme_regions, scheme_page = scheme, scheme[0]['page']
             identity = {k: paper[k] for k in ('subject_id', 'subject', 'board', 'level', 'spec_code', 'qualification_code',
                                               'year', 'series', 'is_as', 'is_official_sample')}
@@ -113,7 +122,8 @@ def build_paper(code, paper, docs, sources, subject):
                                'question_source_sha256': qsha, 'scheme_source_sha256': msha,
                                'printed_tariffs': [u['marks']], 'original_parts': [label], 'source_regions': u['regions'],
                                'context_regions': u['context_regions'], 'scheme_regions': scheme_regions,
-                               'part_scheme_check': 'printed_label_or_wording_in_order'}}
+                               'part_scheme_check': (f'shared_with_{shared[label]}' if label in shared
+                                                     else 'printed_label_or_wording_in_order')}}
             if label != parent:
                 record.update(part_label=label, parent_question_id=f'{pid}_Q{parent}')
             questions.append(record)
