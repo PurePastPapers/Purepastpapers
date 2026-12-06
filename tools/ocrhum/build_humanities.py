@@ -547,7 +547,7 @@ def spec_for(cfg, code, inventory, papers_sections):
     codes = cfg.get("component_codes")
     for c, (title, *_rest) in zip(codes, cfg["components"]):
         secs = sorted(papers_sections.get(c, {None}), key=lambda s: str(s))
-        topic = {"id": f"OCR_{code}_{c}", "code": c, "title": title, "points": []}
+        topic = {"id": f"OCR_{code}_{c}_TOPIC", "code": c, "title": title, "points": []}
         for s in secs:
             pid = f"OCR_{code}_{c}_{s or 'ALL'}"
             topic["points"].append({"id": pid, "code": f"{c} {s or ''}".strip(),
