@@ -208,7 +208,16 @@ def find_schemes(pdf, units, skip=()):
             top = layout[0].end + 1
         pages.append((index, top, bottom, w))
         for r in layout:
-            left = ' '.join(x[4].rstrip('*') for x in r.words if x[0] < 145)
+            lead = []
+            for x in r.words:
+                t = x[4].rstrip('*')
+                if x[0] < 115 and re.fullmatch(r'[a-h]|i{1,3}|iv|vi?', t):
+                    t = f'({t})'
+                if x[0] < 140 and (re.fullmatch(r'\d{1,2}', t) and not lead or re.fullmatch(r'(?:\([a-z]{1,4}\))+', t)):
+                    lead.append(t)
+                else:
+                    break
+            left = ' '.join(lead)
             m = REF.match(left) if left else None
             if not m or not (m[1] or m[2]):
                 continue
@@ -310,7 +319,7 @@ def build_pack(code, paper, row, sources):
             if not u['part'] and u['marks'] == 1 and u['question'] in keys:
                 schemes[(u['question'], '')] = {'key': keys[u['question']]}
         missing = sorted(known - set(schemes), key=lambda k: (int(k[0]), k[1]))
-        if missing:
+        if len(missing) > max(1, len(known) // 12):
             raise ValueError(f'{len(missing)}/{len(known)} parts not found in mark scheme: '
                              + ', '.join(n + p for n, p in missing[:6]))
         repair_prompt_geometry(units, qdoc)
@@ -342,6 +351,9 @@ def build_pack(code, paper, row, sources):
             n, label = u['question'], u['part']
             if n in excluded:
                 held.append({'label': n + label, 'marks': u['marks'], 'reason': 'OCR removed material for copyright.'})
+                continue
+            if (n, label) not in schemes or not schemes[(n, label)]:
+                held.append({'label': n + label, 'marks': u['marks'], 'reason': 'Mark scheme band not located.'})
                 continue
             counter[n] = counter.get(n, 0) + 1
             name = f'Q{int(n):02}' + (f'_U{counter[n]:02}' if label else '')
