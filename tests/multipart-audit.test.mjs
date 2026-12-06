@@ -158,7 +158,9 @@ test('frozen multipart test records keep marking against the same verified schem
   for (const [id, review] of Object.entries(testSnapshotRevisions)) {
     const paperId = id.split(/_Q\d+_/)[0];
     const sport = paperId.startsWith('OCR_CTECSPORT_');
-    const slug = sport ? 'ctecsport' : paperId.includes('FM0_') ? 'fmaths' : 'maths';
+    const synergy = paperId.startsWith('AQA_8465_');
+    const slug = sport ? 'ctecsport' : synergy ? 'aqasynergy' : paperId.includes('FM0_') ? 'fmaths' : 'maths';
+    const promptRevised = review.promptRevised ?? false;
     const { questionsById, papersById } = bank(slug, paperId);
     const paper = papersById.get(paperId);
     const subject = { subject_id: paper.subject_id };
@@ -179,12 +181,12 @@ test('frozen multipart test records keep marking against the same verified schem
     const resolved = resolveTestSnapshot(original, bundle);
     const question = questionsById.get(id);
     assert.equal(resolved.get(id)?.question, question, id);
-    assert.equal(resolved.get(id)?.promptRevised, review.promptRevised, id);
+    assert.equal(resolved.get(id)?.promptRevised, promptRevised, id);
     const checksums = async (paths) => new Map(paths.map((path) => [path, path]));
     const pinned = await pinTestCrops(original, resolved, { checksums });
     const verified = await verifyTestCrops(pinned, resolved, { checksums });
     assert.equal(verified.get(id)?.schemeRevised, false, id);
-    assert.equal(verified.get(id)?.promptRevised, review.promptRevised, id);
+    assert.equal(verified.get(id)?.promptRevised, promptRevised, id);
     const score = scoreTestSnapshot(original, { mode: 'parts', marks: { [id]: question.marks }, chosenOptions: [] }, verified);
     assert.equal(score.awarded, question.marks, id);
 

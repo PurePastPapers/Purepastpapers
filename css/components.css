@@ -20,6 +20,12 @@
   white-space: nowrap;
   transition: background 0.12s, border-color 0.12s, transform 0.06s;
 }
+.btn--wrap-label {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .btn:hover {
   background: var(--surface-2);
   border-color: var(--ink-3);
