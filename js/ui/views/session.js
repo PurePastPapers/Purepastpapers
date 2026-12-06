@@ -12,7 +12,8 @@ import * as api from '../../data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
-import { assessmentResourceLinks } from '../assessment-resources.js';
+import { assessmentResourceLinks, furtherMathsOptionBooklet } from '../assessment-resources.js';
+import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
 import { ANSWER_MIN, observeQuestionLayouts, placeQuestion } from '../question-fit.js';
@@ -111,10 +112,12 @@ export async function mount(element, context) {
 
   const paperPdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
   const paperResources = assessmentResourceLinks(paper);
+  const optionPractice = isAqaFurtherMathsPaper3Option(paper);
   const paperReport = reportSourceUrl(paper);
   const paperInstructions = () => fullPaper && (paper?.choice_note || paperPdf || paperResources.length)
     ? html`<details class="card fold runner__paper-instructions" open>
         <summary>Paper instructions and resources</summary>
+        ${optionPractice ? html`<p>${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
         ${paper?.choice_note ? html`<p>${paper.choice_note}</p>` : ''}
         <div class="row row--tight">
           ${paperPdf ? html`<a class="btn btn--sm" href="${paperPdf}" target="_blank" rel="noopener">Original question paper (PDF)</a>` : ''}
@@ -766,6 +769,7 @@ export async function mount(element, context) {
             </h1>
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
+          ${furtherMathsOptionBooklet([bundle.papersById.get(question.paper_id)])}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
         </article>
         <div class="stack runner__side">
@@ -893,6 +897,7 @@ export async function mount(element, context) {
                 <div class="row row--tight">${marksPill(total)} ${zoomButton('question')}</div>
               </header>
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
+              ${furtherMathsOptionBooklet(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
               ${linkedParts(item, { scheme: revealed && each })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
               ${revealed && each ? aiMarkingNote() : ''}
@@ -968,7 +973,7 @@ export async function mount(element, context) {
                 <h1 class="h2" tabindex="-1">${session.title}</h1>
                 <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
               </header>` : ''}
-              ${paperInstructions()}
+              ${fullPaper ? paperInstructions() : furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
               ${items.map((item, position) => {
                 const question = item.questions[0];
                 const id = question.question_id;
@@ -1096,6 +1101,10 @@ export async function mount(element, context) {
 
   function drawWholePaper() {
     const pdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
+    const countdown = fmtMinutes(session.time_limit_minutes);
+    const pacing = session.extra_time_pct
+      ? `You have ${countdown}: ${optionPractice ? 'option practice of' : "the exam's"} ${fmtMinutes(session.base_minutes)} plus your ${session.extra_time_pct}% extra time.`
+      : `You have ${countdown}${optionPractice ? ' for this option practice' : ', as in the exam'}.`;
     setHtml(
       element,
       html`<div class="runner">
@@ -1104,9 +1113,10 @@ export async function mount(element, context) {
           ? banner(html`<strong>Paused.</strong> The clock is stopped. <button type="button" class="linkbtn" data-pause>Resume</button>`, { type: 'warn' })
           : ''}
         <article class="card stack">
-          <h1 class="h2" tabindex="-1">Sit the paper</h1>
+          <h1 class="h2" tabindex="-1">${optionPractice ? 'Practise the option' : 'Sit the paper'}</h1>
+          ${optionPractice ? html`<p class="muted">${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
           <p class="muted">
-            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? (session.extra_time_pct ? `You have ${fmtMinutes(session.time_limit_minutes)}: the exam's ${fmtMinutes(session.base_minutes)} plus your ${session.extra_time_pct}% extra time.` : `You have ${fmtMinutes(session.time_limit_minutes)}, as in the exam.`) : 'There is no time limit.'}
+            Work through the paper from its PDF or a printed copy. ${session.timer.mode === 'countdown' ? pacing : 'There is no time limit.'}
             When you finish, mark it with the mark scheme and enter your total out of ${session.total_marks}.
           </p>
           <div class="row">

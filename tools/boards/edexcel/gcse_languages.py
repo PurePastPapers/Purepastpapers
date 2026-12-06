@@ -7,12 +7,14 @@ specifications, public past papers).
 
   python3 tools/boards/edexcel/gcse_languages.py fetch   # snapshot Pearson listings
   python3 tools/boards/edexcel/gcse_languages.py build --cache /tmp/edx-lang [--only 1IN0]
+  python3 tools/boards/edexcel/gcse_languages.py listening-zip-guidance  # metadata only
 
 Questions are cut at Pearson's printed "(Total for Question N = M marks)" lines,
 so every unit carries the board's own tariff. Mark-scheme crops start at the row
 for the question number and stop at the next question's row. Listening units get
 the official MP3 with per-question start and end times taken from Pearson's
-tracked recording (one track per question after the introduction).
+tracked recording (one track per question after the introduction). The two
+reviewed specimen ZIPs instead contain a continuous MP3 and Pearson's timestamp PDF.
 """
 import argparse
 import io
@@ -66,6 +68,90 @@ OPTION = re.compile(r'If you (?:answer|choose) Question\s*(\d{1,2})\s*\(([a-d])\
 FILLER = re.compile(r'^[\s.•…_·\-]*$|^(?:BLANK PAGE|DO NOT WRITE|Turn over|TOTAL FOR (?:SECTION|PAPER)|'
                     r'QUESTION \d+ BEGINS|\*[A-Z0-9]+\*)', re.I)
 TRANSLATION = re.compile(r'translat|tradu|übersetz|翻译|翻譯|ترجم', re.I)
+
+
+LISTENING_END_NOTICE = (
+    'Follow Pearson’s recording to the end, even if the site timer reaches zero. '
+    'You can keep editing your answers and choose Finish when the recording ends.'
+)
+LISTENING_READING_NOTE = 'Includes five minutes of reading time.'
+
+
+# Cues from the timing PDFs enclosed in these exact Pearson ZIPs. Single
+# cues are question-title starts so listeners keep all plays and pauses.
+VERIFIED_LISTENING_ZIPS = {
+    'EDX_1FR1_SAMPLE_1_2F': {
+        'slug': 'edxfrench',
+        'zip': HOST + '/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/'
+                      'gcse-french-paper-2-listening-foundation-audio-recording.zip',
+        # GCSE_French_Paper_2_Listening_Foundation_audio_timestamps.pdf (v2.0)
+        'first_title': 'Shopping',
+        'cues': (
+            '6:15', '8:06', '9:37', '12:03', '13:41', '15:47', '18:06', '20:21', '23:45', '26:32',
+            '30:05 for 11(a) and 32:11 for 11(b)',
+            '34:58 for the dictation instructions. The instructions and example for sentences 1–3 begin at 35:41. '
+            'For sentences 4–6, they begin at 39:55',
+        ),
+    },
+    'EDX_1GN1_SAMPLE_1_2H': {
+        'slug': 'edxgerman',
+        'zip': HOST + '/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/'
+                      'gcse-german-paper-2-listening-higher-audio-recording.zip',
+        # GCSE German_Paper 2_Listening transcript_timestamps_Higher.pdf (v2.0)
+        'first_title': 'Holiday destination',
+        'cues': (
+            '6:15', '8:40', '12:44', '16:08', '19:35', '24:02', '27:01',
+            '33:00 for 8(a) and 36:57 for 8(b)',
+            '40:48 for 9(a) and 44:42 for 9(b)',
+            '48:56 for the dictation instructions. The instructions and example for sentences 1–2 begin at 49:44. '
+            'For sentences 3–6, they begin at 53:10',
+        ),
+    },
+}
+
+
+def set_zip_listening_guidance(question, zip_url):
+    verified = VERIFIED_LISTENING_ZIPS.get(question['paper_id'])
+    if verified is None:
+        question['content']['question_html'] = (
+            '<p>Open the recording in Pearson’s ZIP. If a timing guide is provided, use it to find this question.</p>'
+        )
+        return
+    if zip_url != verified['zip']:
+        raise ValueError(f"{question['paper_id']}: ZIP URL does not match the reviewed timing guide")
+    number = int(question['question_number'])
+    if not 1 <= number <= len(verified['cues']):
+        raise ValueError(f"{question['paper_id']}: no verified cue for question {number}")
+    guidance = f"Open the MP3 in Pearson’s ZIP. Seek to {verified['cues'][number - 1]}."
+    if number == 1:
+        question['preview_text'] = f"{question['tier']} listening · Question 1: {verified['first_title']}"
+        guidance += f' For a full-paper sitting, play from 0:00. {LISTENING_END_NOTICE}'
+    question['content']['question_html'] = f'<p>{guidance}</p>'
+
+
+def update_zip_listening_packs():
+    # Apply the same wording as the full builder without touching source files
+    # or rendering crops again.
+    for paper_id, verified in VERIFIED_LISTENING_ZIPS.items():
+        path = ROOT / 'data/packs' / verified['slug'] / f'{paper_id}.json'
+        pack = json.loads(path.read_text())
+        paper, = pack['papers']
+        if paper['paper_id'] != paper_id or not any(
+            link['url'] == verified['zip'] for link in paper.get('assessment_resources', [])
+        ):
+            raise ValueError(f'{paper_id}: pack does not contain the reviewed paper and recording')
+        paper['duration_note'] = f'{LISTENING_READING_NOTE} {LISTENING_END_NOTICE}'
+        questions = pack['questions']
+        expected = [f'{paper_id}_Q{number:02d}' for number in range(1, len(verified['cues']) + 1)]
+        if [question['question_id'] for question in questions] != expected:
+            raise ValueError(f'{paper_id}: question IDs do not match the reviewed timing guide')
+        for question in questions:
+            downloads = [link['url'] for link in question['context']['official_resources']
+                         if link['kind'] == 'recording_download']
+            if downloads != [verified['zip']]:
+                raise ValueError(f"{question['question_id']}: expected the exact reviewed ZIP")
+            set_zip_listening_guidance(question, downloads[0])
+        write_json(path, pack)
 
 
 def norm(text):
@@ -483,15 +569,17 @@ def build_paper(code, key, paper, files, cache, rows, packs):
                 res.append(audio)
             elif files.get('audio_zip'):
                 res.append({'kind': 'recording_download', 'label': f'Download {tier} recording (ZIP)', 'url': files['audio_zip']})
-                q['content']['question_html'] = (f'<p>Play track {n} of the downloaded recording '
-                                                  'or use the timing guide in the ZIP.</p>')
+                set_zip_listening_guidance(q, files['audio_zip'])
         questions.append(q)
     row['question_ids'] = [q['question_id'] for q in questions]
     if choice:
         row['choice_groups'] = list(choice.values())
         row['choice_note'] = 'Answer one option in each question with a choice.'
     if skill == 'Listening':
-        row['duration_note'] = 'Includes five minutes of reading time.'
+        row['duration_note'] = LISTENING_READING_NOTE
+        verified_zip = VERIFIED_LISTENING_ZIPS.get(pid)
+        if verified_zip and files.get('audio_zip') == verified_zip['zip'] and not files.get('mp3'):
+            row['duration_note'] += f' {LISTENING_END_NOTICE}'
         row['assessment_note'] = ('Each question plays its own part of the official recording.' if times else
                                   'Use the official recording linked with each question.')
     packs.append(write_pack(slug, {k: v for k, v in row.items() if v is not None}, questions,
@@ -535,12 +623,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='cmd', required=True)
     sub.add_parser('fetch')
+    sub.add_parser('listening-zip-guidance')
     b = sub.add_parser('build')
     b.add_argument('--cache', type=Path, required=True)
     b.add_argument('--only', action='append')
     args = parser.parse_args()
     if args.cmd == 'fetch':
         return fetch()
+    if args.cmd == 'listening-zip-guidance':
+        return update_zip_listening_packs()
     sources = json.loads(SOURCES.read_text())
     index_path = ROOT / 'data/packs/index.json'
     index = json.loads(index_path.read_text())

@@ -93,6 +93,8 @@ def kind_of(label, series):
         return 'erratum'
     if series == 'Sample' and re.search(r'question paper(?:,| and| &) +mark scheme', label):
         return 'sample_paper_scheme_and_booklet' if re.search(r'answer book(?:let)?', label) else 'sample_paper_and_scheme'
+    if re.search(r'advance notice', label):
+        return 'advance_notice'
     if re.search(r'answer book(?:let)?|answer sheet|\bpab\b', label):
         return 'answer_booklet'
     if re.search(r'formulae|formula booklet|data (?:booklet|sheet)', label):
