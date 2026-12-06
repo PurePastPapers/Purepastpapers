@@ -1,0 +1,525 @@
+{
+  "J351": {
+    "sid": "OCR_GCSE_ENGLANG_J351",
+    "slug": "ocrgcseenglang",
+    "subject": "English Language",
+    "path": "english-language-j351-from-2015",
+    "category": "Humanities (Essay)",
+    "group": "arts",
+    "notes": "Communicating information and ideas (J351/01) and Exploring effects and impact (J351/02); reading questions use the official insert",
+    "topics": {
+      "READ": "Reading: understanding and analysing texts",
+      "WRITE": "Writing: non-fiction and creative"
+    },
+    "points": {
+      "READ": [
+        "Retrieving and inferring information",
+        "Analysing language and structure",
+        "Comparing and evaluating texts"
+      ],
+      "WRITE": [
+        "Non-fiction writing",
+        "Imaginative writing"
+      ]
+    },
+    "default_topic": "READ",
+    "keyword_topics": {
+      "\\b(write|writing)\\b": "WRITE"
+    },
+    "point_rules": {
+      "READ": [
+        [
+          "\\b(compare|evaluat\\w*|how far|to what extent|both texts)\\b",
+          "3"
+        ],
+        [
+          "\\b(language|structure|analys\\w*|explore how|how does the writer)\\b",
+          "2"
+        ]
+      ],
+      "WRITE": [
+        [
+          "\\b(story|narrative|descri\\w*|imaginative|picture|image)\\b",
+          "2"
+        ]
+      ]
+    },
+    "choice": true
+  },
+  "J352": {
+    "sid": "OCR_GCSE_ENGLIT_J352",
+    "slug": "ocrgcseenglit",
+    "subject": "English Literature",
+    "path": "english-literature-j352-from-2015",
+    "category": "Humanities (Essay)",
+    "group": "arts",
+    "notes": "Modern and literary heritage texts (J352/01) and Poetry and Shakespeare (J352/02); one question per set text",
+    "topics": {
+      "MOD": "Modern prose or drama",
+      "C19": "19th-century prose",
+      "POET": "Poetry across time",
+      "SHAK": "Shakespeare"
+    },
+    "points": {
+      "MOD": [
+        "Comparing an extract with the linked literary heritage text",
+        "Exploring the modern text"
+      ],
+      "C19": [
+        "Extract-based response",
+        "Whole-text essay"
+      ],
+      "POET": [
+        "Comparing anthology poems",
+        "Unseen poetry"
+      ],
+      "SHAK": [
+        "Extract-based response",
+        "Whole-play essay"
+      ]
+    },
+    "default_topic": "MOD",
+    "section_topics": {
+      "modern": "MOD",
+      "19th": "C19",
+      "nineteenth": "C19",
+      "poetry": "POET",
+      "shakespeare": "SHAK"
+    },
+    "component_topics": {
+      "11": "MOD",
+      "12": "C19",
+      "21": "POET",
+      "22": "SHAK"
+    },
+    "point_rules": {
+      "MOD": [
+        [
+          "\\b(explore|elsewhere|in the play|in the novel)\\b",
+          "2"
+        ]
+      ],
+      "C19": [
+        [
+          "\\b(explore|elsewhere|in the novel|whole)\\b",
+          "2"
+        ]
+      ],
+      "POET": [
+        [
+          "\\bunseen\\b|\\b(this poem)\\b",
+          "2"
+        ]
+      ],
+      "SHAK": [
+        [
+          "\\b(explore|elsewhere|in the play|whole)\\b",
+          "2"
+        ]
+      ]
+    },
+    "choice": true,
+    "extracts_follow": true
+  },
+  "J316": {
+    "sid": "OCR_GCSE_DRAMA_J316",
+    "slug": "ocrgcsedrama",
+    "subject": "Drama",
+    "path": "drama-j316-from-2016",
+    "category": "Humanities (Essay)",
+    "group": "arts",
+    "notes": "Drama: performance and response (J316/04): set text study and live theatre evaluation; devising and performing components are practical",
+    "topics": {
+      "TEXT": "Studying a set performance text",
+      "LIVE": "Analysing and evaluating live theatre"
+    },
+    "points": {
+      "TEXT": [
+        "Context, characters and staging",
+        "Performing and directing choices",
+        "Design choices"
+      ],
+      "LIVE": [
+        "Analysing and evaluating a live performance"
+      ]
+    },
+    "default_topic": "TEXT",
+    "section_topics": {
+      "section b": "LIVE",
+      "live": "LIVE",
+      "section a": "TEXT"
+    },
+    "point_rules": {
+      "TEXT": [
+        [
+          "\\b(design\\w*|costume|lighting|sound|set|props?|staging)\\b",
+          "3"
+        ],
+        [
+          "\\b(perform\\w*|actor|direct\\w*|voice|movement|gesture)\\b",
+          "2"
+        ]
+      ]
+    }
+  },
+  "J309": {
+    "sid": "OCR_GCSE_FOOD_J309",
+    "slug": "ocrgcsefood",
+    "subject": "Food Preparation & Nutrition",
+    "path": "food-preparation-and-nutrition-j309-from-2016",
+    "category": "Applied / Mixed",
+    "group": "applied",
+    "notes": "Food preparation and nutrition written paper (J309/01); investigation and preparation tasks are non-exam assessment",
+    "topics": {
+      "NUT": "Nutrition",
+      "FOOD": "Food",
+      "COOK": "Cooking and food preparation",
+      "SKILL": "Skills requirements"
+    },
+    "points": {
+      "NUT": [
+        "Nutrients",
+        "Nutritional needs and health"
+      ],
+      "FOOD": [
+        "Food commodities",
+        "Food provenance and food security",
+        "Food spoilage"
+      ],
+      "COOK": [
+        "Factors affecting food choice",
+        "Preparation and cooking techniques",
+        "Developing recipes and meals"
+      ],
+      "SKILL": [
+        "Food preparation skills"
+      ]
+    },
+    "default_topic": "COOK",
+    "keyword_topics": {
+      "\\b(protein|carbohydrate|fat|fibre|vitamin|mineral|calcium|iron|nutrient\\w*|diet\\w*|energy|obesity|deficien\\w*|anaemia|eatwell|health\\w*)\\b": "NUT",
+      "\\b(bacteria|spoil\\w*|mould|yeast|enzym\\w*|food poisoning|storage|store|temperature|high.risk|use.by|best.before|hygiene|contamina\\w*)\\b": "FOOD",
+      "\\b(seasonal|local|organic|food miles|waste|sustainab\\w*|farm\\w*|grown|reared|caught|processing|fortif\\w*|genetic\\w*|food security|origin|provenance)\\b": "FOOD"
+    },
+    "point_rules": {
+      "NUT": [
+        [
+          "\\b(life stage|age|pregnan\\w*|elderly|teenager|child\\w*|diet\\w*|health\\w*|obesity|deficien\\w*|eatwell)\\b",
+          "2"
+        ]
+      ],
+      "FOOD": [
+        [
+          "\\b(bacteria|spoil\\w*|mould|yeast|enzym\\w*|food poisoning|storage|store|temperature|use.by|hygiene)\\b",
+          "3"
+        ],
+        [
+          "\\b(seasonal|local|organic|food miles|waste|sustainab\\w*|farm\\w*|grown|processing|fortif\\w*|security|provenance)\\b",
+          "2"
+        ]
+      ],
+      "COOK": [
+        [
+          "\\b(recipe|menu|dish|meal|plan\\w*|modify|adapt)\\b",
+          "3"
+        ],
+        [
+          "\\b(cook\\w*|bak\\w*|boil\\w*|fry\\w*|grill\\w*|heat\\w*|method|technique|gelatini[sz]ation|coagulat\\w*|aerat\\w*|emulsi\\w*|dextrini[sz]ation|caramel\\w*|raising agent)\\b",
+          "2"
+        ]
+      ]
+    }
+  },
+  "J310": {
+    "sid": "OCR_GCSE_DT_J310",
+    "slug": "ocrgcsedt",
+    "subject": "Design and Technology",
+    "path": "design-and-technology-j310-from-2017",
+    "category": "Applied / Mixed",
+    "group": "applied",
+    "notes": "Principles of design and technology (J310/01) with its insert; the iterative design challenge is non-exam assessment",
+    "topics": {
+      "PRIN": "Core and specialist principles",
+      "DES": "Designing principles"
+    },
+    "points": {
+      "PRIN": [
+        "Materials and their properties",
+        "Manufacturing processes and techniques",
+        "Technology, energy and systems",
+        "Calculations and data"
+      ],
+      "DES": [
+        "Users, needs and requirements",
+        "Design strategies and communication",
+        "Sustainability, society and the environment"
+      ]
+    },
+    "default_topic": "PRIN",
+    "keyword_topics": {
+      "\\b(user|client|stakeholder|design brief|specification|sketch\\w*|model\\w*|iterat\\w*|design\\w*|sustainab\\w*|environment\\w*|social|moral|ethic\\w*|recycl\\w*|life cycle)\\b": "DES"
+    },
+    "point_rules": {
+      "PRIN": [
+        [
+          "\\b(calculat\\w*|area|volume|percentage|ratio|scale|graph|mean|mm|cm|kg)\\b",
+          "4"
+        ],
+        [
+          "\\b(energy|electronic\\w*|circuit|system\\w*|mechanism\\w*|gear\\w*|lever\\w*|cam|pulley|sensor\\w*|motor|battery|solar)\\b",
+          "3"
+        ],
+        [
+          "\\b(manufactur\\w*|process\\w*|tool\\w*|machine\\w*|cnc|laser|mould\\w*|cast\\w*|join\\w*|finish\\w*|batch|mass production|jig|template)\\b",
+          "2"
+        ]
+      ],
+      "DES": [
+        [
+          "\\b(sustainab\\w*|environment\\w*|social|moral|ethic\\w*|recycl\\w*|life cycle|carbon)\\b",
+          "3"
+        ],
+        [
+          "\\b(sketch\\w*|model\\w*|iterat\\w*|communicat\\w*|drawing|cad|prototype)\\b",
+          "2"
+        ]
+      ]
+    }
+  },
+  "J282": {
+    "sid": "OCR_GCSE_LATIN_J282",
+    "slug": "ocrgcselatin",
+    "subject": "Latin",
+    "path": "latin-j282-from-2016",
+    "category": "Languages",
+    "group": "languages",
+    "notes": "Language (J282/01) plus two of Prose literature A/B, Verse literature A/B, Literature and culture (J282/02-06); set texts change every two years",
+    "topics": {
+      "LANG": "Latin language",
+      "PROSE": "Prose literature",
+      "VERSE": "Verse literature",
+      "CULT": "Literature and culture"
+    },
+    "points": {
+      "LANG": [
+        "Comprehension",
+        "Translation into English",
+        "Grammar and syntax",
+        "English into Latin"
+      ],
+      "PROSE": [
+        "Comprehension and translation of set texts",
+        "Literary appreciation"
+      ],
+      "VERSE": [
+        "Comprehension, translation and scansion of set texts",
+        "Literary appreciation"
+      ],
+      "CULT": [
+        "Cultural topic study",
+        "Set literature in translation"
+      ]
+    },
+    "default_topic": "LANG",
+    "component_topics": {
+      "01": "LANG",
+      "02": "PROSE",
+      "03": "PROSE",
+      "04": "VERSE",
+      "05": "VERSE",
+      "06": "CULT"
+    },
+    "point_rules": {
+      "LANG": [
+        [
+          "\\binto latin\\b",
+          "4"
+        ],
+        [
+          "\\btranslate\\b",
+          "2"
+        ],
+        [
+          "\\b(case|tense|mood|person|number|gender|stem|derived?|construction|clause|parse|identify)\\b",
+          "3"
+        ]
+      ],
+      "PROSE": [
+        [
+          "\\b(how does|effective|style|vivid|dramatic|discuss|appreciat\\w*|portray\\w*|choice of words|three)\\b",
+          "2"
+        ]
+      ],
+      "VERSE": [
+        [
+          "\\b(how does|effective|style|vivid|dramatic|discuss|appreciat\\w*|portray\\w*|choice of words)\\b",
+          "2"
+        ]
+      ],
+      "CULT": [
+        [
+          "\\b(passage|translation|set text|author|poem|poet|writer|literature)\\b",
+          "2"
+        ]
+      ]
+    },
+    "choice": true
+  },
+  "J199": {
+    "sid": "OCR_GCSE_CLASSCIV_J199",
+    "slug": "ocrgcseclassciv",
+    "subject": "Classical Civilisation",
+    "path": "classical-civilisation-j199-from-2017",
+    "category": "Humanities (Essay)",
+    "group": "humanities",
+    "notes": "Thematic study (J199/11 Myth and religion or J199/12 Women in the ancient world) plus a literature and culture paper (J199/21-23)",
+    "topics": {
+      "MYTH": "Myth and religion",
+      "WOMEN": "Women in the ancient world",
+      "HOMER": "The Homeric world",
+      "CITY": "Roman city life",
+      "WAR": "War and warfare"
+    },
+    "points": {
+      "MYTH": [
+        "Gods, heroes and the world of myth",
+        "Festivals, temples and religious practice",
+        "Literary sources"
+      ],
+      "WOMEN": [
+        "Women in myth and legend",
+        "Women in Greek and Roman society",
+        "Literary sources"
+      ],
+      "HOMER": [
+        "Mycenaean culture and society",
+        "Homer's Odyssey"
+      ],
+      "CITY": [
+        "Roman society, home and entertainment",
+        "Roman literature"
+      ],
+      "WAR": [
+        "Greek and Roman warfare",
+        "Virgil's Aeneid and war literature"
+      ]
+    },
+    "default_topic": "MYTH",
+    "component_topics": {
+      "11": "MYTH",
+      "12": "WOMEN",
+      "21": "HOMER",
+      "22": "CITY",
+      "23": "WAR"
+    },
+    "point_rules": {
+      "MYTH": [
+        [
+          "\\b(passage|lines?|ovid|homer|virgil|hesiod|source [a-z])\\b",
+          "3"
+        ],
+        [
+          "\\b(festival\\w*|temple\\w*|sacrific\\w*|ritual\\w*|priest\\w*|worship\\w*|death|burial|underworld)\\b",
+          "2"
+        ]
+      ],
+      "WOMEN": [
+        [
+          "\\b(passage|lines?|ovid|homer|virgil|livy|euripides|source [a-z])\\b",
+          "3"
+        ],
+        [
+          "\\b(society|marriage|wife|wives|household|politic\\w*|law|citizen\\w*|spart\\w*|athen\\w*|roman women)\\b",
+          "2"
+        ]
+      ],
+      "HOMER": [
+        [
+          "\\b(odyssey|odysseus|telemachus|penelope|book|lines?|passage)\\b",
+          "2"
+        ]
+      ],
+      "CITY": [
+        [
+          "\\b(martial|juvenal|pliny|horace|satire|poem|passage|lines?|epigram)\\b",
+          "2"
+        ]
+      ],
+      "WAR": [
+        [
+          "\\b(aeneid|aeneas|virgil|book|lines?|passage|poem|tyrtaeus|horace)\\b",
+          "2"
+        ]
+      ]
+    },
+    "choice": true
+  },
+  "J198": {
+    "sid": "OCR_GCSE_ANCHIST_J198",
+    "slug": "ocrgcseanchist",
+    "subject": "Ancient History",
+    "path": "ancient-history-j198-from-2017",
+    "category": "Humanities (Essay)",
+    "group": "humanities",
+    "notes": "Greece and Persia (J198/01) and Rome and its neighbours (J198/02): period studies and depth studies",
+    "topics": {
+      "PERSIA": "The Persian Empire",
+      "GRPERIOD": "Greek depth studies",
+      "ROMEKINGS": "The foundations of Rome",
+      "ROMEDEPTH": "Roman depth studies"
+    },
+    "points": {
+      "PERSIA": [
+        "The Persian Empire, 559-465 BC"
+      ],
+      "GRPERIOD": [
+        "From tyranny to democracy, 546-483 BC",
+        "Athens in the age of Pericles, 462-429 BC",
+        "Alexander the Great, 356-323 BC"
+      ],
+      "ROMEKINGS": [
+        "The foundations of Rome: from kingship to republic, 753-440 BC"
+      ],
+      "ROMEDEPTH": [
+        "Hannibal and the Second Punic War, 218-201 BC",
+        "Cleopatra: Rome and Egypt, 69-30 BC",
+        "Britannia: from conquest to province, AD 43-c.84"
+      ]
+    },
+    "default_topic": "PERSIA",
+    "section_topics": {
+      "persian": "PERSIA",
+      "tyranny": "GRPERIOD",
+      "pericles": "GRPERIOD",
+      "alexander": "GRPERIOD",
+      "foundations": "ROMEKINGS",
+      "kingship": "ROMEKINGS",
+      "hannibal": "ROMEDEPTH",
+      "cleopatra": "ROMEDEPTH",
+      "britannia": "ROMEDEPTH"
+    },
+    "point_rules": {
+      "GRPERIOD": [
+        [
+          "\\b(alexander|philip|macedon\\w*|darius iii|gaugamela|issus|bucephalus)\\b",
+          "3"
+        ],
+        [
+          "\\b(pericles|parthenon|peloponnesian|delian|ephialtes|cimon|aspasia)\\b",
+          "2"
+        ]
+      ],
+      "ROMEDEPTH": [
+        [
+          "\\b(britain|britannia|claudius|boudica|caratacus|agricola|cartimandua|mons graupius)\\b",
+          "3"
+        ],
+        [
+          "\\b(cleopatra|antony|octavian|egypt|ptolem\\w*|actium|caesar)\\b",
+          "2"
+        ]
+      ]
+    },
+    "choice": true
+  }
+}
