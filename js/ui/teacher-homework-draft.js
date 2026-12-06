@@ -18,11 +18,11 @@ export function isStaffAccount() {
 }
 
 /**
- * 'none' for pupils, 'teacher' for teacher accounts (they get Set as homework in place of
- * starting), 'admin' for administrators (William, 3 Dec: they get both buttons).
+ * Homework action visibility on learner pages. Teachers get Set as homework in place of
+ * starting, and administrators get both, unless the account hides Teacher Terminal entry points.
  */
 export async function homeworkRole() {
-  if (!isStaffAccount()) return 'none';
+  if (api.currentUser()?.hide_teacher_terminal || !isStaffAccount()) return 'none';
   try { return (await api.isSiteOwner()) ? 'admin' : 'teacher'; } catch { return 'teacher'; }
 }
 

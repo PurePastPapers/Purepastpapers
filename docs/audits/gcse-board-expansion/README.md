@@ -255,6 +255,46 @@ History C100QS papers head questions with a centred "QUESTION n" and print SPaG 
 ("Marks for spelling, punctuation ... [3]"); bank.py reads the heading as the question number and adds
 the SPaG tariff to the essay above it. Packed so far: Geography A C111QS, Geography B C112QS, Business
 C510QS, History C100QS (all 116 components), PE C550QS.
+### Practice banks for Edexcel 1GA0, 1GB0, 1HI0 and Eduqas C120QS (December 2026)
+
+`python3 tools/boards/written/chop.py SUBJECT_ID` turns each catalogued paper into practice units:
+one unit per lettered part (Pearson, Eduqas), cropped from the official question paper with its
+mark-scheme entry. Tariffs are read from the paper and cross-checked against the scheme's mark column;
+units whose scheme entry cannot be found, or whose scheme marks disagree, are left out and listed in
+`data/imports/<slug>/chop-report.json`. Optional questions become `choice_groups` from the printed
+"answer two of" / "EITHER ... OR" instructions. Then `tools/assets/compact.py --slug <slug>` and
+`tools/boards/apply_fragments.py data/imports/<slug>`.
+
+Result: Geography A 583 units (23 papers), Geography B 454 (24), History 614 (118), Religious
+Studies 596 (71). Papers whose units do not reach the paper total carry `coverage_status: partial`.
+
+## OCR GCSE English, Drama, Food, D&T, Latin and Classics (`tools/boards/ocr/gcse_*.py`)
+
+Eight OCR GCSE specs from `tools/boards/ocr/gcse_quals.json`: English Language J351, English Literature
+J352, Drama J316 (written component 04), Food Preparation & Nutrition J309 (01), Design and Technology
+J310 (01), Latin J282, Classical Civilisation J199 and Ancient History J198.
+
+```bash
+python3 -m tools.boards.ocr.gcse_catalogue J351 J352 J316 J309 J310 J282 J199 J198 --sources /tmp/ocr-src
+python3 -m tools.boards.ocr.gcse_written_bank J351 ... --sources /tmp/ocr-src --report docs/audits/gcse-board-expansion/ocr-gcse-written-report.json --write
+python3 -m tools.boards.ocr.gcse_choices ocrgcseenglang ocrgcseenglit ocrgcselatin ocrgcseclassciv ocrgcseanchist
+python3 tools/assets/compact.py --slug ocrgcsefood   # and the other ocrgcse* slugs
+```
+
+`gcse_catalogue.py` reads the public OCR assessment page, pairs each written question paper with its mark
+scheme (and insert), and takes the total and time from the printed cover. `gcse_written_bank.py` is a
+variant of the OCR written chopper (`written_bank.py`): topics come from the component, section heading
+or keyword rules; papers where candidates choose questions reconcile when the tariffs cover at least the
+cover total; schemes printed out of paper order (English Literature prints every (a) before every (b))
+are matched label by label, and a part never borrows another question's scheme. For J352 the extracts
+printed after a question's parts are cropped with that question. Per-paper results are in
+`ocr-gcse-written-report.json`; papers that do not chop cleanly stay as official links.
+`gcse_choices.py` then adds "answer one of" choice groups where every option is printed: a pack is only
+given groups when one reading of its sections (compulsory, one question, one of the closing essays, or one
+of several equal sections) matches the cover total exactly; otherwise it is marked `coverage_status:
+partial`, so its questions are practised one by one but it is never sat as a full paper.
+
+Art and Design J170 has no written exam (portfolio plus externally set task), so it is not included.
 
 ### Subject expansion: AQA GCSE practice banks from official PDFs
 
