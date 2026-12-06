@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build practice packs for Eduqas written papers from the official question papers and mark schemes.
 
-python3 tools/boards/eduqas/bank.py SUBJECT_ID SLUG [--only PAPER_ID ...] [--report]
+python3 tools/boards/eduqas/bank.py SUBJECT_ID SLUG [--only PAPER_ID ...] [--questions Q:MARKS ...]
+
+A level Music A660QS: --questions 12:15 13:15 14:15 (the set-work score and essay questions; the rest need the CD).
 
 Reads data/papers/<SUBJECT_ID>.json (written by catalogue.py), downloads each question paper and
 mark scheme into the PDF cache, and cuts one scored unit per printed tariff ("[4]"), labelled by
@@ -77,6 +79,24 @@ def lines(pdf, first, right=RIGHT):
     return out
 
 
+def digit_parts(stream):
+    """Papers boxed "3 1", "3 2" (question, then part digit; "1 0" is a question with no parts, as in
+    Eduqas A level Media from 2023): read as "3. (a)", "(b)". Detected by the first boxed number being "1 d"."""
+    boxed = [r for r in stream if r["x0"] < 80 and re.match(r"^\d ?\d(?=\s|$)", r["text"])]
+    if not boxed or not re.match(r"^1 [01](?=\s|$)", boxed[0]["text"]):
+        return stream
+    last = None
+    for r in boxed:
+        m = re.match(r"^([1-9]) (\d)(?=\s|$)\s*(.*)$", r["text"])
+        if not m:
+            continue
+        q, p, rest = m.groups()
+        letter = f"({'abcdefgh'[int(p) - 1]}) " if p != "0" else ""
+        r["text"] = (f"{q}. {letter}" if q != last else letter) + rest
+        last = q
+    return stream
+
+
 def graphics(page):
     return [(o["top"], o["bottom"]) for o in page.images + page.rects + page.curves + page.lines
             if o["bottom"] - o["top"] < 0.8 * page.height and o["x1"] - o["x0"] > 60]
@@ -117,13 +137,16 @@ def label_of(q, part, sub):
     return q + (f"({part})" if part else "") + (f"({sub})" if sub else "")
 
 
-def extract(path):
+def extract(path, keep=None):
     """Units in paper order: {label, q, part, sub, marks, rows, stem_rows}."""
     with pdfplumber.open(path) as pdf:
         cover = " ".join(re.sub(r"\s+", " ", pdf.pages[i].extract_text() or "") for i in range(min(2, len(pdf.pages))))
-        stream = lines(pdf, 1)
+        stream = digit_parts(lines(pdf, 1))
         units, stems, buf, floors, lost = [], {}, [], {}, []
         q = part = sub = None
+        if keep:   # only these questions: start numbering just before the first of them
+            q = str(min(int(k) for k in keep) - 1)
+        merged = False   # sub-parts sharing one tariff printed after the last of them
         level = None   # the label that opened buf: "q", "part", "sub", or None for free text after a tariff
         for row in stream:
             text = row["text"]
@@ -138,9 +161,13 @@ def extract(path):
                 continue
             new, prev_part, numbered = None, part, False
             m = QNUM.match(text) if row["x0"] < 80 else None
+            if m and keep and (not m.group(1) or row["x0"] > 65):
+                m = None   # only "12." at the margin numbers a question: boxed "1 2" are bar numbers, indented "12." lyric lines
             if m and (q is None and int(qnum(m)[0]) == 1 or q is not None and int(qnum(m)[0]) == int(q) + 1):
                 (q, text), part, sub, new, numbered = qnum(m), None, None, "q", True
             m = PART.match(text) if q and row["x0"] < 130 else None
+            if m and not m.group(2).strip() and any(u["q"] == q and u["part"] == m.group(1) for u in units):
+                continue   # "(a)" heading an answer space after both parts were printed
             if m:
                 part, sub, text, new = m.group(1), None, m.group(2), "part"
             m = SUB.match(text) if q and row["x0"] < 160 else None
@@ -160,6 +187,8 @@ def extract(path):
                 elif buf and level == "part" and new == "sub":
                     stems[(q, prev_part)] = regions(buf, pdf, floors)   # text under a part before its first sub-part
                     buf = []
+                elif buf and level == "sub" and new == "sub" and not TARIFF.search(buf[-1]["text"]):
+                    merged = True       # "(i) ... (ii) ... (iii) ... [3]": one tariff for the whole part
                 elif buf and (level is not None or new == "q"):
                     head = units[-1] if units else None
                     if level == "sub" and head and (head["q"], head["part"], head["sub"]) == (q, prev_part, None):
@@ -183,10 +212,14 @@ def extract(path):
                 continue
             if t and q:
                 stem = (q, part) if sub and (q, part) in stems else (q, None) if (q, None) in stems else None
+                if merged:
+                    sub, merged = None, False
                 units.append({"label": label_of(q, part, sub), "q": q, "part": part, "sub": sub,
                               "marks": int(t.group(1)), "rows": buf, "stem": stem, "regions": regions(buf, pdf, floors)})
                 buf, level = [], None
         stem_regions = stems
+    if keep:
+        lost = [label for label in lost if re.match(r"\d+", label).group() in keep]
     if lost:
         raise ValueError(f"no tariff found for {', '.join(lost)}")
     return units, stem_regions, cover
@@ -195,8 +228,17 @@ def extract(path):
 def schemes(path, units):
     """{label: (regions, scope)}; raises if a unit has no scheme region."""
     with pdfplumber.open(path) as pdf:
-        stream = lines(pdf, 1, right=575)
+        stream = digit_parts(lines(pdf, 1, right=575))
         heads = []
+        roman = r"(?:i{1,3}|iv|vi{0,3})"
+        table = sum(r["text"].startswith("Question Marking details") for r in stream) >= 3
+        for row in stream:   # table schemes print "1 a (i)", "b", "c i": read as "1 (a) (i)", "(b)", "(c) (i)"
+            if table and row["x0"] < 165:
+                t = re.sub(r"^(\d{1,2})\.?\s+([a-h])(?=\s|$)", r"\1 (\2)", row["text"]) if row["x0"] < 90 else row["text"]
+                t = re.sub(r"^([a-h])(?=\s|$)", r"(\1)", t) if row["x0"] < 105 else t
+                t = re.sub(rf"^((?:\d{{1,2}}\.?\s+)?(?:\([a-h]\)\s*)?)({roman})(?=\s|$)", r"\1(\2)", t)
+                if t != row["text"] or re.match(rf"^\({roman}\)(?=\s|$)", t):
+                    row["text"], row["x0"] = t, min(row["x0"], 115)
         for row in stream:   # boxed numbers "0 3 (a)" read as "3. (a)"
             row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z]|$)", r"\1\2.", row["text"]))
         for i, row in enumerate(stream):
@@ -234,20 +276,26 @@ def schemes(path, units):
                 exact = next((h for h in heads if h[0] > at and h[1] == u["q"] and h[2] and h[0] not in used), None)
             if exact is None and u["sub"]:
                 exact = next((h for h in heads if h[0] >= at and (h[1], h[2], h[3]) == (u["q"], u["part"], None)), None)
+            if exact is None and u["part"] and not u["sub"]:   # one tariff for (i)-(iii): the scheme of (i) onwards
+                exact = next((h for h in heads if h[0] >= at and (h[1], h[2]) == (u["q"], u["part"])), None)
             whole = next((h for h in heads if (h[1], h[2], h[3]) == (u["q"], None, None)), None)
             if exact:
                 at = exact[0]
-                order.append((u["label"], exact[0], "part"))
+                order.append((u["label"], exact[0], "part", (u["q"], u["part"])))
             elif whole:
-                order.append((u["label"], whole[0], "question"))
+                order.append((u["label"], whole[0], "question", (u["q"], u["part"])))
+            elif u["sub"] and order and order[-1][3] == (u["q"], u["part"]):
+                # "(a) (i)" headed, (ii) printed unlabelled under it: shown with the region of the sub-part before it
+                order.append((u["label"], order[-1][1], "parent_part", (u["q"], u["part"])))
+            elif order and order[-1][3][0] == u["q"]:
+                # an unlabelled last part ("Indicative content" with no number): shown with the region before it
+                order.append((u["label"], order[-1][1], "question", (u["q"], u["part"])))
             else:
                 raise ValueError(f"no scheme heading for {u['label']}")
         starts = sorted({h[0] for h in heads})
-        for label, start, scope in order:
+        for label, start, scope, (qn, _) in order:
             later = [s for s in starts if s > start]
             if scope == "question":   # the whole question: up to the next question's first heading
-                q = stream[start]["text"]
-                qn = HEAD.match(q).group(1)
                 later = [h[0] for h in heads if h[0] > start and h[1] != qn]
             end = min(later) if later else len(stream)
             found[label] = (regions(stream[start:end], pdf), scope)
@@ -283,16 +331,32 @@ def compulsory(cover):
         r"\b(?:either|one question from|Answer (?:one|two|three) questions|choose|chosen)\b", cover, re.I)
 
 
-def build_paper(paper, subject, slug, spec_point):
+def build_paper(paper, subject, slug, spec_point, questions=None):
     qp, ms = paper["full_paper_pdf_url"], paper.get("full_mark_scheme_pdf_url")
     if not ms or fetch(qp) is None or fetch(ms) is None:
         return None, "missing question paper or mark scheme"
     try:
-        units, stems, cover = extract(path_for(qp))
+        units, stems, cover = extract(path_for(qp), set(questions) if questions else None)
     except ValueError as error:
         return None, str(error)
+    if questions:   # only these questions (Music: the ones answered without the CD), each reconciled to its cover mark
+        units = [u for u in units if u["q"] in questions]
+        for q in questions:   # "12. ... are on movement 2. [15]" then (a)-(d): the total printed on the question line
+            head = [u for u in units if u["q"] == q and not u["part"]]
+            parts = [u for u in units if u["q"] == q and u["part"]]
+            if len(head) == 1 and parts:
+                stems[(q, None)] = head[0]["regions"]
+                units = [u for u in units if u is not head[0]]
+                for u in parts:
+                    u["stem"] = u["stem"] or (q, None)
+        sums = {q: sum(u["marks"] for u in units if u["q"] == q) for q in questions}
+        bad = {q: v for q, v in sums.items() if v != questions[q]}
+        if bad:
+            return None, "question tariffs " + ", ".join(f"{q}: {v} not {questions[q]}" for q, v in bad.items())
     total = sum(u["marks"] for u in units)
-    if not units or (total != paper["total_marks"] if compulsory(cover) else total < paper["total_marks"]):
+    if questions:
+        pass
+    elif not units or (total != paper["total_marks"] if compulsory(cover) else total < paper["total_marks"]):
         return None, f"tariffs add up to {total}, cover maximum {paper['total_marks']}"
     try:
         found = schemes(path_for(ms), units)
@@ -359,6 +423,8 @@ def main():
     ap.add_argument("subject_id")
     ap.add_argument("slug")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--questions", nargs="*", help="Q:MARKS, e.g. 12:15 14:15: build only these questions, each "
+                    "reconciled to its cover mark (for papers whose other questions need audio)")
     args = ap.parse_args()
     assert re.fullmatch(r"[a-z]+", args.slug)
     registry = json.loads((DATA / "subjects.json").read_text())
@@ -371,7 +437,8 @@ def main():
             continue
         spec_point = f"{subject['id_stem']}_COMPONENT_{paper['paper_code']}"
         try:
-            result, note = build_paper(paper, subject, args.slug, spec_point)
+            result, note = build_paper(paper, subject, args.slug, spec_point,
+                                       {q: int(m) for q, m in (x.split(":") for x in args.questions)} if args.questions else None)
         except Exception as error:   # an unexpected layout keeps the paper link-only
             result, note = None, f"error: {error}"
         report[paper["paper_id"]] = note
