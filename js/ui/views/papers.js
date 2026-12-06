@@ -17,7 +17,7 @@ import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../u
 import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
-import { canSitPaper, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 
 const INTRO = {
@@ -124,7 +124,10 @@ export async function mount(element, context) {
       hasQuestions: Boolean(questionCount),
       hasPaperPdf: isSafeUrl(paper.full_paper_pdf_url),
     });
-    const action = canSit ? paper.component_of ? 'Sit component' : 'Sit paper'
+    const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+    const practiceTime = optionPractice ? `${fmtMinutes(paperPracticeMinutes(paper))} suggested option practice`
+      : `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
+    const action = canSit ? optionPractice ? 'Practise option' : paper.component_of ? 'Sit component' : 'Sit paper'
       : questionCount ? 'View available questions'
         : isSafeUrl(paper.official_source_url) ? 'Find official source' : 'View paper details';
     return html`<li class="card ruled paper-card tilt-${[3, 2, 4, 1][index % 4]}">
@@ -132,7 +135,7 @@ export async function mount(element, context) {
       <p class="paper-card__code">${codeLine(paper)}</p>
       <h3><a href="${paperHref(paper)}">${shortTitle(paper)}</a></h3>
       <p class="paper-card__meta">
-        ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
+        ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${practiceTime}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       ${hwRole === 'teacher' ? html`<div class="paper-card__foot">
