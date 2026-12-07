@@ -311,3 +311,21 @@ First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen 
 Second batch ([aqa-written-banks-gcse-2.json](aqa-written-banks-gcse-2.json)): Level 2 Further Maths 8365 (12/12),
 Statistics 8382 (26/31; 2019 Paper 1 has no published scheme), Sociology 8192 (14/14), Media Studies 8572 (13/13).
 Music 8271 stays link-only (Section A is a listening paper and needs the audio).
+
+
+## OCR GCSE sciences (`tools/boards/ocr/gcse_science.py`)
+
+Gateway J247–J250 and Twenty First Century J257–J260. `catalogue` reads each public OCR assessment page
+(June 2018 onwards plus November series) and the specification PDF: papers, tiers, and a spec outline of
+chapters/topics with their numbered sub-topics. `bank` chops every catalogue paper with
+`tools/boards/ocr/written_bank.py` (tariff-bounded source crops, mark-scheme row crops, totals reconciled
+to the cover); each unit's spec point is the sub-topic whose specification wording best matches the unit's
+text, among the topics its component examines. Two science-specific adjustments live in gcse_science.py:
+a wider scheme label column (indented "(ii)" rows) and answer lines such as "Total magnification = ... [2]"
+are not taken for a "Total" row. Per-paper results: `ocr-gcse-science-banks.json`. Papers left link-only
+are November 2020 (image-only scans) and a handful whose printed tariffs or scheme labels don't reconcile.
+
+```
+python3 -m tools.boards.ocr.gcse_science catalogue --sources /tmp/ocr/src
+python3 -m tools.boards.ocr.gcse_science bank J247 --sources /tmp/ocr/src --write --report docs/audits/gcse-board-expansion/ocr-gcse-science-banks.json
+```
