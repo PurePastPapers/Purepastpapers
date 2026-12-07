@@ -4,23 +4,167 @@
   "source_url": "https://www.ocr.org.uk/qualifications/fsmq/additional-mathematics/assessment/",
   "sections": [
     {
-      "id": "OCR_6993_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "OCR_6993_ALG",
+      "code": "ALG",
+      "title": "Algebra",
       "topics": [
         {
-          "id": "OCR_6993_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "OCR_6993_ALG_T1",
+          "code": "1",
+          "title": "Algebra",
           "points": [
             {
-              "id": "OCR_6993_COMPONENT_01",
-              "code": "01",
-              "title": "Additional Mathematics"
+              "id": "OCR_6993_ALG_A1",
+              "code": "A1",
+              "title": "Algebraic manipulation and quadratics"
+            },
+            {
+              "id": "OCR_6993_ALG_A2",
+              "code": "A2",
+              "title": "Polynomials and the factor and remainder theorems"
+            },
+            {
+              "id": "OCR_6993_ALG_A3",
+              "code": "A3",
+              "title": "Inequalities and linear programming"
+            },
+            {
+              "id": "OCR_6993_ALG_A4",
+              "code": "A4",
+              "title": "Simultaneous equations"
+            },
+            {
+              "id": "OCR_6993_ALG_A5",
+              "code": "A5",
+              "title": "Binomial expansion"
+            },
+            {
+              "id": "OCR_6993_ALG_A6",
+              "code": "A6",
+              "title": "Exponentials and logarithms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_6993_GEO",
+      "code": "GEO",
+      "title": "Coordinate geometry and trigonometry",
+      "topics": [
+        {
+          "id": "OCR_6993_GEO_T1",
+          "code": "2",
+          "title": "Coordinate geometry",
+          "points": [
+            {
+              "id": "OCR_6993_GEO_C1",
+              "code": "C1",
+              "title": "Straight lines: gradient, midpoint, distance, perpendiculars"
+            },
+            {
+              "id": "OCR_6993_GEO_C2",
+              "code": "C2",
+              "title": "Circles"
+            }
+          ]
+        },
+        {
+          "id": "OCR_6993_GEO_T2",
+          "code": "3",
+          "title": "Trigonometry",
+          "points": [
+            {
+              "id": "OCR_6993_GEO_T1",
+              "code": "T1",
+              "title": "Trigonometric equations and identities"
+            },
+            {
+              "id": "OCR_6993_GEO_T2",
+              "code": "T2",
+              "title": "Sine rule, cosine rule and 3D problems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_6993_CALC",
+      "code": "CALC",
+      "title": "Calculus",
+      "topics": [
+        {
+          "id": "OCR_6993_CALC_T1",
+          "code": "4",
+          "title": "Calculus",
+          "points": [
+            {
+              "id": "OCR_6993_CALC_D1",
+              "code": "D1",
+              "title": "Differentiation, tangents and stationary points"
+            },
+            {
+              "id": "OCR_6993_CALC_D2",
+              "code": "D2",
+              "title": "Integration and areas"
+            },
+            {
+              "id": "OCR_6993_CALC_D3",
+              "code": "D3",
+              "title": "Kinematics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_6993_NUM",
+      "code": "NUM",
+      "title": "Numerical methods and probability",
+      "topics": [
+        {
+          "id": "OCR_6993_NUM_T1",
+          "code": "5",
+          "title": "Numerical methods",
+          "points": [
+            {
+              "id": "OCR_6993_NUM_N1",
+              "code": "N1",
+              "title": "Iteration and numerical solution of equations"
+            }
+          ]
+        },
+        {
+          "id": "OCR_6993_NUM_T2",
+          "code": "6",
+          "title": "Probability",
+          "points": [
+            {
+              "id": "OCR_6993_NUM_P1",
+              "code": "P1",
+              "title": "Permutations, combinations and probability"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "OCR Level 3 FSMQ Additional Mathematics 6993 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "OCR_6993_ALG_A1",
+    "OCR_6993_ALG_A2",
+    "OCR_6993_ALG_A3",
+    "OCR_6993_ALG_A4",
+    "OCR_6993_ALG_A5",
+    "OCR_6993_ALG_A6",
+    "OCR_6993_GEO_C1",
+    "OCR_6993_GEO_C2",
+    "OCR_6993_GEO_T1",
+    "OCR_6993_GEO_T2",
+    "OCR_6993_CALC_D1",
+    "OCR_6993_CALC_D2",
+    "OCR_6993_CALC_D3",
+    "OCR_6993_NUM_N1",
+    "OCR_6993_NUM_P1"
   ]
 }

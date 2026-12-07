@@ -4,43 +4,402 @@
   "source_url": "https://www.aqa.org.uk/subjects/mathematics/a-level/mathematics-7367/specification",
   "sections": [
     {
-      "id": "AQA_7367_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "AQA_7367_PURE",
+      "code": "PURE",
+      "title": "Compulsory content",
       "topics": [
         {
-          "id": "AQA_7367_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "AQA_7367_PURE_T1",
+          "code": "A",
+          "title": "Proof",
           "points": [
             {
-              "id": "AQA_7367_COMPONENT_1",
-              "code": "1",
-              "title": "Paper 1"
+              "id": "AQA_7367_PURE_A1",
+              "code": "A1",
+              "title": "Proof by induction"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T2",
+          "code": "B",
+          "title": "Complex numbers",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_B1",
+              "code": "B1",
+              "title": "Complex arithmetic, conjugates and roots of polynomials"
             },
             {
-              "id": "AQA_7367_COMPONENT_2",
-              "code": "2",
-              "title": "Paper 2"
+              "id": "AQA_7367_PURE_B2",
+              "code": "B2",
+              "title": "Argand diagrams and loci"
             },
             {
-              "id": "AQA_7367_COMPONENT_3D",
-              "code": "3D",
-              "title": "Paper 3 Discrete"
+              "id": "AQA_7367_PURE_B3",
+              "code": "B3",
+              "title": "Modulus-argument form and de Moivre's theorem"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T3",
+          "code": "C",
+          "title": "Matrices",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_C1",
+              "code": "C1",
+              "title": "Matrix algebra, determinants and inverses"
             },
             {
-              "id": "AQA_7367_COMPONENT_3M",
-              "code": "3M",
-              "title": "Paper 3 Mechanics"
+              "id": "AQA_7367_PURE_C2",
+              "code": "C2",
+              "title": "Linear transformations and invariance"
             },
             {
-              "id": "AQA_7367_COMPONENT_3S",
-              "code": "3S",
-              "title": "Paper 3 Statistics"
+              "id": "AQA_7367_PURE_C3",
+              "code": "C3",
+              "title": "Eigenvalues, eigenvectors and diagonalisation"
+            },
+            {
+              "id": "AQA_7367_PURE_C4",
+              "code": "C4",
+              "title": "Systems of linear equations in three variables"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T4",
+          "code": "D",
+          "title": "Further algebra and functions",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_D1",
+              "code": "D1",
+              "title": "Roots of polynomials"
+            },
+            {
+              "id": "AQA_7367_PURE_D2",
+              "code": "D2",
+              "title": "Summation of series and method of differences"
+            },
+            {
+              "id": "AQA_7367_PURE_D3",
+              "code": "D3",
+              "title": "Maclaurin series"
+            },
+            {
+              "id": "AQA_7367_PURE_D4",
+              "code": "D4",
+              "title": "Inequalities and rational functions"
+            },
+            {
+              "id": "AQA_7367_PURE_D5",
+              "code": "D5",
+              "title": "Conic sections (parabola, ellipse, hyperbola)"
+            },
+            {
+              "id": "AQA_7367_PURE_D6",
+              "code": "D6",
+              "title": "Graphs of reciprocal and modulus functions; transformations"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T5",
+          "code": "E",
+          "title": "Further calculus",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_E1",
+              "code": "E1",
+              "title": "Improper integrals"
+            },
+            {
+              "id": "AQA_7367_PURE_E2",
+              "code": "E2",
+              "title": "Volumes of revolution and mean value"
+            },
+            {
+              "id": "AQA_7367_PURE_E3",
+              "code": "E3",
+              "title": "Integration techniques, reduction formulae"
+            },
+            {
+              "id": "AQA_7367_PURE_E4",
+              "code": "E4",
+              "title": "Arc length and surface area of revolution"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T6",
+          "code": "F",
+          "title": "Further vectors",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_F1",
+              "code": "F1",
+              "title": "Lines and planes"
+            },
+            {
+              "id": "AQA_7367_PURE_F2",
+              "code": "F2",
+              "title": "Scalar and vector products"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T7",
+          "code": "G",
+          "title": "Polar coordinates",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_G1",
+              "code": "G1",
+              "title": "Polar curves and areas"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T8",
+          "code": "H",
+          "title": "Hyperbolic functions",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_H1",
+              "code": "H1",
+              "title": "Hyperbolic functions and their inverses"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T9",
+          "code": "I",
+          "title": "Differential equations",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_I1",
+              "code": "I1",
+              "title": "First-order differential equations and integrating factors"
+            },
+            {
+              "id": "AQA_7367_PURE_I2",
+              "code": "I2",
+              "title": "Second-order differential equations"
+            },
+            {
+              "id": "AQA_7367_PURE_I3",
+              "code": "I3",
+              "title": "Modelling with differential equations: SHM, damping, coupled systems"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7367_PURE_T10",
+          "code": "J",
+          "title": "Numerical methods",
+          "points": [
+            {
+              "id": "AQA_7367_PURE_J1",
+              "code": "J1",
+              "title": "Numerical solution of differential equations and integration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7367_MECH",
+      "code": "MECH",
+      "title": "Optional: Mechanics",
+      "topics": [
+        {
+          "id": "AQA_7367_MECH_T1",
+          "code": "M",
+          "title": "Mechanics",
+          "points": [
+            {
+              "id": "AQA_7367_MECH_M1",
+              "code": "M1",
+              "title": "Dimensional analysis"
+            },
+            {
+              "id": "AQA_7367_MECH_M2",
+              "code": "M2",
+              "title": "Momentum, impulse and collisions"
+            },
+            {
+              "id": "AQA_7367_MECH_M3",
+              "code": "M3",
+              "title": "Work, energy and power"
+            },
+            {
+              "id": "AQA_7367_MECH_M4",
+              "code": "M4",
+              "title": "Circular motion"
+            },
+            {
+              "id": "AQA_7367_MECH_M5",
+              "code": "M5",
+              "title": "Centres of mass and moments"
+            },
+            {
+              "id": "AQA_7367_MECH_M6",
+              "code": "M6",
+              "title": "Variable forces and motion in a line"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7367_STAT",
+      "code": "STAT",
+      "title": "Optional: Statistics",
+      "topics": [
+        {
+          "id": "AQA_7367_STAT_T1",
+          "code": "S",
+          "title": "Statistics",
+          "points": [
+            {
+              "id": "AQA_7367_STAT_S1",
+              "code": "S1",
+              "title": "Discrete random variables"
+            },
+            {
+              "id": "AQA_7367_STAT_S2",
+              "code": "S2",
+              "title": "Poisson distribution"
+            },
+            {
+              "id": "AQA_7367_STAT_S3",
+              "code": "S3",
+              "title": "Type I and Type II errors"
+            },
+            {
+              "id": "AQA_7367_STAT_S4",
+              "code": "S4",
+              "title": "Continuous random variables"
+            },
+            {
+              "id": "AQA_7367_STAT_S5",
+              "code": "S5",
+              "title": "Chi-squared tests"
+            },
+            {
+              "id": "AQA_7367_STAT_S6",
+              "code": "S6",
+              "title": "Exponential distribution"
+            },
+            {
+              "id": "AQA_7367_STAT_S7",
+              "code": "S7",
+              "title": "Confidence intervals and t-tests"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7367_DISC",
+      "code": "DISC",
+      "title": "Optional: Discrete",
+      "topics": [
+        {
+          "id": "AQA_7367_DISC_T1",
+          "code": "D",
+          "title": "Discrete",
+          "points": [
+            {
+              "id": "AQA_7367_DISC_D1",
+              "code": "D1",
+              "title": "Graphs: Euler, planarity, isomorphism"
+            },
+            {
+              "id": "AQA_7367_DISC_D2",
+              "code": "D2",
+              "title": "Networks: spanning trees, shortest paths, route inspection, travelling salesperson"
+            },
+            {
+              "id": "AQA_7367_DISC_D3",
+              "code": "D3",
+              "title": "Network flows"
+            },
+            {
+              "id": "AQA_7367_DISC_D4",
+              "code": "D4",
+              "title": "Linear programming and the simplex method"
+            },
+            {
+              "id": "AQA_7367_DISC_D5",
+              "code": "D5",
+              "title": "Critical path analysis"
+            },
+            {
+              "id": "AQA_7367_DISC_D6",
+              "code": "D6",
+              "title": "Group theory"
+            },
+            {
+              "id": "AQA_7367_DISC_D7",
+              "code": "D7",
+              "title": "Game theory"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "AQA A-level Further Mathematics 7367 subject content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "AQA_7367_PURE_A1",
+    "AQA_7367_PURE_B1",
+    "AQA_7367_PURE_B2",
+    "AQA_7367_PURE_B3",
+    "AQA_7367_PURE_C1",
+    "AQA_7367_PURE_C2",
+    "AQA_7367_PURE_C3",
+    "AQA_7367_PURE_C4",
+    "AQA_7367_PURE_D1",
+    "AQA_7367_PURE_D2",
+    "AQA_7367_PURE_D3",
+    "AQA_7367_PURE_D4",
+    "AQA_7367_PURE_D5",
+    "AQA_7367_PURE_D6",
+    "AQA_7367_PURE_E1",
+    "AQA_7367_PURE_E2",
+    "AQA_7367_PURE_E3",
+    "AQA_7367_PURE_E4",
+    "AQA_7367_PURE_F1",
+    "AQA_7367_PURE_F2",
+    "AQA_7367_PURE_G1",
+    "AQA_7367_PURE_H1",
+    "AQA_7367_PURE_I1",
+    "AQA_7367_PURE_I2",
+    "AQA_7367_PURE_I3",
+    "AQA_7367_PURE_J1",
+    "AQA_7367_MECH_M1",
+    "AQA_7367_MECH_M2",
+    "AQA_7367_MECH_M3",
+    "AQA_7367_MECH_M4",
+    "AQA_7367_MECH_M5",
+    "AQA_7367_MECH_M6",
+    "AQA_7367_STAT_S1",
+    "AQA_7367_STAT_S2",
+    "AQA_7367_STAT_S3",
+    "AQA_7367_STAT_S4",
+    "AQA_7367_STAT_S5",
+    "AQA_7367_STAT_S6",
+    "AQA_7367_STAT_S7",
+    "AQA_7367_DISC_D1",
+    "AQA_7367_DISC_D2",
+    "AQA_7367_DISC_D3",
+    "AQA_7367_DISC_D4",
+    "AQA_7367_DISC_D5",
+    "AQA_7367_DISC_D6",
+    "AQA_7367_DISC_D7"
   ]
 }

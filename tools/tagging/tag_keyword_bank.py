@@ -1,0 +1,115 @@
+"""Give component-only banks fine topic tags from a per-subject keyword config.
+
+Usage: python3 tools/tagging/tag_keyword_bank.py <config module in configs/> [--write] [--show N]
+
+Config module defines SUBJECT, STEM, SOURCE_NOTE and SECTIONS:
+  [{'code', 'title', 'components': [component codes] or None,
+    'topics': [{'code', 'title', 'points': [(code, title, regex), ...]}]}]
+Each question is scored against points of the sections its paper component
+allows (own text weighted above parent stem). Questions with no keyword hit
+are tagged by a text model trained on the keyword-tagged questions of the same
+bank (restricted to allowed sections). Writes the spec (component points
+dropped), sets sp_prefix to STEM and records provenance.
+"""
+import json, re, sys, importlib, random, collections
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / 'configs'))
+import numpy as np
+from textclf import DATA, pack_files, clean, build_model
+
+cfg = importlib.import_module(sys.argv[1])
+WRITE = '--write' in sys.argv
+SHOW = int(sys.argv[sys.argv.index('--show') + 1]) if '--show' in sys.argv else 0
+pid = lambda sec, pt: f"{cfg.STEM}_{sec['code']}_{pt[0]}"
+
+points = []  # (id, section, regex)
+for sec in cfg.SECTIONS:
+    for t in sec['topics']:
+        for pt in t['points']:
+            points.append((pid(sec, pt), sec, re.compile(pt[2], re.I)))
+ids = [p[0] for p in points]
+assert len(set(ids)) == len(ids), 'duplicate point ids'
+
+def comp_of(q):
+    for o in q.get('primary_spec_points') or []:
+        m = re.search(r'_COMPONENT_(\w+)$', o)
+        if m:
+            return m.group(1)
+    return str(q.get('component') or '')
+
+def allowed(comp):
+    return [p for p in points if p[1].get('components') is None or comp in p[1]['components']]
+
+files = pack_files(cfg.SUBJECT)
+packs = [(f, json.loads(f.read_text())) for f in files]
+items = [q for _, d in packs for q in d['questions']
+         if all('_COMPONENT' in o for o in (q.get('primary_spec_points') or ['_COMPONENT']))]
+first = {}
+for q in items:
+    first.setdefault(q.get('parent_question_id'), q.get('preview_text', ''))
+def texts(q):
+    own = clean(q.get('preview_text', ''))
+    stem = first.get(q.get('parent_question_id')) if q.get('parent_question_id') else None
+    return own, (clean(stem) if stem and stem != q.get('preview_text') else '')
+
+result = {}
+for q in items:
+    own, stem = texts(q)
+    sc = collections.Counter()
+    for i, sec, rx in allowed(comp_of(q)):
+        n = len(rx.findall(own)) * 2 + len(rx.findall(stem))
+        if n: sc[i] = n
+    if sc:
+        best = sc.most_common(2)
+        labs = [best[0][0]] + ([best[1][0]] if len(best) > 1 and best[1][1] >= best[0][1] and best[1][1] >= 2 else [])
+        result[q['question_id']] = (labs, 0.7 if best[0][1] >= 2 else 0.5, 'keyword rules')
+
+# model fallback, trained on keyword-tagged questions
+train = [(texts(q)[0] + ' ' + texts(q)[1], result[q['question_id']][0][0]) for q in items if q['question_id'] in result]
+rest = [q for q in items if q['question_id'] not in result]
+if rest and len(set(l for _, l in train)) > 1:
+    vec, clf = build_model([t for t, _ in train], [l for _, l in train], C=5)
+    cls = list(clf.classes_)
+    P = clf.predict_proba(vec.transform([' '.join(texts(q)) for q in rest]))
+    for q, row in zip(rest, P):
+        ok = {i for i, _, _ in allowed(comp_of(q))}
+        order = [j for j in np.argsort(-row) if cls[j] in ok]
+        if order:
+            result[q['question_id']] = ([cls[order[0]]], round(float(row[order[0]]), 2), 'text model trained on keyword-tagged questions in this bank')
+
+cov = collections.Counter(l for v in result.values() for l in v[0][:1])
+print(cfg.SUBJECT, 'items', len(items), 'keyword', len(train), 'model', len(result) - len(train), 'untagged', len(items) - len(result))
+unused = [i for i in ids if i not in cov]
+print('points never used:', len(unused), unused[:15])
+if SHOW:
+    random.seed(3)
+    for q in random.sample(items, min(SHOW, len(items))):
+        r = result.get(q['question_id'])
+        print(' ', r and [x.split('_', 2)[-1] for x in r[0]], r and r[2][:4], '|', texts(q)[0][:100])
+
+if WRITE:
+    for f, d in packs:
+        raw = f.read_text()
+        for q in d['questions']:
+            r = result.get(q['question_id'])
+            if not r: continue
+            q['primary_spec_points'] = r[0]
+            q['crossover_spec_points'] = [c for c in (q.get('crossover_spec_points') or []) if '_COMPONENT' not in c]
+            prov = q.setdefault('provenance', {})
+            prov['tag_review'] = 'model_inferred'
+            prov['tag_basis'] = r[2]
+            prov['tag_confidence'] = r[1]
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=2 if raw.startswith('{\n') else None) + ('\n' if raw.endswith('\n') else ''))
+    sp = DATA / 'specs' / f'{cfg.SUBJECT}.json'
+    spec = json.loads(sp.read_text())
+    spec['content_basis'] = cfg.SOURCE_NOTE
+    spec['sections'] = [{'id': f"{cfg.STEM}_{s['code']}", 'code': s['code'], 'title': s['title'],
+                         'topics': [{'id': f"{cfg.STEM}_{s['code']}_T{k+1}", 'code': t['code'], 'title': t['title'],
+                                     'points': [{'id': pid(s, p), 'code': p[0], 'title': p[1]} for p in t['points']]}
+                                    for k, t in enumerate(s['topics'])]} for s in cfg.SECTIONS]
+    spec['point_order'] = ids
+    sp.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n')
+    subj = (DATA / 'subjects.json').read_text()
+    subj = re.sub(r'("subject_id": "%s",(?:(?!"subject_id").)*?"sp_prefix": ")[^"]*"' % cfg.SUBJECT, r'\g<1>%s"' % cfg.STEM, subj, count=1, flags=re.S)
+    (DATA / 'subjects.json').write_text(subj)
