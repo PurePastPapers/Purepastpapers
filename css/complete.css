@@ -295,3 +295,16 @@
 
 :root[data-flat] .complete-hero__doodle,
 :root[data-flat] .complete-subject__next { transform: none; }
+
+/* Count: everything or Year 12 content (towards the Year 12 mocks). */
+.complete-mode { margin-bottom: -6px; }
+.complete-mode__note { margin: 0; }
+.road__mock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  margin: 14px 0 18px;
+}
+.road__mock .field { margin: 0; }
+.road__mock-hint { color: var(--crit-ink); font-weight: 700; }

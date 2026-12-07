@@ -20,7 +20,7 @@ for sid in [a for a in sys.argv[1:] if not a.startswith('--')]:
     cache = json.loads(path.read_text()) if path.exists() else {}
     cats = {}
     for i, q in enumerate(questions(sid)):
-        if len(cache.get(q['question_id'], '')) >= 15 or (q.get('preview_text') and not ALL):
+        if len(cache.get(q['question_id'], '')) >= 15 or (len(q.get('preview_text') or '') >= 30 and not ALL):
             continue
         url = (q.get('content') or {}).get('question_image_url') or ''
         parts = url.split('/')  # assets/<slug>/<paper>/<file>

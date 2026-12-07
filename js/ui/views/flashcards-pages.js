@@ -202,7 +202,7 @@ export function homePage(model) {
 export function catalogueScreen(model) {
   const { subjects, catalogue } = model;
   const owned = new Map(model.decks.filter((deck) => deck.catalogue_id).map((deck) => [deck.catalogue_id, deck]));
-  const groups = subjects.map((subject) => ({ subject, entries: catalogue.entries.filter((entry) => entry.subject_id === subject.id) }));
+  const groups = subjects.map((subject) => ({ subject, entries: catalogue.entries.filter((entry) => entry.subject_id === subject.id && (!entry.closed || owned.has(entry.id))) }));
   const withSets = groups.filter((group) => group.entries.length);
   const without = groups.filter((group) => !group.entries.length).map((group) => group.subject.name);
   let index = 0;
