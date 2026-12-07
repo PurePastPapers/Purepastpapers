@@ -73,7 +73,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using the data in Appendix C, calculate how many shares Metro Bank plc had issued, as of 6 March 2020.",
@@ -100,7 +100,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=5",
@@ -148,13 +148,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.09644,
+              0.079936,
               0.946247,
               0.495614
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.3
       },
       "part_label": "01.1",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q01"
@@ -185,7 +187,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using the data in Appendix D, calculate the percentage change in the number of people using online banking from 2009 to 2019.",
@@ -212,7 +214,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=5",
@@ -260,13 +262,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.520704,
+              0.527776,
               0.946247,
               0.800283
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.2",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q01"
@@ -297,7 +301,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2",
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain one possible reason for the change in the share price of Metro Bank plc shown in Appendix C.",
@@ -324,7 +329,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=6",
@@ -372,13 +377,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.108503,
+              0.114649,
               0.946247,
               0.677976
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.3",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q01"
@@ -409,7 +416,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K3"
       ],
       "crossover_spec_points": [],
       "preview_text": "The closure of branches is seen as a way for the ‘Big 5’ banks to better match supply with demand. Analyse how this action might affect the profits of these ban",
@@ -436,7 +443,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=7",
@@ -490,7 +497,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.4",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q01"
@@ -521,7 +530,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent does the data show that new entrants are a significant threat to the ‘Big 5’ banks?",
@@ -548,7 +557,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=8",
@@ -596,7 +605,7 @@
             "page": 8,
             "bbox": [
               0.060472,
-              0.10608,
+              0.112368,
               0.946247,
               0.864425
             ]
@@ -611,7 +620,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.23
       },
       "part_label": "01.5",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q01"
@@ -642,7 +653,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the Gross Profit Margin for Speckles in 2020.",
@@ -669,7 +680,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=10",
@@ -708,13 +719,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.09644,
+              0.097331,
               0.946247,
               0.373109
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q02"
@@ -745,7 +758,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how Bell Ltd’s cash flow is improved by the way it manages its payables and receivables.",
@@ -772,7 +785,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=10",
@@ -811,7 +824,7 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.393191,
+              0.394082,
               0.946247,
               0.876863
             ]
@@ -826,7 +839,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q02"
@@ -857,7 +872,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_B1",
+        "AQA_7132_BUS_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how the ownership structure of Bell Ltd might have contributed to the success of its strategic decision making.",
@@ -884,7 +900,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=12",
@@ -923,13 +939,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.09644,
+              0.097331,
               0.946247,
               0.902766
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q02"
@@ -960,7 +978,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2",
+        "AQA_7132_BUS_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Should businesses always stop the production of products classified as ‘dogs’ in the Boston Matrix? Justify your view.",
@@ -987,7 +1006,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=13",
@@ -1026,7 +1045,7 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.09644,
+              0.079936,
               0.946247,
               0.893087
             ]
@@ -1039,18 +1058,11 @@
               0.946247,
               0.582143
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.09536,
-              0.946247,
-              0.358862
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q02"
@@ -1081,7 +1093,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using Table 2 calculate the employee retention rate for Chillax Ltd in 2020.",
@@ -1103,15 +1115,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalbus/AQA_7132_2021_NOVEMBER_02/Q03_1.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalbus/AQA_7132_2021_NOVEMBER_02/Q02_4_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalbus/AQA_7132_2021_NOVEMBER_02/Q03_1_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=14",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=13",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=15",
         "question_source_sha256": "4d5fb256a9d91b104027dcd9960702aaa5ba7e7b3fccd5a3d7cf055ebc11dfb8",
         "scheme_source_sha256": "a6c9ddf96c5f7db38c0f288bfe0e7d71651887f4093559666befb4eafbc6891d",
         "printed_tariffs": [
@@ -1144,34 +1156,18 @@
         ],
         "scheme_regions": [
           {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.09644,
-              0.946247,
-              0.893087
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.094718,
-              0.946247,
-              0.582143
-            ]
-          },
-          {
             "page": 15,
             "bbox": [
               0.060472,
-              0.09536,
+              0.079936,
               0.946247,
               0.358862
             ]
           }
         ],
-        "part_scheme_check": "shared_with_02.4"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q03"
@@ -1202,7 +1198,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_O2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how Chillax Ltd benefits from its focus on quality.",
@@ -1229,7 +1225,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=15",
@@ -1268,7 +1264,7 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.372257,
+              0.378403,
               0.946247,
               0.915384
             ]
@@ -1283,7 +1279,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q03"
@@ -1314,7 +1312,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse why employee engagement at Chillax Ltd is high.",
@@ -1341,7 +1339,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=17",
@@ -1380,13 +1378,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.09644,
+              0.079936,
               0.946247,
               0.913303
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q03"
@@ -1417,7 +1417,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent should all businesses be concerned if they have high rates of labour turnover?",
@@ -1444,7 +1444,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/82a73e7d06c4b31d69d5e2ec39bbb4bdd24e3eb4.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f9565d66aad33232fcf23b754f64bf09e5c24ce8.pdf#page=18",
@@ -1483,7 +1483,7 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.09644,
+              0.097331,
               0.946247,
               0.880758
             ]
@@ -1498,7 +1498,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7132_2021_NOVEMBER_02_Q03"

@@ -124,7 +124,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Lucie",
@@ -166,7 +166,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=3",
@@ -183,7 +183,7 @@
             "page": 2,
             "bbox": [
               0.07008,
-              0.665414,
+              0.6611042,
               0.903079,
               0.702927
             ]
@@ -205,13 +205,15 @@
             "page": 3,
             "bbox": [
               0.060472,
-              0.348148,
+              0.281274,
               0.946247,
-              0.49954
+              0.410022
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       },
       "part_label": "01.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q01"
@@ -242,7 +244,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Clara",
@@ -284,7 +286,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=3",
@@ -301,7 +303,7 @@
             "page": 2,
             "bbox": [
               0.07008,
-              0.745303,
+              0.7409932,
               0.903079,
               0.782816
             ]
@@ -323,13 +325,15 @@
             "page": 3,
             "bbox": [
               0.060472,
-              0.49954,
+              0.425515,
               0.946247,
-              0.667015
+              0.568469
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.16
       },
       "part_label": "01.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q01"
@@ -360,7 +364,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Olivier",
@@ -402,7 +406,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=3",
@@ -419,7 +423,7 @@
             "page": 2,
             "bbox": [
               0.07008,
-              0.825263,
+              0.8209532,
               0.903079,
               0.862776
             ]
@@ -441,22 +445,15 @@
             "page": 3,
             "bbox": [
               0.060472,
-              0.667015,
+              0.584034,
               0.946247,
               0.744923
             ]
-          },
-          {
-            "page": 4,
-            "bbox": [
-              0.060472,
-              0.10246,
-              0.946247,
-              0.126247
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       },
       "part_label": "01.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q01"
@@ -487,7 +484,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S1",
+        "AQA_7652_THEME_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Selon Anne Desmoulins, qu’est-ce qui a provoqué la crise mentale chez les adolescents ? A Les nouvelles technologies B Les compétences parentales C L’attitude d",
@@ -529,7 +527,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=4",
@@ -577,13 +575,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.126247,
+              0.100164,
               0.946247,
-              0.210008
+              0.168146
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q02"
@@ -614,7 +614,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qui touche la plupart des adolescents ? A Les troubles du sommeil B Les troubles anxieux C Les troubles alimentaires",
@@ -656,7 +656,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=4",
@@ -704,13 +704,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.210008,
+              0.183925,
               0.946247,
-              0.289826
+              0.242476
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q02"
@@ -741,7 +743,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Vers qui est-ce que les ados se tournent pour résoudre leurs problèmes ? A Leurs professeurs B Des étrangers C Leurs amis",
@@ -783,7 +785,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=4",
@@ -831,13 +833,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.289826,
+              0.263742,
               0.946247,
-              0.369643
+              0.322294
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q02"
@@ -868,7 +872,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qu’Anne propose pour améliorer les rapports entre les parents et les adolescents ? A Une liberté complète pour les adolescents B Un dialogue fréquent ",
@@ -910,7 +914,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=4",
@@ -958,49 +962,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.369643,
+              0.343489,
               0.946247,
               0.411519
             ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060472,
-              0.104631,
-              0.946247,
-              0.542244
-            ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060472,
-              0.096687,
-              0.946247,
-              0.811913
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.060472,
-              0.10246,
-              0.946247,
-              0.684918
-            ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.060472,
-              0.101035,
-              0.946247,
-              0.468445
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q02"
@@ -1031,7 +1001,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S6",
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "La représentation des immigrés dans les médias Ecoutez cette interview avec deux jeunes immigrés canadiens, qui parlent des médias au Québec. Ecrivez en françai",
@@ -1073,7 +1044,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=8",
@@ -1112,22 +1083,15 @@
             "page": 8,
             "bbox": [
               0.060472,
-              0.468445,
+              0.100164,
               0.946247,
               0.834742
             ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.060472,
-              0.096687,
-              0.946247,
-              0.288356
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1156,7 +1120,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Quels comportements à risques est-ce qu’Alex a adoptés pendant son adolescence ? Donnez deux détails.",
@@ -1198,7 +1162,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=9",
@@ -1246,13 +1210,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.288356,
+              0.079877,
               0.946247,
-              0.477662
+              0.383654
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       },
       "part_label": "04.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q04"
@@ -1283,7 +1249,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Pour quels actes criminels est-ce qu’Alex a dû passer devant la justice ? Donnez deux détails.",
@@ -1325,7 +1291,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=9",
@@ -1373,13 +1339,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.477662,
+              0.399361,
               0.946247,
-              0.633948
+              0.553931
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.2
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q04"
@@ -1410,7 +1378,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qu’il a fait à la banque alimentaire pendant son travail d’intérêt général ? Donnez deux détails.",
@@ -1452,7 +1420,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=9",
@@ -1500,13 +1468,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.633948,
+              0.569425,
               0.946247,
-              0.777619
+              0.696249
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       },
       "part_label": "04.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q04"
@@ -1537,7 +1507,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qu’il va faire dans le proche avenir ? Donnez deux détails.",
@@ -1579,7 +1549,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=9",
@@ -1627,13 +1597,24 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.777619,
+              0.711956,
               0.946247,
               0.856264
             ]
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.24098
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       },
       "part_label": "04.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q04"
@@ -1664,7 +1645,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "L’adaptation filmique d’une œuvre littéraire",
@@ -1696,7 +1677,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -1735,13 +1716,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.291536,
+              0.265382,
               0.946247,
-              0.370926
+              0.323791
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.47
       },
       "part_label": "05.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -1772,7 +1755,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "L’intrigue du film",
@@ -1804,7 +1787,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -1843,13 +1826,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.370926,
+              0.344843,
               0.946247,
-              0.450316
+              0.403181
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.34
       },
       "part_label": "05.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -1880,7 +1865,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "L’exactitude historique",
@@ -1912,7 +1897,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -1951,13 +1936,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.450316,
+              0.424233,
               0.946247,
-              0.529801
+              0.482571
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.37
       },
       "part_label": "05.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -1988,7 +1975,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "La musique",
@@ -2020,7 +2007,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -2059,13 +2046,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.529801,
+              0.503646,
               0.946247,
-              0.609191
+              0.561984
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -2096,7 +2085,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Le scénario",
@@ -2128,7 +2117,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -2167,13 +2156,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.609191,
+              0.583036,
               0.946247,
-              0.688581
+              0.641374
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.36
       },
       "part_label": "05.5",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -2204,7 +2195,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "La mise-en-scène",
@@ -2236,7 +2227,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -2275,13 +2266,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.688581,
+              0.662426,
               0.946247,
-              0.767971
+              0.720835
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.36
       },
       "part_label": "05.6",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -2312,7 +2305,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "La performance de l’acteur principal",
@@ -2344,7 +2337,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -2383,13 +2376,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.767971,
+              0.741816,
               0.946247,
-              0.847385
+              0.800225
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.35
       },
       "part_label": "05.7",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -2420,7 +2415,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S5"
       ],
       "crossover_spec_points": [],
       "preview_text": "La bande-annonce",
@@ -2452,7 +2447,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=10",
@@ -2491,22 +2486,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.847385,
+              0.821301,
               0.946247,
               0.879639
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060472,
-              0.10246,
-              0.946247,
-              0.126247
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.42
       },
       "part_label": "05.8",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q05"
@@ -2537,7 +2525,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui souligne le chemin qu’il reste à parcourir pour éliminer la pauvreté ?",
@@ -2569,7 +2557,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -2608,13 +2596,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.126247,
+              0.100164,
               0.946247,
-              0.205661
+              0.158502
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.15
       },
       "part_label": "06.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -2645,7 +2635,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui est témoin d’un signe visible de pauvreté ?",
@@ -2677,7 +2667,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -2716,13 +2706,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.205661,
+              0.179578,
               0.946247,
-              0.285051
+              0.237915
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       },
       "part_label": "06.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -2753,7 +2745,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui mentionne que la présente situation économique du pays se dégrade ?",
@@ -2785,7 +2777,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -2824,13 +2816,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.285051,
+              0.258968,
               0.946247,
-              0.364512
+              0.317305
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.11
       },
       "part_label": "06.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -2861,7 +2855,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui parle du financement de l’infrastructure ?",
@@ -2893,7 +2887,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -2932,13 +2926,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.364512,
+              0.338358,
               0.946247,
-              0.443902
+              0.396695
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.11
       },
       "part_label": "06.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -2969,7 +2965,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui estime qu’on rencontre plus de difficultés en milieu rural qu’en milieu urbain ?",
@@ -3001,7 +2997,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -3040,13 +3036,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.443902,
+              0.417747,
               0.946247,
-              0.602706
+              0.476085
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.12
       },
       "part_label": "06.5",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -3077,7 +3075,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui parle de la disparité entre les sexes ?",
@@ -3104,12 +3102,12 @@
         "question_html": "",
         "question_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q06_6.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q06_5_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q06_6_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -3148,13 +3146,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.443902,
+              0.497161,
               0.946247,
-              0.602706
+              0.55557
             ]
           }
         ],
-        "part_scheme_check": "shared_with_06.5"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.13
       },
       "part_label": "06.6",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -3185,7 +3185,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui reconnaît que la tension due à la pauvreté pourrait éclater ?",
@@ -3217,7 +3217,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -3256,13 +3256,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.602706,
+              0.576551,
               0.946247,
-              0.682096
+              0.63496
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       },
       "part_label": "06.7",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -3293,7 +3295,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qui se plaint d’un manque de logements dans le pays ?",
@@ -3325,7 +3327,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=11",
@@ -3364,22 +3366,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.682096,
+              0.656012,
               0.946247,
               0.71435
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.096687,
-              0.946247,
-              0.278736
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.13
       },
       "part_label": "06.8",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q06"
@@ -3410,7 +3405,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce que le capitaine apprend en lisant le télégramme ? Donnez trois détails.",
@@ -3442,7 +3437,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=12",
@@ -3481,13 +3476,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.278736,
+              0.099063,
               0.946247,
-              0.46759
+              0.36427
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -3518,7 +3515,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Pourquoi est-ce qu’il n’a pas pu lire le reste du télégramme ? Donnez deux raisons.",
@@ -3550,7 +3547,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=12",
@@ -3589,13 +3586,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.46759,
+              0.379977,
               0.946247,
-              0.633306
+              0.506825
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -3626,7 +3625,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qu’Arsène Lupin a fait samedi dernier ? Donnez deux détails.",
@@ -3658,7 +3657,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=12",
@@ -3697,13 +3696,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.633306,
+              0.568854,
               0.946247,
-              0.769067
+              0.695679
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "07.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -3734,7 +3735,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce qu’Arsène Lupin a écrit dans la carte qu’il a envoyée au baron ? Donnez deux détails.",
@@ -3766,7 +3767,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=12",
@@ -3805,22 +3806,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.769067,
+              0.711386,
               0.946247,
               0.824741
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.116499,
-              0.946247,
-              0.401313
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -3851,7 +3845,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Pourquoi est-ce que d’Andrézy pense que Nelly le voit d’un œil favorable ? Donnez trois détails.",
@@ -3878,15 +3872,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q07_5.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q07_4_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalfren/AQA_7652_2023_JUNE_01/Q07_5_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=15",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=12",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=13",
         "question_source_sha256": "41d9df934240c2881810c15bf6e4be5e36c5d1f63be368789f9fde8f8530e1d7",
         "scheme_source_sha256": "003e672695618cadb22a5de15984d4c61bb5f6da80a6c41f195f7131bfc0df51",
         "printed_tariffs": [
@@ -3919,25 +3913,18 @@
         ],
         "scheme_regions": [
           {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.769067,
-              0.946247,
-              0.824741
-            ]
-          },
-          {
             "page": 13,
             "bbox": [
               0.060472,
-              0.116499,
+              0.115557,
               0.946247,
-              0.401313
+              0.290723
             ]
           }
         ],
-        "part_scheme_check": "shared_with_07.4"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "07.5",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -3968,7 +3955,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Qu’est-ce que d’Andrézy propose à Nelly ? Donnez deux détails.",
@@ -4000,7 +3987,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=13",
@@ -4039,49 +4026,15 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.401313,
+              0.306003,
               0.946247,
               0.494614
             ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.104631,
-              0.946247,
-              0.542244
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.096687,
-              0.946247,
-              0.779131
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.10246,
-              0.946247,
-              0.684918
-            ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.101035,
-              0.946247,
-              0.374873
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "07.6",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q07"
@@ -4112,7 +4065,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Les événements de mai 1968 Lisez cet article en ligne par une journaliste française. Danielle Bernard, 72 ans, parle des événements de mai 1968, le mouvement de",
@@ -4143,7 +4096,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=17",
@@ -4172,22 +4125,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.374873,
+              0.100164,
               0.946247,
               0.647574
             ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.10246,
-              0.946247,
-              0.126247
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -4216,7 +4162,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "autour",
@@ -4248,7 +4194,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4287,13 +4233,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.126247,
+              0.100164,
               0.946247,
-              0.206088
+              0.158716
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.11
       },
       "part_label": "09.1",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4324,7 +4272,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "panneaux",
@@ -4356,7 +4304,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4395,13 +4343,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.206088,
+              0.180005,
               0.946247,
-              0.285478
+              0.238557
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.13
       },
       "part_label": "09.2",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4432,7 +4382,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "pauvre",
@@ -4464,7 +4414,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4503,13 +4453,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.285478,
+              0.259395,
               0.946247,
-              0.364868
+              0.317947
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.12
       },
       "part_label": "09.3",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4540,7 +4492,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S6"
       ],
       "crossover_spec_points": [],
       "preview_text": "aggravées",
@@ -4572,7 +4524,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4611,13 +4563,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.364868,
+              0.338785,
               0.946247,
-              0.44433
+              0.397337
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.13
       },
       "part_label": "09.4",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4648,7 +4602,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_S6"
       ],
       "crossover_spec_points": [],
       "preview_text": "incendiées",
@@ -4680,7 +4634,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4719,13 +4673,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.44433,
+              0.418175,
               0.946247,
-              0.523743
+              0.476727
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       },
       "part_label": "09.5",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4756,7 +4712,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "décroissent",
@@ -4788,7 +4744,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4827,13 +4783,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.523743,
+              0.497589,
               0.946247,
-              0.603133
+              0.55614
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.13
       },
       "part_label": "09.6",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4864,7 +4822,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "attendue",
@@ -4896,7 +4854,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -4935,13 +4893,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.603133,
+              0.576979,
               0.946247,
-              0.682523
+              0.635602
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.11
       },
       "part_label": "09.7",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -4972,7 +4932,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "mesures",
@@ -5004,7 +4964,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=18",
@@ -5043,13 +5003,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.682523,
+              0.656369,
               0.946247,
               0.714992
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.07
       },
       "part_label": "09.8",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -5080,7 +5042,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_TR"
       ],
       "crossover_spec_points": [],
       "preview_text": "Lisez tout le texte et traduisez ce passage en français. Macron was welcomed by several hundred people in the capital, where, one year after the end of the ‘yel",
@@ -5112,7 +5074,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=20",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=19",
@@ -5151,7 +5113,7 @@
             "page": 19,
             "bbox": [
               0.060472,
-              0.096984,
+              0.079877,
               0.946247,
               0.903228
             ]
@@ -5175,7 +5137,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.9",
       "parent_question_id": "AQA_7652_2023_JUNE_01_Q09"
@@ -5206,7 +5170,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7652_COMPONENT_1"
+        "AQA_7652_THEME_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Action contre la faim Read this article from the website of a French charity. Translate the passage into English. Vous avez envie de participer au combat contre",
@@ -5237,7 +5201,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/62d95d86036f82387047255a1ea6e7179eaaaae4.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/665a8cb1a9e26bf450401b4b691c229381fcd44f.pdf#page=22",
@@ -5266,7 +5230,7 @@
             "page": 22,
             "bbox": [
               0.060472,
-              0.096984,
+              0.097875,
               0.946247,
               0.903228
             ]
@@ -5290,7 +5254,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

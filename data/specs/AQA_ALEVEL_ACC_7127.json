@@ -4,28 +4,102 @@
   "source_url": "https://www.aqa.org.uk/subjects/accounting/a-level/accounting-7127/specification",
   "sections": [
     {
-      "id": "AQA_7127_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "AQA_7127_FIN",
+      "code": "FIN",
+      "title": "Financial accounting",
       "topics": [
         {
-          "id": "AQA_7127_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "AQA_7127_FIN_T1",
+          "code": "1",
+          "title": "Recording and verifying",
           "points": [
             {
-              "id": "AQA_7127_COMPONENT_1",
-              "code": "1",
-              "title": "Paper 1 Financial accounting"
+              "id": "AQA_7127_FIN_F1",
+              "code": "F1",
+              "title": "Source documents, double entry and books of prime entry"
             },
             {
-              "id": "AQA_7127_COMPONENT_2",
-              "code": "2",
-              "title": "Paper 2 Accounting for analysis and decision-making"
+              "id": "AQA_7127_FIN_F2",
+              "code": "F2",
+              "title": "Trial balance, errors, control accounts and bank reconciliation"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7127_FIN_T2",
+          "code": "2",
+          "title": "Financial statements",
+          "points": [
+            {
+              "id": "AQA_7127_FIN_F3",
+              "code": "F3",
+              "title": "Year-end adjustments: depreciation, accruals, prepayments, irrecoverable debts"
+            },
+            {
+              "id": "AQA_7127_FIN_F4",
+              "code": "F4",
+              "title": "Financial statements of sole traders, partnerships and limited companies"
+            },
+            {
+              "id": "AQA_7127_FIN_F5",
+              "code": "F5",
+              "title": "Analysis and interpretation: ratios"
+            },
+            {
+              "id": "AQA_7127_FIN_F6",
+              "code": "F6",
+              "title": "Accounting concepts, ethics and the role of accounting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7127_MAN",
+      "code": "MAN",
+      "title": "Management accounting",
+      "topics": [
+        {
+          "id": "AQA_7127_MAN_T1",
+          "code": "3",
+          "title": "Costing and decision-making",
+          "points": [
+            {
+              "id": "AQA_7127_MAN_M1",
+              "code": "M1",
+              "title": "Marginal and absorption costing, break-even"
+            },
+            {
+              "id": "AQA_7127_MAN_M2",
+              "code": "M2",
+              "title": "Budgeting and budgetary control"
+            },
+            {
+              "id": "AQA_7127_MAN_M3",
+              "code": "M3",
+              "title": "Capital investment appraisal"
+            },
+            {
+              "id": "AQA_7127_MAN_M4",
+              "code": "M4",
+              "title": "Inventory valuation and labour remuneration"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "AQA A-level Accounting 7127 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "AQA_7127_FIN_F1",
+    "AQA_7127_FIN_F2",
+    "AQA_7127_FIN_F3",
+    "AQA_7127_FIN_F4",
+    "AQA_7127_FIN_F5",
+    "AQA_7127_FIN_F6",
+    "AQA_7127_MAN_M1",
+    "AQA_7127_MAN_M2",
+    "AQA_7127_MAN_M3",
+    "AQA_7127_MAN_M4"
   ]
 }

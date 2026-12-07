@@ -183,10 +183,9 @@
       "estimated_minutes": 3,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H422_T1_1"
+        "OCR_H422_T4_3_1"
       ],
       "crossover_spec_points": [
-        "OCR_H422_T4_3_1",
         "OCR_H422_T2_1_2"
       ],
       "preview_text": "Question 1(a)(ii)",
@@ -251,7 +250,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text (model review, not teacher review)"
       }
     },
     {
@@ -3625,6 +3626,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/473444-question-paper-scientific-literacy-in-biology-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Part 7(b)",
+            "image_url": "assets/ocrbiob/OCR_H422_2017_JUNE_02/CTX_Q07_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -3659,7 +3666,13 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "named_context": [
+          "part (b)"
+        ],
+        "named_context_images": [
+          "assets/ocrbiob/OCR_H422_2017_JUNE_02/CTX_Q07_b.webp"
+        ]
       }
     }
   ]

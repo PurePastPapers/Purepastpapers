@@ -106,7 +106,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using the data in Extract A (Figure 1), calculate the mean annual yield on long-term bonds in Greece over the years shown. Give your answer to one decimal place",
@@ -133,7 +133,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=6",
@@ -181,13 +181,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.158582,
+              0.159473,
               0.946247,
               0.474161
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -216,7 +218,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N6"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how the data in Extract A (Figures 1 and 2) show that in 2012 Greece was more likely to have a problem with its national debt than the UK.",
@@ -243,7 +245,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=7",
@@ -291,13 +293,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.098481,
+              0.079936,
               0.946247,
               0.760103
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -326,7 +330,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N6"
       ],
       "crossover_spec_points": [],
       "preview_text": "Extract B (line 9) states: ‘The government spending cuts also severely damaged private-sector jobs.’ With the help of a diagram, explain how a reduction in gove",
@@ -353,7 +357,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=8",
@@ -401,7 +405,7 @@
             "page": 8,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.766659
             ]
@@ -416,7 +420,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -445,7 +451,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N6"
       ],
       "crossover_spec_points": [],
       "preview_text": "Extract C (lines 17–18) states: ‘Some argue that the UK should increase taxes rather than add to the national debt.’ Using the data in the extracts and your kno",
@@ -472,7 +478,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=10",
@@ -520,13 +526,24 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.845218
             ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.120731
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -555,7 +572,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using the data in Extract D (Figure 4), calculate South Korea’s rate of inflation for the year ended 31 December 2019. Give your answer to two decimal places.",
@@ -582,7 +599,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=11",
@@ -630,13 +647,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.122307,
+              0.129446,
               0.946247,
               0.440595
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -665,7 +684,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how the data in Extract D (Figures 3 and 4) show why the South Korean central bank may have been considering a further cut in its base rate of interest.",
@@ -692,7 +711,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=12",
@@ -740,13 +759,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.807637
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -775,7 +796,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N1",
+        "AQA_7136_MACRO_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Extract E (line 14) states: ‘Investment in R&D has been an important driver of economic growth and industrial progress.’ With the help of a diagram, explain how",
@@ -802,7 +824,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=13",
@@ -850,7 +872,7 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.098481,
+              0.079936,
               0.946247,
               0.767016
             ]
@@ -865,7 +887,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -894,7 +918,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N8",
+        "AQA_7136_MACRO_N10"
       ],
       "crossover_spec_points": [],
       "preview_text": "Extract F (lines 7–8) states: ‘Economists said the data reinforced the view that the slump in South Korea’s trade-reliant economy would continue beyond this yea",
@@ -921,7 +946,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=15",
@@ -969,13 +994,33 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.098481,
+              0.079936,
               0.946247,
               0.736585
             ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.686669
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.150805
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1004,7 +1049,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N5",
+        "AQA_7136_MACRO_N9"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how a government or central bank can intervene to prevent the value of its currency rising.",
@@ -1031,7 +1077,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=17",
@@ -1070,13 +1116,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.158582,
+              0.159473,
               0.946247,
               0.67209
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1105,7 +1153,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N9"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the possible impact on the cost of living and the standard of living in the UK of a sustained rise in the value of the pound sterling against other cur",
@@ -1132,7 +1180,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=18",
@@ -1171,13 +1219,24 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.646577
             ]
+          },
+          {
+            "page": 19,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.120731
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1206,7 +1265,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the main causes of rising consumption in an economy.",
@@ -1233,7 +1292,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=19",
@@ -1272,13 +1331,15 @@
             "page": 19,
             "bbox": [
               0.060472,
-              0.128555,
+              0.129446,
               0.946247,
               0.533549
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1307,7 +1368,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent do you agree that a fall in savings is beneficial for the UK economy? Justify your answer.",
@@ -1334,7 +1395,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=20",
@@ -1373,13 +1434,24 @@
             "page": 20,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.645793
             ]
+          },
+          {
+            "page": 21,
+            "bbox": [
+              0.060472,
+              0.111725,
+              0.946247,
+              0.135768
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1408,7 +1480,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the role of commercial banks in the economy.",
@@ -1435,7 +1507,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=21",
@@ -1474,13 +1546,15 @@
             "page": 21,
             "bbox": [
               0.060472,
-              0.143616,
+              0.144507,
               0.946247,
               0.736371
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1509,7 +1583,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7136_COMPONENT_2"
+        "AQA_7136_MACRO_N8"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess policies which can be used to reduce cyclical instability in the UK.",
@@ -1536,7 +1610,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/93adcb52a716e98d00fa75b52d1c50b636444722.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/927ff1a4a2cd79a33d1571dfe5baa56cec71c5e0.pdf#page=22",
@@ -1575,13 +1649,15 @@
             "page": 22,
             "bbox": [
               0.060472,
-              0.098481,
+              0.099372,
               0.946247,
               0.733236
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       }
     }
   ]

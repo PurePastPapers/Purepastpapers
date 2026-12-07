@@ -85,7 +85,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which is the formula for the price earnings ratio? Current market price A Earnings per share Earnings per share B Current market price Earnings per share C Numb",
@@ -111,7 +111,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -136,7 +136,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -165,7 +167,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "A business has one factory production manager. Which of the following describes the cost of the factory production manager’s salary? A Direct and fixed B Direct",
@@ -191,7 +193,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -216,7 +218,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.41
       }
     },
     {
@@ -245,7 +249,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F1",
+        "AQA_7127_MAN_M3"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is the double entry to record discount received from L Boult, a credit supplier? Debit Credit A Bank Discount received B Discount received Bank C Discount ",
@@ -271,7 +276,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -296,7 +301,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -325,7 +332,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The following information is available for the sale of a product. Budgeted sales 4 650 units Actual sales 4 450 units Budgeted revenue £30 690 Actual revenue £2",
@@ -351,7 +358,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -376,7 +383,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -405,7 +414,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F1"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is the double entry to record writing off a debt from J Pawel, a credit customer? Debit Credit A Bank J Pawel B Irrecoverable debts J Pawel C J Pawel Bank ",
@@ -431,7 +440,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -456,7 +465,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -485,7 +496,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is the formula for dividend yield? × 100 Dividend per share A Market price per share × 100 Market price per share B Dividend per share × 100 Profit after i",
@@ -511,7 +522,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -536,7 +547,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -565,7 +578,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M3"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is a benefit of the payback method? Cash flows from the whole project are considered. A B Importance is placed on earlier cash flows. C Profitability of th",
@@ -591,7 +604,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -616,7 +629,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -645,7 +660,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F1"
       ],
       "crossover_spec_points": [],
       "preview_text": "On 1 January credit customers are expected to owe £14 500. Sales for January are forecast to be £30 000. All sales are on credit. 50% of credit customers pay in",
@@ -671,7 +686,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -696,7 +711,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -725,7 +742,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "A new business provides the following information. July August Budgeted production (units) 10 400 11 500 Each unit requires 2.6 kg of material. On 31 July, the ",
@@ -751,7 +768,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -776,7 +793,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -805,7 +824,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "On 1 July 2024 a business owed insurance of £2 105. During the year ended 30 June 2025 they paid £26 495 for insurance. On 30 June 2025 insurance of £2 340 was ",
@@ -831,7 +850,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf",
@@ -856,7 +875,9 @@
         ],
         "context_regions": [],
         "scheme_regions": [],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.43
       }
     },
     {
@@ -885,7 +906,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain one role of the Financial Reporting Council (FRC) in relation to audit and accounting.",
@@ -911,7 +932,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=9",
@@ -940,22 +961,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.715918
             ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       }
     },
     {
@@ -984,7 +998,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the total contribution if Stella makes the 100 garage doors for the contract.",
@@ -1011,7 +1025,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=10",
@@ -1050,7 +1064,7 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.790319
             ]
@@ -1063,18 +1077,11 @@
               0.946247,
               0.798658
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "12.1",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q12"
@@ -1105,7 +1112,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M3"
       ],
       "crossover_spec_points": [],
       "preview_text": "As an alternative to making the 100 garage doors, Stella could buy them from a supplier at a price of £200 each. The supplier will also give a discount of 20% a",
@@ -1132,7 +1139,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=12",
@@ -1171,22 +1178,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.92753
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.116143,
-              0.946247,
-              0.155651
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "12.2",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q12"
@@ -1217,7 +1217,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the budgeted profit for each year of the project. Year £ 2026 2027 2028",
@@ -1244,7 +1244,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=13",
@@ -1283,13 +1283,24 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.156488,
+              0.113776,
               0.946247,
               0.915272
             ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.060472,
+              0.096687,
+              0.946247,
+              0.120731
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1318,7 +1329,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Prepare the sales revenue budget for each of the four months from September to December. Sales revenue budget Sep Oct Nov Dec",
@@ -1345,7 +1356,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=14",
@@ -1384,22 +1395,15 @@
             "page": 14,
             "bbox": [
               0.060472,
-              0.172879,
+              0.130167,
               0.946247,
               0.533407
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "14.1",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q14"
@@ -1430,7 +1434,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Prepare the production budget for each of the four months from September to December. Production budget Sep Oct Nov Dec Workings",
@@ -1457,7 +1461,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=15",
@@ -1496,13 +1500,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
-              0.669667
+              0.588353
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "14.2",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q14"
@@ -1533,7 +1539,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate any shortfall in the production required for November and December if production cannot exceed 35 000 units. November December",
@@ -1560,7 +1566,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=15",
@@ -1599,22 +1605,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.670551,
+              0.627863,
               0.946247,
               0.932803
             ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.117497,
-              0.946247,
-              0.157005
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "14.3",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q14"
@@ -1645,7 +1644,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess the usefulness of the production budget for Mattol Ltd.",
@@ -1672,7 +1671,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=16",
@@ -1711,22 +1710,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.157842,
+              0.11513,
               0.946247,
               0.803432
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "14.4",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q14"
@@ -1757,7 +1749,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the total weekly cost for Airplus production using activity based costing.",
@@ -1784,7 +1776,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=17",
@@ -1823,7 +1815,7 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.901803
             ]
@@ -1836,18 +1828,11 @@
               0.946247,
               0.875933
             ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.060472,
-              0.117925,
-              0.946247,
-              0.157433
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "15.1",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q15"
@@ -1878,7 +1863,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the selling price per unit for Airplus using activity based costing.",
@@ -1905,7 +1890,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=19",
@@ -1944,22 +1929,15 @@
             "page": 19,
             "bbox": [
               0.060472,
-              0.158269,
+              0.115557,
               0.946247,
               0.44594
             ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "15.2",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q15"
@@ -1990,7 +1968,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The Production Manager has asked if absorption costing can be used instead of activity based costing. She requires all fixed production overheads to be assigned",
@@ -2017,7 +1995,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=20",
@@ -2056,7 +2034,7 @@
             "page": 20,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.77628
             ]
@@ -2069,18 +2047,11 @@
               0.946247,
               0.563766
             ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.060472,
-              0.117497,
-              0.946247,
-              0.157005
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "15.3",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q15"
@@ -2111,7 +2082,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_MAN_M1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess whether Byal plc should use absorption costing to calculate the selling price of Airplus.",
@@ -2138,7 +2109,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=22",
@@ -2177,13 +2148,24 @@
             "page": 22,
             "bbox": [
               0.060472,
-              0.157842,
+              0.11513,
               0.946247,
               0.896892
             ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.060472,
+              0.097115,
+              0.946247,
+              0.121159
+            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "15.4",
       "parent_question_id": "AQA_7127_2025_JUNE_02_Q15"
@@ -2214,7 +2196,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate both products (Primeria and Entrio) and advise the directors of Estocon Ltd which product they should buy. Consider both financial and non-financial fa",
@@ -2241,7 +2223,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=23",
@@ -2280,7 +2262,7 @@
             "page": 23,
             "bbox": [
               0.060472,
-              0.173306,
+              0.130594,
               0.946247,
               0.903228
             ]
@@ -2302,18 +2284,11 @@
               0.946247,
               0.849137
             ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.060472,
-              0.102531,
-              0.946247,
-              0.141968
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       }
     },
     {
@@ -2342,7 +2317,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7127_COMPONENT_2"
+        "AQA_7127_FIN_F6"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate whether Vowles Ltd should accept the contract to supply Pear plc. Consider both financial and non-financial factors.",
@@ -2369,7 +2344,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/00bd4f54c914b511b2c000113dd4f331f5a2b9ae.pdf#page=27",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/f8d36453601b3539fcee8721d79accbcd2467c97.pdf#page=26",
@@ -2408,7 +2383,7 @@
             "page": 26,
             "bbox": [
               0.060472,
-              0.142852,
+              0.100164,
               0.946247,
               0.880637
             ]
@@ -2432,7 +2407,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.26
       }
     }
   ]

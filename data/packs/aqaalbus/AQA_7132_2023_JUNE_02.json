@@ -73,7 +73,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the Net Present Value for AJS plc’s proposed investment.",
@@ -100,7 +100,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=5",
@@ -148,13 +148,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.100164,
+              0.079936,
               0.946247,
               0.451656
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.1",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q01"
@@ -185,7 +187,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using Appendix E, calculate the Return on Capital Employed for AJS plc in 2022.",
@@ -212,7 +214,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=6",
@@ -266,7 +268,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.2",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q01"
@@ -297,7 +301,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse why AJS plc has decided to become more capital intensive.",
@@ -324,7 +328,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=7",
@@ -372,13 +376,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.100164,
+              0.079936,
               0.946247,
               0.904561
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.3",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q01"
@@ -409,7 +415,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "With reference to the data provided, would you advise a potential investor to buy shares in AJS plc? Justify your view.",
@@ -436,7 +442,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=8",
@@ -499,7 +505,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.4",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q01"
@@ -530,7 +538,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2",
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Of people in employment, 36% worked at least partly from home in 2020. Using Table 1, calculate the percentage change in the number of people working at least p",
@@ -557,7 +566,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=10",
@@ -602,7 +611,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q02"
@@ -633,7 +644,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_F4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse one way the balance sheet of a business (its statement of financial position) might be affected if more of its employees work from home.",
@@ -660,7 +671,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=11",
@@ -699,13 +710,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.100164,
+              0.079936,
               0.946247,
               0.828961
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q02"
@@ -736,7 +749,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The role of a manager has different elements. Analyse the impact of the increase in homeworking by office staff on the way that their managers fulfil their role",
@@ -763,7 +776,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=12",
@@ -817,7 +830,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q02"
@@ -848,7 +863,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Would increased homeworking improve the performance of businesses that use Elkington’s Triple Bottom Line to measure their success? Justify your view.",
@@ -875,7 +890,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=14",
@@ -929,7 +944,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q02"
@@ -960,7 +977,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K1",
+        "AQA_7132_BUS_K3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why APO’s survey findings may not represent the views of UK consumers.",
@@ -987,7 +1005,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=16",
@@ -1032,7 +1050,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q03"
@@ -1063,7 +1083,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_B2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how stakeholder mapping would help Simply Bake plc decide how it responds to criticism from APO.",
@@ -1090,7 +1110,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=17",
@@ -1129,13 +1149,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.100164,
+              0.079936,
               0.946247,
               0.697035
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q03"
@@ -1166,7 +1188,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Simply Bake plc decided to remove palm oil from its products. With reference to Lewin’s force field analysis, analyse why this decision was made.",
@@ -1193,7 +1215,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=18",
@@ -1247,7 +1269,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q03"
@@ -1278,7 +1302,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K1"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘Businesses will never act in a socially responsible way unless they are forced to do so by governments.’ To what extent is this true for all businesses?",
@@ -1305,7 +1329,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/0535c7c4e23a7d7325667561874ad829662771a0.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/48c7ee035151dc50509fe288b495944a2e540130.pdf#page=20",
@@ -1359,7 +1383,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7132_2023_JUNE_02_Q03"

@@ -85,7 +85,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_A1",
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following is classed as a chronic injury? A Achilles tendonitis B Ankle sprain C Hamstring strain D Shoulder dislocation",
@@ -111,7 +112,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=4",
@@ -140,13 +141,15 @@
             "page": 4,
             "bbox": [
               0.060466,
-              0.158584,
+              0.071919,
               0.946253,
               0.264928
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -175,7 +178,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_B1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following will increase the drag experienced by a cyclist? A Following another cyclist closely B Travelling at a higher velocity C Wearing tigh",
@@ -201,7 +204,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=4",
@@ -230,13 +233,15 @@
             "page": 4,
             "bbox": [
               0.060466,
-              0.300046,
+              0.300937,
               0.946253,
               0.406462
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -265,7 +270,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe how sodium bicarbonate works to delay fatigue.",
@@ -292,7 +297,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=4",
@@ -331,13 +336,15 @@
             "page": 4,
             "bbox": [
               0.060466,
-              0.426187,
+              0.427078,
               0.946253,
               0.62931
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q03"
@@ -368,7 +375,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State one negative effect of taking sodium bicarbonate.",
@@ -395,7 +402,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=4",
@@ -434,13 +441,15 @@
             "page": 4,
             "bbox": [
               0.060466,
-              0.649034,
+              0.649925,
               0.946253,
               0.868192
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q03"
@@ -471,7 +480,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_B1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the cyclist’s acceleration between points B and C in Figure 1. Give the correct units in your answer. Cyclist’s acceleration Units",
@@ -498,7 +507,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=5",
@@ -543,7 +552,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q04"
@@ -574,7 +585,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_B1",
+        "AQA_7582_APP_T1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Identify the two points in Figure 1 between which the cyclist was accelerating at the greatest rate. Between point and point",
@@ -601,7 +613,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=5",
@@ -640,13 +652,15 @@
             "page": 5,
             "bbox": [
               0.060466,
-              0.310736,
+              0.311627,
               0.946253,
               0.475091
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q04"
@@ -677,7 +691,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State one exercise-related function of carbohydrates.",
@@ -703,7 +717,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=5",
@@ -732,13 +746,15 @@
             "page": 5,
             "bbox": [
               0.060466,
-              0.494816,
+              0.495706,
               0.946253,
               0.647411
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -767,7 +783,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Katarina Johnson-Thompson is a heptathlete competing in multiple events over two days. Analyse why a lack of sleep between the two days of competition may impai",
@@ -793,7 +809,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=6",
@@ -828,7 +844,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.18
       }
     },
     {
@@ -857,7 +875,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "A runner has followed a continuous training programme three times per week for the last six weeks to prepare for a 5 km race. The race is scheduled to take plac",
@@ -883,7 +901,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=7",
@@ -912,7 +930,7 @@
             "page": 7,
             "bbox": [
               0.060466,
-              0.091951,
+              0.063545,
               0.946253,
               0.791843
             ]
@@ -927,7 +945,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -956,7 +976,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_B1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Figure 2 represents the principle of conservation of angular momentum applied to a gymnast as they perform a front tuck somersault. Figure 2 Analyse how the gym",
@@ -982,7 +1002,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=9",
@@ -1011,7 +1031,7 @@
             "page": 9,
             "bbox": [
               0.060466,
-              0.096227,
+              0.071919,
               0.946253,
               0.901378
             ]
@@ -1024,18 +1044,11 @@
               0.946253,
               0.758438
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060466,
-              0.072697,
-              0.946253,
-              0.131444
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1064,7 +1077,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following is the second stage of group formation according to Tuckman’s model? A Forming B Norming C Performing D Storming",
@@ -1090,7 +1103,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=11",
@@ -1119,13 +1132,15 @@
             "page": 11,
             "bbox": [
               0.060466,
-              0.136064,
+              0.063545,
               0.946253,
               0.257659
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1154,7 +1169,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "A golfer sets herself the goal of keeping her head still throughout her swing. Identify which type of goal this is. A Outcome B Performance C Process",
@@ -1180,7 +1195,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=11",
@@ -1209,13 +1224,15 @@
             "page": 11,
             "bbox": [
               0.060466,
-              0.277384,
+              0.278275,
               0.946253,
               0.412947
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1244,7 +1261,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Define ‘aggression’ and ‘assertive behaviour’. Give a sporting example of each. Aggression Assertive behaviour",
@@ -1270,7 +1287,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=11",
@@ -1299,13 +1316,15 @@
             "page": 11,
             "bbox": [
               0.060466,
-              0.432244,
+              0.433135,
               0.946253,
               0.759298
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1334,7 +1353,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State three strategies a coach can use to prevent a performer behaving aggressively in a competitive situation. 1 2 3",
@@ -1360,7 +1379,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=12",
@@ -1389,13 +1408,15 @@
             "page": 12,
             "bbox": [
               0.060466,
-              0.090525,
+              0.063545,
               0.946253,
               0.359498
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1424,7 +1445,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Figure 3 shows a four-person rowing crew. Figure 3 The rowers carry out their roles individually, but at the same time, relying on co-ordination to be successfu",
@@ -1450,7 +1471,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=12",
@@ -1479,13 +1500,15 @@
             "page": 12,
             "bbox": [
               0.060466,
-              0.391053,
+              0.391944,
               0.946253,
               0.799563
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.3
       }
     },
     {
@@ -1514,7 +1537,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The diver in Figure 4 may use cognitive techniques such as mental rehearsal, visualisation and imagery to manage stress immediately before performance. Figure 4",
@@ -1540,7 +1563,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=13",
@@ -1584,7 +1607,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1613,7 +1638,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S2",
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "A coach can use observations, questionnaires or physiological measures to obtain data on anxiety levels. Evaluate the use of each measure to provide valid and r",
@@ -1639,7 +1665,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=20",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=15",
@@ -1668,7 +1694,7 @@
             "page": 15,
             "bbox": [
               0.060466,
-              0.076985,
+              0.063545,
               0.946253,
               0.876435
             ]
@@ -1681,18 +1707,11 @@
               0.946253,
               0.911237
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060466,
-              0.088735,
-              0.946253,
-              0.147769
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1721,7 +1740,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_SOC_C5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following organisations only provides support to talented athletes? A National Governing Bodies B Sport England C UK Sport",
@@ -1747,7 +1766,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=17",
@@ -1776,13 +1795,15 @@
             "page": 17,
             "bbox": [
               0.060466,
-              0.152313,
+              0.063545,
               0.946253,
               0.258087
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1811,7 +1832,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Two adults play badminton for the purpose of physical recreation. In which one of the following levels of the sporting development continuum does this activity ",
@@ -1837,7 +1858,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=17",
@@ -1866,13 +1887,15 @@
             "page": 17,
             "bbox": [
               0.060466,
-              0.293276,
+              0.294167,
               0.946253,
               0.428626
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1901,7 +1924,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the effectiveness of three different measures put in place to improve spectator safety at football matches. 1 2 3",
@@ -1927,7 +1950,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=17",
@@ -1956,13 +1979,15 @@
             "page": 17,
             "bbox": [
               0.060466,
-              0.44835,
+              0.449241,
               0.946253,
               0.832916
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.3
       }
     },
     {
@@ -1991,7 +2016,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "State two other functions of sports analytics. 1 2",
@@ -2018,7 +2043,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=18",
@@ -2057,13 +2082,15 @@
             "page": 18,
             "bbox": [
               0.060466,
-              0.098008,
+              0.071919,
               0.946253,
               0.298922
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.33
       },
       "part_label": "19.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q19"
@@ -2094,7 +2121,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how technology can be used to carry out game analysis in a team sport.",
@@ -2121,7 +2148,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=18",
@@ -2160,13 +2187,15 @@
             "page": 18,
             "bbox": [
               0.060466,
-              0.318647,
+              0.319538,
               0.946253,
               0.534099
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "19.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_02_Q19"
@@ -2197,7 +2226,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using testing and recording equipment such as a metabolic cart for indirect calorimetry can provide useful information about performance. Describe what a metabo",
@@ -2223,7 +2252,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=18",
@@ -2252,13 +2281,15 @@
             "page": 18,
             "bbox": [
               0.060466,
-              0.569288,
+              0.570179,
               0.946253,
               0.815242
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       }
     },
     {
@@ -2287,7 +2318,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "In 2012, Lance Armstrong was stripped of his seven Tour de France titles and given a lifetime ban for using banned substances including erythropoietin (EPO). Ev",
@@ -2313,7 +2344,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=19",
@@ -2342,7 +2373,7 @@
             "page": 19,
             "bbox": [
               0.060466,
-              0.096227,
+              0.071919,
               0.946253,
               0.803103
             ]
@@ -2357,7 +2388,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.22
       }
     },
     {
@@ -2386,7 +2419,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_2"
+        "AQA_7582_SOC_C5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how support provided by the National Institutes of Sport has helped to improve the performance of British elite track cyclists. You may use this space t",
@@ -2412,7 +2445,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/3a5016af560a2340436f5079fbdd0189005d8a68.pdf#page=29",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/44ad90a76430deaa5bcf98bfc1233f10c634d3a2.pdf#page=21",
@@ -2456,7 +2489,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

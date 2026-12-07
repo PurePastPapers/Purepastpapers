@@ -65,7 +65,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "Cultivation theory argues that TV viewing had long term effects on the audience which were gradual but significant. How valid do you find the claims made by cul",
@@ -91,7 +91,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/948c0c79380fcab468add57d3349588d599a7316.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/d92742fb8c99ff6451122307f8790c6c58e3c2df.pdf#page=7",
@@ -120,7 +120,7 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.293625,
+              0.100164,
               0.946247,
               0.940612
             ]
@@ -151,18 +151,11 @@
               0.946247,
               0.940612
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060472,
-              0.09522,
-              0.946247,
-              0.133516
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -191,7 +184,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_I"
       ],
       "crossover_spec_points": [],
       "preview_text": "Media products are shaped by the economic and political contexts in which they are created. To what extent does an analysis of your online, social and participa",
@@ -217,7 +210,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/948c0c79380fcab468add57d3349588d599a7316.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/d92742fb8c99ff6451122307f8790c6c58e3c2df.pdf#page=11",
@@ -246,7 +239,7 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.133516,
+              0.100164,
               0.946247,
               0.940612
             ]
@@ -277,18 +270,11 @@
               0.946247,
               0.940612
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.09522,
-              0.946247,
-              0.133516
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.32
       }
     },
     {
@@ -317,7 +303,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent do video game makers target audiences through changing representations? Refer to Close Study Products The Sims FreePlay and Horizon Forbidden Wes",
@@ -343,7 +329,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/948c0c79380fcab468add57d3349588d599a7316.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/d92742fb8c99ff6451122307f8790c6c58e3c2df.pdf#page=15",
@@ -372,7 +358,7 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.133516,
+              0.100164,
               0.946247,
               0.940612
             ]
@@ -405,7 +391,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

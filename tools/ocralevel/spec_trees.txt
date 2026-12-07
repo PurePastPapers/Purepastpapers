@@ -2,7 +2,7 @@
 # "- CODE Title: keywords" adds a selectable topic. Keywords are regex fragments separated by commas.
 @ H240 H640
 # P Pure mathematics
-- P1 Proof: proof, prove that, counter-?example, contradiction, exhaustion, irrational, disprove
+- P1 Proof: \bproof\b, \bprove\b, counter-?example, by contradiction, by exhaustion, by deduction, disprove, conjecture
 - P2 Algebra and functions: quadratic, discriminant, factor theorem, inequalit, partial fraction, modulus, composite function, inverse function, f\^-1, domain, range, transformation, simultaneous, completing the square, polynomial, surd, indices, sketch the curve
 - P3 Coordinate geometry: circle, centre, radius, straight line, gradient of the line, perpendicular, parametric, cartesian equation, tangent to the circle
 - P4 Sequences and series: binomial, sequence, series, arithmetic, geometric, sum to infinity, sigma, recurrence, nth term, convergent, periodic sequence, increasing sequence
@@ -13,8 +13,8 @@
 - P9 Numerical methods: iteration, Newton-Raphson, change of sign, root, interval, staircase, cobweb, numerical, trapezium
 - P10 Vectors: vector, position vector, magnitude, unit vector, \bi\b.*\bj\b, parallel
 # S Statistics
-- S1 Statistical sampling: sampl, population, census, random, stratified, opportunity, systematic, quota, large data set
-- S2 Data presentation and interpretation: histogram, box plot, cumulative frequency, scatter, correlation, regression, mean, median, standard deviation, variance, outlier, interquartile, skew, frequency
+- S1 Statistical sampling: sampling method, sampling frame, sampling technique, random sampl, stratified, opportunity sampl, systematic sampl, quota sampl, cluster sampl, self-selected, census, introduce bias, sample or a population
+- S2 Data presentation and interpretation: large data set, pre-release, local authorit, histogram, box plot, cumulative frequency, scatter, correlation, regression, mean, median, standard deviation, variance, outlier, interquartile, skew, frequency
 - S3 Probability: probability, venn, tree diagram, independent, mutually exclusive, conditional, P\(A
 - S4 Statistical distributions: binomial distribution, B\(, normal distribution, N\(, discrete random variable, probability distribution, \bX ~
 - S5 Statistical hypothesis testing: hypothesis, significance, critical region, critical value, test, H0, H1, p-value, null

@@ -1190,15 +1190,6 @@
               0.976236,
               0.878696
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.023764,
-              0.102487,
-              0.976236,
-              0.132728
-            ]
           }
         ],
         "original_parts": [
@@ -1207,7 +1198,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -3527,7 +3519,7 @@
       "estimated_minutes": 8,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_H422_T1_1"
+        "OCR_H422_T5_1_2"
       ],
       "crossover_spec_points": [
         "OCR_H422_T3_1_2"
@@ -3584,7 +3576,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text (model review, not teacher review)"
       }
     },
     {
@@ -4210,8 +4204,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "answer reference: \"your conclusion in part (iv)\"; mark scheme: \"ECF for 7civ\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H422_2019_JUNE_02_Q07_c_iv"
+      ]
     }
   ]
 }

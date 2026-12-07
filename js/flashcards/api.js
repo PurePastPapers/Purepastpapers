@@ -551,6 +551,8 @@ const subjectLabels = {
   EDX_GCSE_CHIN_1CN0: 'Chinese',
   EDX_GCSE_ARAB_1AA0: 'Arabic',
   EDX_GCSE_URDU_1UR0: 'Urdu',
+  EDX_GCSE_ENGLANG_1EN0: 'English Language',
+  EDX_GCSE_ENGLIT_1ET0: 'English Literature',
   EDUQAS_GCSE_FOOD_C560P1: 'Food Preparation and Nutrition',
   EDX_ALEVEL_POL_9PL0: 'Politics',
   OCR_ALEVEL_PSYCH_H567: 'Psychology',
@@ -586,12 +588,14 @@ const subjectLabels = {
 // Some subjects offer more than one atomic set. The catalogue id suffix names
 // the set so students can tell them apart.
 const setVariants = {
+  _Y1_APPLIED: ['Year 1 Statistics and Mechanics', 'Recall cards and worked explanations, grouped by chapter.'],
   _EVIDENCE: ['Exam evidence', 'Studies, findings and evidence for exam answers.'],
   _QUOTES: ['Key quotations', 'Short quotations and what they show.'],
   _CONTEXT: ['Context', 'Context and themes linked to the set texts.'],
   _CRITICS: ['Critics and interpretations', 'Critical views and ways to read the texts.'],
   _MARK: ['Exam technique', 'Model answers, marking points and common traps.'],
   _EXAM: ['Exam knowledge', 'One fact per card that you can use as evidence in an exam answer.'],
+  _ARGUE: ['Exam arguments', 'One argument per card: evidence for or against likely questions, significance, causes and change.'],
   _BACK: ['Background knowledge', 'Context and detail that is not needed as exam evidence. No card is also in Exam knowledge.'],
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
   _CONTENT: ['Key content', 'Definitions, concepts, institutions and thinkers\' ideas from the specification.'],
@@ -627,6 +631,11 @@ const sharedGcseDecks = [
   description: 'Paper 1 and Paper 2 from the original AnkiWeb author.',
 }));
 
+// Sets that are closed to new adds. Students who already added one keep it
+// (its entry stays in the list so their copy still opens), but the catalogue
+// no longer offers it.
+const closedSets = new Set(['AQA_ALEVEL_PSYCH_7182_ATOMIC', 'AQA_ALEVEL_SOC_7192_ATOMIC']);
+
 export async function listCatalogue() {
   if (!hasCloudAccount()) return { entries: sharedGcseDecks, schoolEligible: false };
   const catalogue = await (await connection()).rpc('flashcard_list_catalogue');
@@ -638,6 +647,7 @@ export async function listCatalogue() {
       board: entry.exam_board,
       deck_type: setVariant(entry.id)?.[0] || (entry.deck_type === 'atomic' ? 'Atomic' : 'Mark scheme'),
       available: entry.status === 'published',
+      closed: closedSets.has(entry.id),
       description: setVariant(entry.id)?.[1] || (entry.deck_type === 'atomic' ? 'Short questions that test one idea at a time.' : 'Practise the wording and steps that earn marks.'),
     })), ...sharedGcseDecks],
   };
@@ -649,6 +659,7 @@ export async function removeCatalogueDeck(id) {
 }
 
 export async function addCatalogueDeck(id) {
+  if (closedSets.has(id)) throw new FlashcardError('This set is no longer available to add.');
   const result = await (await connection()).rpc('flashcard_add_catalogue_deck', { p_catalogue_id: id });
   if (result?.status !== 'added') throw new FlashcardError('This catalogue deck is unavailable for your account.');
   return result;

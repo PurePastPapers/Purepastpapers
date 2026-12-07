@@ -74,7 +74,7 @@
       "difficulty": "easy",
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The discrete uniform distribution X can take values 1, 2, 3, …, 10 1 Find P(X \u0002 7) Circle your answer. [1 mark] 0.3 0.4 0.6 0.7",
@@ -99,7 +99,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -134,7 +134,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.43
       }
     },
     {
@@ -161,7 +163,7 @@
       "difficulty": "easy",
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The random variable X has variance Var (X) 2 Which of the following expressions is equal to Var (aX þ b), where a and b are non-zero constants? Circle your answ",
@@ -186,7 +188,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -221,7 +223,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -248,7 +252,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 (a) Find the mean points scored when the game is played once, giving your answer to two decimal places. [3 marks]",
@@ -275,7 +279,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -320,7 +324,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -350,7 +356,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 (b) Mina plays the game. Her father, Michael, tells her that he will multiply her score by 5 and then subtract 10 He will then give her the value he has calcu",
@@ -377,7 +383,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -422,11 +428,17 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.11,
+        "dependency_detected": "mark scheme: \"Follow through their mean points from part (a)\""
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q03"
+      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q03",
+      "depends_on_question_ids": [
+        "AQA_7367_2021_NOVEMBER_3S_Q03_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2021_NOVEMBER_3S_Q04_U01",
@@ -452,7 +464,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "4 (a) Find the standard deviation of Oscar’s sample, giving your answer to three significant figures. [3 marks]",
@@ -479,7 +491,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -524,7 +536,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.48
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -554,7 +568,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "Oscar calculates the mean of his sample to be 25.3\u0002C 4 (b) He claims that the population mean is 26.0\u0002C Explain whether or not his confidence interval supports ",
@@ -581,7 +595,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -626,7 +640,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
@@ -656,7 +672,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "4 (c) Explain how Oscar could reduce the width of his 95% confidence interval. [1 mark]",
@@ -683,7 +699,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -728,7 +744,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
@@ -758,7 +776,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Find the probability density function f (x) 5 (a) [2 marks]",
@@ -785,7 +803,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -830,7 +848,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -860,7 +880,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Show that Var (X ) ¼ 6737 5 (b) 1200 [4 marks]",
@@ -887,7 +907,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -932,7 +952,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
@@ -962,7 +984,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "6 (a) State the hypotheses for this test. [1 mark]",
@@ -989,7 +1011,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1034,7 +1056,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -1064,7 +1088,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "6 (b) (i) Explain what steps Danai should take before calculating the test statistic. [2 marks]",
@@ -1091,7 +1115,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1145,7 +1169,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)(i)",
       "scheme_part": "(b)(i)",
@@ -1175,7 +1201,7 @@
       "difficulty": "easy",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "6 (b) (ii) State an expression for the test statistic Danai should calculate. [1 mark]",
@@ -1202,7 +1228,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1256,7 +1282,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)(ii)",
       "scheme_part": "(b)(ii)",
@@ -1286,7 +1314,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S7"
       ],
       "crossover_spec_points": [],
       "preview_text": "6 (c) Danai correctly calculates the value of the test statistic to be 45.22 The number of degrees of freedom for the test is 25 Determine the outcome of Danai’",
@@ -1313,7 +1341,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1358,7 +1386,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
@@ -1388,7 +1418,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Prove that E(X) ¼ 1 7 (a) l [4 marks]",
@@ -1415,7 +1445,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1460,7 +1490,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -1490,7 +1522,7 @@
       "difficulty": "hard",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Prove that Var (X ) ¼ 1 7 (b) l2 [7 marks]",
@@ -1517,7 +1549,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1562,7 +1594,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
@@ -1592,7 +1626,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "8 (a) Using this data, explain why it may be appropriate to model the number of complaints received by the company per month by a Poisson distribution with mean",
@@ -1619,7 +1653,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1664,7 +1698,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "scheme_part": "(a)",
@@ -1694,7 +1730,7 @@
       "difficulty": "hard",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "8 (b) The company also receives enquiries as well as complaints. The number of enquiries received is independent of the number of complaints received. The compa",
@@ -1721,7 +1757,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1766,7 +1802,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
@@ -1796,7 +1834,7 @@
       "difficulty": "medium",
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7367_COMPONENT_3S"
+        "AQA_7367_STAT_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "8 (c) It is later found that the mean total number of complaints and enquiries received per month is 6.1 Find the power of the test carried out in part (b), giv",
@@ -1823,7 +1861,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ade048c3185a76f9d41a90971e979862d8933551.pdf",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/c1a28de0f384d5e20b8d35ea886ac3913dd81da9.pdf",
@@ -1868,11 +1906,17 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_in_order"
+        "part_scheme_check": "printed_label_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q08"
+      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q08",
+      "depends_on_question_ids": [
+        "AQA_7367_2021_NOVEMBER_3S_Q08_U02"
+      ]
     }
   ]
 }

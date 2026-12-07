@@ -110,7 +110,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Table 1 shows some technologies that can be used to help control pollution. The table has been partially completed. Complete Table 1 by adding one more tick to ",
@@ -136,7 +137,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=4",
@@ -165,22 +166,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.51127
             ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -209,7 +203,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how the fuels used in plutonium and thorium nuclear reactors release energy that can be used to generate electricity.",
@@ -236,7 +230,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=5",
@@ -275,13 +269,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.383718
+              0.325088
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q02"
@@ -312,7 +308,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 1 to calculate the half-life of barium-137m. Half-life min",
@@ -339,7 +335,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=5",
@@ -387,13 +383,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.383718,
+              0.342669,
               0.946247,
-              0.478929
+              0.427604
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q02"
@@ -424,7 +422,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use information in Table 2 to suggest how the half-life of technetium-99 may make it a lower risk to health than strontium-90.",
@@ -451,7 +449,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=5",
@@ -499,13 +497,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.478929,
+              0.438023,
               0.946247,
-              0.603525
+              0.54505
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q02"
@@ -536,7 +536,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain which of the isotopes in Table 2 poses the greatest health risk if ingested. Isotope Explanation",
@@ -563,7 +563,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=5",
@@ -611,22 +611,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.603525,
+              0.562619,
               0.946247,
               0.67834
             ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q02"
@@ -657,7 +650,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline one named method that is used to manage high-level radioactive waste from nuclear power stations.",
@@ -684,7 +677,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=6",
@@ -732,13 +725,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.453416
+              0.389121
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.5",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q02"
@@ -769,7 +764,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The amount of carbon dioxide in the atmosphere has increased by 47% since 1850. Use Table 3 to calculate the amount of carbon in carbon dioxide in the atmospher",
@@ -796,7 +791,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=6",
@@ -844,13 +839,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.453416,
+              0.412367,
               0.946247,
-              0.714415
+              0.637006
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q03"
@@ -881,7 +878,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "For each of the reservoirs listed below, explain one way that the amount of carbon may have changed since 1850. Biosphere Hydrosphere Lithosphere",
@@ -908,7 +905,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=6",
@@ -956,7 +953,7 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.714415,
+              0.673508,
               0.946247,
               0.927516
             ]
@@ -967,11 +964,13 @@
               0.060472,
               0.104415,
               0.946247,
-              0.301442
+              0.236719
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q03"
@@ -1002,7 +1001,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Two methods that may be used for the sustainable management of the carbon cycle are: • carbon sequestration • carbon capture and storage (CCS). Describe one sim",
@@ -1029,7 +1028,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=7",
@@ -1077,22 +1076,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.301442,
+              0.260535,
               0.946247,
               0.561322
             ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q03"
@@ -1123,7 +1115,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Give two other methods for the sustainable management of the carbon cycle. 1 2",
@@ -1150,7 +1142,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=8",
@@ -1198,22 +1190,15 @@
             "page": 8,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.40765
             ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q03"
@@ -1244,7 +1229,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest why reporting energy density as energy per unit mass might be more useful than as energy per unit volume.",
@@ -1271,7 +1256,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=9",
@@ -1319,13 +1304,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.343382
+              0.276991
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q04"
@@ -1356,7 +1343,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest two reasons why the data for wood and straw are more variable than for the other biofuels. 1 2",
@@ -1383,7 +1370,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=9",
@@ -1431,13 +1418,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.343382,
+              0.302297,
               0.946247,
-              0.56946
+              0.511064
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q04"
@@ -1468,7 +1457,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Elephant grass has a lower energy density compared with many other biofuels but it is grown as a biofuel crop in many different parts of the world. Suggest two ",
@@ -1495,7 +1484,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=9",
@@ -1543,22 +1532,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.56946,
+              0.528387,
               0.946247,
               0.763432
             ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q04"
@@ -1589,7 +1571,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe the advantages and disadvantages of biofuels compared with other renewable energy sources. Advantages Disadvantages",
@@ -1616,7 +1598,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=10",
@@ -1664,22 +1646,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.652685
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q04"
@@ -1710,7 +1685,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use the information in Table 5 to plot a graph showing how heat loss varies with the thickness of fibreglass insulation.",
@@ -1737,7 +1712,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=11",
@@ -1785,22 +1760,15 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.20145
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q05"
@@ -1831,7 +1799,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use the graph to suggest why the optimum thickness of fibreglass insulation used in a loft space is 100 mm.",
@@ -1858,7 +1826,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=12",
@@ -1906,13 +1874,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.409516
+              0.353424
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q05"
@@ -1943,7 +1913,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 2 to explain which thickness of fibreglass in this loft insulation project is the economic optimum over one year.",
@@ -1970,7 +1940,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=12",
@@ -2018,13 +1988,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.409516,
+              0.36861,
               0.946247,
-              0.621199
+              0.560301
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q05"
@@ -2055,7 +2027,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Students investigated three different types of insulating material to see which was most effective at reducing heat loss from a container of water. Outline how ",
@@ -2082,7 +2054,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=12",
@@ -2130,22 +2102,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.621199,
+              0.580293,
               0.946247,
               0.840007
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q05"
@@ -2176,7 +2141,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which wave energy device uses gravitational energy to produce electricity? Shade one box only. A W1 B W2 C W3 D W4 E W5",
@@ -2203,7 +2168,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=13",
@@ -2251,13 +2216,15 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.236305
+              0.170539
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q06"
@@ -2288,7 +2255,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which wave energy devices can extract energy from waves moving in any direction? Shade one box only. A W1 and W2 B W1 and W3 C W2 and W4 D W2 and W5 E W3 and W5",
@@ -2315,7 +2282,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=13",
@@ -2363,13 +2330,15 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.236305,
+              0.195399,
               0.946247,
-              0.331552
+              0.265304
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q06"
@@ -2400,7 +2369,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The research and development of a wave energy device involves calculating its capacity factor. This involves comparing the actual annual output of electricity i",
@@ -2427,7 +2396,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=13",
@@ -2475,22 +2444,15 @@
             "page": 13,
             "bbox": [
               0.060472,
-              0.331552,
+              0.29061,
               0.946247,
               0.569161
             ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q06"
@@ -2521,7 +2483,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "To obtain comparable results for PM10 concentration levels from roadside and urban background areas, suggest three variables that would need to be standardised ",
@@ -2548,7 +2510,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=20",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=14",
@@ -2596,13 +2558,15 @@
             "page": 14,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.385856
+              0.327448
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.86
       },
       "part_label": "07.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q07"
@@ -2633,7 +2597,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest one limitation of using a gravimetric particle analyser to measure the concentration of PM10.",
@@ -2660,7 +2624,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=14",
@@ -2708,22 +2672,15 @@
             "page": 14,
             "bbox": [
               0.060472,
-              0.385856,
+              0.344807,
               0.946247,
               0.545905
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.83
       },
       "part_label": "07.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q07"
@@ -2754,7 +2711,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline the reasons for the trends shown in the PM10 concentration levels in roadside and urban background areas in Figure 5.",
@@ -2781,7 +2738,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=15",
@@ -2829,22 +2786,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.541344
             ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.82
       },
       "part_label": "07.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q07"
@@ -2875,7 +2825,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why PM10 samples vary at different times of the year.",
@@ -2902,7 +2852,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=16",
@@ -2950,13 +2900,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.743776
+              0.491743
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q07"
@@ -2987,7 +2939,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The sea surface temperature was monitored continuously. The results were used to calculate means for each three-month period. These means were used to plot the ",
@@ -3009,12 +2961,12 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q08_1.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q07_4_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q08_1_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=16",
@@ -3053,13 +3005,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.141094,
+              0.51499,
               0.946247,
-              0.743776
+              0.684754
             ]
           }
         ],
-        "part_scheme_check": "shared_with_07.4"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q08"
@@ -3090,7 +3044,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest why temperature deviations must exceed thresholds to be classed as either El Niño or La Niña.",
@@ -3117,7 +3071,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=16",
@@ -3156,22 +3110,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.743776,
+              0.70287,
               0.946247,
               0.833735
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q08"
@@ -3202,7 +3149,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Scientists are concerned about what could happen if El Niño events become more intense or more frequent. Use Figure 6 to evaluate whether El Niño events have be",
@@ -3229,7 +3176,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=17",
@@ -3268,13 +3215,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
-              0.582716
+              0.524098
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q08"
@@ -3305,7 +3254,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Scientists are concerned that if El Niño events become more intense or more frequent in the future they may reach an environmental tipping point. Define the ter",
@@ -3332,7 +3281,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=17",
@@ -3371,22 +3320,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.582716,
+              0.541643,
               0.946247,
               0.687035
             ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.106553,
-              0.946247,
-              0.146069
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q08"
@@ -3417,7 +3359,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why scientists are concerned about environmental tipping points.",
@@ -3444,7 +3386,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=18",
@@ -3483,22 +3425,15 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.149218,
+              0.100164,
               0.946247,
               0.547045
             ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.298734
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.5",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q08"
@@ -3529,7 +3464,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe how the students should make sure their set of soil samples is representative of the field.",
@@ -3551,15 +3487,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q09_1.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q08_5_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q09_1_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=26",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=18",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=19",
         "question_source_sha256": "7db95f11b9def0b41681553701903aca883a45e0d1713f935080f3c61660c6f0",
         "scheme_source_sha256": "c08638f8457f06a415fc5097211c338a22308c218f9f5f2b187cdc89d655e249",
         "printed_tariffs": [
@@ -3592,25 +3528,18 @@
         ],
         "scheme_regions": [
           {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.149218,
-              0.946247,
-              0.547045
-            ]
-          },
-          {
             "page": 19,
             "bbox": [
               0.060472,
-              0.102419,
+              0.100164,
               0.946247,
-              0.298734
+              0.240503
             ]
           }
         ],
-        "part_scheme_check": "shared_with_08.5"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q09"
@@ -3641,7 +3570,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe the methods to get the results for dry soil mass and burnt soil mass.",
@@ -3668,7 +3598,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=19",
@@ -3707,13 +3637,15 @@
             "page": 19,
             "bbox": [
               0.060472,
-              0.298734,
+              0.257827,
               0.946247,
-              0.531666
+              0.473072
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q09"
@@ -3744,7 +3676,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use data from Table 6 to calculate the percentage (%) organic matter content in dry soil sample C. Give your answer to one decimal place. Show your working. %",
@@ -3771,7 +3704,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=27",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=19",
@@ -3810,22 +3743,15 @@
             "page": 19,
             "bbox": [
               0.060472,
-              0.531666,
+              0.490617,
               0.946247,
               0.621043
             ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.060472,
-              0.109118,
-              0.946247,
-              0.147793
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.3",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q09"
@@ -3856,7 +3782,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The students compared their results for the percentage (%) organic matter content with those from another field. Outline how the students should analyse their r",
@@ -3883,7 +3809,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=27",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=20",
@@ -3922,22 +3848,15 @@
             "page": 20,
             "bbox": [
               0.060472,
-              0.147793,
+              0.100164,
               0.946247,
               0.519822
             ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "09.4",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q09"
@@ -3968,7 +3887,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Complete Table 7 by describing what happens at each stage. One stage has been done for you. Table 7 Stage Description Pre-treatment Effluent is stored in tanks ",
@@ -3995,7 +3914,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=28",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=21",
@@ -4034,22 +3953,15 @@
             "page": 21,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.802457
             ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.141094
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.36
       },
       "part_label": "10.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q10"
@@ -4080,7 +3992,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Some wastes can cause pollution when they enter the environment. Compare the environmental effects of different inorganic and organic nutrient pollutants.",
@@ -4107,7 +4019,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=29",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=22",
@@ -4146,7 +4058,7 @@
             "page": 22,
             "bbox": [
               0.060472,
-              0.141094,
+              0.100164,
               0.946247,
               0.607011
             ]
@@ -4168,45 +4080,11 @@
               0.946247,
               0.782959
             ]
-          },
-          {
-            "page": 25,
-            "bbox": [
-              0.060472,
-              0.102847,
-              0.946247,
-              0.925521
-            ]
-          },
-          {
-            "page": 26,
-            "bbox": [
-              0.060472,
-              0.096975,
-              0.946247,
-              0.849129
-            ]
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.060472,
-              0.096975,
-              0.946247,
-              0.571157
-            ]
-          },
-          {
-            "page": 28,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.160869
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q10"
@@ -4237,7 +4115,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss how water resources may be managed to meet the demands of society but minimise the impacts on the environment.",
@@ -4258,15 +4136,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q11_1.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q10_2_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2022_JUNE_01/Q11_1_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=31",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=22",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=25",
         "question_source_sha256": "7db95f11b9def0b41681553701903aca883a45e0d1713f935080f3c61660c6f0",
         "scheme_source_sha256": "c08638f8457f06a415fc5097211c338a22308c218f9f5f2b187cdc89d655e249",
         "printed_tariffs": [
@@ -4289,37 +4167,10 @@
         "context_regions": [],
         "scheme_regions": [
           {
-            "page": 22,
-            "bbox": [
-              0.060472,
-              0.141094,
-              0.946247,
-              0.607011
-            ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.060472,
-              0.103987,
-              0.946247,
-              0.496874
-            ]
-          },
-          {
-            "page": 24,
-            "bbox": [
-              0.060472,
-              0.097146,
-              0.946247,
-              0.782959
-            ]
-          },
-          {
             "page": 25,
             "bbox": [
               0.060472,
-              0.102847,
+              0.100164,
               0.946247,
               0.925521
             ]
@@ -4341,18 +4192,11 @@
               0.946247,
               0.571157
             ]
-          },
-          {
-            "page": 28,
-            "bbox": [
-              0.060472,
-              0.102419,
-              0.946247,
-              0.160869
-            ]
           }
         ],
-        "part_scheme_check": "shared_with_10.2"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.66
       },
       "part_label": "11.1",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q11"
@@ -4383,7 +4227,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss how mineral resources may be managed to meet the demands of society but minimise the impacts on the environment.",
@@ -4409,7 +4253,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/cc3c6b551bab79d2e6084d8edb4e5e6a7ec94588.pdf#page=31",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/8d3501aabe8f67523abb14faaf9b4b8e406e10d1.pdf#page=28",
@@ -4438,7 +4282,7 @@
             "page": 28,
             "bbox": [
               0.060472,
-              0.160869,
+              0.100164,
               0.946247,
               0.855543
             ]
@@ -4480,7 +4324,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "11.2",
       "parent_question_id": "AQA_7447_2022_JUNE_01_Q11"

@@ -66,7 +66,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "Clay Shirky argues that the development of online media means that the audience has become the producer. How valid are ‘end of audience’ theories in explaining ",
@@ -92,7 +92,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/b9dcf62086bacc75a6f31c7ed06ec89fc831801f.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1f6c5a5b56704c9b75fd125ba4f51dfc76477277.pdf#page=6",
@@ -121,7 +121,7 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.141142,
+              0.100164,
               0.946247,
               0.916487
             ]
@@ -152,18 +152,11 @@
               0.946247,
               0.597074
             ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.100486,
-              0.946247,
-              0.141142
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -192,7 +185,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_I",
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "Changes in economic and cultural contexts have led to changes in the way media products are distributed and consumed. To what extent does an analysis of your te",
@@ -218,7 +212,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/b9dcf62086bacc75a6f31c7ed06ec89fc831801f.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1f6c5a5b56704c9b75fd125ba4f51dfc76477277.pdf#page=10",
@@ -247,7 +241,7 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.141142,
+              0.100164,
               0.946247,
               0.902091
             ]
@@ -296,18 +290,11 @@
               0.946247,
               0.16031
             ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.100486,
-              0.946247,
-              0.141142
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -336,7 +323,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_R"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent do media products construct a discourse of gender inequality? You should refer to the magazine Close Study Products Oh Comely and Men’s Health in",
@@ -362,7 +349,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/b9dcf62086bacc75a6f31c7ed06ec89fc831801f.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1f6c5a5b56704c9b75fd125ba4f51dfc76477277.pdf#page=16",
@@ -391,7 +378,7 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.141142,
+              0.100164,
               0.946247,
               0.927177
             ]
@@ -424,7 +411,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

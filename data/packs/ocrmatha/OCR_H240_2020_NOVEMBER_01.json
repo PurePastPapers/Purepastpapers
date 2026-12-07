@@ -85,7 +85,9 @@
       "primary_spec_points": [
         "OCR_H240_TP5"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H240_TP7"
+      ],
       "preview_text": "Question 1(a)",
       "include_in_custom_pool": true,
       "extended_response": false,
@@ -100,8 +102,8 @@
       "context": {
         "intros": [
           {
-            "label": "Question 1",
-            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q01.webp"
+            "label": "Question 1, printed before part (a)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q01_a.webp"
           }
         ]
       },
@@ -137,7 +139,22 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0403174,
+              0.0712177,
+              0.9596826,
+              0.0910942
+            ],
+            "before_part": "1(a)"
+          }
+        ],
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.45
       }
     },
     {
@@ -181,8 +198,8 @@
       "context": {
         "intros": [
           {
-            "label": "Question 1",
-            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q01.webp"
+            "label": "Question 1, printed before part (a)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q01_a.webp"
           }
         ]
       },
@@ -218,8 +235,26 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0403174,
+              0.0712177,
+              0.9596826,
+              0.0910942
+            ],
+            "before_part": "1(a)"
+          }
+        ],
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.66
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2020_NOVEMBER_01_Q01_a"
+      ]
     },
     {
       "question_id": "OCR_H240_2020_NOVEMBER_01_Q02_a",
@@ -245,7 +280,7 @@
       "estimated_minutes": 2,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 2(a)",
@@ -299,7 +334,10 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.46
       }
     },
     {
@@ -326,7 +364,7 @@
       "estimated_minutes": 2,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 2(b)",
@@ -380,7 +418,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -407,7 +447,7 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 2(c)",
@@ -461,7 +501,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -488,7 +530,7 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP8"
+        "OCR_H240_TP7"
       ],
       "crossover_spec_points": [
         "OCR_H240_TP3"
@@ -544,7 +586,10 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.5
       }
     },
     {
@@ -627,7 +672,10 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.79
       }
     },
     {
@@ -700,7 +748,10 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.76
       }
     },
     {
@@ -727,7 +778,7 @@
       "estimated_minutes": 2,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP10"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 5(a)",
@@ -781,7 +832,10 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.66
       }
     },
     {
@@ -827,6 +881,10 @@
           {
             "label": "Question 5",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q05.webp"
+          },
+          {
+            "label": "Question 5, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q05_b.webp"
           }
         ]
       },
@@ -862,7 +920,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0403174,
+              0.3530863,
+              0.9596826,
+              0.3737546
+            ],
+            "before_part": "5(b)"
+          }
+        ]
       }
     },
     {
@@ -889,7 +959,7 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP10"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 5(c)",
@@ -908,6 +978,10 @@
           {
             "label": "Question 5",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q05.webp"
+          },
+          {
+            "label": "Question 5, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q05_b.webp"
           }
         ]
       },
@@ -943,8 +1017,26 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0403174,
+              0.3530863,
+              0.9596826,
+              0.3737546
+            ],
+            "before_part": "5(b)"
+          }
+        ],
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.4
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2020_NOVEMBER_01_Q05_b"
+      ]
     },
     {
       "question_id": "OCR_H240_2020_NOVEMBER_01_Q06_a",
@@ -1070,6 +1162,10 @@
           {
             "label": "Question 6",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q06.webp"
+          },
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q06_b.webp"
           }
         ]
       },
@@ -1105,7 +1201,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0403174,
+              0.718882,
+              0.9596826,
+              0.7530103
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1151,6 +1259,10 @@
           {
             "label": "Question 6",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q06.webp"
+          },
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q06_b.webp"
           }
         ]
       },
@@ -1186,7 +1298,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0403174,
+              0.718882,
+              0.9596826,
+              0.7530103
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1232,6 +1356,10 @@
           {
             "label": "Question 6",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q06.webp"
+          },
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q06_b.webp"
           }
         ]
       },
@@ -1267,7 +1395,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0403174,
+              0.718882,
+              0.9596826,
+              0.7530103
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1294,7 +1434,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 7(a)",
@@ -1348,7 +1488,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1375,7 +1517,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP6"
+        "OCR_H240_TP4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 7(b)",
@@ -1394,6 +1536,10 @@
           {
             "label": "Question 7",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q07.webp"
+          },
+          {
+            "label": "Question 7, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q07_b.webp"
           }
         ]
       },
@@ -1417,18 +1563,9 @@
             "page": 13,
             "bbox": [
               0.0722396,
-              0.4036485,
+              0.4033797,
               0.9276892,
-              0.6268897
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.0722396,
-              0.1290062,
-              0.9276892,
-              0.4001209
+              0.6274609
             ]
           }
         ],
@@ -1438,7 +1575,22 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "strict_label_rows",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.1868155,
+              0.9596826,
+              0.2074838
+            ],
+            "before_part": "7(b)"
+          }
+        ],
+        "scheme_repair": "7 Dec 2026: runs onto other pages",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1465,7 +1617,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP6"
+        "OCR_H240_TP4"
       ],
       "crossover_spec_points": [
         "OCR_H240_TP9"
@@ -1486,6 +1638,10 @@
           {
             "label": "Question 7",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q07.webp"
+          },
+          {
+            "label": "Question 7, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q07_b.webp"
           }
         ]
       },
@@ -1530,7 +1686,21 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.1868155,
+              0.9596826,
+              0.2074838
+            ],
+            "before_part": "7(b)"
+          }
+        ],
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1557,7 +1727,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 7(d)(i)",
@@ -1576,6 +1746,10 @@
           {
             "label": "Question 7",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q07.webp"
+          },
+          {
+            "label": "Question 7, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q07_b.webp"
           }
         ]
       },
@@ -1599,18 +1773,9 @@
             "page": 14,
             "bbox": [
               0.0722396,
-              0.3977693,
+              0.3975333,
               0.9276892,
-              0.4740308
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.0722396,
-              0.1332057,
-              0.9276892,
-              0.6000134
+              0.4749706
             ]
           }
         ],
@@ -1620,7 +1785,22 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "strict_label_rows",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.1868155,
+              0.9596826,
+              0.2074838
+            ],
+            "before_part": "7(b)"
+          }
+        ],
+        "scheme_repair": "7 Dec 2026: runs onto other pages",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1647,7 +1827,7 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "OCR_H240_TP7"
+        "OCR_H240_TP4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 7(d)(ii)",
@@ -1666,6 +1846,10 @@
           {
             "label": "Question 7",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q07.webp"
+          },
+          {
+            "label": "Question 7, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q07_b.webp"
           }
         ]
       },
@@ -1710,7 +1894,21 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.1868155,
+              0.9596826,
+              0.2074838
+            ],
+            "before_part": "7(b)"
+          }
+        ],
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1772,18 +1970,9 @@
             "page": 15,
             "bbox": [
               0.0722396,
-              0.5976618,
+              0.5971915,
               0.9276892,
-              0.7159175
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.0722396,
-              0.1290062,
-              0.9276892,
-              0.5848955
+              0.7168573
             ]
           }
         ],
@@ -1793,7 +1982,11 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "strict_label_rows",
+        "scheme_repair": "7 Dec 2026: runs onto other pages",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.91
       }
     },
     {
@@ -1876,8 +2069,14 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
-      }
+        "scheme_locator": "legacy_ocr_table",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
+        "tag_confidence": 0.89
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2020_NOVEMBER_01_Q08_a"
+      ]
     },
     {
       "question_id": "OCR_H240_2020_NOVEMBER_01_Q09_a",
@@ -1903,7 +2102,7 @@
       "estimated_minutes": 2,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 9(a)",
@@ -1966,7 +2165,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -1993,7 +2194,7 @@
       "estimated_minutes": 5,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP1"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 9(b)(i)",
@@ -2016,6 +2217,10 @@
           {
             "label": "Part 9(b)",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q09_b.webp"
+          },
+          {
+            "label": "Question 9, printed before part (b)(i)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q09_b_i.webp"
           }
         ]
       },
@@ -2060,7 +2265,21 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.7877656,
+              0.9596826,
+              0.8242692
+            ],
+            "before_part": "9(b)(i)"
+          }
+        ],
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -2087,7 +2306,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP5"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 9(b)(ii)",
@@ -2110,6 +2329,10 @@
           {
             "label": "Part 9(b)",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q09_b.webp"
+          },
+          {
+            "label": "Question 9, printed before part (b)(i)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q09_b_i.webp"
           }
         ]
       },
@@ -2154,7 +2377,21 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.7877656,
+              0.9596826,
+              0.8242692
+            ],
+            "before_part": "9(b)(i)"
+          }
+        ],
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -2385,9 +2622,9 @@
             "page": 7,
             "bbox": [
               0.0403174,
-              0.3603634,
+              0.3586698,
               0.9596826,
-              0.3848275
+              0.3879652
             ]
           }
         ],
@@ -2409,7 +2646,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2020_NOVEMBER_01_Q10_b_i"
+      ]
     },
     {
       "question_id": "OCR_H240_2020_NOVEMBER_01_Q11_a_i",
@@ -2563,99 +2803,9 @@
             "page": 19,
             "bbox": [
               0.0722396,
-              0.3532554,
+              0.3527842,
               0.9276892,
-              0.7083585
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.1290062,
-              0.9276892,
-              0.1867903
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.4741987,
-              0.9276892,
-              0.6243701
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.6220184,
-              0.9276892,
-              0.6495666
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.6472149,
-              0.9276892,
-              0.7041591
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.7018074,
-              0.9276892,
-              0.7293556
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.727004,
-              0.9276892,
-              0.8032655
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.0722396,
-              0.8009138,
-              0.9276892,
-              0.8620574
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.0722396,
-              0.1332057,
-              0.9276892,
-              0.2581805
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.0722396,
-              0.2558288,
-              0.9276892,
-              0.3572868
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.0722396,
-              0.3549352,
-              0.9276892,
-              0.3824834
+              0.7092983
             ]
           }
         ],
@@ -2665,8 +2815,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "strict_label_rows",
+        "scheme_repair": "7 Dec 2026: runs onto other pages"
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2020_NOVEMBER_01_Q11_a_i"
+      ]
     },
     {
       "question_id": "OCR_H240_2020_NOVEMBER_01_Q11_b",
@@ -2714,6 +2868,10 @@
           {
             "label": "Question 11",
             "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/CTX_Q11.webp"
+          },
+          {
+            "label": "Question 11, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2020_NOVEMBER_01/GAP_Q11_b.webp"
           }
         ]
       },
@@ -2736,19 +2894,10 @@
           {
             "page": 19,
             "bbox": [
-              0.023755,
-              0.705503,
-              0.976245,
-              0.942101
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.023755,
-              0.102466,
-              0.976245,
-              0.403145
+              0.0722396,
+              0.7059388,
+              0.9276892,
+              0.8710738
             ]
           }
         ],
@@ -2758,7 +2907,20 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "strict_label_rows",
+        "between_parts_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0403174,
+              0.4908535,
+              0.9596826,
+              0.5281489
+            ],
+            "before_part": "11(b)"
+          }
+        ],
+        "scheme_repair": "7 Dec 2026: runs onto other pages"
       }
     },
     {
@@ -2784,11 +2946,9 @@
       "estimated_minutes": 11,
       "difficulty": "hard",
       "primary_spec_points": [
-        "OCR_H240_TP7"
-      ],
-      "crossover_spec_points": [
         "OCR_H240_TP8"
       ],
+      "crossover_spec_points": [],
       "preview_text": "Question 12",
       "include_in_custom_pool": true,
       "extended_response": false,
@@ -2842,7 +3002,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     }
   ]

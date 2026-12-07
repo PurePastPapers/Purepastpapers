@@ -106,7 +106,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Table 1 shows some treatment processes that are used to remove specific contaminants from water. Complete Table 1 by adding one or more ticks to each row to ide",
@@ -132,7 +132,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=4",
@@ -161,22 +161,15 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
               0.537781
             ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.46
       }
     },
     {
@@ -205,7 +198,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe two chemical properties of CFCs on which the Rowland-Molina hypothesis is based. 1 2",
@@ -232,7 +225,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=5",
@@ -271,13 +264,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.291796
+              0.22742
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q02"
@@ -308,7 +303,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use the trend line in Figure 1 to calculate the mean annual rate of decrease in the area of ozone depletion over the Southern Hemisphere from 2003 to 2017. Give",
@@ -335,7 +330,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=5",
@@ -383,13 +378,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.291796,
+              0.25367,
               0.946247,
-              0.560825
+              0.491529
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q02"
@@ -420,7 +417,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline how the Montreal Protocol (1987) has contributed to an increase in the concentration of ozone in the stratosphere since 2001.",
@@ -447,7 +444,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=5",
@@ -495,13 +492,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.560825,
+              0.522697,
               0.946247,
-              0.778969
+              0.717038
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q02"
@@ -532,7 +531,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Ozone depletion in the stratosphere affects living organisms. Explain one possible effect of ozone depletion on living organisms.",
@@ -559,7 +558,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=5",
@@ -607,22 +606,15 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.778969,
+              0.741625,
               0.946247,
               0.919215
             ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q02"
@@ -653,7 +645,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain one way in which acid rain may indirectly harm plants.",
@@ -680,7 +672,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=6",
@@ -719,13 +711,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.505951
+              0.445032
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -756,7 +750,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest a suitable null hypothesis for this investigation.",
@@ -783,7 +777,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=6",
@@ -822,13 +816,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.505951,
+              0.467751,
               0.946247,
-              0.616698
+              0.552319
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -859,7 +855,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Select one answer below that explains why the Chi-squared statistical test is the appropriate test to use to assess the significance of the results from this in",
@@ -886,7 +882,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=6",
@@ -905,7 +901,7 @@
               0.07008,
               0.279866,
               0.903079,
-              0.410239
+              0.4202953
             ]
           }
         ],
@@ -925,13 +921,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.616698,
+              0.57857,
               0.946247,
-              0.74127
+              0.678628
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -962,7 +960,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use information from Table 2 to calculate the total number of germinated seeds observed at pH 5. Write your answer in the empty box provided in Table 2.",
@@ -989,7 +987,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=6",
@@ -1046,22 +1044,15 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.74127,
+              0.703072,
               0.946247,
               0.832893
             ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.060472,
-              0.102486,
-              0.946247,
-              0.13829
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -1092,7 +1083,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "𝜒𝜒2 value In a similar study, the students calculated a value for 𝜒𝜒2 of 12.46.",
@@ -1119,7 +1110,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
@@ -1176,13 +1167,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.13829,
+              0.100164,
               0.946247,
-              0.250319
+              0.168696
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "03.5",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -1213,7 +1206,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 2 to select the level of significance that can be accepted for this critical value. Shade one box only. A 0.05 B 0.025 C 0.01 D 0.005 E 0.001",
@@ -1240,7 +1233,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
@@ -1297,13 +1290,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.250319,
+              0.212122,
               0.946247,
-              0.359642
+              0.280654
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "03.6",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -1334,7 +1329,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State three variables that would have to be controlled to make sure the results were valid. Variable 1 Variable 2 Variable 3",
@@ -1361,7 +1356,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
@@ -1418,13 +1413,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.359642,
+              0.321444,
               0.946247,
-              0.713904
+              0.516758
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.7",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q03"
@@ -1455,7 +1452,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why a logarithmic scale was used, rather than a linear scale, for the cumulative mass of copper ore in Figure 3.",
@@ -1477,12 +1474,12 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q04_1.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q03_7_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q04_1_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
@@ -1539,13 +1536,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.359642,
+              0.556549,
               0.946247,
-              0.713904
+              0.65202
             ]
           }
         ],
-        "part_scheme_check": "shared_with_03.7"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.6
       },
       "part_label": "04.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q04"
@@ -1576,7 +1575,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use the values in Figure 3 to explain the effect on resource and reserves of an increase in the cut-off ore grade of copper from 3% to 5%.",
@@ -1603,7 +1602,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
@@ -1660,31 +1659,15 @@
             "page": 7,
             "bbox": [
               0.060472,
-              0.713904,
+              0.675706,
               0.946247,
               0.838259
             ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.864962
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.5
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q04"
@@ -1715,7 +1698,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why, other than ore purity, a mineral deposit may not be exploited.",
@@ -1737,15 +1720,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q04_3.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q04_2_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q04_3_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=11",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=7",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=8",
         "question_source_sha256": "cb8f0710c86bf3ddb589dcc5746e8173b0452c0fd157392c01fe238e45bdbda2",
         "scheme_source_sha256": "af6472be0e652648671a047b56d36ae07ea47964536460411c30f34e37c78a48",
         "printed_tariffs": [
@@ -1796,34 +1779,18 @@
         ],
         "scheme_regions": [
           {
-            "page": 7,
-            "bbox": [
-              0.060472,
-              0.713904,
-              0.946247,
-              0.838259
-            ]
-          },
-          {
             "page": 8,
             "bbox": [
               0.060472,
-              0.097141,
+              0.100164,
               0.946247,
               0.864962
             ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "shared_with_04.2"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q04"
@@ -1854,7 +1821,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Draw a line on Figure 4 to show the temperature change with increasing altitude from ground level up to 80 km. Start your line at ground level.",
@@ -1881,7 +1848,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=9",
@@ -1938,13 +1905,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.291726
+              0.226073
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.39
       },
       "part_label": "05.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q05"
@@ -1975,7 +1944,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline how the following layers of the atmosphere are heated by electromagnetic radiation. Stratosphere Troposphere",
@@ -2002,7 +1971,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=9",
@@ -2059,22 +2028,15 @@
             "page": 9,
             "bbox": [
               0.060472,
-              0.291726,
+              0.253526,
               0.946247,
               0.431526
             ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q05"
@@ -2105,7 +2067,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest two reasons for the difference between mean precipitation and available water resources. 1 2",
@@ -2132,7 +2094,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=10",
@@ -2189,13 +2151,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.342325
+              0.275621
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q06"
@@ -2226,7 +2190,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the projected percentage increase in demand for water from 2010 to 2050. Give your answer to three significant figures. Show your working. %",
@@ -2253,7 +2217,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=10",
@@ -2310,31 +2274,15 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.342325,
+              0.304126,
               0.946247,
               0.526596
             ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060472,
-              0.102486,
-              0.946247,
-              0.699804
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "06.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q06"
@@ -2365,7 +2313,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline how a country such as India could use named methods to manage its water resources sustainably.",
@@ -2387,15 +2335,15 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q06_3.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q06_2_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q06_3_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=15",
-        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=10",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=11",
         "question_source_sha256": "cb8f0710c86bf3ddb589dcc5746e8173b0452c0fd157392c01fe238e45bdbda2",
         "scheme_source_sha256": "af6472be0e652648671a047b56d36ae07ea47964536460411c30f34e37c78a48",
         "printed_tariffs": [
@@ -2446,34 +2394,18 @@
         ],
         "scheme_regions": [
           {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.342325,
-              0.946247,
-              0.526596
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
               0.060472,
-              0.102486,
+              0.100164,
               0.946247,
               0.699804
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "shared_with_06.2"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q06"
@@ -2504,7 +2436,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain three ways in which named agricultural practices may increase soil erosion. 1 2 3",
@@ -2531,7 +2463,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=12",
@@ -2588,13 +2520,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.722099
+              0.64857
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q07"
@@ -2625,7 +2559,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline a plan to investigate how wind speed changes with increasing distance from a stone wall.",
@@ -2652,7 +2586,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=12",
@@ -2700,22 +2634,15 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.722099,
+              0.6839,
               0.946247,
               0.879241
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q07"
@@ -2746,7 +2673,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest how students would select suitable sites to ensure valid results.",
@@ -2773,7 +2700,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=15",
@@ -2812,13 +2739,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.359001
+              0.305954
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q09"
@@ -2849,7 +2778,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe a method that students would use to collect the data at these sites.",
@@ -2876,7 +2805,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=15",
@@ -2915,13 +2844,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.359001,
+              0.321658,
               0.946247,
-              0.551846
+              0.49887
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q09"
@@ -2952,7 +2883,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest an appropriate statistical test that the students could use to analyse their results. Justify your choice. Appropriate statistical test Justification",
@@ -2979,7 +2910,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=15",
@@ -3018,22 +2949,15 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.551846,
+              0.514503,
               0.946247,
               0.643968
             ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.102058,
-              0.946247,
-              0.137507
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q09"
@@ -3064,7 +2988,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Applications of nitrate fertilisers can cause leaching into nearby water. Outline one method that can be used to test for nitrates in water.",
@@ -3091,7 +3015,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=22",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=16",
@@ -3130,13 +3054,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.137507,
+              0.100164,
               0.946247,
-              0.464403
+              0.40177
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.4",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q09"
@@ -3167,7 +3093,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_B1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how one farming activity, other than the application of fertilisers, can affect the nitrate concentration in soil.",
@@ -3194,7 +3120,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=22",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=16",
@@ -3233,22 +3159,15 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.464403,
+              0.430123,
               0.946247,
               0.911926
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.097141,
-              0.946247,
-              0.134371
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.5",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q09"
@@ -3279,7 +3198,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_L1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest why temperature change has altered the distribution of species as shown in Figure 5.",
@@ -3306,7 +3225,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=17",
@@ -3345,13 +3264,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.134371,
+              0.100164,
               0.946247,
-              0.269347
+              0.211538
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q10"
@@ -3382,7 +3303,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The data shown in Figure 5 were collected at the same time each year. Suggest two reasons why this increases validity of the data. 1 2",
@@ -3409,7 +3330,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=17",
@@ -3448,13 +3369,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.269347,
+              0.232005,
               0.946247,
-              0.42143
+              0.36284
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q10"
@@ -3485,7 +3408,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Compare the data during the years 1989 to 2000. State which of these years provided the most reliable estimate. Give a reason for your answer. Year Reason",
@@ -3512,7 +3435,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=17",
@@ -3560,40 +3483,15 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.42143,
+              0.384086,
               0.946247,
-              0.899893
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.095354,
-              0.946247,
-              0.784289
-            ]
-          },
-          {
-            "page": 19,
-            "bbox": [
-              0.060472,
-              0.100562,
-              0.946247,
-              0.928673
-            ]
-          },
-          {
-            "page": 20,
-            "bbox": [
-              0.060472,
-              0.095996,
-              0.946247,
-              0.469302
+              0.470401
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.3",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q10"
@@ -3624,7 +3522,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_L1"
       ],
       "crossover_spec_points": [],
       "preview_text": "One of the effects of global climate change is an increase in sea level. Explain why rising sea levels may influence the distribution and survival of species.",
@@ -3646,12 +3544,12 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q10_4.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q10_3_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2021_NOVEMBER_01/Q10_4_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=17",
@@ -3699,7 +3597,7 @@
             "page": 17,
             "bbox": [
               0.060472,
-              0.42143,
+              0.50253,
               0.946247,
               0.899893
             ]
@@ -3728,11 +3626,13 @@
               0.060472,
               0.095996,
               0.946247,
-              0.469302
+              0.367884
             ]
           }
         ],
-        "part_scheme_check": "shared_with_10.3"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.4",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q10"
@@ -3763,7 +3663,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the extent to which control methods reduce the environmental impacts of pollutants.",
@@ -3789,7 +3689,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=28",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=20",
@@ -3818,7 +3718,7 @@
             "page": 20,
             "bbox": [
               0.060472,
-              0.469302,
+              0.412094,
               0.946247,
               0.935871
             ]
@@ -3840,18 +3740,11 @@
               0.946247,
               0.504504
             ]
-          },
-          {
-            "page": 23,
-            "bbox": [
-              0.060472,
-              0.095787,
-              0.946247,
-              0.131592
-            ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "11.1",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q11"
@@ -3882,7 +3775,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the extent to which methods of energy conservation reduce environmental impacts.",
@@ -3908,7 +3801,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/7155a147c9f7de3d03ad3e1c1cec21369b766048.pdf#page=28",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/1cded5c1134788c6bf8ed5c535f06fa0551cd5ee.pdf#page=23",
@@ -3937,7 +3830,7 @@
             "page": 23,
             "bbox": [
               0.060472,
-              0.146113,
+              0.100164,
               0.946247,
               0.931025
             ]
@@ -3970,7 +3863,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "11.2",
       "parent_question_id": "AQA_7447_2021_NOVEMBER_01_Q11"

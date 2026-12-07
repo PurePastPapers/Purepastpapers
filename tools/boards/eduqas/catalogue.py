@@ -83,7 +83,7 @@ def cover_total(cover, full):
     if m:
         return int(m.group(1)) * 2
     if re.search(r"Answer all (?:the )?questions\.", cover) and not re.search(r"\b(?:either|one question from|choose)\b", cover, re.I):
-        tariffs = [int(t) for t in re.findall(r"\[(\d{1,2})\]", full)]
+        tariffs = [sum(int(n) for n in t.split("+")) for t in re.findall(r"\[(\d{1,2}(?:\s*\+\s*\d{1,2})*)\]", full)]   # "[1 + 2]" too
         return sum(tariffs) or None
     return None
 
