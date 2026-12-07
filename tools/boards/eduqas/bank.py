@@ -48,13 +48,19 @@ def qnum(m):
         return m.group(3), m.group(4)
     return str(int(m.group(5) + m.group(6))), m.group(7)
 PART = re.compile(r"^\(?([a-h])\)\s*(.*)$")
-SUB = re.compile(r"^\(((?:i|ii|iii|iv|v|vi|vii|viii))\)\s*(.*)$")
-TARIFF = re.compile(r"\[(\d{1,2})(?:\s*QER)?\]\s*$")
+SUB = re.compile(r"^\(?((?:i|ii|iii|iv|v|vi|vii|viii))\)\s*(.*)$")
+TARIFF = re.compile(r"\[(\d{1,2}(?:\s*\+\s*\d{1,2})*)(?:\s*QER)?\]\s*$")   # "[4]", split "[1 + 2]"
+
+
+def tariff(t):
+    return sum(int(n) for n in t.group(1).split("+"))
 DOTS = re.compile(r"^[\s.…_·]*$|^[.…_]{8,}")
 NOISE = re.compile(r"^(©\s*WJEC|Turn over|Examiner|only$|\(?[ABC]\d{3}[A-Z0-9]{2,4}-\d\)?|\d{1,2}$|[A-Z]{2}\*|PMT$)|"
                    r"^\d{2,}[A-Z0-9]*$|^[A-Z0-9]{8,}$", re.I)
 STOP = re.compile(r"^(END OF (?:PAPER|EXAMINATION|QUESTION PAPER)|For continuation only|Additional page|"
                   r"Question number Additional)", re.I)
+ROMAN = ("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix")
+ITEM_SKIP = re.compile(r"^(Compulsory question|Choose one|Option \d|Either|Or\b|Answer\b)", re.I)
 BLANK = re.compile(r"^BLANK PAGE|^PLEASE DO NOT WRITE|^ON THIS PAGE", re.I)
 SECTION = re.compile(r"^(SECTION [A-D]\b|Section [A-D]\b|Answer (?:all|one|either|two|three)\b)", re.I)
 HEAD = re.compile(r"^(?:Question\s+)?(\d{1,2})\s*\.?\s*(?:\(([a-h])\))?\s*(?:\(((?:i|ii|iii|iv|v|vi|vii|viii))\))?(?=\s|$)")
@@ -81,9 +87,10 @@ def lines(pdf, first, right=RIGHT):
 
 def digit_parts(stream):
     """Papers boxed "3 1", "3 2" (question, then part digit; "1 0" is a question with no parts, as in
-    Eduqas A level Media from 2023): read as "3. (a)", "(b)". Detected by the first boxed number being "1 d"."""
+    Eduqas A level Media from 2023): read as "3. (a)", "(b)". Detected by a boxed "n 0"."""
     boxed = [r for r in stream if r["x0"] < 80 and re.match(r"^\d ?\d(?=\s|$)", r["text"])]
-    if not boxed or not re.match(r"^1 [01](?=\s|$)", boxed[0]["text"]):
+    if not boxed or any(r["text"].startswith("0") for r in boxed) or \
+            not any(re.match(r"^[1-9] 0(?=\s|$)", r["text"]) for r in boxed):   # "0 1".."1 0" is 1..10; "1 1" alone is 11
         return stream
     last = None
     for r in boxed:
@@ -143,10 +150,11 @@ def extract(path, keep=None):
         cover = " ".join(re.sub(r"\s+", " ", pdf.pages[i].extract_text() or "") for i in range(min(2, len(pdf.pages))))
         stream = digit_parts(lines(pdf, 1))
         units, stems, buf, floors, lost = [], {}, [], {}, []
-        q = part = sub = None
+        q = part = sub = two = None
         if keep:   # only these questions: start numbering just before the first of them
             q = str(min(int(k) for k in keep) - 1)
         merged = False   # sub-parts sharing one tariff printed after the last of them
+        groups = {}
         level = None   # the label that opened buf: "q", "part", "sub", or None for free text after a tariff
         for row in stream:
             text = row["text"]
@@ -154,7 +162,7 @@ def extract(path, keep=None):
                 if buf and level is None and units:
                     # Advice printed under a tariff, before its answer lines, belongs to that part.
                     units[-1]["rows"] += buf
-                    units[-1]["regions"] = regions(units[-1]["rows"], pdf)
+                    units[-1]["regions"] = units[-1].get("head", []) + regions(units[-1]["rows"], pdf)
                     buf = []
                 continue
             if SECTION.match(text) and not TARIFF.search(text):
@@ -163,7 +171,16 @@ def extract(path, keep=None):
             m = QNUM.match(text) if row["x0"] < 80 else None
             if m and keep and (not m.group(1) or row["x0"] > 65):
                 m = None   # only "12." at the margin numbers a question: boxed "1 2" are bar numbers, indented "12." lyric lines
-            if m and (q is None and int(qnum(m)[0]) == 1 or q is not None and int(qnum(m)[0]) == int(q) + 1):
+            if m and two is None and q is None:   # boxed "1 1", "1 2", "2 1": two-digit question numbers (A-level Sociology)
+                two = bool(m.group(5)) and qnum(m)[0] == "11"
+            if m and two and m.group(5) and int(qnum(m)[0]) > int(q or 0):
+                group = qnum(m)[0][0]
+                if group != (q or "")[:1]:
+                    item = [r for r in buf if not ITEM_SKIP.match(r["text"])]
+                    if len(item) >= 3:   # "Read the item ..." printed before the first question of a section
+                        groups[group] = ((qnum(m)[0], None), regions(item, pdf, floors))
+                (q, text), part, sub, new, numbered = qnum(m), None, None, "q", True
+            elif m and (q is None and int(qnum(m)[0]) == 1 or q is not None and int(qnum(m)[0]) == int(q) + 1):
                 (q, text), part, sub, new, numbered = qnum(m), None, None, "q", True
             m = PART.match(text) if q and row["x0"] < 130 else None
             if m and not m.group(2).strip() and any(u["q"] == q and u["part"] == m.group(1) for u in units):
@@ -176,48 +193,58 @@ def extract(path, keep=None):
             if new and buf and level is None and units and not numbered and units[-1]["q"] == q \
                     and re.search(r"\b(?:below|following|complete)\b", " ".join(r["text"] for r in units[-1]["rows"]), re.I):
                 units[-1]["rows"] += buf          # "Complete the circuit below. [1]" then the circuit: the figure is that part's
-                units[-1]["regions"] = regions(units[-1]["rows"], pdf)
+                units[-1]["regions"] = units[-1].get("head", []) + regions(units[-1]["rows"], pdf)
                 buf = []
             if new:
                 if numbered:
                     buf = []                        # advice printed after the previous question's last tariff
-                elif buf and level == "q" and new == "part":
+                elif buf and level == "q" and new in ("part", "sub"):
                     stems[(q, None)] = regions(buf, pdf, floors)   # text under a question number before its first part
                     buf = []
                 elif buf and level == "part" and new == "sub":
                     stems[(q, prev_part)] = regions(buf, pdf, floors)   # text under a part before its first sub-part
                     buf = []
-                elif buf and level == "sub" and new == "sub" and not TARIFF.search(buf[-1]["text"]):
-                    merged = True       # "(i) ... (ii) ... (iii) ... [3]": one tariff for the whole part
+                elif buf and level == "sub" and new == "sub" and not (units and (units[-1]["q"], units[-1]["part"]) == (q, part)):
+                    merged = True   # "a) Examine ... for: i) ... and ii) ... [20]": unscored items under one tariff
                 elif buf and (level is not None or new == "q"):
                     head = units[-1] if units else None
                     if level == "sub" and head and (head["q"], head["part"], head["sub"]) == (q, prev_part, None):
                         head["rows"] += buf             # "(a) ... [3]" then unscored (i) (ii) (iii): all part of (a)
-                        head["regions"] = regions(head["rows"], pdf)
+                        head["regions"] = head.get("head", []) + regions(head["rows"], pdf)
                     elif level in ("part", "sub"):
                         lost.append(label_of(q, prev_part, None))   # a labelled part with no tariff found
                     regions(buf, pdf, floors)       # keep its figures out of the next unit
                     buf = []                        # an unscored fragment, or advice printed after the last tariff: dropped
                 if numbered:
                     stems.pop((q, None), None)
+                if new != "sub":
+                    merged = False
                 level = new
             buf.append(row)
             t = TARIFF.search(row["text"])
             if t and q and units and units[-1]["q"] == q and re.search(r"spelling, punctuation|\bSPaG\b", " ".join(r["text"] for r in buf), re.I) \
                     and not re.search(r"\?", " ".join(r["text"] for r in buf)):
-                units[-1]["marks"] += int(t.group(1))   # "Marks for spelling, punctuation ... [3]": SPaG on the essay above
+                units[-1]["marks"] += tariff(t)   # "Marks for spelling, punctuation ... [3]": SPaG on the essay above
                 units[-1]["rows"] += buf
-                units[-1]["regions"] = regions(units[-1]["rows"], pdf)
+                units[-1]["regions"] = units[-1].get("head", []) + regions(units[-1]["rows"], pdf)
                 buf, level = [], None
                 continue
             if t and q:
                 stem = (q, part) if sub and (q, part) in stems else (q, None) if (q, None) in stems else None
-                if merged:
-                    sub, merged = None, False
-                units.append({"label": label_of(q, part, sub), "q": q, "part": part, "sub": sub,
-                              "marks": int(t.group(1)), "rows": buf, "stem": stem, "regions": regions(buf, pdf, floors)})
+                if stem is None and two and q[0] in groups:
+                    stem = groups[q[0]][0]
+                if merged:   # the part's own text (held as a stem) and its list items form one unit
+                    head = stems.pop((q, part), [])
+                    stem = (q, None) if (q, None) in stems else None
+                    units.append({"label": label_of(q, part, None), "q": q, "part": part, "sub": None,
+                                  "marks": tariff(t), "rows": buf, "stem": stem, "head": head,
+                                  "regions": head + regions(buf, pdf, floors)})
+                    merged = False
+                else:
+                    units.append({"label": label_of(q, part, sub), "q": q, "part": part, "sub": sub,
+                                  "marks": tariff(t), "rows": buf, "stem": stem, "regions": regions(buf, pdf, floors)})
                 buf, level = [], None
-        stem_regions = stems
+        stem_regions = {**stems, **dict(groups.values())}
     if keep:
         lost = [label for label in lost if re.match(r"\d+", label).group() in keep]
     if lost:
@@ -239,8 +266,12 @@ def schemes(path, units):
                 t = re.sub(rf"^((?:\d{{1,2}}\.?\s+)?(?:\([a-h]\)\s*)?)({roman})(?=\s|$)", r"\1(\2)", t)
                 if t != row["text"] or re.match(rf"^\({roman}\)(?=\s|$)", t):
                     row["text"], row["x0"] = t, min(row["x0"], 115)
+        two = any(u["q"] == "11" for u in units)   # two-digit question numbers: "1.1" or "1 1" heads 11
         for row in stream:   # boxed numbers "0 3 (a)" read as "3. (a)"
-            row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z]|$)", r"\1\2.", row["text"]))
+            if two:
+                row["text"] = re.sub(r"^([1-9])\.([1-9])(?=\s|$)", r"\1\2.", row["text"])
+            row["text"] = re.sub(r"^Q ?(\d{1,2})(?=\s|$)", r"Question \1", row["text"])   # English Literature: "Q1 (i)", "Q6"
+            row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z“‘\"']|$)", r"\1\2.", row["text"]))
         for i, row in enumerate(stream):
             m = HEAD.match(row["text"]) if row["x0"] < 130 else None
             if m and (row["text"].startswith("Question") or m.group(2) or re.match(r"^\d{1,2}\.\s*$|^\d{1,2}\.\s", row["text"])
@@ -251,7 +282,14 @@ def schemes(path, units):
                     heads.append((i, m.group(1), letter, None))   # "Question 2 (a) and (b)": one scheme for both parts
         styled = [h for h in heads if stream[h[0]]["text"].startswith("Question")]
         if len(styled) >= 3:   # schemes headed "Question 2 (a)": numbered lines in indicative content are not headings
-            heads = styled
+            heads, starts = styled, {h[0]: h[1] for h in styled}
+            q = None
+            for i, row in enumerate(stream):   # "Q1 (i) ..." then a bare "(ii) ...": the next sub-part of that question
+                q = starts.get(i, q)
+                m = re.match(r"^\(((?:i|ii|iii|iv|v|vi))\)\s", row["text"])
+                if q and m and i not in starts and row["x0"] < 130:
+                    heads.append((i, q, None, m.group(1)))
+            heads.sort()
         else:   # "0 1 (a) ..." then "(b) ..." with no number: a later part of the last numbered question
             numbered, q, part = {h[0]: h for h in heads}, None, None
             for i, row in enumerate(stream):
@@ -264,7 +302,7 @@ def schemes(path, units):
                     heads.append((i, q, part, m.group(2)))
                     continue
                 m = re.match(r"^\(((?:i|ii|iii|iv|v|vi|vii|viii))\)", row["text"])
-                if q and part and m and row["x0"] < 140:   # "(ii)" alone: the next sub-part of the current part
+                if q and m and row["x0"] < 150:   # "(ii)" alone: the next sub-part of the current part (or question)
                     heads.append((i, q, part, m.group(1)))
             heads.sort()
         found, at = {}, 0
@@ -274,11 +312,19 @@ def schemes(path, units):
             if exact is None:   # a misprinted heading ("4 (b)" twice): the next unused heading of the same question
                 used = {o[1] for o in order}
                 exact = next((h for h in heads if h[0] > at and h[1] == u["q"] and h[2] and h[0] not in used), None)
+            if exact is None and two and len(u["q"]) == 2 and not u["part"]:   # question 21 schemed as "2. (a)"
+                n = int(u["q"][1]) - 1
+                exact = next((h for h in heads if h[0] >= at and (h[1], h[2], h[3]) in
+                              ((u["q"][0], "abcdefghi"[n], None), (u["q"][0], None, ROMAN[n]))), None)
             if exact is None and u["sub"]:
                 exact = next((h for h in heads if h[0] >= at and (h[1], h[2], h[3]) == (u["q"], u["part"], None)), None)
             if exact is None and u["part"] and not u["sub"]:   # one tariff for (i)-(iii): the scheme of (i) onwards
                 exact = next((h for h in heads if h[0] >= at and (h[1], h[2]) == (u["q"], u["part"])), None)
             whole = next((h for h in heads if (h[1], h[2], h[3]) == (u["q"], None, None)), None)
+            if exact is None and whole is None and not u["part"] and not u["sub"]:   # "Q14" printed twice: the second is Q15
+                used = {o[1] for o in order}
+                exact = next((h for h in heads if h[0] > at and h[0] not in used and h[2] is None
+                              and int(h[1]) == int(u["q"]) - 1), None)
             if exact:
                 at = exact[0]
                 order.append((u["label"], exact[0], "part", (u["q"], u["part"])))
