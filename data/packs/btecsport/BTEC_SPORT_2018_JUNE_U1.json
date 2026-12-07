@@ -23,8 +23,7 @@
    "series": "June",
    "resources_only": false,
    "question_ids": [
-    "BTEC_SPORT_2018_JUNE_U1_Q01_P01",
-    "BTEC_SPORT_2018_JUNE_U1_Q01_P02",
+    "BTEC_SPORT_2018_JUNE_U1_Q01",
     "BTEC_SPORT_2018_JUNE_U1_Q02_P03",
     "BTEC_SPORT_2018_JUNE_U1_Q02_P04",
     "BTEC_SPORT_2018_JUNE_U1_Q03_P05",
@@ -35,14 +34,14 @@
     "BTEC_SPORT_2018_JUNE_U1_Q06_P10",
     "BTEC_SPORT_2018_JUNE_U1_Q06_P11",
     "BTEC_SPORT_2018_JUNE_U1_Q06_P12",
-    "BTEC_SPORT_2018_JUNE_U1_Q07_P13",
-    "BTEC_SPORT_2018_JUNE_U1_Q08_P14",
+    "BTEC_SPORT_2018_JUNE_U1_Q07",
+    "BTEC_SPORT_2018_JUNE_U1_Q08",
     "BTEC_SPORT_2018_JUNE_U1_Q09_P15",
     "BTEC_SPORT_2018_JUNE_U1_Q09_P16",
     "BTEC_SPORT_2018_JUNE_U1_Q10_P17",
     "BTEC_SPORT_2018_JUNE_U1_Q11_P18",
-    "BTEC_SPORT_2018_JUNE_U1_Q12_P19",
-    "BTEC_SPORT_2018_JUNE_U1_Q13_P20",
+    "BTEC_SPORT_2018_JUNE_U1_Q12",
+    "BTEC_SPORT_2018_JUNE_U1_Q13",
     "BTEC_SPORT_2018_JUNE_U1_Q14_P21",
     "BTEC_SPORT_2018_JUNE_U1_Q15_P22",
     "BTEC_SPORT_2018_JUNE_U1_Q16_P23",
@@ -57,8 +56,7 @@
  ],
  "questions": [
   {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q01_P01",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q01",
+   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q01",
    "source_type": "real_past_paper",
    "is_sample": false,
    "paper_id": "BTEC_SPORT_2018_JUNE_U1",
@@ -75,30 +73,29 @@
    "series": "June",
    "component": "U1",
    "question_number": "1",
-   "part_label": "1(a)",
-   "marks": 3,
-   "estimated_minutes": 3,
+   "marks": 6,
+   "estimated_minutes": 6,
    "difficulty": "medium",
    "introduced_year": 12,
    "primary_spec_points": [
     "BTEC_L3_SPORT_U1"
    ],
    "crossover_spec_points": [],
-   "preview_text": "The Skeletal System for Sports Performance Figure 1 shows a synovial joint. 1 (a) Name the components of the synovial joint labelled A–C in Figure 1. (3) B C A",
+   "preview_text": "Figure 1 shows a synovial joint. 1 (a) Name the components of the synovial joint labelled A–C in Figure 1. (3) B C A (Source: © Tefi/Shutterstock) Figure 1 A ............................................................................................................................ B ...............",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": true,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_P01.webp",
+    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_W.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_P01_scheme.webp"
+    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_W_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
+    "review_status": "qa_whole_question_6dec",
     "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
     "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
     "question_regions": [
@@ -106,9 +103,18 @@
       "page": 2,
       "bbox": [
        0.04,
-       0.123177,
+       0.176541,
        0.96,
-       0.529422
+       0.755599
+      ]
+     },
+     {
+      "page": 3,
+      "bbox": [
+       0.04,
+       0.096495,
+       0.96,
+       0.347481
       ]
      }
     ],
@@ -118,85 +124,6 @@
       "bbox": [
        0.04,
        0.113489,
-       0.96,
-       0.239761
-      ]
-     }
-    ]
-   },
-   "section": "Section A"
-  },
-  {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q01_P02",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q01",
-   "source_type": "real_past_paper",
-   "is_sample": false,
-   "paper_id": "BTEC_SPORT_2018_JUNE_U1",
-   "subject_id": "BTEC_L3_SPORT",
-   "board": "Pearson",
-   "level": "Level 3",
-   "subject": "Sport",
-   "spec_code": "BTEC National (2016)",
-   "qualification_code": "BTEC National (2016)",
-   "is_as": false,
-   "is_official_sample": false,
-   "subject_category": "Applied / Vocational",
-   "year": 2018,
-   "series": "June",
-   "component": "U1",
-   "question_number": "1",
-   "part_label": "1(b)",
-   "marks": 3,
-   "estimated_minutes": 3,
-   "difficulty": "medium",
-   "introduced_year": 12,
-   "primary_spec_points": [
-    "BTEC_L3_SPORT_U1"
-   ],
-   "crossover_spec_points": [],
-   "preview_text": "(b) Synovial fluid is a thick liquid found in synovial joints. Give three functions of synovial fluid. (3)",
-   "include_in_custom_pool": true,
-   "extended_response": false,
-   "multiple_choice": false,
-   "content": {
-    "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_P02.webp",
-    "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q01_P02_scheme.webp"
-   },
-   "scheme_scope": "part",
-   "context": {},
-   "provenance": {
-    "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
-    "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
-    "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
-    "question_regions": [
-     {
-      "page": 2,
-      "bbox": [
-       0.04,
-       0.123177,
-       0.96,
-       0.198799
-      ]
-     },
-     {
-      "page": 3,
-      "bbox": [
-       0.04,
-       0.096495,
-       0.96,
-       0.161019
-      ]
-     }
-    ],
-    "scheme_regions": [
-     {
-      "page": 4,
-      "bbox": [
-       0.04,
-       0.30696,
        0.96,
        0.532924
       ]
@@ -933,8 +860,7 @@
    "section": "Section B"
   },
   {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q07_P13",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q07",
+   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q07",
    "source_type": "real_past_paper",
    "is_sample": false,
    "paper_id": "BTEC_SPORT_2018_JUNE_U1",
@@ -951,7 +877,6 @@
    "series": "June",
    "component": "U1",
    "question_number": "7",
-   "part_label": "7",
    "marks": 3,
    "estimated_minutes": 3,
    "difficulty": "medium",
@@ -960,21 +885,21 @@
     "BTEC_L3_SPORT_U1"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Table 1",
+   "preview_text": "7 Name the structures, A–C, described in Table 1. Structure Description A flap of cartilage at the base of the tongue, which A prevents food from entering the windpipe. ............................................................................................. Large single tube strengthened by rin",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q07_P13.webp",
+    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q07_W.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q07_P13_scheme.webp"
+    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q07_W_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
+    "review_status": "qa_whole_question_6dec",
     "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
     "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
     "question_regions": [
@@ -982,7 +907,7 @@
       "page": 7,
       "bbox": [
        0.04,
-       0.431383,
+       0.176541,
        0.96,
        0.453641
       ]
@@ -1003,8 +928,7 @@
    "section": "Section C"
   },
   {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q08_P14",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q08",
+   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q08",
    "source_type": "real_past_paper",
    "is_sample": false,
    "paper_id": "BTEC_SPORT_2018_JUNE_U1",
@@ -1021,7 +945,6 @@
    "series": "June",
    "component": "U1",
    "question_number": "8",
-   "part_label": "8",
    "marks": 4,
    "estimated_minutes": 4,
    "difficulty": "medium",
@@ -1030,21 +953,21 @@
     "BTEC_L3_SPORT_U1"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Expiration",
+   "preview_text": "8 Explain the role of the diaphragm during inspiration and expiration. Inspiration .........................................................................................................................................................................................................................",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q08_P14.webp",
+    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q08_W.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q08_P14_scheme.webp"
+    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q08_W_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
+    "review_status": "qa_whole_question_6dec",
     "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
     "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
     "question_regions": [
@@ -1052,9 +975,9 @@
       "page": 8,
       "bbox": [
        0.04,
-       0.275275,
+       0.096495,
        0.96,
-       0.297533
+       0.421284
       ]
      }
     ],
@@ -1362,8 +1285,7 @@
    "section": "Section D"
   },
   {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q12_P19",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q12",
+   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q12",
    "source_type": "real_past_paper",
    "is_sample": false,
    "paper_id": "BTEC_SPORT_2018_JUNE_U1",
@@ -1380,7 +1302,6 @@
    "series": "June",
    "component": "U1",
    "question_number": "12",
-   "part_label": "12",
    "marks": 3,
    "estimated_minutes": 3,
    "difficulty": "medium",
@@ -1389,21 +1310,21 @@
     "BTEC_L3_SPORT_U1"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Figure 2 shows the various types of blood vessel. 12 Name the blood vessels labelled A–C in Figure 2. (3) B A C",
+   "preview_text": "Figure 2 shows the various types of blood vessel. 12 Name the blood vessels labelled A–C in Figure 2. (3) B A C (Source: © Blamb/Shutterstock) Figure 2 A ............................................................................................................................ B ...................",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": true,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q12_P19.webp",
+    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q12_W.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q12_P19_scheme.webp"
+    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q12_W_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
+    "review_status": "qa_whole_question_6dec",
     "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
     "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
     "question_regions": [
@@ -1413,7 +1334,7 @@
        0.04,
        0.096495,
        0.96,
-       0.241707
+       0.623896
       ]
      }
     ],
@@ -1432,8 +1353,7 @@
    "section": "Section D"
   },
   {
-   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q13_P20",
-   "parent_question_id": "BTEC_SPORT_2018_JUNE_U1_Q13",
+   "question_id": "BTEC_SPORT_2018_JUNE_U1_Q13",
    "source_type": "real_past_paper",
    "is_sample": false,
    "paper_id": "BTEC_SPORT_2018_JUNE_U1",
@@ -1450,7 +1370,6 @@
    "series": "June",
    "component": "U1",
    "question_number": "13",
-   "part_label": "13",
    "marks": 4,
    "estimated_minutes": 4,
    "difficulty": "medium",
@@ -1459,21 +1378,21 @@
     "BTEC_L3_SPORT_U1"
    ],
    "crossover_spec_points": [],
-   "preview_text": "Vasoconstriction -",
+   "preview_text": "Nadia is a triathlete. When on a training run some of her blood vessels vasodilate and some vasoconstrict. 13 Explain why vasodilation and vasoconstriction help Nadia to perform in the triathlon. Vasodilation - .........................................................................................",
    "include_in_custom_pool": true,
    "extended_response": false,
    "multiple_choice": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q13_P20.webp",
+    "question_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q13_W.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q13_P20_scheme.webp"
+    "mark_scheme_image_url": "assets/btecsport/BTEC_SPORT_2018_JUNE_U1/Q13_W_scheme.webp"
    },
-   "scheme_scope": "part",
+   "scheme_scope": "question",
    "context": {},
    "provenance": {
     "extractor": "l3-vocational-chop-v1",
-    "review_status": "auto_reconciled",
+    "review_status": "qa_whole_question_6dec",
     "question_paper_sha256": "80680c1b156a05a89d3e97cb3fa5c83bd413fdda259fb1377556d5ccad799f37",
     "mark_scheme_sha256": "952b7c005b2c557db02583f60faec9e95109d57a811db6fa7d7a84b2867513b3",
     "question_regions": [
@@ -1481,9 +1400,9 @@
       "page": 13,
       "bbox": [
        0.04,
-       0.31754,
+       0.096495,
        0.96,
-       0.339797
+       0.463549
       ]
      }
     ],
