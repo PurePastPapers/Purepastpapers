@@ -521,5 +521,734 @@
       ]
     },
     "choice": true
+  },
+  "J536": {
+    "sid": "OCR_GCSE_MUSIC_J536",
+    "slug": "ocrgcsemusic",
+    "subject": "Music",
+    "path": "music-j536-from-2016",
+    "category": "Creative",
+    "group": "arts",
+    "notes": "Listening and appraising (J536/05): Areas of Study 2 to 5. The integrated portfolio and practical component are NEA",
+    "spec_url": "https://www.ocr.org.uk/Images/219378-specification-accredited-gcse-music-j536.pdf",
+    "components": [
+      "05"
+    ],
+    "minutes": {
+      "05": 90
+    },
+    "catalogue_note": "Official OCR question papers and mark schemes, November 2021 to June 2025, plus the specimen. OCR's listening recordings are not public (Digital File Despatch), so questions that need them are listed on each paper but left out of practice.",
+    "topics": {
+      "AOS2": "Area of Study 2: The Concerto Through Time",
+      "AOS3": "Area of Study 3: Rhythms of the World",
+      "AOS4": "Area of Study 4: Film Music",
+      "AOS5": "Area of Study 5: Conventions of Pop"
+    },
+    "points": {
+      "AOS2": [
+        "The Baroque solo concerto",
+        "The Baroque concerto grosso",
+        "The Classical concerto",
+        "The Romantic concerto"
+      ],
+      "AOS3": [
+        "Indian classical music and Punjabi Bhangra",
+        "Eastern Mediterranean and Middle Eastern folk music (Greek, Palestinian, Israeli)",
+        "Traditional African drumming",
+        "Calypso and Samba"
+      ],
+      "AOS4": [
+        "Music composed specifically for a film",
+        "Western Classical music used in film",
+        "Music composed for video games"
+      ],
+      "AOS5": [
+        "Rock 'n' Roll of the 1950s and 1960s",
+        "Rock anthems of the 1970s and 1980s",
+        "Pop ballads of the 1970s, 1980s and 1990s",
+        "Solo artists from 1990 to the present day"
+      ]
+    },
+    "default_topic": "AOS2",
+    "question_topics": true,
+    "keyword_topics": {
+      "area of study 2\\b|concerto through time": "AOS2",
+      "area of study 3\\b|rhythms of the world": "AOS3",
+      "area of study 4\\b|film music": "AOS4",
+      "area of study 5\\b|conventions of pop": "AOS5"
+    },
+    "point_rules": {
+      "AOS2": [
+        [
+          "romantic",
+          "4"
+        ],
+        [
+          "classical",
+          "3"
+        ],
+        [
+          "concerto grosso|concertino|ripieno",
+          "2"
+        ]
+      ],
+      "AOS3": [
+        [
+          "calypso|samba|caribbean|brazil|steel ?pan|south america|trinidad|surdo|agog",
+          "4"
+        ],
+        [
+          "africa|djembe|talking drum|ghana|mbira|kora|dundun",
+          "3"
+        ],
+        [
+          "greek|greece|israel|palestin|arab|middle east|mediterranean|bouzouki|oud|dabke|hora|syrto|klezmer|darbuka|maqam",
+          "2"
+        ]
+      ],
+      "AOS4": [
+        [
+          "video game|game",
+          "3"
+        ],
+        [
+          "western classical|used (with)?in (a|the) film|existing",
+          "2"
+        ]
+      ],
+      "AOS5": [
+        [
+          "solo artist|199\\d|20\\d\\d",
+          "4"
+        ],
+        [
+          "ballad",
+          "3"
+        ],
+        [
+          "anthem|power chord|stadium|197\\d|198\\d",
+          "2"
+        ]
+      ]
+    },
+    "audio": true,
+    "audio_note": "This question needs OCR's listening recording, which is not public. Use the official paper with your teacher's copy of the recording.",
+    "strict_labels": true,
+    "extracts_follow": false,
+    "overrides": {
+      "OCR_J536_2021_NOVEMBER_05": {
+        "Q1": {
+          "point": "AOS3.4"
+        },
+        "Q2": {
+          "point": "AOS2.2"
+        },
+        "Q3": {
+          "point": "AOS3.3"
+        },
+        "Q4": {
+          "point": "AOS4.2"
+        },
+        "Q5": {
+          "point": "AOS5.3",
+          "erratum": [
+            "Official post-exam correction: replaces the score on page 11 (PDF)",
+            "https://www.ocr.org.uk/Images/667669-question-paper-listening-and-appraising-post-exam-correction.pdf"
+          ]
+        },
+        "Q6": {
+          "point": "AOS4.1"
+        },
+        "Q7": {
+          "point": "AOS2.4"
+        },
+        "Q8": {
+          "point": "AOS5.4"
+        }
+      },
+      "OCR_J536_2022_JUNE_05": {
+        "Q1": {
+          "point": "AOS3.1"
+        },
+        "Q2": {
+          "point": "AOS2.4"
+        },
+        "Q3": {
+          "point": "AOS4.1"
+        },
+        "Q4": {
+          "point": "AOS5.1"
+        },
+        "Q5": {
+          "point": "AOS2.3"
+        },
+        "Q6": {
+          "point": "AOS5.3"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS3.2"
+        }
+      },
+      "OCR_J536_2023_JUNE_05": {
+        "Q1": {
+          "point": "AOS2.3"
+        },
+        "Q2": {
+          "point": "AOS4.3"
+        },
+        "Q3": {
+          "point": "AOS3.1"
+        },
+        "Q4": {
+          "point": "AOS5.4"
+        },
+        "Q5": {
+          "point": "AOS2.4"
+        },
+        "Q6": {
+          "point": "AOS3.3"
+        },
+        "6(b)(i)": {
+          "point": "AOS3.4"
+        },
+        "6(b)(ii)": {
+          "point": "AOS3.4"
+        },
+        "6(d)": {
+          "point": "AOS3.4"
+        },
+        "Q7": {
+          "point": "AOS5.2"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        }
+      },
+      "OCR_J536_2024_JUNE_05": {
+        "Q1": {
+          "point": "AOS4.2"
+        },
+        "Q2": {
+          "point": "AOS3.2"
+        },
+        "Q3": {
+          "point": "AOS5.1"
+        },
+        "Q4": {
+          "point": "AOS3.1"
+        },
+        "Q5": {
+          "point": "AOS2.3"
+        },
+        "Q6": {
+          "point": "AOS2.1"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS5.4"
+        }
+      },
+      "OCR_J536_2025_JUNE_05": {
+        "Q1": {
+          "point": "AOS2.4"
+        },
+        "Q2": {
+          "point": "AOS3.2"
+        },
+        "Q3": {
+          "point": "AOS4.1"
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(c)": {
+          "point": "AOS2.2",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS5.3"
+        },
+        "Q6": {
+          "point": "AOS3.1"
+        },
+        "Q7": {
+          "point": "AOS4.3"
+        },
+        "Q8": {
+          "point": "AOS5.2"
+        }
+      },
+      "OCR_J536_SAMPLE_05": {
+        "Q1": {
+          "point": "AOS5.3"
+        },
+        "Q2": {
+          "point": "AOS3.3"
+        },
+        "Q3": {
+          "point": "AOS4.3"
+        },
+        "Q4": {
+          "point": "AOS5.1"
+        },
+        "Q5": {
+          "point": "AOS2.3"
+        },
+        "Q6": {
+          "point": "AOS2.1"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS3.4"
+        }
+      }
+    }
+  },
+  "H543": {
+    "sid": "OCR_ALEVEL_MUSIC_H543",
+    "slug": "ocralmusic",
+    "subject": "Music",
+    "path": "music-h143-h543-from-2016",
+    "qual_path": "as-and-a-level",
+    "level": "A-Level",
+    "grade_scheme": "alevel",
+    "category": "Creative",
+    "group": "arts",
+    "notes": "Listening and appraising (H543/05): Sections A and B on Areas of Study 1 and 2 (with recordings and an insert), Section C essays on two of Areas of Study 3 to 6. Performing and composing are NEA",
+    "spec_url": "https://www.ocr.org.uk/Images/219397-specification-accredited-a-level-gce-music-h543.pdf",
+    "components": [
+      "05"
+    ],
+    "catalogue_note": "Official OCR question papers, inserts and mark schemes, November 2021 to June 2025, plus the specimen. Section B prescribed works change every year (see the specification). OCR's listening recordings are not public (Digital File Despatch), so questions that need them are listed on each paper but left out of practice.",
+    "topics": {
+      "AOS1": "Area of Study 1: Instrumental Music of Haydn, Mozart and Beethoven",
+      "AOS2": "Area of Study 2: Popular Song: Blues, Jazz, Swing and Big Band",
+      "AOS3": "Area of Study 3: Developments in Instrumental Jazz 1910 to the present day",
+      "AOS4": "Area of Study 4: Religious Music of the Baroque Period",
+      "AOS5": "Area of Study 5: Programme Music 1820-1910",
+      "AOS6": "Area of Study 6: Innovations in Music 1900 to the present day"
+    },
+    "points": {
+      "AOS1": [
+        "Classical instrumental style, forms and techniques",
+        "Chamber music",
+        "Symphony",
+        "Concerto",
+        "Sonata",
+        "Context and working conditions of Classical musicians"
+      ],
+      "AOS2": [
+        "Song structure, melody and harmony in popular song",
+        "Vocal techniques and interpretation of standards",
+        "Accompaniment and arrangement",
+        "Context, recording and working conditions"
+      ],
+      "AOS3": [
+        "Instrumental jazz styles and their development",
+        "Early jazz and swing",
+        "Bebop, cool jazz and hard bop",
+        "Avant-garde and free jazz, jazz-rock fusion and contemporary jazz",
+        "Context: origins, dissemination, recording and working conditions"
+      ],
+      "AOS4": [
+        "Baroque religious music styles and their development",
+        "Catholic tradition in Italy",
+        "Lutheran and Catholic Germany",
+        "Anglican music and English oratorio",
+        "French grand motet and petit motet",
+        "Context: worship, liturgy and working conditions"
+      ],
+      "AOS5": [
+        "Programme music styles and their development",
+        "Concert overture",
+        "Symphonic poem",
+        "Programme symphony",
+        "Solo works",
+        "National identity in programme music",
+        "Context: the Romantic movement, audiences and technology"
+      ],
+      "AOS6": [
+        "Innovations in 20th- and 21st-century music",
+        "Late Romantic style",
+        "Impressionism",
+        "Expressionism, atonality and serialism",
+        "Neo-classical developments",
+        "National styles",
+        "Post-1945 avant-garde, experimental and electronic music",
+        "Minimalism and contemporary approaches",
+        "Context: audiences, technology, politics and working conditions"
+      ]
+    },
+    "default_topic": "AOS1",
+    "question_topics": true,
+    "keyword_topics": {
+      "area of study 1\\b": "AOS1",
+      "area of study 2\\b": "AOS2",
+      "area of study 3\\b": "AOS3",
+      "area of study 4\\b": "AOS4",
+      "area of study 5\\b": "AOS5",
+      "area of study 6\\b": "AOS6"
+    },
+    "point_rules": {},
+    "choice": true,
+    "audio": true,
+    "minutes": {
+      "05": 150
+    },
+    "totals": {
+      "05": 120
+    },
+    "audio_note": "This question needs OCR's listening recording, which is not public. Use the official paper with your teacher's copy of the recording.",
+    "audio_sections": [
+      "Section A",
+      "Section B"
+    ],
+    "strict_labels": true,
+    "overrides": {
+      "OCR_H543_2021_NOVEMBER_05": {
+        "Q1": {
+          "point": "AOS1.3"
+        },
+        "1(e)(i)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "1(e)(ii)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "Q2": {
+          "point": "AOS2.2"
+        },
+        "2(c)": {
+          "point": "AOS2.1"
+        },
+        "Q3": {
+          "point": "AOS1.2"
+        },
+        "Q4": {
+          "point": "AOS2.3"
+        },
+        "4(b)": {
+          "point": "AOS2.4",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.1"
+        },
+        "Q6": {
+          "point": "AOS3.5"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        },
+        "Q9": {
+          "point": "AOS5.2"
+        },
+        "Q10": {
+          "point": "AOS5.7"
+        },
+        "Q11": {
+          "point": "AOS6.6"
+        },
+        "Q12": {
+          "point": "AOS6.7"
+        }
+      },
+      "OCR_H543_2022_JUNE_05": {
+        "Q1": {
+          "point": "AOS2.2"
+        },
+        "1(e)": {
+          "point": "AOS2.4"
+        },
+        "1(f)(i)": {
+          "point": "AOS2.4"
+        },
+        "1(f)(ii)": {
+          "point": "AOS2.4"
+        },
+        "Q2": {
+          "point": "AOS1.3"
+        },
+        "Q3": {
+          "point": "AOS1.3"
+        },
+        "3(b)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(b)": {
+          "point": "AOS2.4",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.5"
+        },
+        "Q6": {
+          "point": "AOS3.1"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        },
+        "Q9": {
+          "point": "AOS5.5"
+        },
+        "Q10": {
+          "point": "AOS5.1"
+        },
+        "Q11": {
+          "point": "AOS6.1"
+        },
+        "Q12": {
+          "point": "AOS6.8"
+        }
+      },
+      "OCR_H543_2023_JUNE_05": {
+        "Q1": {
+          "point": "AOS2.2"
+        },
+        "1(a)(ii)": {
+          "point": "AOS2.1"
+        },
+        "1(b)": {
+          "point": "AOS2.1"
+        },
+        "1(e)": {
+          "point": "AOS2.3"
+        },
+        "Q2": {
+          "point": "AOS1.4"
+        },
+        "2(d)(i)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "2(d)(ii)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "2(e)": {
+          "point": "AOS1.1",
+          "audio": false
+        },
+        "Q3": {
+          "point": "AOS1.2"
+        },
+        "3(b)": {
+          "point": "AOS1.2",
+          "audio": false
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(b)": {
+          "point": "AOS2.3",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.3"
+        },
+        "Q6": {
+          "point": "AOS3.1"
+        },
+        "Q7": {
+          "point": "AOS4.6"
+        },
+        "Q8": {
+          "point": "AOS4.3"
+        },
+        "Q9": {
+          "point": "AOS5.7"
+        },
+        "Q10": {
+          "point": "AOS5.1"
+        },
+        "Q11": {
+          "point": "AOS6.9"
+        },
+        "Q12": {
+          "point": "AOS6.5"
+        }
+      },
+      "OCR_H543_2024_JUNE_05": {
+        "Q1": {
+          "point": "AOS1.3"
+        },
+        "1(d)": {
+          "point": "AOS1.3",
+          "audio": false
+        },
+        "Q2": {
+          "point": "AOS2.2"
+        },
+        "2(c)": {
+          "point": "AOS2.3"
+        },
+        "2(d)": {
+          "point": "AOS2.4",
+          "audio": false
+        },
+        "Q3": {
+          "point": "AOS1.4"
+        },
+        "3(b)": {
+          "point": "AOS1.4",
+          "audio": false
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(b)": {
+          "point": "AOS2.3",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.1"
+        },
+        "Q6": {
+          "point": "AOS3.4"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        },
+        "Q9": {
+          "point": "AOS5.7"
+        },
+        "Q10": {
+          "point": "AOS5.6"
+        },
+        "Q11": {
+          "point": "AOS6.4"
+        },
+        "Q12": {
+          "point": "AOS6.8"
+        }
+      },
+      "OCR_H543_2025_JUNE_05": {
+        "Q1": {
+          "point": "AOS2.2"
+        },
+        "1(c)": {
+          "point": "AOS2.1"
+        },
+        "1(d)": {
+          "point": "AOS2.1"
+        },
+        "Q2": {
+          "point": "AOS1.2"
+        },
+        "2(d)": {
+          "point": "AOS1.6",
+          "audio": false
+        },
+        "Q3": {
+          "point": "AOS1.3"
+        },
+        "3(b)": {
+          "point": "AOS1.3",
+          "audio": false
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(b)": {
+          "point": "AOS2.2",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.1"
+        },
+        "Q6": {
+          "point": "AOS3.4"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        },
+        "Q9": {
+          "point": "AOS5.1"
+        },
+        "Q10": {
+          "point": "AOS5.3"
+        },
+        "Q11": {
+          "point": "AOS6.6"
+        },
+        "Q12": {
+          "point": "AOS6.8"
+        }
+      },
+      "OCR_H543_SAMPLE_05": {
+        "Q1": {
+          "point": "AOS1.1"
+        },
+        "Q2": {
+          "point": "AOS2.1"
+        },
+        "2(c)": {
+          "point": "AOS2.4"
+        },
+        "Q3": {
+          "point": "AOS1.3"
+        },
+        "3(b)": {
+          "point": "AOS1.3",
+          "audio": false
+        },
+        "Q4": {
+          "point": "AOS2.2"
+        },
+        "4(b)": {
+          "point": "AOS2.2",
+          "audio": false
+        },
+        "Q5": {
+          "point": "AOS3.5"
+        },
+        "Q6": {
+          "point": "AOS3.1"
+        },
+        "Q7": {
+          "point": "AOS4.1"
+        },
+        "Q8": {
+          "point": "AOS4.1"
+        },
+        "Q9": {
+          "point": "AOS5.1"
+        },
+        "Q10": {
+          "point": "AOS5.3"
+        },
+        "Q11": {
+          "point": "AOS6.1"
+        },
+        "Q12": {
+          "point": "AOS6.7"
+        }
+      }
+    }
   }
 }
