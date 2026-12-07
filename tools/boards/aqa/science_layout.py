@@ -77,6 +77,14 @@ def lines(page, *, split_marking_labels=False, split_question_digits=False):
                 spans = spans[1:]
                 first = spans[0]
                 box.x0 = first['bbox'][0]
+            if (split_question_digits and len(spans) > 1 and first['bbox'][0] < page.rect.width * .24
+                    and 'Bold' in first['font'] and 'Bold' not in spans[1]['font']
+                    and re.fullmatch(r'\d\s*\d\s*\.\s*\d\s*\d', first['text'].strip())):
+                # Two-digit part labels ("0 7 . 1 0") are set wide enough to touch their prompt.
+                yield Line(page.number, fitz.Rect(first['bbox']), first['text'].strip(), first['font'], first['size'])
+                spans = spans[1:]
+                first = spans[0]
+                box.x0 = first['bbox'][0]
             text = ' '.join(''.join(span['text'] for span in spans).split())
             text = re.sub(r'[\ue000-\uf8ff]', '', text).strip()
             if text:
