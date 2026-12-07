@@ -55,6 +55,23 @@ The card at the top of the page (built from the owner's mock, 3 December 2026) s
   and dragging sideways moves along the road. "Show all" goes back to the whole road.
 - **Last three days:** each day's answers against that day's target.
 
+## Year 12 content (mocks)
+
+The **Count** switch at the top of the page picks **Everything (A-level)** or **Year 12 content
+(mocks)** (remembered in the browser, `ppp:complete-mode`). In the Year 12 view the whole page
+(the Road card, the totals, the goal cards, subjects, topics and Copy for Claude) counts only
+Year 12 questions, towards the student's mock date (`preferences.completion.year12By`, set in
+the Road card; until it is saved the page uses the next 1 June and says so).
+
+- Year 12 means AS content: `yearTwelveUnits` in `js/engine/completion.js` keeps questions with
+  `introduced_year` 12 (the reviewed AS mapping, e.g. AQA Geography and OCR Computer Science).
+- Edexcel A-level History has no year tags; its AS (8HI0) is Papers 1 and 2, so questions from
+  papers whose code starts with 1 or 2 count as Year 12.
+- Subjects with neither are left out of the Year 12 view, with a note naming them.
+- Practice links carry `?year=12`, which picks Practice's "Year 12 / AS content" view for
+  subjects that have one. History has no such filter, so its subject-level buttons are
+  replaced by a note pointing to the topic buttons (only Year 12 topics are listed).
+
 ## Who sees it
 
 While `FEATURES.completion.enabled` is `false` in `js/config/phases.js`, only accounts on the

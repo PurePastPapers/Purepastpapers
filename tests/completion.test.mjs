@@ -4,6 +4,7 @@ import { createSpecIndex } from '../js/engine/spec-index.js';
 import {
   completionText, completionUnits, defaultTargets, needsExcluded, nextMilestone, pace, parseDay,
   progressEvents, questionStates, resolveTargets, share, statusOf, subjectCompletion, sumCounts,
+  defaultMockDate, yearTwelveUnits,
 } from '../js/engine/completion.js';
 
 const attempt = (question_id, marks_awarded, max_marks, timestamp) => ({ question_id, marks_awarded, max_marks, timestamp });
@@ -219,4 +220,24 @@ test('text for the planning assistant lists every subject, topic and spec point'
   assert.match(text, /Answer everything by 2027-09-01: 6 left, 273 days, need 0\.0 a day \(1 a week\); today: target 1, done 0, 1 more; no progress in the last 28 days\./);
   assert.match(text, /Everything at full marks by 2028-05-01: 9 left, .*projected finish/);
   assert.match(text, /## A-Level Geography\nanswered 4\/10 .*\nNot in my course \(not counted\): 3\.1\.4 Glacial systems\.\nTopics:\n- 3\.1\.3 Coastal systems: 4\/6 answered, 1 full, 1 waiting\nSpec points:\n- 3\.1\.3\.1 Coastal processes: 2\/3 answered, 0 full\n$/);
+});
+
+test('Year 12 content: reviewed years, Edexcel History Papers 1 and 2, or no split', () => {
+  const tagged = [{ question_id: 'a', introduced_year: 12 }, { question_id: 'b', introduced_year: 13 }, { question_id: 'c' }];
+  assert.deepEqual(yearTwelveUnits(tagged, { subjectId: 'AQA_ALEVEL_GEOG_7037' }).map((q) => q.question_id), ['a']);
+  const history = [{ question_id: 'p1', paper_id: 'X_1H' }, { question_id: 'p2', paper_id: 'X_2H' }, { question_id: 'p3', paper_id: 'X_33' }];
+  const code = { X_1H: '1H', X_2H: '2H.2', X_33: '33' };
+  assert.deepEqual(yearTwelveUnits(history, { subjectId: 'EDX_ALEVEL_HIST_9HI0', paperCodeOf: (q) => code[q.paper_id] }).map((q) => q.question_id), ['p1', 'p2']);
+  assert.equal(yearTwelveUnits([{ question_id: 'z' }], { subjectId: 'OTHER' }), null);
+  assert.equal(defaultMockDate(new Date(2026, 11, 7)), '2027-06-01');
+  assert.equal(defaultMockDate(new Date(2027, 3, 1)), '2027-06-01');
+  assert.equal(defaultMockDate(new Date(2027, 6, 1)), '2028-06-01');
+});
+
+test('completionText names Year 12 content when asked', () => {
+  const counts = { total: 2, answered: 1, full: 0, lost: 1, waiting: 0, new: 1 };
+  const p = { status: 'on_track', remaining: 1, daysLeft: 10, perDay: 0.1, perWeek: 0.7, todayTarget: 1, doneToday: 0, moreToday: 1, recentPerWeek: 0, span: 28, projected: null };
+  const text = completionText({ asOf: 'today', targets: { answeredBy: '2027-06-01', fullBy: '2027-06-01' }, overall: counts, answeredPace: p, fullPace: p, subjects: [], yearTwelve: true });
+  assert.match(text, /^# PurePastPapers 100% progress: Year 12 content only/);
+  assert.match(text, /answer every Year 12 past paper question by 2027-06-01/);
 });
