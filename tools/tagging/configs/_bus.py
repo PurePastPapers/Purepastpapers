@@ -10,7 +10,7 @@ BUS = {'code': 'BUS', 'title': 'Business', 'components': None, 'topics': [
  {'code': '3', 'title': 'People', 'points': [
   ('P1', 'Organisational structure and communication', r'organisation(al)? structure|hierarch|span of control|delegat|centrali|decentrali|chain of command|communication'),
   ('P2', 'Recruitment, training and employment', r'recruit|selection|training|induction|job description|person specification|contract|employ|workforce|staff|redundan|dismiss'),
-  ('P3', 'Motivation and leadership', r'motivat|maslow|herzberg|taylor|mayo|leadership|management style|autocratic|democratic|laissez|remunerat|incentive|bonus|commission|piece rate')]},
+  ('P3', 'Motivation and leadership', r'motivat|maslow|herzberg|taylorism|scientific management|mayo|leadership|management style|autocratic|democratic|laissez|remunerat|incentive|bonus|commission|piece rate')]},
  {'code': '4', 'title': 'Operations', 'points': [
   ('O1', 'Production methods, efficiency and technology', r'production|job production|batch|flow production|lean|just in time|jit\b|kaizen|capacity|efficien|productivity|automation|robot'),
   ('O2', 'Quality management', r'quality'),

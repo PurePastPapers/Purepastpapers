@@ -79,7 +79,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘In situation ethics, moral decision-making is entirely individualistic and subjective.’ Discuss.",
@@ -146,7 +146,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -172,7 +175,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_APP"
       ],
       "crossover_spec_points": [],
       "preview_text": "Critically assess the importance of sanctity of life in decisions about euthanasia.",
@@ -240,7 +243,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -266,9 +272,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "Evaluate the view that utilitarianism provides the best approach to sexual ethics.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -334,7 +342,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -360,7 +371,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘Kant’s categorial imperative is very helpful in moral decision-making.’ Discuss.",
@@ -437,7 +448,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

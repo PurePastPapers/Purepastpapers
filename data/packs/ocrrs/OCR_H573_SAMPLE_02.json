@@ -78,7 +78,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘Ethical terms are meaningless.’ Discuss.",
@@ -154,7 +154,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.12
       }
     },
     {
@@ -180,7 +183,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_META"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘Conscience is just the super-ego.’ Discuss.",
@@ -248,7 +251,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -274,9 +280,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "Assess the view that utilitarianism provides the best approach to business ethics.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -351,7 +359,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -377,9 +388,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "Assess the view that situation ethics is of no help with regard to the issue of euthanasia.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -463,7 +476,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

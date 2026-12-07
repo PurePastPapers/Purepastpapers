@@ -12,8 +12,8 @@ import { specIndex } from '../../data/content-repository.js';
 import { currentStreak } from '../../engine/analytics.js';
 import {
   completionText, completionUnits, dayKey, nextMilestone, pace, parseDay, progressEvents, questionStates,
-  resolveTargets, roadPlan, share, subjectCompletion, sumCounts,
-} from '../../engine/completion.js?v=complete-2';
+  resolveTargets, roadPlan, share, subjectCompletion, sumCounts, defaultMockDate, yearTwelveUnits,
+} from '../../engine/completion.js?v=complete-3';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
@@ -22,9 +22,14 @@ import { emptyState, groupDot, pageHead, subjectName, toast } from '../ui.js';
 
 const SORT_KEY = 'ppp:complete-sort';
 const ROAD_KEY = 'ppp:complete-road';
+const MODE_KEY = 'ppp:complete-mode';
 const WEEKDAY = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
 const count = (value) => Math.round(value).toLocaleString('en-GB');
 const dateOfDay = (day) => parseDay(dayKey(day));
+
+function savedMode() {
+  try { return localStorage.getItem(MODE_KEY) === 'y12' ? 'y12' : 'all'; } catch { return 'all'; }
+}
 
 function savedRoad() {
   try { return localStorage.getItem(ROAD_KEY) || 'all'; } catch { return 'all'; }
@@ -186,8 +191,9 @@ function paceBadge(p) {
   return html`<span class="rag" data-rag="${rag}">${icon(iconName, { size: 15 })}<span>${text}</span></span>`;
 }
 
-function practiceHref(subjectId, status, topic = null) {
-  return links.practice({ subject: subjectId, topic, mode: 'individual', status });
+// year=12 ticks Practice's "Year 12 / AS content" filter, for subjects that have one.
+function practiceHref(subjectId, status, topic = null, year = null) {
+  return links.practice({ subject: subjectId, topic, mode: 'individual', status, year });
 }
 
 async function copyText(text) {
@@ -231,13 +237,19 @@ export async function mount(element, context) {
   const { progress, bundles } = student;
   let sort = savedSort();
   let roadScope = savedRoad();
+  let mode = savedMode(); // 'all', or 'y12': Year 12 content only, towards the mock date
   let chartCleanup = null;
   const openTopics = new Set();
 
   function model() {
     const now = new Date();
     const settings = progress.preferences.completion || {};
-    const targets = resolveTargets(settings, now);
+    const allTargets = resolveTargets(settings, now);
+    const yearTwelve = mode === 'y12';
+    const mockDate = parseDay(settings.year12By) ? settings.year12By : defaultMockDate(now);
+    // Year 12: answer every Year 12 question, and get each to full marks, by the mocks.
+    const targets = yearTwelve ? { answeredBy: mockDate, fullBy: mockDate } : allTargets;
+    const noSplit = [];
     const states = questionStates(progress.question_attempts, [...api.savedAnswers().keys()]);
     const subjects = [];
     const empty = [];
@@ -245,7 +257,15 @@ export async function mount(element, context) {
       const bundle = bundles.get(id);
       if (!bundle) continue;
       const tier = savedTier(bundle.subject, progress);
-      const units = completionUnits(questionAvailability(bundle, tier).entries);
+      const allUnits = completionUnits(questionAvailability(bundle, tier).entries);
+      const paperCode = new Map(bundle.papers.map((paper) => [paper.paper_id, paper.paper_code]));
+      const units = yearTwelve
+        ? yearTwelveUnits(allUnits, { subjectId: id, paperCodeOf: (unit) => paperCode.get(unit.paper_id) })
+        : allUnits;
+      if (!units) {
+        noSplit.push(bundle.subject);
+        continue;
+      }
       if (!units.length) {
         empty.push(bundle.subject);
         continue;
@@ -254,7 +274,9 @@ export async function mount(element, context) {
       const result = subjectCompletion({ units, specIndex, states, excluded });
       const everything = excluded.length ? subjectCompletion({ units, specIndex, states }) : result;
       const spec = tier ? specForTier(bundle.spec, tier) : bundle.spec;
-      subjects.push({ bundle, result, everything, excluded, spec, events: progressEvents(result.units, states) });
+      // Practice can only filter to Year 12 where questions carry a year.
+      const yearLink = yearTwelve && allUnits.some((unit) => Number(unit.introduced_year) === 12) ? '12' : null;
+      subjects.push({ bundle, result, everything, excluded, spec, yearLink, events: progressEvents(result.units, states) });
     }
     const overall = sumCounts(subjects.map((subject) => subject.result.totals));
     const answeredEvents = subjects.flatMap((subject) => subject.events.answered);
@@ -276,7 +298,7 @@ export async function mount(element, context) {
       streak: currentStreak(progress.question_attempts.filter((attempt) => roadIds.has(attempt.question_id)), now),
     };
     return {
-      now, targets, subjects, empty, overall, road,
+      now, targets, allTargets, yearTwelve, mockDate, mockSaved: Boolean(parseDay(settings.year12By)), noSplit, subjects, empty, overall, road,
       answeredPace: pace({ remaining: overall.total - overall.answered, target: targets.answeredBy, events: answeredEvents, now }),
       fullPace: pace({ remaining: overall.total - overall.full, target: targets.fullBy, events: fullEvents, now }),
       thisWeek: {
@@ -348,10 +370,10 @@ export async function mount(element, context) {
       todo: `more question${plan.moreToday === 1 ? '' : 's'} today to stay on track`,
       done: 'Today’s target done. Anything extra puts you ahead.',
       late: `question${plan.left === 1 ? '' : 's'} left, and the goal date has passed`,
-      finished: 'Every question done. Next: every question at full marks.',
+      finished: data.yearTwelve ? 'Every Year 12 question done. Next: every one at full marks.' : 'Every question done. Next: every question at full marks.',
     }[state];
     const sub = state === 'late'
-      ? 'Pick a new date under Change my dates.'
+      ? (data.yearTwelve ? 'Pick a new mock date above.' : 'Pick a new date under Change my dates.')
       : state === 'finished'
         ? `${count(plan.total)} of ${count(plan.total)} answered.`
         : `Target today: ${count(plan.targetToday)}. Done: ${count(plan.doneToday)}.`;
@@ -366,8 +388,13 @@ export async function mount(element, context) {
         ${data.subjects.map((subject) => html`<button type="button" class="chip" data-road="${subject.bundle.subject.subject_id}" aria-pressed="${scope === subject.bundle.subject.subject_id}">${groupDot(subject.bundle.subject)}${subject.bundle.subject.subject}</button>`)}
       </nav>
       <section class="road" aria-labelledby="road-title">
-        <h2 class="road__title" id="road-title">Road to 100%: ${name}</h2>
-        <p class="road__sub">Goal: every question done by ${fmtDay(data.targets.answeredBy)}. ${plan.daysLeft > 0 ? `${plural(plan.daysLeft, 'day')} left.` : 'That date has passed.'}</p>
+        <h2 class="road__title" id="road-title">${data.yearTwelve ? `Road to Year 12 mocks: ${name}` : `Road to 100%: ${name}`}</h2>
+        <p class="road__sub">Goal: every ${data.yearTwelve ? 'Year 12 ' : ''}question done by ${fmtDay(data.targets.answeredBy)}${data.yearTwelve ? ', when your mocks start' : ''}. ${plan.daysLeft > 0 ? `${plural(plan.daysLeft, 'day')} left.` : 'That date has passed.'}</p>
+        ${data.yearTwelve ? html`<form class="road__mock" data-mock>
+          <label class="field"><span class="field__label">My Year 12 mocks start on</span><input class="input" type="date" name="year12By" required value="${data.mockDate}" /></label>
+          <button type="submit" class="btn btn--sm btn--primary">Save mock date</button>
+          ${data.mockSaved ? '' : html`<span class="small road__mock-hint">Not set yet: 1 June is a placeholder. Put in your real date.</span>`}
+        </form>` : ''}
         <div class="road__today" data-state="${state}">
           <span class="road__big">${big}</span>
           <div class="road__today-text">
@@ -533,10 +560,12 @@ export async function mount(element, context) {
         <b>${counts.answered}</b> of ${counts.total} answered · <b>${counts.full}</b> at full marks (${pct(counts.full, counts.total)})${counts.waiting ? html` · ${counts.waiting} waiting to mark` : ''}
         ${milestone ? html`<span class="hand complete-subject__next">${milestone.more} more for ${milestone.percent}%</span>` : ''}
       </p>
-      <p class="row row--tight">
-        ${counts.new ? html`<a class="btn btn--sm btn--primary" href="${practiceHref(id, 'unmarked')}">Answer new questions</a>` : ''}
-        ${counts.lost ? html`<a class="btn btn--sm" href="${practiceHref(id, 'lost')}">Get lost marks back (${counts.lost})</a>` : ''}
-      </p>
+      ${mode === 'y12' && !subject.yearLink
+        ? html`<p class="small muted">Practice has no Year 12 filter for this subject, so use the topic buttons below: they only cover Year 12 topics.</p>`
+        : html`<p class="row row--tight">
+          ${counts.new ? html`<a class="btn btn--sm btn--primary" href="${practiceHref(id, 'unmarked', null, subject.yearLink)}">Answer new questions</a>` : ''}
+          ${counts.lost ? html`<a class="btn btn--sm" href="${practiceHref(id, 'lost', null, subject.yearLink)}">Get lost marks back (${counts.lost})</a>` : ''}
+        </p>`}
       <div class="complete-topics">
         ${rows.map(({ section, topic, counts: topicCounts }) => {
           const heading = sort === 'course' && section.id !== lastSection ? html`<h3 class="complete-section">${section.title}</h3>` : '';
@@ -558,8 +587,8 @@ export async function mount(element, context) {
                   <span class="small nowrap complete-points__count">${pointCounts.answered}/${pointCounts.total}${pointCounts.full ? html` · ${pointCounts.full} full` : ''}</span>
                   <span class="complete-points__bar">${cbar(pointCounts, barLabel(nodeLabel(point), pointCounts), 'sm')}</span>
                   <span class="nowrap complete-points__go">
-                    ${pointCounts.new ? html`<a href="${practiceHref(id, 'unmarked', point.id)}">${pointCounts.new} new</a>` : ''}
-                    ${pointCounts.lost ? html`<a href="${practiceHref(id, 'lost', point.id)}">${pointCounts.lost} to fix</a>` : ''}
+                    ${pointCounts.new ? html`<a href="${practiceHref(id, 'unmarked', point.id, subject.yearLink)}">${pointCounts.new} new</a>` : ''}
+                    ${pointCounts.lost ? html`<a href="${practiceHref(id, 'lost', point.id, subject.yearLink)}">${pointCounts.lost} to fix</a>` : ''}
                     ${!pointCounts.new && !pointCounts.lost && !pointCounts.waiting ? html`${icon('check', { size: 14 })} 100%` : ''}
                   </span>
                 </li>`)}
@@ -568,8 +597,8 @@ export async function mount(element, context) {
                 ? html`<p class="small muted">${plural((topic.points || []).length - points.length, 'spec point')} in this topic ${(topic.points || []).length - points.length === 1 ? 'has' : 'have'} no past paper questions here yet.</p>`
                 : ''}
               <p class="row row--tight">
-                ${topicCounts.new ? html`<a class="btn btn--sm btn--primary" href="${practiceHref(id, 'unmarked', topic.id)}">Answer new in this topic</a>` : ''}
-                ${topicCounts.lost ? html`<a class="btn btn--sm" href="${practiceHref(id, 'lost', topic.id)}">Fix lost marks here</a>` : ''}
+                ${topicCounts.new ? html`<a class="btn btn--sm btn--primary" href="${practiceHref(id, 'unmarked', topic.id, subject.yearLink)}">Answer new in this topic</a>` : ''}
+                ${topicCounts.lost ? html`<a class="btn btn--sm" href="${practiceHref(id, 'lost', topic.id, subject.yearLink)}">Fix lost marks here</a>` : ''}
                 <button type="button" class="btn btn--sm btn--ghost" data-exclude="${topic.id}" data-subject-id="${id}">Not in my course</button>
               </p>
             </div>
@@ -602,11 +631,19 @@ export async function mount(element, context) {
         sub: html`<span class="hand">every past paper question, every mark</span>`,
         crumbs,
       })}
+      <nav class="chips complete-mode" aria-label="What to count">
+        <span class="label">Count</span>
+        <button type="button" class="chip" data-mode="all" aria-pressed="${!data.yearTwelve}">Everything (A-level)</button>
+        <button type="button" class="chip" data-mode="y12" aria-pressed="${data.yearTwelve}">Year 12 content (mocks)</button>
+      </nav>
+      ${data.yearTwelve && data.noSplit.length
+        ? html`<p class="small muted complete-mode__note">No Year 12 split on the site yet for ${data.noSplit.map((subject) => subjectName(subject)).join(', ')}, so ${data.noSplit.length === 1 ? 'it isn’t' : 'they aren’t'} counted here.</p>`
+        : ''}
       ${!data.subjects.length
         ? emptyState({
             iconName: 'target',
             title: 'No questions to count yet',
-            text: data.empty.length ? 'Your subjects don’t have past paper questions on PurePastPapers yet.' : 'Add your subjects first.',
+            text: data.yearTwelve ? 'None of your subjects has Year 12 questions marked on the site yet.' : data.empty.length ? 'Your subjects don’t have past paper questions on PurePastPapers yet.' : 'Add your subjects first.',
             action: html`<a class="btn btn--primary" href="${links.subjects()}">My subjects</a>`,
           })
         : html`<div class="stack stack--lg complete">
@@ -615,7 +652,7 @@ export async function mount(element, context) {
             <i class="tape tape--c" aria-hidden="true"></i>
             ${doodle('papers', 'complete-hero__doodle')}
             <p class="complete-hero__pct"><b>${pct(overall.answered, overall.total)}</b> <span>answered</span></p>
-            <p class="complete-hero__sub">${overall.answered} of ${overall.total} past paper questions across ${plural(data.subjects.length, 'subject')} · <b>${overall.full}</b> at full marks (${pct(overall.full, overall.total)})</p>
+            <p class="complete-hero__sub">${overall.answered} of ${overall.total} ${data.yearTwelve ? 'Year 12 ' : ''}past paper questions across ${plural(data.subjects.length, 'subject')} · <b>${overall.full}</b> at full marks (${pct(overall.full, overall.total)})</p>
             ${cbar(overall, barLabel('All subjects', overall), 'xl')}
             <p class="complete-legend small">
               <span><i class="cbar-key cbar-key--full"></i>Full marks ${overall.full}</span>
@@ -627,8 +664,8 @@ export async function mount(element, context) {
           </section>
 
           <div class="grid grid--2 complete-goals">
-            ${goalCard({ stage: 1, title: 'Answer every question', target: targets.answeredBy, p: data.answeredPace, doneCount: overall.total, weekCount: data.thisWeek.answered, todayWord: 'new questions' })}
-            ${goalCard({ stage: 2, title: 'Every question at full marks', target: targets.fullBy, p: data.fullPace, doneCount: overall.total, weekCount: data.thisWeek.full, todayWord: 'to full marks' })}
+            ${goalCard({ stage: 1, title: data.yearTwelve ? 'Answer every Year 12 question' : 'Answer every question', target: targets.answeredBy, p: data.answeredPace, doneCount: overall.total, weekCount: data.thisWeek.answered, todayWord: 'new questions' })}
+            ${goalCard({ stage: 2, title: data.yearTwelve ? 'Year 12 at full marks' : 'Every question at full marks', target: targets.fullBy, p: data.fullPace, doneCount: overall.total, weekCount: data.thisWeek.full, todayWord: 'to full marks' })}
           </div>
 
           <section class="card complete-tools">
@@ -642,8 +679,8 @@ export async function mount(element, context) {
               <details class="complete-dates">
                 <summary class="btn btn--sm">${icon('edit', { size: 15 })} Change my dates</summary>
                 <form class="stack stack--sm" data-targets>
-                  <label class="field"><span class="field__label">Answer every question by</span><input class="input" type="date" name="answeredBy" required value="${targets.answeredBy}" /></label>
-                  <label class="field"><span class="field__label">Every question at full marks by</span><input class="input" type="date" name="fullBy" required value="${targets.fullBy}" /></label>
+                  <label class="field"><span class="field__label">Answer every question by</span><input class="input" type="date" name="answeredBy" required value="${data.allTargets.answeredBy}" /></label>
+                  <label class="field"><span class="field__label">Every question at full marks by</span><input class="input" type="date" name="fullBy" required value="${data.allTargets.fullBy}" /></label>
                   <p class="row row--tight"><button type="submit" class="btn btn--sm btn--primary">Save dates</button></p>
                 </form>
               </details>
@@ -669,6 +706,7 @@ export async function mount(element, context) {
               <li><b>Full marks</b> uses your latest mark, so redoing a question and dropping marks takes it off 100% until you get it back.</li>
               <li>Papers logged with only an overall score don't count question by question. Mark them by question to count them.</li>
               <li>Use <b>Not in my course</b> on topics you don't take, such as options you didn't choose. Any question that needs one of those topics is left out.</li>
+              <li><b>Year 12 content</b> counts AS content only: questions tagged Year 12 on the site (AQA Geography and OCR Computer Science use the reviewed AS mapping), and Edexcel History Papers 1 and 2 (the papers in Edexcel's AS). Subjects without a Year 12 split aren't counted in that view.</li>
             </ul>
           </details>
         </div>`}`);
@@ -693,6 +731,22 @@ export async function mount(element, context) {
     if (details.open) openTopics.add(details.dataset.topic);
     else openTopics.delete(details.dataset.topic);
   }, true);
+
+  on(element, 'click', '[data-mode]', (event, button) => {
+    mode = button.dataset.mode === 'y12' ? 'y12' : 'all';
+    try { localStorage.setItem(MODE_KEY, mode); } catch { /* the choice lasts for this visit */ }
+    current = draw();
+  });
+
+  on(element, 'submit', 'form[data-mock]', (event, form) => {
+    event.preventDefault();
+    const year12By = form.year12By.value;
+    if (!parseDay(year12By)) {
+      toast('Choose your mock date.', { type: 'error' });
+      return;
+    }
+    saveSettings((settings) => Object.assign(settings, { year12By }));
+  });
 
   on(element, 'click', '[data-road]', (event, button) => {
     roadScope = button.dataset.road;
@@ -749,6 +803,7 @@ export async function mount(element, context) {
       answeredPace: data.answeredPace,
       fullPace: data.fullPace,
       fmt: fmtDay,
+      yearTwelve: data.yearTwelve,
       subjects: data.subjects.map((subject) => {
         const topics = [];
         const points = [];

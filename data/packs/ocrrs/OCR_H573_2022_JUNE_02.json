@@ -79,7 +79,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_APP"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘The religious concept of sanctity of life is not relevant with regard to euthanasia.’ Discuss.",
@@ -146,7 +146,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -172,7 +175,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess the view that good, bad, right and wrong are meaningless ethical terms.",
@@ -231,7 +234,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.15
       }
     },
     {
@@ -257,9 +263,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "‘Choices about sexual behaviour should only follow the approach of utilitarian ethics.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -316,7 +324,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -342,7 +353,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_META"
       ],
       "crossover_spec_points": [],
       "preview_text": "Critically compare the views of Aquinas and Freud on the conscience and its role in moral decision-making.",
@@ -419,7 +430,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]
