@@ -79,7 +79,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘The five primary precepts are the most important part of natural law.’ Discuss.",
@@ -137,7 +137,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -163,9 +166,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "‘According to utilitarianism, a business should focus on profit-making and nothing else.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -222,7 +227,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -248,7 +256,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent is Kantian ethics only concerned with duty?",
@@ -307,7 +315,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -333,7 +344,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_META"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘In meta-ethics, the term “good” has an objective factual basis.’ Discuss.",
@@ -410,7 +421,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

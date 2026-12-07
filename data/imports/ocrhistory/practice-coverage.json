@@ -1,10 +1,154 @@
 {
-  "papers_listed": 58,
-  "papers_built": 55,
-  "units_built": 208,
+  "papers_listed": 339,
+  "papers_built": 326,
+  "units_built": 1207,
   "failures": {
+    "OCR_H505_2021_NOVEMBER_Y104": "No sitting reproduces the printed 50 marks",
+    "OCR_H505_2021_NOVEMBER_Y113": "No sitting reproduces the printed 50 marks",
+    "OCR_H505_2021_NOVEMBER_Y201": "No scheme locator for 1(b)",
+    "OCR_H505_2021_NOVEMBER_Y212": "No ordered scheme locators",
+    "OCR_H505_2022_JUNE_Y203": "No ordered scheme locators",
+    "OCR_H505_2023_JUNE_Y301": "Repeated printed label ['1']",
+    "OCR_H505_2024_JUNE_Y113": "No sitting reproduces the printed 50 marks",
+    "OCR_H505_2024_JUNE_Y217": "Scheme crop for 1(a) spans 8 pages",
+    "OCR_H505_2025_JUNE_Y212": "No ordered scheme locators",
+    "OCR_H505_2025_JUNE_Y219": "No ordered scheme locators",
     "OCR_H505_SAMPLE_Y101": "No sitting reproduces the printed 50 marks",
     "OCR_H505_SAMPLE_Y111": "OR alternatives [1, 3] carry different marks",
     "OCR_H505_SAMPLE_Y112": "OR alternatives [1, 3] carry different marks"
+  },
+  "excluded_copyright_removed": [
+    {
+      "paper_id": "OCR_H505_2021_NOVEMBER_Y305",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2021_NOVEMBER_Y311",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2021_NOVEMBER_Y315",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2023_JUNE_Y317",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y101",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed printed source material from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y105",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed printed source material from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y301",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y306",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y307",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2024_JUNE_Y314",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y302",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y307",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y308",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y311",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y312",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y316",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y317",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y318",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y319",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_2025_JUNE_Y321",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    },
+    {
+      "paper_id": "OCR_H505_SAMPLE_Y307",
+      "question_number": "1",
+      "marks": 30,
+      "reason": "OCR removed a printed passage from the public paper for copyright reasons, so the question cannot be answered as set."
+    }
+  ],
+  "not_imported": {
+    "OCR_H505_2022_JUNE_Y305": "OCR links the June 2019 paper under June 2022",
+    "OCR_H505_2024_JUNE_Y201": "OCR public PDF is a 2-page fragment without the questions",
+    "OCR_H505_2025_JUNE_Y222": "OCR links the Y221 mark scheme under Y222",
+    "OCR_H505_2025_JUNE_Y314": "OCR links the Y303 mark scheme in place of the Y314 question paper"
   }
 }

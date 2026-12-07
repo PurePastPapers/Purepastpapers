@@ -78,9 +78,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_02_APP"
+      ],
       "preview_text": "‘Issues raised by euthanasia are best addressed by situation ethics.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -172,7 +174,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -198,7 +203,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the view that Kantian ethics provides a more useful approach to whistle-blowing than utilitarianism.",
@@ -284,7 +289,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -310,7 +318,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_META"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘There is no evidence to support the claim that conscience exists.’ Discuss.",
@@ -387,7 +395,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -413,7 +424,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_02_ALL"
+        "OCR_H573_02_NORM"
       ],
       "crossover_spec_points": [],
       "preview_text": "Critically assess the view that natural law is of no help in making moral decisions.",
@@ -499,7 +510,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

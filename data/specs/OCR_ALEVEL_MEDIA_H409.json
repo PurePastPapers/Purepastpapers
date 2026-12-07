@@ -6,46 +6,24 @@
   "specification_version": "3.1 (November 2026)",
   "sections": [
     {
-      "id": "OCR_H409_01",
-      "code": "01",
-      "title": "Media messages resource booklet",
+      "id": "OCR_H409_MSG",
+      "code": "MSG",
+      "title": "Media messages",
       "topics": [
         {
-          "id": "OCR_H409_01_TOPIC",
-          "code": "01",
-          "title": "Media messages resource booklet",
+          "id": "OCR_H409_MSG_T1",
+          "code": "MSG",
+          "title": "Media messages",
           "points": [
             {
-              "id": "OCR_H409_01_A",
-              "code": "01 A",
-              "title": "Media messages resource booklet · Section A",
-              "kind": "specification"
+              "id": "OCR_H409_MSG_A",
+              "code": "A",
+              "title": "News (print and online)"
             },
             {
-              "id": "OCR_H409_01_B",
-              "code": "01 B",
-              "title": "Media messages resource booklet · Section B",
-              "kind": "specification"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "OCR_H409_02",
-      "code": "02",
-      "title": "Evolving media",
-      "topics": [
-        {
-          "id": "OCR_H409_02_TOPIC",
-          "code": "02",
-          "title": "Evolving media",
-          "points": [
-            {
-              "id": "OCR_H409_02_ALL",
-              "code": "02",
-              "title": "Evolving media",
-              "kind": "specification"
+              "id": "OCR_H409_MSG_B",
+              "code": "B",
+              "title": "Media language and representation"
             }
           ]
         }
@@ -53,8 +31,8 @@
     }
   ],
   "point_order": [
-    "OCR_H409_01_A",
-    "OCR_H409_01_B",
-    "OCR_H409_02_ALL"
-  ]
+    "OCR_H409_MSG_A",
+    "OCR_H409_MSG_B"
+  ],
+  "content_basis": "OCR A-level Media Studies H409 sections (official specification); questions tagged by paper section"
 }

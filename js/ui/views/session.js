@@ -12,7 +12,7 @@ import * as api from '../../data/api.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
-import { assessmentResourceLinks, furtherMathsOptionBooklet } from '../assessment-resources.js';
+import { assessmentResourceLinks, furtherMathsOptionBooklet, synergyPracticeResourcePanel } from '../assessment-resources.js';
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
@@ -770,6 +770,7 @@ export async function mount(element, context) {
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
           ${furtherMathsOptionBooklet([bundle.papersById.get(question.paper_id)])}
+          ${synergyPracticeResourcePanel([bundle.papersById.get(question.paper_id)])}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
         </article>
         <div class="stack runner__side">
@@ -898,6 +899,7 @@ export async function mount(element, context) {
               </header>
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
               ${furtherMathsOptionBooklet(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
+              ${synergyPracticeResourcePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
               ${linkedParts(item, { scheme: revealed && each })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
               ${revealed && each ? aiMarkingNote() : ''}
@@ -973,7 +975,10 @@ export async function mount(element, context) {
                 <h1 class="h2" tabindex="-1">${session.title}</h1>
                 <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
               </header>` : ''}
-              ${fullPaper ? paperInstructions() : furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
+              ${fullPaper ? paperInstructions() : html`
+                ${furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
+                ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
+              `}
               ${items.map((item, position) => {
                 const question = item.questions[0];
                 const id = question.question_id;

@@ -36,6 +36,7 @@ SECTIONS = [{'code': 'EL', 'title': 'English Literature', 'components': None, 't
  {'code': 'POE', 'title': 'Poetry', 'points': [
   ('LR', 'Poetry anthology: Love and relationships', w('When We Two Parted', "Love's Philosophy", "Porphyria", 'Sonnet 29', 'Neutral Tones', 'Letters from Yorkshire', "Farmer's Bride", 'Walking Away', 'Eden Rock', 'Follower', 'Mother, any distance', 'Before You Were Mine', 'Winter Swans', 'Singh Song', 'Climbing My Grandfather', 'Three Summers since', 'My father worked with a horse', 'We stood by a pond', "I'm ten years away", 'eighteen years ago', 'I think of thee')),
   ('PC', 'Poetry anthology: Power and conflict', w('Ozymandias', 'London', 'The Prelude', 'My Last Duchess', 'Light Brigade', 'Exposure', 'Storm on the Island', 'Bayonet Charge', 'Remains', 'Poppies', 'War Photographer', 'Tissue', 'migr[ée]e', 'Checking Out Me History', 'Kamikaze', 'Our brains ache')),
+  ('WL', 'Poetry anthology: Worlds and lives', w('Worlds and lives', 'Lines Written in Early Spring', 'England in 1819', 'London Drawingroom', 'Name Journeys', 'A Wider View', 'Homing', 'A century later', 'Jewellery Maker', 'Portable Paradise', 'Like an Heiress', 'Thirteen')),
   ('UN', 'Unseen poetry', w('unseen', 'In both', 'To a Daughter Leaving Home'))]}]}]
 FIXED_BASIS = 'Section C is the unseen poetry'
 # 2021 November and 2022 June paper 2 print only the unseen poetry in their Section B

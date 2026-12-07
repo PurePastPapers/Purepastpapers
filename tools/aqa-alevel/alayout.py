@@ -290,7 +290,10 @@ def left_lines(page):
     spans = [s for c in clusters for s in sorted(c, key=lambda s: s['bbox'][0])]
     rows = []
     for span in spans:
-        if rows and abs(rows[-1]['y'] - span['bbox'][1]) < 3 and 0 <= span['bbox'][0] - rows[-1]['x1'] + 2 < 42:
+        gap = span['bbox'][0] - rows[-1]['x1'] + 2 if rows else -1
+        # a part digit boxed apart from its question number ("11" ... "1  Students must ...")
+        boxed = rows and re.fullmatch(r'\s*\d{2}\s*', rows[-1]['text']) and re.match(r'\s*\d{1,2}\s', span['text'] + ' ')
+        if rows and abs(rows[-1]['y'] - span['bbox'][1]) < 3 and 0 <= gap < (75 if boxed else 42):
             rows[-1]['text'] += ' ' + span['text']
             rows[-1]['x1'] = span['bbox'][2]
         else:
@@ -299,7 +302,11 @@ def left_lines(page):
     return rows
 
 
-ACC_LABEL = re.compile(r'^\s*(\d{1,2})\s{2,}(\d)(?:\s{2,}|\s*$)')
+# "01  2", "07  10", "02 4 One from" (not "0  2  .  1", which LEFT_LABEL reads)
+ACC_LABEL = re.compile(r'^\s*(?:(\d{1,2})\s{2,}|(\d{2})\s)(\d{1,2})(?:\s{2,}(?!\.)|\s(?=[A-Z•‘\'"(])|\s*$)')
+
+
+QU_PART = re.compile(r'^\s*(\d{2})\s+(\d{2})\.(\d{1,2})(?=\s|$)')
 
 
 def label_hits(doc, cover):
@@ -311,8 +318,10 @@ def label_hits(doc, cover):
             bulleted = re.match(r'^[•\s]+(?=\d)', r['text'])
             if bulleted:
                 r = {**r, 'text': r['text'][bulleted.end():], 'bold': True}
-            if m := ACC_LABEL.match(r['text']):
-                label = f'{int(m[1]):02}.{int(m[2])}'
+            if (m := QU_PART.match(r['text'])) and m[1] == m[2]:   # "Qu 11 | Part 11.1" columns
+                label = f'{m[2]}.{int(m[3])}'
+            elif m := ACC_LABEL.match(r['text']):
+                label = f'{int(m[1] or m[2]):02}.{int(m[3])}'
             elif m := LEFT_LABEL.match(r['text']):
                 label = f"{int(m[1] + m[2]):02}" + (f'.{int(m[3])}' if m[3] else '')
             elif r['bold'] and re.fullmatch(r'\s*\d{2}\s*', r['text']):
@@ -360,6 +369,9 @@ def scheme_markers(doc, units, cover=1):
         label = u['label']
         bold = [h[0] for h in hits if h[1] == label and h[0] > cursor and h[2]]
         plain = [h[0] for h in hits if h[1] == label and h[0] > cursor]
+        if not bold and not plain and '.' not in label:
+            # a whole question whose scheme is printed in parts ("07.1", "07.2")
+            plain = [h[0] for h in hits if h[1].startswith(label + '.') and h[0] > cursor][:1]
         words = [t for t in tokens_of(u['text']) if not re.fullmatch(r'\d{1,2}', t)][:10]
         text = find_text(stream, words, cursor)
         options = [p for p in (bold[0] if bold else None, text, plain[0] if plain else None) if p]
@@ -388,6 +400,61 @@ def answer_keys(doc):
     return keys
 
 
+GUIDANCE = re.compile(r'^(?:Levels? of response marking instructions|Level of response mark schemes)', re.I)
+QUESTION_HEADING = re.compile(r'^\s*Question\s+(\d{1,2})\s*$')
+
+
+def question_headings(doc, markers, cover):
+    """Start a question's first part at its "Question 04" heading (with the instructions printed under it)."""
+    heads = []
+    for page in list(doc)[cover:]:
+        for r in left_lines(page):
+            if (m := QUESTION_HEADING.match(r['text'])) and r['bold']:
+                heads.append(((page.number, r['y']), f'{int(m[1]):02}'))
+    out = []
+    for index, (page, y, label) in enumerate(markers):
+        parent = label.partition('.')[0]
+        before = (markers[index-1][0], markers[index-1][1]) if index else (-1, 0)
+        first_of_parent = not index or markers[index-1][2].partition('.')[0] != parent
+        head = [h for h, n in heads if n == parent and before < h < (page, y)]
+        if first_of_parent and head:
+            page, y = head[-1][0], head[-1][1] + 1
+        out.append((page, y, label))
+    return out
+
+
+def cell_tops(doc, rules, markers):
+    """(page, y, label, top): top is the rule opening the label's table row.
+
+    A label set in the middle of a tall cell starts at the row's rule, not at the label, so the end
+    of the part before it does not take the first lines of this part. A table header row ("Qu | Part |
+    Marking guidance") directly above is kept with the part it introduces."""
+    out = []
+    for index, (page, y, label) in enumerate(markers):
+        floor = markers[index-1][1] if index and markers[index-1][0] == page else 0
+        lines = left_lines(doc[page])
+        at = min((r['x'] for r in lines if abs(r['y'] - y) < 3), default=100)
+        # rules that cross the label's column (a rule starting right of it splits only the other columns)
+        above = [r[0] for r in rules[page] if floor + 2 < r[0] < y - .5 and r[1] <= at + 2]
+        nearest = max((r[0] for r in rules[page] if y - 14 < r[0] < y), default=None)
+        top = y - 3
+        if above:
+            c = max(above)
+            left = [r for r in lines if c + 1 < r['y'] < y - 2 and r['x'] < at + 20]
+            if not left:
+                top = c - .75
+                header = [r for r in lines if c - 44 < r['y'] < c and r['x'] < at + 20]
+                higher = [r for r in above if c - 46 < r < c - 4]
+                if header and higher and all(re.match(r'^(?:Qu(?:estion)?|Q)\b', h['text']) for h in header):
+                    top = max(higher) - .75
+            elif nearest is not None:
+                top = nearest - .75
+        elif nearest is not None:
+            top = nearest - .75
+        out.append((page, y, label, top))
+    return out
+
+
 def extract_schemes(path, units, cover=1):
     with fitz.open(path) as doc:
         keys = answer_keys(doc)
@@ -402,26 +469,31 @@ def extract_schemes(path, units, cover=1):
                         or len(missing) > max(1, len(expected) // 4)):
             raise ValueError(f'scheme labels missing: {missing}')
         rules = {p.number: horizontal_rules(p) for p in doc}
-        for index, (page, y, label) in enumerate(markers):
-            stop_page, stop_y = (markers[index+1][:2] if index+1 < len(markers) else (len(doc)-1, doc[-1].rect.height-50))
+        markers = cell_tops(doc, rules, question_headings(doc, markers, cover))
+        for index, (page, y, label, top) in enumerate(markers):
+            stop_page, stop_y, stop_top = (markers[index+1][0], markers[index+1][1], markers[index+1][3]) \
+                if index+1 < len(markers) else (len(doc)-1, doc[-1].rect.height-50, None)
+            for number in range(page+1, stop_page+1):
+                # general level-of-response guidance pages belong to no single part
+                first = next((r for r in board.lines(doc[number]) if 45 < r.box.y0 < doc[number].rect.height-48
+                              and not re.match(r'^(?:Copyright|MARK SCHEME)', r.text)), None)
+                if first is not None and GUIDANCE.match(first.text):
+                    stop_page, stop_y, stop_top = number - 1, doc[number-1].rect.height - 50, None
+                    break
             regions = []
             for number in range(page, stop_page+1):
                 p = doc[number]
                 rows = [r for r in board.lines(p) if 45 < r.box.y0 < p.rect.height-48
                         and not re.match(r'^(?:Copyright|MARK SCHEME|Qu(?:estion)?\s+(?:Part|Answers?|Marking guidance)\b)', r.text)]
-                start = y - 3 if number == page else 50
-                end = stop_y - 3 if number == stop_page else p.rect.height - 50
-                if number == page:
-                    start = max((r[0] for r in rules[number] if y-14 < r[0] < y), default=start) - .75
-                if number == stop_page and index+1 < len(markers):
-                    end = max((r[0] for r in rules[number] if stop_y-16 < r[0] < stop_y), default=end) - .75
+                start = top if number == page else 50
+                end = (stop_top if stop_top is not None else stop_y - 3) if number == stop_page else p.rect.height - 50
                 body = [r for r in rows if start-1 <= r.box.y0 < end]
                 if not body:
                     continue
                 low = min(end, max(r.box.y1 for r in body) + 4)
                 if number != page:
                     start = max(start, min(r.box.y0 for r in body) - 4)
-                if low > start + 2:
+                if low > start + 6:   # not a sliver of the next part's top rule
                     regions.append(board.source_region(doc, number, fitz.Rect(36, start, p.rect.width-32, low)))
             if not regions:
                 raise ValueError(f'{label}: empty scheme')
