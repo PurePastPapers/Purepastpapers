@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # HEAD^1 is the base the dropped question ID check compares with
+          # (tools/question-id-history.mjs): the PR's base branch, or the previous main.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

@@ -60,6 +60,15 @@ versioned mapping and migration plan; never silently repurpose an old ID or
 reinterpret saved attempts. Existing whole-question attempts must not be
 relabelled as an individual child part.
 
+A question ID that has reached `main` must keep a record. When a QA rebuild
+replaces parts (for example split parts rebuilt as one whole question), keep each
+old record with `historical_only: true` and `include_in_custom_pool: false`, take
+it out of the paper's `question_ids`, and keep its crops in the paper's asset
+catalogue; or name the old ID in the new record's `legacy_ids`.
+`npm run validate` fails on any ID at the base revision that has neither
+(`tools/question-id-history.mjs`; in CI the base is the PR's base branch, locally
+the merge base with `origin/main`).
+
 ## Official points, teaching years and textbook chapters
 
 Official specifications define the canonical points. A year or textbook chapter

@@ -15,6 +15,9 @@ questions that use them show blank. This tool:
    which showed as an empty box above the part, and their catalogue entry;
 3. updates each asset's sha256 and the image_assets counts in data/imports/*/coverage.json.
 
+Crops used by `historical_only` records are left byte-for-byte as they are: saved tests pin each
+crop's sha256 (js/engine/test-snapshot.js), and a changed hash shows the part as revised.
+
 Idempotent: a crop already at or below its grey-level target is not re-encoded. Re-run after any
 import or refine.py run that rewrites catalogues:  python3 tools/assets/compact.py
 """
@@ -28,6 +31,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data'
 PATH = re.compile(r'^assets/([a-z]+)/([A-Z0-9_]+)/([A-Za-z0-9_]+\.webp)$')
+URL = re.compile(r'assets/([a-z]+)/([A-Z0-9_]+)/([A-Za-z0-9_-]+\.webp)')
 TEXT_LEVELS = 8    # print: black text and line art on white
 TONE_LEVELS = 16   # crops with real grey areas (micrographs, photos, shaded figures)
 TONE_SHARE = 0.10  # share of mid-grey pixels above which a crop counts as tonal
@@ -118,11 +122,13 @@ def compact(rgb):
 
 
 def work(job):
-    path, blank_candidates = job
+    path, blank_candidates, frozen = job
     catalogue = json.loads(Path(path).read_text())
     before = sum(len(a['base64']) for a in catalogue['assets'].values())
     blanks, recoded = [], 0
     for name, asset in catalogue['assets'].items():
+        if name in frozen:
+            continue
         rgb = decode(asset['base64']).convert('RGB')
         if name in blank_candidates and blank_stem(rgb, catalogue['paper_id']):
             blanks.append(name)
@@ -154,8 +160,12 @@ def main():
         pack_files = [p for p in pack_files if p.parent.name == args.slug and (not args.paper or p.stem in args.paper)]
     packs = {p: json.loads(p.read_text()) for p in pack_files}
     stems = collections.defaultdict(set)  # catalogue path -> stem asset names
+    frozen = collections.defaultdict(set)  # catalogue path -> asset names historical records use
     for pack in packs.values():
         for q in pack.get('questions', []):
+            if q.get('historical_only'):
+                for slug, paper, name in URL.findall(json.dumps(q)):
+                    frozen[str(DATA / f'{slug}-assets/{paper}.json')].add(name)
             url = (q.get('context') or {}).get('stem_image_url')
             m = PATH.match(url or '')
             if m:
@@ -163,7 +173,7 @@ def main():
                 stems[str(DATA / f'{slug}-assets/{paper}.json')].add(name)
     catalogue_dir = f'{args.slug}-assets' if args.slug else '*-assets'
     catalogues = sorted(str(p) for p in DATA.glob(f'{catalogue_dir}/*.json') if not args.paper or p.stem in args.paper)
-    jobs = [(c, stems.get(c, set())) for c in catalogues]
+    jobs = [(c, stems.get(c, set()) - frozen.get(c, set()), frozen.get(c, set())) for c in catalogues]
     removed = collections.defaultdict(list)  # url -> catalogue
     totals = collections.Counter()
     with Pool(int(os.environ.get('JOBS', os.cpu_count() or 2))) as pool:

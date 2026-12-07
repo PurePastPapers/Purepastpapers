@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { validateBundle } from '../js/data/schema.js';
 import { createSpecIndex } from '../js/engine/spec-index.js';
 import { createCurriculumMap } from '../js/engine/curriculum-map.js';
+import { checkDroppedQuestionIds } from './question-id-history.mjs';
 
 const DATA = new URL('../data/', import.meta.url);
 const load = async (path, fallback) => {
@@ -78,6 +79,17 @@ for (const subject of subjects) {
     if (level === 'error') errors += 1;
     else warnings += 1;
   }
+}
+
+// A question ID that shipped must keep a record (historical_only if retired) or a legacy_ids alias.
+const { base, dropped } = await checkDroppedQuestionIds();
+if (!base) {
+  console.log('\nNo base revision (fetch origin/main or set PPP_QUESTION_ID_BASE): dropped question ID check skipped.');
+} else if (dropped.length) {
+  console.log(`\nQuestion IDs at ${base.slice(0, 12)} with no record now (restore each as historical_only: true, include_in_custom_pool: false):`);
+  for (const id of dropped.slice(0, 50)) console.log(`  ERROR    ${id}`);
+  if (dropped.length > 50) console.log(`  ... and ${dropped.length - 50} more (node tools/question-id-history.mjs lists them all)`);
+  errors += dropped.length;
 }
 
 console.log(`\nChecked ${subjects.length} subjects, ${paperTotal} papers and ${questionTotal} questions: ${errors} error(s), ${warnings} warning(s).`);
