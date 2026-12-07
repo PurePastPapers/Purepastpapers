@@ -76,7 +76,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is meant by the term extrapolation?",
@@ -103,7 +103,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=5",
@@ -166,7 +166,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.62
       },
       "part_label": "01.1",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q01"
@@ -197,7 +199,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2",
+        "AQA_7132_BUS_K3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using Appendix B, calculate the combined market share of the top four tea brands in 2019.",
@@ -224,7 +227,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=5",
@@ -287,7 +290,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.2",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q01"
@@ -318,7 +323,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Using the data in Appendix D, explain one benefit of the use of market segmentation to a business selling tea.",
@@ -345,7 +350,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=6",
@@ -408,7 +413,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.3",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q01"
@@ -439,7 +446,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2",
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "A business sells two types of tea: black tea and health tea. Analyse how the data in Appendix C will affect how this business might change the price it charges ",
@@ -466,7 +474,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=7",
@@ -529,7 +537,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.4",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q01"
@@ -560,7 +570,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent does the information provided suggest that now is a good time to launch a new brand of tea?",
@@ -587,7 +597,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=8",
@@ -659,7 +669,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "01.5",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q01"
@@ -690,7 +702,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_B2"
       ],
       "crossover_spec_points": [],
       "preview_text": "What is meant by the term shareholder dividend?",
@@ -717,7 +729,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=10",
@@ -762,7 +774,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q02"
@@ -793,7 +807,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain why the Ocado share price rose following the announcement of the venture.",
@@ -820,7 +834,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=9",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=10",
@@ -865,7 +879,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q02"
@@ -896,7 +912,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_P3"
       ],
       "crossover_spec_points": [],
       "preview_text": "With reference to Maslow’s theory, analyse the possible impact of this venture on the motivation of senior managers of the two businesses.",
@@ -923,7 +939,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=11",
@@ -968,7 +984,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q02"
@@ -999,7 +1017,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_B2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Are ventures a good way for all businesses to grow? Justify your view.",
@@ -1026,7 +1044,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=12",
@@ -1080,7 +1098,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q02"
@@ -1111,7 +1131,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_O3"
       ],
       "crossover_spec_points": [],
       "preview_text": "With reference to Figure 1, calculate the lead time.",
@@ -1138,7 +1158,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=14",
@@ -1183,7 +1203,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.28
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"
@@ -1214,7 +1236,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_O3"
       ],
       "crossover_spec_points": [],
       "preview_text": "With reference to Figure 1, calculate the re-order quantity.",
@@ -1241,7 +1263,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=14",
@@ -1286,7 +1308,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.32
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"
@@ -1317,7 +1341,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_O3"
       ],
       "crossover_spec_points": [],
       "preview_text": "With reference to Figure 1, calculate how much inventory DT uses each day.",
@@ -1344,7 +1368,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=14",
@@ -1389,7 +1413,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"
@@ -1420,7 +1446,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain one impact of a fall in the value of the pound on DT’s sales.",
@@ -1447,7 +1473,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=16",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=15",
@@ -1492,7 +1518,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.15
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"
@@ -1523,7 +1551,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how contingency planning might have helped DT maintain its competitiveness.",
@@ -1550,7 +1578,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=16",
@@ -1595,7 +1623,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.5",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"
@@ -1626,7 +1656,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7132_COMPONENT_2"
+        "AQA_7132_BUS_B3",
+        "AQA_7132_BUS_O3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Reliability is the most important factor in a business’ choice of supplier. To what extent is this true for all businesses?",
@@ -1653,7 +1684,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/d599db8dff34ec156e887972fdd3274eea1b2698.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e9e563d7a7c4fe3ef557f36fb0d29235b44dcd3e.pdf#page=17",
@@ -1707,7 +1738,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.6",
       "parent_question_id": "AQA_7132_2022_JUNE_02_Q03"

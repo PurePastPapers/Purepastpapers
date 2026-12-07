@@ -4,28 +4,184 @@
   "source_url": "https://www.ocr.org.uk/qualifications/gcse/economics-j205-from-2017/assessment/",
   "sections": [
     {
-      "id": "OCR_J205_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "OCR_J205_MICRO",
+      "code": "MICRO",
+      "title": "Individuals, firms, markets and market failure",
       "topics": [
         {
-          "id": "OCR_J205_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "OCR_J205_MICRO_T1",
+          "code": "1",
+          "title": "Economic methodology and the economic problem",
           "points": [
             {
-              "id": "OCR_J205_COMPONENT_01",
-              "code": "01",
-              "title": "Introduction to economics"
+              "id": "OCR_J205_MICRO_M1",
+              "code": "M1",
+              "title": "Scarcity, choice, opportunity cost and PPFs"
+            }
+          ]
+        },
+        {
+          "id": "OCR_J205_MICRO_T2",
+          "code": "2",
+          "title": "Price determination in competitive markets",
+          "points": [
+            {
+              "id": "OCR_J205_MICRO_M2",
+              "code": "M2",
+              "title": "Demand, supply and market equilibrium"
             },
             {
-              "id": "OCR_J205_COMPONENT_02",
-              "code": "02",
-              "title": "National and international economics"
+              "id": "OCR_J205_MICRO_M3",
+              "code": "M3",
+              "title": "Elasticities"
+            }
+          ]
+        },
+        {
+          "id": "OCR_J205_MICRO_T3",
+          "code": "3",
+          "title": "Production, costs, revenue and market structures",
+          "points": [
+            {
+              "id": "OCR_J205_MICRO_M4",
+              "code": "M4",
+              "title": "Costs, revenue, profit and economies of scale"
+            },
+            {
+              "id": "OCR_J205_MICRO_M5",
+              "code": "M5",
+              "title": "Market structures: competition, monopoly, oligopoly"
+            },
+            {
+              "id": "OCR_J205_MICRO_M6",
+              "code": "M6",
+              "title": "Labour market and wages"
+            },
+            {
+              "id": "OCR_J205_MICRO_M7",
+              "code": "M7",
+              "title": "Income and wealth distribution, poverty"
+            }
+          ]
+        },
+        {
+          "id": "OCR_J205_MICRO_T4",
+          "code": "4",
+          "title": "Market failure and government intervention",
+          "points": [
+            {
+              "id": "OCR_J205_MICRO_M8",
+              "code": "M8",
+              "title": "Externalities, public goods and information failure"
+            },
+            {
+              "id": "OCR_J205_MICRO_M9",
+              "code": "M9",
+              "title": "Government intervention and government failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J205_MACRO",
+      "code": "MACRO",
+      "title": "The national and international economy",
+      "topics": [
+        {
+          "id": "OCR_J205_MACRO_T1",
+          "code": "6",
+          "title": "Macroeconomic performance",
+          "points": [
+            {
+              "id": "OCR_J205_MACRO_N1",
+              "code": "N1",
+              "title": "Economic growth and the economic cycle"
+            },
+            {
+              "id": "OCR_J205_MACRO_N2",
+              "code": "N2",
+              "title": "Unemployment"
+            },
+            {
+              "id": "OCR_J205_MACRO_N3",
+              "code": "N3",
+              "title": "Inflation and deflation"
+            },
+            {
+              "id": "OCR_J205_MACRO_N4",
+              "code": "N4",
+              "title": "Aggregate demand and aggregate supply"
+            }
+          ]
+        },
+        {
+          "id": "OCR_J205_MACRO_T2",
+          "code": "7",
+          "title": "Macroeconomic policy",
+          "points": [
+            {
+              "id": "OCR_J205_MACRO_N5",
+              "code": "N5",
+              "title": "Monetary policy, interest rates and the financial sector"
+            },
+            {
+              "id": "OCR_J205_MACRO_N6",
+              "code": "N6",
+              "title": "Fiscal policy and the public finances"
+            },
+            {
+              "id": "OCR_J205_MACRO_N7",
+              "code": "N7",
+              "title": "Supply-side policies"
+            }
+          ]
+        },
+        {
+          "id": "OCR_J205_MACRO_T3",
+          "code": "8",
+          "title": "The international economy",
+          "points": [
+            {
+              "id": "OCR_J205_MACRO_N8",
+              "code": "N8",
+              "title": "International trade, globalisation and protectionism"
+            },
+            {
+              "id": "OCR_J205_MACRO_N9",
+              "code": "N9",
+              "title": "Balance of payments and exchange rates"
+            },
+            {
+              "id": "OCR_J205_MACRO_N10",
+              "code": "N10",
+              "title": "Development economics"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "OCR GCSE Economics J205 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "OCR_J205_MICRO_M1",
+    "OCR_J205_MICRO_M2",
+    "OCR_J205_MICRO_M3",
+    "OCR_J205_MICRO_M4",
+    "OCR_J205_MICRO_M5",
+    "OCR_J205_MICRO_M6",
+    "OCR_J205_MICRO_M7",
+    "OCR_J205_MICRO_M8",
+    "OCR_J205_MICRO_M9",
+    "OCR_J205_MACRO_N1",
+    "OCR_J205_MACRO_N2",
+    "OCR_J205_MACRO_N3",
+    "OCR_J205_MACRO_N4",
+    "OCR_J205_MACRO_N5",
+    "OCR_J205_MACRO_N6",
+    "OCR_J205_MACRO_N7",
+    "OCR_J205_MACRO_N8",
+    "OCR_J205_MACRO_N9",
+    "OCR_J205_MACRO_N10"
   ]
 }
