@@ -45,8 +45,9 @@ SECTION = re.compile(r'^Section [A-D]\b')
 STOP = re.compile(r'^(END OF QUESTION PAPER|ADDITIONAL ANSWER SPACE|Copyright Information)', re.I)
 NOISE = re.compile(r'^(©\s?OCR.*|Turn over.*|\d{1,2}$|PLEASE DO NOT WRITE.*|DO NOT WRITE.*|\*\s*\S*\s*\*$|BLANK PAGE.*)', re.I)
 TOTAL = re.compile(r'total mark for this paper is (\d+)', re.I)
-MS_END = re.compile(r'^(Need to get in touch|Appendix|Assessment Objectives? grid|APPENDIX)', re.I)
+MS_END = re.compile(r'^(Track\s+Question\b|Need to get in touch|Appendix|Assessment Objectives? grid|APPENDIX)', re.I)
 QHEAD = re.compile(r'^\*?Question\s+\d')
+STRICT_NOISE = re.compile(r'^([A-Z]|You (may|can) use this page to make notes.*|This page will not be marked\.?|©.*OCR.*|Turn over)$')
 ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii']
 
 
@@ -118,8 +119,13 @@ class Labeller:
         return f'{self.q}' + (f'({self.p})' if self.p else '') + (f'({self.r})' if self.r else '')
 
 
-def extract_paper(pdf, last_page=None, trailing=False):
-    """Returns (units, total) where units are [{label, q, marks, regions, section}]."""
+def extract_paper(pdf, last_page=None, trailing=False, strict=False):
+    """Returns (units, total) where units are [{label, q, marks, regions, section}].
+
+    strict (config "strict_labels", Music): question numbers must sit in the usual margin (the most
+    common one, so numbered lyric lines further left are not labels); single watermark letters and
+    "make notes" pages are dropped; a tariff closing several roman items, as in a true/false list
+    "(i) ... (vi) [6]", labels the unit by its part, not its last item."""
     dims = [(p.width, p.height) for p in pdf.pages]
     # Specimen PDFs can open with a title page or contents: the cover is the page printing the total.
     first, total = 0, None
@@ -132,6 +138,10 @@ def extract_paper(pdf, last_page=None, trailing=False):
     pages = pdf.pages[first + 1:last_page] if last_page else pdf.pages[first + 1:]
     for pi, page in enumerate(pages, start=first + 1):
         rows = rows_of(page)
+        if strict and is_score_page(page, rows):
+            # A full-page score "printed opposite" its question: a shared figure, not part of a crop.
+            stream.append((pi, {'score': True}))
+            continue
         if any(STOP.match(r['text']) for r in rows):
             stream += [(pi, r) for r in rows[:next(i for i, r in enumerate(rows) if STOP.match(r['text']))]]
             stream.append((pi, {'gfx': graphics(page)}))
@@ -140,16 +150,26 @@ def extract_paper(pdf, last_page=None, trailing=False):
         stream.append((pi, {'gfx': graphics(page)}))
     starts = [r['x0'] for _, r in stream if 'text' in r and QLABEL.match(r['text'])]
     qmargin = min(starts) if starts else 50
+    if strict:
+        # Music questions open "1 This question is based on ...", "1 Track 1 is ..." or "3 Area of Study 1".
+        opens = [r['x0'] for _, r in stream if 'text' in r and re.match(r'^\d{1,2}\*?\s+(This question|Track|Area of Study)', r['text'])]
+        qmargin = min(opens) if opens else qmargin
     lab = Labeller()
     units, band, label, section, heading_next = [], None, None, None, False
-    extra = {}
+    romans = []
+    extra, intros = {}, {}
+    scores = {}
     for pi, row in stream:
+        if 'score' in row:
+            if lab.q:
+                scores.setdefault(lab.q, []).append(pi)
+            continue
         if 'gfx' in row:
             continue
         text = row['text']
-        if SECTION.match(text):
+        if SECTION.match(text) or (strict and re.match(r'^SECTION [A-D]\b', text)):
             rest = text.split(None, 2)[2:] if len(text.split()) > 2 else []
-            section = {'name': ' '.join(text.split()[:2]), 'topic': ' '.join(rest).strip(' :–-')}
+            section = {'name': ' '.join(text.split()[:2]).title(), 'topic': ' '.join(rest).strip(' :–-')}
             heading_next = not section['topic']
             continue
         if heading_next and section is not None:
@@ -158,8 +178,14 @@ def extract_paper(pdf, last_page=None, trailing=False):
                 heading_next = False
                 continue
             heading_next = False
+        if strict and (STRICT_NOISE.match(text) or (QLABEL.match(text) and row['x0'] < qmargin - 8)):
+            if STRICT_NOISE.match(text):
+                continue
+            row = dict(row, x0=qmargin + 100)  # a numbered lyric line, not a question label
         prev_q = lab.q
         got = lab.read(text, row['x0'], qmargin)
+        if got and strict:
+            romans.append(lab.r)
         if got:
             label = got
             if trailing and lab.q != prev_q and band:
@@ -172,17 +198,46 @@ def extract_paper(pdf, last_page=None, trailing=False):
         if band is None:
             band = []
         band.append((pi, row))
+        if lab.q and lab.p is None and not TARIFF.search(text) and not (units and units[-1]['q'] == lab.q):
+            # The question's own introduction, printed before its first part label.
+            intros.setdefault(lab.q, []).append((pi, row))
         m = TARIFF.search(text)
         if m and label and row['x1'] > dims[pi][0] * 0.7 and not re.search(r'Total', text, re.I):
+            if strict and len([r for r in romans if r]) > 1 and not (units and units[-1]['q'] == lab.q and units[-1]['label'].startswith(label.split('(')[0] + (f'({lab.p})' if lab.p else '') + '(')):
+                label = re.sub(r'\([ivx]+\)$', '', label)
+            romans = []
             units.append({'label': label, 'q': lab.q, 'marks': int(m.group(1)), 'rows': band,
                           'section': dict(section) if section else None,
                           'text': ' '.join(r['text'] for _, r in band)})
             band = None
     for u in units:
         u['rows'] = u['rows'] + extra.get(u['q'], [])
+    first_of = {}
+    for u in units:
+        first_of.setdefault(u['q'], u)
+    for q, rows in intros.items():
+        u = first_of.get(q)
+        if u and u['label'] != str(q) and rows:
+            bands = {}
+            for pi, row in rows:
+                b = bands.setdefault(pi, [row['top'], row['bottom']])
+                b[0], b[1] = min(b[0], row['top']), max(b[1], row['bottom'])
+            for later in units:
+                if later['q'] == q and later is not u:
+                    later['intro'] = [{'page': pi + 1, 'bbox': [round(15 / dims[pi][0], 5), round(max(35, t - 5) / dims[pi][1], 5),
+                                                                round((dims[pi][0] - 15) / dims[pi][0], 5), round(min(dims[pi][1] - 30, b + 5) / dims[pi][1], 5)]}
+                                      for pi, (t, b) in sorted(bands.items())]
     gfx_by_page = {pi: row['gfx'] for pi, row in stream if 'gfx' in row}
     prev_end = {}
     for u in units:
+        if u['q'] in scores:
+            u['figures'] = [{'page': pi + 1, 'bbox': [round(15 / dims[pi][0], 5), round(40 / dims[pi][1], 5), round((dims[pi][0] - 15) / dims[pi][0], 5),
+                                                       round((dims[pi][1] - 40) / dims[pi][1], 5)]} for pi in scores[u['q']]]
+    starts_by_unit = []
+    for k, u in enumerate(units):
+        nxt = units[k + 1]['rows'][0] if k + 1 < len(units) else None
+        starts_by_unit.append(nxt)
+    for k, u in enumerate(units):
         bands = {}
         for pi, row in u['rows']:
             b = bands.setdefault(pi, [row['top'], row['bottom']])
@@ -196,6 +251,12 @@ def extract_paper(pdf, last_page=None, trailing=False):
                     top = min(top, gt)
                 if top < gt < bottom and gb > bottom and gb - bottom < 400:
                     bottom = gb
+            nxt = starts_by_unit[k]
+            if strict and pi == max(bands) and nxt and nxt[0] == pi:
+                # Tick-box options (melodies, rhythms) printed under a prompt that carries its own tariff.
+                for gt, gb in gfx_by_page.get(pi, []):
+                    if gt >= bottom - 2 and gb < nxt[1]['top']:
+                        bottom = max(bottom, gb)
             w, h = dims[pi]
             regions.append({'page': pi + 1, 'bbox': [round(15 / w, 5), round(max(35, top - 5) / h, 5),
                                                      round((w - 15) / w, 5), round(min(h - 30, bottom + 5) / h, 5)]})
@@ -209,6 +270,15 @@ def extract_paper(pdf, last_page=None, trailing=False):
         if n:
             u['label'] += f'#{n}'
     return units, total
+
+
+def is_score_page(page, rows):
+    text = ' '.join(r['text'] for r in rows)
+    if TARIFF.search(text) or re.search(r'\[\d+\]', text) or re.search(r'BLANK PAGE|ANSWER SPACE|MANUSCRIPT|make notes', text, re.I):
+        return False
+    if any(QLABEL.match(r['text']) and re.search(r'This question|Track|Area of Study', r['text']) for r in rows):
+        return False
+    return bool(page.images) or len(page.curves) > 20
 
 
 def ms_pattern(label, full_only=False):
@@ -369,8 +439,26 @@ def spec_point(unit, cfg, points, component):
     return points.get(code) or points[f'{topic}.1']
 
 
+def question_texts(units):
+    out = {}
+    for u in units:
+        out[u['q']] = out.get(u['q'], '') + ' ' + u['text']
+    return out
+
+
 def difficulty(m):
     return 'easy' if m <= 2 else 'medium' if m <= 6 else 'hard'
+
+
+def needs_audio(unit, cfg, over):
+    """Listening papers (config "audio"): a unit needs the board's recording unless its section is
+    outside "audio_sections" or the overrides mark it answerable without it ("audio": false)."""
+    if not cfg.get('audio'):
+        return False
+    if 'audio' in over:
+        return over['audio']
+    sections = cfg.get('audio_sections')
+    return sections is None or ((unit['section'] or {}).get('name') in sections)
 
 
 def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
@@ -387,7 +475,7 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     try:
         with pdfplumber.open(qp) as pdf:
             units, total = extract_paper(pdf, (ms_page - 1) if ms_page and msname == qname else None,
-                                         trailing=cfg.get('extracts_follow', False))
+                                         trailing=cfg.get('extracts_follow', False), strict=cfg.get('strict_labels', False))
     except Exception as e:  # noqa: BLE001
         return None, f'question paper unreadable: {e}'
     total = total or paper.get('total_marks')
@@ -408,6 +496,17 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     per_min = paper['duration_minutes'] / paper['total_marks']
     questions, assets = [], {}
     counter = {}
+    qtext = question_texts(units)
+    if cfg.get('question_topics'):
+        # A heading such as "Area of Study 4: ..." covers the questions after it until the next one.
+        last = ''
+        for q in qtext:
+            hit = [m.group(0) for pat in cfg.get('keyword_topics', {}) for m in [re.search(pat, qtext[q].lower())] if m]
+            if hit:
+                last = hit[0]
+            else:
+                qtext[q] += ' ' + last
+    overrides = cfg.get('overrides', {}).get(pid, {})
     for u in units:
         qn = f"Q{u['q']:02d}"
         counter[qn] = counter.get(qn, 0) + 1
@@ -417,6 +516,18 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         if write:
             assets[f'{stem}.webp'] = render(qp, u['regions'])
             assets[f'{stem}_scheme.webp'] = render(ms, sregions)
+            if u.get('intro'):
+                assets[f'{qn}_intro.webp'] = render(qp, u['intro'])
+            if u.get('figures'):
+                assets[f'{qn}_score.webp'] = render(qp, u['figures'])
+        # Config "question_topics": every part of a question takes the topic its whole text names
+        # (Music: "This question is based on Area of Study 2").
+        tagged = dict(u, text=qtext[u['q']]) if cfg.get('question_topics') else u
+        u_text = u['text']
+        point = spec_point(tagged, cfg, points, paper.get('paper_code'))
+        over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
+        if over.get('point'):
+            point = points[over['point']]
         q = {
             'question_id': qid, 'parent_question_id': f'{pid}_{qn}', 'source_type': paper.get('paper_type', 'real_past_paper'),
             'is_sample': bool(paper.get('is_sample')), 'paper_id': pid, 'subject_id': subject['subject_id'],
@@ -426,7 +537,7 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             'year': paper.get('year'), 'series': paper.get('series'), 'component': paper.get('paper_code'),
             'question_number': str(u['q']), 'part_label': u['label'], 'marks': u['marks'],
             'estimated_minutes': max(1, round(u['marks'] * per_min)), 'difficulty': difficulty(u['marks']),
-            'primary_spec_points': [spec_point(u, cfg, points, paper.get('paper_code'))], 'crossover_spec_points': [],
+            'primary_spec_points': [point], 'crossover_spec_points': [],
             'include_in_custom_pool': True, 'extended_response': u['marks'] >= 6,
             'content': {'question_html': '', 'question_image_url': f'assets/{slug}/{pid}/{stem}.webp',
                         'mark_scheme_html': '', 'mark_scheme_image_url': f'assets/{slug}/{pid}/{stem}_scheme.webp'},
@@ -437,6 +548,21 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         }
         if u['section']:
             q['section'] = u['section']['name']
+        context = {}
+        if u.get('intro'):
+            context['stem_image_url'] = f'assets/{slug}/{pid}/{qn}_intro.webp'
+        if u.get('figures'):
+            context['figures'] = [{'label': 'Score printed with this question', 'image_url': f'assets/{slug}/{pid}/{qn}_score.webp', 'source': 'question_paper'}]
+        if paper.get('insert_pdf_url'):
+            context['official_resources'] = [{'kind': 'source_booklet', 'label': 'Official insert (PDF)', 'url': paper['insert_pdf_url']}]
+        if over.get('erratum'):
+            context.setdefault('official_resources', []).append({'kind': 'erratum', 'label': over['erratum'][0], 'url': over['erratum'][1]})
+        if needs_audio(u, cfg, over):
+            context['required_stimulus_unavailable'] = cfg['audio_note']
+        if context:
+            q['context'] = context
+        if not write:
+            q['_text'] = u_text  # review sheets only; never written to a pack
         questions.append(q)
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
