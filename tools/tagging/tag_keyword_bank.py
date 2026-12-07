@@ -32,12 +32,12 @@ for sec in cfg.SECTIONS:
 ids = [p[0] for p in points]
 assert len(set(ids)) == len(ids), 'duplicate point ids'
 
-OLD_RE = re.compile(getattr(cfg, 'OLD_RE', r'_COMPONENT_(\w+)$'))  # old paper/component point ids; group 1 = component
+OLD_RE = re.compile(getattr(cfg, 'OLD_RE', getattr(cfg, 'OLD_RX', r'_COMPONENT_(\w+)$')))  # OLD_RX: older name, no group; old paper/component point ids; group 1 = component
 
 def comp_of(q):
     for o in q.get('primary_spec_points') or []:
         m = OLD_RE.search(o)
-        if m:
+        if m and OLD_RE.groups:
             return m.group(1)
     return str(q.get('component') or '')
 
@@ -54,6 +54,10 @@ def restrict_of(q):
 
 def allowed(comp, q=None):
     out = [p for p in points if p[1].get('components') is None or comp in p[1]['components']]
+    if q is not None and hasattr(cfg, 'ALLOW'):  # optional q -> section codes the question may be tagged to
+        ok = cfg.ALLOW(q)
+        if ok:
+            out = [p for p in out if p[1]['code'] in ok]
     r = restrict_of(q) if q is not None else None
     if r:
         out = [p for p in out if any(p[0].endswith('_' + x) for x in r)]
@@ -78,7 +82,14 @@ def texts(q):
     return own, (clean(stem) if stem and stem != q.get('preview_text') else '')
 
 result = {}
+FIXED = getattr(cfg, 'FIXED', None)  # optional q -> point suffix(es), from paper structure (e.g. question number)
 for q in items:
+    if FIXED:
+        fx = FIXED(q)
+        if fx:
+            fx = [fx] if isinstance(fx, str) else list(fx)
+            result[q['question_id']] = ([f"{cfg.STEM}_{x}" for x in fx], 0.95, getattr(cfg, 'FIXED_BASIS', 'paper structure'))
+            continue
     own, stem = texts(q)
     sc = collections.Counter()
     for i, sec, rx in allowed(comp_of(q), q):
@@ -87,10 +98,11 @@ for q in items:
     if sc:
         best = sc.most_common(2)
         labs = [best[0][0]] + ([best[1][0]] if len(best) > 1 and best[1][1] >= best[0][1] and best[1][1] >= 2 else [])
+        if getattr(cfg, 'SINGLE', False): labs = labs[:1]  # each question is about exactly one point
         result[q['question_id']] = (labs, 0.7 if best[0][1] >= 2 else 0.5, 'keyword rules')
 
 # model fallback, trained on keyword-tagged questions
-train = [(texts(q)[0] + ' ' + texts(q)[1], result[q['question_id']][0][0]) for q in items if q['question_id'] in result]
+train = [(texts(q)[0] + ' ' + texts(q)[1], result[q['question_id']][0][0]) for q in items if q['question_id'] in result and result[q['question_id']][2] == 'keyword rules']
 n_keyword = len(train)
 rest = []
 for q in items:
@@ -117,6 +129,7 @@ print(cfg.SUBJECT, 'items', len(items), 'keyword', n_keyword, 'other', len(resul
 unused = [i for i in ids if i not in cov]
 print('points never used:', len(unused), unused[:15])
 if SHOW:
+    print('first-tag counts:', ', '.join(f"{k.split('_', 2)[-1]}={v}" for k, v in sorted(cov.items())))
     random.seed(3)
     for q in random.sample(items, min(SHOW, len(items))):
         r = result.get(q['question_id'])

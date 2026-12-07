@@ -588,6 +588,7 @@ const subjectLabels = {
 // Some subjects offer more than one atomic set. The catalogue id suffix names
 // the set so students can tell them apart.
 const setVariants = {
+  _Y1_APPLIED: ['Year 1 Statistics and Mechanics', 'Recall cards and worked explanations, grouped by chapter.'],
   _EVIDENCE: ['Exam evidence', 'Studies, findings and evidence for exam answers.'],
   _QUOTES: ['Key quotations', 'Short quotations and what they show.'],
   _CONTEXT: ['Context', 'Context and themes linked to the set texts.'],
