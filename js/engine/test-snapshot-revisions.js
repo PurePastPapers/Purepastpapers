@@ -2,6 +2,11 @@
 // Require the exact old and revised fingerprints so future unreviewed changes
 // cannot inherit these exceptions.
 export const testSnapshotRevisions = {
+  // Synergy 8465 June 2025: remove the next printed part from four prompt crops.
+  AQA_8465_2025_JUNE_4F_Q02_1: {"before":"307d4da568d0bfee6aafc6de65274426fc794c6adb6dc37942ed4960693295c5","after":"07b072914806684e34553ff1c20554e68f06cf9a038ef53e3c00679a711e61cc","compatibleCrops":["97586cf41b774803a2072350adb78a0851ee5abdcb548db831513136c1c35c0f","0ea75df3b52972016687671e7423dcd632617d3677f4bf6f4921fe750d899be1"]},
+  AQA_8465_2025_JUNE_4F_Q03_4: {"before":"b7f00b40b737396e838d298da748c3a651ff1e7b633378535d19bd536ac03a75","after":"ce8ddee6e68d99008873512302b32b4afe68dce58e0a7bb224f30808ca86b894","compatibleCrops":["cf57387576ca86da5274b3bed0b9a31852d27bde6615f3730aca268531a256a5","8a49a1acd39f829fe461899c95a35158ebe50ae1cb053009c439e95fe868246e"]},
+  AQA_8465_2025_JUNE_4F_Q07_4: {"before":"e00478b0ca11072bd19e0a5d4ff6a633aed0afbbcb83bff2614f9ed3c4a9947f","after":"cce0804b5d58aee5149440d274b640918a1bf5942d077f5bd9809555efeaf389","compatibleCrops":["5c1635377d7f7312158ea6f47dbee65dd45cb3e312860ea87398c06f75ad8bbf","06458710f3bb4acd4c5494503b02cbf72760d8ed8e413cf86044abfc1d56c6b4"]},
+  AQA_8465_2025_JUNE_4H_Q04_2: {"before":"4cdbb3fda63f3baa947dce7902bda31460fe59d9107e1be26b656e876f10dfd2","after":"999415b6b6006c8d8b11332121fadbd3febe08c32c0cf8ae2ed37247457f6f99","compatibleCrops":["d7fb6239079c6f10b49fccfb8056d4417590d5c54f8444062e792a72ebfa9401","527f76f936ae7a3a00ca4968fbe68e4cbffc26eed72893591d9eb41224fb8933"]},
   EDX_9MA0_2020_OCTOBER_01_Q11_U02: {
     before: 'a16dbf51f40cd156a755d4d72a8aa8de9c6abc101c20d0313f90261394d8bad8',
     after: '536a114372c493f4db55c4cd53b30424c61d3c7a074f137b30558a57329965ca',

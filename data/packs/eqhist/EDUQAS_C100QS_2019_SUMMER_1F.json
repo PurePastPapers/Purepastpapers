@@ -59,7 +59,8 @@
       "estimated_minutes": 6,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1F"
+        "EDUQAS_C100QS_1F_K3",
+        "EDUQAS_C100QS_1F_K5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the source below and then answer the question which follows. Source A [A depiction of Aztec disease victims, from the Florentine Codex, produced in the 16",
@@ -102,7 +103,10 @@
           }
         ],
         "difficulty_basis": "5 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -129,7 +133,7 @@
       "estimated_minutes": 9,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1F"
+        "EDUQAS_C100QS_1F_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the source below and then answer the question which follows. Source B In the island called Hispaniola, there are great farms and fields, fertile for culti",
@@ -172,7 +176,10 @@
           }
         ],
         "difficulty_basis": "8 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -199,7 +206,8 @@
       "estimated_minutes": 11,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1F"
+        "EDUQAS_C100QS_1F_K2",
+        "EDUQAS_C100QS_1F_K4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the interpretations below and then answer the question which follows. Interpretation 1 Magellan’s voyage was the most important feat of sailing that has e",
@@ -251,7 +259,10 @@
           }
         ],
         "difficulty_basis": "10 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -278,7 +289,7 @@
       "estimated_minutes": 12,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1F"
+        "EDUQAS_C100QS_1F_K3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the sources below and then answer the question which follows. Source C Prince Henry desired to know what lands were beyond the Canary Isles, for up to tha",
@@ -330,7 +341,10 @@
           }
         ],
         "difficulty_basis": "11 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.05
       }
     },
     {
@@ -357,7 +371,7 @@
       "estimated_minutes": 22,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1F"
+        "EDUQAS_C100QS_1F_K3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Read the interpretation provided below and answer the question which follows. ‘The brilliance of Cortes as a commander-in-chief and the superior Spanish weapons",
@@ -409,7 +423,10 @@
           }
         ],
         "difficulty_basis": "19 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ],

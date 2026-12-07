@@ -14,12 +14,13 @@ from textclf import DATA, questions
 OUT = Path(__file__).parent / 'ocr_cache'
 OUT.mkdir(exist_ok=True)
 ocr = RapidOCR()
-for sid in sys.argv[1:]:
+ALL = '--all' in sys.argv  # also OCR questions that already have preview_text
+for sid in [a for a in sys.argv[1:] if not a.startswith('--')]:
     path = OUT / f'{sid}.json'
     cache = json.loads(path.read_text()) if path.exists() else {}
     cats = {}
     for i, q in enumerate(questions(sid)):
-        if len(cache.get(q['question_id'], '')) >= 15 or len(q.get('preview_text') or '') >= 30:
+        if len(cache.get(q['question_id'], '')) >= 15 or (len(q.get('preview_text') or '') >= 30 and not ALL):
             continue
         url = (q.get('content') or {}).get('question_image_url') or ''
         parts = url.split('/')  # assets/<slug>/<paper>/<file>
