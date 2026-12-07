@@ -900,15 +900,6 @@
               0.9535942,
               0.5429013
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.0487932,
-              0.61026,
-              0.9535942,
-              0.6730834
-            ]
           }
         ],
         "original_parts": [
@@ -917,7 +908,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -995,7 +987,7 @@
               0.023755,
               0.539206,
               0.976245,
-              0.924099
+              0.6778925
             ]
           }
         ],
@@ -1005,7 +997,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -1708,9 +1701,9 @@
             "page": 5,
             "bbox": [
               0.0403174,
-              0.7495022,
+              0.7474268,
               0.9596826,
-              0.9239335
+              0.9342835
             ]
           }
         ],
@@ -1811,15 +1804,6 @@
               0.9704486,
               0.8561782
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.0487932,
-              0.8538265,
-              0.9704486,
-              0.8914533
-            ]
           }
         ],
         "original_parts": [
@@ -1828,7 +1812,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -2291,8 +2276,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "mark scheme: \"ECF from c(ii)\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H433_2025_JUNE_02_Q03_c_ii"
+      ]
     },
     {
       "question_id": "OCR_H433_2025_JUNE_02_Q03_c_iv",
@@ -2575,8 +2564,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "mark scheme: \"ecf from (d)(i)\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H433_2025_JUNE_02_Q03_d_i"
+      ]
     },
     {
       "question_id": "OCR_H433_2025_JUNE_02_Q03_d_iii",
@@ -2756,15 +2749,6 @@
               0.9620392,
               0.7041591
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.0487932,
-              0.7018074,
-              0.9620392,
-              0.7453134
-            ]
           }
         ],
         "original_parts": [
@@ -2773,7 +2757,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -4421,15 +4406,6 @@
               0.9788579,
               0.3236915
             ]
-          },
-          {
-            "page": 22,
-            "bbox": [
-              0.0487932,
-              0.3213398,
-              0.9788579,
-              0.3656857
-            ]
           }
         ],
         "original_parts": [
@@ -4438,7 +4414,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     }
   ]

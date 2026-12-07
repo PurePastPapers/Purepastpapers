@@ -1028,11 +1028,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(d)",
       "scheme_part": "(d)",
-      "parent_question_id": "AQA_7367_2023_JUNE_3M_Q06"
+      "parent_question_id": "AQA_7367_2023_JUNE_3M_Q06",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_3M_Q06_U03"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_3M_Q07_U01",

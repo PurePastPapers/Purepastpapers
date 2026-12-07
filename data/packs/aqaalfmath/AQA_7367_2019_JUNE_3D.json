@@ -1381,11 +1381,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.05
+        "tag_confidence": 0.05,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q06"
+      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q06",
+      "depends_on_question_ids": [
+        "AQA_7367_2019_JUNE_3D_Q06_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2019_JUNE_3D_Q07_U01",
@@ -1589,11 +1593,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "dependency_detected": "question wording"
       },
       "part_label": "(a)(ii)",
       "scheme_part": "(a)(ii)",
-      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q07"
+      "parent_question_id": "AQA_7367_2019_JUNE_3D_Q07",
+      "depends_on_question_ids": [
+        "AQA_7367_2019_JUNE_3D_Q07_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2019_JUNE_3D_Q07_U03",
@@ -1974,7 +1982,13 @@
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/9b3e9864aa1f3b40fbd3acffda3ddc5788984c83.pdf",
         "official_scheme_required": true,
         "stem_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_U01_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_full.webp",
+        "intros": [
+          {
+            "label": "Question 8, Figure 3",
+            "image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/NAMED_08_U01_0.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2032,7 +2046,10 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "named_context": [
+          "Figure 3"
+        ]
       },
       "part_label": "(a)(i)",
       "scheme_part": "(a)(i)",
@@ -2078,7 +2095,13 @@
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/9b3e9864aa1f3b40fbd3acffda3ddc5788984c83.pdf",
         "official_scheme_required": true,
         "stem_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/Q08_full.webp",
+        "intros": [
+          {
+            "label": "Question 8, Figure 3",
+            "image_url": "assets/aqaalfmath/AQA_7367_2019_JUNE_3D/NAMED_08_U02_0.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2136,7 +2159,10 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "named_context": [
+          "Figure 3"
+        ]
       },
       "part_label": "(a)(ii)",
       "scheme_part": "(a)(ii)",

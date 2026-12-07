@@ -533,7 +533,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/fc9e76cff45c569abfd35e167f4b8f48c96065be.pdf#page=5",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f9330d81dfa88ff77d095b47585e7411906e78e9.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/CTX_dbfcaa6ed28d.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/CTX_dbfcaa6ed28d.webp",
+        "intros": [
+          {
+            "label": "Question 2, printed before 02.4",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/GAP_02_4.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -591,7 +597,19 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.903145,
+              0.115639
+            ],
+            "before_part": "02.4"
+          }
+        ]
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7447_2024_JUNE_01_Q02"
@@ -1655,7 +1673,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/fc9e76cff45c569abfd35e167f4b8f48c96065be.pdf#page=13",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f9330d81dfa88ff77d095b47585e7411906e78e9.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/CTX_2f867a9199bd.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/CTX_2f867a9199bd.webp",
+        "intros": [
+          {
+            "label": "Question 4, Table 3",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2024_JUNE_01/NAMED_04_6_0.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -1722,7 +1746,10 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "named_context": [
+          "Table 3"
+        ]
       },
       "part_label": "04.6",
       "parent_question_id": "AQA_7447_2024_JUNE_01_Q04"

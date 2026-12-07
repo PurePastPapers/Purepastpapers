@@ -217,6 +217,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/726872-question-paper-fundamentals-of-biology-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 2",
+            "image_url": "assets/ocrbiob/OCR_H422_2024_JUNE_01/GAP_Q02.webp"
+          }
         ]
       },
       "provenance": {
@@ -251,7 +257,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0403174,
+              0.073593,
+              0.9596826,
+              0.4948947
+            ],
+            "before_part": "2"
+          }
+        ]
       }
     },
     {
@@ -312,9 +330,9 @@
             "page": 3,
             "bbox": [
               0.0403174,
-              0.7273052,
+              0.7252573,
               0.9596826,
-              0.9246987
+              0.9342835
             ]
           }
         ],
@@ -2330,11 +2348,10 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "OCR_H422_T1_1"
+        "OCR_H422_T3_2_2"
       ],
       "crossover_spec_points": [
-        "OCR_H422_T3_2_1",
-        "OCR_H422_T3_2_2"
+        "OCR_H422_T3_2_1"
       ],
       "preview_text": "Question 28",
       "include_in_custom_pool": true,
@@ -2388,7 +2405,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text (model review, not teacher review)"
       }
     },
     {
@@ -3551,7 +3570,7 @@
               0.023755,
               0.104146,
               0.976245,
-              0.950501
+              0.9388108
             ]
           },
           {
@@ -3560,16 +3579,7 @@
               0.023755,
               0.104146,
               0.976245,
-              0.950501
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.023755,
-              0.104146,
-              0.976245,
-              0.14278
+              0.6174222
             ]
           }
         ],
@@ -3579,7 +3589,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -4168,6 +4179,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/726872-question-paper-fundamentals-of-biology-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Part 34(a)",
+            "image_url": "assets/ocrbiob/OCR_H422_2024_JUNE_01/CTX_Q34_a.webp"
+          }
         ]
       },
       "provenance": {
@@ -4202,7 +4219,13 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "named_context": [
+          "Fig. 34.1"
+        ],
+        "named_context_images": [
+          "assets/ocrbiob/OCR_H422_2024_JUNE_01/CTX_Q34_a.webp"
+        ]
       }
     },
     {
@@ -4446,7 +4469,7 @@
               0.023755,
               0.104146,
               0.976245,
-              0.926292
+              0.8783404
             ]
           },
           {
@@ -4455,16 +4478,7 @@
               0.023755,
               0.104146,
               0.976245,
-              0.926292
-            ]
-          },
-          {
-            "page": 21,
-            "bbox": [
-              0.023755,
-              0.104146,
-              0.976245,
-              0.14278
+              0.2400426
             ]
           }
         ],
@@ -4474,7 +4488,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "legacy_ocr_table",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -4501,7 +4516,7 @@
       "estimated_minutes": 4,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H422_T2_1_4"
+        "OCR_H422_T5_1_3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Question 35(b)",
@@ -4562,7 +4577,9 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text (model review, not teacher review)"
       }
     },
     {

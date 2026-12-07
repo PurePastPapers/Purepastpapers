@@ -1088,8 +1088,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "mark scheme: \"e.c.f. throughout from 3(b)(ii)\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H422_2017_JUNE_03_Q03_b_ii"
+      ]
     },
     {
       "question_id": "OCR_H422_2017_JUNE_03_Q03_b_iv",
@@ -2164,8 +2168,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "question wording: \"this statistical test\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H422_2017_JUNE_03_Q05_b_ii"
+      ]
     },
     {
       "question_id": "OCR_H422_2017_JUNE_03_Q05_c",
@@ -2397,6 +2405,10 @@
       "context": {
         "intros": [
           {
+            "label": "Question 5, Table 5.2 (printed in part (d))",
+            "image_url": "assets/ocrbiob/OCR_H422_2017_JUNE_03/NAMED_Q05_d_T5_2.webp"
+          },
+          {
             "label": "Question 5",
             "image_url": "assets/ocrbiob/OCR_H422_2017_JUNE_03/CTX_Q05.webp"
           }
@@ -2446,7 +2458,13 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "named_context": [
+          "reviewed: Question 5, Table 5.2 (printed in part (d))"
+        ],
+        "named_context_images": [
+          "assets/ocrbiob/OCR_H422_2017_JUNE_03/NAMED_Q05_d_T5_2.webp"
+        ]
       }
     }
   ]
