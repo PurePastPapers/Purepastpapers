@@ -321,3 +321,20 @@ Eduqas English Language C700QS (`tools/boards/eduqas/bank.py EDUQAS_GCSE_ENGLANG
 all 30 papers. Every unit links the paper's Resource Material insert and the question paper (Component 2 prints the
 second reading extract in the paper itself). Component 2 short-answer questions use the whole question's scheme
 (answers are printed after all its parts) and both Section B writing tasks share the Section B band scheme.
+
+## OCR GCSE sciences (`tools/boards/ocr/gcse_science.py`)
+
+Gateway J247–J250 and Twenty First Century J257–J260. `catalogue` reads each public OCR assessment page
+(June 2018 onwards plus November series) and the specification PDF: papers, tiers, and a spec outline of
+chapters/topics with their numbered sub-topics. `bank` chops every catalogue paper with
+`tools/boards/ocr/written_bank.py` (tariff-bounded source crops, mark-scheme row crops, totals reconciled
+to the cover); each unit's spec point is the sub-topic whose specification wording best matches the unit's
+text, among the topics its component examines. Two science-specific adjustments live in gcse_science.py:
+a wider scheme label column (indented "(ii)" rows) and answer lines such as "Total magnification = ... [2]"
+are not taken for a "Total" row. Per-paper results: `ocr-gcse-science-banks.json`. Papers left link-only
+are November 2020 (image-only scans) and a handful whose printed tariffs or scheme labels don't reconcile.
+
+```
+python3 -m tools.boards.ocr.gcse_science catalogue --sources /tmp/ocr/src
+python3 -m tools.boards.ocr.gcse_science bank J247 --sources /tmp/ocr/src --write --report docs/audits/gcse-board-expansion/ocr-gcse-science-banks.json
+```
