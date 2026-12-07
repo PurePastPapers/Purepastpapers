@@ -65,7 +65,8 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_R",
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "Hall’s theory of encoding and decoding argues that audiences do not simply accept the message encoded in a media product, but are involved in a negotiation with",
@@ -91,7 +92,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ec2eb27f94b23d2d8674704471146a01a63be7c7.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4097ae9cbafe557ea5adb467201a2208aa226985.pdf#page=6",
@@ -180,7 +181,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -209,7 +212,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "The target audiences for video games change because of the social and cultural contexts in which they are produced. To what extent does an analysis of the Close",
@@ -235,7 +238,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ec2eb27f94b23d2d8674704471146a01a63be7c7.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4097ae9cbafe557ea5adb467201a2208aa226985.pdf#page=12",
@@ -306,7 +309,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -335,7 +340,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7572_COMPONENT_2"
+        "AQA_7572_TF_A"
       ],
       "crossover_spec_points": [],
       "preview_text": "In a digital world, print magazines have little appeal. To what extent do you agree with this statement? You should refer to the magazine Close Study Products O",
@@ -361,7 +366,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ec2eb27f94b23d2d8674704471146a01a63be7c7.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/4097ae9cbafe557ea5adb467201a2208aa226985.pdf#page=16",
@@ -423,7 +428,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.49
       }
     }
   ]

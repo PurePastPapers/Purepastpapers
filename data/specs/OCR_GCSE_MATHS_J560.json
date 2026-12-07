@@ -4,48 +4,1209 @@
   "source_url": "https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/assessment/",
   "sections": [
     {
-      "id": "OCR_J560_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "OCR_J560_NUM",
+      "code": "1",
+      "title": "Number",
       "topics": [
         {
-          "id": "OCR_J560_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "OCR_J560_NUM_G1",
+          "code": "N1–N9",
+          "title": "Structure and calculation",
+          "kind": "group",
           "points": [
             {
-              "id": "OCR_J560_COMPONENT_01",
-              "code": "01",
-              "title": "Paper 1 (Foundation)"
+              "id": "OCR_J560_N1",
+              "code": "N1",
+              "title": "Ordering numbers; inequality symbols",
+              "description": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             },
             {
-              "id": "OCR_J560_COMPONENT_02",
-              "code": "02",
-              "title": "Paper 2 (Foundation)"
+              "id": "OCR_J560_N2",
+              "code": "N2",
+              "title": "Four operations and place value",
+              "description": "apply the four operations, including formal written methods, to integers, decimals and simple fractions (proper and improper), and mixed numbers – all both positive and negative; understand and use place value (e.g. when working with very large or very small numbers, and when calculating with decimals)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             },
             {
-              "id": "OCR_J560_COMPONENT_03",
-              "code": "03",
-              "title": "Paper 3 (Foundation)"
+              "id": "OCR_J560_N3",
+              "code": "N3",
+              "title": "Inverse operations and order of operations",
+              "description": "recognise and use relationships between operations, including inverse operations (e.g. cancellation to simplify calculations and expressions); use conventional notation for priority of operations, including brackets, powers, roots and reciprocals",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             },
             {
-              "id": "OCR_J560_COMPONENT_04",
-              "code": "04",
-              "title": "Paper 4 (Higher)"
+              "id": "OCR_J560_N4",
+              "code": "N4",
+              "title": "Primes, factors, multiples, HCF and LCM",
+              "description": "use the concepts and vocabulary of prime numbers, factors (divisors), multiples, common factors, common multiples, highest common factor, lowest common multiple, prime factorisation, including using product notation and the unique factorisation theorem",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             },
             {
-              "id": "OCR_J560_COMPONENT_05",
-              "code": "05",
-              "title": "Paper 5 (Higher)"
+              "id": "OCR_J560_N5",
+              "code": "N5",
+              "title": "Systematic listing",
+              "description": "apply systematic listing strategies, including use of the product rule for counting (i.e. if there are m ways of doing one task and for each of these, there are n ways of doing another task, then the total number of ways the two tasks can be done is m × n ways)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             },
             {
-              "id": "OCR_J560_COMPONENT_06",
-              "code": "06",
-              "title": "Paper 6 (Higher)"
+              "id": "OCR_J560_N6",
+              "code": "N6",
+              "title": "Powers and roots",
+              "description": "use positive integer powers and associated real roots (square, cube and higher), recognise powers of 2, 3, 4, 5; estimate powers and roots of any given positive number",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N7",
+              "code": "N7",
+              "title": "Calculating with roots and indices",
+              "description": "calculate with roots, and with integer and fractional indices",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N8",
+              "code": "N8",
+              "title": "Exact calculation with fractions, π and surds",
+              "description": "calculate exactly with fractions, surds and multiples of π; simplify surd expressions involving squares (e.g. √12 = √(4 × 3) = √4 × √3 = 2√3) and rationalise denominators n",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N9",
+              "code": "N9",
+              "title": "Standard form",
+              "description": "calculate with and interpret standard form A × 10 , where 1 ≤ A < 10 and n is an integer",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_NUM_G2",
+          "code": "N10–N12",
+          "title": "Fractions, decimals and percentages",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_N10",
+              "code": "N10",
+              "title": "Fractions and decimals, including recurring decimals",
+              "description": "work interchangeably with terminating decimals and their corresponding fractions (such as 3.5 and 7 or 0.375 or 3 ); change recurring decimals 2 8 into their corresponding fractions and vice versa",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N11",
+              "code": "N11",
+              "title": "Fractions in ratio problems",
+              "description": "identify and work with fractions in ratio problems",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N12",
+              "code": "N12",
+              "title": "Fractions and percentages as operators",
+              "description": "interpret fractions and percentages as operators",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_NUM_G3",
+          "code": "N13–N16",
+          "title": "Measures and accuracy",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_N13",
+              "code": "N13",
+              "title": "Standard units and compound measures",
+              "description": "use standard units of mass, length, time, money and other measures (including standard compound measures) using decimal quantities where appropriate",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N14",
+              "code": "N14",
+              "title": "Estimation and checking",
+              "description": "estimate answers; check calculations using approximation and estimation, including answers obtained using technology",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N15",
+              "code": "N15",
+              "title": "Rounding and error intervals",
+              "description": "round numbers and measures to an appropriate degree of accuracy (e.g. to a specified number of decimal places or significant figures); use inequality notation to specify simple error intervals due to truncation or rounding",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_N16",
+              "code": "N16",
+              "title": "Limits of accuracy and bounds",
+              "description": "apply and interpret limits of accuracy, including upper and lower bounds",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J560_ALG",
+      "code": "2",
+      "title": "Algebra",
+      "topics": [
+        {
+          "id": "OCR_J560_ALG_G1",
+          "code": "A1–A7",
+          "title": "Notation, vocabulary and manipulation",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_A1",
+              "code": "A1",
+              "title": "Algebraic notation",
+              "description": "use and interpret algebraic manipulation, including: • ab in place of a × b • 3y in place of y + y + y and 3 × y • a2 in place of a × a, a3 in place of a × a × a, a2b in place of a × a × b a • in place of a ÷ b b ● coefficients written as fractions rather than as decimals ● brackets",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A2",
+              "code": "A2",
+              "title": "Substitution into formulae",
+              "description": "substitute numerical values into formulae and expressions, including scientific formulae",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A3",
+              "code": "A3",
+              "title": "Expressions, equations, formulae and identities",
+              "description": "understand and use the concepts and vocabulary of expressions, equations, formulae, identities, inequalities, terms and factors",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A4",
+              "code": "A4",
+              "title": "Simplifying, expanding and factorising",
+              "description": "simplify and manipulate algebraic expressions (including those involving surds and algebraic fractions) by: ● collecting like terms ● multiplying a single term over a bracket ● taking out common factors ● expanding products of two or more binomials ● factorising quadratic expressions of the form x2 + bx + c, including the difference of two squares; factorising quadratic expressions of the form ax2 + bx + c ● simplifying expressions involving sums, products and powers, including the laws of indices",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A5",
+              "code": "A5",
+              "title": "Using and rearranging formulae",
+              "description": "understand and use standard mathematical formulae; rearrange formulae to change the subject",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A6",
+              "code": "A6",
+              "title": "Identities and algebraic proof",
+              "description": "know the difference between an equation and an identity; argue mathematically to show algebraic expressions are equivalent, and use algebra to support and construct arguments and proofs",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A7",
+              "code": "A7",
+              "title": "Functions, inverse and composite functions",
+              "description": "where appropriate, interpret simple expressions as functions with inputs and outputs; interpret the reverse process as the ‘inverse function’; interpret the succession of two functions as a ‘composite function’ (the use of formal function notation is expected)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_ALG_G2",
+          "code": "A8–A16",
+          "title": "Graphs",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_A8",
+              "code": "A8",
+              "title": "Coordinates in four quadrants",
+              "description": "work with coordinates in all four quadrants",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A9",
+              "code": "A9",
+              "title": "Straight-line graphs and y = mx + c",
+              "description": "plot graphs of equations that correspond to straight-line graphs in the coordinate plane; use the form y = mx + c to identify parallel and perpendicular lines; find the equation of the line through two given points or through one point with a given gradient",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A10",
+              "code": "A10",
+              "title": "Gradients and intercepts",
+              "description": "identify and interpret gradients and intercepts of linear functions graphically and algebraically",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A11",
+              "code": "A11",
+              "title": "Roots and turning points of quadratics",
+              "description": "identify and interpret roots, intercepts, turning points of quadratic functions graphically; deduce roots algebraically and turning points by completing the square",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A12",
+              "code": "A12",
+              "title": "Graphs of standard functions",
+              "description": "recognise, sketch and interpret graphs of linear functions, quadratic functions, simple cubic functions, the reciprocal function y= with x ≠ 0, x exponential functions y = kx for positive values of k, and the trigonometric functions (with arguments in degrees) y = sin x, y = cos x and y = tan x for angles of any size",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A13",
+              "code": "A13",
+              "title": "Translations and reflections of graphs",
+              "description": "sketch translations and reflections of a given function",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A14",
+              "code": "A14",
+              "title": "Real-life graphs",
+              "description": "plot and interpret graphs (including reciprocal graphs and exponential graphs) and graphs of non-standard functions in real contexts to find approximate solutions to problems such as simple kinematic problems involving distance, speed and acceleration",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A15",
+              "code": "A15",
+              "title": "Gradients and areas under graphs",
+              "description": "calculate or estimate gradients of graphs and areas under graphs (including quadratic and other non-linear graphs), and interpret results in cases such as distance-time graphs, velocity-time graphs and graphs in financial contexts (this does not include calculus)",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A16",
+              "code": "A16",
+              "title": "Equation of a circle and tangents",
+              "description": "recognise and use the equation of a circle with centre at the origin; find the equation of a tangent to a circle at a given point",
+              "tiers": [
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_ALG_G3",
+          "code": "A17–A22",
+          "title": "Solving equations and inequalities",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_A17",
+              "code": "A17",
+              "title": "Linear equations",
+              "description": "solve linear equations in one unknown algebraically (including those with the unknown on both sides of the equation); find approximate solutions using a graph",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A18",
+              "code": "A18",
+              "title": "Quadratic equations",
+              "description": "solve quadratic equations (including those that require rearrangement) algebraically by factorising, by completing the square and by using the quadratic formula; find approximate solutions using a graph",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A19",
+              "code": "A19",
+              "title": "Simultaneous equations",
+              "description": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically; find approximate solutions using a graph",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A20",
+              "code": "A20",
+              "title": "Iteration",
+              "description": "find approximate solutions to equations numerically using iteration",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A21",
+              "code": "A21",
+              "title": "Forming and solving equations",
+              "description": "translate simple situations or procedures into algebraic expressions or formulae; derive an equation (or two simultaneous equations), solve the equation(s) and interpret the solution",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A22",
+              "code": "A22",
+              "title": "Linear and quadratic inequalities",
+              "description": "solve linear inequalities in one or two variable(s), and quadratic inequalities in one variable; represent the solution set on a number line, using set notation and on a graph",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_ALG_G4",
+          "code": "A23–A25",
+          "title": "Sequences",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_A23",
+              "code": "A23",
+              "title": "Generating sequences",
+              "description": "generate terms of a sequence from either a term-to-term or a position-to- term rule",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A24",
+              "code": "A24",
+              "title": "Recognising and using sequences",
+              "description": "recognise and use sequences of triangular, square and cube numbers, simple arithmetic progressions, Fibonacci type sequences, quadratic sequences, and simple geometric progressions (rn where n is an integer, and r is a rational number > 0 or a surd) and other sequences",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_A25",
+              "code": "A25",
+              "title": "nth term of sequences",
+              "description": "deduce expressions to calculate the nth term of linear and quadratic sequences",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J560_RATIO",
+      "code": "3",
+      "title": "Ratio, proportion and rates of change",
+      "topics": [
+        {
+          "id": "OCR_J560_RATIO_G1",
+          "code": "R1–R16",
+          "title": "Ratio, proportion and rates of change",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_R1",
+              "code": "R1",
+              "title": "Converting units and measures",
+              "description": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R2",
+              "code": "R2",
+              "title": "Scale factors, diagrams and maps",
+              "description": "use scale factors, scale diagrams and maps",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R3",
+              "code": "R3",
+              "title": "One quantity as a fraction of another",
+              "description": "express one quantity as a fraction of another, where the fraction is less than 1 or greater than 1",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R4",
+              "code": "R4",
+              "title": "Ratio notation and simplifying",
+              "description": "use ratio notation, including reduction to simplest form",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R5",
+              "code": "R5",
+              "title": "Sharing in a ratio",
+              "description": "divide a given quantity into two parts in a given part:part or part:whole ratio; express the division of a quantity into two parts as a ratio; apply ratio to real contexts and problems (such as those involving conversion, comparison, scaling, mixing, concentrations)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R6",
+              "code": "R6",
+              "title": "Ratio as a fraction or linear function",
+              "description": "express a multiplicative relationship between two quantities as a ratio or a fraction",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R7",
+              "code": "R7",
+              "title": "Proportion as equality of ratios",
+              "description": "understand and use proportion as equality of ratios",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R8",
+              "code": "R8",
+              "title": "Relating ratios to fractions",
+              "description": "relate ratios to fractions and to linear functions",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R9",
+              "code": "R9",
+              "title": "Percentages and percentage change",
+              "description": "define percentage as ‘number of parts per hundred’; interpret percentages and percentage changes as a fraction or a decimal, and interpret these multiplicatively; express one quantity as a percentage of another; compare two quantities using percentages; work with percentages greater than 100%; solve problems involving percentage change, including percentage increase/decrease and original value problems, and simple interest including in financial mathematics",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R10",
+              "code": "R10",
+              "title": "Direct and inverse proportion",
+              "description": "solve problems involving direct and inverse proportion, including graphical and algebraic representations",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R11",
+              "code": "R11",
+              "title": "Compound units: speed, rates, density and pressure",
+              "description": "use compound units such as speed, rates of pay, unit pricing, density and pressure",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R12",
+              "code": "R12",
+              "title": "Comparing lengths, areas and volumes using ratio",
+              "description": "compare lengths, areas and volumes using ratio notation; make links to similarity (including trigonometric ratios) and scale factors",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R13",
+              "code": "R13",
+              "title": "Proportion and inverse proportion graphically",
+              "description": "understand that X is inversely proportional to Y is equivalent to X is proportional to ; construct and interpret equations that describe direct Y and inverse proportion",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R14",
+              "code": "R14",
+              "title": "Gradient of a graph as a rate of change",
+              "description": "interpret the gradient of a straight line graph as a rate of change; recognise and interpret graphs that illustrate direct and inverse proportion",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R15",
+              "code": "R15",
+              "title": "Instantaneous and average rates of change",
+              "description": "interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of average and instantaneous rate of change (gradients of chords and tangents) in numerical, algebraic and graphical contexts (this does not include calculus)",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_R16",
+              "code": "R16",
+              "title": "Growth, decay and compound interest",
+              "description": "set up, solve and interpret the answers in growth and decay problems, including compound interest and work with general iterative processes",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J560_GEOM",
+      "code": "4",
+      "title": "Geometry and measures",
+      "topics": [
+        {
+          "id": "OCR_J560_GEOM_G1",
+          "code": "G1–G13",
+          "title": "Properties and constructions",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_G1",
+              "code": "G1",
+              "title": "Geometric terms and notation",
+              "description": "use conventional terms and notations: points, lines, vertices, edges, planes, parallel lines, perpendicular lines, right angles, polygons, regular polygons and polygons with reflection and/or rotation symmetries; use the standard conventions for labelling and referring to the sides and angles of triangles; draw diagrams from written description",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G2",
+              "code": "G2",
+              "title": "Constructions and loci",
+              "description": "use the standard ruler and compass constructions (perpendicular bisector of a line segment, constructing a perpendicular to a given line from/at a given point, bisecting a given angle); use these to construct given figures and solve loci problems; know that the perpendicular distance from a point to a line is the shortest distance to the line",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G3",
+              "code": "G3",
+              "title": "Angle facts and polygons",
+              "description": "apply the properties of angles at a point, angles at a point on a straight line, vertically opposite angles; understand and use alternate and corresponding angles on parallel lines; derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G4",
+              "code": "G4",
+              "title": "Properties of quadrilaterals and triangles",
+              "description": "derive and apply the properties and definitions of: special types of quadrilaterals, including square, rectangle, parallelogram, trapezium, kite and rhombus; and triangles and other plane figures using appropriate language",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G5",
+              "code": "G5",
+              "title": "Congruence criteria for triangles",
+              "description": "use the basic congruence criteria for triangles (SSS, SAS, ASA, RHS)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G6",
+              "code": "G6",
+              "title": "Geometric reasoning and simple proofs",
+              "description": "apply angle facts, triangle congruence, similarity and properties of quadrilaterals to conjecture and derive results about angles and sides, including Pythagoras’ theorem and the fact that the base angles of an isosceles triangle are equal, and use known results to obtain simple proofs",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G7",
+              "code": "G7",
+              "title": "Transformations and similar shapes",
+              "description": "identify, describe and construct congruent and similar shapes, including on coordinate axes, by considering rotation, reflection, translation and enlargement (including fractional and negative scale factors)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G8",
+              "code": "G8",
+              "title": "Combinations of transformations",
+              "description": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G9",
+              "code": "G9",
+              "title": "Circle definitions and properties",
+              "description": "identify and apply circle definitions and properties, including: centre, radius, chord, diameter, circumference, tangent, arc, sector and segment",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G10",
+              "code": "G10",
+              "title": "Circle theorems",
+              "description": "apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G11",
+              "code": "G11",
+              "title": "Geometry on coordinate axes",
+              "description": "solve geometrical problems on coordinate axes",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G12",
+              "code": "G12",
+              "title": "Properties of 3D shapes",
+              "description": "identify properties of the faces, surfaces, edges and vertices of: cubes, cuboids, prisms, cylinders, pyramids, cones and spheres",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G13",
+              "code": "G13",
+              "title": "Plans and elevations",
+              "description": "construct and interpret plans and elevations of 3D shapes",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_GEOM_G2",
+          "code": "G14–G23",
+          "title": "Mensuration and calculation",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_G14",
+              "code": "G14",
+              "title": "Standard units of measure",
+              "description": "use standard units of measure and related concepts (length, area, volume/capacity, mass, time, money, etc.)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G15",
+              "code": "G15",
+              "title": "Measuring, scale drawings and bearings",
+              "description": "measure line segments and angles in geometric figures, including interpreting maps and scale drawings and use of bearings",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G16",
+              "code": "G16",
+              "title": "Area of 2D shapes and volume of prisms",
+              "description": "know and apply formulae to calculate: area of triangles, parallelograms, trapezia; volume of cuboids and other right prisms (including cylinders)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G17",
+              "code": "G17",
+              "title": "Circles, surface area and volume of solids",
+              "description": "know the formulae: circumference of a circle = 2πr = πd , area of a circle = πr2; calculate: perimeters of 2D shapes, including circles; areas of circles and composite shapes; surface area and volume of spheres, pyramids, cones and composite solids",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G18",
+              "code": "G18",
+              "title": "Arcs and sectors",
+              "description": "calculate arc lengths, angles and areas of sectors of circles",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G19",
+              "code": "G19",
+              "title": "Congruence and similarity: lengths, areas and volumes",
+              "description": "apply the concepts of congruence and similarity, including the relationships between lengths, areas and volumes in similar figures",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G20",
+              "code": "G20",
+              "title": "Pythagoras' theorem and trigonometry",
+              "description": "know the formulae for: Pythagoras’ theorem a2 + b2 = c2, and the opposite adjacent trigonometric ratios, sin θ = , cos θ = and hypotenuse hypotenuse opposite tan θ = ; apply them to find angles and lengths in right-angled adjacent triangles and, where possible, general triangles in two and three dimensional figures",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G21",
+              "code": "G21",
+              "title": "Exact trigonometric values",
+              "description": "know the exact values of sin θ and cos θ for θ = 0°, 30°, 45°, 60° and 90°; know the exact value of tan θ for θ = 0°, 30°, 45° and 60° a b c",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G22",
+              "code": "G22",
+              "title": "Sine rule and cosine rule",
+              "description": "know and apply the sine rule = = , sin A sin B sin C and cosine rule a2 = b2 + c2– 2bc cos A, to find unknown lengths and angles",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G23",
+              "code": "G23",
+              "title": "Area of a triangle using ½ab sin C",
+              "description": "know and apply Area = ab sin C to calculate the area, sides or angles of any triangle",
+              "tiers": [
+                "Higher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OCR_J560_GEOM_G3",
+          "code": "G24–G25",
+          "title": "Vectors",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_G24",
+              "code": "G24",
+              "title": "Translations as vectors",
+              "description": "describe translations as 2D vectors",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_G25",
+              "code": "G25",
+              "title": "Vector arithmetic and proofs",
+              "description": "apply addition and subtraction of vectors, multiplication of vectors by a scalar, and diagrammatic and column representations of vectors; use vectors to construct geometric arguments and proofs",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J560_PROB",
+      "code": "5",
+      "title": "Probability",
+      "topics": [
+        {
+          "id": "OCR_J560_PROB_G1",
+          "code": "P1–P9",
+          "title": "Probability",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_P1",
+              "code": "P1",
+              "title": "Frequency of outcomes and frequency trees",
+              "description": "record, describe and analyse the frequency of outcomes of probability experiments using tables and frequency trees",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P2",
+              "code": "P2",
+              "title": "Randomness, fairness and expected outcomes",
+              "description": "apply ideas of randomness, fairness and equally likely events to calculate expected outcomes of multiple future experiments",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P3",
+              "code": "P3",
+              "title": "Relative frequency and the probability scale",
+              "description": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P4",
+              "code": "P4",
+              "title": "Exhaustive and mutually exclusive outcomes",
+              "description": "apply the property that the probabilities of an exhaustive set of outcomes sum to one; apply the property that the probabilities of an exhaustive set of mutually exclusive events sum to one",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P5",
+              "code": "P5",
+              "title": "Samples tending towards theoretical probability",
+              "description": "understand that empirical unbiased samples tend towards theoretical probability distributions, with increasing sample size",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P6",
+              "code": "P6",
+              "title": "Sets, Venn diagrams and tree diagrams",
+              "description": "enumerate sets and combinations of sets systematically, using tables, grids, Venn diagrams and tree diagrams",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P7",
+              "code": "P7",
+              "title": "Sample spaces and theoretical probability",
+              "description": "construct theoretical possibility spaces for single and combined experiments with equally likely outcomes and use these to calculate theoretical probabilities",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P8",
+              "code": "P8",
+              "title": "Independent and dependent combined events",
+              "description": "calculate the probability of independent and dependent combined events, including using tree diagrams and other representations, and know the underlying assumptions",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_P9",
+              "code": "P9",
+              "title": "Conditional probability",
+              "description": "calculate and interpret conditional probabilities through representation using expected frequencies with two-way tables, tree diagrams and Venn diagrams",
+              "tiers": [
+                "Higher"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OCR_J560_STAT",
+      "code": "6",
+      "title": "Statistics",
+      "topics": [
+        {
+          "id": "OCR_J560_STAT_G1",
+          "code": "S1–S6",
+          "title": "Statistics",
+          "kind": "group",
+          "points": [
+            {
+              "id": "OCR_J560_S1",
+              "code": "S1",
+              "title": "Sampling and populations",
+              "description": "infer properties of populations or distributions from a sample, while knowing the limitations of sampling",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_S2",
+              "code": "S2",
+              "title": "Tables, charts and diagrams",
+              "description": "interpret and construct tables, charts and diagrams, including frequency tables, bar charts, pie charts and pictograms for categorical data, vertical line charts for ungrouped discrete numerical data, tables and line graphs for time series data and know their appropriate use",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_S3",
+              "code": "S3",
+              "title": "Histograms and cumulative frequency",
+              "description": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+              "tiers": [
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_S4",
+              "code": "S4",
+              "title": "Averages, spread and box plots",
+              "description": "interpret, analyse and compare the distributions of data sets from univariate empirical distributions through: ● appropriate graphical representation involving discrete, continuous and grouped data, including box plots ● appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_S5",
+              "code": "S5",
+              "title": "Applying statistics to a population",
+              "description": "apply statistics to describe a population",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
+            },
+            {
+              "id": "OCR_J560_S6",
+              "code": "S6",
+              "title": "Scatter graphs and correlation",
+              "description": "use and interpret scatter graphs of bivariate data; recognise correlation and know that it does not indicate causation; draw estimated lines of best fit; make predictions; interpolate and extrapolate apparent trends while knowing the dangers of so doing",
+              "tiers": [
+                "Foundation",
+                "Higher"
+              ]
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "DfE GCSE mathematics subject content references (N, A, R, G, P, S), shared by all boards",
+  "point_order": [
+    "OCR_J560_N1",
+    "OCR_J560_N2",
+    "OCR_J560_N3",
+    "OCR_J560_N4",
+    "OCR_J560_N5",
+    "OCR_J560_N6",
+    "OCR_J560_N7",
+    "OCR_J560_N8",
+    "OCR_J560_N9",
+    "OCR_J560_N10",
+    "OCR_J560_N11",
+    "OCR_J560_N12",
+    "OCR_J560_N13",
+    "OCR_J560_N14",
+    "OCR_J560_N15",
+    "OCR_J560_N16",
+    "OCR_J560_A1",
+    "OCR_J560_A2",
+    "OCR_J560_A3",
+    "OCR_J560_A4",
+    "OCR_J560_A5",
+    "OCR_J560_A6",
+    "OCR_J560_A7",
+    "OCR_J560_A8",
+    "OCR_J560_A9",
+    "OCR_J560_A10",
+    "OCR_J560_A11",
+    "OCR_J560_A12",
+    "OCR_J560_A13",
+    "OCR_J560_A14",
+    "OCR_J560_A15",
+    "OCR_J560_A16",
+    "OCR_J560_A17",
+    "OCR_J560_A18",
+    "OCR_J560_A19",
+    "OCR_J560_A20",
+    "OCR_J560_A21",
+    "OCR_J560_A22",
+    "OCR_J560_A23",
+    "OCR_J560_A24",
+    "OCR_J560_A25",
+    "OCR_J560_R1",
+    "OCR_J560_R2",
+    "OCR_J560_R3",
+    "OCR_J560_R4",
+    "OCR_J560_R5",
+    "OCR_J560_R6",
+    "OCR_J560_R7",
+    "OCR_J560_R8",
+    "OCR_J560_R9",
+    "OCR_J560_R10",
+    "OCR_J560_R11",
+    "OCR_J560_R12",
+    "OCR_J560_R13",
+    "OCR_J560_R14",
+    "OCR_J560_R15",
+    "OCR_J560_R16",
+    "OCR_J560_G1",
+    "OCR_J560_G2",
+    "OCR_J560_G3",
+    "OCR_J560_G4",
+    "OCR_J560_G5",
+    "OCR_J560_G6",
+    "OCR_J560_G7",
+    "OCR_J560_G8",
+    "OCR_J560_G9",
+    "OCR_J560_G10",
+    "OCR_J560_G11",
+    "OCR_J560_G12",
+    "OCR_J560_G13",
+    "OCR_J560_G14",
+    "OCR_J560_G15",
+    "OCR_J560_G16",
+    "OCR_J560_G17",
+    "OCR_J560_G18",
+    "OCR_J560_G19",
+    "OCR_J560_G20",
+    "OCR_J560_G21",
+    "OCR_J560_G22",
+    "OCR_J560_G23",
+    "OCR_J560_G24",
+    "OCR_J560_G25",
+    "OCR_J560_P1",
+    "OCR_J560_P2",
+    "OCR_J560_P3",
+    "OCR_J560_P4",
+    "OCR_J560_P5",
+    "OCR_J560_P6",
+    "OCR_J560_P7",
+    "OCR_J560_P8",
+    "OCR_J560_P9",
+    "OCR_J560_S1",
+    "OCR_J560_S2",
+    "OCR_J560_S3",
+    "OCR_J560_S4",
+    "OCR_J560_S5",
+    "OCR_J560_S6"
   ]
 }

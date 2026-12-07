@@ -74,7 +74,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Describe the location of Milton Keynes. ....................................................................................................................",
@@ -107,7 +107,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=10",
@@ -152,7 +152,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.31
       },
       "part_label": "(a)(i)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q01"
@@ -183,7 +185,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) What is the distance from Milton Keynes to London? .................................................... km [1]",
@@ -216,7 +218,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=10",
@@ -261,7 +263,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.21
       },
       "part_label": "(a)(ii)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q01"
@@ -292,7 +296,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R2",
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Give the percentage of the total population of Milton Keynes aged over 90 years. ...................................................... % [1]",
@@ -325,7 +330,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=10",
@@ -379,7 +384,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q01"
@@ -410,7 +417,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Calculate the difference between the percentage total population aged 30–39 in Milton Keynes and in England. ..............................................",
@@ -443,7 +450,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=10",
@@ -488,7 +495,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q01"
@@ -519,7 +528,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) Using Fig. 2, discuss how the population pyramids show that the population structure of Milton Keynes is both similar and different to the population struct",
@@ -551,7 +560,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=10",
@@ -595,7 +604,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q01"
@@ -626,7 +637,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 (a) Study Fig. 3 in the separate Resource Booklet, showing different views about Milton Keynes. Give two reasons why people like living in Milton Keynes. 1 ..",
@@ -658,7 +669,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=12",
@@ -693,7 +704,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q02"
@@ -724,7 +737,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Describe the pattern of built-up areas in Milton Keynes in 1960. ...........................................................................................",
@@ -757,7 +770,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=12",
@@ -811,7 +824,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q02"
@@ -842,7 +857,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Study Fig. 5 in the separate Resource Booklet, which shows an annotated map of Milton Keynes, 2020. Figs. 4 and 5 show that urbanisation has taken place in",
@@ -875,7 +890,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=12",
@@ -920,7 +935,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q02"
@@ -951,7 +968,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_U1",
+        "OCR_J384_HUM_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c)* Milton Keynes has gone from a few small villages to a large city and booming economic hub in just 60 years. It is now one of the top locations for new busi",
@@ -983,7 +1001,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=13",
@@ -1036,7 +1054,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q02"
@@ -1067,7 +1087,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_PHYS_P3",
+        "OCR_J384_PHYS_P4"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 (a) Explain one way people have influenced global climate through the human enhanced greenhouse effect. ......................................................",
@@ -1099,7 +1120,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=15",
@@ -1134,7 +1155,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q03"
@@ -1165,7 +1188,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Give one plan to improve green energy mentioned in the article. ............................................................................................",
@@ -1198,7 +1221,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=15",
@@ -1252,7 +1275,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q03"
@@ -1283,7 +1308,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_SKILL_F2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Calculate the total cost of the improvements to Milton Keynes. Show your working. .........................................................................",
@@ -1316,7 +1341,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=15",
@@ -1361,7 +1386,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q03"
@@ -1392,7 +1419,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_PHYS_P3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) Using Fig. 6 and your own understanding, assess how the green energy plans for Milton Keynes can help to reduce the human enhanced greenhouse effect. ......",
@@ -1424,7 +1451,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=16",
@@ -1459,7 +1486,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_J384_2022_JUNE_03_Q03"
@@ -1490,7 +1519,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J384_COMPONENT_03"
+        "OCR_J384_HUM_R1"
       ],
       "crossover_spec_points": [],
       "preview_text": "4* Using the information in the separate Resource Booklet and your own understanding: 1 Evaluate whether Milton Keynes is environmentally sustainable. 2 Suggest",
@@ -1521,7 +1550,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/677874-question-paper-geographical-exploration.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/677977-mark-scheme-geographical-exploration.pdf#page=17",
@@ -1554,7 +1583,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

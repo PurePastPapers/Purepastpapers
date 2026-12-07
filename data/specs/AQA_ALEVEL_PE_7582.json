@@ -4,28 +4,153 @@
   "source_url": "https://www.aqa.org.uk/subjects/physical-education/a-level/physical-education-7582/specification",
   "sections": [
     {
-      "id": "AQA_7582_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "AQA_7582_APP",
+      "code": "APP",
+      "title": "Applied anatomy, physiology and exercise science",
       "topics": [
         {
-          "id": "AQA_7582_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "AQA_7582_APP_T1",
+          "code": "1",
+          "title": "Anatomy and physiology",
           "points": [
             {
-              "id": "AQA_7582_COMPONENT_1",
-              "code": "1",
-              "title": "Paper 1 Factors affecting participation"
+              "id": "AQA_7582_APP_A1",
+              "code": "A1",
+              "title": "Skeletal and muscular systems, joints and movement analysis"
             },
             {
-              "id": "AQA_7582_COMPONENT_2",
-              "code": "2",
-              "title": "Paper 2 Factors affecting optimal performance"
+              "id": "AQA_7582_APP_A2",
+              "code": "A2",
+              "title": "Cardiovascular and respiratory systems"
+            },
+            {
+              "id": "AQA_7582_APP_A3",
+              "code": "A3",
+              "title": "Energy systems and recovery"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7582_APP_T2",
+          "code": "2",
+          "title": "Biomechanics",
+          "points": [
+            {
+              "id": "AQA_7582_APP_B1",
+              "code": "B1",
+              "title": "Biomechanical principles, forces and projectile motion"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7582_APP_T3",
+          "code": "3",
+          "title": "Health, fitness and training",
+          "points": [
+            {
+              "id": "AQA_7582_APP_T1",
+              "code": "T1",
+              "title": "Components of fitness and fitness testing"
+            },
+            {
+              "id": "AQA_7582_APP_T2",
+              "code": "T2",
+              "title": "Principles and methods of training, injury and performance aids"
+            },
+            {
+              "id": "AQA_7582_APP_T3",
+              "code": "T3",
+              "title": "Health, wellbeing and lifestyle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7582_PSY",
+      "code": "PSY",
+      "title": "Sport psychology and skill acquisition",
+      "topics": [
+        {
+          "id": "AQA_7582_PSY_T1",
+          "code": "4",
+          "title": "Skill acquisition and sport psychology",
+          "points": [
+            {
+              "id": "AQA_7582_PSY_S1",
+              "code": "S1",
+              "title": "Skill classification, learning, practice and feedback"
+            },
+            {
+              "id": "AQA_7582_PSY_S2",
+              "code": "S2",
+              "title": "Motivation, arousal, anxiety, personality and goal setting"
+            },
+            {
+              "id": "AQA_7582_PSY_S3",
+              "code": "S3",
+              "title": "Groups, teams and leadership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_7582_SOC",
+      "code": "SOC",
+      "title": "Socio-cultural issues in sport",
+      "topics": [
+        {
+          "id": "AQA_7582_SOC_T1",
+          "code": "5",
+          "title": "Sport and society",
+          "points": [
+            {
+              "id": "AQA_7582_SOC_C1",
+              "code": "C1",
+              "title": "Participation, barriers and engagement patterns"
+            },
+            {
+              "id": "AQA_7582_SOC_C2",
+              "code": "C2",
+              "title": "Commercialisation, media and sponsorship"
+            },
+            {
+              "id": "AQA_7582_SOC_C3",
+              "code": "C3",
+              "title": "Ethics, deviance and sportsmanship"
+            },
+            {
+              "id": "AQA_7582_SOC_C4",
+              "code": "C4",
+              "title": "History and development of sport; technology in sport"
+            },
+            {
+              "id": "AQA_7582_SOC_C5",
+              "code": "C5",
+              "title": "Sport and national policy, talent and elite performance"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "AQA A-level Physical Education 7582 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "AQA_7582_APP_A1",
+    "AQA_7582_APP_A2",
+    "AQA_7582_APP_A3",
+    "AQA_7582_APP_B1",
+    "AQA_7582_APP_T1",
+    "AQA_7582_APP_T2",
+    "AQA_7582_APP_T3",
+    "AQA_7582_PSY_S1",
+    "AQA_7582_PSY_S2",
+    "AQA_7582_PSY_S3",
+    "AQA_7582_SOC_C1",
+    "AQA_7582_SOC_C2",
+    "AQA_7582_SOC_C3",
+    "AQA_7582_SOC_C4",
+    "AQA_7582_SOC_C5"
   ]
 }

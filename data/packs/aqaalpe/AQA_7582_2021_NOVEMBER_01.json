@@ -84,7 +84,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_A1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following muscles is a main agonist when flexion occurs at the shoulder? A Anterior deltoid B Medial deltoid C Posterior deltoid",
@@ -110,7 +110,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=4",
@@ -145,7 +145,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -174,7 +176,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following is a direct product of beta oxidation? A Acetyl-CoA B Carbon dioxide C Citric acid D Oxaloacetate",
@@ -200,7 +202,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=4",
@@ -235,7 +237,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       }
     },
     {
@@ -264,7 +268,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_A2",
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Define the term ‘tidal volume’.",
@@ -291,7 +296,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=4",
@@ -336,7 +341,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q03"
@@ -367,7 +374,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_A2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how and why a period of continuous exercise would impact the lung volumes in Figure 1. Tidal volume Expiratory reserve volume Residual volume",
@@ -394,7 +401,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=5",
@@ -439,7 +446,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q03"
@@ -470,7 +479,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_A2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the role of the atrioventricular node in the cardiac conduction system.",
@@ -496,7 +505,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=5",
@@ -531,7 +540,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -560,7 +571,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_A3",
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Training can increase an athlete’s maximum A-VO2 diff. Analyse how the body systems adapt to allow this.",
@@ -586,7 +598,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=6",
@@ -621,7 +633,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -650,7 +664,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_T2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the effectiveness of High Intensity Interval Training (HIIT) for a central midfielder in football. You may use this space to plan your answer.",
@@ -676,7 +690,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=7",
@@ -720,7 +734,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -749,7 +765,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Usain Bolt and Mo Farah are both multiple Olympic champions, Usain Bolt in the 100 m and Mo Farah in the 10 000 m. Analyse how the structures of their predomina",
@@ -775,7 +791,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=9",
@@ -837,7 +853,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -866,7 +884,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following shows the correct relationship between reaction time, response time and movement time? A Movement time + response time = reaction tim",
@@ -892,7 +910,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=12",
@@ -927,7 +945,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -956,7 +976,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Schmidt’s schema theory states that learning occurs through the development of a schema. Which one of the following shows the correct elements of recall schema?",
@@ -982,7 +1002,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=12",
@@ -1017,7 +1037,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1046,7 +1068,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Define the term ‘learning plateau’.",
@@ -1072,7 +1094,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=12",
@@ -1107,7 +1129,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q10"
@@ -1138,7 +1162,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "State two potential causes of a learning plateau. 1 2",
@@ -1164,7 +1188,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=13",
@@ -1199,7 +1223,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "10.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q10"
@@ -1230,7 +1256,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the advantages and disadvantages of using whole practice when learning a dance routine.",
@@ -1256,7 +1282,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=13",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=14",
@@ -1291,7 +1317,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1320,7 +1348,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how the short-term and long-term memory work together to allow an autonomous performer to make effective decisions during performance.",
@@ -1346,7 +1374,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=14",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=14",
@@ -1381,7 +1409,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1410,7 +1440,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_PSY_S1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the effectiveness of the different methods of guidance that could be used when teaching a swimmer who is in the cognitive stage of learning. You may us",
@@ -1436,7 +1466,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=15",
@@ -1480,7 +1510,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1509,7 +1541,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Great Britain’s Rebecca Romero won a silver medal in rowing at the Athens Olympics in 2004. She then changed to track cycling, winning individual pursuit gold a",
@@ -1535,7 +1567,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=18",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=17",
@@ -1588,7 +1620,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1617,7 +1651,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_T2",
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following was a characteristic of 19th-century gentleman amateurs? A Focused on one sport B High morals C Low status D Valued training",
@@ -1643,7 +1678,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=22",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=19",
@@ -1678,7 +1713,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1707,7 +1744,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which one of the following was a specific aim of the Wenlock Olympian Games? A Develop international competition B Form Olympian Class C Improve morals of the w",
@@ -1733,7 +1770,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=22",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=19",
@@ -1768,7 +1805,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1797,7 +1836,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_APP_T3",
+        "AQA_7582_SOC_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "State three physical health benefits of increased participation in sport. 1 2 3",
@@ -1823,7 +1863,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=19",
@@ -1858,7 +1898,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1887,7 +1929,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe how secondary socialisation differs from primary socialisation.",
@@ -1914,7 +1956,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=20",
@@ -1959,7 +2001,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.41
       },
       "part_label": "18.1",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q18"
@@ -1990,7 +2034,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain three ways an individual may be encouraged to participate in rock climbing through secondary socialisation. 1 2 3",
@@ -2017,7 +2061,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=20",
@@ -2062,7 +2106,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "18.2",
       "parent_question_id": "AQA_7582_2021_NOVEMBER_01_Q18"
@@ -2093,7 +2139,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "The launch of the Diamond League athletics events in 2010 introduced large cash prizes into the sport. This was one of many factors which changed the status of ",
@@ -2119,7 +2165,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=21",
@@ -2154,7 +2200,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.19
       }
     },
     {
@@ -2183,7 +2231,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Analyse how the emergence of the middle class in the industrial and post-industrial period (1780–1900) impacted on the sport of association football at this tim",
@@ -2209,7 +2257,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=22",
@@ -2253,7 +2301,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -2282,7 +2332,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7582_COMPONENT_1"
+        "AQA_7582_SOC_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Studies suggest that children with disabilities report experiencing low self-efficacy when playing sport. Analyse how discrimination, stereotyping and prejudice",
@@ -2308,7 +2358,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/ef4b4f2650805de1bc8b4cd85c214963d4f81c17.pdf#page=28",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/e475a44d8ade545ea4e327be9d244ce1ac965e02.pdf#page=24",
@@ -2361,7 +2411,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

@@ -72,7 +72,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_TORT_T1",
+        "AQA_7162_TORT_T3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Alek has won a claim in negligence against Bhavna in respect of a road accident. He has asked the court for damages. Which of the following would not affect the",
@@ -98,7 +99,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=4",
@@ -133,7 +134,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -162,7 +165,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Carla was at her local bus station when she saw a sign which read: ‘Be careful. Floor slippery when wet.’ Which of the following statements best describes the l",
@@ -188,7 +191,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=4",
@@ -223,7 +226,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.18
       }
     },
     {
@@ -252,7 +257,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E4",
+        "AQA_7162_CRIM_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which of the following is not part of the role of a judge during a civil trial? A To decide on any appropriate remedy. B To decide the outcome of a case. C To d",
@@ -278,7 +284,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=4",
@@ -313,7 +319,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -342,7 +350,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E1",
+        "AQA_7162_ELS_E3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which of the following is most likely to use ‘lobbying’ as a way of influencing Parliament? A Political parties. B Pressure groups. C The Law Commission. D The ",
@@ -368,7 +377,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=4",
@@ -403,7 +412,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -432,7 +443,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E1",
+        "AQA_7162_ELS_E3"
       ],
       "crossover_spec_points": [],
       "preview_text": "Which of the following is a source of law involving judges making a new law? A By-laws. B Common law. C EU law. D Statute law.",
@@ -458,7 +470,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=3",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=4",
@@ -493,7 +505,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -522,7 +536,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain two features of a conditional fee agreement (no win, no fee) in terms of funding a civil case.",
@@ -548,7 +562,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=5",
@@ -583,7 +597,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.5
       }
     },
     {
@@ -612,7 +628,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Debra and Ewan met for lunch at a riverside pub. They drank a large quantity of alcohol and Debra, in particular, was having trouble walking in a straight line.",
@@ -638,7 +654,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=6",
@@ -673,7 +689,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.2
       }
     },
     {
@@ -702,7 +720,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Faruq was a financial advisor with an office in the local town. One evening, to increase business, he organised a lecture in the local town hall. The lecture wa",
@@ -728,7 +746,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=6",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=7",
@@ -772,7 +790,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       }
     },
     {
@@ -801,7 +821,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Examine the meaning and significance of fault. Discuss the extent to which the rules relating to vicarious liability are based on fault.",
@@ -827,7 +847,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=9",
@@ -871,7 +891,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -900,7 +922,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Irene owned a cottage at the edge of the village. Jake, who owned the large field next to Irene’s cottage, began to organise drone racing across his land. Jake’",
@@ -926,7 +948,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=10",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=11",
@@ -979,7 +1001,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.18
       }
     },
     {
@@ -1008,7 +1032,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7162_COMPONENT_2"
+        "AQA_7162_ELS_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Will, a 10-year-old boy, was playing football in his garden, when the ball bounced into the road. As Will ran after it, he collided with an ambulance. The ambul",
@@ -1034,7 +1058,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/c549fdbc0652d9649c7cbf8ff2b06718ed479633.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/560e0d8a9b53429548d30673e1276d9694c0a939.pdf#page=14",
@@ -1078,7 +1102,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       }
     }
   ]

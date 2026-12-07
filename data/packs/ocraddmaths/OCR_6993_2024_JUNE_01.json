@@ -101,7 +101,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 Write log 10 2 a + 2 log 10 b as a single logarithm. [2]",
@@ -127,7 +127,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=8",
@@ -160,7 +160,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -189,7 +191,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 (a) Write f (x) in the form f (x) = (x + a ) + b where a and b are integers to be found. [3]",
@@ -217,7 +219,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=9",
@@ -262,7 +264,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.16
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q03"
@@ -293,7 +297,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Using your answer to part (a), solve the equation f (x ) = 0 , giving exact answers. [2]",
@@ -321,7 +325,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=9",
@@ -366,7 +370,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.22
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q03"
@@ -397,7 +403,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Draw a Venn diagram to illustrate this information. [2]",
@@ -425,7 +431,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=10",
@@ -470,7 +476,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.27
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q04"
@@ -501,7 +509,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Determine the number of students who said they liked both pop music and classical music. [2]",
@@ -529,7 +537,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=10",
@@ -574,7 +582,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.22
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q04"
@@ -605,7 +615,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_N1"
       ],
       "crossover_spec_points": [],
       "preview_text": "5 You are given the recurrence relationship xn + 2 = xn + 1 + 2 x n for all positive integers n where x1 = 1 and x2 = 1. Determine the value of x5. [3]",
@@ -631,7 +641,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=10",
@@ -664,7 +674,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -693,7 +705,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 x 6 (a) On the grid, plot the graphs of y = x - 4 x + 1 and y = 2 - 2 . [4]",
@@ -720,7 +732,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=11",
@@ -755,7 +767,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.14
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q06"
@@ -786,7 +800,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "x 2 (b) Hence write down the root of the equation 2 = x - 4 x + 3 , giving your answer correct to 1 decimal place. [1]",
@@ -813,7 +827,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=11",
@@ -848,7 +862,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.17
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q06"
@@ -879,7 +895,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Calculate the angle that the path MN makes with the horizontal, giving your answer correct to 1 decimal place. [2]",
@@ -907,7 +923,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=12",
@@ -952,7 +968,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.19
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q07"
@@ -983,7 +1001,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) A second straight path goes up the hill from M to E. Calculate the angle that this path makes with the horizontal, giving your answer correct to 1 decimal p",
@@ -1011,7 +1029,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=12",
@@ -1056,7 +1074,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q07"
@@ -1087,7 +1107,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A1",
+        "OCR_6993_ALG_A2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Using the factor theorem, factorise f (x). [4]",
@@ -1115,7 +1136,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=13",
@@ -1160,7 +1181,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q08"
@@ -1191,7 +1214,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Hence solve the equation f (x) = 0. [1]",
@@ -1219,7 +1242,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=13",
@@ -1264,7 +1287,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q08"
@@ -1295,7 +1320,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Complete the two way table showing the number that would be recorded. [2]",
@@ -1323,7 +1348,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=14",
@@ -1368,7 +1393,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.28
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q09"
@@ -1399,7 +1426,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) a 1 is recorded [1]",
@@ -1427,7 +1454,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=14",
@@ -1490,7 +1517,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q09"
@@ -1521,7 +1550,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) a 6 is recorded. [1]",
@@ -1549,7 +1578,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=14",
@@ -1603,7 +1632,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.22
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q09"
@@ -1634,7 +1665,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D1"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 2 10 Determine the coordinates of the stationary points on the curve y = x - 6 x + 9 x + 4 . [5]",
@@ -1660,7 +1691,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=9",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=15",
@@ -1693,7 +1724,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1722,7 +1755,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_GEO_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "d y 2 11 The gradient function of a curve is given by = 4 + 6 x - 3 x and the curve passes through the d x point (1, 5). Determine the equation of the curve. [4",
@@ -1748,7 +1781,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=9",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=15",
@@ -1781,7 +1814,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -1810,7 +1845,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Using the trapezium rule with 5 strips, find an estimate for the area between the x-axis, the y-axis, this curve and the line x = 5. Give your answer correc",
@@ -1838,7 +1873,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=16",
@@ -1883,7 +1918,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q12"
@@ -1914,7 +1951,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) (i) Calculate an estimate for the rate of change of y with respect to x for this curve when x = 3. Give your answer correct to 1 decimal place. [2]",
@@ -1942,7 +1979,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=16",
@@ -1987,7 +2024,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q12"
@@ -2018,7 +2057,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Explain how this estimate could be improved. [1]",
@@ -2046,7 +2085,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=16",
@@ -2091,7 +2130,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q12"
@@ -2122,7 +2163,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_N1"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 (a) Show by sign change that x - x - 7 = 0 has a root, a, in the interval [2, 3]. [2]",
@@ -2150,7 +2191,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=17",
@@ -2195,7 +2236,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.76
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q13"
@@ -2226,7 +2269,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_N1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Explain how he obtained this iterative formula. [2]",
@@ -2254,7 +2297,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=17",
@@ -2317,7 +2360,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q13"
@@ -2348,7 +2393,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_N1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Using this iterative formula, with x0 = 2 , find a correct to 3 significant figures. [2]",
@@ -2376,7 +2421,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=17",
@@ -2430,7 +2475,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q13"
@@ -2461,7 +2508,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Show by taking logs of both sides of this equation that a straight line will be obtained by plotting log10x against n. [3]",
@@ -2489,7 +2536,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=18",
@@ -2534,7 +2581,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q14"
@@ -2565,7 +2614,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) For the data given in the table, plot the points (n, log 10 x) on the grid on page 13. Use the spare row in the table above for any values you need to calcu",
@@ -2593,7 +2642,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=18",
@@ -2647,7 +2696,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q14"
@@ -2678,7 +2729,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) (i) Draw the line of best fit for the points on the grid. [1]",
@@ -2706,7 +2757,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=19",
@@ -2751,7 +2802,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q14"
@@ -2782,7 +2835,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Explain why the model is reasonable for these data. [1]",
@@ -2810,7 +2863,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=19",
@@ -2855,7 +2908,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q14"
@@ -2886,7 +2941,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(d) Hence estimate values for k and a. [3]",
@@ -2914,7 +2969,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=19",
@@ -2959,7 +3014,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(d)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q14"
@@ -2990,7 +3047,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Find the coordinates of the points A, C and B. [3]",
@@ -3018,7 +3075,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=20",
@@ -3063,7 +3120,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.23
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q15"
@@ -3094,7 +3153,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_GEO_C1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Find the equation of the line AD. [4]",
@@ -3122,7 +3181,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=20",
@@ -3167,7 +3226,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q15"
@@ -3198,7 +3259,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_GEO_C2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) Find the coordinates of the point D. [1]",
@@ -3226,7 +3287,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=20",
@@ -3271,7 +3332,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.19
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q15"
@@ -3302,7 +3365,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_CALC_D2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(d) Find the cross-sectional area of the space between the roof and the ceiling. [5]",
@@ -3330,7 +3393,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=20",
@@ -3384,7 +3447,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(d)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q15"
@@ -3415,7 +3480,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) (i) The dog needs at least 5000 curative units. Write this condition as an inequality in x and y. [1]",
@@ -3443,7 +3508,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -3488,7 +3553,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -3519,7 +3586,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) The dog must not receive more than 190 toxic units. Use this information to write down a second inequality in x and y. [1]",
@@ -3547,7 +3614,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -3592,7 +3659,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -3623,7 +3692,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(iii) Write each of the inequalities you found in (a)(i) and (a)(ii) in their simplest form. [1]",
@@ -3651,7 +3720,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -3696,7 +3765,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(a)(iii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -3727,7 +3798,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) On the grid below illustrate the two inequalities. You should shade the region that does not satisfy the inequalities. [4]",
@@ -3755,7 +3826,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -3800,7 +3871,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -3831,7 +3904,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_ALG_A3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) (i) Find the combination of X and Y that will minimise the total intake of the two drugs in mg given the restrictions above. [2]",
@@ -3859,7 +3932,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -3913,7 +3986,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)(i)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -3944,7 +4019,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_NUM_P1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) The vet prescribing the drugs decides that the dog should receive equal quantities of X and Y. With this extra restriction, what combination of X and Y wil",
@@ -3972,7 +4047,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=22",
@@ -4017,7 +4092,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(c)(ii)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q16"
@@ -4048,7 +4125,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_GEO_T1"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Determine the ranges of possible values of i, given that i can only take values between 0° and 360°. [4]",
@@ -4076,7 +4153,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=18",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=23",
@@ -4121,7 +4198,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.65
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q17"
@@ -4152,7 +4231,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_6993_COMPONENT_01"
+        "OCR_6993_GEO_T1"
       ],
       "crossover_spec_points": [],
       "preview_text": "an + b(b) Given that i is acute, find an expression for sin i in the form where a, b, c and d are integers. cn2 + d [4]",
@@ -4180,7 +4259,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727373-question-paper.pdf#page=18",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727375-mark-scheme.pdf#page=23",
@@ -4225,7 +4304,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_6993_2024_JUNE_01_Q17"
