@@ -91,7 +91,9 @@ def events(doc, first_page=1, last_page=None):
             if w0 == 'Question' and len(words) == 2 and QNUM.match(words[1]) and int(words[1]) == expect and l['x0'] < 0.12:
                 ev.append({**base, 'kind': 'q', 'n': expect}); expect += 1
                 continue
-            if QNUM.match(w0) and l['x0'] < 0.12 and int(w0) == expect and l['y0'] < 0.9 and '*' not in t:
+            if (QNUM.match(w0) and l['x0'] < 0.12 and int(w0) == expect and l['y0'] < 0.9 and '*' not in t
+                    and not (len(words) >= 3 and all(re.fullmatch(r'[-−–£$€]?[\d.,]+%?', w) for w in words[-2:])
+                             and sum(w.isalpha() for w in words) < 6)):
                 if len(words) > 1 or l['y0'] < 0.9:
                     ev.append({**base, 'kind': 'q', 'n': int(w0)}); expect += 1
                     words = words[1:]
@@ -134,6 +136,7 @@ def units(doc, first_page=1, last_page=None):
         k = e['kind']
         if k == 'section':
             sections.append({'n': None, 'qs': [], 'start': e})
+            markers.append(('break', None, None)); pending = None
         elif k == 'choice' and sections and sections[-1]['n'] is None and not sections[-1]['qs']:
             sections[-1]['n'] = e['n']
         elif k in ('either', 'or'):
