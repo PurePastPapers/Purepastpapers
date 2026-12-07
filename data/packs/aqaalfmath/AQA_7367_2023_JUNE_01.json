@@ -1443,11 +1443,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q08"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q08",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q08_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q09_U01",
@@ -2198,11 +2202,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)(iii)",
       "scheme_part": "(b)(iii)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q10"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q10",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q10_U03"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q11_U01",
@@ -2406,11 +2414,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(a)(ii)",
       "scheme_part": "(a)(ii)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q11"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q11",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q11_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q11_U03",
@@ -2510,11 +2522,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.19
+        "tag_confidence": 0.19,
+        "dependency_detected": "mark scheme: \"ft 7 + their critical values from (a)(ii)\""
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q11"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q11",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q11_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q12_U01",
@@ -2789,11 +2805,16 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)(ii)",
       "scheme_part": "(b)(ii)",
-      "parent_question_id": "AQA_7367_2023_JUNE_01_Q12"
+      "parent_question_id": "AQA_7367_2023_JUNE_01_Q12",
+      "depends_on_question_ids": [
+        "AQA_7367_2023_JUNE_01_Q12_U01",
+        "AQA_7367_2023_JUNE_01_Q12_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2023_JUNE_01_Q13_U01",

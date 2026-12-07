@@ -1347,11 +1347,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.15
+        "tag_confidence": 0.15,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q11"
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q11",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_01_Q11_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2024_JUNE_01_Q12_U01",
@@ -1834,11 +1838,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q13"
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q13",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_01_Q13_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2024_JUNE_01_Q14_U01",
@@ -2743,11 +2751,16 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18"
+      "parent_question_id": "AQA_7367_2024_JUNE_01_Q18",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_01_Q18_U02",
+        "AQA_7367_2024_JUNE_01_Q18_U03"
+      ]
     }
   ]
 }

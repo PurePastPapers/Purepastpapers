@@ -3546,7 +3546,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=26",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.1",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/GAP_10_1.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3613,7 +3619,19 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.903079,
+              0.0776342
+            ],
+            "before_part": "10.1"
+          }
+        ]
       },
       "part_label": "10.1",
       "parent_question_id": "AQA_7447_2023_JUNE_01_Q10"
@@ -3661,7 +3679,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/a88dfc70ad6f724c06cd61d1798ab788a03900d5.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/8b604a38517e8eb43e0244d1b6ec46883421a039.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/CTX_2bb94787e955.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.1",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2023_JUNE_01/GAP_10_1.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3746,7 +3770,19 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.903079,
+              0.0776342
+            ],
+            "before_part": "10.1"
+          }
+        ]
       },
       "part_label": "10.3",
       "parent_question_id": "AQA_7447_2023_JUNE_01_Q10"

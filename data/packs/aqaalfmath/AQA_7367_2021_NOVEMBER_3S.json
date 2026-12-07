@@ -430,11 +430,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.11
+        "tag_confidence": 0.11,
+        "dependency_detected": "mark scheme: \"Follow through their mean points from part (a)\""
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q03"
+      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q03",
+      "depends_on_question_ids": [
+        "AQA_7367_2021_NOVEMBER_3S_Q03_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2021_NOVEMBER_3S_Q04_U01",
@@ -1904,11 +1908,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q08"
+      "parent_question_id": "AQA_7367_2021_NOVEMBER_3S_Q08",
+      "depends_on_question_ids": [
+        "AQA_7367_2021_NOVEMBER_3S_Q08_U02"
+      ]
     }
   ]
 }
