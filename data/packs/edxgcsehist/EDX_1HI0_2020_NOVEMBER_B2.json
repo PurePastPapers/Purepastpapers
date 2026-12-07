@@ -33,19 +33,6 @@
       "assessment_note": "For Paper 2, use the period study and British depth study booklets for your entry option.",
       "duration_label": "105 min for both Paper 2 booklets",
       "examiner_report_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/exam-materials/1HI0_B2_pef_20210211.pdf",
-      "choice_groups": [
-        [
-          [
-            "EDX_1HI0_2020_NOVEMBER_B2_Q01A"
-          ],
-          [
-            "EDX_1HI0_2020_NOVEMBER_B2_Q01A"
-          ]
-        ]
-      ],
-      "choice_choose": [
-        1
-      ],
       "coverage_status": "partial",
       "available_marks": 4,
       "practice_coverage_note": "Questions that could be matched to their mark scheme."
@@ -130,10 +117,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       },
       "primary_spec_points": [
-        "EDX_1HI0_COMPONENT_B2"
+        "EDX_1HI0_B2_KT1"
       ],
       "part_label": "(a)"
     }

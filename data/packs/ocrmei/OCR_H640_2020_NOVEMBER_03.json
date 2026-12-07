@@ -109,24 +109,6 @@
         "scheme_source_sha256": "b36f91f621c22596415745f56da489dfea9d56ad54051513265b3f1763f0b75e",
         "source_regions": [
           {
-            "page": 2,
-            "bbox": [
-              0.0403174,
-              0.3859685,
-              0.9596826,
-              0.9331494
-            ]
-          },
-          {
-            "page": 3,
-            "bbox": [
-              0.0403174,
-              0.0603585,
-              0.9596826,
-              0.9015313
-            ]
-          },
-          {
             "page": 4,
             "bbox": [
               0.0403174,
@@ -446,6 +428,10 @@
           {
             "label": "Part 5(a)",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05_a.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
           }
         ],
         "official_resources": [
@@ -488,7 +474,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          }
+        ]
       }
     },
     {
@@ -540,6 +538,10 @@
           {
             "label": "Part 5(a)",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05_a.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
           }
         ],
         "official_resources": [
@@ -582,7 +584,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          }
+        ]
       }
     },
     {
@@ -630,6 +644,10 @@
           {
             "label": "Question 5",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
           }
         ],
         "official_resources": [
@@ -672,7 +690,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          }
+        ]
       }
     },
     {
@@ -724,6 +754,14 @@
           {
             "label": "Part 5(c)",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05_c.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
+          },
+          {
+            "label": "Question 5, printed before part (c)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_c_i.webp"
           }
         ],
         "official_resources": [
@@ -766,7 +804,29 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.5415265,
+              0.9596826,
+              0.5637783
+            ],
+            "before_part": "5(c)(i)"
+          }
+        ]
       }
     },
     {
@@ -818,6 +878,14 @@
           {
             "label": "Part 5(c)",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05_c.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
+          },
+          {
+            "label": "Question 5, printed before part (c)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_c_i.webp"
           }
         ],
         "official_resources": [
@@ -860,7 +928,29 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.5415265,
+              0.9596826,
+              0.5637783
+            ],
+            "before_part": "5(c)(i)"
+          }
+        ]
       }
     },
     {
@@ -908,6 +998,14 @@
           {
             "label": "Question 5",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
+          },
+          {
+            "label": "Question 5, printed before part (c)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_c_i.webp"
           }
         ],
         "official_resources": [
@@ -950,7 +1048,29 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.5415265,
+              0.9596826,
+              0.5637783
+            ],
+            "before_part": "5(c)(i)"
+          }
+        ]
       }
     },
     {
@@ -996,6 +1116,14 @@
           {
             "label": "Question 5",
             "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/CTX_Q05.webp"
+          },
+          {
+            "label": "Question 5, printed before part (a)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_a_i.webp"
+          },
+          {
+            "label": "Question 5, printed before part (c)(i)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q05_c_i.webp"
           }
         ],
         "official_resources": [
@@ -1038,7 +1166,29 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.4085099,
+              0.9596826,
+              0.4291781
+            ],
+            "before_part": "5(a)(i)"
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.0403174,
+              0.5415265,
+              0.9596826,
+              0.5637783
+            ],
+            "before_part": "5(c)(i)"
+          }
+        ]
       }
     },
     {
@@ -1252,6 +1402,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/643506-question-paper-pure-mathematics-and-comprehension-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q06_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -1286,7 +1442,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0403174,
+              0.1915661,
+              0.9596826,
+              0.6572067
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1334,6 +1502,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/643506-question-paper-pure-mathematics-and-comprehension-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q06_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -1368,7 +1542,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0403174,
+              0.1915661,
+              0.9596826,
+              0.6572067
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1416,6 +1602,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/643506-question-paper-pure-mathematics-and-comprehension-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q06_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -1450,7 +1642,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0403174,
+              0.1915661,
+              0.9596826,
+              0.6572067
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       }
     },
     {
@@ -1498,6 +1702,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/643506-question-paper-pure-mathematics-and-comprehension-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 6, printed before part (b)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q06_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -1532,7 +1742,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0403174,
+              0.1915661,
+              0.9596826,
+              0.6572067
+            ],
+            "before_part": "6(b)"
+          }
+        ]
       },
       "depends_on_question_ids": [
         "OCR_H640_2020_NOVEMBER_03_Q06_d"
@@ -1594,9 +1816,9 @@
             "page": 8,
             "bbox": [
               0.0403174,
-              0.0761243,
+              0.074426,
               0.9596826,
-              0.1005882
+              0.1029295
             ]
           }
         ],
@@ -1665,6 +1887,12 @@
             "label": "Official insert / resource booklet",
             "url": "https://www.ocr.org.uk/Images/643506-question-paper-pure-mathematics-and-comprehension-insert.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Question 7, printed before part (b)",
+            "image_url": "assets/ocrmei/OCR_H640_2020_NOVEMBER_03/GAP_Q07_b.webp"
+          }
         ]
       },
       "provenance": {
@@ -1708,7 +1936,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0403174,
+              0.1123895,
+              0.9596826,
+              0.2296532
+            ],
+            "before_part": "7(b)"
+          }
+        ]
       }
     },
     {
@@ -1773,9 +2013,9 @@
             "page": 8,
             "bbox": [
               0.0403174,
-              0.610696,
+              0.6033254,
               0.9596826,
-              0.6351601
+              0.6429137
             ]
           }
         ],
@@ -1945,9 +2185,9 @@
             "page": 8,
             "bbox": [
               0.0403174,
-              0.7270913,
+              0.7244656,
               0.9596826,
-              0.7745348
+              0.7759303
             ]
           }
         ],
@@ -2190,9 +2430,9 @@
             "page": 9,
             "bbox": [
               0.0403174,
-              0.3004104,
+              0.2984956,
               0.9596826,
-              0.3581644
+              0.365004
             ]
           }
         ],

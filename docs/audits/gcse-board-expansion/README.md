@@ -295,3 +295,46 @@ of several equal sections) matches the cover total exactly; otherwise it is mark
 partial`, so its questions are practised one by one but it is never sat as a full paper.
 
 Art and Design J170 has no written exam (portfolio plus externally set task), so it is not included.
+
+### Subject expansion: AQA GCSE practice banks from official PDFs
+
+`python3 tools/boards/aqa/written_bank.py CODE ... --sources DIR [--write]` chops each catalogue paper's
+official question paper and mark scheme into one scored unit per printed tariff (source-pixel crops), with the
+part's own mark scheme crop (the whole question, or the neighbouring rows, where AQA's scheme does not split it;
+`scheme_scope` records which). A paper is imported only when its tariffs reconcile to the cover maximum, counting
+optional questions once. Listening units link the official audio. Spec tagging is component level.
+Per-paper outcome: [aqa-written-banks-gcse.json](aqa-written-banks-gcse.json).
+
+First batch: Dance 8236 (7 papers), Design and Technology 8552 (6; the specimen has no text layer), Economics 8136
+(14), French 8652 and German 8662 (Sample set 1, all six components each).
+
+Second batch ([aqa-written-banks-gcse-2.json](aqa-written-banks-gcse-2.json)): Level 2 Further Maths 8365 (12/12),
+Statistics 8382 (26/31; 2019 Paper 1 has no published scheme), Sociology 8192 (14/14), Media Studies 8572 (13/13).
+Music 8271 stays link-only (Section A is a listening paper and needs the audio).
+
+Second batch (`written_bank.py 8702 8261 8692`): English Literature 8702 (18 papers, including the 2021-22 adapted
+1M/1N/1P papers, whose cover is "answer one question"), Drama 8261 Component 1 (7; Section B offers each set play
+as its compulsory parts plus one of the two final parts, so options share parts) and Spanish 8692 (Sample set 1,
+all six components; Listening links the official MP3 and transcript).
+
+Eduqas English Language C700QS (`tools/boards/eduqas/bank.py EDUQAS_GCSE_ENGLANG_C700QS eduqasgcseenglang`):
+all 30 papers. Every unit links the paper's Resource Material insert and the question paper (Component 2 prints the
+second reading extract in the paper itself). Component 2 short-answer questions use the whole question's scheme
+(answers are printed after all its parts) and both Section B writing tasks share the Section B band scheme.
+
+## OCR GCSE sciences (`tools/boards/ocr/gcse_science.py`)
+
+Gateway J247–J250 and Twenty First Century J257–J260. `catalogue` reads each public OCR assessment page
+(June 2018 onwards plus November series) and the specification PDF: papers, tiers, and a spec outline of
+chapters/topics with their numbered sub-topics. `bank` chops every catalogue paper with
+`tools/boards/ocr/written_bank.py` (tariff-bounded source crops, mark-scheme row crops, totals reconciled
+to the cover); each unit's spec point is the sub-topic whose specification wording best matches the unit's
+text, among the topics its component examines. Two science-specific adjustments live in gcse_science.py:
+a wider scheme label column (indented "(ii)" rows) and answer lines such as "Total magnification = ... [2]"
+are not taken for a "Total" row. Per-paper results: `ocr-gcse-science-banks.json`. Papers left link-only
+are November 2020 (image-only scans) and a handful whose printed tariffs or scheme labels don't reconcile.
+
+```
+python3 -m tools.boards.ocr.gcse_science catalogue --sources /tmp/ocr/src
+python3 -m tools.boards.ocr.gcse_science bank J247 --sources /tmp/ocr/src --write --report docs/audits/gcse-board-expansion/ocr-gcse-science-banks.json
+```

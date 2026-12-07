@@ -122,10 +122,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.23
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_LIFE"
       ],
       "part_label": "(a)"
     },
@@ -199,10 +202,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_LIFE"
       ],
       "part_label": "(b)"
     },
@@ -276,10 +282,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_GOD"
       ],
       "part_label": "(c)"
     },
@@ -362,10 +371,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_PRAC"
       ],
       "part_label": "(d)"
     },
@@ -438,10 +450,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_PRAC"
       ],
       "part_label": "(a)"
     },
@@ -515,10 +530,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_PRAC"
       ],
       "part_label": "(b)"
     },
@@ -592,10 +610,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_PRAC"
       ],
       "part_label": "(c)"
     },
@@ -678,10 +699,13 @@
           }
         ],
         "review_status": "automated_source_checks",
-        "reviewer_type": "model"
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "primary_spec_points": [
-        "EDUQAS_C120QS_COMPONENT_U60"
+        "EDUQAS_C120QS_U60_PRAC"
       ],
       "part_label": "(d)"
     }
