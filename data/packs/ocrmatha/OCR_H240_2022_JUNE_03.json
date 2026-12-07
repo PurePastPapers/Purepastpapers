@@ -158,7 +158,7 @@
       "estimated_minutes": 2,
       "difficulty": "medium",
       "primary_spec_points": [
-        "OCR_H240_TP5"
+        "OCR_H240_TP2"
       ],
       "crossover_spec_points": [
         "OCR_H240_TP10"
@@ -208,9 +208,8 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label",
-        "tag_review": "model_inferred",
-        "tag_basis": "text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers",
-        "tag_confidence": 0.58
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     },
     {
@@ -2808,11 +2807,9 @@
       "estimated_minutes": 1,
       "difficulty": "easy",
       "primary_spec_points": [
-        "OCR_H240_TM1"
-      ],
-      "crossover_spec_points": [
         "OCR_H240_TM2"
       ],
+      "crossover_spec_points": [],
       "preview_text": "Question 13(e)",
       "include_in_custom_pool": true,
       "extended_response": false,
@@ -2899,7 +2896,9 @@
             "before_part": "13(b)"
           }
         ],
-        "scheme_repair": "7 Dec 2026: contains 13(b); misses its own rows; runs onto other pages"
+        "scheme_repair": "7 Dec 2026: contains 13(b); misses its own rows; runs onto other pages",
+        "tag_review": "model_reviewed",
+        "tag_basis": "reviewed 7 Dec 2026 from the question text and crop (model review, not teacher review)"
       }
     }
   ]
