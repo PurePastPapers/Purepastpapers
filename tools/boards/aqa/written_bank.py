@@ -30,6 +30,9 @@ REPO = Path(__file__).resolve().parents[3]
 QUALS = Path(__file__).resolve().parent / 'written_catalogue_quals.json'
 VERSION = 'aqa-written-bank-v1'
 MATHS = {'8365', '7367', '8382'}
+# Specs registered by gcse_written_catalogue.py rather than written_catalogue_quals.json.
+EXTRA = {'8702': {'sid': 'AQA_GCSE_ENGLIT_8702'}, '8261': {'sid': 'AQA_GCSE_DRAMA_8261'},
+         '8692': {'sid': 'AQA_GCSE_SPAN_8692'}}
 
 TARIFF = re.compile(r'\[(?:(\d) ?[x×] ?)?(\d{1,2}) marks?\]')
 BOXED = re.compile(r'^(\d) ?(\d)(?: ?\.)?(?: ?(\d)(?: (\d))?)?(?=\s|$)')   # "0 1 . 1" boxes, or "01" (2025 layout)
@@ -440,6 +443,22 @@ def choices(units, sections, total):
         rub = sec['rubric']
         if not rub:
             continue
+        parts = re.findall(r'answer either part (\d+\.\d+) or (?:part )?(\d+\.\d+)', rub, re.I)
+        if parts and len(sec['questions']) > 1:
+            # One set text per question, each with a choice of final part (AQA Drama Section B): an option is
+            # one question's compulsory parts plus one of its alternatives.
+            norm = lambda x: '.'.join(str(int(v)) for v in x.split('.'))
+            alts = {norm(x): norm(y) for x, y in dict.fromkeys(parts)}
+            alts.update({y: x for x, y in list(alts.items())})
+            options = []
+            for q in sec['questions']:
+                labels = [u['label'] for u in units if u['q'] == q]
+                base = [l for l in labels if l not in alts]
+                picks = [l for l in labels if l in alts]
+                options += [base + [l] for l in picks] or [base]
+            groups.append(options)
+            choose.append(1)
+            continue
         alt = re.findall(r'Question (\d+\.\d+) or (?:Question )?(\d+\.\d+)', rub)
         if alt:
             for x, y in dict.fromkeys(alt):
@@ -456,13 +475,17 @@ def choices(units, sections, total):
         groups.append([[u['label'] for u in units if u['q'] == q] for q in qs])
         choose.append(n)
     if not groups:
-        # Whole-paper "Answer either/one" rubric on the first page without sections.
+        # Whole-paper "Answer one question" rubric on the cover (AQA English Literature adapted papers 1M/1N/1P):
+        # accepted only when every question alone carries the paper total.
+        qs = list(dict.fromkeys(u['q'] for u in units))
+        if len(qs) > 1 and all(sum(u['marks'] for u in units if u['q'] == q) == total for q in qs):
+            return [[[u['label'] for u in units if u['q'] == q] for q in qs]], [1]
         return None
     marks = {u['label']: u['marks'] for u in units}
     counted = allm
     for g, n in zip(groups, choose):
         sums = sorted((sum(marks[l] for l in opt) for opt in g), reverse=True)
-        counted -= sum(sums) - sum(sums[:n])
+        counted -= sum(marks[l] for l in {l for opt in g for l in opt}) - sum(sums[:n])   # options may share parts
     return (groups, choose) if counted == total else None
 
 
@@ -576,6 +599,7 @@ def main():
     ap.add_argument('--min-share', type=float, default=0.0, help='skip a subject when fewer papers import')
     a = ap.parse_args()
     quals = json.loads(QUALS.read_text())
+    quals.update({c: v for c, v in EXTRA.items() if c not in quals})
     subjects = json.loads((REPO / 'data/subjects.json').read_text())
     index_path = REPO / 'data/packs/index.json'
     index = json.loads(index_path.read_text())

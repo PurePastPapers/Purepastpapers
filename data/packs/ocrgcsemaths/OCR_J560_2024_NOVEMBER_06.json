@@ -91,11 +91,11 @@
       "scheme_question_number": "1(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Complete the table to show all the possible totals. Set A Total 1 2 3 4 8 10 11 12 Set B 9 11 13 10 11 12 [2]",
@@ -123,8 +123,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=9",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -168,7 +168,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.26
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q01"
@@ -195,11 +197,11 @@
       "scheme_question_number": "1(b)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Find the probability that the total is a prime number. Give your answer as a fraction. (b) .......................................................... [2]",
@@ -227,8 +229,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=9",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -272,7 +274,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q01"
@@ -303,7 +307,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R9",
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 The price of a holiday increases from £320 to £340. Work out the percentage increase in the price of the holiday. ............................................",
@@ -329,8 +334,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=9",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -362,7 +367,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -391,7 +398,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 A bag contains only blue, green and red counters in the ratio 7 : 3 : 2. There are 76 more blue counters than green counters in the bag. Work out the total nu",
@@ -417,8 +424,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=10",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -450,7 +457,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       }
     },
     {
@@ -479,7 +488,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Calculate an estimate of the mean height of the 60 pear trees. (a) ...................................................... m [4]",
@@ -507,8 +516,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=10",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -552,7 +561,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q04"
@@ -579,11 +590,11 @@
       "scheme_question_number": "4(b)",
       "marks": 1,
       "estimated_minutes": 1,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Explain why it is not possible to use the information from this table to calculate the exact value of the mean height. .....................................",
@@ -611,8 +622,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=10",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -656,7 +667,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q04"
@@ -683,11 +696,11 @@
       "scheme_question_number": "5",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A5"
       ],
       "crossover_spec_points": [],
       "preview_text": "5 Rearrange this formula to make f the subject. k e = f .......................................................... [2]",
@@ -713,8 +726,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -746,7 +759,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.98
       }
     },
     {
@@ -771,11 +786,11 @@
       "scheme_question_number": "6(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) On the grid below, draw AB. [2]",
@@ -803,8 +818,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -848,7 +863,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.09
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q06"
@@ -875,11 +892,11 @@
       "scheme_question_number": "6(b)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Work out AC. J N K O K O [2] K O",
@@ -907,8 +924,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -952,7 +969,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.13
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q06"
@@ -979,11 +998,11 @@
       "scheme_question_number": "6(c)",
       "marks": 1,
       "estimated_minutes": 1,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A23"
       ],
       "crossover_spec_points": [],
       "preview_text": "(c) Write down BA. J N K O K O [1] K O",
@@ -1011,8 +1030,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1056,7 +1075,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.07
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q06"
@@ -1083,11 +1104,11 @@
       "scheme_question_number": "7",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R11"
       ],
       "crossover_spec_points": [],
       "preview_text": "7 The diagram represents a rectangular field. A and B are two trees. A straight path goes across the field. The path is always the same distance from A and B. C",
@@ -1113,8 +1134,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1146,7 +1167,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.07
       }
     },
     {
@@ -1171,11 +1194,11 @@
       "scheme_question_number": "8(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "8 (a) 198 and 495 are written below as the product of their prime factors. 2 2 198 = 2 # 3 # 11 495 = 3 # 5 # 11 Work out the highest common factor (HCF) of 198",
@@ -1202,8 +1225,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1237,7 +1260,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.91
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08"
@@ -1264,11 +1289,11 @@
       "scheme_question_number": "8(b)(i)",
       "marks": 1,
       "estimated_minutes": 1,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) To try and find the passcode, a computer hacker multiplies the highest common factor (HCF) of 198 and 495 by 5 and uses this as the lowest common multiple (",
@@ -1296,8 +1321,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=11",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1350,7 +1375,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.98
       },
       "part_label": "(b)(i)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q08"
@@ -1377,11 +1404,11 @@
       "scheme_question_number": "9(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "medium",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A23"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Show that the fifth term in the sequence is 6 + 3 x . [2]",
@@ -1409,8 +1436,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=12",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1454,7 +1481,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q09"
@@ -1481,11 +1510,11 @@
       "scheme_question_number": "9(b)",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A23"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) The sixth term in the sequence is 74. Find the value of x. (b) x = ..................................................... [4] © OCR 2024",
@@ -1513,8 +1542,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=12",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1567,7 +1596,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q09"
@@ -1598,7 +1629,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G17"
       ],
       "crossover_spec_points": [],
       "preview_text": "10 A bowl in the shape of a hemisphere with radius 15 cm is used to collect raindrops. 15 cm - 4 Assume each raindrop has the volume of a sphere of radius 3 # 1",
@@ -1624,8 +1655,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=9",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=13",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1666,7 +1697,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       }
     },
     {
@@ -1691,11 +1724,11 @@
       "scheme_question_number": "11(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A7"
       ],
       "crossover_spec_points": [],
       "preview_text": "11 (a) Here is a function. Input + 3 × 2 Output Complete the diagram below to show the inverse of the function. Input ............ ............ Output [2]",
@@ -1722,8 +1755,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=14",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1757,7 +1790,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.56
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q11"
@@ -1784,11 +1819,11 @@
       "scheme_question_number": "11(b)",
       "marks": 5,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A7"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Here is another function. Input × m + p Output When the input is 5, the output is 8.5. When the input is 10, the output is 11. Find the value of m and the v",
@@ -1815,8 +1850,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=14",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1850,7 +1885,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.43
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q11"
@@ -1877,11 +1914,11 @@
       "scheme_question_number": "12(a)",
       "marks": 3,
       "estimated_minutes": 3,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A22"
       ],
       "crossover_spec_points": [],
       "preview_text": "12 (a) Find all the possible integer values of x that satisfy the inequality 10 1 3 x - 2 G 21. (a) ........................................................... ",
@@ -1908,8 +1945,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=15",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -1943,7 +1980,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.76
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q12"
@@ -1970,11 +2009,11 @@
       "scheme_question_number": "12(b)",
       "marks": 1,
       "estimated_minutes": 1,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A22"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) An inequality is shown on the number line below. -7 -6 -5 -4 -3 -2 -1 0 1 2 3 Taylor says, You can write this inequality as {x: –3 < x < –6}. Explain why Ta",
@@ -2001,8 +2040,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=15",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2036,7 +2075,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.94
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q12"
@@ -2063,11 +2104,11 @@
       "scheme_question_number": "13",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A8"
       ],
       "crossover_spec_points": [],
       "preview_text": "13 Triangle A and triangle B are shown on the coordinate grid. y 8 7 6 5 4 A 3 2 1 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 x -1 -2 -3 -4 B -5 -6 -7 -8 Triangl",
@@ -2093,8 +2134,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=15",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2126,7 +2167,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -2151,11 +2194,11 @@
       "scheme_question_number": "14(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N7"
       ],
       "crossover_spec_points": [],
       "preview_text": "-1 ..............(a) N = .............. a [2]",
@@ -2183,8 +2226,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=13",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=16",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2228,7 +2271,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.18
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q14"
@@ -2255,11 +2300,11 @@
       "scheme_question_number": "14(b)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A17"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 2 ..............(b) N = .............. a [2]",
@@ -2287,8 +2332,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=13",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=16",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2332,7 +2377,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.21
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q14"
@@ -2359,11 +2406,11 @@
       "scheme_question_number": "15",
       "marks": 3,
       "estimated_minutes": 3,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A6"
       ],
       "crossover_spec_points": [],
       "preview_text": "2815 Prove that 1 .86o converts to the fraction . 15 You must show your working. [3]",
@@ -2389,8 +2436,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=13",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=16",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2422,7 +2469,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -2447,11 +2496,11 @@
       "scheme_question_number": "16",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "16 Work out the exact value of x in this triangle. Not to scale x cm 7 cm 30° 6 3 cm x = ...................................................... [4]",
@@ -2477,8 +2526,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=17",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2510,7 +2559,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.28
       }
     },
     {
@@ -2535,11 +2586,11 @@
       "scheme_question_number": "17(a)",
       "marks": 3,
       "estimated_minutes": 3,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_P6"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Use the information to complete the tree diagram. Timing Condition Damaged 0.1 On time 0.6 Not damaged ............ Damaged ............ ............ Late N",
@@ -2567,8 +2618,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=15",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=17",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2612,7 +2663,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q17"
@@ -2639,11 +2692,11 @@
       "scheme_question_number": "17(b)",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_P9"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Given that a parcel arrives damaged, find the probability that it also arrived on time. (b) ........................................................... [4] ",
@@ -2671,8 +2724,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=15",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=17",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2716,7 +2769,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q17"
@@ -2743,11 +2798,12 @@
       "scheme_question_number": "18",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R9",
+        "OCR_J560_R10"
       ],
       "crossover_spec_points": [],
       "preview_text": "18 y is inversely proportional to x2. Find the percentage decrease in y when x is increased by 25%. ....................................................... % [4",
@@ -2773,8 +2829,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=18",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2806,7 +2862,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -2831,11 +2889,11 @@
       "scheme_question_number": "19(a)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Work out the average rate of change in the depth of the water over the 10 hours. (a) ....................................... cm per hour [2]",
@@ -2863,8 +2921,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=18",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -2908,7 +2966,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q19"
@@ -2935,11 +2995,11 @@
       "scheme_question_number": "19(b)",
       "marks": 4,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N14"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Use the graph to estimate the rate of change in the depth of the water at 17.00. You must show working to support your estimate. (b) .......................",
@@ -2967,8 +3027,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=18",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -3021,7 +3081,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q19"
@@ -3052,7 +3114,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 4 2 20 (4 x + a )(4 x - a )(x + 2 ) = 16 x + bx - 50 Find the two possible pairs of values for a and b. You must show your working. Pair 1: a = ..............",
@@ -3078,8 +3140,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=18",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=19",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -3120,7 +3182,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.08
       }
     },
     {
@@ -3145,11 +3209,11 @@
       "scheme_question_number": "21",
       "marks": 5,
       "estimated_minutes": 4,
-      "difficulty": "medium",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G16"
       ],
       "crossover_spec_points": [],
       "preview_text": "21 The diagram shows a cuboid ABCDEFGH. A B D C Not to scale 15 cm E F 7 cm H G 24 cm FB = 15 cm, GF = 7 cm and HG = 24 cm. Calculate the angle BHF. You must sh",
@@ -3175,8 +3239,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=19",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=20",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -3208,7 +3272,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -3233,11 +3299,11 @@
       "scheme_question_number": "22(a)(i)",
       "marks": 1,
       "estimated_minutes": 1,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) y Not to scale 1 O 4 x (a)(i) ........................................................... [1]",
@@ -3265,8 +3331,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=20",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=21",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -3310,7 +3376,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.22
       },
       "part_label": "(a)(i)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22"
@@ -3337,11 +3405,11 @@
       "scheme_question_number": "22(b)",
       "marks": 2,
       "estimated_minutes": 2,
-      "difficulty": "easy",
+      "difficulty": "hard",
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G20"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) A graph is drawn on the axes below. y Not to scale 1 0 x 130° r° 360° -1 The equation of the graph is y = sin ( x + p) , where 0 ° G x G 360 ° . The x-inter",
@@ -3368,8 +3436,8 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
-        "difficulty_basis": "Printed tariff estimate",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
         "question_source_url": "https://www.ocr.org.uk/Images/741974-question-paper-paper-6.pdf#page=21",
         "scheme_source_url": "https://www.ocr.org.uk/Images/741967-mark-scheme-paper-6.pdf#page=21",
         "question_source_sha256": "f4690ab0b3c2686556eae0339eb9906a4197c3c53049724433da01be0faa3430",
@@ -3403,7 +3471,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_NOVEMBER_06_Q22"

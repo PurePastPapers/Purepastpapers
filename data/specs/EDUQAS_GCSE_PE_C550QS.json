@@ -4,23 +4,140 @@
   "source_url": "https://www.eduqas.co.uk/qualifications/physical-education-gcse/#tab_pastpapers",
   "sections": [
     {
-      "id": "EDUQAS_C550QS_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "EDUQAS_C550QS_APP",
+      "code": "APP",
+      "title": "Applied anatomy, physiology and exercise science",
       "topics": [
         {
-          "id": "EDUQAS_C550QS_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "EDUQAS_C550QS_APP_T1",
+          "code": "1",
+          "title": "Anatomy and physiology",
           "points": [
             {
-              "id": "EDUQAS_C550QS_COMPONENT_1",
-              "code": "1",
-              "title": "Component 1: Introduction to Physical Education"
+              "id": "EDUQAS_C550QS_APP_A1",
+              "code": "A1",
+              "title": "Skeletal and muscular systems, joints and movement analysis"
+            },
+            {
+              "id": "EDUQAS_C550QS_APP_A2",
+              "code": "A2",
+              "title": "Cardiovascular and respiratory systems"
+            },
+            {
+              "id": "EDUQAS_C550QS_APP_A3",
+              "code": "A3",
+              "title": "Energy systems and recovery"
+            }
+          ]
+        },
+        {
+          "id": "EDUQAS_C550QS_APP_T3",
+          "code": "3",
+          "title": "Health, fitness and training",
+          "points": [
+            {
+              "id": "EDUQAS_C550QS_APP_T1",
+              "code": "T1",
+              "title": "Components of fitness and fitness testing"
+            },
+            {
+              "id": "EDUQAS_C550QS_APP_T2",
+              "code": "T2",
+              "title": "Principles and methods of training, injury and performance aids"
+            },
+            {
+              "id": "EDUQAS_C550QS_APP_T3",
+              "code": "T3",
+              "title": "Health, wellbeing and lifestyle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EDUQAS_C550QS_PSY",
+      "code": "PSY",
+      "title": "Sport psychology and skill acquisition",
+      "topics": [
+        {
+          "id": "EDUQAS_C550QS_PSY_T1",
+          "code": "4",
+          "title": "Skill acquisition and sport psychology",
+          "points": [
+            {
+              "id": "EDUQAS_C550QS_PSY_S1",
+              "code": "S1",
+              "title": "Skill classification, learning, practice and feedback"
+            },
+            {
+              "id": "EDUQAS_C550QS_PSY_S2",
+              "code": "S2",
+              "title": "Motivation, arousal, anxiety, personality and goal setting"
+            },
+            {
+              "id": "EDUQAS_C550QS_PSY_S3",
+              "code": "S3",
+              "title": "Groups, teams and leadership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EDUQAS_C550QS_SOC",
+      "code": "SOC",
+      "title": "Socio-cultural issues in sport",
+      "topics": [
+        {
+          "id": "EDUQAS_C550QS_SOC_T1",
+          "code": "5",
+          "title": "Sport and society",
+          "points": [
+            {
+              "id": "EDUQAS_C550QS_SOC_C1",
+              "code": "C1",
+              "title": "Participation, barriers and engagement patterns"
+            },
+            {
+              "id": "EDUQAS_C550QS_SOC_C2",
+              "code": "C2",
+              "title": "Commercialisation, media and sponsorship"
+            },
+            {
+              "id": "EDUQAS_C550QS_SOC_C3",
+              "code": "C3",
+              "title": "Ethics, deviance and sportsmanship"
+            },
+            {
+              "id": "EDUQAS_C550QS_SOC_C4",
+              "code": "C4",
+              "title": "History and development of sport; technology in sport"
+            },
+            {
+              "id": "EDUQAS_C550QS_SOC_C5",
+              "code": "C5",
+              "title": "Sport and national policy, talent and elite performance"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "Eduqas GCSE Physical Education C550 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "EDUQAS_C550QS_APP_A1",
+    "EDUQAS_C550QS_APP_A2",
+    "EDUQAS_C550QS_APP_A3",
+    "EDUQAS_C550QS_APP_T1",
+    "EDUQAS_C550QS_APP_T2",
+    "EDUQAS_C550QS_APP_T3",
+    "EDUQAS_C550QS_PSY_S1",
+    "EDUQAS_C550QS_PSY_S2",
+    "EDUQAS_C550QS_PSY_S3",
+    "EDUQAS_C550QS_SOC_C1",
+    "EDUQAS_C550QS_SOC_C2",
+    "EDUQAS_C550QS_SOC_C3",
+    "EDUQAS_C550QS_SOC_C4",
+    "EDUQAS_C550QS_SOC_C5"
   ]
 }

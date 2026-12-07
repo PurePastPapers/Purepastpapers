@@ -110,7 +110,8 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Table 1 shows some features of greenhouse gases. Complete Table 1 by adding information to the boxes that are blank. Table 1 Human activity Global Method to red",
@@ -136,7 +137,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=2",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=4",
@@ -180,7 +181,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -209,7 +212,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "In 2012, the melting of land ice was estimated to raise sea level by 1.8 mm yr –1. Use Figure 1 to calculate Antarctica’s contribution to sea-level rise in mm y",
@@ -236,7 +239,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=4",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=5",
@@ -281,7 +284,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.28
       },
       "part_label": "02.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q02"
@@ -312,7 +317,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The melting of 395 km3 of land ice is estimated to raise global sea level by 1.0 mm. Use Figure 1 to calculate the sea-level rise in metres if all the land ice ",
@@ -339,7 +344,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=5",
@@ -384,7 +389,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.25
       },
       "part_label": "02.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q02"
@@ -415,7 +422,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Give one factor, other than the melting of land ice, that may contribute to sea-level rise.",
@@ -442,7 +449,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=5",
@@ -487,7 +494,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.24
       },
       "part_label": "02.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q02"
@@ -518,7 +527,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State one remote sensing system that may be used to estimate the volume of ice in Antarctica.",
@@ -545,7 +554,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=5",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=5",
@@ -599,7 +608,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.29
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q02"
@@ -630,7 +641,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 2 and Table 2 to calculate the difference in CO2 emissions if uranium is extracted from 5 tonnes of 0.5% ore grade instead of 5 tonnes of 2% ore grad",
@@ -657,7 +668,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=6",
@@ -702,7 +713,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.76
       },
       "part_label": "03.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q03"
@@ -733,7 +746,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe one method that may be used to locate uranium ore deposits.",
@@ -760,7 +773,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=6",
@@ -805,7 +818,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q03"
@@ -836,7 +851,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State two methods that may be used to reduce the radiation dose received by workers exposed to radioactive materials, such as uranium. 1 2",
@@ -863,7 +878,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=7",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=7",
@@ -908,7 +923,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "03.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q03"
@@ -939,7 +956,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "New technologies to extract metals from low-grade ore deposits and other sources are being developed. Explain how new technologies to extract metals from low-gr",
@@ -966,7 +983,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=8",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=7",
@@ -1038,7 +1055,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.58
       },
       "part_label": "03.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q03"
@@ -1069,7 +1088,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use information in Figure 3 to calculate the percentage (%) reduction in the area affected by aircraft noise above 70 dBA achieved by aircraft design C compared",
@@ -1096,7 +1116,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=10",
@@ -1141,7 +1161,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q04"
@@ -1172,7 +1194,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe one method that may have been used to obtain noise contour data around an airport as shown in Figure 3.",
@@ -1199,7 +1222,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=11",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=10",
@@ -1244,7 +1267,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q04"
@@ -1275,7 +1300,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how two named changes in aircraft design have contributed to the reduction in aircraft noise emissions. 1 2",
@@ -1302,7 +1327,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=10",
@@ -1347,7 +1372,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q04"
@@ -1378,7 +1405,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Outline how one change in aircraft flight operation may reduce noise pollution around an airport.",
@@ -1405,7 +1432,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=12",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=11",
@@ -1459,7 +1486,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "04.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q04"
@@ -1490,7 +1519,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Why do the two designs of HAWT produce no power at wind speeds lower than 3 ms–1?",
@@ -1517,7 +1546,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=12",
@@ -1562,7 +1591,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q05"
@@ -1593,7 +1624,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Calculate the ratio of the power output of the wind lens HAWT to that of the conventional HAWT at a wind speed of 10 ms–1. Show your working.",
@@ -1620,7 +1651,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=12",
@@ -1665,7 +1696,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q05"
@@ -1696,7 +1729,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "State three variables that would need to be standardised in order to compare power outputs of HAWTs of different designs. 1 2 3",
@@ -1723,7 +1756,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=15",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=12",
@@ -1768,7 +1801,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.5
       },
       "part_label": "05.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q05"
@@ -1799,7 +1834,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use information in Figure 6 and Table 3 to suggest the advantages of offshore windfarms instead of onshore windfarms.",
@@ -1826,7 +1861,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=17",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=12",
@@ -1889,7 +1924,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "05.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q05"
@@ -1920,7 +1957,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Identify the appropriate energy conversions involved when a fuel cell uses hydrogen gas. Shade one box only. A Chemical energy converted to electrical energy an",
@@ -1947,7 +1984,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2001,7 +2038,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2032,7 +2071,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how the use of hydrogen storage and fuel cells increases the extent to which solar power can be exploited.",
@@ -2059,7 +2098,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=19",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2113,7 +2152,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2144,7 +2185,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 7 to calculate the difference in the rate of temperature decline for the first 10 minutes between container A and container C. Give your answer to tw",
@@ -2171,7 +2212,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2225,7 +2266,9 @@
             ]
           }
         ],
-        "part_scheme_check": "shared_with_06.2"
+        "part_scheme_check": "shared_with_06.2",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2256,7 +2299,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "The specific heat capacity of water is 4200 J kg–1 °C. Use Figure 7 to calculate the total energy lost in kilojoules by container C during the first 60 minutes.",
@@ -2283,7 +2326,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2337,7 +2380,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2368,7 +2413,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "State two environmental conditions that should be standardised for this investigation to produce valid results. 1 2",
@@ -2395,7 +2440,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=21",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2449,7 +2494,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.5",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2480,7 +2527,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the importance of the results of this study for the design of thermal energy stores.",
@@ -2507,7 +2554,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=22",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=13",
@@ -2570,7 +2617,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "06.6",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q06"
@@ -2601,7 +2650,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest how soil samples may have been collected to ensure that the results represented the normal conditions in the field.",
@@ -2628,7 +2678,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=14",
@@ -2682,7 +2732,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q07"
@@ -2713,7 +2765,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe one method that may be used to measure the bulk density of soil from the field.",
@@ -2740,7 +2793,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=23",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=14",
@@ -2803,7 +2856,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "07.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q07"
@@ -2834,7 +2889,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The scientists needed to sample trees to produce data that were representative of each plantation. Describe one sampling method that may have been used.",
@@ -2861,7 +2916,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=24",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=15",
@@ -2915,7 +2970,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q08"
@@ -2946,7 +3003,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use Figure 8 and Table 5 to calculate the change in AGC between trees with ages of 30 years and 40 years. Give your answer to two significant figures. Show your",
@@ -2973,7 +3030,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=25",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=15",
@@ -3027,7 +3084,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q08"
@@ -3058,7 +3117,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use information from Figure 8 and Table 5 to suggest the optimum age of harvesting to maximise the rate of carbon sequestration and explain why this is the opti",
@@ -3085,7 +3144,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=16",
@@ -3139,7 +3198,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q08"
@@ -3170,7 +3231,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain how the way timber is used may affect the long-term storage of carbon.",
@@ -3197,7 +3258,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=26",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=16",
@@ -3260,7 +3321,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "08.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q08"
@@ -3291,7 +3354,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_B1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Use the information in Table 6 to identify the food sample that could be sold legally. Shade one box only. A Amitraz B Diafenthiuron C Dimethoate D Dithiocarbam",
@@ -3318,7 +3382,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=28",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=17",
@@ -3381,7 +3445,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -3412,7 +3478,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_B1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest three other factors that may be considered when selecting food items for testing to ensure that the pesticide residue levels are representative. 1 2 3",
@@ -3439,7 +3505,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=29",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=17",
@@ -3502,7 +3568,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -3533,7 +3601,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "The food samples collected were individually wrapped before being sent for analysis of pesticide levels. Why is this less important for samples containing syste",
@@ -3560,7 +3628,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=29",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=17",
@@ -3623,7 +3691,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -3654,7 +3724,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_B1",
+        "AQA_7447_ENV_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Suggest why pesticide residue levels in samples of a single type of food may show high variability.",
@@ -3681,7 +3752,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=29",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=17",
@@ -3744,7 +3815,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -3775,7 +3848,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "One common group of pesticides are pyrethroid insecticides. Describe three advantages of using pyrethroids. 1 2 3",
@@ -3802,7 +3875,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=30",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=17",
@@ -3874,7 +3947,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.5",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -3905,7 +3980,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Pesticides may affect living organisms both directly and indirectly. Describe three indirect effects of pesticides on living organisms. 1 2 3",
@@ -3932,7 +4007,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=30",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=19",
@@ -4004,7 +4079,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_label_or_wording_in_order"
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "09.6",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q09"
@@ -4035,7 +4112,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P1",
+        "AQA_7447_ENV_O1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the extent to which improvements in technology have reduced atmospheric pollution on local, regional and global scales.",
@@ -4061,7 +4139,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=35",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=22",
@@ -4105,7 +4183,9 @@
             ]
           }
         ],
-        "part_scheme_check": "shared_with_10.4"
+        "part_scheme_check": "shared_with_10.4",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "11.1",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q11"
@@ -4136,7 +4216,8 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "AQA_7447_COMPONENT_1"
+        "AQA_7447_ENV_P2",
+        "AQA_7447_ENV_E1"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the extent to which improvements in soil management may reduce damage to the environment on local, regional and global scales.",
@@ -4162,7 +4243,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/9ac37d5b2dfb5316e875da40fcd60c1058ec6e1c.pdf#page=35",
         "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a5cb94e87a99449ebea024ad9b58dc6fe1112dd7.pdf#page=22",
@@ -4224,7 +4305,9 @@
             ]
           }
         ],
-        "part_scheme_check": "shared_with_10.4"
+        "part_scheme_check": "shared_with_10.4",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       },
       "part_label": "11.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_01_Q11"

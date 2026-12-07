@@ -4,28 +4,104 @@
   "source_url": "https://www.aqa.org.uk/subjects/environmental-science/a-level/environmental-science-7447/specification",
   "sections": [
     {
-      "id": "AQA_7447_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "AQA_7447_ENV",
+      "code": "ENV",
+      "title": "Environmental science",
       "topics": [
         {
-          "id": "AQA_7447_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "AQA_7447_ENV_T1",
+          "code": "1",
+          "title": "The living environment",
           "points": [
             {
-              "id": "AQA_7447_COMPONENT_1",
-              "code": "1",
-              "title": "Paper 1"
+              "id": "AQA_7447_ENV_L1",
+              "code": "L1",
+              "title": "Conservation of biodiversity and ecosystems"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7447_ENV_T2",
+          "code": "2",
+          "title": "The physical environment",
+          "points": [
+            {
+              "id": "AQA_7447_ENV_P1",
+              "code": "P1",
+              "title": "Atmosphere: climate change, ozone and air quality"
             },
             {
-              "id": "AQA_7447_COMPONENT_2",
-              "code": "2",
-              "title": "Paper 2"
+              "id": "AQA_7447_ENV_P2",
+              "code": "P2",
+              "title": "Hydrosphere, lithosphere, biogeochemical cycles and soils"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7447_ENV_T3",
+          "code": "3",
+          "title": "Energy resources",
+          "points": [
+            {
+              "id": "AQA_7447_ENV_E1",
+              "code": "E1",
+              "title": "Energy resources and energy conservation"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7447_ENV_T4",
+          "code": "4",
+          "title": "Pollution",
+          "points": [
+            {
+              "id": "AQA_7447_ENV_O1",
+              "code": "O1",
+              "title": "Pollution: air, water, noise, solid waste"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7447_ENV_T5",
+          "code": "5",
+          "title": "Biological resources",
+          "points": [
+            {
+              "id": "AQA_7447_ENV_B1",
+              "code": "B1",
+              "title": "Agriculture, fisheries and forestry"
+            }
+          ]
+        },
+        {
+          "id": "AQA_7447_ENV_T6",
+          "code": "6",
+          "title": "Sustainability and research methods",
+          "points": [
+            {
+              "id": "AQA_7447_ENV_S1",
+              "code": "S1",
+              "title": "Sustainability and environmental management"
+            },
+            {
+              "id": "AQA_7447_ENV_S2",
+              "code": "S2",
+              "title": "Research methods, sampling and statistics"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "AQA A-level Environmental Science 7447 content areas; questions tagged by keyword rules and a text model",
+  "point_order": [
+    "AQA_7447_ENV_L1",
+    "AQA_7447_ENV_P1",
+    "AQA_7447_ENV_P2",
+    "AQA_7447_ENV_E1",
+    "AQA_7447_ENV_O1",
+    "AQA_7447_ENV_B1",
+    "AQA_7447_ENV_S1",
+    "AQA_7447_ENV_S2"
   ]
 }

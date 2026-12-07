@@ -312,6 +312,15 @@ Second batch ([aqa-written-banks-gcse-2.json](aqa-written-banks-gcse-2.json)): L
 Statistics 8382 (26/31; 2019 Paper 1 has no published scheme), Sociology 8192 (14/14), Media Studies 8572 (13/13).
 Music 8271 stays link-only (Section A is a listening paper and needs the audio).
 
+Second batch (`written_bank.py 8702 8261 8692`): English Literature 8702 (18 papers, including the 2021-22 adapted
+1M/1N/1P papers, whose cover is "answer one question"), Drama 8261 Component 1 (7; Section B offers each set play
+as its compulsory parts plus one of the two final parts, so options share parts) and Spanish 8692 (Sample set 1,
+all six components; Listening links the official MP3 and transcript).
+
+Eduqas English Language C700QS (`tools/boards/eduqas/bank.py EDUQAS_GCSE_ENGLANG_C700QS eduqasgcseenglang`):
+all 30 papers. Every unit links the paper's Resource Material insert and the question paper (Component 2 prints the
+second reading extract in the paper itself). Component 2 short-answer questions use the whole question's scheme
+(answers are printed after all its parts) and both Section B writing tasks share the Section B band scheme.
 
 ## OCR GCSE sciences (`tools/boards/ocr/gcse_science.py`)
 

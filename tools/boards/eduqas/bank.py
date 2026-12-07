@@ -56,7 +56,7 @@ DOTS = re.compile(r"^[\s.…_·]*$|^[.…_]{8,}")
 NOISE = re.compile(r"^(©\s*WJEC|Turn over|Examiner|only$|\(?[ABC]\d{3}[A-Z0-9]{2,4}-\d\)?|\d{1,2}$|[A-Z]{2}\*|PMT$)|"
                    r"^\d{2,}[A-Z0-9]*$|^[A-Z0-9]{8,}$", re.I)
 STOP = re.compile(r"^(END OF (?:PAPER|EXAMINATION|QUESTION PAPER)|For continuation only|Additional page|"
-                  r"Question number Additional)", re.I)
+                  r"Question number Additional|(?:COMPONENT \d )?ASSESSMENT OBJECTIVE (?:WEIGHTINGS|GRID))", re.I)
 ROMAN = ("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix")
 ITEM_SKIP = re.compile(r"^(Compulsory question|Choose one|Option \d|Either|Or\b|Answer\b)", re.I)
 BLANK = re.compile(r"^BLANK PAGE|^PLEASE DO NOT WRITE|^ON THIS PAGE", re.I)
@@ -73,7 +73,7 @@ def lines(pdf, first, right=RIGHT):
         for line in page.extract_text_lines():
             text = re.sub(r"\s+(?:Examiner\s+)?only$|\s+Examiner$", "", line["text"].strip())
             text = re.sub(r"^QUESTION ([1-9]\d?)$", r"\1.", text)   # History: "QUESTION 3" heads a question
-            if line["top"] < 50 or line["bottom"] > page.height - 42 or line["x0"] > right - 8 or NOISE.match(text):
+            if line["top"] < (44 if re.match(r"^[1-9] [1-9] [A-Z(“]", text) else 50) or line["bottom"] > page.height - 42 or line["x0"] > right - 8 or NOISE.match(text):
                 continue
             if STOP.match(text):
                 return out
@@ -232,6 +232,11 @@ def schemes(path, units):
         for row in stream:   # boxed numbers "0 3 (a)" read as "3. (a)"
             if two:
                 row["text"] = re.sub(r"^([1-9])\.([1-9])(?=\s|$)", r"\1\2.", row["text"])
+                # English Language C700U20: "1 1 a) ...", then "b) ...", "2 1 + 2 2 ...", "Question 2.1 - ..."
+                row["text"] = re.sub(r"^([1-9]) ([1-9]) ([a-h])\)\s*", r"\1\2. (\3) ", row["text"])
+                row["text"] = re.sub(r"^([a-h])\)\s+", r"(\1) ", row["text"])
+                row["text"] = re.sub(r"^Question ([1-9])[. ]([1-9])(?=\s|$)", r"Question \1\2", row["text"])
+                row["text"] = re.sub(r"^([1-9]) ([1-9]) \+ ([1-9]) ([1-9])(?=\s|$)", r"\1\2. ", row["text"])
             row["text"] = re.sub(r"^Q ?(\d{1,2})(?=\s|$)", r"Question \1", row["text"])   # English Literature: "Q1 (i)", "Q6"
             row["text"] = re.sub(r"^0 ?([1-9])(?=\s|$)", r"\1.", re.sub(r"^([1-9]) (\d)(?=\s+\(|\s+[A-Z“‘\"']|$)", r"\1\2.", row["text"]))
         for i, row in enumerate(stream):
@@ -259,7 +264,7 @@ def schemes(path, units):
                     q, part = numbered[i][1], numbered[i][2]
                     continue
                 m = re.match(r"^\(([a-h])\)\s*(?:\(((?:i|ii|iii|iv|v|vi|vii|viii))\))?", row["text"])
-                if q and m and row["x0"] < 120:
+                if q and m and row["x0"] < 150:
                     part = m.group(1)
                     heads.append((i, q, part, m.group(2)))
                     continue
@@ -267,9 +272,34 @@ def schemes(path, units):
                 if q and m and row["x0"] < 150:   # "(ii)" alone: the next sub-part of the current part (or question)
                     heads.append((i, q, part, m.group(1)))
             heads.sort()
+        if two:   # C700U20 Section B: both writing tasks share one scheme ("2 1 + 2 2", or no number at all)
+            have = {h[1] for h in heads}
+            missing = [u["q"] for u in units if re.fullmatch(r"2\d", u["q"]) and u["q"] not in have]
+            if missing:
+                anchor = next((h[0] for h in heads if re.fullmatch(r"2\d", h[1])), None)
+                if anchor is None:
+                    last = max((h[0] for h in heads), default=-1)
+                    anchor = next((i for i, r in enumerate(stream) if i > last
+                                   and re.match(r"^(SECTION B|Section B)\b", r["text"])), None)
+                if anchor is not None:
+                    if not HEAD.match(stream[anchor]["text"]):
+                        stream[anchor]["text"] = f"{missing[0]}. " + stream[anchor]["text"]
+                    heads = sorted(heads + [(anchor, q, None, None) for q in missing])
         found, at = {}, 0
         order = []
+        seen, repeated = set(), set()
+        for h in heads:   # C700U20 prints a question's parts, then their answers "(a) ... (b) ...": one scheme
+            if h[2] and (h[1], h[2], h[3]) in seen:
+                repeated.add(h[1])
+            seen.add((h[1], h[2], h[3]))
+        writing = [h[0] for h in heads if two and re.fullmatch(r"2\d", h[1])]
         for u in units:
+            if u["q"] in repeated:
+                order.append((u["label"], min(h[0] for h in heads if h[1] == u["q"]), "question"))
+                continue
+            if writing and re.fullmatch(r"2\d", u["q"]):   # Section B writing: one band scheme plus task guidance
+                order.append((u["label"], writing[0], "section"))
+                continue
             exact = next((h for h in heads if h[0] >= at and (h[1], h[2], h[3]) == (u["q"], u["part"], u["sub"])), None)
             if exact is None:   # a misprinted heading ("4 (b)" twice): the next unused heading of the same question
                 used = {o[1] for o in order}
@@ -295,7 +325,9 @@ def schemes(path, units):
         starts = sorted({h[0] for h in heads})
         for label, start, scope in order:
             later = [s for s in starts if s > start]
-            if scope == "question":   # the whole question: up to the next question's first heading
+            if scope == "section":
+                later, scope = [], "question"
+            elif scope == "question":   # the whole question: up to the next question's first heading
                 q = stream[start]["text"]
                 qn = HEAD.match(q).group(1)
                 later = [h[0] for h in heads if h[0] > start and h[1] != qn]
@@ -358,6 +390,9 @@ def build_paper(paper, subject, slug, spec_point):
         assets[name] = {"sha256": hashlib.sha256(data).hexdigest(), "base64": base64.b64encode(data).decode()}
         return f"assets/{slug}/{pid}/{name}"
 
+    booklet = paper.get("resource_booklet_pdf_url")   # e.g. English Language "Resource Material" insert
+    resources = {"official_resources": [{"label": "Resource Material", "url": booklet}],
+                 "full_question_pdf_url": qp} if booklet else {}   # the paper also prints an extract
     stem_urls = {k: asset(f"Q{int(k[0]):02d}{'_' + k[1].upper() if k[1] else ''}_stem.webp", qr.crop(v)) for k, v in stems.items()}
     whole_scheme = {}
     per_minute = paper["duration_minutes"] / paper["total_marks"]
@@ -389,7 +424,7 @@ def build_paper(paper, subject, slug, spec_point):
             "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(u["regions"])),
                         "mark_scheme_html": "", "mark_scheme_image_url": scheme_url},
             "scheme_scope": scope, "scheme_question_number": u["label"] if scope == "part" else u["q"],
-            "context": {"stem_image_url": stem} if stem else {},
+            "context": {**({"stem_image_url": stem} if stem else {}), **resources},
             "provenance": {"review_status": "automated_reconciled", "reviewer_type": "script",
                            "question_source_sha256": qsha, "scheme_source_sha256": msha,
                            "source_regions": u["regions"], "scheme_regions": regions_ms,
