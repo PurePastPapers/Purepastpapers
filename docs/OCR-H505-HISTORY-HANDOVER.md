@@ -29,9 +29,7 @@ Re-check these on OCR's page; once fixed, re-run the steps below.
 ## Rebuild
 
 ```
-python3 /path/fetch (any script that calls tools.boards.ocr.discover.verify_document for each
-listed document) into CACHE/sources, with CACHE/H505-assessment.html saved from
-https://www.ocr.org.uk/qualifications/as-and-a-level/history-a-h105-h505-from-2015/assessment/
+python3 -m tools.ocrhum.fetch_sources CACHE --code H505
 python3 -m tools.ocrhum.sources CACHE --code H505
 python3 -m tools.ocrhum.build_humanities CACHE/sources --code H505
 python3 -m tools.ocrhum.drop_removed CACHE/sources --code H505
