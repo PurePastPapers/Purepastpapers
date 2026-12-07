@@ -245,7 +245,14 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Question 2, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q02_b.webp"
+          }
+        ]
+      },
       "provenance": {
         "review_status": "auto_extracted",
         "question_source_sha256": "9fcf1e90dc293c0c9660ca9bdccf1534c81836c5ae34abd5d8aab93d21d8c48d",
@@ -278,7 +285,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0403174,
+              0.2842027,
+              0.9596826,
+              0.3072462
+            ],
+            "before_part": "2(b)"
+          }
+        ]
       }
     },
     {
@@ -319,7 +338,14 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(c)",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Question 2, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q02_b.webp"
+          }
+        ]
+      },
       "provenance": {
         "review_status": "auto_extracted",
         "question_source_sha256": "9fcf1e90dc293c0c9660ca9bdccf1534c81836c5ae34abd5d8aab93d21d8c48d",
@@ -352,7 +378,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0403174,
+              0.2842027,
+              0.9596826,
+              0.3072462
+            ],
+            "before_part": "2(b)"
+          }
+        ]
       }
     },
     {
@@ -588,7 +626,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2022_JUNE_03_Q04_a"
+      ]
     },
     {
       "question_id": "OCR_H240_2022_JUNE_03_Q05_a",
@@ -1807,6 +1848,10 @@
           {
             "label": "Question 11",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q11.webp"
+          },
+          {
+            "label": "Question 11, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q11_b.webp"
           }
         ]
       },
@@ -1851,7 +1896,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.0403174,
+              0.4948124,
+              0.9596826,
+              0.5297324
+            ],
+            "before_part": "11(b)"
+          }
+        ]
       }
     },
     {
@@ -2068,6 +2125,10 @@
           {
             "label": "Question 12",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q12.webp"
+          },
+          {
+            "label": "Question 12, printed before part (c)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q12_c.webp"
           }
         ]
       },
@@ -2103,7 +2164,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.2699509,
+              0.9596826,
+              0.2906192
+            ],
+            "before_part": "12(c)"
+          }
+        ]
       }
     },
     {
@@ -2152,6 +2225,14 @@
           {
             "label": "Question 12",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q12.webp"
+          },
+          {
+            "label": "Question 12, printed before part (c)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q12_c.webp"
+          },
+          {
+            "label": "Question 12, printed before part (d)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q12_d.webp"
           }
         ]
       },
@@ -2187,7 +2268,29 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.2699509,
+              0.9596826,
+              0.2906192
+            ],
+            "before_part": "12(c)"
+          },
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.3697134,
+              0.9596826,
+              0.3919652
+            ],
+            "before_part": "12(d)"
+          }
+        ]
       }
     },
     {
@@ -2318,6 +2421,10 @@
           {
             "label": "Question 13",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q13.webp"
+          },
+          {
+            "label": "Question 13, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q13_b.webp"
           }
         ]
       },
@@ -2353,7 +2460,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.6191196,
+              0.9596826,
+              0.6587902
+            ],
+            "before_part": "13(b)"
+          }
+        ]
       }
     },
     {
@@ -2401,6 +2520,10 @@
           {
             "label": "Question 13",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q13.webp"
+          },
+          {
+            "label": "Question 13, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q13_b.webp"
           }
         ]
       },
@@ -2499,7 +2622,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.6191196,
+              0.9596826,
+              0.6587902
+            ],
+            "before_part": "13(b)"
+          }
+        ]
       }
     },
     {
@@ -2547,6 +2682,10 @@
           {
             "label": "Question 13",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q13.webp"
+          },
+          {
+            "label": "Question 13, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q13_b.webp"
           }
         ]
       },
@@ -2567,30 +2706,12 @@
         ],
         "scheme_regions": [
           {
-            "page": 26,
-            "bbox": [
-              0.023755,
-              0.105825,
-              0.976245,
-              0.811328
-            ]
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.023755,
-              0.105825,
-              0.976245,
-              0.661829
-            ]
-          },
-          {
             "page": 28,
             "bbox": [
-              0.023755,
-              0.404824,
-              0.976245,
-              0.814688
+              0.0744489,
+              0.0733202,
+              0.9369537,
+              0.8194267
             ]
           }
         ],
@@ -2600,8 +2721,24 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
-      }
+        "scheme_locator": "strict_label_rows",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.6191196,
+              0.9596826,
+              0.6587902
+            ],
+            "before_part": "13(b)"
+          }
+        ],
+        "scheme_repair": "7 Dec 2026: contains 13(b); misses its own rows; runs onto other pages"
+      },
+      "depends_on_question_ids": [
+        "OCR_H240_2022_JUNE_03_Q13_c"
+      ]
     },
     {
       "question_id": "OCR_H240_2022_JUNE_03_Q13_e",
@@ -2648,6 +2785,10 @@
           {
             "label": "Question 13",
             "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/CTX_Q13.webp"
+          },
+          {
+            "label": "Question 13, printed before part (b)",
+            "image_url": "assets/ocrmatha/OCR_H240_2022_JUNE_03/GAP_Q13_b.webp"
           }
         ]
       },
@@ -2668,30 +2809,30 @@
         ],
         "scheme_regions": [
           {
-            "page": 26,
+            "page": 29,
             "bbox": [
-              0.023755,
-              0.105825,
-              0.976245,
-              0.811328
+              0.0744489,
+              0.0733202,
+              0.9369537,
+              0.5239218
             ]
           },
           {
-            "page": 27,
+            "page": 30,
             "bbox": [
-              0.023755,
-              0.105825,
-              0.976245,
-              0.661829
+              0.0476245,
+              0.0733202,
+              0.9523755,
+              0.5024616
             ]
           },
           {
-            "page": 28,
+            "page": 31,
             "bbox": [
-              0.023755,
-              0.404824,
-              0.976245,
-              0.814688
+              0.0466405,
+              0.0738122,
+              0.9533595,
+              0.9176703
             ]
           }
         ],
@@ -2701,7 +2842,20 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "legacy_ocr_table"
+        "scheme_locator": "strict_label_rows",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.6191196,
+              0.9596826,
+              0.6587902
+            ],
+            "before_part": "13(b)"
+          }
+        ],
+        "scheme_repair": "7 Dec 2026: contains 13(b); misses its own rows; runs onto other pages"
       }
     }
   ]
