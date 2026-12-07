@@ -103,7 +103,7 @@ function frame() {
   const user = api.currentUser();
   const initials = user ? user.display_name.trim().slice(0, 1).toUpperCase() : '';
   const { main, more } = navGroups();
-  const staff = Boolean(user) && rememberedStaff();
+  const staff = Boolean(user) && !user.hide_teacher_terminal && rememberedStaff();
   const member = Boolean(user) && rememberedMember();
   const completion = Boolean(user) && rememberedCompletion();
   return html`<div class="app" data-layout="${user ? 'app' : 'public'}">
@@ -158,7 +158,7 @@ function frame() {
     </nav>` : ''}
     <main id="outlet"></main>
     <footer class="site-foot">
-      <p class="site-foot__sign">good luck with your revision ✎</p>
+      <p class="site-foot__sign" data-foot-sign>good luck with your revision ✎</p>
       <p>
         Pure Past Papers is an independent revision project. It is not affiliated with AQA, Pearson Edexcel, OCR or WJEC Eduqas. Past papers and mark
         schemes remain the copyright of their exam boards.
@@ -203,6 +203,7 @@ export function render() {
   setHtml(root, frame());
   mountBell(root);
   if (!api.cloudAccountId()) return;
+  const accountId = api.cloudAccountId();
   const drawn = rememberedStaff(), drawnMember = rememberedMember(), drawnCompletion = rememberedCompletion();
   if (!isEnabled('completion')) {
     // ?. and Promise.resolve: an older cached api.js without previewFeature leaves the tab hidden.
@@ -234,22 +235,24 @@ export function render() {
       refreshBell({ force: true });
     }
   }).catch(() => {}); // Class lookups must never interrupt the shell.
-  api.isTeacher().then(staff => {
-    rememberStaff(staff);
-    if (!root.isConnected) return;
-    // Accounts that are not staff can ask to become a teacher from the account menu.
-    $('[data-teacher-signup]', root)?.remove();
-    if (!staff) $('.menu__links', root)?.insertAdjacentHTML('beforeend', '<a class="menu__item" href="#/teacher-signup" data-teacher-signup>I\u2019m a teacher</a>');
-    if (staff === drawn) return;
-    // Add or take away only the tab, so the page below is left alone.
-    for (const tab of $$('[data-staff-tab]', root)) tab.remove();
-    if (staff) {
-      for (const [selector, className] of [['.topnav__tabs', 'topnav__tab'], ['.menu__tabs', 'menu__item']]) {
-        $(selector, root)?.insertAdjacentHTML('beforeend', String(teacherTab(className)));
+  if (!api.currentUser().hide_teacher_terminal) {
+    api.isTeacher().then(staff => {
+      if (api.cloudAccountId() !== accountId || api.currentUser().hide_teacher_terminal || !root.isConnected) return;
+      rememberStaff(staff);
+      // Accounts that are not staff can ask to become a teacher from the account menu.
+      $('[data-teacher-signup]', root)?.remove();
+      if (!staff) $('.menu__links', root)?.insertAdjacentHTML('beforeend', '<a class="menu__item" href="#/teacher-signup" data-teacher-signup>I\u2019m a teacher</a>');
+      if (staff === drawn) return;
+      // Add or take away only the tab, so the page below is left alone.
+      for (const tab of $$('[data-staff-tab]', root)) tab.remove();
+      if (staff) {
+        for (const [selector, className] of [['.topnav__tabs', 'topnav__tab'], ['.menu__tabs', 'menu__item']]) {
+          $(selector, root)?.insertAdjacentHTML('beforeend', String(teacherTab(className)));
+        }
+        setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
       }
-      setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
-    }
-  }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+    }).catch(() => {}); // A staff lookup must never interrupt the student shell.
+  }
   // Site owners approve teacher requests.
   api.isSiteOwner?.().then(owner => {
     const menu = $('.menu__links', root);
@@ -294,6 +297,10 @@ export function setRoute(path, layout = null, full = path) {
   $('[data-menu]', root)?.removeAttribute('open');
   const count = $('[data-answered]', root);
   if (count) count.textContent = `${answeredCount()} answered`;
+  // The sign-off wishes pupils luck; on teacher pages (and Practice in teacher mode) it speaks to teachers.
+  const sign = $('[data-foot-sign]', root);
+  const teacherPage = /^\/teacher(?:\/|$)/.test(path) || (path === '/practice' && /[?&]homework=/.test(full));
+  if (sign) sign.textContent = teacherPage ? 'happy teaching ✎' : 'good luck with your revision ✎';
   setActive(path);
   refreshBell();
 }

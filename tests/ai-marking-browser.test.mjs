@@ -375,9 +375,9 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     await page.locator('[data-unenrol="' + subject + '"]').waitFor();
     await page.getByRole('searchbox', { name: 'Search subjects' }).fill('Mathematics');
     await page.getByRole('combobox', { name: 'Filter by exam board', exact: true }).selectOption('AQA');
-    const result = page.locator('[data-catalogue] article');
+    // AQA also offers Further Mathematics 7367, so pick the Mathematics 7357 card.
+    const result = page.locator('[data-catalogue] article').filter({ hasText: /AQA\s*7357/ });
     assert.equal(await result.count(), 1);
-    assert.match(await result.textContent(), /AQA · 7357/);
     await result.getByRole('button', { name: 'Add subject' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     assert.deepEqual((await progress()).enrolled_subjects, [subject]);

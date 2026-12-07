@@ -98,7 +98,7 @@ export const CATEGORY_GROUPS = {
   humanities: { label: 'Humanities', slot: 2 },
   languages: { label: 'Languages', slot: 3 },
   applied: { label: 'Applied', slot: 4 },
-  creative: { label: 'Creative', slot: 5 },
+  arts: { label: 'Arts', slot: 5 },
 };
 
 export const LEVEL_TABS = [

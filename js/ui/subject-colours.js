@@ -20,7 +20,7 @@ export const SUBJECT_SWATCHES = [
   { id: 'grey', label: 'Grey', hex: '#c3c7d1' },
 ];
 
-const GROUP_DEFAULT = { stem: 0, humanities: 3, languages: 1, applied: 4, creative: 5 };
+const GROUP_DEFAULT = { stem: 0, humanities: 3, languages: 1, applied: 4, arts: 5 };
 
 function progressOrNull() {
   try {

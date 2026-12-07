@@ -4,6 +4,8 @@ import * as api from '../../data/api.js';
 import { getBundle } from '../../data/content-repository.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { renderInkPreview } from '../ink-editor.js';
+import { teacherPaperAnswers } from '../../data/paper-answers.js?v=paper-answers-1';
+import { hydratePaperImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 
 // Shared with the pupil homework view. Text and feedback are always escaped by html.
 export function reviewFeedback(review) {
@@ -22,6 +24,8 @@ export async function mount(element, context) {
   let bundle = null;
   try { bundle = await getBundle(data.snapshot.subjectId); } catch { /* Show saved answers even if the bank is unavailable. */ }
   const answers = new Map((data.answers || []).map(answer => [answer.question_id, answer]));
+  let paper = new Map();
+  try { paper = new Map((await teacherPaperAnswers(homeworkId, studentId)).map(row => [row.question_id, row])); } catch { /* typed and handwritten answers still show */ }
   const parts = (data.snapshot?.groups || []).flatMap(group => group.parts || []);
   setHtml(element, html`<div class="stack"><header><h1>Review homework</h1><p>${data.title}</p>
     <p class="small muted">Submitted ${new Date(data.submitted_at).toLocaleString('en-GB')}</p></header>
@@ -35,6 +39,7 @@ export async function mount(element, context) {
         <details><summary>Mark scheme</summary>${question ? markSchemeBody(question) : html`<p>Mark scheme unavailable.</p>`}</details>
         <div><h3>Typed answer</h3><p style="white-space:pre-wrap">${answer.typed_answer || 'No typed answer.'}</p></div>
         ${(Array.isArray(answer.ink) ? answer.ink : answer.ink?.sections)?.length ? html`<div><h3>Handwritten answer</h3><div data-ink="${index}"></div></div>` : ''}
+        ${paper.get(part.id)?.pages?.length ? html`<div data-paper-part="${part.id}">${paperPanel(paper.get(part.id), { title: 'Paper answer', big: true })}</div>` : ''}
         <p>${answer.mark == null ? 'Self mark: not marked' : `Self mark: ${answer.mark} / ${part.maxMarks}`}</p>
         <form class="stack" data-review-form="${index}">
           <label class="field"><span class="field__label">Teacher mark (out of ${part.maxMarks})</span><input class="input" type="number" name="mark" min="0" max="${part.maxMarks}" step="1" required value="${review?.mark ?? ''}"></label>
@@ -50,6 +55,11 @@ export async function mount(element, context) {
     }
     catch { node.textContent = 'Handwriting could not be displayed.'; }
   }
+  hydratePaperImages(element);
+  const offView = on(element, 'click', '[data-paper-view]', (event, button) => {
+    const record = paper.get(button.closest('[data-paper-part]')?.dataset.paperPart);
+    if (record) void openPaperViewer(record, { start: Number(button.dataset.paperView) || 0, title: 'Paper answer' });
+  });
   const off = on(element, 'submit', '[data-review-form]', async (event, form) => {
     event.preventDefault();
     const part = parts[Number(form.dataset.reviewForm)];
@@ -65,5 +75,5 @@ export async function mount(element, context) {
     } catch (error) { status.textContent = error.message || 'Could not save the review. Please try again.'; }
     finally { button.disabled = false; }
   });
-  return () => off();
+  return () => { off(); offView(); };
 }

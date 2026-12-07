@@ -74,6 +74,12 @@
   width: 40px;
   padding: 0;
 }
+.btn--fmfb16 {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .btn--icon.btn--sm {
   width: 32px;
 }
@@ -209,7 +215,7 @@
 .dot[data-group='applied'] {
   background: var(--series-4);
 }
-.dot[data-group='creative'] {
+.dot[data-group='arts'] {
   background: var(--series-5);
 }
 .chips {

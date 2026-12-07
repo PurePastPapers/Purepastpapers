@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Turn AQA GCSE STEM link-only papers into interactive practice packs.
+
+python3 tools/boards/aqa/gcse_stem_bank.py CODE --cache DIR [--paper PAPER_ID ...] [--fetch]
+
+CODE is 8461, 8462, 8463, 8464, 8465 or 8525. Every resources_only paper in
+data/papers/<SID>.json is matched to its official question paper and mark scheme
+(docs/audits/gcse-aqa-stem/official-resources.json, by URL), cut into printed scored
+parts with tools/boards/aqa/science_layout.py and matched to official scheme rows with
+science_schemes.py (levelled 6-mark rows use the 8461 June 2025 extended-row reader).
+Specification tags are the codes printed in each scheme row's reference column.
+A part becomes a practice question only when its printed tariff, scheme row and at
+least one specification tag reconcile; anything else stays on the official PDF and is
+listed in data/imports/<slug>/coverage-archive.json. Existing packs are never rewritten.
+"""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+import urllib.request
+
+import fitz
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+from tools.boards.aqa import science_layout as layout  # noqa: E402
+from tools.boards.aqa import science_schemes as schemes  # noqa: E402
+from tools.boards.aqa.science_render import render  # noqa: E402
+from tools.boards.common.packs import write_json, write_pack  # noqa: E402
+from tools.aqagcsebiojune25.build import extended_row  # noqa: E402
+
+INDEX = ROOT / "docs/audits/gcse-aqa-stem/official-resources.json"
+SUBJECTS = {
+    "8461": ("AQA_GCSE_BIOL_8461", "aqagcsebio"),
+    "8462": ("AQA_GCSE_CHEM_8462", "aqagcsechem"),
+    "8463": ("AQA_GCSE_PHYS_8463", "aqagcsephysics"),
+    "8464": ("AQA_GCSE_COMBSCI_8464", "aqatrilogy"),
+    "8465": ("AQA_GCSE_COMBSCI_8465", "aqasynergy"),
+    "8525": ("AQA_GCSE_CS_8525", "aqagcsecs"),
+}
+_lines = layout.lines
+
+
+def split_label_lines(page, *, split_marking_labels=False, split_question_digits=False):
+    """Some Synergy editions set "1 . 1" and the prompt in one text line (a 14pt point
+    raises the line box). Emit the bold label pieces on the first digit's baseline."""
+    if not split_question_digits:
+        yield from _lines(page, split_marking_labels=split_marking_labels)
+        return
+    for row in _lines(page, split_marking_labels=split_marking_labels, split_question_digits=True):
+        if (re.fullmatch(r"\d\s*\.\s*\d{1,2}", row.text) and row.box.x0 < page.rect.width * .16
+                and "Bold" in row.font and row.box.height > 16):
+            spans = [s for b in page.get_text("dict")["blocks"] for ln in b.get("lines", [])
+                     for s in ln["spans"] if fitz.Rect(ln["bbox"]) == row.box and s["text"].strip()]
+            if spans:
+                first = fitz.Rect(spans[0]["bbox"])
+                yield layout.Line(row.page, fitz.Rect(row.box.x0, first.y0, row.box.x1, first.y1), row.text,
+                                  row.font, spans[0]["size"])
+                continue
+        match = re.match(r"^(\d)\s*\.\s*(\d{1,2})\s+(\S.*)$", row.text)
+        if match and row.box.x0 < page.rect.width * .16 and "Bold" in row.font:
+            spans = [s for b in page.get_text("dict")["blocks"] for ln in b.get("lines", [])
+                     for s in ln["spans"] if fitz.Rect(ln["bbox"]) == row.box]
+            bold = []
+            for span in spans:
+                if "Bold" not in span["font"] and span["text"].strip():
+                    break
+                bold.append(span)
+            if spans and bold and len(bold) < len(spans):
+                first = fitz.Rect(bold[0]["bbox"])
+                box = fitz.Rect(first.x0, first.y0, max(fitz.Rect(s["bbox"]).x1 for s in bold if s["text"].strip()), first.y1)
+                yield layout.Line(row.page, box, f"{match[1]} . {match[2]}", bold[0]["font"], bold[0]["size"])
+                rest = spans[len(bold):]
+                text = " ".join("".join(s["text"] for s in rest).split())
+                yield layout.Line(row.page, fitz.Rect(rest[0]["bbox"]) | fitz.Rect(row.box.x1 - 1, first.y0, row.box.x1, first.y1),
+                                  text, rest[0]["font"], rest[0]["size"])
+                continue
+        yield row
+
+
+layout.lines = split_label_lines
+REF = re.compile(r"(?<![\d.])(\d\.\d{1,2}(?:\.\d{1,2}){0,3})(?![\d.])")
+VERSION = "aqa-gcse-stem-archive-v1"
+
+
+def leaf_codes(spec):
+    codes = {}
+    for section in spec["sections"]:
+        for topic in section["topics"]:
+            for point in topic["points"]:
+                codes[point.get("code") or point["id"].rsplit("_", 1)[-1]] = point
+    return codes
+
+
+def resolve(code, leaves):
+    """Map a printed reference to the deepest leaf it names (or its unique parent leaf)."""
+    probe = code
+    while probe:
+        if probe in leaves:
+            return probe
+        probe = probe.rpartition(".")[0]
+    under = [key for key in leaves if key.startswith(code + ".")]
+    return under[0] if len(under) == 1 else None
+
+
+def printed_refs(doc, regions, leaves):
+    found = []
+    for region in regions:
+        page = doc[region["page"] - 1]
+        _, top, _, bottom = region["bbox"]
+        box = fitz.Rect(page.rect.width * .70, top * page.rect.height, page.rect.width * .97,
+                        bottom * page.rect.height)
+        for code in REF.findall(page.get_text(clip=box)):
+            if (leaf := resolve(code, leaves)):
+                found.append(leaf)
+    return list(dict.fromkeys(found))
+
+
+def fetch(url, path):
+    if not path.is_file():
+        raw = urllib.request.urlopen(url, timeout=60).read()
+        if not raw.startswith(b"%PDF-"):
+            raise ValueError(f"not a PDF: {url}")
+        path.write_bytes(raw)
+    return path
+
+
+def part_id(pid, label):
+    return f"{pid}_Q{label.replace('.', '_')}" + ("" if "." in label else "_W")
+
+
+def ink_bottom(page, top, bottom):
+    """Lowest printed text or drawing between two heights (PDF points)."""
+    lows = [b[3] for b in page.get_text("blocks") if b[1] >= top - 1 and b[3] <= bottom
+            and not re.match(r"^\s*(?:Turn over|Question \d+ continues|\*\d+\*|IB/)", b[4])]
+    lows += [d["rect"].y1 for d in page.get_drawings() if d["rect"].y0 >= top - 1 and d["rect"].y1 <= bottom
+             and d["rect"].width < page.rect.width * .8]
+    return max(lows, default=None)
+
+
+def extend_regions(doc, units, floor=.905):
+    """Grow each part's last crop over printed content up to the next part on its page.
+
+    The layout reader can stop after the first options of a tick-box list and pass the
+    rest to the next part as its lead-in. For a choice question that lead-in is folded
+    back into the part and dropped from the next part's context."""
+    for index, unit in enumerate(units):
+        if not unit["regions"]:
+            continue
+        last = unit["regions"][-1]
+        number, (x0, y0, x1, y1) = last["page"], last["bbox"]
+        later = units[index + 1:]
+        if later and unit["multiple_choice"]:
+            nxt = later[0]
+            own = [r for r in nxt["lead_in_regions"] if r["page"] == number and r["bbox"][1] >= y1 - .002]
+            if own and nxt["parent"] == unit["parent"]:
+                y1 = max(y1, max(r["bbox"][3] for r in own))
+                keep = [r for r in nxt["context_regions"] if not (r["page"] == number and r["bbox"][1] >= last["bbox"][3] - .002
+                                                                 and r["bbox"][3] <= y1 + .002)]
+                nxt["context_regions"] = keep
+                nxt["lead_in_regions"] = [r for r in nxt["lead_in_regions"] if r not in own]
+        tops = [r["bbox"][1] for item in later
+                for r in item["regions"] + item["lead_in_regions"] + item["stem_regions"]
+                if r["page"] == number and r["bbox"][1] > y1 - .002]
+        limit = min(tops, default=floor) - .004
+        page = doc[number - 1]
+        height = page.rect.height
+        ink = ink_bottom(page, y1 * height, limit * height)
+        bottom = max(y1, min(limit, (ink + 6) / height)) if ink else y1
+        if bottom > last["bbox"][3]:
+            unit["regions"] = unit["regions"][:-1] + [{**last, "bbox": [x0, y0, x1, round(bottom, 6)]}]
+
+
+def build_paper(paper, files, sid, slug, leaves, subject):
+    qpath, mpath = files
+    extracted = layout.extract(qpath)
+    units = extracted["units"]
+    with fitz.open(qpath) as doc:
+        extend_regions(doc, units)
+    rows, errors = schemes.extract(mpath, units)
+    pid = paper["paper_id"]
+    tier = paper.get("tier")
+    records, assets, holds = [], {}, {}
+    sha_q, sha_m = sha256(qpath.read_bytes()).hexdigest(), sha256(mpath.read_bytes()).hexdigest()
+    bad_parents = {u["parent"] for u in units if u["removed"]}
+    with fitz.open(qpath) as qdoc, fitz.open(mpath) as sdoc:
+        for unit in units:
+            label = unit["label"]
+            if label not in rows and any(e.startswith(label + ": scheme marks [0] ") for e in errors):
+                try:
+                    rows[label] = extended_row(sdoc, label, unit["marks"], None)
+                except Exception as error:  # levelled layout differs: keep on the PDF
+                    holds[label] = f"extended scheme: {error}"
+        scored = set()
+        for unit in units:
+            label, parent, marks = unit["label"], unit["parent"], unit["marks"]
+            if label in holds:
+                continue
+            if parent in bad_parents:
+                holds[label] = "copyright material removed from this edition"
+                continue
+            row = rows.get(label)
+            if not row or row["marks"] != marks:
+                holds[label] = "official scheme row did not reconcile"
+                continue
+            refs = printed_refs(sdoc, row["regions"], leaves)
+            if not refs:
+                holds[label] = "no printed specification reference"
+                continue
+            if tier == "Foundation":
+                refs = [c for c in refs if leaves[c].get("tier") != "Higher"] or refs
+            deps = [d for d in unit["dependencies"] if d in scored]
+            if len(deps) != len(unit["dependencies"]):
+                holds[label] = "depends on a part that is not available"
+                continue
+
+            def asset(doc, regions, name):
+                if name not in assets:
+                    assets[name] = render(doc, regions)
+                return f"assets/{slug}/{pid}/{name}"
+
+            try:
+                ctx = {"full_question_pdf_url": f"{paper['full_paper_pdf_url']}#page={unit['page']}",
+                       "full_scheme_pdf_url": paper["full_mark_scheme_pdf_url"], "official_scheme_required": True}
+                if unit["context_regions"]:
+                    key = sha256(json.dumps(unit["context_regions"]).encode()).hexdigest()[:16]
+                    ctx["stem_image_url"] = asset(qdoc, unit["context_regions"], f"CTX_{key}.webp")
+                name = "Q" + label.replace(".", "_")
+                content = {"question_html": "", "mark_scheme_html": "",
+                           "question_image_url": asset(qdoc, unit["regions"], f"{name}.webp"),
+                           "mark_scheme_image_url": asset(sdoc, row["regions"], f"{name}_scheme.webp")}
+            except Exception as error:
+                holds[label] = f"render: {error}"
+                continue
+            scored.add(label)
+            common = {k: paper[k] for k in ("subject_id", "subject", "level", "board", "qualification_code",
+                                            "spec_code", "year", "series") if k in paper}
+            if tier:
+                common["tier"] = tier
+            records.append({
+                **common, "paper_id": pid, "question_id": part_id(pid, label),
+                "parent_question_id": f"{pid}_Q{parent}", "question_number": str(int(parent)),
+                "part_label": label, "component": paper["paper_code"], "marks": marks,
+                "estimated_minutes": max(1, round(marks * 1.05)),
+                "difficulty": "easy" if marks < 3 else "medium" if marks < 5 else "hard",
+                "extended_response": marks >= 6, "include_in_custom_pool": True,
+                "source_type": paper.get("paper_type", "real_past_paper"), "subject_category": "STEM",
+                "primary_spec_points": [leaves[c]["id"] for c in refs], "crossover_spec_points": [],
+                "preview_text": leaves[refs[0]]["title"], "scheme_scope": "part", "scheme_question_number": label,
+                "depends_on_question_ids": [part_id(pid, d) for d in deps], "context": ctx, "content": content,
+                "provenance": {"review_status": "auto_reconciled", "reviewer_type": "script",
+                               "qualification_code": paper["qualification_code"], "original_parts": [label],
+                               "printed_tariffs": [marks], "question_source_url": ctx["full_question_pdf_url"],
+                               "scheme_source_url": f"{paper['full_mark_scheme_pdf_url']}#page={row['regions'][0]['page']}",
+                               "question_source_sha256": sha_q, "scheme_source_sha256": sha_m,
+                               "source_regions": unit["regions"], "scheme_regions": row["regions"],
+                               "context_regions": unit["context_regions"], "official_codes": refs,
+                               "part_scheme_check": "printed_label_and_tariff_reconciled",
+                               "extraction_version": VERSION},
+            })
+    total = paper.get("total_marks") or extracted["expected_marks"]
+    available = sum(r["marks"] for r in records)
+    coverage = {"paper": pid, "officialTotalMarks": total, "scoredMarks": available,
+                "parts": len(units), "scoredParts": len(records), "extractionIssues": extracted["issues"],
+                "holds": holds}
+    return records, assets, coverage
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("code", choices=sorted(SUBJECTS))
+    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--paper", action="append", default=[])
+    parser.add_argument("--min-share", type=float, default=.5,
+                        help="publish a paper only when this share of its marks reconciled")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    args.cache.mkdir(parents=True, exist_ok=True)
+    sid, slug = SUBJECTS[args.code]
+    data = ROOT / "data"
+    leaves = leaf_codes(json.loads((data / "specs" / f"{sid}.json").read_text()))
+    subject = next(s for s in json.loads((data / "subjects.json").read_text()) if s["subject_id"] == sid)
+    by_url = {r["url"]: r for q in json.loads(INDEX.read_text())["qualifications"].values() for r in q["resources"]}
+    papers_path = data / "papers" / f"{sid}.json"
+    papers = json.loads(papers_path.read_text())
+    index_path = data / "packs" / "index.json"
+    index = json.loads(index_path.read_text())
+    listed = {entry["file"] for entry in index["packs"]}
+    coverage_path = data / "imports" / slug / "coverage-archive.json"
+    coverage = json.loads(coverage_path.read_text()) if coverage_path.exists() else {"papers": {}}
+    for paper in papers:
+        pid = paper["paper_id"]
+        if args.paper and pid not in args.paper:
+            continue
+        if not paper.get("resources_only") or (data / "packs" / slug / f"{pid}.json").exists():
+            continue
+        try:
+            files = [fetch(url, args.cache / by_url[url]["filename"]) for url in
+                     (paper["full_paper_pdf_url"], paper["full_mark_scheme_pdf_url"])]
+            records, assets, cov = build_paper(paper, files, sid, slug, leaves, subject)
+        except Exception as error:
+            coverage["papers"][pid] = {"paper": pid, "error": str(error)[:300]}
+            print(pid, "ERROR", str(error)[:160])
+            continue
+        coverage["papers"][pid] = cov
+        share = cov["scoredMarks"] / (cov["officialTotalMarks"] or 1)
+        print(pid, f"{len(records)}/{cov['parts']} parts", f"{cov['scoredMarks']}/{cov['officialTotalMarks']} marks")
+        if args.dry_run or not records or share < args.min_share:
+            continue
+        pack_paper = {k: v for k, v in paper.items() if k != "resources_only"}
+        pack_paper.update(question_ids=[r["question_id"] for r in records], available_marks=cov["scoredMarks"],
+                          coverage_status="complete" if cov["scoredMarks"] == cov["officialTotalMarks"] else "partial")
+        entry = write_pack(slug, pack_paper, records, assets)
+        if entry["file"] not in listed:
+            index["packs"].append(entry)
+            listed.add(entry["file"])
+        paper.pop("resources_only", None)
+        paper["question_ids"] = []
+    if not args.dry_run:
+        write_json(papers_path, papers)
+        write_json(index_path, index)
+        write_json(coverage_path, coverage)
+
+
+if __name__ == "__main__":
+    main()

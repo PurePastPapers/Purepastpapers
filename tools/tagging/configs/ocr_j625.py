@@ -1,0 +1,4 @@
+from _rs import build
+SUBJECT = 'OCR_GCSE_RS_J625'; STEM = 'OCR_J625'
+SOURCE_NOTE = 'Themes within each option of OCR_GCSE_RS_J625; questions tagged by keyword rules and a text model'
+SECTIONS = build({'01': ('Christianity beliefs and teachings and practices', 'rel'), '02': ('Islam beliefs and teachings and practices', 'rel'), '03': ('Judaism beliefs and teachings and practices', 'rel'), '04': ('Buddhism beliefs and teachings and practices', 'rel'), '05': ('Hinduism beliefs and teachings and practices', 'rel'), '06': ('Religion, philosophy and ethics in the modern world from a Christian perspective', 'pre'), '07': ('Religion, philosophy and ethics in the modern world from a Muslim perspective', 'pre'), '08': ('Religion, philosophy and ethics in the modern world from a Jewish perspective', 'pre'), '09': ('Religion, philosophy and ethics in the modern world from a Buddhist perspective', 'pre')})

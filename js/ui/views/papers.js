@@ -17,7 +17,7 @@ import { banner, emptyState, meter, pageHead, ragBadge, sourceBadge } from '../u
 import { links, routeOf } from '../../core/links.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
 import { moduleScopeBanner } from '../module-scope.js';
-import { canSitPaper, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
+import { canSitPaper, isAqaFurtherMathsPaper3Option, paperPracticeMinutes, paperChoiceGroups, paperPracticeEntries, paperSessionQuestionIds } from '../../engine/paper-choice.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 
 const INTRO = {
@@ -124,7 +124,10 @@ export async function mount(element, context) {
       hasQuestions: Boolean(questionCount),
       hasPaperPdf: isSafeUrl(paper.full_paper_pdf_url),
     });
-    const action = canSit ? paper.component_of ? 'Sit component' : 'Sit paper'
+    const optionPractice = isAqaFurtherMathsPaper3Option(paper);
+    const practiceTime = optionPractice ? `${fmtMinutes(paperPracticeMinutes(paper))} suggested option practice`
+      : `${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}`;
+    const action = canSit ? optionPractice ? 'Practise option' : paper.component_of ? 'Sit component' : 'Sit paper'
       : questionCount ? 'View available questions'
         : isSafeUrl(paper.official_source_url) ? 'Find official source' : 'View paper details';
     return html`<li class="card ruled paper-card tilt-${[3, 2, 4, 1][index % 4]}">
@@ -132,7 +135,7 @@ export async function mount(element, context) {
       <p class="paper-card__code">${codeLine(paper)}</p>
       <h3><a href="${paperHref(paper)}">${shortTitle(paper)}</a></h3>
       <p class="paper-card__meta">
-        ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${paper.duration_label || fmtMinutes(paper.duration_minutes)}${paper.component_of ? ' practice' : ''}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
+        ${paper.total_marks} marks${incomplete ? html` · ${Number.isFinite(paper.available_marks) ? `${paper.available_marks} available` : 'partial coverage'}` : ''} · ${practiceTime}${questionCount ? html` · ${plural(questionCount, 'question')}` : ''}
       </p>
       ${paper.is_sample ? html`<p style="margin-top:8px">${sourceBadge(paper)}</p>` : ''}
       ${hwRole === 'teacher' ? html`<div class="paper-card__foot">
@@ -210,7 +213,7 @@ export async function mount(element, context) {
       <p class="muted">${subject.level} · ${subject.board} ${subject.spec_code}</p>
       <p class="muted small" style="margin-top:10px">
         ${paperType === 'real_past_paper'
-          ? html`Question papers and mark schemes are published by ${subject.board}. Open the paper there, sit it here against the clock, then log your marks.`
+          ? html`Question papers and mark schemes are published by ${subject.board}. ${hwRole === 'teacher' ? 'Open the paper there, or set it as homework for a class.' : 'Open the paper there, sit it here against the clock, then log your marks.'}`
           : `${plural(papers.length, 'paper')} available.`}
         ${hasUnverifiedCatalogue ? ' Paper details come from the specification, so check them against the board if something looks wrong.' : ''}
       </p>
@@ -226,10 +229,10 @@ export async function mount(element, context) {
       ${tiers.length > 1 && !tieredSubject ? filterGroup('tier', 'Tier', [['all', 'Both'], ...tiers.map((tier) => [tier, tier])]) : ''}
       ${filterGroup('year', 'Year', [['all', 'All'], ...years.map((year) => [String(year), String(year)])])}
       ${codes.length > 1 ? filterGroup('code', 'Paper', [['all', 'All'], ...codes.map((code) => [code, papers.find((paper) => paper.paper_code === code)?.official_paper_code?.split('/')[1] || (/^P\d+$/.test(code) ? `Paper ${code.slice(1)}` : code)])]) : ''}
-      ${filterGroup('status', 'Status', [['all', 'All'], ['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'],
+      ${hwRole === 'teacher' ? '' : filterGroup('status', 'Status', [['all', 'All'], ['todo', 'Not started'], ['progress', 'In progress'], ['done', 'Completed'],
         ...(papers.some(paper => paper.resources_only) ? [['resources', 'Resources only']] : [])])}
     </div>
-    <div class="card tilt-1 side-progress">
+    ${hwRole === 'teacher' ? '' : html`<div class="card tilt-1 side-progress">
       <i class="tape tape--r" aria-hidden="true"></i>
       <h2 class="h3">Completed</h2>
       ${(() => {
@@ -238,7 +241,7 @@ export async function mount(element, context) {
         return html`<p class="side-progress__row"><span class="muted small">papers sat${tieredSubject && filters.tier !== 'all' ? ` · ${filters.tier}` : ''}</span><b>${completed} <span>of ${shown.length}</span></b></p>
           ${meter(shown.length ? (completed / shown.length) * 100 : 0, 'accent', `${completed} of ${shown.length} papers completed`)}`;
       })()}
-    </div>`;
+    </div>`}`;
 
   // The visible tier control above the list (tiered GCSEs).
   const tierBar = () => (tieredSubject && !needsTier
