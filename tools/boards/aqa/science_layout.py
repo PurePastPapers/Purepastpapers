@@ -77,6 +77,33 @@ def lines(page, *, split_marking_labels=False, split_question_digits=False):
                 spans = spans[1:]
                 first = spans[0]
                 box.x0 = first['bbox'][0]
+            elif (split_question_digits and len(spans) > 1 and first['bbox'][0] < page.rect.width * .24
+                    and 'Bold' in first['font'] and re.fullmatch(r'\d', first['text'].strip())):
+                # 2025 layout: the boxed label's second digit (and ". 2") shares a line with spacer spans,
+                # a stray "_" glyph or the prompt itself ("1 . 1 Explain..."). Peel the label off.
+                n, label = 1, first['text'].strip()
+                while n < len(spans):
+                    t = spans[n]['text']
+                    if not t.strip() or (('Bold' in spans[n]['font'] or not re.search(r'\w', t))
+                                         and re.fullmatch(r'\d{1,2}(?:\.\d{0,2})?', label + t.replace(' ', ''))):
+                        label += t.replace(' ', '')
+                        n += 1
+                        continue
+                    break
+                while label.endswith('.') and n:
+                    label = label[:-1]
+                    n -= 1
+                rest = [s for s in spans[n:] if s['text'].strip() not in ('', '_')]
+                if re.fullmatch(r'\d(?:\.\d{1,2})?', label) and (len(label) > 1 or not rest or rest[0]['bbox'][0] - first['bbox'][2] > 4):
+                    lbox = fitz.Rect(first['bbox'])
+                    for s in spans[1:n]:
+                        if s['text'].strip():
+                            lbox |= fitz.Rect(s['bbox'])
+                    yield Line(page.number, lbox, label, first['font'], first['size'])
+                    if not rest:
+                        continue
+                    spans, first = rest, rest[0]
+                    box.x0 = first['bbox'][0]
             text = ' '.join(''.join(span['text'] for span in spans).split())
             text = re.sub(r'[\ue000-\uf8ff]', '', text).strip()
             if text:

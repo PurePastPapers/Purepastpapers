@@ -45,7 +45,7 @@ def difficulty(marks):
     return 'easy' if marks <= 3 else 'medium' if marks <= 9 else 'hard'
 
 
-def build_paper(code, paper, docs, sources, subject):
+def build_paper(code, paper, docs, sources, subject, dry=False):
     pid = paper['paper_id']
     qp, ms = docs['question_paper'], docs['mark_scheme']
     qpath, mpath = sources / code / qp['filename'], sources / code / ms['filename']
@@ -144,12 +144,12 @@ def build_paper(code, paper, docs, sources, subject):
     available = alayout._count([u for u in units if u['label'] in ids], groups, choose)
     if held:
         pack_paper.update(coverage_status='partial', available_marks=available)
-    entry = write_pack(slug, pack_paper, questions, crops, repo=ROOT)
+    entry = None if dry else write_pack(slug, pack_paper, questions, crops, repo=ROOT)
     return entry, pack_paper, {'paper_id': pid, 'status': 'published', 'units': len(questions),
                                'marks': available, 'held': held, 'choice_groups': [len(g) for g in pack_groups]}
 
 
-def run(sources, codes):
+def run(sources, codes, missing_only=False, dry=False):
     resources = json.loads(INDEX.read_text())['qualifications']
     index = json.loads((ROOT / 'data/packs/index.json').read_text())
     subjects = json.loads((ROOT / 'data/subjects.json').read_text())
@@ -161,9 +161,16 @@ def run(sources, codes):
         papers_path = ROOT / 'data/papers' / f'{sid}.json'
         papers = json.loads(papers_path.read_text())
         ledger, published = [], 0
+        old = {}
+        if (LEDGER / f'{code}.json').exists():
+            old = {r['paper_id']: r for r in json.loads((LEDGER / f'{code}.json').read_text())['papers']}
         inserts = {(r['series'], r['component']): r for r in resources[code]['resources'] if r['kind'] == 'insert'}
         for paper in papers:
             pid = paper['paper_id']
+            if missing_only and not paper.get('resources_only') and old.get(pid, {}).get('status') == 'published':
+                ledger.append(old[pid])  # already in practice: keep its pack (and any later crop fixes) untouched
+                published += 1
+                continue
             qp, ms = by_url.get(paper.get('full_paper_pdf_url')), by_url.get(paper.get('full_mark_scheme_pdf_url'))
             if not qp or not ms:
                 ledger.append({'paper_id': pid, 'status': 'catalogue_only', 'reason': 'no public question paper and mark scheme pair'})
@@ -172,9 +179,13 @@ def run(sources, codes):
             if ins := inserts.get((qp['series'], qp['component'])):
                 docs['insert'] = ins
             try:
-                entry, pack_paper, row = build_paper(code, paper, docs, sources, subject)
+                entry, pack_paper, row = build_paper(code, paper, docs, sources, subject, dry)
             except Exception as error:  # noqa: BLE001 - recorded in the ledger, paper stays link-only
                 ledger.append({'paper_id': pid, 'status': 'catalogue_only', 'reason': str(error)[:300]})
+                continue
+            if dry:
+                ledger.append(row)
+                published += 1
                 continue
             paper.update(resources_only=False, question_ids=[])
             for key in ('coverage_status', 'available_marks', 'insert_pdf_url'):
@@ -184,12 +195,19 @@ def run(sources, codes):
                 index['packs'].append(entry)
             ledger.append(row)
             published += 1
+        print(code, sid, f'{published}/{len(papers)} papers published',
+              sum(r.get('units', 0) for r in ledger), 'parts')
+        for r in ledger:
+            if r['status'] != 'published':
+                print('  ', r['paper_id'], '|', r['reason'][:240])
+        if dry:
+            continue
         write_json(papers_path, papers)
         if published:
             subject['practice_modes'] = ['picker', 'timed_test']
         write_json(LEDGER / f'{code}.json', {'subject_id': sid, 'published': published, 'papers': ledger})
-        print(code, sid, f'{published}/{len(papers)} papers published',
-              sum(r.get('units', 0) for r in ledger), 'parts')
+    if dry:
+        return
     write_json(ROOT / 'data/packs/index.json', index)
     write_json(ROOT / 'data/subjects.json', subjects)
 
@@ -197,6 +215,8 @@ def run(sources, codes):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--sources', type=Path, required=True)
+    ap.add_argument('--missing-only', action='store_true', help='build only papers not yet in practice; keep existing packs')
+    ap.add_argument('--dry-run', action='store_true', help='report what would publish without writing')
     ap.add_argument('codes', nargs='+')
     a = ap.parse_args()
-    run(a.sources, a.codes)
+    run(a.sources, a.codes, a.missing_only, a.dry_run)
