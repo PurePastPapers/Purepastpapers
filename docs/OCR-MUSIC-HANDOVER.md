@@ -9,7 +9,7 @@ performing and composing are NEA. AS H143 is not imported.
 
 | Subject | Papers | Units | Practisable without the recording |
 | --- | --- | ---: | ---: |
-| GCSE J536/05 (80 marks, 1 h 30) | Nov 2021, Jun 2022-2025, specimen | 231 | 1 |
+| GCSE J536/05 (80 marks, 1 h 30) | Nov 2021, Jun 2022-2025, specimen | 231 | 0 |
 | A-level H543/05 (120 marks, 2 h 30) | Nov 2021, Jun 2022-2025, specimen | 139 | 67 |
 
 - Every printed tariff is one unit; every paper reconciles. H543 Section C is a choice group
@@ -19,7 +19,7 @@ performing and composing are NEA. AS H143 is not imported.
   A unit that needs a track carries `context.required_stimulus_unavailable`, so it is listed on its
   paper but left out of practice and tests. Not flagged: H543 Section C essays and the knowledge
   parts listed with `"audio": false` in the config overrides (context questions such as Section B (b)).
-  Every GCSE question is played from an extract, so only 2025 Q4(c) is practisable.
+  Every GCSE question is played from an extract, so none is practisable (William, 7 Dec: GCSE practice shows only the notice).
 - H543 units link the official insert (scores, lead sheets). Full-page scores printed in the GCSE
   paper ("printed opposite") are a shared figure (`Qn_score.webp`), not part of each crop.
 - Nov 2021 J536 has an OCR post-exam correction replacing the Q5 score page; it is linked on Q5.
