@@ -595,6 +595,7 @@ const setVariants = {
   _CRITICS: ['Critics and interpretations', 'Critical views and ways to read the texts.'],
   _MARK: ['Exam technique', 'Model answers, marking points and common traps.'],
   _EXAM: ['Exam knowledge', 'One fact per card that you can use as evidence in an exam answer.'],
+  _ARGUE: ['Exam arguments', 'One argument per card: evidence for or against likely questions, significance, causes and change.'],
   _BACK: ['Background knowledge', 'Context and detail that is not needed as exam evidence. No card is also in Exam knowledge.'],
   _FULL: ['Full set', 'Every exam knowledge card plus background knowledge.'],
   _CONTENT: ['Key content', 'Definitions, concepts, institutions and thinkers\' ideas from the specification.'],
