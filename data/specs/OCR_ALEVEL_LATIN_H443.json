@@ -6,110 +6,92 @@
   "specification_version": "2.0 (June 2026)",
   "sections": [
     {
-      "id": "OCR_H443_01",
-      "code": "01",
+      "id": "OCR_H443_UNS",
+      "code": "UNS",
       "title": "Unseen translation",
       "topics": [
         {
-          "id": "OCR_H443_01_TOPIC",
-          "code": "01",
+          "id": "OCR_H443_UNS_T1",
+          "code": "UNS",
           "title": "Unseen translation",
           "points": [
             {
-              "id": "OCR_H443_01_A",
-              "code": "01 A",
-              "title": "Unseen translation · Section A",
-              "kind": "specification"
+              "id": "OCR_H443_UNS_PROSE",
+              "code": "PROSE",
+              "title": "Unseen prose translation and comprehension"
             },
             {
-              "id": "OCR_H443_01_B",
-              "code": "01 B",
-              "title": "Unseen translation · Section B",
-              "kind": "specification"
+              "id": "OCR_H443_UNS_VERSE",
+              "code": "VERSE",
+              "title": "Unseen verse translation and scansion"
             }
           ]
         }
       ]
     },
     {
-      "id": "OCR_H443_02",
-      "code": "02",
-      "title": "Prose composition or comprehension",
-      "topics": [
-        {
-          "id": "OCR_H443_02_TOPIC",
-          "code": "02",
-          "title": "Prose composition or comprehension",
-          "points": [
-            {
-              "id": "OCR_H443_02_ALL",
-              "code": "02",
-              "title": "Prose composition or comprehension",
-              "kind": "specification"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "OCR_H443_03",
-      "code": "03",
+      "id": "OCR_H443_PL",
+      "code": "PL",
       "title": "Prose literature",
       "topics": [
         {
-          "id": "OCR_H443_03_TOPIC",
-          "code": "03",
+          "id": "OCR_H443_PL_T1",
+          "code": "PL",
           "title": "Prose literature",
           "points": [
             {
-              "id": "OCR_H443_03_A",
-              "code": "03 A",
-              "title": "Prose literature · Section A",
-              "kind": "specification"
+              "id": "OCR_H443_PL_CIC",
+              "code": "CIC",
+              "title": "Cicero"
             },
             {
-              "id": "OCR_H443_03_B",
-              "code": "03 B",
-              "title": "Prose literature · Section B",
-              "kind": "specification"
+              "id": "OCR_H443_PL_TAC",
+              "code": "TAC",
+              "title": "Tacitus"
             },
             {
-              "id": "OCR_H443_03_C",
-              "code": "03 C",
-              "title": "Prose literature · Section C",
-              "kind": "specification"
+              "id": "OCR_H443_PL_LIV",
+              "code": "LIV",
+              "title": "Livy"
+            },
+            {
+              "id": "OCR_H443_PL_PLI",
+              "code": "PLI",
+              "title": "Pliny"
+            },
+            {
+              "id": "OCR_H443_PL_APU",
+              "code": "APU",
+              "title": "Apuleius"
             }
           ]
         }
       ]
     },
     {
-      "id": "OCR_H443_04",
-      "code": "04",
+      "id": "OCR_H443_VL",
+      "code": "VL",
       "title": "Verse literature",
       "topics": [
         {
-          "id": "OCR_H443_04_TOPIC",
-          "code": "04",
+          "id": "OCR_H443_VL_T1",
+          "code": "VL",
           "title": "Verse literature",
           "points": [
             {
-              "id": "OCR_H443_04_A",
-              "code": "04 A",
-              "title": "Verse literature · Section A",
-              "kind": "specification"
+              "id": "OCR_H443_VL_VIR",
+              "code": "VIR",
+              "title": "Virgil"
             },
             {
-              "id": "OCR_H443_04_B",
-              "code": "04 B",
-              "title": "Verse literature · Section B",
-              "kind": "specification"
+              "id": "OCR_H443_VL_OVI",
+              "code": "OVI",
+              "title": "Ovid"
             },
             {
-              "id": "OCR_H443_04_C",
-              "code": "04 C",
-              "title": "Verse literature · Section C",
-              "kind": "specification"
+              "id": "OCR_H443_VL_CAT",
+              "code": "CAT",
+              "title": "Catullus"
             }
           ]
         }
@@ -117,14 +99,16 @@
     }
   ],
   "point_order": [
-    "OCR_H443_01_A",
-    "OCR_H443_01_B",
-    "OCR_H443_02_ALL",
-    "OCR_H443_03_A",
-    "OCR_H443_03_B",
-    "OCR_H443_03_C",
-    "OCR_H443_04_A",
-    "OCR_H443_04_B",
-    "OCR_H443_04_C"
-  ]
+    "OCR_H443_UNS_PROSE",
+    "OCR_H443_UNS_VERSE",
+    "OCR_H443_PL_CIC",
+    "OCR_H443_PL_TAC",
+    "OCR_H443_PL_LIV",
+    "OCR_H443_PL_PLI",
+    "OCR_H443_PL_APU",
+    "OCR_H443_VL_VIR",
+    "OCR_H443_VL_OVI",
+    "OCR_H443_VL_CAT"
+  ],
+  "content_basis": "OCR A-level Latin H443: unseen translation and prescribed authors (set texts change by exam year); questions tagged by author names in the same paper section"
 }

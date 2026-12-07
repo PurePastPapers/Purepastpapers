@@ -30,9 +30,20 @@ PRE = [
  ('THR', 'Human rights and social justice', r'human rights|social justice|prejudice|discriminat|racism|poverty|wealth|charity|exploit|freedom of religio|status of women'),
 ]
 
+NT = [
+ ('NTCON', 'Context and interpretation of the New Testament: authorship, purpose, historical Jesus', r'author|fourth gospel|synoptic|beloved disciple|purpose|historical jesus|historicity|context|interpret|scholar|form criticism|redaction|bultmann'),
+ ('NTTEACH', 'Teachings of Jesus: kingdom of God, parables, signs and I am sayings', r'kingdom|parable|sign|i am|prologue|logos|word|teaching|sermon|miracle|nicodemus|samaritan|lazarus|wedding at cana'),
+ ('NTPASS', 'Passion, death and resurrection narratives', r'passion|crucifi|death of jesus|trial|resurrect|empty tomb|cross|wilson|morison|shroud|appearances|burial'),
+ ('NTCHAL', 'Scientific and historical-critical challenges; ways of interpreting scripture', r'science|scientific|historical-critical|challenge|myth|demytholog|literal|reliab'),
+]
+DEV = [
+ ('MOD', 'Responses to modern challenges: science, secularisation, pluralism and feminism', r'science|scientific|secular|pluralis|feminis|modern|western|globalis|migration|diaspora|liberal|reform movement|holocaust|engaged buddhism|gandhi'),
+ ('ETHR', 'Religious ethics, law and the moral life', r'ethic|moral|law|shari|halakh|dharma|sila|precept|eightfold|ahimsa|karma|social justice|liberation theology|poor|wealth|war|dharam yudh|treatment of'),
+]
+
 def build(kinds):
     """kinds: {component code: (title, 'rel'|'phil'|'eth'|'pre' joined with +)}"""
-    sets = {'rel': REL, 'phil': PHIL, 'eth': ETH, 'pre': PRE}
+    sets = {'rel': REL, 'phil': PHIL, 'eth': ETH, 'pre': PRE, 'nt': NT, 'dev': DEV}
     out = []
     for code, (title, kind) in kinds.items():
         pts = [pt for k in kind.split('+') for pt in sets[k]]

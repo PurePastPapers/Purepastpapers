@@ -91,7 +91,7 @@
       "difficulty": "medium",
       "estimated_minutes": 12,
       "primary_spec_points": [
-        "OCR_H418_01_A"
+        "OCR_H418_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Describe the different sources of funding for civil cases.",
@@ -141,7 +141,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.58
       }
     },
     {
@@ -167,7 +170,7 @@
       "difficulty": "medium",
       "estimated_minutes": 12,
       "primary_spec_points": [
-        "OCR_H418_01_A"
+        "OCR_H418_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Explain the community sentences available to an adult offender.",
@@ -217,7 +220,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -243,7 +249,7 @@
       "difficulty": "medium",
       "estimated_minutes": 18,
       "primary_spec_points": [
-        "OCR_H418_01_A"
+        "OCR_H418_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the disadvantages of the judiciary.",
@@ -293,7 +299,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -319,7 +328,7 @@
       "difficulty": "medium",
       "estimated_minutes": 18,
       "primary_spec_points": [
-        "OCR_H418_01_A"
+        "OCR_H418_ELS_E4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Discuss the benefits of using the civil courts to solve a dispute.",
@@ -369,7 +378,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -395,7 +407,7 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C6"
       ],
       "crossover_spec_points": [],
       "preview_text": "Advise whether Casey is criminally liable for any attempted crimes. Do not discuss the specific crimes.",
@@ -462,7 +474,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -488,9 +503,11 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C1"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H418_CRIM_C2"
+      ],
       "preview_text": "Advise whether Jane has the required actus reus for the murder of Beth and of the baby. Do not discuss the mens rea of murder.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -538,7 +555,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -564,7 +584,7 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘The current law relating to assault occasioning actual bodily harm, charged under s47 Offences Against the Person Act 1861 is easily criticised and needs to be reformed urgently.’",
@@ -614,7 +634,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -640,7 +663,7 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Advise whether Amos is criminally liable for burglary.",
@@ -698,7 +721,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.5
       }
     },
     {
@@ -724,7 +750,7 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Advise whether Rishi and Felix can avoid liability for any offences using the defence of intoxication. Do not discuss the specific crimes.",
@@ -774,7 +800,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -800,7 +829,7 @@
       "difficulty": "hard",
       "estimated_minutes": 30,
       "primary_spec_points": [
-        "OCR_H418_01_B"
+        "OCR_H418_CRIM_C3"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘The current law relating to assault occasioning actual bodily harm, charged under s47 Offences Against the Person Act 1861 is easily criticised and needs to be reformed urgently.’",
@@ -877,7 +906,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]
