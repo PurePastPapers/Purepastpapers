@@ -90,7 +90,8 @@ def main():
                 if new[0] not in old:
                     moved[(old[0].rsplit('_', 1)[-1] if old else '-', top)] += 1
                     samples.append((old, new, round(float(p[order[0]]), 2), own[:110]))
-                q['primary_spec_points'] = new
+                q['primary_spec_points'] = new[:1]  # OCR bank tests expect one primary topic
+                q['crossover_spec_points'] = new[1:]
                 prov = q.setdefault('provenance', {})
                 prov['tag_review'] = 'model_inferred'
                 prov['tag_basis'] = 'text model on OCR question text, trained on AQA 7357 and Edexcel 9MA0 reviewed topic tags; limited to the topics the paper covers'

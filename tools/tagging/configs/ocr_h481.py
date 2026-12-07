@@ -29,3 +29,4 @@ SECTIONS = [
    ('D4', 'Future of food', r'food|agricultur|farm|crop|hunger|famine|nutrition|organic|gm\b|genetically modified|livestock|irrigation|land grab|diet'),
    ('D5', 'Hazardous Earth', r'tecton|plate|volcan|earthquake|seismic|tsunami|eruption|hazard|magma|lava|subduction|fault|lahar|pyroclastic')]}]},
 ]
+ONE_PRIMARY = True

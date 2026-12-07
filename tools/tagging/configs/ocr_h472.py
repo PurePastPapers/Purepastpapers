@@ -19,3 +19,4 @@ def RESTRICT_FN(q):
     r = MAP.get(q['question_id'])
     if r and r[0].startswith('SH' if q['component'] == 'H472/01' and q['section'] == '1' else 'PRE' if q['component'] == 'H472/01' else 'CC'):
         return r
+ONE_PRIMARY = True

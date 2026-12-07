@@ -142,8 +142,9 @@ if WRITE:
             q.pop('_ocr', None)
             r = result.get(q['question_id'])
             if not r: continue
-            q['primary_spec_points'] = r[0]
-            q['crossover_spec_points'] = [c for c in (q.get('crossover_spec_points') or []) if not OLD_RE.search(c)]
+            one = getattr(cfg, 'ONE_PRIMARY', False)  # some bank tests expect a single primary point
+            q['primary_spec_points'] = r[0][:1] if one else r[0]
+            q['crossover_spec_points'] = (r[0][1:] if one else []) + [c for c in (q.get('crossover_spec_points') or []) if not OLD_RE.search(c)]
             prov = q.setdefault('provenance', {})
             prov['tag_review'] = 'model_inferred'
             prov['tag_basis'] = r[2]
