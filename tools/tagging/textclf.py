@@ -76,3 +76,12 @@ def predict(vec, clf, texts, rules=(), own_texts=None):
             labs = [top] + ([cls[order[1]]] if p2 >= 0.3 else [])
             out.append(([str(l) for l in labs], float(p1), 'text model'))
     return out
+
+
+def dump_like(raw, data):
+    """Serialise data with the same indent and trailing newline as raw."""
+    indent = None
+    if raw.startswith('{\n'):
+        line = raw.split('\n', 2)[1]
+        indent = len(line) - len(line.lstrip(' ')) or None
+    return json.dumps(data, ensure_ascii=False, indent=indent) + ('\n' if raw.endswith('\n') else '')

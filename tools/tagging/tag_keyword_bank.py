@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent / 'configs'))
 import numpy as np
-from textclf import DATA, pack_files, clean, build_model
+from textclf import DATA, pack_files, clean, build_model, dump_like
 
 cfg = importlib.import_module(sys.argv[1])
 WRITE = '--write' in sys.argv
@@ -43,13 +43,19 @@ def allowed(comp):
 
 files = pack_files(cfg.SUBJECT)
 packs = [(f, json.loads(f.read_text())) for f in files]
+ocr_path = Path(__file__).parent / 'ocr_cache' / f'{cfg.SUBJECT}.json'
+OCR = json.loads(ocr_path.read_text()) if ocr_path.exists() else {}
+for _, d in packs:
+    for q in d['questions']:
+        if not q.get('preview_text') and q['question_id'] in OCR:
+            q['_ocr'] = OCR[q['question_id']]
 items = [q for _, d in packs for q in d['questions']
          if all('_COMPONENT' in o for o in (q.get('primary_spec_points') or ['_COMPONENT']))]
 first = {}
 for q in items:
-    first.setdefault(q.get('parent_question_id'), q.get('preview_text', ''))
+    first.setdefault(q.get('parent_question_id'), q.get('preview_text') or q.get('_ocr', ''))
 def texts(q):
-    own = clean(q.get('preview_text', ''))
+    own = clean(q.get('preview_text') or q.get('_ocr', ''))
     stem = first.get(q.get('parent_question_id')) if q.get('parent_question_id') else None
     return own, (clean(stem) if stem and stem != q.get('preview_text') else '')
 
@@ -92,6 +98,7 @@ if WRITE:
     for f, d in packs:
         raw = f.read_text()
         for q in d['questions']:
+            q.pop('_ocr', None)
             r = result.get(q['question_id'])
             if not r: continue
             q['primary_spec_points'] = r[0]
@@ -100,7 +107,7 @@ if WRITE:
             prov['tag_review'] = 'model_inferred'
             prov['tag_basis'] = r[2]
             prov['tag_confidence'] = r[1]
-        f.write_text(json.dumps(d, ensure_ascii=False, indent=2 if raw.startswith('{\n') else None) + ('\n' if raw.endswith('\n') else ''))
+        f.write_text(dump_like(raw, d))
     sp = DATA / 'specs' / f'{cfg.SUBJECT}.json'
     spec = json.loads(sp.read_text())
     spec['content_basis'] = cfg.SOURCE_NOTE

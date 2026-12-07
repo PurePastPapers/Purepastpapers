@@ -8,7 +8,7 @@ Usage: python3 tools/tagging/tier_difficulty.py OCR_GCSE_MATHS_J560 [--write]
 """
 import json, sys, collections
 sys.path.insert(0, __import__('os').path.dirname(__file__))
-from textclf import pack_files
+from textclf import pack_files, dump_like
 BASIS = 'Tier, position in paper and printed tariff'
 sid = sys.argv[1]
 change = collections.Counter()
@@ -26,5 +26,5 @@ for f in pack_files(sid):
         q['difficulty'] = new
         q.setdefault('provenance', {})['difficulty_basis'] = BASIS
     if '--write' in sys.argv:
-        f.write_text(json.dumps(d, ensure_ascii=False, indent=2 if raw.startswith('{\n') else None) + ('\n' if raw.endswith('\n') else ''))
+        f.write_text(dump_like(raw, d))
 for k in sorted(change): print(k, change[k])
