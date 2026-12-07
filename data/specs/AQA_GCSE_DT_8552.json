@@ -4,23 +4,83 @@
   "source_url": "https://www.aqa.org.uk/subjects/design-and-technology/gcse/design-and-technology-8552/specification",
   "sections": [
     {
-      "id": "AQA_8552_WRITTEN",
-      "code": "",
-      "title": "Written assessment",
+      "id": "AQA_8552_TP",
+      "code": "TP",
+      "title": "Technical principles",
       "topics": [
         {
-          "id": "AQA_8552_COMPONENTS",
-          "code": "",
-          "title": "Paper components",
+          "id": "AQA_8552_TP_T1",
+          "code": "1",
+          "title": "Materials and processes",
           "points": [
             {
-              "id": "AQA_8552_COMPONENT_W",
-              "code": "W",
-              "title": "Paper 1"
+              "id": "AQA_8552_TP_T1",
+              "code": "T1",
+              "title": "Materials, their properties and testing"
+            },
+            {
+              "id": "AQA_8552_TP_T2",
+              "code": "T2",
+              "title": "Manufacturing processes, joining and finishing"
+            },
+            {
+              "id": "AQA_8552_TP_T3",
+              "code": "T3",
+              "title": "Production scale, quality and health and safety"
+            },
+            {
+              "id": "AQA_8552_TP_T4",
+              "code": "T4",
+              "title": "Digital design, enabling technologies and electronics"
+            },
+            {
+              "id": "AQA_8552_TP_T5",
+              "code": "T5",
+              "title": "Mathematical and scientific skills"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AQA_8552_DM",
+      "code": "DM",
+      "title": "Designing and making principles",
+      "topics": [
+        {
+          "id": "AQA_8552_DM_T1",
+          "code": "2",
+          "title": "Design principles",
+          "points": [
+            {
+              "id": "AQA_8552_DM_D1",
+              "code": "D1",
+              "title": "Design methods, research and user-centred design"
+            },
+            {
+              "id": "AQA_8552_DM_D2",
+              "code": "D2",
+              "title": "Design influences, movements and designers"
+            },
+            {
+              "id": "AQA_8552_DM_D3",
+              "code": "D3",
+              "title": "Environment, sustainability and responsible design"
             }
           ]
         }
       ]
     }
+  ],
+  "content_basis": "AQA GCSE Design and Technology 8552 content areas; questions tagged by keyword rules (on OCR text of question images) and a text model",
+  "point_order": [
+    "AQA_8552_TP_T1",
+    "AQA_8552_TP_T2",
+    "AQA_8552_TP_T3",
+    "AQA_8552_TP_T4",
+    "AQA_8552_TP_T5",
+    "AQA_8552_DM_D1",
+    "AQA_8552_DM_D2",
+    "AQA_8552_DM_D3"
   ]
 }

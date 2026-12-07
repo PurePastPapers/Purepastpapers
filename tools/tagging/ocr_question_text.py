@@ -19,7 +19,7 @@ for sid in sys.argv[1:]:
     cache = json.loads(path.read_text()) if path.exists() else {}
     cats = {}
     for i, q in enumerate(questions(sid)):
-        if q['question_id'] in cache or q.get('preview_text'):
+        if len(cache.get(q['question_id'], '')) >= 15 or q.get('preview_text'):
             continue
         url = (q.get('content') or {}).get('question_image_url') or ''
         parts = url.split('/')  # assets/<slug>/<paper>/<file>
@@ -33,6 +33,11 @@ for sid in sys.argv[1:]:
             continue
         img = Image.open(io.BytesIO(base64.b64decode(a['base64']))).convert('RGB')
         res, _ = ocr(np.array(img))
+        if not res or sum(len(r[1]) for r in res) < 15:
+            # thin strips defeat text detection: pad and upscale, then retry
+            big = Image.new('RGB', (img.width + 80, img.height + 160), 'white')
+            big.paste(img, (40, 80))
+            res, _ = ocr(np.array(big.resize((big.width * 2, big.height * 2))))
         cache[q['question_id']] = ' '.join(r[1] for r in (res or []))[:600]
         if i % 50 == 0:
             path.write_text(json.dumps(cache, ensure_ascii=False))

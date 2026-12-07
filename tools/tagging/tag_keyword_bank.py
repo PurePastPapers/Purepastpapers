@@ -38,8 +38,17 @@ def comp_of(q):
             return m.group(1)
     return str(q.get('component') or '')
 
-def allowed(comp):
-    return [p for p in points if p[1].get('components') is None or comp in p[1]['components']]
+RESTRICT = getattr(cfg, 'RESTRICT', {})  # {(component, section): [point suffixes, main topic first]}
+
+def restrict_of(q):
+    return RESTRICT.get((comp_of(q), q.get('section') or ''))
+
+def allowed(comp, q=None):
+    out = [p for p in points if p[1].get('components') is None or comp in p[1]['components']]
+    r = restrict_of(q) if q is not None else None
+    if r:
+        out = [p for p in out if any(p[0].endswith('_' + x) for x in r)]
+    return out
 
 files = pack_files(cfg.SUBJECT)
 packs = [(f, json.loads(f.read_text())) for f in files]
@@ -63,7 +72,7 @@ result = {}
 for q in items:
     own, stem = texts(q)
     sc = collections.Counter()
-    for i, sec, rx in allowed(comp_of(q)):
+    for i, sec, rx in allowed(comp_of(q), q):
         n = len(rx.findall(own)) * 2 + len(rx.findall(stem))
         if n: sc[i] = n
     if sc:
@@ -73,19 +82,28 @@ for q in items:
 
 # model fallback, trained on keyword-tagged questions
 train = [(texts(q)[0] + ' ' + texts(q)[1], result[q['question_id']][0][0]) for q in items if q['question_id'] in result]
-rest = [q for q in items if q['question_id'] not in result]
+n_keyword = len(train)
+rest = []
+for q in items:
+    if q['question_id'] in result:
+        continue
+    r = restrict_of(q)
+    if r:
+        result[q['question_id']] = ([f"{cfg.STEM}_{r[0]}"], 0.6, 'paper section topic')
+    else:
+        rest.append(q)
 if rest and len(set(l for _, l in train)) > 1:
     vec, clf = build_model([t for t, _ in train], [l for _, l in train], C=5)
     cls = list(clf.classes_)
     P = clf.predict_proba(vec.transform([' '.join(texts(q)) for q in rest]))
     for q, row in zip(rest, P):
-        ok = {i for i, _, _ in allowed(comp_of(q))}
+        ok = {i for i, _, _ in allowed(comp_of(q), q)}
         order = [j for j in np.argsort(-row) if cls[j] in ok]
         if order:
             result[q['question_id']] = ([cls[order[0]]], round(float(row[order[0]]), 2), 'text model trained on keyword-tagged questions in this bank')
 
 cov = collections.Counter(l for v in result.values() for l in v[0][:1])
-print(cfg.SUBJECT, 'items', len(items), 'keyword', len(train), 'model', len(result) - len(train), 'untagged', len(items) - len(result))
+print(cfg.SUBJECT, 'items', len(items), 'keyword', n_keyword, 'other', len(result) - n_keyword, 'untagged', len(items) - len(result))
 unused = [i for i in ids if i not in cov]
 print('points never used:', len(unused), unused[:15])
 if SHOW:
@@ -115,7 +133,14 @@ if WRITE:
                          'topics': [{'id': f"{cfg.STEM}_{s['code']}_T{k+1}", 'code': t['code'], 'title': t['title'],
                                      'points': [{'id': pid(s, p), 'code': p[0], 'title': p[1]} for p in t['points']]}
                                     for k, t in enumerate(s['topics'])]} for s in cfg.SECTIONS]
-    spec['point_order'] = ids
+    # drop points (and emptied topics/sections) that no question in the bank uses
+    used = {i for _, d in packs for q in d['questions'] for i in (q.get('primary_spec_points') or []) + (q.get('crossover_spec_points') or [])}
+    for sec in spec['sections']:
+        for t in sec['topics']:
+            t['points'] = [p for p in t['points'] if p['id'] in used]
+        sec['topics'] = [t for t in sec['topics'] if t['points']]
+    spec['sections'] = [sec for sec in spec['sections'] if sec['topics']]
+    spec['point_order'] = [i for i in ids if i in used]
     sp.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n')
     subj = (DATA / 'subjects.json').read_text()
     subj = re.sub(r'("subject_id": "%s",(?:(?!"subject_id").)*?"sp_prefix": ")[^"]*"' % cfg.SUBJECT, r'\g<1>%s"' % cfg.STEM, subj, count=1, flags=re.S)
