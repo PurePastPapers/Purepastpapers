@@ -1,0 +1,28 @@
+{
+  "subject_id": "AQA_GCSE_CITIZ_8100",
+  "as_of": "2026-12-07",
+  "papers_public": 14,
+  "papers_imported": 14,
+  "scored_units": 356,
+  "marks": 1116,
+  "not_public": [
+    "June 2018 Papers 1-2",
+    "June 2019 Papers 1-2",
+    "June 2026 Papers 1-2 (not yet released)"
+  ],
+  "excluded_questions": [
+    {
+      "paper_id": "AQA_8100_2021_NOVEMBER_01",
+      "part": "5.3",
+      "marks": 4,
+      "reason": "Source D removed for third-party copyright"
+    }
+  ],
+  "tagging": {
+    "method": "keyword rules + text model, every non-structural tag read by lead model",
+    "lead_sample": 286,
+    "lead_corrections": 74,
+    "agreement": 0.74,
+    "reviewer_type": "model"
+  }
+}
