@@ -630,6 +630,11 @@ const sharedGcseDecks = [
   description: 'Paper 1 and Paper 2 from the original AnkiWeb author.',
 }));
 
+// Sets that are closed to new adds. Students who already added one keep it
+// (its entry stays in the list so their copy still opens), but the catalogue
+// no longer offers it.
+const closedSets = new Set(['AQA_ALEVEL_PSYCH_7182_ATOMIC', 'AQA_ALEVEL_SOC_7192_ATOMIC']);
+
 export async function listCatalogue() {
   if (!hasCloudAccount()) return { entries: sharedGcseDecks, schoolEligible: false };
   const catalogue = await (await connection()).rpc('flashcard_list_catalogue');
@@ -641,6 +646,7 @@ export async function listCatalogue() {
       board: entry.exam_board,
       deck_type: setVariant(entry.id)?.[0] || (entry.deck_type === 'atomic' ? 'Atomic' : 'Mark scheme'),
       available: entry.status === 'published',
+      closed: closedSets.has(entry.id),
       description: setVariant(entry.id)?.[1] || (entry.deck_type === 'atomic' ? 'Short questions that test one idea at a time.' : 'Practise the wording and steps that earn marks.'),
     })), ...sharedGcseDecks],
   };
@@ -652,6 +658,7 @@ export async function removeCatalogueDeck(id) {
 }
 
 export async function addCatalogueDeck(id) {
+  if (closedSets.has(id)) throw new FlashcardError('This set is no longer available to add.');
   const result = await (await connection()).rpc('flashcard_add_catalogue_deck', { p_catalogue_id: id });
   if (result?.status !== 'added') throw new FlashcardError('This catalogue deck is unavailable for your account.');
   return result;
