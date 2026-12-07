@@ -911,7 +911,14 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(d)(ii)",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Fig. 1.2 (from 1(d)(i))",
+            "image_url": "assets/ocrgeology/OCR_H414_2021_NOVEMBER_02/CTX_Q01_d.webp"
+          }
+        ]
+      },
       "provenance": {
         "review_status": "auto_extracted",
         "question_source_sha256": "69764861fbf7a1f020474471113bbb752a9964d92a280544718ff26e76aeab22",
@@ -1183,7 +1190,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H414_2021_NOVEMBER_02_Q02_a_i"
+      ]
     },
     {
       "question_id": "OCR_H414_2021_NOVEMBER_02_Q02_a_iii",
@@ -1264,7 +1274,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H414_2021_NOVEMBER_02_Q02_a_ii"
+      ]
     },
     {
       "question_id": "OCR_H414_2021_NOVEMBER_02_Q02_a_iv",
@@ -1668,7 +1681,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H414_2021_NOVEMBER_02_Q03_a_i"
+      ]
     },
     {
       "question_id": "OCR_H414_2021_NOVEMBER_02_Q03_a_iii",
@@ -1749,7 +1765,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H414_2021_NOVEMBER_02_Q03_a_ii"
+      ]
     },
     {
       "question_id": "OCR_H414_2021_NOVEMBER_02_Q03_b_i",
@@ -2516,7 +2535,10 @@
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
         "scheme_locator": "ruled_table_label"
-      }
+      },
+      "depends_on_question_ids": [
+        "OCR_H414_2021_NOVEMBER_02_Q04_a_iv"
+      ]
     },
     {
       "question_id": "OCR_H414_2021_NOVEMBER_02_Q04_a_vi",
