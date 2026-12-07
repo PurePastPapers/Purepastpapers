@@ -156,6 +156,11 @@ export function validatePaper(paper, { questionsById, subjectId }) {
       marks -= sum([...new Set(members.flat())].filter((id) => ids.includes(id))) - best;
     }
   });
+  // A compulsory printed question deliberately left out (e.g. its source was removed for copyright)
+  // still counts towards the printed total when its excluded_questions entry says compulsory: true.
+  for (const excluded of Array.isArray(paper.excluded_questions) ? paper.excluded_questions : []) {
+    if (excluded?.compulsory === true && Number.isFinite(excluded.marks)) marks += excluded.marks;
+  }
   if (ids.length && marks !== paper.total_marks) {
     warning(`question marks add up to ${marks}, but total_marks is ${paper.total_marks} (fine while a paper is only partly extracted).`);
   }
