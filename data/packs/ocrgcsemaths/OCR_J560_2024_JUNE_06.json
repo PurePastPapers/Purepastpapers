@@ -91,7 +91,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A12"
       ],
       "crossover_spec_points": [],
       "preview_text": "1 Below are six graphs, numbered 1 to 6, that show different relationships between x and y. Graph 1 Graph 2 Graph 3 y y y O x O x O x Graph 4 Graph 5 Graph 6 y ",
@@ -117,7 +117,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=2",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=9",
@@ -150,7 +150,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.25
       }
     },
     {
@@ -179,7 +181,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S4"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 The graph shows a household’s average daily electricity usage, in kilowatt hours (kWh). 1010 kWhkWh Average daily electricity usage (kWh) 88 kWhkWh 2021 2022 ",
@@ -205,7 +207,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=9",
@@ -238,7 +240,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -267,7 +271,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_P8"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 The word MATHEMATICS is spelt using tiles. M A T H E M A T I C S The tiles are put into an empty bag. One at a time, 99 children each take a tile at random fr",
@@ -293,7 +297,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=3",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=9",
@@ -326,7 +330,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     },
     {
@@ -355,7 +361,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(i) Use this information to work out how many days Heidi needs to complete the walk from City A to City B. (a)(i) ..............................................",
@@ -383,7 +389,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=10",
@@ -437,7 +443,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.44
       },
       "part_label": "(a)(i)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q04"
@@ -468,7 +476,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N14"
       ],
       "crossover_spec_points": [],
       "preview_text": "(ii) Explain why the information used in part (i) is likely to give an underestimate for the number of days Heidi needs to complete the walk. ..................",
@@ -496,7 +504,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=10",
@@ -550,7 +558,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)(ii)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q04"
@@ -581,7 +591,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Yoshi writes the scale of the map, 1 cm represents 150 km, as the ratio 1 : 150. Explain Yoshi’s error and write the scale correctly in the form 1 : n. Yosh",
@@ -609,7 +619,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=4",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=10",
@@ -654,7 +664,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q04"
@@ -685,7 +697,7 @@
       "extended_response": true,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N15"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Show that the area of the pentagon is 247 .75 cm2, correct to 2 decimal places. [6]",
@@ -713,7 +725,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=11",
@@ -758,7 +770,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q05"
@@ -789,7 +803,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G17"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) The regular pentagon is the base of a pyramid. The pyramid has volume 450 cm3. The perpendicular height of the pyramid is h cm. Calculate the value of h. 1 ",
@@ -817,7 +831,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=5",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=11",
@@ -862,7 +876,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q05"
@@ -893,7 +909,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "6 (a) Two numbers, A and B, are written as the product of their prime factors. 2 A = 2 # 3 # 7 3 B = 2 # 7 Find the lowest common multiple (LCM) of A and B. Giv",
@@ -920,7 +936,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=12",
@@ -955,7 +971,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.94
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q06"
@@ -986,7 +1004,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) A number, R, is written as the product of its prime factors. 2 R = 2 # 3 # 5 # k , where k is a prime number. The highest common factor (HCF) of R and anoth",
@@ -1013,7 +1031,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=6",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=12",
@@ -1048,7 +1066,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.99
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q06"
@@ -1079,7 +1099,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Finley says Bag X and bag Y contain the same number of apples. Tick the correct statement. Finley is definitely correct Finley might be correct, or might no",
@@ -1107,7 +1127,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=13",
@@ -1152,7 +1172,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.18
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q07"
@@ -1183,7 +1205,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R4"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Finley adds 4 apples to bag X. The ratio of apples to bananas is now 11 : 14. How many bananas are in bag X? (b) ...........................................",
@@ -1211,7 +1233,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=7",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=14",
@@ -1256,7 +1278,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q07"
@@ -1287,7 +1311,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A9",
+        "OCR_J560_A12"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 2 8 (a) Complete this table for y = x - 3 x . x - 2 - 1 0 1 2 3 4 y - 20 0 - 2 - 4 16 [2]",
@@ -1314,7 +1339,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=14",
@@ -1349,7 +1374,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q08"
@@ -1380,7 +1407,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A9",
+        "OCR_J560_A12"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 2 -(b) Draw the graph of y = x - 3 x for values of x from 2 to 4. y 20 15 10 5 x –2 –1 0 1 2 3 4 –5 –10 –15 –20 [3]",
@@ -1407,7 +1435,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=15",
@@ -1442,7 +1470,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q08"
@@ -1473,7 +1503,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N15"
       ],
       "crossover_spec_points": [],
       "preview_text": "3 2 (c) Use the graph to solve the equation x - 3 x = 5 . Give your answer to 1 decimal place. (c) .......................................................... [1",
@@ -1500,7 +1530,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=8",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=15",
@@ -1535,7 +1565,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(c)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q08"
@@ -1566,7 +1598,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N15"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Show that the area of the sector is 37. 7 cm2, correct to 3 significant figures. [3]",
@@ -1594,7 +1626,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=9",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=16",
@@ -1639,7 +1671,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q09"
@@ -1670,7 +1704,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G16",
+        "OCR_J560_R9"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Work out the percentage of the parallelogram that is not shaded. (b) ...................................................... % [4]",
@@ -1698,7 +1733,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=9",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=16",
@@ -1743,7 +1778,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q09"
@@ -1774,7 +1811,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Kareem writes the numbers 5 to 12 in the grid. 5 6 7 8 top half bottom half 9 10 11 12 Show that for Kareem’s grid, the sum of the numbers in the top half o",
@@ -1802,7 +1839,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=10",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=17",
@@ -1856,7 +1893,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.68
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q10"
@@ -1887,7 +1926,8 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A6",
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Use algebra to prove that for any set of eight consecutive numbers written in this grid in the same way, the sum of the numbers in the top half of the grid ",
@@ -1915,7 +1955,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=11",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=18",
@@ -1960,7 +2000,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q10"
@@ -1991,7 +2033,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_P3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) Find the relative frequency of there being no seats available on Jack’s train journey. (a) .......................................................... [2]",
@@ -2019,7 +2061,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=19",
@@ -2064,7 +2106,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q11"
@@ -2095,7 +2139,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_P3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) Jack says If the train is late, travellers are less likely to find seats available than if the train was on time. Does Jack’s data suggest he is correct? Sh",
@@ -2123,7 +2167,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=12",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=19",
@@ -2168,7 +2212,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q11"
@@ -2199,7 +2245,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A22"
       ],
       "crossover_spec_points": [],
       "preview_text": "12 The region R is shown on this grid. y 8 6 4 R 2 x –4 –2 0 2 4 6 8 The region R is defined by three inequalities. The first inequality is given below. Complet",
@@ -2225,7 +2271,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=13",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=19",
@@ -2258,7 +2304,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.82
       }
     },
     {
@@ -2287,7 +2335,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S2"
       ],
       "crossover_spec_points": [],
       "preview_text": "(a) How many students took less than 20 minutes to travel to school? (a) ............................................students [4]",
@@ -2315,7 +2363,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=20",
@@ -2360,7 +2408,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.1
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q13"
@@ -2391,7 +2441,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_S3"
       ],
       "crossover_spec_points": [],
       "preview_text": "(b) 9 students took between 30 and 45 minutes to travel to school. Add these students’ results to the histogram. [2]",
@@ -2419,7 +2469,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=14",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=20",
@@ -2464,7 +2514,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q13"
@@ -2495,7 +2547,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A8"
       ],
       "crossover_spec_points": [],
       "preview_text": "14 The sketch shows the coordinate axes and the point (0, 10). y Not to scale 10 O x The distance from the point (0, 10) to a point (12, t) is 12.5 units. Work ",
@@ -2521,7 +2573,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=15",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=21",
@@ -2554,7 +2606,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.6
       }
     },
     {
@@ -2583,7 +2637,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_R10"
       ],
       "crossover_spec_points": [],
       "preview_text": "15 y is inversely proportional to x3. y = 4 when x = 12 . Find a formula linking x and y. .......................................................... [3]",
@@ -2609,7 +2663,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=22",
@@ -2642,7 +2696,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.85
       }
     },
     {
@@ -2671,7 +2727,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "7 9x # 2 x16 Write in the form kxm. 4 3x .......................................................... [4]",
@@ -2697,7 +2753,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=16",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=22",
@@ -2730,7 +2786,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.15
       }
     },
     {
@@ -2759,7 +2817,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N2"
       ],
       "crossover_spec_points": [],
       "preview_text": "o o 217 (a) Without using a calculator, show that 0 .18 can be written as . [3] 11",
@@ -2786,7 +2844,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=23",
@@ -2821,7 +2879,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.37
       },
       "part_label": "(a)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q17"
@@ -2852,7 +2912,7 @@
       "extended_response": false,
       "scheme_scope": "part",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N10"
       ],
       "crossover_spec_points": [],
       "preview_text": "2 o o 10(b) Explain how = 0 . 18 can be used to find as a decimal and write down its value. 11 11 ..............................................................",
@@ -2879,7 +2939,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=17",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=23",
@@ -2914,7 +2974,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.17
       },
       "part_label": "(b)",
       "parent_question_id": "OCR_J560_2024_JUNE_06_Q17"
@@ -2945,7 +3007,7 @@
       "extended_response": true,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_G10"
       ],
       "crossover_spec_points": [],
       "preview_text": "18 The diagram shows two triangles ABC and ADC. Not to scale A 8 cm D 60° B 6 cm 55° 20° C Angle ABC = 60 ° , angle ACB = 20 ° and angle ACD = 55 ° . AB = 8 cm ",
@@ -2971,7 +3033,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=18",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=24",
@@ -3013,7 +3075,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.08
       }
     },
     {
@@ -3042,7 +3106,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_A16"
       ],
       "crossover_spec_points": [],
       "preview_text": "19 The diagram shows a circle with centre (0, 0) and a tangent at (12, - 5 ). The tangent at (12, - 5 ) crosses the x-axis at (p, 0). y Not to scale O p x (12, ",
@@ -3068,7 +3132,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=19",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=25",
@@ -3110,7 +3174,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.61
       }
     },
     {
@@ -3139,7 +3205,7 @@
       "extended_response": false,
       "scheme_scope": "full_question",
       "primary_spec_points": [
-        "OCR_J560_COMPONENT_06"
+        "OCR_J560_N8"
       ],
       "crossover_spec_points": [],
       "preview_text": "20 Write as a single fraction in its simplest form. 2 x - 49 4 + (x + 7 )(x - 3 ) .......................................................... [5]",
@@ -3165,7 +3231,7 @@
       "provenance": {
         "review_status": "source_verified",
         "reviewer_type": "model",
-        "tag_review": "component_only",
+        "tag_review": "model_inferred",
         "difficulty_basis": "Printed tariff estimate",
         "question_source_url": "https://www.ocr.org.uk/Images/727822-question-paper-paper-6.pdf#page=20",
         "scheme_source_url": "https://www.ocr.org.uk/Images/727829-mark-scheme-paper-6.pdf#page=27",
@@ -3198,7 +3264,9 @@
             ]
           }
         ],
-        "part_scheme_check": "printed_reference_in_order"
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
       }
     }
   ]
