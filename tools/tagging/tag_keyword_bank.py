@@ -1,4 +1,4 @@
-"""Give component-only banks fine topic tags from a per-subject keyword config.
+r"""Give component-only banks fine topic tags from a per-subject keyword config.
 
 Usage: python3 tools/tagging/tag_keyword_bank.py <config module in configs/> [--write] [--show N]
 
@@ -8,7 +8,8 @@ Config module defines SUBJECT, STEM, SOURCE_NOTE and SECTIONS:
 Each question is scored against points of the sections its paper component
 allows (own text weighted above parent stem). Questions with no keyword hit
 are tagged by a text model trained on the keyword-tagged questions of the same
-bank (restricted to allowed sections). Writes the spec (component points
+bank (restricted to allowed sections). Optional OLD_RE: regex for the bank's old paper/component point ids, group 1
+= component code (default r'_COMPONENT_(\w+)$'). Writes the spec (component points
 dropped), sets sp_prefix to STEM and records provenance.
 """
 import json, re, sys, importlib, random, collections
@@ -31,16 +32,24 @@ for sec in cfg.SECTIONS:
 ids = [p[0] for p in points]
 assert len(set(ids)) == len(ids), 'duplicate point ids'
 
+OLD_RE = re.compile(getattr(cfg, 'OLD_RE', r'_COMPONENT_(\w+)$'))  # old paper/component point ids; group 1 = component
+
 def comp_of(q):
     for o in q.get('primary_spec_points') or []:
-        m = re.search(r'_COMPONENT_(\w+)$', o)
+        m = OLD_RE.search(o)
         if m:
             return m.group(1)
     return str(q.get('component') or '')
 
 RESTRICT = getattr(cfg, 'RESTRICT', {})  # {(component, section): [point suffixes, main topic first]}
 
+RESTRICT_FN = getattr(cfg, 'RESTRICT_FN', None)  # optional q -> [point suffixes, main topic first] or None
+
 def restrict_of(q):
+    if RESTRICT_FN:
+        r = RESTRICT_FN(q)
+        if r:
+            return r
     return RESTRICT.get((comp_of(q), q.get('section') or ''))
 
 def allowed(comp, q=None):
@@ -59,7 +68,7 @@ for _, d in packs:
         if not q.get('preview_text') and q['question_id'] in OCR:
             q['_ocr'] = OCR[q['question_id']]
 items = [q for _, d in packs for q in d['questions']
-         if all('_COMPONENT' in o for o in (q.get('primary_spec_points') or ['_COMPONENT']))]
+         if all(OLD_RE.search(o) for o in (q.get('primary_spec_points') or []))]
 first = {}
 for q in items:
     first.setdefault(q.get('parent_question_id'), q.get('preview_text') or q.get('_ocr', ''))
@@ -92,6 +101,7 @@ for q in items:
         result[q['question_id']] = ([f"{cfg.STEM}_{r[0]}"], 0.6, 'paper section topic')
     else:
         rest.append(q)
+train = [(texts(q)[0] + ' ' + texts(q)[1], result[q['question_id']][0][0]) for q in items if q['question_id'] in result]
 if rest and len(set(l for _, l in train)) > 1:
     vec, clf = build_model([t for t, _ in train], [l for _, l in train], C=5)
     cls = list(clf.classes_)
@@ -120,7 +130,7 @@ if WRITE:
             r = result.get(q['question_id'])
             if not r: continue
             q['primary_spec_points'] = r[0]
-            q['crossover_spec_points'] = [c for c in (q.get('crossover_spec_points') or []) if '_COMPONENT' not in c]
+            q['crossover_spec_points'] = [c for c in (q.get('crossover_spec_points') or []) if not OLD_RE.search(c)]
             prov = q.setdefault('provenance', {})
             prov['tag_review'] = 'model_inferred'
             prov['tag_basis'] = r[2]
