@@ -40,6 +40,10 @@ export async function mount(element, context) {
   const questions = paper.question_ids.map((id) => bundle.questionsById.get(id)).filter(Boolean);
   const practiceQuestions = paperPracticeEntries(questions, bundle.questionsById);
   const hasUnavailableQuestions = questions.some(question => question.context?.required_stimulus_unavailable);
+  const unavailableReasons = [...new Set(questions.map(question => question.context?.required_stimulus_unavailable).filter(Boolean))];
+  const unavailableReason = unavailableReasons.some(reason => /recording/i.test(reason))
+    ? `They need ${paper.board || 'the exam board'}'s listening recording, which is not public. Use the official paper with your teacher's copy of the recording.`
+    : unavailableReasons.length === 1 ? unavailableReasons[0] : 'The original materials they need could not be included.';
   const locked = practiceQuestions.filter((question) => missingSpecPoints(question, learned, specIndex).length > 0);
   const openSession = api.resumableSessions().find((session) => session.paper_id === paper.paper_id);
   const pdf = isSafeUrl(paper.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
@@ -179,7 +183,7 @@ export async function mount(element, context) {
           ${incomplete ? banner(`This source paper is only partly available here${availableMarks != null ? ` (${availableMarks} of ${paper.total_marks} marks)` : ''}. ${teacherView ? 'Only the listed questions are on the site.' : 'Practise the listed questions or log a score from the complete source.'}`, { type: 'warn' }) : ''}
           ${paper.choice_note ? html`<p class="small muted">${paper.choice_note}</p>` : ''}
           ${paper.practice_coverage_note ? html`<p class="small muted">${paper.practice_coverage_note}</p>` : ''}
-          ${hasUnavailableQuestions ? banner('Some questions are unavailable for interactive practice because the original materials could not be included.', { type: 'warn' }) : ''}
+          ${hasUnavailableQuestions ? banner(`Some questions are unavailable for interactive practice. ${unavailableReason}`, { type: 'warn' }) : ''}
           ${practiceQuestions.length
             ? html`${locked.length && !teacherView
                   ? banner(html`${plural(locked.length, 'question')} on this paper ${locked.length === 1 ? 'needs a topic' : 'need topics'} you have not marked as learned. <a href="${links.subject(subject.subject_id)}">Update learned topics</a>`, { type: 'warn' })
