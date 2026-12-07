@@ -174,13 +174,17 @@ def extend_regions(doc, units, floor=.905):
             unit["regions"] = unit["regions"][:-1] + [{**last, "bbox": [x0, y0, x1, round(bottom, 6)]}]
 
 
-def build_paper(paper, files, sid, slug, leaves, subject):
+def build_paper(paper, files, sid, slug, leaves, subject, *, read_scheme=None, tag=None):
+    """read_scheme(mpath, units) -> (rows, errors) and tag(qdoc, sdoc, unit, row, leaves) -> leaf codes
+    default to the printed-reference science readers."""
+    read_scheme = read_scheme or schemes.extract
+    tag = tag or (lambda qdoc, sdoc, unit, row, leaves: printed_refs(sdoc, row["regions"], leaves))
     qpath, mpath = files
     extracted = layout.extract(qpath)
     units = extracted["units"]
     with fitz.open(qpath) as doc:
         extend_regions(doc, units)
-    rows, errors = schemes.extract(mpath, units)
+    rows, errors = read_scheme(mpath, units)
     pid = paper["paper_id"]
     tier = paper.get("tier")
     records, assets, holds = [], {}, {}
@@ -206,7 +210,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
             if not row or row["marks"] != marks:
                 holds[label] = "official scheme row did not reconcile"
                 continue
-            refs = printed_refs(sdoc, row["regions"], leaves)
+            refs = tag(qdoc, sdoc, unit, row, leaves)
             if not refs:
                 holds[label] = "no printed specification reference"
                 continue
@@ -249,7 +253,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                 "extended_response": marks >= 6, "include_in_custom_pool": True,
                 "source_type": paper.get("paper_type", "real_past_paper"), "subject_category": "STEM",
                 "primary_spec_points": [leaves[c]["id"] for c in refs], "crossover_spec_points": [],
-                "preview_text": leaves[refs[0]]["title"], "scheme_scope": "part", "scheme_question_number": label,
+                "preview_text": unit.get("preview") or leaves[refs[0]]["title"], "scheme_scope": "part", "scheme_question_number": label,
                 "depends_on_question_ids": [part_id(pid, d) for d in deps], "context": ctx, "content": content,
                 "provenance": {"review_status": "auto_reconciled", "reviewer_type": "script",
                                "qualification_code": paper["qualification_code"], "original_parts": [label],
@@ -269,19 +273,20 @@ def build_paper(paper, files, sid, slug, leaves, subject):
     return records, assets, coverage
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("code", choices=sorted(SUBJECTS))
+def main(argv=None, *, codes=None, doc=None, leaves_of=None, **hooks):
+    """hooks (read_scheme, tag) are passed to build_paper; leaves_of(spec) overrides leaf_codes."""
+    parser = argparse.ArgumentParser(description=doc or __doc__)
+    parser.add_argument("code", choices=sorted(codes or SUBJECTS))
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--paper", action="append", default=[])
     parser.add_argument("--min-share", type=float, default=.5,
                         help="publish a paper only when this share of its marks reconciled")
     parser.add_argument("--dry-run", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.cache.mkdir(parents=True, exist_ok=True)
     sid, slug = SUBJECTS[args.code]
     data = ROOT / "data"
-    leaves = leaf_codes(json.loads((data / "specs" / f"{sid}.json").read_text()))
+    leaves = (leaves_of or leaf_codes)(json.loads((data / "specs" / f"{sid}.json").read_text()))
     subject = next(s for s in json.loads((data / "subjects.json").read_text()) if s["subject_id"] == sid)
     by_url = {r["url"]: r for q in json.loads(INDEX.read_text())["qualifications"].values() for r in q["resources"]}
     papers_path = data / "papers" / f"{sid}.json"
@@ -300,7 +305,7 @@ def main():
         try:
             files = [fetch(url, args.cache / by_url[url]["filename"]) for url in
                      (paper["full_paper_pdf_url"], paper["full_mark_scheme_pdf_url"])]
-            records, assets, cov = build_paper(paper, files, sid, slug, leaves, subject)
+            records, assets, cov = build_paper(paper, files, sid, slug, leaves, subject, **hooks)
         except Exception as error:
             coverage["papers"][pid] = {"paper": pid, "error": str(error)[:300]}
             print(pid, "ERROR", str(error)[:160])
