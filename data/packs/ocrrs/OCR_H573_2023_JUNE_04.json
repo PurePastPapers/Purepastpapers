@@ -79,9 +79,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_04_ALL"
+        "OCR_H573_04_GOD"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_04_COMM"
+      ],
       "preview_text": "‘The Sufi concept of the ‘friendship of God’ (wilaya), is un-Islamic.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -155,7 +157,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -181,7 +186,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_04_ALL"
+        "OCR_H573_04_COMM"
       ],
       "crossover_spec_points": [],
       "preview_text": "Critically assess the claim that 9/11 has had little impact on perceptions of Islam in Europe.",
@@ -249,7 +254,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.09
       }
     },
     {
@@ -275,7 +283,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_04_ALL"
+        "OCR_H573_04_MOD"
       ],
       "crossover_spec_points": [],
       "preview_text": "Evaluate the claim that Islam has made no significant contributions to scientific knowledge.",
@@ -343,7 +351,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -369,7 +380,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_04_ALL"
+        "OCR_H573_04_COMM"
       ],
       "crossover_spec_points": [],
       "preview_text": "To what extent is it true that local cultural norms are the major cause of gender inequality in Islam?",
@@ -446,7 +457,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

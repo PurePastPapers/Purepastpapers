@@ -43,13 +43,22 @@ def paper_cover(pdf, code, component, expected, is_sample, year):
         maximum = re.search(r"total mark(?:s)? for this paper is\s+(\d+)", text, re.I)
         if not maximum:
             continue
-        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
+        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+|\b){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
             raise ValueError("Question paper component differs from the listing")
         if int(maximum[1]) != expected:
             raise ValueError(f"Cover maximum {maximum[1]} differs from the specification ({expected})")
         if not is_sample and str(year) not in text:
             raise ValueError("Question paper year differs from the listing")
         return page.number + 1
+    if component[0].isalpha() and not is_sample:
+        # Some public OCR PDFs (e.g. H505 Oct 2021) omit the cover; accept the running header instead.
+        # The returned "cover" is then the page before the first question page (0 if it is page 1).
+        header = re.compile(rf"\b{component}/01 (?:Jan|Jun|Oct|Nov)(\d\d)\b")
+        for page in pdf:
+            if page.number > 2:
+                break
+            if (m := header.search(compact(page.get_text()))) and str(year).endswith(m[1]):
+                return page.number  # no cover: questions start on this page
     raise ValueError("No verified question cover")
 
 
@@ -60,7 +69,7 @@ def scheme_cover(pdf, code, component, is_sample, year, offset):
         text = compact(page.get_text())
         if not re.search(r"mark scheme|marking scheme", text, re.I):
             continue
-        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
+        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+|\b){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
             continue
         if is_sample or str(year) in text:
             return page.number + 1

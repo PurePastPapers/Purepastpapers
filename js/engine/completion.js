@@ -32,6 +32,26 @@ export function completionUnits(entries) {
   return units;
 }
 
+// Year 12 content. Subjects whose questions carry a reviewed introduced_year use it (AS
+// content is Year 12). Edexcel A-level History has no year tags, but its AS (8HI0) is
+// Papers 1 and 2, so those papers count as Year 12. Other subjects have no Year 12 split.
+const AS_PAPERS = { EDX_ALEVEL_HIST_9HI0: ['1', '2'] };
+
+/** The Year 12 questions among a subject's units, or null when the subject has no split. */
+export function yearTwelveUnits(units, { subjectId, paperCodeOf = () => '' } = {}) {
+  if (units.some((unit) => [12, 13].includes(Number(unit.introduced_year)))) {
+    return units.filter((unit) => Number(unit.introduced_year) === 12);
+  }
+  const papers = AS_PAPERS[subjectId];
+  if (papers) return units.filter((unit) => papers.includes(String(paperCodeOf(unit) || '').charAt(0)));
+  return null;
+}
+
+/** The next 1 June: a stand-in until the student saves their mock date. */
+export function defaultMockDate(now = new Date()) {
+  return `${now.getMonth() >= 5 ? now.getFullYear() + 1 : now.getFullYear()}-06-01`; // from June on, next year
+}
+
 /**
  * Per question: the latest valid mark and the first time it was marked. Saved, unmarked
  * answers are kept as a set of question ids.
@@ -295,10 +315,11 @@ function paceLine(label, p, fmt) {
  * overall counts, pace, and every subject's topics and spec points.
  * subjects: [{ name, totals, excluded: string[], topics: [{label, counts}], points: [{label, counts}] }]
  */
-export function completionText({ asOf, targets, overall, answeredPace, fullPace, subjects, fmt = (day) => day }) {
+export function completionText({ asOf, targets, overall, answeredPace, fullPace, subjects, fmt = (day) => day, yearTwelve = false }) {
+  const what = yearTwelve ? 'Year 12 past paper question' : 'past paper question';
   const out = [
-    '# PurePastPapers 100% progress',
-    `As of ${asOf}. Goal: answer every past paper question by ${fmt(targets.answeredBy)}, then have every one at full marks by ${fmt(targets.fullBy)}.`,
+    yearTwelve ? '# PurePastPapers 100% progress: Year 12 content only (for my Year 12 mocks)' : '# PurePastPapers 100% progress',
+    `As of ${asOf}. Goal: answer every ${what} by ${fmt(targets.answeredBy)}, then have every one at full marks by ${fmt(targets.fullBy)}.`,
     'A question is answered once it has a mark (self, AI or teacher). Full means its latest mark is full marks. Waiting means answered but not marked yet. Each separately marked part counts as one question.',
     '',
     `Overall: ${countLine(overall)}.`,

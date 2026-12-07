@@ -461,6 +461,9 @@ export async function mount(element, context) {
   // Links from the 100% page arrive with ?status=unmarked ("Not tried yet") or ?status=lost
   // ("Lost marks"), which becomes the progress filter, like ticking that box.
   if (PROGRESS_FILTERS[context.query.status]) state.markStatuses = [context.query.status];
+  // Year 12 links from the 100% page arrive with ?year=12: choose the "Year 12 / AS content"
+  // view, like picking it under Content year.
+  if (context.query.year === '12' && unitContentYears) state.curriculum = { ...state.curriculum, year: '12', bookId: '', chapterId: '', year13Only: false };
   // Retire the second browser topic selector without leaving invisible saved
   // range constraints. Its inclusive points become the single topic selection.
   function migrateBrowserRange() {
