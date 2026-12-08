@@ -178,7 +178,8 @@ export function importFields(source) {
       <label class="field"><span class="field__label">Separator</span><select class="input" name="delimiter"><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select></label>
       <p class="small muted">Column numbers start at 1.</p>
       <div class="fc-mapping"><label class="field"><span class="field__label">Front column</span><input class="input" type="number" name="front" min="1" value="1" required></label><label class="field"><span class="field__label">Back column</span><input class="input" type="number" name="back" min="1" value="2" required></label><label class="field"><span class="field__label">Tags column (optional)</span><input class="input" type="number" name="tags" min="1"></label><label class="field"><span class="field__label">Set column (optional)</span><input class="input" type="number" name="deckColumn" min="1"></label></div>
-      <label class="fc-check"><input type="checkbox" name="header"> The first row is headings</label></details>`;
+      <label class="fc-check"><input type="checkbox" name="header"> The first row is headings</label>
+      <p class="small muted">We tick this for you when the first row looks like headings, such as front and back.</p></details>`;
   return drop('.apkg', 'Drop your .apkg file here');
 }
 

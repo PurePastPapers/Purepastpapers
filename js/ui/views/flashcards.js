@@ -1315,7 +1315,7 @@ export function mount(element, context) {
           const column = (name) => form.elements[name].value ? Number(form.elements[name].value) - 1 : undefined;
           input.options = {
             front: column('front'), back: column('back'), tags: column('tags'), deck: column('deckColumn'),
-            delimiter: form.elements.delimiter.value === 'tab' ? '\t' : form.elements.delimiter.value, header: form.elements.header.checked,
+            delimiter: form.elements.delimiter.value === 'tab' ? '\t' : form.elements.delimiter.value, header: form.elements.header.dataset.manual ? form.elements.header.checked : 'auto',
           };
         }
       }
@@ -1326,6 +1326,8 @@ export function mount(element, context) {
       const info = await flashcards.previewImport(deckId, parsed);
       request.signal.throwIfAborted();
       importState = { deckId, parsed };
+      // Show what detection decided, so the student can see and change it.
+      if (source === 'csv' && !form.elements.header.dataset.manual) form.elements.header.checked = Boolean(parsed.header);
       drawImportPreview(preview, { source, deckId, parsed, info, options: input.options });
       $('h3', preview).focus();
       preview.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
@@ -1682,7 +1684,12 @@ export function mount(element, context) {
   const offFileName = on(element, 'change', '.fc-drop__input', (event, input) => {
     const label = $('[data-file-name]', input.closest('.fc-drop'));
     if (label && input.files?.[0]) label.textContent = input.files[0].name;
+    // A new file gets its own heading detection.
+    const header = input.form?.elements.header;
+    if (header) { delete header.dataset.manual; header.checked = false; }
   });
+  // Once the student ticks or unticks the headings box, their choice wins over detection.
+  const offHeaderChoice = on(element, 'change', '[data-import-form] input[name="header"]', (event, box) => { box.dataset.manual = '1'; });
   // Only one card menu open at a time; a click elsewhere closes it.
   const closeMenus = (event) => {
     for (const menu of element.querySelectorAll('details.fc-menu[open]')) if (!menu.contains(event.target)) menu.open = false;
@@ -1727,6 +1734,7 @@ export function mount(element, context) {
     offImportChange();
     offSubmit();
     offFileName();
+    offHeaderChoice();
     document.removeEventListener('click', closeMenus);
     document.removeEventListener('keydown', onKey);
     offCardTap();

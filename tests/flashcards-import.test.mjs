@@ -118,3 +118,31 @@ test('text imports report invalid content before staging any cards', () => {
     ]);
   }
 });
+
+test('CSV heading detection: a heading row is skipped, a plain first row is kept, a one-row file is kept', () => {
+  const withHeading = parseCsv('front,back\nQ1,A1\nQ2,A2', { front: 0, back: 1, header: 'auto' });
+  assert.equal(withHeading.header, true);
+  assert.deepEqual(withHeading.notes.map(note => [note.front, note.back]), [['Q1', 'A1'], ['Q2', 'A2']]);
+
+  const mixedCase = parseCsv(' Question , ANSWER \nQ1,A1', { front: 0, back: 1, header: 'auto' });
+  assert.equal(mixedCase.header, true);
+  assert.equal(mixedCase.notes.length, 1);
+
+  const withoutHeading = parseCsv('Mitochondrion,Releases energy\nRibosome,Makes protein', { front: 0, back: 1, header: 'auto' });
+  assert.equal(withoutHeading.header, false);
+  assert.equal(withoutHeading.notes.length, 2);
+
+  // Only one of the two cells is a heading word, so it is a real card.
+  const oneWord = parseCsv('term,Releases energy\nRibosome,Makes protein', { front: 0, back: 1, header: 'auto' });
+  assert.equal(oneWord.header, false);
+  assert.equal(oneWord.notes.length, 2);
+
+  // A file with only "front,back" has no cards to keep, so the row is not treated as headings.
+  const oneRow = parseCsv('front,back', { front: 0, back: 1, header: 'auto' });
+  assert.equal(oneRow.header, false);
+  assert.equal(oneRow.notes.length, 1);
+
+  // An explicit choice always wins over detection.
+  assert.equal(parseCsv('front,back\nQ1,A1', { front: 0, back: 1, header: false }).notes.length, 2);
+  assert.equal(parseCsv('front,back\nQ1,A1', { front: 0, back: 1, header: true }).notes.length, 1);
+});

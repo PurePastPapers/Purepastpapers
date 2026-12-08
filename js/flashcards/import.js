@@ -58,6 +58,19 @@ function parseDelimitedRows(text, delimiter) {
   return rows;
 }
 
+// Words a heading row puts above the front and back columns (compared lower-case).
+const HEADING_WORDS = new Set(['front', 'back', 'question', 'answer', 'term', 'definition', 'word', 'meaning']);
+
+// The first row is headings when its front and back cells are both heading words and
+// at least one other row has text. A one-row file is kept as a card.
+function looksLikeHeadingRow(rows, front, back) {
+  const first = rows[0] ?? [];
+  if (![front, back].every((index) => HEADING_WORDS.has(first[index]?.trim().toLowerCase()))) return false;
+  return rows.some((row, index) => index > 0 && row.some((value) => value.trim()));
+}
+
+// mapping.header: true or false, or 'auto' to treat the first row as headings only when
+// it looks like one. The result's `header` says which was used.
 export function parseCsv(text, mapping = {}) {
   const errors = [];
   const warnings = [];
@@ -68,8 +81,8 @@ export function parseCsv(text, mapping = {}) {
   let rows;
   try { rows = parseDelimitedRows(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), delimiter); }
   catch (error) { return { notes: [], errors: [{ row: 1, reason: error.message }], warnings }; }
-  const header = mapping.header !== false;
   const column = { front: mapping.front, back: mapping.back, tags: mapping.tags, deck: mapping.deck };
+  const header = mapping.header === 'auto' ? looksLikeHeadingRow(rows, column.front ?? 0, column.back ?? 1) : mapping.header !== false;
   let start = 0;
   if (header && rows.length) {
     const names = rows[0].map(value => value.trim().toLowerCase());
@@ -82,7 +95,7 @@ export function parseCsv(text, mapping = {}) {
     start = 1;
   }
   if (!Number.isInteger(column.front) || !Number.isInteger(column.back)) {
-    return { notes: [], errors: [{ row: 1, reason: 'Choose a Front and a Back column.' }], warnings };
+    return { notes: [], header, errors: [{ row: 1, reason: 'Choose a Front and a Back column.' }], warnings };
   }
   const notes = [];
   for (let index = start; index < rows.length; index++) {
@@ -98,7 +111,7 @@ export function parseCsv(text, mapping = {}) {
     if (invalid) { errors.push({ row: index + 1, reason: invalid }); continue; }
     notes.push(normalizedNote(stableContentKey('csv', front, back, deck), front, back, tags, { deck }));
   }
-  return { source: 'csv', notes, errors, warnings };
+  return { source: 'csv', header, notes, errors, warnings };
 }
 
 // `front` chooses which exported column becomes the card front: the term (default)
