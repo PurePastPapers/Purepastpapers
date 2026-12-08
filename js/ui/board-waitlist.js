@@ -1,5 +1,5 @@
 // "Your exam board isn't here yet?" early sign-up. Stores the email, the board they want and,
-// optionally, the subject, through the join_exam_board_waitlist RPC (supabase/migrations/
+// optionally, the subject, level, name and school, through the join_exam_board_waitlist RPC (supabase/migrations/
 // 20261127170000_exam_board_waitlist.sql). No account and no email verification. We email
 // everyone on the list when more boards are added.
 
@@ -65,6 +65,16 @@ export function boardWaitlist({ board: requestedBoard = '', subject = '', level 
           ${LEVELS.map((option) => html`<option value="${option}" ${option === level ? 'selected' : ''}>${option}</option>`)}
         </select>
       </label>
+      <div class="board-waitlist__who">
+        <label class="field">
+          <span class="field__label">Your name <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="name" maxlength="80" autocomplete="name" placeholder="e.g. Sam Patel" />
+        </label>
+        <label class="field">
+          <span class="field__label">School <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="school" maxlength="120" autocomplete="organization" placeholder="e.g. Riverside Academy" />
+        </label>
+      </div>
       <div class="board-waitlist__actions">
         <button type="submit" class="btn btn--primary">Notify me</button>
         <p class="board-waitlist__status small" role="status" aria-live="polite" data-status></p>
@@ -109,6 +119,8 @@ export function wireBoardWaitlist(root) {
         p_subject: form.subject.value.trim(),
         p_level: form.level.value,
         p_source: card?.dataset.boardWaitlist || '',
+        p_name: form.elements.namedItem('name').value.trim(),
+        p_school: form.school.value.trim(),
       });
       if (error) throw error;
       const subject = form.subject.value.trim();
