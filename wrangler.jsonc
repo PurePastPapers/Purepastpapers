@@ -8,6 +8,12 @@
 {
   "name": "purepastpapers",
   "compatibility_date": "2026-11-21",
+  // Before each publish: one cached file per subject plus content-hashed data copies
+  // (tools/perf/build-data-cache.mjs). Output is git-ignored; without it the site loads
+  // data file by file as before.
+  "build": {
+    "command": "node tools/perf/build-data-cache.mjs"
+  },
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
