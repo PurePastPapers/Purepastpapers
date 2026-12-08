@@ -101,9 +101,26 @@ export async function openScriptTagger({ pages, questions, title = 'Attach your 
   }
 }
 
-/** The script card at the top of the marking screen. */
-export function scriptCard(record, { busy = '', tagged = true } = {}) {
+/**
+ * The script card. `sitting`: on the paper while it is being sat (attach now, tag at the
+ * end); otherwise at the top of the marking and results screens.
+ */
+export function scriptCard(record, { busy = '', tagged = true, sitting = false } = {}) {
   const pages = record?.pages || [];
+  if (sitting) {
+    return html`<section class="script-sit${pages.length ? ' script-sit--done' : ''}" data-script-card>
+      ${pages.length ? html`<div class="script-sit__thumbs">${pages.slice(0, 3).map((page, index) => html`<img alt="Page ${index + 1} of your script" data-paper-path="${page.path}" width="${page.width}" height="${page.height}">`)}</div>` : ''}
+      <p class="script-sit__text">
+        <b>${pages.length ? `Script attached · ${plural(pages.length, 'page')}` : 'Writing on paper?'}</b>
+        <span class="small">${busy || (pages.length
+          ? tagged ? 'When you finish, you\u2019ll say which questions are on each page, then see each answer beside its mark scheme.' : 'It is saved with this attempt.'
+          : `Attach a PDF or photos of your script, now or when you finish (up to 40 pages).${tagged ? ' Each answer then shows beside its mark scheme, and AI can mark it.' : ''}`)}</span>
+      </p>
+      ${busy ? '' : pages.length
+        ? html`<button type="button" class="btn btn--sm" data-script-add>Add pages</button><button type="button" class="btn btn--sm btn--ghost" data-script-view>View</button>`
+        : html`<button type="button" class="btn" data-script-attach>${icon('paperclip', { size: 15 })} Attach your script</button>`}
+    </section>`;
+  }
   return html`<section class="card ruled stack script-card" data-script-card>
     <i class="tape tape--c" aria-hidden="true"></i>
     <div class="card__head"><h2 class="card__title">Your written answers</h2>${pages.length ? html`<span class="small muted">${plural(pages.length, 'page')}</span>` : ''}</div>

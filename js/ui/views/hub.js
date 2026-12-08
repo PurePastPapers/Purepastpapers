@@ -27,7 +27,7 @@ import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-fla
 import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-5';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
 import { loadScripts } from '../../data/paper-answers.js?v=paper-scripts-1';
-import { openScriptViewer } from '../paper-script.js?v=paper-scripts-1';
+import { openScriptViewer } from '../paper-script.js?v=paper-scripts-2';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
 const ALL_TABS = [

@@ -170,6 +170,7 @@ export async function mount(element, context) {
         ${sourceBadge(paper)}
         <span class="muted">${facts}</span>
       </p>
+      ${canSit && hwRole !== 'teacher' && !openSession && !paper.resources_only ? html`<p class="small muted paper-script-hint">Writing on paper? You can attach photos or a PDF of your script while you sit it.</p>` : ''}
       ${optionPractice ? html`<p class="small muted">${AQA_FURTHER_MATHS_PAPER_3_NOTE}</p>` : ''}
       ${paper.duration_note ? html`<p class="small muted">${paper.duration_note}</p>` : ''}
       ${paper.is_sample ? banner(paper.sample_note || 'Demo content.', { type: 'demo' }) : ''}
