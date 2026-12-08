@@ -92,3 +92,30 @@ test('compact subject records expand for the class hub engine', () => {
 test('rag counts', () => {
   assert.deepEqual(ragCounts(new Map([['a', 10], ['b', 50], ['c', 80], ['d', 70]])), { red: 1, amber: 1, green: 2, total: 4 });
 });
+
+test('schoolPupilsTable: one row per pupil with a column per subject', async () => {
+  const { schoolPupilsTable } = await import('../js/engine/school-progress.js');
+  const summary = { school: 'Oak', classes: [{ class_id: 'c1', name: '13A' }],
+    pupils: [{ student_id: 'b', display_name: 'Ben', classes: ['c1'] }, { student_id: 'a', display_name: 'Amy', classes: [] }],
+    rows: [{ student_id: 'b', subject_id: 'HIST', questions: 4, marks: 15, max: 20, answers: 5, homework: 2, week: 1, last_at: '2026-12-05T10:00:00Z' },
+      { student_id: 'b', subject_id: 'BIO', questions: 2, marks: 5, max: 10, answers: 2, homework: 0, week: 0, last_at: '2026-12-01T10:00:00Z' }] };
+  const name = (id) => ({ HIST: 'History', BIO: 'Biology' })[id];
+  const wide = schoolPupilsTable(summary, name);
+  assert.deepEqual(wide.headers, ['Pupil', 'Classes', 'Overall %', 'Biology %', 'History %', 'Questions answered', 'Answers this week', 'Last answer']);
+  assert.deepEqual(wide.rows[0], ['Amy', '', null, null, null, 0, 0, null]);
+  assert.deepEqual(wide.rows[1], ['Ben', '13A', 62.5, 50, 75, 6, 1, '2026-12-05']);
+  const long = schoolPupilsTable(summary, name, { layout: 'long' });
+  assert.equal(long.rows.length, 3);
+  assert.deepEqual(long.rows[1], ['Ben', '13A', 'Biology', 50, 2, 5, 10, 2, 0, 0, '2026-12-01']);
+});
+
+test('pupilSubjects: latest attempt per question, counts and this week', async () => {
+  const { pupilSubjects, pupilRecordsTable } = await import('../js/engine/school-progress.js');
+  const now = Date.parse('2026-12-08T12:00:00Z');
+  const records = [['HIST', 'q1', 2, 10, '2026-12-01T10:00:00Z', 'p', 'self'], ['HIST', 'q1', 8, 10, '2026-12-07T10:00:00Z', 'h', 'teacher'],
+    ['HIST', 'q2', 5, 10, '2026-11-01T10:00:00Z', 'p', 'ai']];
+  const hist = pupilSubjects(records, now).get('HIST');
+  assert.equal(hist.questions, 2); assert.equal(hist.average, 65); assert.equal(hist.answers, 3); assert.equal(hist.week, 1); assert.equal(hist.homework, 1);
+  const table = pupilRecordsTable({ display_name: 'Ben', records }, () => 'History');
+  assert.deepEqual(table.rows[1], ['History', 'q1', 8, 10, 80, '2026-12-07', 'Homework', 'Teacher']);
+});

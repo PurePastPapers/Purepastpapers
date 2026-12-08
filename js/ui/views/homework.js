@@ -15,7 +15,8 @@ import { MAX_PAGES, filesToPages, homeworkKey, loadPaperAnswers, savePaperAnswer
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 import { openModal, pageHead, toast } from '../ui.js';
 import { scStyle } from '../subject-colours.js';
-import { homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-manage-1';
+import { icon } from '../icons.js';
+import { AI_HOMEWORK_MARKING, homeworkSnapshot, markingLabel } from '../homework-setup.js?v=homework-manage-1';
 import { manageHead, pupilExtras, extensionOf, wireManage } from '../homework-manage.js?v=homework-manage-1';
 import { mountChaseList } from '../chase-list.js?v=bell-1';
 
@@ -58,7 +59,7 @@ export function howItWorks({ marking, scheme }) {
   else if (scheme === 'after_submit') steps.push(html`<li><b>Hand it in.</b> The mark scheme opens after you hand in.</li>`);
   else steps.push(html`<li><b>Hand it in.</b> You won't see the mark scheme for this homework.</li>`);
   if (marking === 'self') steps.push(html`<li><b>Mark each answer</b> against the mark scheme, then hand it in. Your teacher can change any mark.</li>`);
-  else if (marking === 'ai') steps.push(html`<li><b>AI marks it and your teacher checks it.</b> You see your marks and feedback once your teacher has checked them.</li>`);
+  else if (marking === 'ai' && AI_HOMEWORK_MARKING) steps.push(html`<li><b>AI marks it and your teacher checks it.</b> You see your marks and feedback once your teacher has checked them.</li>`);
   else steps.push(html`<li><b>Your teacher marks it.</b> You see your marks and feedback once they have marked it.</li>`);
   return html`<ol class="hw-steps">${steps}</ol>`;
 }
@@ -160,7 +161,7 @@ export async function mountHomeworkStart(element, context) {
         ${fact(dueText(row.due_at), Date.parse(row.due_at) < Date.now() && !done ? 'was due' : 'due')}
         ${fact(row.question_count ?? '?', Number(row.question_count) === 1 ? 'question' : 'questions')}
         ${isPersonalised(row) ? fact(KIND[row.kind], row.kind === 'mistakes' ? 'from your mistakes' : 'picked for you') : fact(row.total_marks ?? '?', 'marks')}
-        ${limit ? fact(fmtMinutes(limit.minutes), limit.pct ? `time limit (with ${limit.pct}% extra)` : 'time limit') : row.suggested_minutes ? fact(`~${fmtMinutes(Number(row.suggested_minutes))}`, 'suggested') : fact(settings.marking === 'self' ? 'Self' : settings.marking === 'ai' ? 'AI + teacher' : 'Teacher', 'marked')}
+        ${limit ? fact(fmtMinutes(limit.minutes), limit.pct ? `time limit (with ${limit.pct}% extra)` : 'time limit') : row.suggested_minutes ? fact(`~${fmtMinutes(Number(row.suggested_minutes))}`, 'suggested') : fact(settings.marking === 'self' ? 'Self' : settings.marking === 'ai' && AI_HOMEWORK_MARKING ? 'AI + teacher' : 'Teacher', 'marked')}
       </div>
       ${row.instructions ? html`<div class="hw-instr"><span class="field__label">From your teacher</span><p>${row.instructions}</p></div>` : ''}
       ${limit && !done ? timedNote(limit) : ''}
@@ -485,8 +486,6 @@ export async function mountHomeworkSession(element, context) {
   return () => { paperPicker?.destroy(); clearInterval(clockTimer); disposeEditors(); stopDraftStatus(); if (!state.submitted_at) void flushDrafts().then(() => accountDrafts.flush()).catch(() => {}); disposed = true; };
 }
 
-const markText = a => a.mark == null ? 'not marked yet' : `${a.mark} / ${a.max_marks}`;
-const sourceText = (a, marking) => a.source === 'teacher_marked' ? 'Teacher marked' : a.mark == null ? (marking === 'ai' ? 'Waiting for AI and your check' : 'Waiting for your marking') : 'Self-marked';
 
 export async function mountHomeworkResults(element, context) {
   context.setTitle('Homework results');
@@ -510,7 +509,6 @@ export async function mountHomeworkResults(element, context) {
     const rows = listOf(result.students).map(row => ({
       ...row, elapsed_seconds: row.elapsed_seconds ?? homeworkElapsedSeconds(row),
     }));
-    const partLabel = (row, id) => partsOf(row.snapshot || result.snapshot).find(part => part.id === id)?.reference || id;
     const lost = new Map();
     for (const row of rows.filter(row => row.submitted_at)) for (const answer of listOf(row.answers)) {
       if (!Number.isFinite(Number(answer.lost_marks)) || answer.mark == null) continue;
@@ -525,16 +523,50 @@ export async function mountHomeworkResults(element, context) {
     const waiting = rows.filter(row => row.submitted_at && listOf(row.answers).some(a => a.mark == null)).length;
     const total = (row, key) => listOf(row.answers).reduce((sum, a) => sum + (Number(a[key]) || 0), 0);
     const byQuestion = Boolean(klass.mark_by_question) && !result.recipients && rows.some(row => row.submitted_at);
-    setHtml(element, html`<main class="stack"><h1>${result.title}</h1>${manageHead(info, listOf(klass.members).length)}
-      <p>Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())}. ${markingLabel(marking)}.${baseLimit ? ` Time limit ${fmtMinutes(baseLimit)}, plus any extra time.` : ''} Mark scheme ${SCHEME_LABEL[scheme]}.${waiting ? ` ${plural(waiting, 'pupil')} ${waiting === 1 ? 'is' : 'are'} waiting for you to mark.` : ''}</p>
-      ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}
-      <div class="row results-actions">${byQuestion ? html`<a class="btn btn--primary" href="#/teacher/mark/${encodeURIComponent(result.homework_id)}/1">Mark question by question</a>` : ''}<button class="btn" type="button" data-export>Export to spreadsheet</button></div>
+    const subject = klass.subject_id ? (await getSubjects().catch(() => [])).find(x => x.subject_id === klass.subject_id) || null : null;
+    const { coverHeader } = await import('./terminal-book.js');
+    const nameOf = row => names.get(row.student_id) || 'Pupil';
+    const needsMark = row => row.submitted_at && listOf(row.answers).some(a => a.mark == null);
+    const toMark = rows.filter(needsMark).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+    const answersLeft = toMark.reduce((n, row) => n + listOf(row.answers).filter(a => a.mark == null).length, 0);
+    const reviewHref = row => context.homeworkAdapter?.reviewHref ? context.homeworkAdapter.reviewHref(row, result) : null;
+    const scoreCell = row => {
+      if (!row.submitted_at) return html`<span class="muted">–</span>`;
+      const max = total(row, 'max_marks'), got = total(row, 'mark');
+      if (needsMark(row)) return html`<span class="hr-tomark">${listOf(row.answers).filter(a => a.mark == null).length} to mark</span>${got ? html` <span class="small muted">(${got} so far)</span>` : ''}`;
+      return html`<b>${got}</b><span class="small muted"> / ${max}</span>${listOf(row.answers).some(a => a.source === 'teacher_marked') ? '' : html` <span class="small muted">self-marked</span>`}`;
+    };
+    const statusOrder = row => needsMark(row) ? 0 : row.submitted_at ? 1 : row.started_at ? 2 : 3;
+    const sorted = [...rows].sort((a, b) => statusOrder(a) - statusOrder(b) || nameOf(a).localeCompare(nameOf(b)));
+    setHtml(element, html`<main class="stack stack--lg hr-page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/teacher">Teacher terminal</a><span aria-hidden="true">/</span><a href="#/teacher/class/${encodeURIComponent(result.class_id)}">${klass.name}</a><span aria-hidden="true">/</span><span>${result.title}</span></nav>
+      ${coverHeader(klass, subject)}
+      <header class="stack hr-head"><h1>${result.title}</h1>${manageHead(info, listOf(klass.members).length)}
+        <p class="small">Due ${dueText(result.due_at).replace(/^./, c => c.toLowerCase())} · ${markingLabel(marking)}${baseLimit ? ` · Time limit ${fmtMinutes(baseLimit)}, plus any extra time` : ''} · Mark scheme ${SCHEME_LABEL[scheme]}</p>
+        ${result.instructions ? html`<p class="hw-instr">“${result.instructions}”</p>` : ''}</header>
+      ${toMark.length ? html`<section class="card ruled hr-markcall"><i class="tape tape--c" aria-hidden="true"></i>
+        <div><h2 class="card__title">${plural(toMark.length, 'pupil')} waiting for you to mark</h2>
+          <p class="small">${plural(answersLeft, 'answer')} to mark: ${toMark.map(nameOf).join(', ')}.</p></div>
+        <div class="row">${reviewHref(toMark[0]) ? html`<a class="btn btn--primary" href="${reviewHref(toMark[0])}">Start marking →</a>` : ''}
+          ${byQuestion ? html`<a class="btn" href="#/teacher/mark/${encodeURIComponent(result.homework_id)}/1">Mark question by question</a>` : ''}</div>
+      </section>` : rows.some(row => row.submitted_at) ? html`<p class="hr-done">${icon('check', { size: 16 })} Everything handed in so far is marked.</p>` : ''}
       <div data-chase></div>
-      <h2>Lost marks across marked work</h2>${losses.length ? html`<ul>${losses.map(item => html`<li>${item.kind}: ${item.label || item.id}, ${item.marks} lost marks${context.homeworkAdapter?.effectiveScores ? ` (${item.teacher} teacher marked, ${item.self} self-marked)` : ''}</li>`)}</ul>` : html`<p>No lost marks to report yet.</p>`}
-      <h2>Pupils</h2>${rows.length ? rows.map(row => html`<article class="card"><h3>${names.get(row.student_id) || 'Pupil'}</h3><p>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? ` ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}` : ''}</p>${pupilExtras(info, { ...row, name: names.get(row.student_id) })}${row.submitted_at ? html`${row.elapsed_seconds != null ? html`<p>Elapsed time: ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.${timeText(row)}</p>` : ''}
-        <p>${listOf(row.answers).some(a => a.mark == null) ? `Marked so far: ${total(row, 'mark')}` : `Total: ${total(row, 'mark')}`} / ${total(row, 'max_marks')}</p>
-        <ul>${listOf(row.answers).map(a => html`<li>${partLabel(row, a.question_id)}: ${sourceText(a, marking)}${a.mark == null ? '' : ` ${markText(a)}, ${a.lost_marks} lost`}</li>`)}</ul>
-        ${context.homeworkAdapter?.reviewHref ? html`<a class="btn" href="${context.homeworkAdapter.reviewHref(row, result)}">${listOf(row.answers).some(a => a.mark == null) ? 'Mark answers' : 'Review answers'}</a>` : ''}` : ''}</article>`) : html`<p>No pupils assigned.</p>`}</main>`);
+      <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Pupils</h2><button class="btn btn--sm" type="button" data-export>${icon('download', { size: 16 })}<span>Export to spreadsheet</span></button></div>
+        ${sorted.length ? html`<div class="table-wrap"><table class="table table--compact hr-table">
+          <thead><tr><th>Pupil</th><th>Status</th><th>Score</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody>${sorted.map(row => html`<tr${needsMark(row) ? ' class="is-tomark"' : ''}>
+            <td><b>${nameOf(row)}</b></td>
+            <td>${homeworkStatus({ ...row, due_at: dueOf(row) })}${row.submitted_at ? html`<span class="small muted"> ${dueText(row.submitted_at).replace(/^./, c => c.toLowerCase())}</span>` : ''}
+              ${row.submitted_at && row.elapsed_seconds != null ? html`<span class="small muted hr-time">Took ${Math.floor(row.elapsed_seconds / 60)} min ${Math.floor(row.elapsed_seconds % 60)} sec, including breaks.${timeText(row)}</span>` : ''}
+              ${pupilExtras(info, { ...row, name: nameOf(row) })}</td>
+            <td>${scoreCell(row)}</td>
+            <td class="hr-act">${row.submitted_at && reviewHref(row) ? html`<a class="btn btn--sm ${needsMark(row) ? 'btn--primary' : ''}" href="${reviewHref(row)}">${needsMark(row) ? 'Mark' : 'Review'}</a>` : ''}</td>
+          </tr>`)}</tbody></table></div>` : html`<p>No pupils assigned.</p>`}
+      </section>
+      <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i><h2 class="card__title">Lost marks across marked work</h2>
+        ${losses.length ? html`<ul class="hr-losses">${losses.map(item => html`<li>${item.kind}: <b>${item.label || item.id}</b>, ${plural(item.marks, 'lost mark')}${context.homeworkAdapter?.effectiveScores ? html` <span class="small muted">(${item.teacher} teacher marked, ${item.self} self-marked)</span>` : ''}</li>`)}</ul>` : html`<p class="muted">No lost marks to report yet.</p>`}</section>
+    </main>`);
     void mountChaseList(element.querySelector('[data-chase]'), { homeworkId: result.homework_id || context.params.homeworkId,
       personalised: String(context.path || '').startsWith('/teacher/personalised/'), names, dueAt: result.due_at });
     const offExport = on(element, 'click', '[data-export]', async () => {

@@ -7,17 +7,20 @@
 // only, never answers. Site owners can switch school; SLT only ever see their own.
 import * as api from '../../data/api.js';
 import { html, on, setHtml } from '../../core/dom.js';
+import { icon } from '../icons.js';
 import { plural } from '../../core/utils.js';
 import { RAG } from '../../config/app.config.js';
 import { getBundle, getSubjects, specIndex } from '../../data/content-repository.js';
 import { classMastery, gaps, latestPerPupil } from '../../engine/class-hub.js';
-import { classStats, departments, expandSubjectRecords, pupilStats, ragCounts, sortPupils, subjectStats } from '../../engine/school-progress.js';
+import { classStats, departments, expandSubjectRecords, pupilStats, ragCounts, schoolPupilsTable, sortPupils, subjectStats } from '../../engine/school-progress.js';
+import { toast } from '../ui.js';
 import { emptyState, fmtPercent, meter, pageHead, ragBadge } from '../ui.js';
 
 const TABS = [
   { id: 'subjects', label: 'Subjects' },
   { id: 'pupils', label: 'Pupils' },
   { id: 'spec', label: 'Spec points' },
+  { id: 'staff', label: 'Staff and classes' },
 ];
 const SORTS = [
   { id: 'name', label: 'A to Z' },
@@ -43,11 +46,11 @@ const names = (ids, nameOf, max = 8) => {
 };
 
 export async function mount(element, context) {
-  context.setTitle('School progress');
+  context.setTitle('Your school');
   const query = context.query || {};
   const tab = TABS.some((t) => t.id === query.tab) ? query.tab : 'subjects';
-  const crumbs = [{ label: 'Teacher terminal', href: '#/teacher' }, { label: 'School progress' }];
-  const refuse = (text) => setHtml(element, html`${pageHead({ title: 'School progress', crumbs })}<p class="card ruled muted">${text}</p>`);
+  const crumbs = [{ label: 'Teacher terminal', href: '#/teacher' }, { label: 'Your school' }];
+  const refuse = (text) => setHtml(element, html`${pageHead({ title: 'Your school', crumbs })}<p class="card ruled muted">${text}</p>`);
 
   const me = typeof api.mySchool === 'function' ? await api.mySchool().catch(() => null) : null;
   if (!me || !(me.role === 'slt' || me.is_admin)) {
@@ -79,6 +82,8 @@ export async function mount(element, context) {
     return `#${PATH}${params.size ? `?${params}` : ''}`;
   };
   const subjectHref = (id) => href({ tab: 'spec', subject: id, class: null });
+  const pupilHref = (id) => `#/teacher/school/pupil/${encodeURIComponent(id)}${me.is_admin && schoolId ? `?school=${encodeURIComponent(schoolId)}` : ''}`;
+  const labelOf = (id) => { const subject = subjectsById.get(id); return subject ? `${subjectName(subject, id)} (${subjectBoard(subject)})` : id; };
 
   // ───────────────────────────── Subjects ─────────────────────────────
   const statsRow = () => html`<section class="grid grid--stats" aria-label="Summary">
@@ -117,7 +122,8 @@ export async function mount(element, context) {
   // ───────────────────────────── Pupils ─────────────────────────────
   const sort = SORTS.some((s) => s.id === query.sort) ? query.sort : 'name';
   const pupilsTab = () => html`<section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
-    <div class="card__head"><h2 class="card__title">Every pupil</h2><span class="small muted">${plural(summary.pupils.length, 'pupil')}</span></div>
+    <div class="card__head"><h2 class="card__title">Every pupil</h2><span class="row row--tight"><span class="small muted">${plural(summary.pupils.length, 'pupil')}</span>
+      ${summary.pupils.length ? html`<button type="button" class="btn btn--sm" data-export-pupils>${icon('download', { size: 16 })}<span>Export to spreadsheet</span></button>` : ''}</span></div>
     <div class="row sp-tools">
       <label class="field sp-search"><span class="sr-only">Find a pupil</span><input class="input" type="search" placeholder="Find a pupil" data-search autocomplete="off"></label>
       <nav class="seg" aria-label="Sort pupils">${SORTS.map((s) => html`<a class="seg__opt ${s.id === sort ? 'is-on' : ''}" href="${href({ sort: s.id === 'name' ? null : s.id })}">${s.label}</a>`)}</nav>
@@ -125,7 +131,7 @@ export async function mount(element, context) {
     ${pupils.length ? html`<div class="table-wrap"><table class="table table--compact sp-table sp-pupils">
       <thead><tr><th>Pupil</th><th class="num">Overall</th><th>Subjects (weakest first)</th><th class="num">This week</th><th class="num">Last answer</th></tr></thead>
       <tbody>${sortPupils(pupils, sort).map((pupil) => html`<tr data-pupil-row data-name="${String(pupil.display_name).toLowerCase()}">
-        <td>${pupil.display_name}</td>
+        <td><a href="${pupilHref(pupil.student_id)}">${pupil.display_name}</a></td>
         <td class="num">${pupil.overall == null ? html`<span class="muted">—</span>` : ragBadge(pupil.rag, pupil.overall, { label: false })}</td>
         <td>${pupil.subjects.length ? html`<span class="sp-chips">${pupil.subjects.map((s) => {
           const subject = subjectsById.get(s.subject_id);
@@ -238,11 +244,55 @@ export async function mount(element, context) {
     </div>`;
   };
 
-  const body = tab === 'subjects' ? subjectsTab() : tab === 'pupils' ? pupilsTab()
+  // ───────────────────────────── Staff and classes ─────────────────────────────
+  let staff = null;
+  const staffTab = async () => {
+    try { staff = await api.sltSchoolStaff(schoolId); }
+    catch (error) { return html`<p class="card ruled muted">${error.message || 'Could not load staff. Try again.'}</p>`; }
+    const pending = (staff.requests || []).filter((r) => r.status === 'pending');
+    const decided = (staff.requests || []).filter((r) => r.status !== 'pending');
+    const classById = new Map((staff.classes || []).map((c) => [c.class_id, c]));
+    const teaching = (t) => (t.teaching || []).map((x) => `${x.level}${x.subjects ? `: ${x.subjects}` : ''}`).join(' · ');
+    return html`<div class="stack stack--lg">
+      <section class="card ruled${pending.length ? ' sp-requests--waiting' : ''}"><i class="tape tape--c" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Teacher requests</h2><span class="small muted">${pending.length ? `${pending.length} waiting` : 'None waiting'}</span></div>
+        ${pending.length ? html`<ul class="tlist">${pending.map((r) => html`<li class="tlist__row" data-request="${r.id}">
+          <div><b>${r.full_name}</b> <span class="small muted">(${r.account_name || 'account'})</span>
+            <p class="small muted">${r.school_email}${r.email_checked ? ' · school email checked' : ''} · asked ${day(r.created_at)}</p>
+            ${teaching(r) ? html`<p class="small">${teaching(r)}</p>` : ''}</div>
+          <div class="row row--tight"><button type="button" class="btn btn--sm btn--primary" data-decide="approved">Approve</button>
+            <button type="button" class="btn btn--sm" data-decide="declined">Decline</button></div></li>`)}</ul>`
+          : html`<p class="small muted">When someone at ${summary.school} asks to be a teacher, you can approve them here. You also get a notification.</p>`}
+        ${decided.length ? html`<details class="small"><summary>Answered in the last 30 days (${decided.length})</summary><ul>${decided.map((r) => html`<li>${r.full_name}: ${r.status}${r.decided_by_name ? ` by ${r.decided_by_name}` : ''}, ${day(r.decided_at)}</li>`)}</ul></details>` : ''}
+      </section>
+      <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Teachers</h2><span class="small muted">${plural((staff.teachers || []).length, 'teacher')}</span></div>
+        <div class="table-wrap"><table class="table table--compact sp-table">
+          <thead><tr><th>Teacher</th><th>Role</th><th>Classes</th><th>Subjects they teach</th></tr></thead>
+          <tbody>${(staff.teachers || []).map((t) => html`<tr><td><b>${t.name}</b>${t.is_me ? html` <span class="small muted">(you)</span>` : ''}<br><span class="small muted">${t.email || ''}</span></td>
+            <td>${t.role === 'slt' ? html`<span class="tag">Senior leadership</span>` : 'Teacher'}</td>
+            <td class="small">${(t.classes || []).map((id) => classById.get(id)?.name).filter(Boolean).join(', ') || html`<span class="muted">No classes yet</span>`}</td>
+            <td class="small">${(t.subjects || []).map(labelOf).join(', ') || html`<span class="muted">Not set</span>`}</td></tr>`)}</tbody>
+        </table></div>
+      </section>
+      <section class="card ruled"><i class="tape tape--c" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Classes</h2><span class="small muted">${plural((staff.classes || []).length, 'class', 'classes')}</span></div>
+        <div class="table-wrap"><table class="table table--compact sp-table">
+          <thead><tr><th>Class</th><th>Subject</th><th>Teachers</th><th class="num">Pupils</th><th class="num">Homework set</th><th class="num">Last set</th></tr></thead>
+          <tbody>${(staff.classes || []).map((c) => html`<tr${c.archived ? ' class="muted"' : ''}><td><b>${c.name}</b>${c.archived ? html` <span class="small muted">(archived)</span>` : ''}</td>
+            <td class="small">${c.subject_id ? labelOf(c.subject_id) : html`<span class="muted">None</span>`}</td>
+            <td class="small">${(c.teachers || []).join(', ')}</td><td class="num">${c.pupils}</td><td class="num">${c.homework}</td><td class="num nowrap">${day(c.last_set)}</td></tr>`)}</tbody>
+        </table></div>
+      </section>
+    </div>`;
+  };
+
+  const body = tab === 'subjects' ? subjectsTab() : tab === 'pupils' ? pupilsTab() : tab === 'staff' ? await staffTab()
     : html`${depts.length ? picker() : ''}${await specBody()}`;
   if (!element.isConnected) return;
 
-  setHtml(element, html`${pageHead({ title: 'School progress', sub: summary.school, crumbs })}
+  setHtml(element, html`${pageHead({ title: 'Your school', sub: summary.school, crumbs,
+    actions: html`<a class="btn" href="#/teacher/school${me.is_admin && schoolId ? `?school=${encodeURIComponent(schoolId)}` : ''}">Exam boards</a>` })}
     ${schools.length > 1 ? html`<label class="field sb-school"><span class="field__label">School</span>
       <select class="select" data-pick="school">${schools.map((s) => html`<option value="${s.id}" ${s.id === schoolId ? 'selected' : ''}>${s.name}</option>`)}</select></label>` : ''}
     <p class="small muted sp-note">Marks for ${plural(summary.pupils.length, 'pupil')} linked to ${summary.school}, from homework and their own practice in every subject. Never their answers.
@@ -257,6 +307,48 @@ export async function mount(element, context) {
       : which === 'subject' ? { tab: 'spec', subject: select.value, class: null }
         : { tab: 'spec', subject: subjectId, class: select.value || null };
     context.navigate(href(next).slice(1));
+  });
+  on(element, 'click', '[data-export-pupils]', async () => {
+    const { openModal } = await import('../ui.js');
+    const { download } = await import('../markbook-export.js');
+    const choice = await openModal({
+      title: 'Export every pupil',
+      body: html`<p>Marks only, for the ${plural(summary.pupils.length, 'pupil')} included on this page. Never their answers.</p>
+        <h3>Layout</h3><div class="stack" style="gap:.35rem">
+          <label class="check checkpoint"><input type="radio" name="layout" value="wide" checked><span>One row per pupil<br><span class="small muted">A score column for each subject, then overall, questions answered and last answer.</span></span></label>
+          <label class="check checkpoint"><input type="radio" name="layout" value="long"><span>One row per pupil and subject<br><span class="small muted">With marks, questions, homework answers and dates. Best for filtering and pivot tables.</span></span></label></div>
+        <h3>File type</h3><div class="stack" style="gap:.35rem">
+          <label class="check checkpoint"><input type="radio" name="format" value="xlsx" checked><span>Excel (.xlsx)</span></label>
+          <label class="check checkpoint"><input type="radio" name="format" value="csv"><span>CSV (.csv)<br><span class="small muted">For SIMS, Arbor, Bromcom or another school system.</span></span></label></div>`,
+      actions: [{ label: 'Cancel', cancel: true }, { label: 'Download', variant: 'primary', collect: (d) => ({ layout: d.querySelector('[name=layout]:checked').value, format: d.querySelector('[name=format]:checked').value }) }],
+    });
+    if (!choice) return;
+    try { download(schoolPupilsTable(summary, labelOf, { layout: choice.layout }), choice.format); }
+    catch (error) { toast(error?.message || 'The export did not work. Please try again.', { type: 'error' }); }
+  });
+  on(element, 'click', '[data-decide]', async (_, button) => {
+    const row = button.closest('[data-request]');
+    const request = (staff?.requests || []).find((r) => r.id === row?.dataset.request);
+    if (!request) return;
+    const approve = button.dataset.decide === 'approved';
+    let reason = '';
+    if (!approve) {
+      const { openModal } = await import('../ui.js');
+      const answer = await openModal({ title: `Decline ${request.full_name}?`,
+        body: html`<label class="field"><span class="field__label">Reason <span class="muted">(optional, they see it)</span></span><textarea class="input" name="reason" rows="3" maxlength="300"></textarea></label>`,
+        actions: [{ label: 'Cancel', cancel: true }, { label: 'Decline', variant: 'primary', collect: (d) => ({ reason: d.querySelector('[name=reason]').value }) }] });
+      if (!answer) return;
+      reason = answer.reason;
+    }
+    row.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      await api.sltDecideTeacherRequest(request.id, button.dataset.decide, reason);
+      toast(approve ? `${request.full_name} is now a teacher at ${summary.school}.` : `You declined ${request.full_name}.`, { type: 'success' });
+      context.refresh();
+    } catch (error) {
+      toast(error?.message || 'That did not work. Please try again.', { type: 'error' });
+      row.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    }
   });
   on(element, 'input', '[data-search]', (_, input) => {
     const term = input.value.trim().toLowerCase();

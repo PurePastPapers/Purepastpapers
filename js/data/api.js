@@ -1157,6 +1157,10 @@ export const sltSetCourse = (course, subjectIds, school = null) =>
 export const sltSchoolSummary = (school = null) => terminalRpc('slt_school_summary', school ? { p_school: school } : {});
 export const sltSchoolSubject = (subjectId, school = null) =>
   terminalRpc('slt_school_subject', { p_subject: subjectId, ...(school ? { p_school: school } : {}) });
+// School tools for senior leaders: staff and classes, teacher requests, one pupil's marks.
+export const sltSchoolStaff = (school = null) => terminalRpc('slt_school_staff', school ? { p_school: school } : {});
+export const sltDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('slt_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
+export const sltPupil = (studentId, school = null) => terminalRpc('slt_pupil', { p_student: studentId, ...(school ? { p_school: school } : {}) });
 export const studentClassAverage = id => terminalRpc('student_class_average', { p_homework_id: id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });
