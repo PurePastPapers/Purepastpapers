@@ -1,0 +1,417 @@
+{
+ "paper_id": "EDX_IAL_D1_2021_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "c95397cb676e9a04293b05a5f782eeda69cec8f0c47b6b06068c8013b246e4f8",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Define the term path in a network",
+     "difficulty_basis": "Single definition recall",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply Dijkstra to find shortest path A to J and its length",
+     "difficulty_basis": "Full labelling on 10 nodes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find shortest return path J to A via G",
+     "difficulty_basis": "Must combine two routes with a constraint",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Formulate triangle angle problem as an LP in x and y",
+     "difficulty_basis": "Eliminate z and simplify constraints",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use Prim's algorithm from A on a distance table",
+     "difficulty_basis": "Table form, 8 vertices",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the weight of the minimum spanning tree",
+     "difficulty_basis": "Sum the chosen arcs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3",
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Double the MST weight for an initial upper bound",
+     "difficulty_basis": "Standard one-step rule",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show two nearest neighbour routes from A with costs",
+     "difficulty_basis": "Tie handling and two routes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State best upper bound from earlier results",
+     "difficulty_basis": "Choose smaller bound",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Delete A, find MST of remainder and add two least arcs",
+     "difficulty_basis": "Several steps, method must be shown",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State interval containing the optimal cost",
+     "difficulty_basis": "Combine lower and upper bounds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete the precedence table from the network",
+     "difficulty_basis": "Read dependencies from arcs",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use event times and cascade chart to find v, w, x, y, z",
+     "difficulty_basis": "Link chart with event times",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Calculate lower bound for number of workers",
+     "difficulty_basis": "Total duration over project time",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Construct scheduling diagram with fewest workers",
+     "difficulty_basis": "Resource scheduling with float",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3",
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find new completion time and critical path after delay",
+     "difficulty_basis": "Re-run forward and backward pass",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Route inspection: pair odd nodes, find length and repeated lanes",
+     "difficulty_basis": "Pairings of four odd nodes",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State how many times C appears in the route",
+     "difficulty_basis": "Count from vertex degree",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Choose the finishing vertex minimising route length",
+     "difficulty_basis": "Odd-node start and finish reasoning",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw constraints and shade feasible region R",
+     "difficulty_basis": "Four lines including 3y>=x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use objective line method to find optimal vertex V",
+     "difficulty_basis": "Routine ruler method",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve simultaneous equations for V and compute P",
+     "difficulty_basis": "Solving and substituting",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find range of k for which V is not optimal",
+     "difficulty_basis": "Gradient comparison with parameter",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find range of bin size n from a lower bound of 4",
+     "difficulty_basis": "Inequalities on total over n",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Quick sort into descending order showing passes and pivots",
+     "difficulty_basis": "Long list, careful pivot tracking",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Deduce n from first-fit and first-fit decreasing allocations",
+     "difficulty_basis": "Unfamiliar reasoning from packings",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

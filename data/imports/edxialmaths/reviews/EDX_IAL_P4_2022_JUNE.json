@@ -1,0 +1,374 @@
+{
+ "paper_id": "EDX_IAL_P4_2022_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "ca4ac5e193763d9b03aa7f65b923690e0092a799aea9fcfd68cb44d542565bf5",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Constant term of expansion of (3+kx)^-2",
+     "difficulty_basis": "Direct substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use C=3B to show k^2+6k=0",
+     "difficulty_basis": "Binomial coefficients and equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k then the x^3 coefficient D",
+     "difficulty_basis": "Solve and compute fourth term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Partial fractions of 1/((1+3x)(1-x))",
+     "difficulty_basis": "Standard decomposition",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4",
+      "EDX_IAL_MATH_P4_6_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Separate variables, integrate with partial fractions and use condition",
+     "difficulty_basis": "Several integrations and rearranging to sin^n y",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use related rates for constant decrease in area to find dx/dt",
+     "difficulty_basis": "Chain rule with cross-sectional area",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rate of decrease of volume of cylinder when x=4",
+     "difficulty_basis": "Volume formula then chain rule with dx/dt",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Implicit differentiation of cubic curve with xy term",
+     "difficulty_basis": "Product rule within implicit differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Turning point at x=2 requires numerator zero; find k",
+     "difficulty_basis": "Solve with curve equation and numerator condition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Substitute x=2 sin u and show integral in sec and tan forms",
+     "difficulty_basis": "Trigonometric substitution with limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Evaluate exact value of the integral from (a)",
+     "difficulty_basis": "Integrate sec tan and sec^2 terms and use limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Vector equation of line through two points",
+     "difficulty_basis": "Direction vector and point",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use scalar product for perpendicular AC and l to find p",
+     "difficulty_basis": "Form AC and set dot product zero",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_2",
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Area of triangle ABC as a surd",
+     "difficulty_basis": "Lengths and perpendicular to base",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx=3 at t=pi using parametric differentiation",
+     "difficulty_basis": "Differentiate both and evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Tangent at P in form y=mx+c",
+     "difficulty_basis": "Point on curve and gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show equation for t at Q",
+     "difficulty_basis": "Substitute parametric forms into tangent equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Exact y coordinate of Q",
+     "difficulty_basis": "Solve quadratic in cos t and substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show volume of revolution integral has form k times integral of x^2 e^-x",
+     "difficulty_basis": "Square y and use pi factor",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate x^2 e^-x by parts twice",
+     "difficulty_basis": "Repeated integration by parts",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Density of weight from volume with units conversion",
+     "difficulty_basis": "Evaluate definite integral, double solid and convert",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove n^2-2 never divisible by 4 by contradiction",
+     "difficulty_basis": "Standard proof structure with odd and even cases",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

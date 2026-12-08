@@ -1,0 +1,425 @@
+{
+ "paper_id": "EDX_IAL_P2_2023_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "488bdbf9c8ee4a6a3f3c9d2f1f29923e328e63b3cab71fe20b77333e3b5c2cde",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove abc is a multiple of 4 by exhaustion over cases",
+     "difficulty_basis": "Enumerate allowed values systematically",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find u2, u3 and u4 from a recurrence",
+     "difficulty_basis": "Repeated substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_3",
+      "EDX_IAL_MATH_P2_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the sum of 100 terms using the periodic pattern",
+     "difficulty_basis": "Spot period then sum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1",
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a tan and sin equation in a given range",
+     "difficulty_basis": "Convert to sin and cos, factorise, find all roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use part (a) to find the smallest positive x for a compound angle",
+     "difficulty_basis": "Adjust solutions for 2x+40",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show a+4b=-56 using the factor theorem",
+     "difficulty_basis": "Substitute x=-1/2",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use the remainder theorem to find a second equation",
+     "difficulty_basis": "Substitute x=2",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Find a and b then fully factorise f(x)",
+     "difficulty_basis": "Simultaneous equations then division",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve 3^a=70 to 3 decimal places",
+     "difficulty_basis": "Take logs",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2",
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact b from a logarithmic equation",
+     "difficulty_basis": "Combine log laws then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the trapezium rule on the river cross-section",
+     "difficulty_basis": "Several strips, formula use",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate volume per minute from area and speed",
+     "difficulty_basis": "Unit conversion with model",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Say whether the trapezium estimate is over or under with reason",
+     "difficulty_basis": "Interpret curve shape",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Show the line through X and N is 2x+5y+7=0",
+     "difficulty_basis": "Perpendicular to tangent through centre",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Find N and the equation of the circle",
+     "difficulty_basis": "Simultaneous equations then radius",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find a from the sum of first 10 rows",
+     "difficulty_basis": "Arithmetic sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the quadratic in n from the total seats",
+     "difficulty_basis": "Sum formula and rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "medium",
+     "summary": "Find number of rows and maximum seats in a row",
+     "difficulty_basis": "Solve quadratic then nth term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "difficulty": "medium",
+     "summary": "Find where the curve is increasing using calculus",
+     "difficulty_basis": "Differentiate, quadratic inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_1",
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_3"
+     ],
+     "difficulty": "hard",
+     "summary": "Find the exact area between curve, tangent and axes",
+     "difficulty_basis": "Tangent, then composite area with integration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5",
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the 2nd, 3rd and 5th terms of a binomial expansion",
+     "difficulty_basis": "Binomial coefficients with powers",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4",
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use the geometric condition on those terms to find x",
+     "difficulty_basis": "Equate ratios then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4",
+      "EDX_IAL_MATH_P2_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use sum to infinity to show a quadratic in cos theta",
+     "difficulty_basis": "Substitute sin^2=1-cos^2",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4",
+      "EDX_IAL_MATH_P2_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact second term of the series",
+     "difficulty_basis": "Solve quadratic, reject invalid root",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

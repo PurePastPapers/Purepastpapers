@@ -1,0 +1,25 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2022_JUNE.json
+1 | a | 1.2 | e | Lower bound for number of trucks: total weight over 300, rounded up | Routine one-step calculation
+1 | b | 1.2 | m | Bubble sort into descending order, giving the list after each pass | Several passes tracked carefully
+1 | c | 1.2 | e | First-fit decreasing allocation of crates to 300 kg trucks | Routine algorithm
+2 | a | 4.3 | m | Use critical path CHN and float relation to find x and show y=7 | Forms equations from float and critical path
+2 | b | 4.3 | m | Complete missing early and late event times | Forward and backward pass with partial data
+2 | c | 4.4 | h | Draw cascade chart and justify minimum workers with times and activities | Scheduling reasoning with justification
+3 | a | 2.1 | e | Kruskal's on the network, listing arcs and accept or reject | Routine standard algorithm
+3 | b | 2.1 | e | Prim's from A on a distance table, listing arcs in order | Routine algorithm on table
+3 | c | 2.1 | e | State weight of the minimum spanning tree | Sum of selected arcs
+3 | d | 3.3 | e | Double the MST weight for an initial upper bound | One-step standard method
+3 | e | 3.4 | e | Nearest neighbour from W on table; state route and bound | Routine algorithm
+3 | d | 3.3 | e | Choose smallest of the upper bounds and justify | Compare values and give reason
+3 | g | 3.3 | m | Delete W, find MST of rest, add two shortest arcs for lower bound | Several steps with standard method
+3 | h | 3.4 | e | Convert the route to the actual town names | Read route from earlier answer
+4 | a(ii) | 5.2 5.1 | h | Eliminate z, then state maximum possible value of P | Unfamiliar three-variable LP reasoning
+4 | b(ii) | 5.2 5.1 | h | Find a solution (x,y,z) given maximum P | Multi-step reasoning with three variables
+5 | a | 4.1 | m | Draw activity network from precedence table with minimum dummies | Eleven activities with several dummies
+5 | b(iii) | 4.4 4.3 | m | State total float on G and K from schedule | Read from schedule and compare to critical time
+6 | a | 2.2 | m | Dijkstra from A to H with unknown x on one arc; state route | Long labelling with algebraic edge
+6 | b | 3.1 2.2 | h | Route inspection with unknown x; find range given total at least 440 | Odd node pairings compared algebraically
+6 | c | 3.1 | m | Write a possible inspection route starting and finishing at A | Construct route using repeated edges
+6 | d | 3.1 | h | New road D to H; use total 488 to determine x with reasons | Revised pairings and reasoning about x
+7 | a(ii) | 5.2 5.1 | h | Find A and B, then determine inequalities defining R from given P values | Multi-step using optimal values and lines
+7 | b | 5.2 | h | Greatest k such that y<=kx does not affect the feasible region | Unfamiliar reasoning with a parameter

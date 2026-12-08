@@ -1,0 +1,28 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_S1_2023_OCTOBER.json
+1 | a | 3.2 3.4 | m | Complete a tree diagram for up to three games | Conditional branches with a stopping rule
+1 | b | 3.4 | e | Find the probability of winning the first two games | Multiply along branch
+1 | c | 3.4 | m | Find the probability of winning exactly two games | Add several branches
+1 | d | 3.2 | m | Find P(won first 2 games given won exactly 2) | Conditional probability
+1 | e | 3.2 | m | Find P(won 2 games given won first game) | Conditional probability on tree
+2 | a(ii) | 2.2 2.3 | e | Find median and quartiles from a stem and leaf diagram | Locate positions in ordered data
+2 | b | 2.4 | m | Show there are two outliers using the given fences | Compute fences and compare
+2 | c | 2.1 | m | Draw a box plot for December | Needs quartiles and outliers
+2 | d | 2.1 2.2 2.3 | m | Compare two box plots in context | Compare location and spread with context
+3 | a | 3.2 | m | Find the four probabilities in a Venn diagram | Use given probabilities
+3 | b | 3.2 | e | Find P(either C or O but not both) | Add regions
+3 | c | 3.3 | m | Show C and O are not independent | Compare P(C and O) with product
+3 | a | 3.4 | e | Find P(F or H) for exclusive events | Addition law
+3 | b | 3.3 3.4 | m | Find P(G) using independence and P(F or G) | Product and sum laws
+3 | c | 3.3 | e | Find P(F and G) | Independence
+4 | a | 5.3 | e | Show E(1/X)=2/5 | Evaluate a sum
+4 | b | 5.3 | m | Find Var(1/X) | E of square minus mean squared
+4 | c(ii) | 5.3 | m | Find E(Y) and Var(Y) for Y=30/X | Coding with 1/X
+4 | d | 3.2 5.2 | h | Find P(X<3 given Y<20) | Conditional probability on a transformed variable
+5 | a | 6.1 | e | Show the probability below 240 is 0.8849 | Standardise and use tables
+5 | b | 6.1 | e | Find the probability between 190 and 240 | Two tabulated values
+5 | c | 6.1 | m | Find k for symmetric interval with probability 0.95 | Inverse normal
+5 | d | 6.1 | m | Find the maximum weight of the lightest 15% | Inverse normal
+5 | e | 6.1 | h | Find mean and standard deviation from two percentiles | Simultaneous equations from z values
+6 | a(ii) | 4.1 | m | Find the intersection of the regression lines and show the mean of x | Solve simultaneous equations
+6 | b | 4.1 | m | Find Sxy from the given sums | Combine sums and means
+6 | c | 4.3 4.1 | m | Find the product moment correlation coefficient | Use the regression gradients

@@ -1,0 +1,24 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2020_JANUARY.json
+1 | a | 3.4 3.2 | e | Apply nearest neighbour from A to get an upper bound | Direct algorithm application
+1 | b | 3.3 3.2 | m | Delete B, find MST of rest plus two shortest arcs for lower bound | Standard method, several steps
+2 | a(ii) | 2.1 | e | Define tree and minimum spanning tree | Recall of definitions
+2 | b | 2.1 | m | Apply Kruskal's algorithm, listing edges in order with accept/reject | Routine algorithm, many edges to track
+2 | c | 2.1 | e | Draw the minimum spanning tree and state its weight | Follows directly from part (b)
+3 | a | 4.3 4.4 | m | Find x, y, z on an activity network using a float relation | Combine event times with float condition
+3 | b | 4.4 | m | Draw a cascade chart for the project | Needs float and event times for each activity
+3 | c | 4.4 | m | Use cascade chart to give lower bound on workers | Must justify with time and activities
+4 | a | 1.2 | e | Pack the list into bins of size 60 using first-fit | Routine algorithm
+4 | b | 1.2 | m | Quick sort into descending order, showing passes and pivots | Several passes to track carefully
+4 | c | 1.2 | e | Pack the sorted list using first-fit decreasing | Routine algorithm
+4 | d | 1.2 | h | Deduce constraints on x and y from the list after two bubble sort passes | Reasoning backwards from partial sort
+5 | a | 4.1 | m | Draw the activity network from the precedence table with minimum dummies | Many activities; dummy placement needs care
+5 | b | 4.3 | h | State which activities cannot be critical given H is on all critical paths | Needs reasoning about critical paths
+6 | a | 2.2 | m | Apply Dijkstra from A to J and state the quickest route | Routine algorithm on a larger network
+6 | b | 3.1 | m | Pair odd nodes to find arcs traversed twice for route from H to D | Several pairings to compare
+6 | c(ii) | 3.1 | e | State how often vertices C and D appear in the route | Uses node degrees
+6 | d | 3.1 | m | Compare route H to D against a closed route from H | Requires pairing of the new odd nodes
+7 | a | 5.1 | m | Formulate a three-variable LP with simplified integer constraints | Translating wordy conditions to inequalities
+7 | b(ii) | 5.1 | m | Write the total constraint and objective in x and y only | Substitute the 5:3 ratio
+7 | c | 5.2 | m | Draw the constraints and identify the feasible region | Several lines to plot accurately
+7 | d | 5.2 | m | Use objective line method to locate the optimal vertex | Standard graphical method
+7 | e(ii) | 5.3 5.2 | m | Find optimal cost and integer solution at the vertex | Part text truncated; integer values likely

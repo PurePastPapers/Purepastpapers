@@ -25,14 +25,24 @@ UNITS = {'WMA11': ('P1', 'Pure Mathematics 1'), 'WMA12': ('P2', 'Pure Mathematic
          'WDM11': ('D1', 'Decision Mathematics 1')}
 
 
+def complete(path):
+    """A whole PDF: header present and an end-of-file marker near the end (a cut-off
+    transfer still starts with %PDF- but has no trailer, "No /Root object")."""
+    if not path.exists():
+        return False
+    data = path.read_bytes()
+    return data[:5] == b'%PDF-' and b'%%EOF' in data[-2048:]
+
+
 def fetch(url, path):
-    for _ in range(3):  # Pearson's CDN now and then answers with an empty body
-        if path.exists() and path.read_bytes()[:5] == b'%PDF-':
+    for _ in range(4):  # Pearson's CDN now and then answers with an empty or cut-off body
+        if complete(path):
             break
+        path.unlink(missing_ok=True)
         subprocess.run(['curl', '-sS', '--fail', '--retry', '3', '-m', '180', '-o', str(path), url], check=False)
     data = path.read_bytes() if path.exists() else b''
-    if data[:5] != b'%PDF-':
-        raise ValueError(f'not a PDF: {url}')
+    if not complete(path):
+        raise ValueError(f'not a complete PDF: {url}')
     return hashlib.sha256(data).hexdigest(), len(data)
 
 
@@ -58,23 +68,36 @@ def main():
             docs = {}
             try:
                 for kind, urls in (('question_paper', row['question_paper']), ('mark_scheme', row['mark_scheme'])):
-                    sha, size = fetch(urls[0], args.cache / f'{pid}__{kind}.pdf')
-                    docs[kind] = {'availability': 'verified_public_pdf', 'url': urls[0], 'sha256': sha, 'bytes': size}
+                    # The listing can hold two spellings of one file (WMA11_01_que_..., wma11-01-que-...);
+                    # one of them may redirect to Pearson's 404 page.
+                    for url in urls:
+                        try:
+                            sha, size = fetch(url, args.cache / f'{pid}__{kind}.pdf')
+                            docs[kind] = {'availability': 'verified_public_pdf', 'url': url, 'sha256': sha, 'bytes': size}
+                            break
+                        except ValueError as error:
+                            last = error
+                    else:
+                        raise last
+                if row['examiner_report']:
+                    docs['examiner_report'] = {'availability': 'listed', 'url': row['examiner_report'][0]}
             except ValueError as error:
+                # Listed by Pearson but every spelling of the file redirects to its 404 page.
                 print(pid, 'download failed:', error)
                 docs = {}
-            if row['examiner_report']:
-                docs['examiner_report'] = {'availability': 'verified_public_pdf', 'url': row['examiner_report'][0]}
+                rec = {**rec, 'source_status': 'listed_but_not_served'}
         papers.append({'paper_id': pid, 'qualification_code': 'YMA01', 'unit': unit, 'unit_code': row['unit'],
                        'year': row['year'], 'series': row['series'], 'component': row['component'],
                        'component_title': f'{unit}: {name}' + (' · variant R' if variant != 'standard' else ''),
                        'calculator': True, 'variant': variant, 'max_marks': 75, 'duration_minutes': 90,
-                       'documents': docs})
+                       'documents': docs,
+                       'source_status': 'verified_public_pdf' if docs else rec.get('source_status', 'not_downloaded')})
     papers.sort(key=lambda p: (list(UNITS.values()).index(next(v for v in UNITS.values() if v[0] == p['unit'])),
                                p['year'], p['series'], p['variant']))
     OUT.write_text(json.dumps({'qualification': 'Pearson Edexcel International Advanced Level Mathematics (YMA01)',
                                'papers': papers}, indent=1) + '\n')
-    print(len(papers), 'papers;', sum(bool(p['documents']) for p in papers), 'with verified sources')
+    print(len(papers), 'papers;', sum(p['source_status'] == 'verified_public_pdf' for p in papers), 'with verified sources;',
+          sum(p['source_status'] == 'listed_but_not_served' for p in papers), 'listed but not served')
 
 
 if __name__ == '__main__':

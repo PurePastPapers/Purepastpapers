@@ -1,0 +1,430 @@
+{
+ "paper_id": "EDX_IAL_S1_2023_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "34b3f26a1a8498f32e52c0053fc2c3b02a414421a6d49f0f81f0b121d738ed67",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Complete a tree diagram for up to three games",
+     "difficulty_basis": "Conditional branches with a stopping rule",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the probability of winning the first two games",
+     "difficulty_basis": "Multiply along branch",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the probability of winning exactly two games",
+     "difficulty_basis": "Add several branches",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P(won first 2 games given won exactly 2)",
+     "difficulty_basis": "Conditional probability",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P(won 2 games given won first game)",
+     "difficulty_basis": "Conditional probability on tree",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find median and quartiles from a stem and leaf diagram",
+     "difficulty_basis": "Locate positions in ordered data",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show there are two outliers using the given fences",
+     "difficulty_basis": "Compute fences and compare",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a box plot for December",
+     "difficulty_basis": "Needs quartiles and outliers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1",
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Compare two box plots in context",
+     "difficulty_basis": "Compare location and spread with context",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the four probabilities in a Venn diagram",
+     "difficulty_basis": "Use given probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(either C or O but not both)",
+     "difficulty_basis": "Add regions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show C and O are not independent",
+     "difficulty_basis": "Compare P(C and O) with product",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(F or H) for exclusive events",
+     "difficulty_basis": "Addition law",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P(G) using independence and P(F or G)",
+     "difficulty_basis": "Product and sum laws",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(F and G)",
+     "difficulty_basis": "Independence",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show E(1/X)=2/5",
+     "difficulty_basis": "Evaluate a sum",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find Var(1/X)",
+     "difficulty_basis": "E of square minus mean squared",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find E(Y) and Var(Y) for Y=30/X",
+     "difficulty_basis": "Coding with 1/X",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find P(X<3 given Y<20)",
+     "difficulty_basis": "Conditional probability on a transformed variable",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show the probability below 240 is 0.8849",
+     "difficulty_basis": "Standardise and use tables",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the probability between 190 and 240",
+     "difficulty_basis": "Two tabulated values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k for symmetric interval with probability 0.95",
+     "difficulty_basis": "Inverse normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the maximum weight of the lightest 15%",
+     "difficulty_basis": "Inverse normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find mean and standard deviation from two percentiles",
+     "difficulty_basis": "Simultaneous equations from z values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the intersection of the regression lines and show the mean of x",
+     "difficulty_basis": "Solve simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find Sxy from the given sums",
+     "difficulty_basis": "Combine sums and means",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3",
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the product moment correlation coefficient",
+     "difficulty_basis": "Use the regression gradients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "paper_id": "EDX_IAL_P3_2023_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "7600eb4f80ae136f1160952e0cd777aab1a5ff114ae6ee1c548ecfca0aa8843c",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show a root lies in [3, 4] by a sign change",
+     "difficulty_basis": "Standard change of sign",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Iterate a recurrence relation to find the root to 4 decimal places",
+     "difficulty_basis": "Repeated calculator use",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the log equation of a line and the exact value of T",
+     "difficulty_basis": "Gradient and intercept then convert",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Convert the log equation to a non-log relation of T and x",
+     "difficulty_basis": "Laws of logs to remove logarithms",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_1",
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate ln of a squared sine of 3x in simplest form",
+     "difficulty_basis": "Chain rule with log and trig",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Differentiate a power of a quadratic by the chain rule",
+     "difficulty_basis": "One chain rule",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the result in (a) to find an integral value",
+     "difficulty_basis": "Recognise reverse chain rule with limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the range of a quadratic function with restricted domain",
+     "difficulty_basis": "Read from graph",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Sketch the inverse by reflecting in y = x",
+     "difficulty_basis": "Standard reflection",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the x coordinate where a function equals its inverse",
+     "difficulty_basis": "Solve using y = x intersection",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1",
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve an equation in secant on an interval",
+     "difficulty_basis": "Convert sec to cos then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve an equation using the double angle formula",
+     "difficulty_basis": "Quadratic in sine",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the vertex of a modulus graph",
+     "difficulty_basis": "Set modulus expression to zero",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a composite function value with modulus",
+     "difficulty_basis": "Two evaluations of f",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a modulus inequality",
+     "difficulty_basis": "Cases or graphs for a modulus inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve an equation with f of modulus x",
+     "difficulty_basis": "Modulus composed with modulus",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find A and k for exponential growth from two data points",
+     "difficulty_basis": "Substitution then logs",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the rate of decrease of bacteria by differentiating",
+     "difficulty_basis": "Differentiate exponential and substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2",
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve for T where two populations are equal",
+     "difficulty_basis": "Equate exponentials and use logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the derivative of a product with exponential has a factored form",
+     "difficulty_basis": "Product and chain rule then factorise",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact stationary points of the curve",
+     "difficulty_basis": "Solve the derivative factors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the maximum of a transformed curve",
+     "difficulty_basis": "Translation and stretch applied to a point",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1",
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show an identity involving cosec by combining fractions",
+     "difficulty_basis": "Algebraic proof with identities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1",
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use the identity from part (a) to solve a trigonometric equation",
+     "difficulty_basis": "Rewrite then quadratic in cot or sin",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_1",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the result from part (a) to integrate",
+     "difficulty_basis": "Convert to cosec then integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate implicitly or by inverse to find dx/dy",
+     "difficulty_basis": "Chain rule with parametric form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the equations of the vertical tangents",
+     "difficulty_basis": "Set dx/dy to zero and solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

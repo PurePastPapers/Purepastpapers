@@ -1,0 +1,28 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2023_JUNE.json
+1 | a | 4.3 | m | Forward and backward pass to complete early and late event times | Standard two-pass algorithm on a 14-activity network
+1 | b | 4.4 | e | Compute total float of activity H from event times | One-step float calculation
+1 | c | 4.4 | m | Lower bound on workers from total activity time over project length | Needs total of durations and rounding up
+1 | d | 4.4 | m | Schedule activities on a grid with the minimum number of workers | Scheduling with precedence and worker limit
+2 | a | 1.2 | e | State the quick sort pivot used and justify | Spot pivot from the partitioned list
+2 | b | 1.2 | m | Bubble sort into descending order, listing each pass | Several passes tracked carefully
+2 | c | 1.2 | e | First-fit decreasing packing into bins of size 85 | Routine algorithm
+3 | a | 1.1 | m | Trace an INT-based algorithm for N=4217 in a table | Careful step by step tracing
+3 | b | 1.1 | m | Explain outputs are the digits of N in reverse order | Interpret the purpose of the algorithm
+4 | a | 5.1 5.2 | m | Read the feasible region graph to write three inequalities | Needs gradients and intercepts of unlabelled lines
+4 | b | 5.2 | m | Find exact vertex coordinates by solving simultaneous equations | Several pairs of lines intersected
+4 | c | 5.2 | e | Point testing of vertices to find the optimum of P and its value | Routine substitution
+4 | d | 5.2 | h | Find the range of k keeping the same optimal vertex | Compare objective gradients with adjacent constraints
+5 | a | 4.1 | m | Draw activity-on-arc network from precedence table with minimal dummies | Dummy placement across many activities
+5 | b | 4.3 | h | Use critical path length to bound the duration of activity J | Reason about paths relative to the critical path
+6 | a(ii) | 2.2 | m | Dijkstra from A to J on a nine-node network and state the length | Longer labelling with several nodes
+6 | b | 3.1 | h | Pair odd nodes for a route from C to E and find its length | Start and end differ so choice of pairings is nonstandard
+6 | c | 3.1 | m | State how many times the route passes through G | Needs degree reasoning on the route
+6 | d | 3.1 | e | Difference between the two route lengths | One-step subtraction
+6 | e | 3.1 | m | Identify edges repeated in one route but not the other | Compare the two pairings
+7 | a | 2.1 | e | Prim's algorithm from A on a distance table, listing arcs in order | Routine algorithm with unknown x
+7 | b | 3.3 | e | Double the MST weight for an initial upper bound | One-step standard method
+7 | c | 3.4 | e | Nearest neighbour from A on a table; state route and bound | Routine algorithm
+7 | d | 3.4 | m | Compare two nearest neighbour routes with reasons | Needs bounds expressed in x
+7 | e | 3.3 | h | Find the smallest interval for the optimal length using x range | Combine lower bound, upper bounds and x range
+8 | a | 5.1 | h | Eliminate z and formulate objective and integer coefficient constraints | Several verbal constraints combined into x and y
+8 | b | 5.3 | m | Use 16 sport prizes to find the leadership prizes under integer conditions | Integer reasoning from the formulation

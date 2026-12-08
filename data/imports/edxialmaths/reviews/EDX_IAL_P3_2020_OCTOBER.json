@@ -1,0 +1,398 @@
+{
+ "paper_id": "EDX_IAL_P3_2020_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "53b9a3250d23e30d5ce1597b1ce9d9534daf0fa3bc34f0889ce9ffd9ac7a3735",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a double-angle cosine equation by forming a quadratic in cos x",
+     "difficulty_basis": "Double angle then quadratic, range check",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rewrite a log-linear model as N = a b^t",
+     "difficulty_basis": "Undo the logarithm, exact constants to s.f.",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Evaluate the model at t = 30",
+     "difficulty_basis": "Direct substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate a rational function in simplest form",
+     "difficulty_basis": "Quotient rule with simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2",
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the range of f using f' and the behaviour near the asymptote",
+     "difficulty_basis": "Monotonic argument plus limit",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2",
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Evaluate a composed modulus function at a number",
+     "difficulty_basis": "Two substitutions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a modulus equation f(x) = 5x",
+     "difficulty_basis": "Cases from the modulus",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find values of k giving exactly two roots from the graph",
+     "difficulty_basis": "Graph interpretation of a vertex",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a and b from a transformed vertex",
+     "difficulty_basis": "Combine stretch and translation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove the triple angle identity for sin 3x",
+     "difficulty_basis": "Compound angle then double angle",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_1",
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate sin^3 x using the identity from part (a)",
+     "difficulty_basis": "Rearrange identity, integrate sin 3x and sin^3",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve 5e^(x-1) + 3 = 18 giving x as ln k",
+     "difficulty_basis": "Rearrange then take natural logs",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the root is 1.134 by a sign change on an interval",
+     "difficulty_basis": "Choose function and interval",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply the iterative formula and find the next root estimate",
+     "difficulty_basis": "Repeated calculator iteration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Express a cos x + b sin x in the form R cos(x - alpha)",
+     "difficulty_basis": "Standard harmonic form with exact R",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum height using the maximum of the denominator",
+     "difficulty_basis": "Reciprocal of an R cos form",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve H = 10 for t using the harmonic form",
+     "difficulty_basis": "Reverse the modelling, solve in range",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate e^(3x) sec 2x using the product rule",
+     "difficulty_basis": "Product plus trig derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the x coordinate of the stationary point from g'(x) = 0",
+     "difficulty_basis": "Solve tan 2x = constant",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show dy/dx in terms of e^x for x = ln(sin y)",
+     "difficulty_basis": "Implicit or inverse derivative, identity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use algebraic division to find P and show Q = 5",
+     "difficulty_basis": "Long division with a quartic",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the tangent equation at x = 2 using the divided form",
+     "difficulty_basis": "Differentiate with a quotient term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2",
+      "EDX_IAL_MATH_P3_5_1",
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate the divided form to find an exact area with ln 2",
+     "difficulty_basis": "Integrate a log term between limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

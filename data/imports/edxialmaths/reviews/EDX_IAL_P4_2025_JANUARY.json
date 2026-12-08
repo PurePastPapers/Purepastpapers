@@ -1,0 +1,324 @@
+{
+ "paper_id": "EDX_IAL_P4_2025_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "882de0e757c085afda52a88e6cd1111c745eee7ccaf9b39b66c0c1918a0b2cb5",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact volume of revolution of 4/(x + 2) about the x-axis",
+     "difficulty_basis": "Integrate squared reciprocal over limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find dy/dx for an implicit curve with exponential and product terms",
+     "difficulty_basis": "Implicit differentiation with product rule",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact tangent gradient at the y-axis point P",
+     "difficulty_basis": "Find P then substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find constants A, B, C from a binomial expansion with a coefficient",
+     "difficulty_basis": "Match terms with fractional power",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the validity range for the expansion",
+     "difficulty_basis": "Condition from absolute value of term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the coefficient of x^3 in the expansion",
+     "difficulty_basis": "Continue the series",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "difficulty": "medium",
+     "summary": "Find the rate of increase of a balloon radius",
+     "difficulty_basis": "Chain rule with related rates",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a separable differential equation for the time to reach a depth",
+     "difficulty_basis": "Find k, separate, integrate, solve for T",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate 2x e^(4x) by parts",
+     "difficulty_basis": "Parts with simple exponential",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_3",
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show a definite integral equals ln k using partial fractions",
+     "difficulty_basis": "Decompose with repeated factor then integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by contradiction that if n^2 - 4n + 5 is even then n is odd",
+     "difficulty_basis": "Assume n even and derive contradiction",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use x = 4 sin theta to evaluate an integral exactly",
+     "difficulty_basis": "Trig substitution with exact limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find constants a and b for points on a line",
+     "difficulty_basis": "Match coordinates to parameter",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_4",
+      "EDX_IAL_MATH_P4_7_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find vector AB",
+     "difficulty_basis": "Subtract position vectors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find angle CAB using the scalar product",
+     "difficulty_basis": "Two vectors from A then dot product",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6",
+      "EDX_IAL_MATH_P4_7_3",
+      "EDX_IAL_MATH_P4_7_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find two points D with a given triangle area",
+     "difficulty_basis": "Use area ratio to scale vector AB",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx = k sin t and the tangent equation",
+     "difficulty_basis": "Parametric differentiation then line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the second intersection Q of the tangent with the curve",
+     "difficulty_basis": "Substitute and solve trig and cubic equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

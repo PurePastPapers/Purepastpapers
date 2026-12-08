@@ -1,0 +1,454 @@
+{
+ "paper_id": "EDX_IAL_D1_2019_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "d09d78b93b44ea8818b1031594e2bc02e5bec04f6d31399c3966d05ce5ea792e",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4",
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Nearest neighbour from A on a distance table; state route and upper bound",
+     "difficulty_basis": "Routine single algorithm application on a table",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Delete A, find MST of rest, add two shortest arcs from A for lower bound",
+     "difficulty_basis": "Several steps; needs correct lower-bound method",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write the interval between lower and upper bound",
+     "difficulty_basis": "One-step use of earlier answers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Dijkstra from A to J on ten-vertex network; give route and length",
+     "difficulty_basis": "Long labelling with working values; route tracing",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Prim's from A on five villages; list edges in order",
+     "difficulty_basis": "Routine standard algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Kruskal on five villages; state accept or reject for each edge",
+     "difficulty_basis": "Routine standard algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Add the two minimum connector lengths plus the link between them",
+     "difficulty_basis": "Short combining step",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Lower bound for bins: total divided by 42, round up",
+     "difficulty_basis": "Routine one-step calculation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "First-fit bin packing on the given list",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Quick sort into descending order showing passes and pivots",
+     "difficulty_basis": "Several passes and presentation rules",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "First-fit decreasing using the sorted list",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Pair odd nodes and find shortest repeated edges for route inspection",
+     "difficulty_basis": "Several pairings and shortest paths to compare",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write a shortest route and its length",
+     "difficulty_basis": "Uses part (e) result and the total weight",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Route starting at H ending elsewhere; find finish vertex and length",
+     "difficulty_basis": "Unfamiliar variant of route inspection",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Explain the significance of the dummy from event 6 to event 7",
+     "difficulty_basis": "Standard explanation of dummy precedence",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Complete forward and backward pass for early and late event times",
+     "difficulty_basis": "Full pass over a nine-event network",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State minimum completion time and the critical activities",
+     "difficulty_basis": "Read from completed passes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "New late event time for event 7 in terms of x",
+     "difficulty_basis": "Reasoning with a variable duration on a path",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find x given completion time increases by four hours",
+     "difficulty_basis": "Needs to reason about which path becomes critical",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write integer-coefficient inequality for 3 medium to at least 5 large",
+     "difficulty_basis": "Interpret ratio statement as inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Interpret two constraints as statements about total and small shirt share",
+     "difficulty_basis": "Context interpretation of given inequalities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write the cost objective function",
+     "difficulty_basis": "Direct from stated costs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2",
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Simplify constraints with z=150, draw them, label feasible region R",
+     "difficulty_basis": "Several lines to simplify, plot and shade",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use objective line method to find optimal vertex V",
+     "difficulty_basis": "Standard graphical technique",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Read numbers of each size at V and compute total cost",
+     "difficulty_basis": "Routine calculation from vertex",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2",
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find minimum large shirts for fixed small and medium; show cost lower",
+     "difficulty_basis": "Reasoning with changed constraints and cost comparison",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Draw activity network from precedence table with exactly four dummies",
+     "difficulty_basis": "Complex network with constrained dummy count",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State the unique critical path given K is critical",
+     "difficulty_basis": "Needs reasoning about which path must be longest",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "List all possible critical paths when all durations are equal",
+     "difficulty_basis": "Reasoning about equal durations over the network",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "paper_id": "EDX_IAL_P1_2023_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "a275a2ac2254cd715c909d0da9b2bcf9d735b219ede333afc957bb9c8541327b",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_2",
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Differentiate a function with fractional powers",
+     "difficulty_basis": "Routine term-by-term differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact gradient of tangent at x=2 using surds",
+     "difficulty_basis": "Substitute and simplify surds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Prove angle PQR is 90 degrees using gradients",
+     "difficulty_basis": "Product of gradients is -1",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1",
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find fourth vertex of a rectangle from three points",
+     "difficulty_basis": "Use vector or midpoint reasoning",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_5_1",
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate a sum with fractional and negative powers and simplify",
+     "difficulty_basis": "Rewrite as indices then integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_4",
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the discriminant to find the range of k for no real roots",
+     "difficulty_basis": "Discriminant then solve inequality in k",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Substitute p=3^x to rewrite an exponential equation as a quadratic",
+     "difficulty_basis": "Index laws with several steps",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_1",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the quadratic in p then find x",
+     "difficulty_basis": "Reject invalid root, take logs or indices",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use sector area to find the radius",
+     "difficulty_basis": "Single formula rearranged",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find angle AOB from straight line AOD",
+     "difficulty_basis": "Angles on a straight line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2",
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find total area of sector and two triangles",
+     "difficulty_basis": "Combine areas with sin formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2",
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find total perimeter using arc length and cosine rule",
+     "difficulty_basis": "Several lengths to find",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Sketch the reciprocal graph y=6/x",
+     "difficulty_basis": "Standard curve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_12"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Describe the translation of the curve",
+     "difficulty_basis": "Identify transformation from equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find k using the known x-coordinate of P",
+     "difficulty_basis": "Substitute point into line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_1_5",
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve algebraically to find the second intersection Q",
+     "difficulty_basis": "Form and solve a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find equation of line from its intercepts",
+     "difficulty_basis": "Gradient from two points",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Deduce k from symmetry about x=7",
+     "difficulty_basis": "Use symmetry of a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_3",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find quadratic f(x) from roots and minimum point",
+     "difficulty_basis": "Factor form then use the minimum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_8",
+      "EDX_IAL_MATH_P1_1_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Define the shaded region using inequalities",
+     "difficulty_basis": "Combine line and curve inequalities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the period of tan x",
+     "difficulty_basis": "Recall",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Count roots of tan x=(pi+2)x in an interval",
+     "difficulty_basis": "Compare gradients at the origin",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Count roots of tan x=pi x over a wider interval",
+     "difficulty_basis": "Use periodic branches of tan",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(iii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Count roots of tan x=pi x over a very wide interval",
+     "difficulty_basis": "Generalise pattern across many periods",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_9",
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State where f(x)>0 from the sketch and roots",
+     "difficulty_basis": "Read the graph with roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand a product of three linear factors",
+     "difficulty_basis": "Careful expansion",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find tangent at the y-intercept and its second intersection with C",
+     "difficulty_basis": "Derivative, tangent, then solve cubic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the normal at P from the tangent equation",
+     "difficulty_basis": "Perpendicular gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate f'' twice using the tangent and point conditions",
+     "difficulty_basis": "Two integrations and two conditions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

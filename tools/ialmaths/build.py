@@ -21,7 +21,8 @@ import pdfplumber
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'maths'))
 from render import SourceRenderer  # noqa: E402  (A level Maths renderer, MediaBox)
-from schemes import scheme_regions  # noqa: E402  (Pearson A level scheme layout)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ialschemes import scheme_regions  # noqa: E402  (IAL: 9MA0 rules, then from the first scheme table)
 
 SUBJECT = 'EDX_IAL_MATH_YMA01'
 SLUG = 'edxialmaths'
@@ -29,6 +30,41 @@ FURNITURE = re.compile(r'DO NOT WRITE|Turn over|^\*P\d|^\d{1,2}$|^\.{4,}')
 INSTRUCTION = re.compile(r'^(Answer ALL [A-Z -]+ questions|Write your answers in the spaces|You must write down all the stages)')
 LEVEL = 'International A Level'  # display level is pending William's approval of the mock-ups
 sid = lambda statement_id: statement_id  # reviews already compile to statement ids
+
+
+ROMAN = {'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'}
+
+
+def printed_labels(parts):
+    """The labels as printed, from the extractor's joint_labels.
+
+    IAL questions often nest letters in romans: (i)(a), (i)(b), (ii)(a). tools/maths/extract.py
+    keeps only the leaf, so those read "(a)", "(b)", "(a)"; refine.py still finds them in order,
+    but the label shown must be the printed one. A lone "i" straight after (h) is the letter
+    (i), and a tariff filed under an earlier letter ("(d)" with joint ['f', 'd']) is (f)."""
+    first = (parts[0].get('joint_labels') or []) if parts else []
+    roman_outer = len(first) > 1 and first[0] in ROMAN and first[1] not in ROMAN
+    out, outer, previous = [], None, None
+    for part in parts:
+        joint = part.get('joint_labels') or []
+        label = part['part_label']
+        if roman_outer:
+            if joint and joint[0] in ROMAN:
+                outer, leaves = joint[0], joint[1:]
+            else:
+                leaves = joint
+            label = (f'({outer})' if outer else '') + (f'({leaves[0]})' if leaves else '') + (
+                f'–({leaves[-1]})' if len(leaves) > 1 else '')
+        elif len(joint) > 2 and joint[0] not in ROMAN and all(j in ROMAN for j in joint[1:]):
+            label = f'({joint[0]})({joint[1]})–({joint[-1]})'  # one tariff for (a)(i) and (a)(ii)
+        elif joint == ['i'] and previous == 'h':
+            label = '(i)'
+        elif joint and joint[0] not in ROMAN and label[1:2] != joint[0]:
+            label = f'({joint[0]})'
+        if joint and joint[0] not in ROMAN:
+            previous = joint[0]
+        out.append(label or part['part_label'])
+    return out
 
 
 def write_json(path, value):
@@ -79,6 +115,8 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids):
             glyphs.append([(c['top'], c['bottom']) for c in p.chars if 50 < c['x0'] < p.width - 80])
             lines = {}
             for w in p.extract_words():
+                if not w.get('upright', True):
+                    continue  # rotated margin text ("DO NOT WRITE IN THIS AREA")
                 lines.setdefault(round(w['top']), []).append(w)
             rows.append([(min(w['top'] for w in ws) - y0, max(w['bottom'] for w in ws) - y0, ' '.join(w['text'] for w in ws)) for _, ws in sorted(lines.items())])
 
@@ -106,8 +144,21 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids):
         h = sizes[page - 1][1]
         tops = [top for top, bottom, text in rows[page - 1] if b * h < top < d * h and text.upper().startswith('TOTAL FOR PAPER')]
         return {**region, 'bbox': [a, b, c, round((min(tops) - 4) / h, 6)]} if tops else region
+    def blank_answer_page(region):
+        # Pre-2022 IAL booklets give long questions "Question N continued" pages of ruled
+        # answer lines. A region whose only text is that furniture shows no question content.
+        page, (a, b, c, d) = region['page'], region['bbox']
+        h = sizes[page - 1][1]
+        text = ' '.join(t for top, bottom, t in rows[page - 1] if b * h - 2 <= top < d * h)
+        text = re.sub(r'Question \d+ continued|Leave blank|DO NOT WRITE IN THIS AREA|\(Total (?:for Question \d+ is )?\d+ marks?\)'
+                      r'|\bQ\d+\b|Turn over|\*P\d+[A-Z0-9]*\*|\.{3,}|_{3,}|\bEND\b', ' ', text)
+        return len(re.findall(r'[A-Za-z]{2,}', text)) == 0
+
     records = []
     for question in candidate['questions']:
+        kept = [r for r in question['regions'] if not blank_answer_page(r)]
+        if kept and len(kept) < len(question['regions']):
+            question['regions'] = kept
         question['regions'] = [drop_instructions(question['regions'][0])] + question['regions'][1:]
         question['regions'] = question['regions'][:-1] + [drop_paper_total(question['regions'][-1])]
         checked = by_number[question['number']]
@@ -176,7 +227,9 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids):
             image = full_image if whole else root / f"Q{int(question['number']):02}_U{ui:02}.webp"
             if not whole: renderer.render(regions, image)
             rel = lambda path: path.relative_to(repo).as_posix()
-            label = unit.get('display_part_label') or (' + '.join(unit['parts']) if len(unit['parts']) > 1 else unit['parts'][0])
+            printed = printed_labels(raw_parts)
+            shown = [printed[raw_parts.index(part)] for part in chosen]
+            label = unit.get('display_part_label') or ' + '.join(shown)
             record = {
                 'question_id': f"{paper['paper_id']}_Q{int(question['number']):02}_U{ui:02}",
                 'parent_question_id': f"{paper['paper_id']}_Q{int(question['number']):02}",
@@ -255,7 +308,7 @@ def build_job(job):
     if not review.exists() or not candidate.exists():
         return {'paper_id': paper_id, 'status': 'awaiting_review_or_source'}
     target = repo/'data/packs'/SLUG/f'{paper_id}.json'
-    signature = hashlib.sha256(b'ialmaths-build-v1' + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    signature = hashlib.sha256(b'ialmaths-build-v2' + candidate.read_bytes() + review.read_bytes()).hexdigest()
     try:
         if target.exists():
             existing = json.loads(target.read_text())

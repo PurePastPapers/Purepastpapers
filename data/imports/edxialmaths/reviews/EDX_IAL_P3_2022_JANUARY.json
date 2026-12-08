@@ -1,0 +1,417 @@
+{
+ "paper_id": "EDX_IAL_P3_2022_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "ce6a80dfa3e8143d9ddaa818771b107480e5d7bbde41cdf59ad142c063bb494c",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the stationary point of y = (2x+5)e^3x using calculus",
+     "difficulty_basis": "Product rule then solve for x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1",
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show 8 cos t = 3 cosec t gives sin 2t = k",
+     "difficulty_basis": "Rewrite with sin and use the double angle formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the smallest positive solution",
+     "difficulty_basis": "Inverse sine of sin 2t value",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate (2x-5)^7",
+     "difficulty_basis": "Reverse chain rule on a power",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the definite integral equals a ln 2",
+     "difficulty_basis": "Integrate by recognition of f'/f",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show p = 2.4 from the initial area",
+     "difficulty_basis": "Substitute t = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find T for an area of 50 using logs",
+     "difficulty_basis": "Rearrange then take natural logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the maximum possible area from the model",
+     "difficulty_basis": "Limiting value as t grows",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show the root lies in a given interval",
+     "difficulty_basis": "Sign change check",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply the iteration formula to find x2 and Q",
+     "difficulty_basis": "Repeated iteration to 4 decimal places",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_1",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the x coordinate of the maximum using calculus",
+     "difficulty_basis": "Differentiate with ln term, solve quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show f is decreasing using calculus",
+     "difficulty_basis": "Quotient rule and sign of derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the inverse function f^-1",
+     "difficulty_basis": "Rearrange for x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2",
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find ff(x) and deduce its range",
+     "difficulty_basis": "Composition then range via restricted domain",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the vertex of a modulus graph",
+     "difficulty_basis": "Read from translated modulus graph",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a modulus inequality using algebra",
+     "difficulty_basis": "Square or split into cases",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch y = ∣f(x)∣ with turning points",
+     "difficulty_basis": "Reflect negative section",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Convert the log equation to x = p q^-t",
+     "difficulty_basis": "Take powers and find constants",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret p in the model",
+     "difficulty_basis": "Value at t = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate 400 x 1.4^-t at t = 5",
+     "difficulty_basis": "Derivative of exponential with base constant",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a trig equation using sec^2 identity",
+     "difficulty_basis": "Quadratic in tan then solve in interval",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Prove an identity with sin 3θ and cos 3θ",
+     "difficulty_basis": "Needs compound angle formulae and simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx using the inverse derivative",
+     "difficulty_basis": "Product rule on x then reciprocal",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the range of k for two intersections with C",
+     "difficulty_basis": "Use the minimum point of the curve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

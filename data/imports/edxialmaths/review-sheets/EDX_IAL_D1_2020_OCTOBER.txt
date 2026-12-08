@@ -1,0 +1,24 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2020_OCTOBER.json
+1 | a | 2.1 | e | Draw the weighted network from a distance table | Direct transcription of a table |
+1 | b | 2.1 | e | Apply Kruskal's algorithm, listing edges considered | Standard algorithm, routine application |
+1 | c | 2.1 | e | Draw the minimum spanning tree and state its total weight | Follows directly from part (b) |
+2 | a(ii) | 1.2 | e | Describe the first bubble sort pass and when a bubble sort stops | Recall of standard algorithm description |
+2 | b | 1.2 | m | Find the maximum number of bubble sort passes so far, with reason | Needs reasoning about how sorted tail grows |
+2 | c | 1.2 | e | Complete the bubble sort, listing the list after each pass | Routine repeated passes |
+2 | d | 1.2 | e | Pack ten numbers into bins using first-fit decreasing | Standard algorithm, short list |
+3 | a | 3.3 3.2 | m | Use shortcuts on a minimum spanning tree to find an upper bound below 520 | Must choose shortcuts to meet bound |
+3 | b | 3.4 | e | Apply nearest neighbour from A to find an upper bound | Standard algorithm |
+3 | c | 3.3 3.2 | m | Delete E, find an MST of the rest and add two edges for a lower bound | Several steps, method must be explained |
+4 | a | 4.1 | m | Draw an activity-on-arc network from a precedence table with dummies | Dummy placement is error prone |
+4 | b | 4.3 | m | State which other activities must be critical if K is critical | Needs reasoning about network structure |
+4 | c | 4.3 | m | State the critical path when all activities have equal duration | Find longest path by counting activities |
+5 | a | 4.3 | m | Complete forward and backward pass for early and late event times | Forward and backward pass on a large network |
+5 | b | 4.4 | m | Calculate a lower bound for the number of workers needed | Sum of durations over project time |
+5 | c | 4.4 | h | Schedule activities on a grid using the minimum number of workers | Scheduling with float and precedence constraints |
+5 | d | 4.3 4.4 | h | Decide which of D, G or P to shorten to cut project time | Must reason using critical paths and float |
+6 | a | 5.1 5.2 | e | Write the inequalities defining the feasible region from a graph | Read lines and shading from graph |
+6 | b | 5.2 | h | Find the range of a for given min P and max P at C | Unfamiliar setting using objective line gradients |
+7 | a | 2.2 | m | Apply Dijkstra with a variable x and give all minimising routes | Algebraic labels complicate comparison |
+7 | b | 3.1 | h | Use route inspection with odd nodes to find the shortest A to H time | Multi-step reasoning from given total and x |
+8 | a | 5.1 | m | Formulate an LP with three variables, objective and simplified constraints | Several constraints in words to translate |
+8 | b(ii) | 5.1 | h | Use algebra to find the doughnut numbers and total cost | Multi-step algebra with equality and minimum jam |

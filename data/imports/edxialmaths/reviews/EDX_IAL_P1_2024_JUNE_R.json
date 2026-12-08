@@ -1,0 +1,427 @@
+{
+ "paper_id": "EDX_IAL_P1_2024_JUNE_R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "aa94dc117a56b82dcc4226eb3f733cebb7cedd497674cfefbc52db44e3228a5d",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_5_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "difficulty": "medium",
+     "summary": "Integrate expression with fractional powers and simplify",
+     "difficulty_basis": "Rewrite with indices first",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve a linear inequality",
+     "difficulty_basis": "Expand and collect",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_9",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve quadratic inequality using completed square",
+     "difficulty_basis": "Surd boundaries, correct region",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Combine two inequality solutions",
+     "difficulty_basis": "Intersect the two ranges",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "difficulty": "medium",
+     "summary": "Differentiate expression with fractional and negative powers",
+     "difficulty_basis": "Rewrite in indices first",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_2",
+      "EDX_IAL_MATH_P1_1_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "difficulty": "medium",
+     "summary": "Solve second derivative equal to zero, answer 2 to power k",
+     "difficulty_basis": "Indices manipulation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show line meets curve at given quadratic",
+     "difficulty_basis": "Equate and rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k for tangency using the discriminant",
+     "difficulty_basis": "Discriminant of a given quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Fully factorise a cubic",
+     "difficulty_basis": "Take out x, factorise quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_10",
+      "EDX_IAL_MATH_P1_1_1",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve exponential equation by link to cubic",
+     "difficulty_basis": "Substitute 3 to power y, unfamiliar",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show angle AFB is 0.433 radians",
+     "difficulty_basis": "Angles at a point",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2",
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find perimeter with arc and cosine rule",
+     "difficulty_basis": "Arc plus triangle sides",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2",
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find cross-sectional area of entrance",
+     "difficulty_basis": "Sector plus two triangle areas",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find distance AB as simplified surd",
+     "difficulty_basis": "Find points and distance",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_2",
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find perpendicular line equation in integer form",
+     "difficulty_basis": "Perpendicular gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1",
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find area of rectangle ABCD",
+     "difficulty_basis": "Find C, then side lengths",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate product after expanding, using a point",
+     "difficulty_basis": "Expand, integrate, find c",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write f(x) in form (x-3)^2(px+q)",
+     "difficulty_basis": "Compare cubic coefficients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_1_12"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Sketch y=f(2x) with intercepts",
+     "difficulty_basis": "Horizontal stretch of a cubic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)(iii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3",
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State number of solutions of tan(x) equals a line",
+     "difficulty_basis": "Count from sketch and periodicity",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State value of first asymptote a",
+     "difficulty_basis": "Period of tan graph",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3",
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find midpoint of PQ on line",
+     "difficulty_basis": "Evaluate line at both asymptotes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show tangent at P is y=-3x-2",
+     "difficulty_basis": "Differentiate fractional powers",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_4_2",
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find exact x of Q with parallel tangent",
+     "difficulty_basis": "Solve equation with fractional powers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

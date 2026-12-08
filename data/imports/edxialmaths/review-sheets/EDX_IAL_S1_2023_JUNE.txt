@@ -1,0 +1,31 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_S1_2023_JUNE.json
+1 | a | 2.1 | m | Estimate people between 22 and 45 km from histogram using frequency density | Find scale from given group and use partial bars
+1 | b | 2.2 2.1 | m | Estimate median distance from histogram by interpolation | Locate median class and interpolate
+1 | c | 2.2 2.1 | m | Estimate mean from grouped histogram data | Midpoints with frequencies from bar areas
+2 | a | 4.3 | e | Calculate Stt and Sww from given sums | Routine formula
+2 | b | 4.3 | e | Calculate product moment correlation coefficient | Direct formula using summary values
+2 | c | 4.1 | m | Show regression line of w on t is w=-16.7+4.77t | Calculate gradient and intercept from summaries
+2 | d | 4.2 | e | Interpret the gradient of the regression line | Standard interpretation in context
+2 | e | 4.2 | e | Explain why extrapolation to tail length 2 cm is unsuitable | Outside data range
+2 | f | 4.3 | e | Correlation after linear coding | Unchanged by coding
+2 | g | 4.1 | m | Write regression line of y on x from coded variables | Substitute coding into given line
+3 | a | 2.2 | e | Mean length from coded sums | Decode mean
+3 | b | 2.3 | e | Variance from coded sums | Standard formula with coded data
+3 | c | 2.1 | m | Maximum number of salmon in an interval using box plot quartiles | Reading quartiles and reasoning about counts
+3 | d | 2.4 2.1 | m | Show no outliers by 1.5 x IQR rule from box plot | Calculate fences and compare with extremes
+4 | a | 3.4 3.2 | e | Complete tree diagram with given probabilities | Fill branches from percentages
+4 | b | 3.4 | e | Probability counter is A and not red | Product along one branch
+4 | c | 3.4 | e | Probability that the counter is red | Sum of three branch products
+4 | d | 3.2 | m | Probability labelled C given red | Conditional probability using part (c)
+5 | a | 5.2 | e | Show k=1/30 from sum of probabilities | Sum probability function to 1
+5 | b | 5.2 | e | Exact P(1<Y<=4) | Sum selected probabilities
+5 | c | 5.3 | e | Exact E(Y) | Standard expected value sum
+5 | d | 5.2 5.1 | m | Find P(Y>=X) with X=15-2Y | Solve inequality in Y then sum
+5 | e | 5.3 | m | Find Var(X) with X=15-2Y | Need E(Y^2) then linear transformation
+6 | a | 3.4 3.2 | e | P(A or C) for mutually exclusive events | Addition law
+6 | b | 3.4 3.2 | m | Show P(B)=0.18 using conditional probability and union | Multiplication and addition laws
+6 | c | 3.3 3.2 | h | Draw Venn diagram with independent B and C and exclusive A and C | Several constraints to find all region probabilities
+7 | a(i) | 6.1 | e | Show P(J>510)=0.3446 by standardising | Standardise and use tables
+7 | a(ii) | 6.1 | m | Find d with P(J>d)=0.9192 | Inverse normal with negative z
+7 | b | 6.1 3.3 | e | Probability all 5 bags give less than 510 ml | Power of single probability
+7 | c | 6.1 | h | Find r and k from two normal probability conditions | Simultaneous equations from two z values

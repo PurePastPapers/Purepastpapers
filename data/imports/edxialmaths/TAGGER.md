@@ -25,3 +25,11 @@ Write /home/user/intl-research/ial/review-src/<PAPER>.txt with ONE LINE PER SCOR
 - First line: "# Tagged by a Sonnet subagent from payloads/<PAPER>.json". No other text.
 
 Accuracy matters: the codes drive filtering, so a wrong statement hides a question from students.
+
+Lead-check notes from the P1 pilot:
+- Read "Find ∫ ... dx" as integration (P1 5.x), not differentiation.
+- A part extracted as "b(ii)" where the paper prints "(ii)" keeps the payload label; the lead adds the printed label.
+- Nested labels: IAL questions often print (i)(a), (i)(b), (ii)(a); the payload may list these as a, b, a, b.
+  Keep the payload labels in payload order (the build shows the printed labels).
+- When no statement of the paper's unit fits a modelling sub-step, use the closest one and list the
+  earlier-unit statement it really uses as a prerequisite ("P1:1.5").

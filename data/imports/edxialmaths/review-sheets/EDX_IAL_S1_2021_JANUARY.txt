@@ -1,0 +1,33 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_S1_2021_JANUARY.json
+1 | a | 3.2 | e | Find P(B') from a Venn diagram | Read probabilities
+1 | b | 3.4 | e | Find P(A or C) from a Venn diagram | Add regions
+1 | c | 3.2 3.4 | m | Find conditional probability P(A given B') | Use Venn regions and ratio
+2 | a | 2.2 | e | Find the median age from a stem and leaf diagram | Locate middle value
+2 | b | 2.3 | e | Find the interquartile range | Quartiles from ordered data
+2 | c | 2.4 2.3 | m | Test for outliers using the 1.5 IQR rule | Compute fences and compare data
+2 | d | 2.1 | m | Draw a box plot including outliers | Needs quartiles and outlier marking
+3 | a | 6.1 | e | Find P(weight < 10) for a normal distribution | Standardise and use tables
+3 | b | 6.1 | m | Find the weight at the 85th percentile | Inverse normal
+3 | c | 6.1 3.2 | h | Find P(weight > 18 given not moved) | Conditional probability with normal
+3 | d | 6.1 3.4 3.3 | h | Find probability exactly 2 of 4 packages are moved | Binomial-type counting of independent events
+4 | a | 5.4 | e | Name the distribution of X | Discrete uniform
+4 | b(i) | 5.3 5.4 | e | Write down E(X) | Symmetry of the values
+4 | b(ii) | 5.3 5.4 | m | Find Var(X) | Variance formula
+4 | c(i) | 5.3 | e | Find E(Y) | Sum of y times probability
+4 | c(ii) | 5.3 | m | Find Var(Y) | E(Y^2) minus E(Y)^2
+4 | d | 5.3 | h | Find a and b so W=aX+b matches the mean and variance of Y | Coding formulae with simultaneous equations
+4 | e | 5.2 3.4 | m | Find P(W=Y) for two independent spinners | Sum over matching values
+5 | a | 4.1 | e | Describe the correlation on the scatter diagram | Positive strong
+5 | b(i) | 4.1 | e | Show Sxy = 2006 | Substitute into the formula
+5 | b(ii) | 4.1 | e | Find Syy | Substitute into the formula
+5 | c | 4.3 | e | Find the product moment correlation coefficient | Substitute Sxy, Sxx, Syy
+5 | d | 4.3 | e | Say whether data are consistent with linear belief | Interpret r
+5 | e | 4.1 | m | Find the regression line y on x | Gradient then intercept
+5 | f | 4.2 | e | Interpret the gradient b | Salary change per score point
+5 | g | 4.1 | m | Plot the regression line on the scatter diagram | Choose two points
+5 | h | 4.1 | e | Circle the point identifying an underperformer | Read from diagram
+5 | h(i) | 4.2 | e | Estimate a salary for a score of 30 | Substitute into the line
+6 | a | 3.1 | h | Show probability of winning is 1/5 using positions of the centre | Geometric argument in an unfamiliar setting
+6 | b | 2.3 | e | Find the standard deviation of prizes per student | Variance formula from sums
+6 | c | 2.2 2.3 | h | Combine two groups to find overall mean and standard deviation | Recover sums of squares from each group
+6 | d | 3.1 1.1 | h | Use the corner probability to estimate pi | Unfamiliar link between probability and geometry
