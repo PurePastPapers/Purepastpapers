@@ -125,3 +125,88 @@ export function ragCounts(byPupil, thresholds = RAG) {
   }
   return counts;
 }
+
+const round1 = (value) => value == null ? null : Math.round(value * 10) / 10;
+const dateOnly = (iso) => iso ? String(iso).slice(0, 10) : null;
+
+/**
+ * Spreadsheet of every included pupil (8 Dec 2026), for SLT. Two layouts:
+ *  - 'wide': one row per pupil, a % column for each subject studied at the school, then
+ *    overall %, questions answered, answers this week and last answer date.
+ *  - 'long': one row per pupil and subject, with questions, marks, homework answers and dates.
+ * @param summary public.slt_school_summary
+ * @param subjectName (subject_id) => label
+ * @returns {{ name: string, headers: string[], rows: any[][] }}
+ */
+export function schoolPupilsTable(summary, subjectName, { layout = 'wide' } = {}) {
+  const pupils = sortPupils(pupilStats(summary?.rows, summary?.pupils), 'name');
+  const classNames = new Map((summary?.classes || []).map((c) => [c.class_id, c.name]));
+  const classesOf = (pupil) => (pupil.classes || []).map((id) => classNames.get(id)).filter(Boolean).join(', ');
+  const school = summary?.school || 'School';
+  if (layout === 'long') {
+    const byKey = new Map((summary?.rows || []).map((row) => [`${row.student_id}|${row.subject_id}`, row]));
+    const rows = [];
+    for (const pupil of pupils) {
+      for (const s of [...pupil.subjects].sort((a, b) => subjectName(a.subject_id).localeCompare(subjectName(b.subject_id)))) {
+        const row = byKey.get(`${pupil.student_id}|${s.subject_id}`) || {};
+        rows.push([pupil.display_name, classesOf(pupil), subjectName(s.subject_id), round1(s.average), row.questions ?? null,
+          row.marks ?? null, row.max ?? null, row.answers ?? null, row.homework ?? null, row.week ?? null, dateOnly(row.last_at)]);
+      }
+      if (!pupil.subjects.length) rows.push([pupil.display_name, classesOf(pupil), null, null, null, null, null, null, null, null, null]);
+    }
+    return { name: `${school} pupils by subject`, rows,
+      headers: ['Pupil', 'Classes', 'Subject', 'Score %', 'Questions answered', 'Marks', 'Out of', 'Answers', 'Homework answers', 'Answers this week', 'Last answer'] };
+  }
+  const subjects = [...new Set(pupils.flatMap((p) => p.subjects.map((s) => s.subject_id)))]
+    .sort((a, b) => subjectName(a).localeCompare(subjectName(b)));
+  const rows = pupils.map((pupil) => {
+    const scores = new Map(pupil.subjects.map((s) => [s.subject_id, round1(s.average)]));
+    return [pupil.display_name, classesOf(pupil), round1(pupil.overall), ...subjects.map((id) => scores.get(id) ?? null),
+      pupil.subjects.reduce((n, s) => n + (s.questions || 0), 0), pupil.week, dateOnly(pupil.last_at)];
+  });
+  return { name: `${school} pupils`, rows,
+    headers: ['Pupil', 'Classes', 'Overall %', ...subjects.map((id) => `${subjectName(id)} %`), 'Questions answered', 'Answers this week', 'Last answer'] };
+}
+
+/**
+ * One pupil's marks (public.slt_pupil records: [subject_id, question_id, marks, max, answered_at,
+ * 'h' | 'p', marked_by]) per subject: latest attempt at each question, like the school figures.
+ * @returns Map(subject_id -> { subject_id, questions, marks, max, average, rag, answers, homework, week, last_at, latest: Map(question_id -> record) })
+ */
+export function pupilSubjects(records, now = Date.now()) {
+  const bySubject = new Map();
+  const weekAgo = now - 7 * 86_400_000;
+  for (const row of records || []) {
+    if (!Array.isArray(row) || row.length < 5) continue;
+    const [subjectId, questionId, marks, max, at, source, markedBy] = row;
+    const entry = bySubject.get(subjectId) || { subject_id: subjectId, answers: 0, homework: 0, week: 0, last_at: null, latest: new Map() };
+    entry.answers += 1;
+    if (source === 'h') entry.homework += 1;
+    if (at && Date.parse(at) > weekAgo) entry.week += 1;
+    if (at && (!entry.last_at || at > entry.last_at)) entry.last_at = at;
+    const seen = entry.latest.get(questionId);
+    if (!seen || String(at || '') > String(seen.timestamp || '')) {
+      entry.latest.set(questionId, { question_id: questionId, marks_awarded: marks, max_marks: max, timestamp: at,
+        source: source === 'h' ? 'homework' : 'practice', marked_by: markedBy || 'self' });
+    }
+    bySubject.set(subjectId, entry);
+  }
+  for (const entry of bySubject.values()) {
+    const latest = [...entry.latest.values()];
+    entry.questions = latest.length;
+    entry.marks = latest.reduce((n, r) => n + (r.marks_awarded || 0), 0);
+    entry.max = latest.reduce((n, r) => n + (r.max_marks || 0), 0);
+    entry.average = entry.max > 0 ? (entry.marks / entry.max) * 100 : null;
+    entry.rag = ragFor(entry.average);
+  }
+  return bySubject;
+}
+
+/** Spreadsheet of one pupil: a row per answer, newest first. */
+export function pupilRecordsTable(pupil, subjectName) {
+  const rows = (pupil?.records || []).filter((r) => Array.isArray(r)).map(([subjectId, questionId, marks, max, at, source, markedBy]) =>
+    [subjectName(subjectId), questionId, marks, max, max > 0 ? round1((marks / max) * 100) : null, dateOnly(at),
+      source === 'h' ? 'Homework' : 'Practice', markedBy === 'teacher' ? 'Teacher' : markedBy === 'ai' ? 'AI' : 'Self']);
+  return { name: `${pupil?.display_name || 'Pupil'} marks`, rows,
+    headers: ['Subject', 'Question', 'Marks', 'Out of', '%', 'Date', 'From', 'Marked by'] };
+}

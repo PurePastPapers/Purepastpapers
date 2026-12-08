@@ -28,6 +28,9 @@ import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=marking-ink-2';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
+import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
+import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=paper-answers-1';
+import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
 
@@ -177,6 +180,11 @@ export async function mount(element, context) {
   const sessionLevel = sessionPaper ? levelOf(sessionPaper, subject) || subject.level : subject.level;
   const sessionCode = sessionPaper && isMultiLevel(subject, bundle.papers) ? eligibleQualificationCodes(sessionPaper, subject).join('/') : '';
   const aiMarking = new Map();
+  // Whole-paper script (past papers only): pages of the pupil's written answers, each tagged
+  // with the questions on it. Loaded in the background; see js/ui/paper-script.js.
+  let script = null;
+  let scriptBusy = '';
+  const scriptPages = (question) => (fullPaper ? scriptPagesFor(script, question.question_id) : []);
   let aiCatalogue;
   let aiBatch;
   let aiApplyingMark = null;
@@ -237,10 +245,18 @@ export async function mount(element, context) {
 
   const answerPresent = (question) => Boolean(String(session.answers[question.question_id] || '').trim());
   const inkPresent = (question) => Boolean(session.ink_answers?.[question.question_id]);
+  const paperPresent = (question) => scriptPages(question).length > 0;
+  /** The answers a question has: typed, handwriting and/or pages of the script. */
+  const answerSources = (question) => [answerPresent(question) && 'typed', inkPresent(question) && 'ink', paperPresent(question) && 'paper'].filter(Boolean);
   const answerSource = (question) => {
-    const typed = answerPresent(question), handwritten = inkPresent(question);
-    return typed && handwritten ? (aiMarking.get(question.question_id)?.source || '') : handwritten ? 'ink' : typed ? 'typed' : '';
+    const sources = answerSources(question);
+    if (sources.length > 1) {
+      const chosen = aiMarking.get(question.question_id)?.source;
+      return sources.includes(chosen) ? chosen : '';
+    }
+    return sources[0] || '';
   };
+  const SOURCE_LABELS = { typed: 'Typed answer', ink: 'Handwriting', paper: 'Your script pages' };
   const hashRevision = async (value) => {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
     return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
@@ -248,8 +264,8 @@ export async function mount(element, context) {
   const aiState = (question) => {
     let state = aiMarking.get(question.question_id);
     if (!state) {
-      const typed = answerPresent(question), handwritten = inkPresent(question);
-      state = { source: typed && handwritten ? '' : handwritten ? 'ink' : typed ? 'typed' : '', phase: 'ready', token: 0 };
+      const sources = answerSources(question);
+      state = { source: sources.length === 1 ? sources[0] : '', phase: 'ready', token: 0 };
       aiMarking.set(question.question_id, state);
     }
     state.capability = !aiCatalogue?.result ? 'checking'
@@ -267,14 +283,16 @@ export async function mount(element, context) {
       </section>`;
     }
     const available = state.capability === 'available';
-    const hasAnswer = answerPresent(question) || inkPresent(question);
+    const sources = answerSources(question);
+    const hasAnswer = sources.length > 0;
+    const paperChosen = answerSource(question) === 'paper';
     const busy = state.pending || ['requesting', 'scoring'].includes(state.phase);
     const buttonLabel = busy ? 'Marking…'
       : state.phase === 'error' ? 'Retry AI marking' : state.capability === 'checking' ? 'Checking availability…' : 'Mark with AI';
     const status = state.phase === 'error' || state.saveRetry ? state.message || 'AI marking is unavailable right now.'
       : state.capability === 'unavailable' ? 'AI marking is not available for this question or account.'
         : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
-          : state.phase === 'confirm-image' ? 'Check this is the handwriting you want to send for marking.'
+          : state.phase === 'confirm-image' ? (paperChosen ? 'Check these are the pages you want to send for marking.' : 'Check this is the handwriting you want to send for marking.')
             : ['accepted', 'result'].includes(state.phase) ? ''
               : state.capability === 'checking' ? 'Checking availability…'
                 : '';
@@ -283,17 +301,16 @@ export async function mount(element, context) {
       ${aiMarkingHeading()}
       ${state.capability === 'available' && (showButton || state.phase === 'confirm-image') ? aiMarkingIntro(aiCatalogue.result.privacyUrl) : ''}
       ${showButton ? html`<div class="row row--tight ai-marking__action">
-        <button type="button" class="btn btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || answerPresent(question) && inkPresent(question) && !state.source || busy || ['confirm-image', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button>
+        <button type="button" class="btn btn--primary" data-ai-mark="${id}" ${!available || !hasAnswer || sources.length > 1 && !sources.includes(state.source) || busy || ['confirm-image', 'result', 'accepted'].includes(state.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${buttonLabel}</button>
       </div>` : ''}
-      ${answerPresent(question) && inkPresent(question) ? html`<fieldset class="ai-marking__sources">
+      ${sources.length > 1 ? html`<fieldset class="ai-marking__sources">
         <legend class="small muted">Choose the answer to mark</legend>
-        <label><input type="radio" name="ai-source-${id}" value="typed" data-ai-source="${id}" ${state.source === 'typed' ? 'checked' : ''}> Typed answer</label>
-        <label><input type="radio" name="ai-source-${id}" value="ink" data-ai-source="${id}" ${state.source === 'ink' ? 'checked' : ''}> Handwriting</label>
+        ${sources.map((source) => html`<label><input type="radio" name="ai-source-${id}" value="${source}" data-ai-source="${id}" ${state.source === source ? 'checked' : ''}> ${SOURCE_LABELS[source]}</label>`)}
       </fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
       ${state.phase === 'confirm-image' ? html`<div class="ai-marking__image-review">
-        <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking">
-        <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">Mark handwriting</button>
+        <img class="ai-marking__preview" src="${state.snapshot.image.dataUrl}" alt="Preview of the ${paperChosen ? 'pages' : 'handwriting'} selected for marking">
+        <button type="button" class="btn btn--sm btn--primary" data-ai-score="${id}">${paperChosen ? 'Mark these pages' : 'Mark handwriting'}</button>
       </div>` : ''}
       ${['result', 'accepted'].includes(state.phase) && state.suggestion ? aiSuggestionBlock({ suggestion: state.suggestion, phase: state.phase, key: id, attrs: { accept: 'data-ai-accept', dismiss: 'data-ai-dismiss' }, pending: state.pending, saveRetry: state.saveRetry }) : ''}
     </section>`;
@@ -406,6 +423,7 @@ export async function mount(element, context) {
       const answer = session.answers[question.question_id] || '';
       return answer === capture.answerText && await hashRevision(answer) === capture.revision;
     }
+    if (capture.source === 'paper') return Boolean(capture.snapshot) && script?.revision === capture.snapshot.revision && paperPresent(question);
     return Boolean(capture.snapshot) && await ink.isCurrent(capture.snapshot);
   }
 
@@ -416,7 +434,7 @@ export async function mount(element, context) {
     if (!question || !state || state.capability !== 'available' || state.pending || ['confirm-image', 'result', 'accepted'].includes(state.phase)) return;
     const source = answerSource(question);
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
-    if (answerPresent(question) && inkPresent(question) && !state.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
+    if (answerSources(question).length > 1 && !state.source) return toast('Choose which answer to mark.', { type: 'info' });
     if (batch && (source !== 'typed' || session.marks[questionId] != null)) return;
     state.pending = true;
     if (!sameAiState(questionId, state)) return;
@@ -447,6 +465,20 @@ export async function mount(element, context) {
         state.capture = capture;
         outcome = applyMarkingResult(question, state, result) ? 'marked'
           : result.status === 'marked' ? 'abstained' : result.status;
+      } else if (source === 'paper') {
+        const record = script;
+        const pages = scriptPages(question);
+        if (!pages.length) throw new Error('Say which page this answer is on first.');
+        const image = await paperMarkingImage({ pages });
+        if (!sameAiState(questionId, state)) return;
+        if (state.token !== token || api.cloudAccountId() !== accountId || session.session_id !== sessionId || script?.revision !== record.revision) {
+          return invalidateAi(questionId, 'Your script changed. Request a new suggestion.');
+        }
+        state.snapshot = { attemptId: aiAttempt(question), revision: record.revision, image };
+        state.phase = 'confirm-image';
+        state.pending = false;
+        refreshAiPanel(questionId);
+        return;
       } else {
         const snapshot = await ink.snapshot(questionId);
         if (!sameAiState(questionId, state)) return;
@@ -475,7 +507,7 @@ export async function mount(element, context) {
     const state = question && aiState(question);
     if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
     const snapshot = state.snapshot;
-    const capture = { token: state.token, source: 'ink', accountId: state.accountId, sessionId: session.session_id, attemptId: snapshot.attemptId, snapshot };
+    const capture = { token: state.token, source: state.source === 'paper' ? 'paper' : 'ink', accountId: state.accountId, sessionId: session.session_id, attemptId: snapshot.attemptId, snapshot };
     const isActive = () => sameAiState(questionId, state) && state.token === capture.token;
     state.pending = true;
     state.phase = 'scoring';
@@ -486,7 +518,7 @@ export async function mount(element, context) {
       if (!ready) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new preview.');
       const result = await requestAiMarking({
         action: 'score', questionId: aiPart(question), attemptId: capture.attemptId,
-        revision: `${session.started_at}:${snapshot.revision}`, image: snapshot.image,
+        revision: `${session.started_at}:${capture.source === 'paper' ? `paper-${snapshot.revision}` : snapshot.revision}`, image: snapshot.image,
       });
       const current = await aiStateIsCurrent(question, state, capture);
       if (!isActive()) return;
@@ -597,7 +629,7 @@ export async function mount(element, context) {
       && answerSource(question) === 'typed' && session.answers[id].length <= aiMarkingAnswerLimit(question)
       && !aiMarkingCoverage(aiCatalogue.result, question)?.requiresAnswerImage;
   });
-  const aiBatchHandwritten = () => aiBatchUnmarked().filter(question => inkPresent(question) && answerSource(question) !== 'typed');
+  const aiBatchHandwritten = () => aiBatchUnmarked().filter(question => (inkPresent(question) || paperPresent(question)) && answerSource(question) !== 'typed');
   const aiBatchResults = () => questions.filter(question => {
     const state = aiMarking.get(question.question_id);
     return state?.suggestion && ['result', 'accepted'].includes(state.phase);
@@ -717,11 +749,18 @@ export async function mount(element, context) {
   const savedInk = question => inkPreview(session.ink_answers?.[question.question_id], question.question_id);
   const answerBlock = (question) => {
     const answer = session.answers[question.question_id];
+    const pages = scriptPages(question);
     return html`${answer
       ? html`<div><p class="label">Your answer</p><div class="answer-text">${answer}</div></div>`
-      : !session.ink_answers?.[question.question_id] ? html`<p class="small muted">No typed answer for this question. Mark the work you did on paper.</p>` : ''}
-      ${savedInk(question)}`;
+      : !session.ink_answers?.[question.question_id] && !pages.length ? html`<p class="small muted">No typed answer for this question. Mark the work you did on paper.</p>` : ''}
+      ${savedInk(question)}
+      ${scriptPagesBlock(pages, question.question_id)}`;
   };
+  /** The answer and its mark scheme; side by side when the answer has script pages. */
+  const answerAndScheme = (question, scheme) => html`<div class="answer-scheme${scriptPages(question).length ? ' answer-scheme--split' : ''}">
+    <div class="answer-scheme__answer">${answerBlock(question)}</div>
+    <div class="answer-scheme__scheme">${scheme}</div>
+  </div>`;
 
   // ───────────────────────────────── stage: answering ─────────────────────────────────
 
@@ -975,7 +1014,7 @@ export async function mount(element, context) {
                 <h1 class="h2" tabindex="-1">${session.title}</h1>
                 <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
               </header>` : ''}
-              ${fullPaper ? paperInstructions() : html`
+              ${fullPaper ? html`${paperInstructions()}${scriptCard(script, { busy: scriptBusy, sitting: true })}` : html`
                 ${furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
                 ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
               `}
@@ -1135,6 +1174,7 @@ export async function mount(element, context) {
           </div>
           ${pdf ? html`<iframe class="pdfframe" src="${pdf}" title="Question paper"></iframe>` : ''}
         </article>
+        ${fullPaper ? scriptCard(script, { busy: scriptBusy, sitting: true, tagged: false }) : ''}
       </div>`,
     );
   }
@@ -1160,6 +1200,7 @@ export async function mount(element, context) {
             ? ''
             : html`<p class="muted">Compare each answer with its mark scheme and enter the marks you earned. Be strict: only give a mark where the mark scheme allows it.</p>`}
         </header>
+        ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
         ${aiBatchEligible ? html`<section class="ai-marking ai-marking--batch" data-ai-batch aria-label="AI marking for this attempt" ${aiBatchSupported().length ? '' : 'hidden'}>${aiBatchContents()}</section>` : ''}
         ${wholePaper
           ? html`<section class="card ruled stack mark-step">
@@ -1204,8 +1245,7 @@ export async function mount(element, context) {
                     const label = linkedPartLabel(part, entry);
                     return html`<section class="stack stack--sm qgroup__part" aria-label="Part ${label}">
                       <h3 class="field__label">Part ${label} · ${plural(part.marks, 'mark')}</h3>
-                      ${answerBlock(part)}
-                      <div><p class="label">Mark scheme</p>${markSchemeBody(part, { wholeQuestion: false })}</div>
+                      ${answerAndScheme(part, html`<p class="label">Mark scheme</p>${markSchemeBody(part, { wholeQuestion: false })}`)}
                       ${marksInput(part, `Marks for ${label}, out of ${part.marks}`)}
                       ${aiControls(part)}
                     </section>`;
@@ -1223,8 +1263,7 @@ export async function mount(element, context) {
                     <summary>Show the question</summary>
                     ${questionBody(question)}
                   </details>
-                  ${answerBlock(question)}
-                  <div><p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}</div>
+                  ${answerAndScheme(question, html`<p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}`)}
                   ${markingReport(question)}
                   ${marksInput(question)}
                   ${aiControls(question)}
@@ -1366,6 +1405,7 @@ export async function mount(element, context) {
                 : ''}
             </div>`
           : ''}
+        ${fullPaper ? scriptCard(script, { busy: scriptBusy, tagged: !wholePaper }) : ''}
         ${questions.length
           ? html`<section class="card ruled review-card">
               <i class="tape tape--c" aria-hidden="true"></i>
@@ -1386,8 +1426,8 @@ export async function mount(element, context) {
                       ${linkedIntro(item.entry)}
                       ${item.questions.map((part, index) => html`<section class="stack stack--sm qgroup__part">
                         <h3 class="field__label">Part ${linkedPartLabel(part, item.entry)} · ${marks[index] ?? 'Unmarked'}/${part.marks}</h3>
-                        ${linkedPartBody(part, item.entry)} ${answerBlock(part)}
-                        <div><p class="label">Mark scheme</p>${markSchemeBody(part, {wholeQuestion: false})}</div>
+                        ${linkedPartBody(part, item.entry)}
+                        ${answerAndScheme(part, html`<p class="label">Mark scheme</p>${markSchemeBody(part, {wholeQuestion: false})}`)}
                       </section>`)}
                       ${reportFold({key, units: item.questions, paper: bundle.papersById.get(item.entry.paper_id), group: true})}
                     </div>
@@ -1405,8 +1445,8 @@ export async function mount(element, context) {
                     ${marks == null ? html`<span class="small muted">Not marked</span>` : html`<span class="rag-dot" data-rag="${ragFor(share)}"></span><span class="review-card__marks">${marks}/${question.marks}</span>`}
                   </summary>
                   <div class="stack" style="padding-top:12px">
-                    ${questionBody(question)} ${answerBlock(question)}
-                    <div><p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}</div>
+                    ${questionBody(question)}
+                    ${answerAndScheme(question, html`<p class="label" style="margin-bottom:6px">Mark scheme</p>${markSchemeBody(question)}`)}
                     ${items[itemIndexOf.get(question.question_id)].questions.length === 1 ? markingReport(question) : ''}
                   </div>
                 </details>
@@ -1424,6 +1464,7 @@ export async function mount(element, context) {
     else if (session.status === 'marking') drawMarking();
     else drawRun();
     bindInkPreviews(element);
+    if (script) hydrateRecordImages(element, script);
     if (session.status === 'in_progress') ink.afterRender();
     startCapabilityChecks();
     if (focus) $('h1', element)?.focus({ preventScroll: true });
@@ -1510,14 +1551,32 @@ export async function mount(element, context) {
     const numbers = (list) => list.map((question) => numberOf(question).replace('Question ', 'Q').replace(' ', '')).join(', ');
     const unanswered = questions.filter((question) => !answered(question.question_id));
     const flagged = questions.filter((question) => session.flagged[question.question_id]);
+    const askScript = fullPaper && !script?.pages?.length && !scriptBusy;
+    const scriptBox = () => html`<div class="script-finish" data-finish-script>${script?.pages?.length
+      ? html`<p class="small"><b>Script attached · ${plural(script.pages.length, 'page')}</b>${wholePaper ? '' : '. You\u2019ll say which questions are on each page next.'}</p>`
+      : scriptBusy ? html`<p class="small" role="status">${scriptBusy}</p>`
+        : html`<p class="small"><b>Did you write any answers on paper?</b> Attach your script now${wholePaper ? '' : ' so each answer shows beside its mark scheme'}.</p>
+          <button type="button" class="btn btn--sm" data-finish-attach>${icon('paperclip', { size: 15 })} Attach your script</button>`}</div>`;
+    const refreshBox = () => document.querySelectorAll('[data-finish-script]').forEach((box) => {
+      const holder = document.createElement('div');
+      setHtml(holder, scriptBox());
+      box.replaceWith(holder.firstElementChild);
+    });
+    const onFinishAttach = async (event) => {
+      if (!event.target.closest?.('[data-finish-attach]') || scriptBusy) return;
+      const watch = setInterval(refreshBox, 300);
+      const picker = createFilePicker(event.target.closest('dialog') || element);
+      try { await addScriptPages(picker); } finally { clearInterval(watch); picker.destroy(); refreshBox(); }
+    };
+    if (askScript) document.addEventListener('click', onFinishAttach);
     const proceed = await confirmDialog({
       title: wholePaper ? 'Finish the paper?' : 'Finish and mark?',
       message: wholePaper
         ? `${clockLine} and you can enter your marks.`
         : `${clockLine} and you’ll mark each answer against its mark scheme. You can’t go back to answering.`,
       extra: wholePaper
-        ? ''
-        : html`<p class="row row--tight" style="margin-top:14px">
+        ? (askScript ? scriptBox() : '')
+        : html`${askScript ? scriptBox() : ''}<p class="row row--tight" style="margin-top:14px">
             <span class="tag">${questions.length - unanswered.length} answered</span>
             ${unanswered.length ? html`<span class="tag">${unanswered.length} not answered${unanswered.length <= 6 ? `: ${numbers(unanswered)}` : ''}</span>` : ''}
             ${flagged.length ? html`<span class="tag">${flagged.length} flagged: ${numbers(flagged)}</span>` : ''}
@@ -1525,6 +1584,7 @@ export async function mount(element, context) {
       cancelLabel: 'Keep going',
       confirmLabel: 'Finish',
     });
+    document.removeEventListener('click', onFinishAttach);
     if (!proceed) return;
     if (!(await inkStored())) return;
     pauseTimer(session);
@@ -1532,6 +1592,11 @@ export async function mount(element, context) {
     await api.saveSession(session, { silent: true });
     draw();
     window.scrollTo(0, 0);
+    // A script attached while sitting: say which questions are on each page straight away.
+    if (!wholePaper && script?.pages?.length && !script.pages.some((page) => page.q?.length)) {
+      const tagged = await openScriptTagger({ pages: script.pages.map((page) => ({ ...page })), questions: tagList(), subtitle: scriptSubtitle() });
+      if (tagged) await saveScript(tagged);
+    }
   }
 
   function setMarks(input, raw) {
@@ -1776,9 +1841,86 @@ export async function mount(element, context) {
   };
   window.addEventListener('pagehide', pauseOnLeave);
 
+  // ── whole-paper script ──
+  const filePicker = fullPaper ? createFilePicker(element) : null;
+  const tagList = () => questions.map((question) => ({ id: question.question_id, label: questionRef(question) }));
+  // While the paper is being sat only the script card changes, so answers, ink and the clock are untouched.
+  const redrawScript = () => {
+    if (session.status !== 'in_progress') return draw({ focus: false });
+    for (const card of element.querySelectorAll('[data-script-card]')) {
+      const holder = document.createElement('div');
+      setHtml(holder, scriptCard(script, { busy: scriptBusy, sitting: true, tagged: !wholePaper }));
+      card.replaceWith(holder.firstElementChild);
+    }
+    if (script) hydrateRecordImages(element, script);
+  };
+  const scriptSubtitle = () => session.title || '';
+
+  async function saveScript(pages) {
+    const previous = script;
+    scriptBusy = pages.some((page) => page.blob) ? `Uploading ${plural(pages.filter((page) => page.blob).length, 'page')}…` : 'Saving…';
+    redrawScript();
+    try {
+      script = await savePaperAnswer(scriptKey(session.session_id), pages, previous);
+      for (const [id, state] of aiMarking) if (state.source === 'paper' && state.phase !== 'accepted') invalidateAi(id);
+      toast(script ? 'Script saved.' : 'Script removed.', { type: 'success' });
+    } catch (error) {
+      toast(error?.message || 'Could not save your script.', { type: 'error' });
+    } finally {
+      scriptBusy = '';
+      redrawScript();
+    }
+  }
+
+  async function addScriptPages(picker = filePicker) {
+    const have = script?.pages || [];
+    const room = MAX_SCRIPT_PAGES - have.length;
+    if (room <= 0) return toast(`You can attach up to ${MAX_SCRIPT_PAGES} pages for one paper.`, { type: 'info' });
+    const files = await picker.pick();
+    if (!files.length) return;
+    scriptBusy = 'Preparing your pages…';
+    redrawScript();
+    let added;
+    try {
+      added = await filesToPages(files, room, MAX_SCRIPT_PAGES);
+    } catch (error) {
+      scriptBusy = '';
+      redrawScript();
+      return toast(error?.message || 'Could not read those files.', { type: 'error' });
+    }
+    scriptBusy = '';
+    redrawScript();
+    const pages = [...have.map((page) => ({ ...page })), ...added];
+    // Pages added while sitting are tagged when the pupil finishes.
+    const tagged = wholePaper || session.status === 'in_progress' ? pages : await openScriptTagger({ pages, questions: tagList(), subtitle: scriptSubtitle() });
+    if (tagged) await saveScript(tagged);
+  }
+
+  on(element, 'click', '[data-script-attach], [data-script-add]', () => { if (!scriptBusy) addScriptPages(); });
+  on(element, 'click', '[data-script-tag]', async () => {
+    if (scriptBusy || !script) return;
+    const tagged = await openScriptTagger({ pages: script.pages.map((page) => ({ ...page })), questions: tagList(), title: 'Which questions are on each page?', subtitle: scriptSubtitle() });
+    if (tagged) await saveScript(tagged);
+  });
+  on(element, 'click', '[data-script-view]', () => viewScript(script));
+  on(element, 'click', '[data-script-page]', (event, button) => viewScript(script, Number(button.dataset.scriptPage)));
+  on(element, 'click', '[data-script-remove]', async () => {
+    if (scriptBusy || !script) return;
+    if (!(await confirmDialog({ title: 'Remove your script?', message: 'Its pages are deleted. Your marks are not affected.', confirmLabel: 'Remove', danger: true }))) return;
+    await saveScript([]);
+  });
+  if (fullPaper) {
+    loadPaperAnswer(scriptKey(session.session_id)).then((record) => {
+      if (!record || !element.isConnected) return;
+      script = record;
+      redrawScript();
+    }).catch(() => {});
+  }
+
   draw();
 
   return () => {
+    filePicker?.destroy();
     clearInterval(interval);
     layoutObserver?.disconnect();
     window.removeEventListener('scroll', onScroll);

@@ -40,7 +40,7 @@ export function withReview(context, baseResultsFn) {
       return withTeacherMarks(result, grades);
     } } : {}),
     reviews: api.studentHomeworkReviews,
-    reviewHref: (row, result) => `#/teacher/review/${encodeURIComponent(result.homework_id)}/${encodeURIComponent(row.student_id)}`,
+    reviewHref: (row, result) => `#/teacher/review/${encodeURIComponent(result.homework_id)}/${encodeURIComponent(row.student_id)}${Array.isArray(result.recipients) ? '?p=1' : ''}`,
     effectiveScores: true,
   } };
 }

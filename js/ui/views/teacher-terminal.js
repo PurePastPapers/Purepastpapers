@@ -32,9 +32,21 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
     ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
 
-// Exam boards page link. SLT and site owners change the boards; other teachers can look.
-const schoolLink = school => school && (school.school_id || school.is_admin) ? html`<p class="small tt-school">
-  ${school.role === 'slt' || school.is_admin ? html`<a href="#/teacher/school/progress">School progress</a> · ` : ''}<a href="#/teacher/school">${school.role === 'slt' || school.is_admin ? 'Choose your school’s exam boards' : 'See your school’s exam boards'}</a>${school.school ? html` · ${school.school}${school.role === 'slt' ? ' · Senior leadership' : ''}` : ''}</p>` : '';
+// Senior leaders (and site owners) get a "Your school" strip with big buttons; other teachers
+// keep a small link to look at the school's exam boards.
+const schoolLink = school => {
+  if (!school || !(school.school_id || school.is_admin)) return '';
+  if (!(school.role === 'slt' || school.is_admin)) return html`<p class="small tt-school"><a href="#/teacher/school">See your school’s exam boards</a>${school.school ? html` · ${school.school}` : ''}</p>`;
+  const go = tab => `#/teacher/school/progress${tab ? `?tab=${tab}` : ''}`;
+  return html`<section class="card ruled tt-slt"><i class="tape tape--c" aria-hidden="true"></i>
+    <div><h2 class="card__title">Your school</h2><p class="small muted">${school.school || 'Your school'}${school.role === 'slt' ? ' · Senior leadership' : ' · Administrator'}</p></div>
+    <nav class="row tt-slt__links" aria-label="School tools">
+      <a class="btn btn--sm" href="${go('pupils')}">${icon('user', { size: 16 })}<span>Every pupil</span></a>
+      <a class="btn btn--sm" href="${go('')}">${icon('chart', { size: 16 })}<span>Subjects and spec points</span></a>
+      <a class="btn btn--sm" href="${go('staff')}">${icon('users', { size: 16 })}<span>Staff and classes</span></a>
+      <a class="btn btn--sm" href="#/teacher/school">Exam boards</a></nav>
+  </section>`;
+};
 
 const EXTRA_TIME = [0, 10, 25, 50, 100];
 const extraTimeSelect = m => {
@@ -137,8 +149,8 @@ export function classSettings(c, subject, subjects, homeworkCount, mine = []) {
     ${classTeachers(c)}
   </div><div class="account-col">
     ${card('Marking and homework', html`
-      ${toggle('ai_enabled', 'Allow AI marking', 'Lets you choose "AI marked" when you set homework. You check every AI mark.', c.ai_enabled)}
-      ${choice('default_marking', 'Default marking', 'Picked first when you set homework.', [['self', 'Self-marked'], ['ai', 'AI marked, teacher checks', !c.ai_enabled], ['teacher', 'Teacher marked']], c.default_marking || 'self')}
+      ${toggle('ai_enabled', 'Allow AI for this class', 'Turns on the AI mistakes summary in the Class data hub. AI marking for homework is coming soon.', c.ai_enabled)}
+      ${choice('default_marking', 'Default marking', 'Picked first when you set homework.', [['self', 'Self-marked'], ['ai', 'AI marked (coming soon)', true], ['teacher', 'Teacher marked']], c.default_marking === 'ai' ? 'teacher' : c.default_marking || 'self')}
       ${choice('default_scheme_visibility', 'Pupils see the mark scheme', 'The default for new homework.', [['each', 'After each answer'], ['after_submit', 'After handing in'], ['never', 'Not at all']], c.default_scheme_visibility || 'each')}
       ${toggle('mark_by_question', 'Mark one question across the class', 'See every pupil\'s answer to one question, one after another.', !!c.mark_by_question)}
       ${toggle('accept_late', 'Accept late hand-ins', 'Late work is still handed in and labelled late. Turn off to close homework at its due time.', c.accept_late !== false)}
