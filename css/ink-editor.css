@@ -337,3 +337,12 @@ button.script-chip { cursor: pointer; }
   .script-view__hint { display: none; }
   .script-view__q { white-space: nowrap; }
 }
+.script-sit { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border: 2px dashed var(--line-strong); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.script-sit--done { border-style: solid; border-color: var(--good-ink); background: var(--good-wash); }
+.script-sit__text { margin: 0; flex: 1 1 280px; }
+.script-sit__text b { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; display: block; margin-bottom: 2px; }
+.script-sit__thumbs { display: flex; gap: 6px; }
+.script-sit__thumbs img { width: 44px; height: 58px; object-fit: cover; object-position: top; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; }
+.script-finish { border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; margin-top: 12px; background: var(--surface-2); display: grid; gap: 8px; justify-items: start; }
+.script-finish p { margin: 0; }
+.paper-script-hint { margin: 4px 0 14px; }

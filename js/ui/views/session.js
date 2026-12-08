@@ -30,7 +30,7 @@ import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
 import { createFilePicker, hydrateRecordImages } from '../paper-answer.js?v=paper-answers-1';
-import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-1';
+import { openScriptTagger, scriptCard, scriptPagesBlock, viewScript } from '../paper-script.js?v=paper-scripts-2';
 
 const KIND_LABELS = { full_paper: 'Past paper', custom_test: 'Timed test', question_set: 'Question set', single: 'Single question' };
 
@@ -1014,7 +1014,7 @@ export async function mount(element, context) {
                 <h1 class="h2" tabindex="-1">${session.title}</h1>
                 <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
               </header>` : ''}
-              ${fullPaper ? paperInstructions() : html`
+              ${fullPaper ? html`${paperInstructions()}${scriptCard(script, { busy: scriptBusy, sitting: true })}` : html`
                 ${furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
                 ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
               `}
@@ -1174,6 +1174,7 @@ export async function mount(element, context) {
           </div>
           ${pdf ? html`<iframe class="pdfframe" src="${pdf}" title="Question paper"></iframe>` : ''}
         </article>
+        ${fullPaper ? scriptCard(script, { busy: scriptBusy, sitting: true, tagged: false }) : ''}
       </div>`,
     );
   }
@@ -1550,14 +1551,32 @@ export async function mount(element, context) {
     const numbers = (list) => list.map((question) => numberOf(question).replace('Question ', 'Q').replace(' ', '')).join(', ');
     const unanswered = questions.filter((question) => !answered(question.question_id));
     const flagged = questions.filter((question) => session.flagged[question.question_id]);
+    const askScript = fullPaper && !script?.pages?.length && !scriptBusy;
+    const scriptBox = () => html`<div class="script-finish" data-finish-script>${script?.pages?.length
+      ? html`<p class="small"><b>Script attached · ${plural(script.pages.length, 'page')}</b>${wholePaper ? '' : '. You\u2019ll say which questions are on each page next.'}</p>`
+      : scriptBusy ? html`<p class="small" role="status">${scriptBusy}</p>`
+        : html`<p class="small"><b>Did you write any answers on paper?</b> Attach your script now${wholePaper ? '' : ' so each answer shows beside its mark scheme'}.</p>
+          <button type="button" class="btn btn--sm" data-finish-attach>${icon('paperclip', { size: 15 })} Attach your script</button>`}</div>`;
+    const refreshBox = () => document.querySelectorAll('[data-finish-script]').forEach((box) => {
+      const holder = document.createElement('div');
+      setHtml(holder, scriptBox());
+      box.replaceWith(holder.firstElementChild);
+    });
+    const onFinishAttach = async (event) => {
+      if (!event.target.closest?.('[data-finish-attach]') || scriptBusy) return;
+      const watch = setInterval(refreshBox, 300);
+      const picker = createFilePicker(event.target.closest('dialog') || element);
+      try { await addScriptPages(picker); } finally { clearInterval(watch); picker.destroy(); refreshBox(); }
+    };
+    if (askScript) document.addEventListener('click', onFinishAttach);
     const proceed = await confirmDialog({
       title: wholePaper ? 'Finish the paper?' : 'Finish and mark?',
       message: wholePaper
         ? `${clockLine} and you can enter your marks.`
         : `${clockLine} and you’ll mark each answer against its mark scheme. You can’t go back to answering.`,
       extra: wholePaper
-        ? ''
-        : html`<p class="row row--tight" style="margin-top:14px">
+        ? (askScript ? scriptBox() : '')
+        : html`${askScript ? scriptBox() : ''}<p class="row row--tight" style="margin-top:14px">
             <span class="tag">${questions.length - unanswered.length} answered</span>
             ${unanswered.length ? html`<span class="tag">${unanswered.length} not answered${unanswered.length <= 6 ? `: ${numbers(unanswered)}` : ''}</span>` : ''}
             ${flagged.length ? html`<span class="tag">${flagged.length} flagged: ${numbers(flagged)}</span>` : ''}
@@ -1565,6 +1584,7 @@ export async function mount(element, context) {
       cancelLabel: 'Keep going',
       confirmLabel: 'Finish',
     });
+    document.removeEventListener('click', onFinishAttach);
     if (!proceed) return;
     if (!(await inkStored())) return;
     pauseTimer(session);
@@ -1572,6 +1592,11 @@ export async function mount(element, context) {
     await api.saveSession(session, { silent: true });
     draw();
     window.scrollTo(0, 0);
+    // A script attached while sitting: say which questions are on each page straight away.
+    if (!wholePaper && script?.pages?.length && !script.pages.some((page) => page.q?.length)) {
+      const tagged = await openScriptTagger({ pages: script.pages.map((page) => ({ ...page })), questions: tagList(), subtitle: scriptSubtitle() });
+      if (tagged) await saveScript(tagged);
+    }
   }
 
   function setMarks(input, raw) {
@@ -1819,7 +1844,16 @@ export async function mount(element, context) {
   // ── whole-paper script ──
   const filePicker = fullPaper ? createFilePicker(element) : null;
   const tagList = () => questions.map((question) => ({ id: question.question_id, label: questionRef(question) }));
-  const redrawScript = () => { if (session.status !== 'in_progress') draw({ focus: false }); };
+  // While the paper is being sat only the script card changes, so answers, ink and the clock are untouched.
+  const redrawScript = () => {
+    if (session.status !== 'in_progress') return draw({ focus: false });
+    for (const card of element.querySelectorAll('[data-script-card]')) {
+      const holder = document.createElement('div');
+      setHtml(holder, scriptCard(script, { busy: scriptBusy, sitting: true, tagged: !wholePaper }));
+      card.replaceWith(holder.firstElementChild);
+    }
+    if (script) hydrateRecordImages(element, script);
+  };
   const scriptSubtitle = () => session.title || '';
 
   async function saveScript(pages) {
@@ -1838,11 +1872,11 @@ export async function mount(element, context) {
     }
   }
 
-  async function addScriptPages() {
+  async function addScriptPages(picker = filePicker) {
     const have = script?.pages || [];
     const room = MAX_SCRIPT_PAGES - have.length;
     if (room <= 0) return toast(`You can attach up to ${MAX_SCRIPT_PAGES} pages for one paper.`, { type: 'info' });
-    const files = await filePicker.pick();
+    const files = await picker.pick();
     if (!files.length) return;
     scriptBusy = 'Preparing your pages…';
     redrawScript();
@@ -1857,7 +1891,8 @@ export async function mount(element, context) {
     scriptBusy = '';
     redrawScript();
     const pages = [...have.map((page) => ({ ...page })), ...added];
-    const tagged = wholePaper ? pages : await openScriptTagger({ pages, questions: tagList(), subtitle: scriptSubtitle() });
+    // Pages added while sitting are tagged when the pupil finishes.
+    const tagged = wholePaper || session.status === 'in_progress' ? pages : await openScriptTagger({ pages, questions: tagList(), subtitle: scriptSubtitle() });
     if (tagged) await saveScript(tagged);
   }
 
@@ -1874,7 +1909,7 @@ export async function mount(element, context) {
     if (!(await confirmDialog({ title: 'Remove your script?', message: 'Its pages are deleted. Your marks are not affected.', confirmLabel: 'Remove', danger: true }))) return;
     await saveScript([]);
   });
-  if (fullPaper && session.status !== 'in_progress') {
+  if (fullPaper) {
     loadPaperAnswer(scriptKey(session.session_id)).then((record) => {
       if (!record || !element.isConnected) return;
       script = record;
