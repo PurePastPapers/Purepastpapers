@@ -39,7 +39,7 @@ export async function mountSetHomework(element, context) {
   async function draw() {
     disposeDetails();
     tree = null;
-    const sub = subjectId ? `for ${klass.name} · ${subjectName(subjectId)}` : `for ${klass.name}`;
+    const sub = subjectId && subjectName(subjectId).trim().toLowerCase() !== String(klass.name).trim().toLowerCase() ? `for ${klass.name} · ${subjectName(subjectId)}` : `for ${klass.name}`;
     const types = html`<section class="stack"><h2 class="hw-step"><span>1</span> What should they do?</h2>
       <div class="hw-types">${TYPES.map(([id, name, text, foot], i) => html`<button type="button" class="card hw-type tilt-${i + 1}" aria-pressed="${kind === id}" data-type="${id}" ${subjectId ? '' : 'disabled'}>
         <i class="tape tape--c" aria-hidden="true"></i><b class="hw-type__name">${name}</b><span class="hw-type__text">${text}</span><span class="hw-type__foot">${foot}</span></button>`)}</div></section>`;

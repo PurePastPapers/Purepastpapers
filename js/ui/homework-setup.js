@@ -21,12 +21,17 @@ export const SCHEME = [
   ['after_submit', 'After handing in', 'They answer everything first'],
   ['never', 'Not at all', 'Only their marks and your feedback'],
 ];
-export const markingLabel = id => (MARKING.find(([key]) => key === id) || MARKING[0])[1];
+// AI marking for homework is not connected to a marker yet, so the option is shown but cannot be
+// picked, and older homework saved as 'ai' is described as marked by the teacher.
+export const AI_HOMEWORK_MARKING = false;
+export const markingLabel = id => id === 'ai' && !AI_HOMEWORK_MARKING ? 'You mark it (AI marking is not switched on yet)'
+  : (MARKING.find(([key]) => key === id) || MARKING[0])[1];
 
 /** Class defaults come from Classroom settings when that page exists. */
 export function classDefaults(klass) {
   const aiAllowed = Boolean(klass?.ai_enabled);
   let marking = ['self', 'ai', 'teacher'].includes(klass?.default_marking) ? klass.default_marking : 'self';
+  if (marking === 'ai' && !AI_HOMEWORK_MARKING) marking = 'teacher';
   if (marking === 'ai' && !aiAllowed) marking = 'self';
   let scheme = ['each', 'after_submit', 'never'].includes(klass?.default_scheme_visibility) ? klass.default_scheme_visibility : 'each';
   if (marking === 'self' && scheme === 'never') scheme = 'each';
@@ -86,8 +91,9 @@ export function homeworkDetails({ klass, title = '', minutes = null, timeLimit =
     <label class="field"><span class="field__label">Instructions for pupils <span class="muted">(optional)</span></span><textarea class="textarea" name="hw-instructions" rows="2" maxlength="2000" placeholder="For example: Use your notes from Tuesday. Write the 16 marker in full."></textarea></label>
     <fieldset class="field hw-fieldset"><legend class="field__label">How is it marked?</legend>
       <div class="hw-opts">${MARKING.map(([id, name, text]) => {
-        const off = id === 'ai' && !aiAllowed;
-        return html`<label class="hw-opt ${off ? 'is-off' : ''}"><input type="radio" name="hw-marking" value="${id}" ${marking === id ? 'checked' : ''} ${off ? 'disabled' : ''}><span><b>${name}</b><span class="small">${off ? 'AI marking is off for this class. You can allow it in Classroom settings.' : text}</span></span></label>`;
+        const soon = id === 'ai' && !AI_HOMEWORK_MARKING;
+        const off = soon || (id === 'ai' && !aiAllowed);
+        return html`<label class="hw-opt ${off ? 'is-off' : ''}"><input type="radio" name="hw-marking" value="${id}" ${marking === id ? 'checked' : ''} ${off ? 'disabled' : ''}><span><b>${name}</b>${soon ? html` <span class="tag hw-soon">Coming soon</span>` : ''}<span class="small">${soon ? 'AI marking for homework is not switched on yet. Pick Teacher marked and mark the answers yourself.' : off ? 'AI marking is off for this class. You can allow it in Classroom settings.' : text}</span></span></label>`;
       })}</div></fieldset>
     <fieldset class="field hw-fieldset"><legend class="field__label">Can pupils see the mark scheme?</legend>
       <div class="hw-opts">${SCHEME.map(([id, name, text]) => html`<label class="hw-opt"><input type="radio" name="hw-scheme" value="${id}" ${scheme === id ? 'checked' : ''}><span><b>${name}</b><span class="small" data-hw-scheme-note="${id}" data-text="${text}">${text}</span></span></label>`)}</div></fieldset>

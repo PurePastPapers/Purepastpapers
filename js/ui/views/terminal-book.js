@@ -84,20 +84,23 @@ function weekDays() {
   const start = new Date(); start.setHours(0, 0, 0, 0);
   const dow = start.getDay();
   start.setDate(start.getDate() + (dow === 6 ? 2 : dow === 0 ? 1 : 1 - dow)); // Monday of this school week
-  return Array.from({ length: 5 }, (_, i) => new Date(start.getTime() + i * DAY));
+  return Array.from({ length: 7 }, (_, i) => new Date(start.getTime() + i * DAY));
 }
 
 function weekPlanner(entries) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dueOn = day => entries.filter(e => { const d = new Date(e.h.due_at); d.setHours(0, 0, 0, 0); return d.getTime() === day.getTime(); });
+  // Saturday and Sunday only appear when something is due on them.
+  const days = weekDays().filter((day, i) => i < 5 || dueOn(day).length);
   return html`<section class="card ruled tb-planner"><i class="tape tape--c" aria-hidden="true"></i>
     <h2 class="card__title">This week’s hand-ins</h2>
-    <div class="tb-week">${weekDays().map(day => {
-      const due = entries.filter(e => { const d = new Date(e.h.due_at); d.setHours(0, 0, 0, 0); return d.getTime() === day.getTime(); });
+    <div class="tb-week" style="--days:${days.length}">${days.map(day => {
+      const due = dueOn(day);
       const isToday = day.getTime() === today.getTime();
       return html`<div class="tb-day${isToday ? ' is-today' : ''}${due.length ? '' : ' is-empty'}">
         <span class="tb-day__d">${day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}${isToday ? ' · today' : ''}</span>
-        ${due.length ? due.map(({ h, c, subject }) => html`<a class="tb-chip" style="${coverStyle(c)}" href="${homeworkHref(h)}"><b>${h.title}</b>
-          <span>${c.name} · ${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`) : html`<span class="small muted">nothing due</span>`}
+        ${due.length ? due.map(({ h, c }) => html`<a class="tb-chip" style="${coverStyle(c)}" href="${homeworkHref(h)}"><b>${h.title}</b>
+          <span>${c.name} · ${h.submitted ?? 0}/${h.recipients ?? 0}${h.to_review ? html` · <b class="tb-chip__mark">${h.to_review} to mark</b>` : ''}</span></a>`) : html`<span class="small muted">nothing due</span>`}
       </div>`;
     })}</div></section>`;
 }
@@ -121,7 +124,7 @@ async function markbookData(homework, results, members) {
   const columns = [...homework].sort((a, b) => new Date(b.due_at) - new Date(a.due_at)).slice(0, MARKBOOK_COLUMNS).reverse();
   const loaded = await Promise.all(columns.map(async h => {
     const r = results.get(h.homework_id) ?? await resultsFor(h).catch(() => null);
-    const grades = PERSONALISED.includes(h.kind) ? [] : await api.teacherHomeworkReviewGrades({ p_homework_id: h.homework_id }).catch(() => []);
+    const grades = await api.teacherHomeworkReviewGrades({ p_homework_id: h.homework_id }).catch(() => []);
     return { h, r, grades: grades || [] };
   }));
   const now = Date.now();
@@ -131,7 +134,11 @@ async function markbookData(homework, results, members) {
     if (!row.submitted_at) return { status: row.started_at ? 'started' : new Date(h.due_at) < now ? 'missing' : 'waiting' };
     const parts = partsOf(row.snapshot || r.snapshot);
     const teacher = new Map(grades.filter(g => g.student_id === studentId).map(g => [g.question_id, g.mark]));
-    const mark = (row.answers || []).reduce((n, a) => n + (teacher.get(a.question_id) ?? a.mark ?? 0), 0);
+    const markOf = a => teacher.get(a.question_id) ?? a.mark;
+    // Answers nobody has marked yet are not zeros: the cell asks the teacher to mark them instead.
+    const unmarked = (row.answers || []).filter(a => markOf(a) == null).length;
+    if (unmarked) return { status: 'tomark', unmarked, href: `#/teacher/review/${encodeURIComponent(h.homework_id)}/${encodeURIComponent(studentId)}${PERSONALISED.includes(h.kind) ? '?p=1' : ''}`, late: new Date(row.submitted_at) > new Date(h.due_at) };
+    const mark = (row.answers || []).reduce((n, a) => n + (markOf(a) ?? 0), 0);
     const max = parts.reduce((n, p) => n + (p.maxMarks || 0), 0) || (row.answers || []).reduce((n, a) => n + (a.max_marks || 0), 0);
     return { status: 'done', mark, max, pct: max ? Math.round(100 * mark / max) : null, late: new Date(row.submitted_at) > new Date(h.due_at) };
   };
@@ -146,6 +153,7 @@ async function markbookData(homework, results, members) {
 
 function markCell(x) {
   if (x.status === 'done') return html`<td data-rag="${ragOf(x.pct)}" title="${x.pct}%">${x.mark}<span class="tb-mb__of">/${x.max}</span>${x.late ? html`<span class="tb-mb__late">late</span>` : ''}</td>`;
+  if (x.status === 'tomark') return html`<td class="tb-mb__tomark"><a href="${x.href}">mark</a>${x.late ? html`<span class="tb-mb__late">late</span>` : ''}</td>`;
   const text = { started: 'started', missing: 'missing', waiting: '–', none: 'n/a' }[x.status];
   return html`<td class="tb-mb__${x.status}">${text}</td>`;
 }
@@ -163,7 +171,7 @@ function markbook(classId, data) {
       <td class="tb-mb__avg">${avg == null ? '–' : fmtPercent(avg)}</td>
       <td class="tb-mb__act"><a class="btn btn--sm" href="${pupilUrl(classId, m.student_id)}">Progress</a></td>
     </tr>`)}</tbody></table></div>
-    <p class="small muted">Newest homework on the right${data.columns.length >= MARKBOOK_COLUMNS ? html`, up to the last ${MARKBOOK_COLUMNS} (Export has the rest)` : ''}. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked.</p>`;
+    <p class="small muted">Newest homework on the right${data.columns.length >= MARKBOOK_COLUMNS ? html`, up to the last ${MARKBOOK_COLUMNS} (Export has the rest)` : ''}. Green, amber and red use the same score colours as the Data Hub. Teacher marks replace self-marks where you have marked. <b>mark</b> means handed in and waiting for you.</p>`;
 }
 
 /** A class's exercise-book cover header, for any class page (class home, data hub, homework). */
@@ -188,7 +196,8 @@ export async function openBook(c, subject, { homework, results }, hub) {
   const hwRow = h => html`<a class="tb-hw" href="${homeworkHref(h)}"><span class="tb-due">${dayLabel(h.due_at)}</span>
     <span class="tb-grow"><b>${h.title}</b><span class="small muted">${kindLabel(h.kind)}${h.average_pct != null ? ` · average ${fmtPercent(h.average_pct)}` : ''}${h.set_by ? ` · set by ${h.set_by}` : ''}</span>
       ${scheduled(h) || h.extensions ? html`<span class="hm-item__tags">${scheduled(h) ? html`<span class="tag hm-tag hm-tag--sched">Appears ${dayLabel(h.visible_at)}</span>` : ''}${h.extensions ? html`<span class="tag hm-tag hm-tag--ext">${h.extensions} ${h.extensions === 1 ? 'extension' : 'extensions'}</span>` : ''}</span>` : ''}</span>
-    <span class="tb-count">${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`;
+    ${h.to_review ? html`<span class="tb-flag tb-flag--mark">${h.to_review} to mark</span>` : ''}<span class="tb-count">${h.submitted ?? 0}/${h.recipients ?? 0}</span></a>`;
+  const firstToMark = [...homework].filter(h => h.to_review).sort((a, b) => new Date(a.due_at) - new Date(b.due_at))[0];
   return html`${coverHeader(c, subject, html`
         <a class="btn btn--primary" href="${classUrl(c.id)}/homework">${icon('plus', { size: 16 })}<span>Set homework</span></a>
         <a class="btn" href="${classUrl(c.id)}/hub">Class data hub</a>
@@ -197,11 +206,11 @@ export async function openBook(c, subject, { homework, results }, hub) {
       <section class="tb-page ruled" aria-labelledby="tb-overview">
         <h2 class="card__title" id="tb-overview">Overview</h2>
         <div class="tb-facts"><p><b>${c.members.length}</b> ${c.members.length === 1 ? 'pupil' : 'pupils'}</p><p><b>${classAvg == null ? '–' : fmtPercent(classAvg)}</b> class average</p><p><b>${toMark}</b> answers to mark</p></div>
+        ${toMark ? html`<a class="tb-markcall" href="${homeworkHref(firstToMark)}"><span class="hand tb-note">${toMark} ${toMark === 1 ? 'answer is' : 'answers are'} waiting for your mark</span><span class="btn btn--primary btn--sm">Start marking →</span></a>` : ''}
         <h3 class="tb-h">Live homework</h3>
         ${current.length ? current.map(hwRow) : html`<p class="muted">Nothing is due. Set some with the button above.</p>`}
         ${finished.length ? html`<h3 class="tb-h">Recently finished</h3>${finished.map(hwRow)}` : ''}
         ${hub?.weakest ? html`<p class="small">Weakest spec point: <b>${hub.weakest}</b> · <a href="${classUrl(c.id)}/hub">Class data hub</a></p>` : ''}
-        ${toMark ? html`<p class="hand tb-note">${toMark} long ${toMark === 1 ? 'answer is' : 'answers are'} waiting for your mark →</p>` : ''}
         <div class="tb-join"><span class="small muted">Join code</span> <b data-join-code>${c.join_code}</b>
           <button type="button" class="btn btn--sm" data-copy="${invitation}">Copy join link</button></div>
         ${c.teachers ? html`<div class="tb-teachers"><span class="small muted">Teachers</span>

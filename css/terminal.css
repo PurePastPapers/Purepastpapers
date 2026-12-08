@@ -24,7 +24,7 @@
   background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px;
   background-image: repeating-linear-gradient(transparent 0 23px, var(--rule-blue) 23px 24px);
 }
-.tb-label__name { font-family: var(--font-display); font-size: 19px; line-height: 1.15; overflow-wrap: anywhere; }
+.tb-label__name { font-family: var(--font-display); font-size: 19px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
 .tb-label__line { font-family: var(--font-hand); font-size: 18px; font-weight: 600; color: var(--ink-2); line-height: 1.15; }
 
 /* Terminal home: shelf */
@@ -53,7 +53,7 @@
 }
 .tb-newclass { max-width: 640px; margin: -14px 0 40px; }
 .tb-planner { position: relative; }
-.tb-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.tb-week { display: grid; grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
 .tb-day {
   display: flex; flex-direction: column; gap: 8px; min-height: 110px; padding: 10px;
   border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--surface);
@@ -179,3 +179,56 @@
   .tb-mb thead th { width: 96px; min-width: 96px; max-width: 96px; }
   .tb-mb-nav .btn { padding-inline: 10px; }
 }
+
+/* Marking made easy to find (8 Dec). */
+.tb-flag--mark { background: #fbe3dc; border-color: #b4412f; color: #8a2f20; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tb-markcall { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 14px 0; padding: 10px 14px; border: 1.5px dashed #b4412f; border-radius: 12px; color: inherit; text-decoration: none; background: #fdf3ef; }
+.tb-markcall .tb-note { margin: 0; }
+.tb-markcall:hover .tb-note { text-decoration: underline; }
+.tb-mb .tb-mb__tomark { background: #fdf3ef; }
+.tb-mb .tb-mb__tomark a { font-family: var(--font-hand); font-size: 18px; font-weight: 700; color: #b4412f; }
+
+/* Homework results page (8 Dec): marking call-out and one table of pupils. */
+.hr-page .tb-head { margin-bottom: 0; }
+.hr-head h1 { margin: 0; }
+.hr-markcall { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; border-color: #b4412f; background: #fdf3ef; }
+.hr-markcall .card__title { margin: 0 0 4px; }
+.hr-done { display: flex; align-items: center; gap: 6px; color: var(--good-ink, #2f6b3f); font-weight: 600; }
+.hr-table td { vertical-align: top; }
+.hr-table tr.is-tomark td:first-child { box-shadow: inset 4px 0 0 #b4412f; }
+.hr-table .hr-act { text-align: right; white-space: nowrap; }
+.hr-tomark { font-family: var(--font-hand); font-size: 18px; font-weight: 700; color: #b4412f; }
+.hr-time { display: block; }
+.hr-losses { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* Marking one pupil's homework (8 Dec). */
+.hm-mark__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.hm-mark__who { display: grid; gap: 2px; }
+.hm-mark__who h1 { margin: 0; font-size: 34px; }
+.hm-mark__nav { display: grid; gap: 8px; justify-items: end; }
+.hm-mark__left { font-family: var(--font-hand); font-size: 19px; font-weight: 700; color: #b4412f; }
+.hm-mark__answer { border-left: 4px solid var(--line-strong); padding: 4px 0 4px 14px; }
+.hm-mark__answer h3 { margin: 0 0 4px; font-size: 16px; }
+.hm-mark__form { display: grid; grid-template-columns: 160px 1fr; gap: 12px 18px; align-items: start; padding-top: 12px; border-top: 1.5px dashed var(--line-strong); }
+.hm-mark__form .row { grid-column: 1 / -1; }
+.hm-mark__of { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+.hm-mark__of .input { width: 80px; font-size: 18px; font-weight: 700; text-align: center; }
+.hm-mark__tag--todo { background: #fbe3dc; border-color: #b4412f; color: #8a2f20; }
+.hm-mark__tag--done { background: #dcefe0; border-color: #2f6b3f; color: #22502f; }
+.hm-mark__end { justify-content: flex-end; }
+.hw-opt .hw-soon { justify-self: start; font-size: 12px; }
+@media (max-width: 640px) {
+  .hm-mark__form { grid-template-columns: 1fr; }
+  .hm-mark__nav { justify-items: start; }
+  .hm-mark__who h1 { font-size: 26px; }
+}
+
+/* Your school (SLT): requests waiting, pupil page. */
+.sp-requests--waiting { border-color: #b4412f; background: #fdf3ef; }
+.sp-subject summary { gap: 12px; }
+.sp-pupil-detail { padding: 6px 0 12px 14px; display: grid; gap: 8px; }
+.sp-pupil-detail .pointlist li { display: grid; grid-template-columns: minmax(0, 1fr) 180px auto; gap: 10px; align-items: center; }
+@media (max-width: 640px) { .sp-pupil-detail .pointlist li { grid-template-columns: 1fr auto; } .sp-pupil-detail .topicbar { display: none; } }
+.tt-slt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; }
+.tt-slt .card__title { margin: 0; }
+.tt-slt__links { gap: 8px; flex-wrap: wrap; }
