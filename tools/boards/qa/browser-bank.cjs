@@ -12,7 +12,8 @@ const root = path.join(__dirname, '../../..');
 const read = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
 const packs = read('data/packs/index.json').packs.filter(p => p.subject_id === subject && p.file.startsWith(dir + '/'))
   .map(p => read('data/packs/' + p.file));
-const units = packs.flatMap(p => p.questions);
+// Units whose required recording or source is unavailable are listed on the paper but never practised.
+const units = packs.flatMap(p => p.questions).filter(q => !q.context?.required_stimulus_unavailable);
 
 (async () => {
   assert.ok(packs.length, `${subject}: no active packs under ${dir}/`);

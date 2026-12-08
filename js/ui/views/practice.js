@@ -126,6 +126,20 @@ const toggle = (list, value) => (list.includes(value) ? list.filter((item) => it
 
 let pendingChoiceFocus;
 
+
+// Questions whose official stimulus (e.g. a listening recording) is not public are kept out of
+// practice. Say so, with the board's reason, so a near-empty bank is not a mystery.
+function unavailableStimulusBanner(bundle, links) {
+  const held = bundle.questions.filter((question) => question.context?.required_stimulus_unavailable);
+  if (!held.length) return '';
+  const reasons = [...new Set(held.map((question) => question.context.required_stimulus_unavailable))];
+  const board = bundle.subject.board || 'the exam board';
+  const reason = held.some((question) => /recording/i.test(question.context.required_stimulus_unavailable))
+    ? `They need ${board}'s listening recordings, which are not public. Use the official papers with your teacher's copy of the recordings.`
+    : reasons.length === 1 ? reasons[0] : 'The original materials they need could not be included.';
+  return banner(html`${plural(held.length, 'question')} from this subject's papers ${held.length === 1 ? 'is' : 'are'} not in practice. ${reason} <a href="${links.papers(bundle.subject.subject_id, 'real_past_paper')}">See them in Past papers</a>.`, { type: 'warn' });
+}
+
 export async function mount(element, context) {
   const choiceFocus = pendingChoiceFocus;
   pendingChoiceFocus = undefined;
@@ -197,7 +211,7 @@ export async function mount(element, context) {
   }
 
   if (!availability.get(bundle.subject.subject_id)?.modes.length) {
-    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    setHtml(element, html`${head(bundle.subject.subject)}${unavailableStimulusBanner(bundle, links)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
     return wireBoardWaitlist(element);
   }
 
@@ -2162,6 +2176,7 @@ export async function mount(element, context) {
     html`${head(subject.subject)}
       ${!user ? html`<p><a class="btn btn--sm" href="${links.subjects({ browse: 1, subject: subjectId, mode, tier: state.tier || (linkedBothTiers ? 'both' : null) })}">Choose another subject</a></p>` : ''}
       ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
+      ${unavailableStimulusBanner(bundle, links)}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
         ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}

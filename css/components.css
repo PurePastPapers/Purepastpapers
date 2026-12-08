@@ -1382,6 +1382,19 @@ legend {
   outline: 3px solid var(--focus, currentColor);
   outline-offset: 2px;
 }
+.site-feedback__who,
+.board-waitlist__who {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+@media (max-width: 640px) {
+  .site-feedback__who,
+  .board-waitlist__who {
+    grid-template-columns: 1fr;
+  }
+}
 .site-feedback__actions {
   display: flex;
   align-items: center;

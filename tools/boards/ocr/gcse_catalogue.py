@@ -23,8 +23,8 @@ from tools.boards.common.packs import ROOT, write_json
 from tools.boards.ocr.discover import entries, kind_of
 
 QUALS = Path(__file__).resolve().parent / 'gcse_quals.json'
-BASE = 'https://www.ocr.org.uk/qualifications/gcse/{}/assessment/'
-COMP = re.compile(r'J\d{3}/(\d{2})')
+BASE = 'https://www.ocr.org.uk/qualifications/{}/{}/assessment/'
+
 TOTAL = re.compile(r'total mark for this paper is (\d+)', re.I)
 TIME = re.compile(r'Time allowed:?\s*(?:(\d+)\s*hours?)?\s*(?:(\d+)\s*minutes?)?', re.I)
 
@@ -59,17 +59,25 @@ def cover(pdf_path):
     return total, minutes, cover_page, scheme_page
 
 
+def base_url(cfg):
+    """Assessment page: GCSE by default; A-level configs set "qual_path": "as-and-a-level"."""
+    return BASE.format(cfg.get('qual_path', 'gcse'), cfg['path'])
+
+
 def title_of(label):
     t = re.sub(r'^(Question paper|Mark scheme)\s*-\s*', '', label, flags=re.I)
-    t = re.split(r'\s+J\d{3}\b', t)[0]
+    t = re.split(r'\s+[JH]\d{3}\b', t)[0]
     return t.replace(' insert', '').strip()
 
 
 def papers_for(code, cfg, page, sources):
     groups = {}
+    comp_re = re.compile(rf'{code}/(\d{{2}})')
     for series, label, url in entries(page):
         kind = kind_of(label, series)
-        m = COMP.search(label)
+        m = comp_re.search(label)
+        if m and cfg.get('components') and m.group(1) not in cfg['components']:
+            continue
         if not m or kind not in ('question_paper', 'mark_scheme', 'insert', 'sample_paper_and_scheme'):
             continue
         key = (series, m.group(1))
@@ -90,6 +98,10 @@ def papers_for(code, cfg, page, sources):
             skipped.append(f'{series} {comp}: download failed')
             continue
         total, minutes, cover_page, scheme_page = cover(qp)
+        # Music papers print no time ("the duration of the music track"): the config gives the spec's.
+        # Some covers are scanned images with no text layer: the spec's total and time stand in.
+        total = total or cfg.get('totals', {}).get(comp)
+        minutes = minutes or cfg.get('minutes', {}).get(comp)
         if not total or not minutes:
             skipped.append(f'{series} {comp}: cover total/time not printed')
             continue
@@ -102,7 +114,7 @@ def papers_for(code, cfg, page, sources):
         year, sname = (None, 'Sample') if sample else series
         pid = f"OCR_{code}_{'SAMPLE' if sample else f'{year}_{sname.upper()}'}_{comp}"
         paper = {
-            'subject_id': cfg['sid'], 'subject': cfg['subject'], 'board': 'OCR', 'level': 'GCSE', 'spec_code': code,
+            'subject_id': cfg['sid'], 'subject': cfg['subject'], 'board': 'OCR', 'level': cfg.get('level', 'GCSE'), 'spec_code': code,
             'paper_id': pid, 'is_as': False, 'paper_type': 'real_past_paper', 'qualification_code': code,
             'paper_code': comp, 'official_paper_code': f'{code}/{comp}',
             'title': f"{'Official specimen' if sample else f'{sname} {year}'} · {title}",
@@ -124,8 +136,8 @@ def spec_for(code, cfg):
                'points': [{'id': f'{prefix}_{t}.{i}', 'code': f'{t}.{i}', 'title': p}
                           for i, p in enumerate(cfg['points'][t], start=1)]}
               for t, title in cfg['topics'].items()]
-    return {'subject_id': cfg['sid'], 'title': f"OCR GCSE {cfg['subject']} ({code})",
-            'source_url': BASE.format(cfg['path']).replace('/assessment/', '/specification-at-a-glance/'),
+    return {'subject_id': cfg['sid'], 'title': f"OCR {cfg.get('level', 'GCSE').replace('A-Level', 'A-level')} {cfg['subject']} ({code})",
+            'source_url': cfg.get('spec_url') or base_url(cfg).replace('/assessment/', '/specification-at-a-glance/'),
             'sections': [{'id': f'{prefix}_WRITTEN', 'code': '', 'title': 'Written assessment content', 'topics': topics}]}
 
 
@@ -133,12 +145,12 @@ def subject_row(code, cfg, papers):
     prefix = cfg['sid'].rsplit('_', 1)[0]
     series = sorted({p['year'] for p in papers if p['year']})
     return {
-        'subject_id': cfg['sid'], 'level': 'GCSE', 'subject': cfg['subject'], 'board': 'OCR', 'spec_code': code,
+        'subject_id': cfg['sid'], 'level': cfg.get('level', 'GCSE'), 'subject': cfg['subject'], 'board': 'OCR', 'spec_code': code,
         'spec_notes': cfg['notes'], 'subject_category': cfg['category'], 'sp_prefix': prefix, 'id_stem': f'OCR_{code}',
-        'official_url': BASE.format(cfg['path']), 'category_group': cfg['group'], 'practice_modes': [],
-        'grade_scheme': 'gcse', 'has_written_exam': True, 'extra_hard': False, 'has_catalogue': True,
-        'catalogue_note': f"Official OCR question papers and mark schemes, {series[0]}–{series[-1]}, plus specimens." if series else
-                          'Official OCR specimen question papers and mark schemes.',
+        'official_url': base_url(cfg), 'category_group': cfg['group'], 'practice_modes': [],
+        'grade_scheme': cfg.get('grade_scheme', 'gcse'), 'has_written_exam': True, 'extra_hard': False, 'has_catalogue': True,
+        'catalogue_note': cfg.get('catalogue_note') or (f"Official OCR question papers and mark schemes, {series[0]}–{series[-1]}, plus specimens." if series else
+                          'Official OCR specimen question papers and mark schemes.'),
     }
 
 
@@ -157,7 +169,7 @@ def main():
         if cached and cached.exists():
             page = cached.read_text()
         else:
-            page = subprocess.run(['curl', '-sfL', '-m', '60', BASE.format(cfg['path'])], capture_output=True, text=True).stdout
+            page = subprocess.run(['curl', '-sfL', '-m', '60', base_url(cfg)], capture_output=True, text=True).stdout
         papers, skipped = papers_for(code, cfg, page, a.sources)
         sid = cfg['sid']
         papers_path = ROOT / f'data/papers/{sid}.json'

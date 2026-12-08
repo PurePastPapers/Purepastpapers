@@ -37,7 +37,7 @@ EXTRA = {'8702': {'sid': 'AQA_GCSE_ENGLIT_8702'}, '8261': {'sid': 'AQA_GCSE_DRAM
 TARIFF = re.compile(r'\[(?:(\d) ?[x×] ?)?(\d{1,2}) marks?\]')
 BOXED = re.compile(r'^(\d) ?(\d)(?: ?\.)?(?: ?(\d)(?: (\d))?)?(?=\s|$)')   # "0 1 . 1" boxes, or "01" (2025 layout)
 MATHSLABEL = re.compile(r'^(\d{1,2})(?:\s*\(([a-z])\))?(?:\s*\(([ivx]+)\))?(?=\s|$)')
-OPTION = re.compile(r'^[A-D]\s+\S|^[A-D]$')
+OPTION = re.compile(r'^[A-F]\s+\S|^[A-F]$')   # two-answer items print options A-F
 SECTION = re.compile(r'^Section [A-D]\b')
 CHOICE = re.compile(r'\bAnswer (?:either|one|two|1|2)\b(?! mark)|\bAnswer Question \d+ (?:or|and either)\b|^Either$', re.I)
 RUBRIC = re.compile(r'^(Section [A-D]\b.*|Answer (all|either|one|two|both|question|Question)\b.*|Either$|or$|OR$|Do not write.*|'
@@ -162,7 +162,10 @@ def extract_paper(path, maths):
                 sections[section]['questions'].append(got['q'])
             pending_mc = None
         elif pending_mc is not None and OPTION.match(text) and row['x0'] > 60 and (
-                not start or (all(spi == pi for spi, _ in start) and any(re.search(r'circle|Shade|Diagram|Figure', r['text'], re.I) for _, r in start))):
+                not start or (all(spi == pi for spi, _ in start) and any(re.search(r'circle|Shade|Diagram|Figure', r['text'], re.I) for _, r in start))
+                or (all(spi in (pi, pi - 1) for spi, _ in start) and len(start) <= 3 and not any(TARIFF.search(r['text']) for _, r in start)
+                    and any(re.search(r'\bShade in\b', r['text']) for _, r in units[pending_mc]['rows']))):
+            # A multiple-choice stem printed under the tariff ("Shade in the one correct answer. [1 mark] / In FPTP the...")
             # Options printed after a multiple-choice tariff (with any figure or instruction between) stay with it.
             units[pending_mc]['rows'].extend(start or [])
             units[pending_mc]['rows'].append((pi, row))
