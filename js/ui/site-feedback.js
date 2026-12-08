@@ -1,5 +1,5 @@
 // "What do you think of the site?" feedback card. Stores the kind of feedback, the message,
-// an optional email and the page it came from through the submit_site_feedback RPC
+// an optional email, name and school, and the page it came from through the submit_site_feedback RPC
 // (supabase/migrations/20261130120000_site_feedback.sql). No account needed. The browser can
 // only add rows; read them in the Supabase dashboard (Table editor → site_feedback).
 
@@ -38,6 +38,16 @@ export function siteFeedback({ source, email = '', compact = false }) {
         <span class="field__label">Email <span class="muted">(optional, if you’d like a reply)</span></span>
         <input class="input" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" value="${email}" />
       </label>
+      <div class="site-feedback__who">
+        <label class="field">
+          <span class="field__label">Your name <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="name" maxlength="80" autocomplete="name" placeholder="e.g. Sam Patel" />
+        </label>
+        <label class="field">
+          <span class="field__label">School <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="school" maxlength="120" autocomplete="organization" placeholder="e.g. Riverside Academy" />
+        </label>
+      </div>
       <div class="site-feedback__actions">
         <button type="submit" class="btn btn--primary">Send feedback</button>
         <p class="site-feedback__status small" role="status" aria-live="polite" data-status></p>
@@ -81,6 +91,8 @@ export function wireSiteFeedback(root) {
         p_message: message,
         p_email: email,
         p_page: card?.dataset.siteFeedback || '',
+        p_name: form.elements.namedItem('name').value.trim(),
+        p_school: form.school.value.trim(),
       });
       if (error) throw error;
       form.message.value = '';
