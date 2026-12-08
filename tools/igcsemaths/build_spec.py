@@ -33,6 +33,7 @@ STATEMENT = re.compile(r'^([A-Z])\s+(.*)$')
 
 def parse(doc, pages):
     topics = OrderedDict()
+    current = None  # a topic's statements can continue onto the next page
     for i in pages:
         page = doc[i]
         if 'Students should be taught to' not in page.get_text():
@@ -46,7 +47,6 @@ def parse(doc, pages):
                     rows.append((round(ln['bbox'][1]), ln['bbox'][0], text))
         rows.sort()
         stmt_x = min((x for _, x, s in rows if STATEMENT.match(s) and len(s) > 8), default=page.rect.width * 0.25)
-        current = None
         for y, x, line in rows:
             m = TOPIC.fullmatch(line)
             if m and int(m.group(2)) <= 11 and x < stmt_x - 5:

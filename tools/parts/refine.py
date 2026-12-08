@@ -502,8 +502,19 @@ def find_labels(doc, units):
     return starts, letters
 
 
+RAISE_GLYPHS = False  # set for 4MA1: fraction numerators print above the part label's line
+
+
 def wpos(doc, w, pad=4):
-    return (w['page'], max(0, (w['top'] - pad) / doc.size(w['page'])[1]))
+    y = w['top'] - pad
+    if RAISE_GLYPHS and 'page' in w:
+        # pdfplumber's top for a raised numerator sits below its drawn ink, hence the margins.
+        for _ in range(6):
+            hit = [o['top'] for o in doc.words(w['page']) if o['top'] - 4 < y < o['bottom'] - 1]
+            if not hit:
+                break
+            y = min(hit) - 6
+    return (w['page'], max(0, y / doc.size(w['page'])[1]))
 
 
 # ---------------------------------------------------------------- mark scheme parsing
@@ -1087,7 +1098,7 @@ def load_review_module(slug, filename):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'fmaths', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys'])
+    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'fmaths', 'gcsemaths', 'edxigmaths', 'gcsebio', 'gcsechem', 'gcsephys'])
     ap.add_argument('--sources', type=Path, required=True)
     ap.add_argument('--paper')
     ap.add_argument('--dry', action='store_true')
@@ -1115,8 +1126,9 @@ def main():
         sys.path.insert(0, str(ROOT / 'tools' / 'fmaths'))
         import as_sources as further_maths_sources
         from options import reviewed_option_part_scheme as option_part_scheme
-    global MARK_CODES, MARK_COLUMN
-    MARK_CODES = slug == 'gcsemaths'
+    global MARK_CODES, MARK_COLUMN, RAISE_GLYPHS
+    MARK_CODES = slug in ('gcsemaths', 'edxigmaths')  # Pearson maths schemes: M1/A1/B1 codes in the Mark column
+    RAISE_GLYPHS = slug == 'edxigmaths'
     MARK_COLUMN = slug in ('gcsebio', 'gcsechem', 'gcsephys')
     stats = defaultdict(int)
     report = []
@@ -1145,7 +1157,7 @@ def main():
         for q in pack['questions']:
             groups[q['parent_question_id']].append(q)
         p0 = pack['questions'][0]['provenance']
-        crop = slug in ('physics', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys')  # tools/physics, gcsemaths, gcsebio, gcsechem and gcsephys render the CropBox
+        crop = slug in ('physics', 'gcsemaths', 'edxigmaths', 'gcsebio', 'gcsechem', 'gcsephys')  # tools/physics, gcsemaths, gcsebio, gcsechem and gcsephys render the CropBox
         qdoc = open_doc(args.sources, alias, p0['question_source_sha256'], p0['original_question_source_sha256'], p0['question_page_offset'], crop)
         sdoc = open_doc(args.sources, alias, p0['scheme_source_sha256'], p0['original_scheme_source_sha256'], p0['scheme_page_offset'], crop)
         if further_maths_sources and pid == further_maths_sources.CORE_2019:
