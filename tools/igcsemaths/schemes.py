@@ -12,7 +12,21 @@ import re
 
 import pdfplumber
 
-NUM = re.compile(r'(\d{1,2})')
+MARK = re.compile(r'(B|M|A|P|SC)\d')
+NUM = re.compile(r'(\d{1,2})\*?(?:\([a-z]{1,4}\))*')  # "2*" marks a quality-of-written-communication question
+
+
+def merge_digits(words):
+    """Join digits a PDF split into separate words ("2" "4" -> "24"; 2023 November 1F)."""
+    out = []
+    for w in sorted(words, key=lambda w: (round(w['top']), w['x0'])):
+        prev = out[-1] if out else None
+        if prev and prev['text'].isdigit() and w['text'][:1].isdigit() and len(prev['text']) == 1 \
+                and abs(prev['top'] - w['top']) < 1 and 0 <= w['x0'] - prev['x1'] < 2.5:
+            out[-1] = {**prev, 'text': prev['text'] + w['text'], 'x1': w['x1']}
+        else:
+            out.append(w)
+    return out
 
 
 def header_rows(words):
@@ -29,21 +43,29 @@ def header_rows(words):
 def scheme_regions(path, question_count):
     with pdfplumber.open(path) as doc:
         pages = doc.pages
-        words = [[w for w in p.extract_words() if w.get('upright', True) and 15 < w['top'] < p.height - 20] for p in pages]
+        words = [merge_digits([w for w in p.extract_words() if w.get('upright', True) and 15 < w['top'] < p.height - 20]) for p in pages]
         heads = [header_rows(ws) for ws in words]
         starts, expected = [], 1
         table_start = next((i for i, h in enumerate(heads) if h), None)
+        if table_start is None:
+            # Some schemes print the table header as an image: start at the first page whose
+            # left column holds "1" on a row with a mark code.
+            table_start = next((i for i, ws in enumerate(words) if any(
+                NUM.fullmatch(w['text']) and NUM.fullmatch(w['text']).group(1) == '1' and w['x0'] <= 110 and any(
+                    MARK.fullmatch(o['text']) and abs(o['top'] - w['top']) < 3 for o in ws) for w in ws)), None)
         if table_start is None:
             raise ValueError(f'No "Q Working Answer Mark" table header: {path}')
         for pi, ws in enumerate(words):
             if pi < table_start:
                 continue
-            floor = heads[pi][0][1] if heads[pi] else 0
             for w in sorted(ws, key=lambda w: (w['top'], w['x0'])):
-                if w['top'] <= floor or w['x0'] > 110:
+                # A page can hold several tables, each under its own header row.
+                if w['x0'] > 116 or any(top - 2 <= w['top'] <= bottom for top, bottom in heads[pi]):
                     continue
                 m = NUM.fullmatch(w['text'])
-                if not m or int(m.group(1)) != expected:
+                # 2023 June 2HR p28: the "2" of "24" is not in the text layer, only "4".
+                lost_tens = expected >= 10 and w['text'] == str(expected)[-1] and 88 <= w['x0'] <= 100
+                if not lost_tens and (not m or int(m.group(1)) != expected):
                     continue
                 starts.append((pi, w['top'] - 4, expected))
                 expected += 1
@@ -52,6 +74,7 @@ def scheme_regions(path, question_count):
         totals = [i for i, ws in enumerate(words) if any(w['text'] == 'Total' and any(
             o['text'].startswith('mark') and abs(o['top'] - w['top']) < 3 for o in ws) for w in ws)]
         last_table = max(totals) if totals else len(pages) - 1
+        last_table = max(last_table, starts[-1][0])  # 2019 schemes print no per-question totals
         out = {}
         for i, (pi, top, number) in enumerate(starts):
             ep, ey = (starts[i + 1][0], starts[i + 1][1] - 2) if i + 1 < len(starts) else (last_table, 10_000)

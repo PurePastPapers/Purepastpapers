@@ -99,9 +99,17 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         h = sizes[page - 1][1]
         ends = [bottom for top, bottom, text in rows[page - 1] if b * h <= top < d * h and INSTRUCTION.match(text)]
         return {**region, 'bbox': [a, round((max(ends) + 6) / h, 6), c, d]} if ends else region
+
+    def drop_paper_total(region):
+        # The last question's page ends with "TOTAL FOR PAPER IS 100 MARKS".
+        page, (a, b, c, d) = region['page'], region['bbox']
+        h = sizes[page - 1][1]
+        tops = [top for top, bottom, text in rows[page - 1] if b * h < top < d * h and text.upper().startswith('TOTAL FOR PAPER')]
+        return {**region, 'bbox': [a, b, c, round((min(tops) - 4) / h, 6)]} if tops else region
     records = []
     for question in candidate['questions']:
         question['regions'] = [drop_instructions(question['regions'][0])] + question['regions'][1:]
+        question['regions'] = question['regions'][:-1] + [drop_paper_total(question['regions'][-1])]
         checked = by_number[question['number']]
         raw_parts = question['parts']
         expected = Counter(p['part_label'] for p in raw_parts)
@@ -280,7 +288,7 @@ def main():
     parser.add_argument('--candidates', type=Path, required=True)
     parser.add_argument('--reviews', type=Path, required=True)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument('--only', nargs='*')
+    parser.add_argument('--only', action='extend', nargs='+')
     args = parser.parse_args()
     repo = args.repo.resolve()
     spec = json.loads((repo/'data/specs'/f'{SUBJECT}.json').read_text())

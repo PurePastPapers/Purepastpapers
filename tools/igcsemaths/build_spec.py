@@ -73,6 +73,10 @@ def parse(doc, pages):
                 current['statements'][-1] += ' ' + line
     for v in topics.values():
         v['title'] = ' '.join(v['title']).strip()
+        # A section's heading prints in the title column under its last topic.
+        for heading in SECTIONS.values():
+            if v['title'].endswith(' ' + heading):
+                v['title'] = v['title'][:-len(heading) - 1]
     return topics
 
 

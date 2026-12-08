@@ -1710,9 +1710,11 @@
       "difficulty": "easy",
       "calculator": true,
       "official_statements": [
+        "2.1",
         "1.4"
       ],
       "primary_spec_points": [
+        "EDX_IGCSE_MATH_2_1",
         "EDX_IGCSE_MATH_1_4"
       ],
       "crossover_spec_points": [],
@@ -1770,6 +1772,7 @@
         "difficulty_basis": "Single index law",
         "tier": "Higher",
         "official_statements": [
+          "2.1",
           "1.4"
         ],
         "prerequisite_statements": [],
@@ -1819,9 +1822,11 @@
       "difficulty": "easy",
       "calculator": true,
       "official_statements": [
+        "2.1",
         "1.4"
       ],
       "primary_spec_points": [
+        "EDX_IGCSE_MATH_2_1",
         "EDX_IGCSE_MATH_1_4"
       ],
       "crossover_spec_points": [],
@@ -1837,6 +1842,7 @@
       "scheme_question_number": "10(b)",
       "context": {
         "full_question_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_1H/Q10_full.webp",
+        "stem_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_1H/Q10_U02_context.webp",
         "full_scheme_image_url": "assets/edxigmaths/EDX_4MA1_2024_JUNE_1H/Q10_scheme.webp"
       },
       "provenance": {
@@ -1879,15 +1885,29 @@
         "difficulty_basis": "Single index law with negative power",
         "tier": "Higher",
         "official_statements": [
+          "2.1",
           "1.4"
         ],
         "prerequisite_statements": [],
         "context_basis": "shared_stem",
         "qualification_code": "4MA1",
         "part_display": "refined",
-        "context_regions": [],
+        "context_bridge_text": "9 –3 n × y y = y",
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.041997,
+              0.231255,
+              0.958003,
+              0.261155
+            ]
+          }
+        ],
         "context_includes_stem_image": "Q10_stem.webp",
-        "context_reasons": [],
+        "context_reasons": [
+          "text printed just before this part"
+        ],
         "part_scheme_regions": [
           {
             "page": 13,
@@ -1928,9 +1948,11 @@
       "difficulty": "medium",
       "calculator": true,
       "official_statements": [
+        "2.1",
         "1.4"
       ],
       "primary_spec_points": [
+        "EDX_IGCSE_MATH_2_1",
         "EDX_IGCSE_MATH_1_4"
       ],
       "crossover_spec_points": [],
@@ -1988,6 +2010,7 @@
         "difficulty_basis": "Index laws on coefficient and variables",
         "tier": "Higher",
         "official_statements": [
+          "2.1",
           "1.4"
         ],
         "prerequisite_statements": [],
@@ -2605,7 +2628,7 @@
               0.023755226149752947,
               0.09240744473560447,
               0.9762447738502471,
-              0.5729053282268359
+              0.30251293422025133
             ]
           }
         ],
@@ -2697,10 +2720,19 @@
         "scheme_page_offset": 0,
         "scheme_regions": [
           {
+            "page": 16,
+            "bbox": [
+              0.023755226149752947,
+              0.2778539272996036,
+              0.9762447738502471,
+              0.5729053282268359
+            ]
+          },
+          {
             "page": 17,
             "bbox": [
               0.023755226149752947,
-              0.09240744473560447,
+              0.03359537727608681,
               0.9762447738502471,
               0.6343848686420749
             ]
@@ -2740,7 +2772,7 @@
             "page": 17,
             "bbox": [
               0.023755,
-              0.092407,
+              0.089048,
               0.976245,
               0.437946
             ]
@@ -2807,10 +2839,19 @@
         "scheme_page_offset": 0,
         "scheme_regions": [
           {
+            "page": 16,
+            "bbox": [
+              0.023755226149752947,
+              0.2778539272996036,
+              0.9762447738502471,
+              0.5729053282268359
+            ]
+          },
+          {
             "page": 17,
             "bbox": [
               0.023755226149752947,
-              0.09240744473560447,
+              0.03359537727608681,
               0.9762447738502471,
               0.6343848686420749
             ]
@@ -3911,7 +3952,7 @@
               0.041997,
               0.045137,
               0.958003,
-              0.643082
+              0.615761
             ]
           }
         ],
@@ -3933,5 +3974,5 @@
       "question_type": "multiple_choice"
     }
   ],
-  "build_signature": "fe24f90137ef799426039a7d855bde7181c028a8594588be00df65639f909328"
+  "build_signature": "8361cfff4dabf53d329fec6e0da98e40c695e18718c1d6f8b511cffc2ec16433"
 }
