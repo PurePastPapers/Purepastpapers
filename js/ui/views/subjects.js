@@ -4,7 +4,7 @@
 import { CATEGORY_GROUPS } from '../../config/app.config.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
-import { getBundle, getSubjects } from '../../data/content-repository.js';
+import { getBundle, getPublishedAvailability, getSubjects } from '../../data/content-repository.js';
 import { icon } from '../icons.js';
 import { addSubject, editSubject } from '../enrol.js';
 import { addSubjectButton, addSubjectTile, loadStudent, manageCard, questionAvailability, scopeBundle, subjectSummary, wireColourPicker } from '../student.js';
@@ -53,6 +53,12 @@ export async function mount(element, context) {
   const rules = browsing ? null : await schoolBoards();
   const pickable = (subject) => browsing || boardAllowed(rules, subject);
   const availability = new Map();
+  const published = browsing ? await getPublishedAvailability() : null;
+  const personalScope = (subjectId) => {
+    let preferences = null;
+    try { preferences = api.getProgress().preferences; } catch { return false; }
+    return Boolean(preferences?.moduleRoutes?.[subjectId] || preferences?.setTexts?.[subjectId]);
+  };
   const pending = new Set();
   let disposed = false;
   const enrolledAtStart = api.getProgress().enrolled_subjects;
@@ -81,8 +87,14 @@ export async function mount(element, context) {
         (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
     for (const subject of list) {
-      if (!browsing || pending.size >= MAX_BROWSE_CHECKS) break;
+      if (!browsing) break;
       if (availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
+      // Worked out when the site was published, unless this pupil has chosen modules or set texts.
+      if (published?.[subject.subject_id] && !personalScope(subject.subject_id)) {
+        availability.set(subject.subject_id, published[subject.subject_id]);
+        continue;
+      }
+      if (pending.size >= MAX_BROWSE_CHECKS) continue;
       pending.add(subject.subject_id);
       getBundle(subject.subject_id).then(bundle => {
         availability.set(subject.subject_id, questionAvailability(scopeBundle(bundle)));

@@ -21,3 +21,8 @@
 # Preview/version worker hostnames must not become search entries.
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# Content-hashed data copies (tools/perf/build-data-cache.mjs): a changed file gets a new
+# name, so browsers can keep these for good. data/cache-manifest.json is revalidated.
+/data/cache/*
+  Cache-Control: public, max-age=31536000, immutable
