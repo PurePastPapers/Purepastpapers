@@ -277,12 +277,17 @@ export function subjectDialog({ mode, boards = null, loadBoard = null, ...first 
           dialog.querySelector('[data-preview]').style.setProperty('--sc', swatchHex(input.value));
           dialog.querySelector('[data-text-fields]')?.style.setProperty('--sc', swatchHex(input.value));
         }
+        const set = (selector, text) => { const node = dialog.querySelector(selector); if (node) node.textContent = text; };
+        // The card's "learned" count follows "I've covered everything" as well as the tier.
+        const coveredFor = (counts) => String(dialog.querySelector('input[name="learned"]:checked')?.value === 'all' ? counts.leaves : counts.covered);
+        if (input.name === 'learned') {
+          set('[data-preview-covered]', coveredFor(board.countsFor(dialog.querySelector('input[name="tier"]:checked')?.value ?? board.startTier)));
+        }
         if (input.name === 'tier') {
           const counts = board.countsFor(input.value);
-          const set = (selector, text) => { const node = dialog.querySelector(selector); if (node) node.textContent = text; };
           set('[data-preview-tier]', input.value ? `${input.value} tier` : 'Tier not chosen');
           set('[data-preview-leaves]', String(counts.leaves));
-          set('[data-preview-covered]', String(counts.covered));
+          set('[data-preview-covered]', coveredFor(counts));
           set('[data-all-count]', String(counts.leaves));
           set('[data-all-tier]', input.value ? ` on ${input.value}` : '');
           const error = dialog.querySelector('.modal__error');

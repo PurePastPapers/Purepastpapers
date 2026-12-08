@@ -41,7 +41,7 @@ test('start and export use the latest valid custom duration immediately', {
   await enterAndClick('5', '[data-start-test]');
   await page.getByRole('heading', { name: /Custom 5 min test/ }).waitFor();
   const session = await page.evaluate(async () => {
-    const api = await import('/js/data/api.js?v=audit-fixes-1');
+    const api = await import('/js/data/api.js?v=teacher-preview-2');
     return api.getSession(location.hash.split('/').at(-1));
   });
   assert.equal(session.time_limit_minutes, 5);

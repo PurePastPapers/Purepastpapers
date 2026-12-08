@@ -1077,13 +1077,14 @@ export async function resetProgress() {
 
 // Homework uses the current cloud identity. Discard responses if the account
 // changed while a request was in flight, including responses containing pupil data.
-// The Teacher terminal preview (js/teacher/preview.js) answers every terminal call itself.
+// The Teacher terminal preview (js/teacher/preview.js) answers the terminal's calls itself.
+// Calls about the signed-in account (its notifications, its own classes) still reach the server.
 let teacherPreview = null;
 export function setTeacherPreview(handler) { teacherPreview = handler; }
 export const inTeacherPreview = () => Boolean(teacherPreview);
 
 async function terminalRpc(name, params = {}) {
-  if (teacherPreview) return teacherPreview(name, params);
+  if (teacherPreview && (!teacherPreview.handles || teacherPreview.handles(name))) return teacherPreview(name, params);
   const owner = cloudAccountId();
   if (!owner) throw new Error('Sign in with a cloud account to open this page.');
   const client = await getClient();
@@ -1262,6 +1263,7 @@ export const teacherClassHub = classId => terminalRpc('teacher_class_hub', { p_c
 export const teacherClassHubSummary = classId => terminalRpc('teacher_class_hub_summary', { p_class_id: classId });
 /** AI summary of common mistakes in a class's typed homework answers. Resolves to { status, ... }. */
 export async function teacherClassMistakes(classId, questions) {
+  if (teacherPreview) return { status: 'unavailable' };
   try {
     const client = await getClient();
     const { data, error } = await client.functions.invoke('class-mistakes', { body: { classId, questions } });

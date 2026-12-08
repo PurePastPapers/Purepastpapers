@@ -100,7 +100,7 @@ const ROUTES = [
   { path: '/join', load: joinView },
   { path: '/join/:code', load: joinView },
   { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
-  { path: '/teacher-preview', load: () => import('./teacher/preview.js?v=teacher-signup-1'), auth: true },
+  { path: '/teacher-preview', load: () => import('./teacher/preview.js?v=teacher-preview-2'), auth: true },
   { path: '/teacher-requests', load: () => import('./ui/views/teacher-requests.js?v=schools-3'), auth: true },
   { path: '/studio', load: () => import('./ui/views/studio.js'), auth: true },
 ].map((route) => {
@@ -204,8 +204,9 @@ async function handleRoute() {
   }
   cleanup = null;
 
-  if (api.inTeacherPreview?.() && !path.startsWith('/teacher')) {
-    (await import('./teacher/preview.js?v=teacher-signup-1')).endPreview(); // leaving the terminal ends the preview
+  if (api.inTeacherPreview?.() && path !== '/teacher' && !path.startsWith('/teacher/')) {
+    // Leaving the terminal ends the preview. /teacher-signup and /teacher-requests are not terminal pages.
+    (await import('./teacher/preview.js?v=teacher-preview-2')).endPreview();
   }
   shell.setRoute(path, route?.layout || null, full);
   tintPage(null); // subject pages set their own tint once they know the subject
