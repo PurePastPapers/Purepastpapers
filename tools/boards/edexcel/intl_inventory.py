@@ -33,6 +33,13 @@ SUBJECTS = {
                  file=r'^(4ea1)[-_](01r?|02r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
     '4ET1': dict(slug='edxigenglit', subject_id='EDX_IGCSE_ENGLIT_4ET1', spec='igcse16-eng-lit', queries=[None],
                  file=r'^(4et1)[-_](01r?|02r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
+    # Modular versions (first teaching September 2025); their papers are unit papers.
+    '4XEA1': dict(slug='edxigenglangmod', subject_id='EDX_IGCSE_ENGLANG_4XEA1', spec='igcse23-eng-lang-a-mod', queries=[None],
+                  file=r'^(4wea1|4wea2)[-_](01r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
+    '4XET1': dict(slug='edxigenglitmod', subject_id='EDX_IGCSE_ENGLIT_4XET1', spec='igcse23-eng-lit-mod', queries=[None],
+                  file=r'^(4wet1|4wet2)[-_](01r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
+    '4BS1': dict(slug='edxigbus', subject_id='EDX_IGCSE_BUS_4BS1', spec='igcse-business-2017', queries=[None],
+                 file=r'^(4bs1)[-_](01r?|02r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
 }
 
 

@@ -12,6 +12,9 @@ is left as extracted. Displayed questions are always source pixels.
 "Total for Question 23 is 5 marks)" is not taken as that single-part question's
 tariff. A "Total" followed on its line by "for" is read as "(Total".
 
+Some 4BS1 booklets kern a part label apart ("(f" then ")"); adjacent pieces on one
+line are joined back into "(f)".
+
     python3 tools/igcsemaths/extract.py SOURCES --output DIR [--workers N]
 """
 import re
@@ -33,6 +36,15 @@ def words_for(page):
         if m and 'a' <= letter <= 'h':
             w = {**w, 'text': f'({letter})', 'x1': w['x0'] + 12, 'decoded_label': True}
         out.append(w)
+    joined = []
+    for w in out:
+        prev = joined[-1] if joined else None
+        if prev and w['text'] == ')' and re.fullmatch(r'\*?\(([a-h]|[ivx]{1,4})', prev['text']) \
+                and abs(prev['top'] - w['top']) < 2 and 0 <= w['x0'] - prev['x1'] < 3:
+            joined[-1] = {**prev, 'text': prev['text'] + ')', 'x1': w['x1']}
+            continue
+        joined.append(w)
+    out = joined
     for i, w in enumerate(out):
         if w['text'] == 'Total' and any(o['text'] == 'for' and abs(o['top'] - w['top']) < 2 and o['x0'] > w['x1']
                                         for o in out):
