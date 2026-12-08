@@ -9,9 +9,13 @@
 -- catalogue card shows only from a published catalogue's current version that the
 -- caller is entitled to. Card ids are unique across current published versions, so
 -- one join gives the same rows as the two joins it replaces.
+-- Applied to the live database on 8 Dec 2026 (William approved in the project thread).
 
 create index if not exists flashcard_catalogue_material_card
   on public.flashcard_catalogue_material (catalogue_card_id);
+-- Lets the card-id lookup check catalogue and version from the index alone.
+create index if not exists flashcard_catalogue_material_card_cover
+  on public.flashcard_catalogue_material (catalogue_card_id) include (catalogue_id, version_id);
 
 create or replace function public.flashcard_my_catalogue_content()
 returns table(catalogue_card_id uuid, front text, back text, note_type text, variant text, tags text[], subdeck_path text)
