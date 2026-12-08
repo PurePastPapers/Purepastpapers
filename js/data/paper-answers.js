@@ -10,6 +10,9 @@ import { getClient } from './adapters/supabase-adapter.js';
 import { cloudAccountId } from './api.js';
 
 export const MAX_PAGES = 6;
+// A whole-paper script (js/ui/paper-script.js): one record per sitting, pages tagged with questions.
+export const MAX_SCRIPT_PAGES = 40;
+export const SCRIPT_DAYS = 90;
 const BUCKET = 'paper-answers';
 const LONG_SIDE = 1600;
 const PAGE_BYTES = 450_000;
@@ -18,6 +21,19 @@ const PDF_BUILD = '6.5.438.legacy';
 
 export const practiceKey = (responseId, partId) => `practice|${responseId}|${partId}`;
 export const homeworkKey = (homeworkId, questionId) => `homework|${homeworkId}|${questionId}`;
+export const scriptKey = (sessionId) => `script|${sessionId}|paper`;
+export const scriptSessionId = (key) => String(key || '').split('|')[1] || '';
+
+/** The pages of a script that hold a question part. */
+export const scriptPagesFor = (record, questionId) => (record?.pages || [])
+  .map((page, index) => ({ ...page, number: index + 1 }))
+  .filter((page) => (page.q || []).includes(questionId));
+
+/** When a script's pages are removed: 90 days after it was last changed. */
+export const scriptExpiry = (record) => {
+  const from = Date.parse(record?.updatedAt || '');
+  return Number.isFinite(from) ? new Date(from + SCRIPT_DAYS * 86_400_000) : null;
+};
 
 // Guest/demo pages, and object URLs for downloaded cloud pages.
 const localRecords = new Map();
@@ -76,7 +92,7 @@ async function loadPdfJs() {
   return pdfjs;
 }
 
-async function pdfPages(file, room, tooMany) {
+async function pdfPages(file, room, tooMany, max = MAX_PAGES) {
   const lib = await loadPdfJs();
   const task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
   let pdf;
@@ -86,8 +102,8 @@ async function pdfPages(file, room, tooMany) {
     throw new Error(`${file.name || 'This PDF'} could not be opened. If it has a password, remove it and try again.`);
   }
   try {
-    if (pdf.numPages > room) throw room === MAX_PAGES
-      ? new Error(`That PDF has ${pdf.numPages} pages. You can attach up to ${MAX_PAGES} pages for one answer.`) : tooMany();
+    if (pdf.numPages > room) throw room === max
+      ? new Error(`That PDF has ${pdf.numPages} pages. You can attach up to ${max} pages for ${max === MAX_PAGES ? 'one answer' : 'one paper'}.`) : tooMany();
     const pages = [];
     for (let number = 1; number <= pdf.numPages; number += 1) {
       const page = await pdf.getPage(number);
@@ -107,15 +123,16 @@ async function pdfPages(file, room, tooMany) {
 }
 
 /** Turn chosen files into JPEG pages ready to upload. `room` is how many pages may still be added. */
-export async function filesToPages(files, room = MAX_PAGES) {
+export async function filesToPages(files, room = MAX_PAGES, max = MAX_PAGES) {
   const list = [...files];
   if (!list.length) return [];
   const pages = [];
-  const tooMany = () => new Error(room < MAX_PAGES
-    ? `You can attach up to ${MAX_PAGES} pages for one answer. There is room for ${room} more.`
-    : `You can attach up to ${MAX_PAGES} pages for one answer.`);
+  const what = max === MAX_PAGES ? 'one answer' : 'one paper';
+  const tooMany = () => new Error(room < max
+    ? `You can attach up to ${max} pages for ${what}. There is room for ${room} more.`
+    : `You can attach up to ${max} pages for ${what}.`);
   for (const file of list) {
-    if (isPdf(file)) pages.push(...await pdfPages(file, room - pages.length, tooMany));
+    if (isPdf(file)) pages.push(...await pdfPages(file, room - pages.length, tooMany, max));
     else if (isImage(file)) {
       if (pages.length >= room) throw tooMany();
       pages.push(await imagePage(file));
@@ -155,10 +172,12 @@ export async function loadPaperAnswers(keys) {
  * removes the paper answer. Returns the saved record (or null when removed).
  */
 export async function savePaperAnswer(key, pages, previous = null) {
-  if (pages.length > MAX_PAGES) throw new Error(`You can attach up to ${MAX_PAGES} pages for one answer.`);
+  const max = key.startsWith('script|') ? MAX_SCRIPT_PAGES : MAX_PAGES;
+  if (pages.length > max) throw new Error(`You can attach up to ${max} pages for ${max === MAX_PAGES ? 'one answer' : 'one paper'}.`);
+  const tagsOf = (page) => (Array.isArray(page.q) && key.startsWith('script|') ? { q: page.q.slice(0, 60) } : {});
   const owner = cloud();
   if (!owner) {
-    const kept = pages.map((page) => page.blob ? { path: `local/${newName()}`, width: page.width, height: page.height, url: URL.createObjectURL(page.blob) } : page);
+    const kept = pages.map((page) => page.blob ? { path: `local/${newName()}`, width: page.width, height: page.height, url: URL.createObjectURL(page.blob), ...tagsOf(page) } : { ...page, ...tagsOf(page) });
     for (const page of previous?.pages || []) if (!kept.some((item) => item.path === page.path) && page.url) URL.revokeObjectURL(page.url);
     const record = kept.length ? { pages: kept, revision: (previous?.revision || 0) + 1, updatedAt: new Date().toISOString() } : null;
     if (record) localRecords.set(key, record); else localRecords.delete(key);
@@ -169,13 +188,13 @@ export async function savePaperAnswer(key, pages, previous = null) {
   try {
     const list = [];
     for (const page of pages) {
-      if (!page.blob) { list.push({ path: page.path, width: page.width, height: page.height }); continue; }
+      if (!page.blob) { list.push({ path: page.path, width: page.width, height: page.height, ...tagsOf(page) }); continue; }
       const path = `${owner}/${newName()}.jpg`;
       const { error } = await client.storage.from(BUCKET).upload(path, page.blob, { contentType: 'image/jpeg', upsert: false, cacheControl: '31536000' });
       if (error) throw new Error(/limit|quota|exceed/i.test(error.message || '') ? 'Your account has reached its limit for paper answer pages.' : 'Could not upload a page. Check your connection and try again.');
       uploaded.push(path);
       urlCache.set(path, Promise.resolve(URL.createObjectURL(page.blob)));
-      list.push({ path, width: page.width, height: page.height });
+      list.push({ path, width: page.width, height: page.height, ...tagsOf(page) });
     }
     if (cloud() !== owner) throw new Error('Your account changed. Nothing was saved.');
     const { data, error } = await client.rpc('save_paper_answer', { p_key: key, p_pages: list });
@@ -187,6 +206,25 @@ export async function savePaperAnswer(key, pages, previous = null) {
     if (uploaded.length) void client.storage.from(BUCKET).remove(uploaded).catch(() => {});
     throw error;
   }
+}
+
+/**
+ * Every script of the signed-in pupil: Map session id → record. Scripts past their 90 days
+ * are deleted here (pages and record) and left out.
+ */
+export async function loadScripts() {
+  const owner = cloud();
+  if (!owner) return new Map([...localRecords].filter(([key]) => key.startsWith('script|')).map(([key, record]) => [scriptSessionId(key), record]));
+  const client = await getClient();
+  const { data, error } = await client.from('paper_answers').select('answer_key, pages, revision, updated_at').eq('user_id', owner).like('answer_key', 'script|%');
+  if (error) throw new Error('Could not load your scripts.');
+  const scripts = new Map();
+  for (const row of data || []) {
+    const record = { pages: row.pages, revision: row.revision, updatedAt: row.updated_at };
+    if (scriptExpiry(record) < new Date()) { void savePaperAnswer(row.answer_key, [], record).catch(() => {}); continue; }
+    scripts.set(scriptSessionId(row.answer_key), record);
+  }
+  return scripts;
 }
 
 /** An object URL for one page image (downloaded once per tab). */
