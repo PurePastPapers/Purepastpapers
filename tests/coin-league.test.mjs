@@ -78,4 +78,10 @@ test('momentum and market share', () => {
   // 220 now, 150 a week ago, 80 two weeks ago: +46.7% vs +87.5%, so slowing.
   assert.ok(Math.abs(solo.coins[0].momentum - (70 / 1.5 - 87.5)) < 1e-9);
   assert.equal(solo.coins[0].share, 100);
+  // Daily share: day 1 A 10 vs B 5 (66.7%); last day both 140 (50%). Shares add to 100 every day.
+  assert.ok(Math.abs(a.shareSeries.at(-1) - 50) < 1e-9);
+  const first = a.shareSeries.findIndex((v) => v !== null);
+  assert.ok(Math.abs(a.shareSeries[first] - 200 / 3) < 1e-9);
+  a.shareSeries.forEach((v, i) => { if (v !== null) assert.ok(Math.abs(v + b.shareSeries[i] - 100) < 1e-9); });
+  assert.ok(a.shareSeries.slice(first).some((v, i, all) => i && v < all[i - 1]), 'share can fall');
 });
