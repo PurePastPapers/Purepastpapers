@@ -1,0 +1,401 @@
+{
+ "paper_id": "EDX_IAL_D1_2021_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "e4beecc15ca40f40da6761ef902d0bbedd0f04c8d40ff4ff7ed9ba3f16f9b2ff",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate a lower bound for the number of bins",
+     "difficulty_basis": "Total weight divided by capacity, rounded up",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply first-fit bin packing to twelve parcels",
+     "difficulty_basis": "Routine algorithm application",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Bubble sort the list into descending order, showing each pass",
+     "difficulty_basis": "Routine but long algorithm run",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply first-fit decreasing bin packing",
+     "difficulty_basis": "Uses sorted list from c, routine",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Complete early and late event times on an activity network",
+     "difficulty_basis": "Forward and backward pass on 16 activities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a cascade chart for the project",
+     "difficulty_basis": "Needs float and ordering of activities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum number of workers from the cascade chart",
+     "difficulty_basis": "Interpret chart with reference to times",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Trace a flow chart iteration to find a root, filling a table",
+     "difficulty_basis": "Careful multi-step iteration to 6 d.p.",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find starting values of a for which the flow chart fails",
+     "difficulty_basis": "Unfamiliar reasoning about algorithm behaviour",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete tables of least distances by inspection",
+     "difficulty_basis": "Reading shortest paths from network",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply nearest neighbour to get an upper bound and route",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret the route in terms of towns actually visited",
+     "difficulty_basis": "Short interpretation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Delete A and find a lower bound using a minimum spanning tree",
+     "difficulty_basis": "Several steps with MST and two edges",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find route inspection length by pairing odd nodes with start A end G",
+     "difficulty_basis": "Non-standard start and end, pairings",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Choose the starting vertex for Dijkstra and justify",
+     "difficulty_basis": "Reasoning about using one run for two targets",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply Dijkstra to find shortest routes to J and K",
+     "difficulty_basis": "Long labelling on 11 vertices",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the minimal route from F to H via A",
+     "difficulty_basis": "Read from Dijkstra results",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw an activity network from a precedence table with minimum dummies",
+     "difficulty_basis": "Many activities and dummies needed",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State which activity is guaranteed to be critical and why",
+     "difficulty_basis": "Reasoning about network structure",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State minimum completion time and the critical path",
+     "difficulty_basis": "Count longest path with equal durations",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Explain why y < x + 7 from CD not being in the MST",
+     "difficulty_basis": "Algebraic reasoning about MST property",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show y > 2x and find two more constraints from Prim order",
+     "difficulty_basis": "Multi-step reasoning with Prim selection",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Represent four inequalities on a grid",
+     "difficulty_basis": "Plot lines and shade regions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Read integer pairs (x, y) from the feasible region",
+     "difficulty_basis": "Integer points in region",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find x and y from MST total weight 73",
+     "difficulty_basis": "Multi-step algebra from MST edges",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

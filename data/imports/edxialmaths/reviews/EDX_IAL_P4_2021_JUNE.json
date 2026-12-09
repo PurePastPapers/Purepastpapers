@@ -1,0 +1,321 @@
+{
+ "paper_id": "EDX_IAL_P4_2021_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "e858c05494d13d0f9457a77fab2a1ae49f0be4d925f112670358abc3b7677fd1",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k, then A and B, from a binomial expansion with rational power",
+     "difficulty_basis": "Match coefficients, then evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the expansion with a chosen x to approximate 1.15 to 6 d.p.",
+     "difficulty_basis": "Choose x, substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact volume of revolution of a region between a curve and y = 9",
+     "difficulty_basis": "Subtract volumes, power integration with limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the time to fill the bowl from the volume and the rate",
+     "difficulty_basis": "Divide the full volume by the rate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the chain rule on V = f(h) to find dh/dt at h = 5",
+     "difficulty_basis": "Related rates with a given dV/dt",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate with the substitution u = sqrt(x), giving the answer as a ln b",
+     "difficulty_basis": "Substitution with partial fraction style result",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate implicitly with a product and exponential",
+     "difficulty_basis": "Implicit differentiation, rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the tangents at two points and the point R where they meet",
+     "difficulty_basis": "Gradients at O and P, intersect lines",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show and evaluate the area under a parametric curve exactly",
+     "difficulty_basis": "Parametric integral, double-angle, substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the parametric curve satisfies a linear Cartesian equation",
+     "difficulty_basis": "Eliminate t using cos 2t",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the range of the linear function on the given domain",
+     "difficulty_basis": "Evaluate at the end points",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_1",
+      "EDX_IAL_MATH_P4_7_2",
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the unit vector parallel to the line",
+     "difficulty_basis": "Magnitude then divide",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6",
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the point X on l closest to the origin",
+     "difficulty_basis": "Perpendicular scalar product condition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_5",
+      "EDX_IAL_MATH_P4_7_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact area of triangle OXA",
+     "difficulty_basis": "Base and height using vectors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a separable differential equation for y^2 in terms of x",
+     "difficulty_basis": "Separate, integrate with exponential, constant",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the horizontal asymptote of y^2 = g(x)",
+     "difficulty_basis": "Limit of g as x grows",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_3",
+      "EDX_IAL_MATH_P4_7_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show c = 3b - 2a from the ratio AB : AC",
+     "difficulty_basis": "Position vectors with a ratio",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by contradiction that n^2 a multiple of 3 gives n a multiple of 3",
+     "difficulty_basis": "Standard contradiction argument",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

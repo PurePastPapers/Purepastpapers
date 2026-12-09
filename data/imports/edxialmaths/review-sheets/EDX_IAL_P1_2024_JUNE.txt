@@ -1,0 +1,28 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_P1_2024_JUNE.json; every line lead-checked (Q1 corrected: integration, not differentiation).
+1 | - | 5.2 1.1 | e | Integrate a sum of fractional and negative power terms, simplifying each term | Direct term-by-term rule after rewriting roots as indices
+2 | a | 1.1 | e | Rewrite 2^(n+3) in terms of m using m = 2^n | One application of the index laws
+2 | b | 1.1 | m | Rewrite 16^(3n) as a power of 2 then express in terms of m | Needs 16 = 2^4 then two index steps
+2 | b(ii)@ii | 1.2 | m | Solve x root3 - 3 = x + 3 by factoring x and rationalising the denominator | Several steps with surd rationalisation, no calculator
+3 | a | 1.12 1.11 | m | Sketch y = f(x+3) from a given curve, translating and marking intercepts | Horizontal translation with a repeated root and intercepts to track
+3 | b | 1.12 1.11 | m | Sketch y = f(-3x) from a given curve, reflecting and stretching horizontally | Combined reflection and stretch, easy to slip on intercepts
+4 | a | 1.4 1.6 | m | Equate two curves and use a zero discriminant to show a given equation in k | Link between single meeting point and discriminant of a quadratic
+4 | b | 1.5 1.6 ; 1.4 | m | Solve the repeated-root quadratic for k, then find the coordinates of P | Substitute k then solve a perfect-square quadratic
+5 | a | 3.2 | e | Find the area of a sector with radius 6 and angle 1.3 rad | Direct use of the sector area formula
+5 | b | 3.1 | m | Use the cosine rule in triangle ABE to find angle ABE in radians | Cosine rule with three known sides and radian output
+5 | c | 3.1 3.2 ; 3.3 | h | Combine triangle ABE, sector BDE and right triangle BCD areas for total area | Multi-region area needing derived angle DBC and right-angle trig
+6 | a | 1.6 1.5 | m | Substitute the line into the curve and solve the quadratic to find P and Q | Rearrange, factorise quadratic, then find both y coordinates
+6 | b | 1.8 1.7 | h | Write inequalities defining a region bounded by curve, line and x-axis | Must choose correct boundaries and directions for three constraints
+7 | a(ii) | 4.2 4.1 | e | Differentiate a cubic and then differentiate again to get the second derivative | Routine repeated term-by-term differentiation
+7 | b | 4.2 1.6 | m | Set f'(x) equal to f''(x) at x = 5 and solve for k | Equate derivatives and substitute, then solve a linear equation
+7 | c | 1.5 1.6 ; 4.2 | m | Solve the resulting quadratic to find the other intersection point B | Factorise using known root then find the y coordinate
+8 | a | 1.11 1.10 | m | Factorise a cubic and sketch it with its axis intercepts | Factorise 4 - x^2 then sketch a cubic with three roots
+8 | b | 1.11 | e | Show the intersection of the cubic and reciprocal gives a given quartic | One line of algebraic rearrangement
+8 | c | 1.4 1.9 1.11 | h | Find A so the quartic has four distinct roots using the discriminant on x^2 | Hidden quadratic in x^2 with sign conditions on roots
+9 | a | 2.1 | e | Find the equation of a line through two points in the form px + qy + r = 0 | Standard gradient and point-slope method
+9 | b | 2.1 1.5 | m | Find the two points on y = 2 at a given distance from B | Distance equation leading to a quadratic with two solutions
+9 | c | 2.1 | m | Choose the nearer C and compute the minimum triangle area | Base along horizontal line, compare two cases
+10 | a | 4.3 2.2 2.1 | m | Find f'(4), form the perpendicular gradient and write the normal equation | Multi-step: gradient, perpendicular slope, line equation
+10 | b | 5.2 5.1 1.1 | h | Expand and integrate f'(x) with fractional powers, find the constant using P | Rewrite in indices, integrate each term, then use the point
+11 | a | 3.3 | e | Write the coordinates of the maximum point of y = 12 sin x | Recall the max of a sine curve
+11 | b | 3.3 1.12 | m | Find the minimum point of the vertically shifted sine curve | Find k from the maximum then locate the minimum
+11 | c(ii) | 3.3 1.12 | h | Find the smallest positive B from a given minimum point of a shifted sine | Horizontal translation reasoning with periodicity

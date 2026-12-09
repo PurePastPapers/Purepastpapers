@@ -1,0 +1,381 @@
+{
+ "paper_id": "EDX_IAL_P3_2021_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "790d666b0cbfc96f229a247d3a4413ba96e587abb4db80fd9c0ec6ee4ee399b3",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the stationary point x satisfies an arctan equation using calculus",
+     "difficulty_basis": "Product rule then rearrange to given form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply the iteration formula to find x2 and x6",
+     "difficulty_basis": "Repeated calculator iteration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Simplify (1 - cos2x)/(2 sin2x) to k tan x",
+     "difficulty_basis": "Double angle formulae",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_2_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a trig equation in tan using part (a)",
+     "difficulty_basis": "Use part (a) and sec^2 identity to form a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate 12/(2x-1)^2",
+     "difficulty_basis": "Reverse chain rule on a power",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_1",
+      "EDX_IAL_MATH_P3_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write the fraction as A + B/(x+2) then integrate exactly",
+     "difficulty_basis": "Algebraic division then logarithmic integral",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the equation fg(x) = 3",
+     "difficulty_basis": "Composition of functions then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the inverse function f^-1",
+     "difficulty_basis": "Rearrange for x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch g and g^-1 with axis intercepts",
+     "difficulty_basis": "Reflect in y = x with restricted domain",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p and q from a log graph with two points",
+     "difficulty_basis": "Linearise and use gradient and intercept",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the rate of growth at t = 6 days",
+     "difficulty_basis": "Differentiate exponential model with base q",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch the graphs of y = k - 2∣x∣ and y = ∣k/(2x-3)∣",
+     "difficulty_basis": "Modulus graphs with intercepts in terms of k",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a modulus equation in terms of k",
+     "difficulty_basis": "Choose correct branches, algebraic solving with a parameter",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate x = 6 sin^2(pi y/2) to find dy/dx as a function of x",
+     "difficulty_basis": "Inverse derivative with trig identity and rearrangement",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the initial number of fish",
+     "difficulty_basis": "Substitute t = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the upper limit of the population",
+     "difficulty_basis": "Let t tend to infinity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the time when there are 500 fish",
+     "difficulty_basis": "Rearrange with ln and convert to months",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dN/dt has the given form by the quotient rule",
+     "difficulty_basis": "Quotient rule with exponentials",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find T given dN/dt = 8 without a calculator",
+     "difficulty_basis": "Quadratic in e^0.3t then take logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Express 12 sin x - 5 cos x in the form R sin(x - alpha)",
+     "difficulty_basis": "Standard harmonic form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum of g and the smallest theta where it occurs",
+     "difficulty_basis": "Use part (a) with a shift",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the range of h",
+     "difficulty_basis": "Use the range of the harmonic form then square it",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

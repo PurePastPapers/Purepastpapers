@@ -1,0 +1,334 @@
+{
+ "paper_id": "EDX_IAL_P4_2024_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "8d8aa857c58bfe6975dee1f344c944d86edba1aa5817dc875170fa03ff61ce67",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Binomial expansion of (1-4x)^(-1/3) to x^3",
+     "difficulty_basis": "Routine expansion with simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find A, B, C in partial fractions with repeated factor",
+     "difficulty_basis": "Standard decomposition with squared denominator",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_3",
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate partial fractions between limits; exact answer form p ln q + r",
+     "difficulty_basis": "Integration with repeated factor and logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Implicit differentiation of y^2x+3y=4x^2+k",
+     "difficulty_basis": "Product rule within implicit differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use P(p,2) is minimum turning point to find k",
+     "difficulty_basis": "Numerator zero and curve equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Slant height l in terms of r using Pythagoras",
+     "difficulty_basis": "One-step geometry",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rate of change of surface area using chain rule",
+     "difficulty_basis": "Connected rates with product of r and l",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate x^2 cos2x by parts twice",
+     "difficulty_basis": "Repeated integration by parts",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Separate variables and integrate using result of (a)",
+     "difficulty_basis": "Separation then use of part (a) with form y^n",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p so lines intersect",
+     "difficulty_basis": "Equate components and solve simultaneously",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Position vector of intersection point",
+     "difficulty_basis": "Substitute parameter",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Acute angle between directions",
+     "difficulty_basis": "Scalar product of direction vectors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7",
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Coordinates of B with AB perpendicular to l2",
+     "difficulty_basis": "Scalar product with a parametric point",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show integral equals (e^2pi -1)/8 by substitution",
+     "difficulty_basis": "Recognising derivative of exponent and cos^2 form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Volume of revolution using part (a)",
+     "difficulty_basis": "Square y and relate to given integral",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove y=2x+x^3+cos x has no stationary points by contradiction",
+     "difficulty_basis": "Assume dy/dx=0 and derive contradiction using bounds",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find dy/dx for parametric sec and tan form",
+     "difficulty_basis": "Differentiate both and simplify",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Tangent equation at t=pi/3",
+     "difficulty_basis": "Exact values with surds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show Cartesian equation with constants A and B",
+     "difficulty_basis": "Eliminate parameter using identities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

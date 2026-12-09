@@ -78,6 +78,276 @@ export const SET_TEXTS = Object.freeze({
       },
     ],
   },
+  EDX_IGCSE_ENGLIT_4ET1: {
+    "slots": [
+      {
+        "id": "prose",
+        "label": "Paper 1, Section C: modern prose",
+        "options": [
+          {
+            "id": "to-kill-a-mockingbird",
+            "title": "To Kill a Mockingbird",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_1"
+            ]
+          },
+          {
+            "id": "of-mice-and-men",
+            "title": "Of Mice and Men",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_2"
+            ]
+          },
+          {
+            "id": "the-whale-rider",
+            "title": "The Whale Rider",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_3"
+            ]
+          },
+          {
+            "id": "the-joy-luck-club",
+            "title": "The Joy Luck Club",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_4"
+            ]
+          },
+          {
+            "id": "things-fall-apart",
+            "title": "Things Fall Apart",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_5"
+            ]
+          }
+        ],
+        "elsewhere": "Klara and the Sun, Western Lane (no public papers yet)"
+      },
+      {
+        "id": "drama",
+        "label": "Paper 2, Section A: modern drama",
+        "options": [
+          {
+            "id": "a-view-from-the-bridge",
+            "title": "A View from the Bridge",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_1"
+            ]
+          },
+          {
+            "id": "an-inspector-calls",
+            "title": "An Inspector Calls",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_2"
+            ]
+          },
+          {
+            "id": "the-curious-incident-of-the-dog-",
+            "title": "The Curious Incident of the Dog in the Night-time",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_3"
+            ]
+          },
+          {
+            "id": "kindertransport",
+            "title": "Kindertransport",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_4"
+            ]
+          },
+          {
+            "id": "death-and-the-king-s-horseman",
+            "title": "Death and the King’s Horseman",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heritage",
+        "label": "Paper 2, Section B: literary heritage text",
+        "options": [
+          {
+            "id": "romeo-and-juliet",
+            "title": "Romeo and Juliet",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_1"
+            ]
+          },
+          {
+            "id": "macbeth",
+            "title": "Macbeth",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_2"
+            ]
+          },
+          {
+            "id": "the-merchant-of-venice",
+            "title": "The Merchant of Venice",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_3"
+            ]
+          },
+          {
+            "id": "pride-and-prejudice",
+            "title": "Pride and Prejudice",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_4"
+            ]
+          },
+          {
+            "id": "great-expectations",
+            "title": "Great Expectations",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_5"
+            ]
+          },
+          {
+            "id": "the-scarlet-letter",
+            "title": "The Scarlet Letter",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  EDX_IGCSE_ENGLIT_4XET1: {
+    "slots": [
+      {
+        "id": "prose",
+        "label": "Unit 1, Section C: modern prose",
+        "options": [
+          {
+            "id": "to-kill-a-mockingbird",
+            "title": "To Kill a Mockingbird",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_1"
+            ]
+          },
+          {
+            "id": "of-mice-and-men",
+            "title": "Of Mice and Men",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_2"
+            ]
+          },
+          {
+            "id": "the-whale-rider",
+            "title": "The Whale Rider",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_3"
+            ]
+          },
+          {
+            "id": "the-joy-luck-club",
+            "title": "The Joy Luck Club",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_4"
+            ]
+          },
+          {
+            "id": "things-fall-apart",
+            "title": "Things Fall Apart",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_5"
+            ]
+          }
+        ],
+        "elsewhere": "Klara and the Sun, Western Lane (no public papers yet)"
+      },
+      {
+        "id": "drama",
+        "label": "Unit 2, Section A: modern drama",
+        "options": [
+          {
+            "id": "a-view-from-the-bridge",
+            "title": "A View from the Bridge",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_1"
+            ]
+          },
+          {
+            "id": "an-inspector-calls",
+            "title": "An Inspector Calls",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_2"
+            ]
+          },
+          {
+            "id": "the-curious-incident-of-the-dog-",
+            "title": "The Curious Incident of the Dog in the Night-time",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_3"
+            ]
+          },
+          {
+            "id": "kindertransport",
+            "title": "Kindertransport",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_4"
+            ]
+          },
+          {
+            "id": "death-and-the-king-s-horseman",
+            "title": "Death and the King’s Horseman",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heritage",
+        "label": "Unit 2, Section B: literary heritage text",
+        "options": [
+          {
+            "id": "romeo-and-juliet",
+            "title": "Romeo and Juliet",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_1"
+            ]
+          },
+          {
+            "id": "macbeth",
+            "title": "Macbeth",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_2"
+            ]
+          },
+          {
+            "id": "the-merchant-of-venice",
+            "title": "The Merchant of Venice",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_3"
+            ]
+          },
+          {
+            "id": "pride-and-prejudice",
+            "title": "Pride and Prejudice",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_4"
+            ]
+          },
+          {
+            "id": "great-expectations",
+            "title": "Great Expectations",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_5"
+            ]
+          },
+          {
+            "id": "the-scarlet-letter",
+            "title": "The Scarlet Letter",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   EDUQAS_GCSE_ENGLIT_C720QS: {
     slots: [
       {

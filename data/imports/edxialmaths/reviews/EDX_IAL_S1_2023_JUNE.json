@@ -1,0 +1,480 @@
+{
+ "paper_id": "EDX_IAL_S1_2023_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "788b481e854034142825c363cdc8df6233d4475519d55a957941fa31e3f98d4d",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate people between 22 and 45 km from histogram using frequency density",
+     "difficulty_basis": "Find scale from given group and use partial bars",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate median distance from histogram by interpolation",
+     "difficulty_basis": "Locate median class and interpolate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate mean from grouped histogram data",
+     "difficulty_basis": "Midpoints with frequencies from bar areas",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate Stt and Sww from given sums",
+     "difficulty_basis": "Routine formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate product moment correlation coefficient",
+     "difficulty_basis": "Direct formula using summary values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show regression line of w on t is w=-16.7+4.77t",
+     "difficulty_basis": "Calculate gradient and intercept from summaries",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret the gradient of the regression line",
+     "difficulty_basis": "Standard interpretation in context",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Explain why extrapolation to tail length 2 cm is unsuitable",
+     "difficulty_basis": "Outside data range",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Correlation after linear coding",
+     "difficulty_basis": "Unchanged by coding",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write regression line of y on x from coded variables",
+     "difficulty_basis": "Substitute coding into given line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Mean length from coded sums",
+     "difficulty_basis": "Decode mean",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Variance from coded sums",
+     "difficulty_basis": "Standard formula with coded data",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Maximum number of salmon in an interval using box plot quartiles",
+     "difficulty_basis": "Reading quartiles and reasoning about counts",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4",
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show no outliers by 1.5 x IQR rule from box plot",
+     "difficulty_basis": "Calculate fences and compare with extremes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete tree diagram with given probabilities",
+     "difficulty_basis": "Fill branches from percentages",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Probability counter is A and not red",
+     "difficulty_basis": "Product along one branch",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Probability that the counter is red",
+     "difficulty_basis": "Sum of three branch products",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Probability labelled C given red",
+     "difficulty_basis": "Conditional probability using part (c)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show k=1/30 from sum of probabilities",
+     "difficulty_basis": "Sum probability function to 1",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Exact P(1<Y<=4)",
+     "difficulty_basis": "Sum selected probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Exact E(Y)",
+     "difficulty_basis": "Standard expected value sum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2",
+      "EDX_IAL_MATH_S1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P(Y>=X) with X=15-2Y",
+     "difficulty_basis": "Solve inequality in Y then sum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find Var(X) with X=15-2Y",
+     "difficulty_basis": "Need E(Y^2) then linear transformation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "P(A or C) for mutually exclusive events",
+     "difficulty_basis": "Addition law",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show P(B)=0.18 using conditional probability and union",
+     "difficulty_basis": "Multiplication and addition laws",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Draw Venn diagram with independent B and C and exclusive A and C",
+     "difficulty_basis": "Several constraints to find all region probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show P(J>510)=0.3446 by standardising",
+     "difficulty_basis": "Standardise and use tables",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find d with P(J>d)=0.9192",
+     "difficulty_basis": "Inverse normal with negative z",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Probability all 5 bags give less than 510 ml",
+     "difficulty_basis": "Power of single probability",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find r and k from two normal probability conditions",
+     "difficulty_basis": "Simultaneous equations from two z values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

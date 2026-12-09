@@ -1,0 +1,388 @@
+{
+ "paper_id": "EDX_IAL_P4_2023_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "58ea52f24bac6f1601dd0b022eb3b31faff01840998717eee1d83c65ef1e2e4e",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (2+5x)^(-?) binomially to four terms",
+     "difficulty_basis": "Factor out constant, fractional/negative index",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State range of x for valid expansion",
+     "difficulty_basis": "Modulus condition from expansion",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dx/dt=k/x for cube with constant area rate",
+     "difficulty_basis": "Chain rule on surface area",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dV/dt is a power of V",
+     "difficulty_basis": "Chain rule, express x via V",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate x^2 e^(2x) by parts, exact value",
+     "difficulty_basis": "Parts twice with limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use substitution to show integral equals a ln b",
+     "difficulty_basis": "Choose substitution, change limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by contradiction that k + 9/k >= 6",
+     "difficulty_basis": "Assume negation, derive contradiction",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show result fails for some real numbers",
+     "difficulty_basis": "Counter example with negative k",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Implicit differentiation for dy/dx",
+     "difficulty_basis": "Products and powers of x and y",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find k using normal y=x at P",
+     "difficulty_basis": "Gradient condition and substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the intersection point of two lines",
+     "difficulty_basis": "Read common point",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7",
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find cos theta between the two lines",
+     "difficulty_basis": "Scalar product of directions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_5",
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact area of isosceles triangle QPR",
+     "difficulty_basis": "Lengths and angle from part (b)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_5",
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find coordinates of possible points R",
+     "difficulty_basis": "Equal distance on a line, two solutions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show k=1.8 from initial population",
+     "difficulty_basis": "Substitute t=0",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find long-term population from model",
+     "difficulty_basis": "Limit as t tends to infinity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write 9/(x(9-2x)) in partial fractions",
+     "difficulty_basis": "Standard decomposition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4",
+      "EDX_IAL_MATH_P4_6_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve differential equation to show given result",
+     "difficulty_basis": "Separate, partial fractions, log laws",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State long-term population of second model",
+     "difficulty_basis": "Limit of exponential",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State value of k where curve meets x-axis",
+     "difficulty_basis": "Set y=0, find t then x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx is lambda cosec t",
+     "difficulty_basis": "Parametric differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find y coordinate of N on tangent",
+     "difficulty_basis": "Tangent at parameter, set x=0",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find exact volume by algebraic integration",
+     "difficulty_basis": "Squared trig integral, parametric limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

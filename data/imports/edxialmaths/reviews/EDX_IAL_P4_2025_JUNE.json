@@ -1,0 +1,357 @@
+{
+ "paper_id": "EDX_IAL_P4_2025_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "603270e34f2f492aa3caa77ab7d66e4b8f954b1e2d7340a517135f039e4f2ddd",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "easy",
+     "summary": "Find y coordinates of P for given x",
+     "difficulty_basis": "Substitute x, solve a quadratic in y",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find tangent at P by implicit differentiation",
+     "difficulty_basis": "Products, exponentials, integer form",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show rate of change of radius is inversely proportional to r^2",
+     "difficulty_basis": "Chain rule with sphere volume",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve separable differential equation with condition",
+     "difficulty_basis": "Separate, integrate trig, use given point",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write f(x) in partial fractions with linear factors",
+     "difficulty_basis": "Three linear factors",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_3",
+      "EDX_IAL_MATH_P4_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate partial fractions, exact value in logs",
+     "difficulty_basis": "Logs of linear terms, combine",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find normal to parametric curve at P",
+     "difficulty_basis": "Parametric derivative, point t=2",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show Cartesian equation in given form",
+     "difficulty_basis": "Eliminate t from rational parametrics",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write vector equation of line AB",
+     "difficulty_basis": "Position and direction vector",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7",
+      "EDX_IAL_MATH_P4_7_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find exact values of alpha from angle BAC",
+     "difficulty_basis": "Scalar product, solve quadratic with surds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Transform integral using substitution u=tan x",
+     "difficulty_basis": "Rewrite with sec^2=1+tan^2",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate the transformed expression",
+     "difficulty_basis": "Standard integral in u",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (4+x)^(-1/2) to three non-zero terms",
+     "difficulty_basis": "Factor out constant, fractional index",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State expansion of (4-x)^(-1/2) from part (a)",
+     "difficulty_basis": "Replace x by -x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show expansion for 1/sqrt(16-x^2) form",
+     "difficulty_basis": "Combine two series",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use series to approximate a root as a rational",
+     "difficulty_basis": "Choose x, simplify fraction",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show volume of revolution integral and find constants",
+     "difficulty_basis": "Square the function",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate e^x cos x by parts",
+     "difficulty_basis": "Parts twice, rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1",
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find paperweight volume from parts (a) and (b)",
+     "difficulty_basis": "Evaluate integral, double the solid",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Prove inequality by contradiction on 90 to 180 degrees",
+     "difficulty_basis": "Assume negation, use sign of trig",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+ "paper_id": "EDX_IAL_S1_2020_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "8894bf366d493ea41243e2e743abbfc93177e45c4cc1ea5a4613cfd9d3225875",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3",
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k from the probabilities then compute E(X)",
+     "difficulty_basis": "Sum probabilities to find k then expectation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete the tree diagram using p and q",
+     "difficulty_basis": "Complementary probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(water) from the tree diagram",
+     "difficulty_basis": "Sum of branches",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Form a linear equation from independence of V and W",
+     "difficulty_basis": "Set P(V and W) = P(V)P(W) in p and q",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find p and q using conditional probability",
+     "difficulty_basis": "Simultaneous equations from conditional information",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Decide if water drinkers most often choose fish",
+     "difficulty_basis": "Compare conditional probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the proportion of jumps over 4.3 m",
+     "difficulty_basis": "Standardise and use tables",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find d for the top 80 percent",
+     "difficulty_basis": "Inverse normal with negative z",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the distance for the top third of medal winners",
+     "difficulty_basis": "Convert to a conditional proportion then inverse normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the probability of at least one gold medal in 3 winners",
+     "difficulty_basis": "Complement of none using probability 1/3",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Determine the outliers using the 1.5 x IQR rule",
+     "difficulty_basis": "Find fences from the quartiles",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a box plot with outliers",
+     "difficulty_basis": "Plot quartiles, whiskers and marked outliers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Describe the skewness from the quartiles",
+     "difficulty_basis": "Compare the quartile distances from the median",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Redraw the box plot with the new lower quartile",
+     "difficulty_basis": "Reposition quartile and whiskers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1",
+      "EDX_IAL_MATH_S1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Give ranges for the two new students' marks",
+     "difficulty_basis": "Reason from the unchanged median and upper quartile",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1",
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use the regression line to estimate rent",
+     "difficulty_basis": "Substitute with unit conversion",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate Syy and Sxx from the summary data",
+     "difficulty_basis": "Standard formulae",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the product moment correlation coefficient",
+     "difficulty_basis": "Needs Sxy from regression gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show Sxy is unchanged with the added shop",
+     "difficulty_basis": "Show the new point is at the mean",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the regression line for 11 shops",
+     "difficulty_basis": "Update means and keep gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Comment on extrapolation to 3000 m2",
+     "difficulty_basis": "Outside the data range",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show E(A) = 3.5",
+     "difficulty_basis": "Sum of a P(A = a)",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find Var(A)",
+     "difficulty_basis": "Use E(A^2) - E(A)^2",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Name the distribution of B",
+     "difficulty_basis": "Discrete uniform",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_4",
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find k from E(B) = E(A) with a reason",
+     "difficulty_basis": "Mean of uniform values equals 3.5",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the probability Tim wins with reasoning",
+     "difficulty_basis": "Compare standardised values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the largest P(X > 3.5) achievable",
+     "difficulty_basis": "Compare all combinations of mu and sigma",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the probability of achieving the best outcome",
+     "difficulty_basis": "Combine independent spinner and die outcomes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

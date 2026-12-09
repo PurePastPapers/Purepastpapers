@@ -1,0 +1,496 @@
+{
+ "paper_id": "EDX_IAL_P3_2023_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "5206c3b9f755e34d925ac5852d2d6eb0df8ca15302fb53ef55efc64ab41d1e4c",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show a root of f(x) lies in [1, 2] by a sign change",
+     "difficulty_basis": "Evaluate f(1) and f(2)",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Iterate a recurrence to find x2 and the root to 4 d.p.",
+     "difficulty_basis": "Repeated calculator iteration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find ff(6) for a rational function",
+     "difficulty_basis": "Composition by substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the inverse function f^-1",
+     "difficulty_basis": "Rearrange rational expression",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact a with gf(a) = 7",
+     "difficulty_basis": "Composition then solve, keep domain",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Prove cos 2A = 2cos^2 A - 1 using cos(A + B)",
+     "difficulty_basis": "Standard proof with identity",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate 5 - 4cos^2 3x exactly using the double angle identity",
+     "difficulty_basis": "Rewrite then integrate over limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State A from N = 32 at t = 0",
+     "difficulty_basis": "Substitute t = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find T for sales of 100 000",
+     "difficulty_basis": "Solve exponential equation with ln",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4",
+      "EDX_IAL_MATH_P3_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the rate of increase in sales at t = 7",
+     "difficulty_basis": "Differentiate exponential and evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Explain why the model fails for sales of 150 000",
+     "difficulty_basis": "Upper limit of model is 125",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx via the quotient rule for a ln-based function",
+     "difficulty_basis": "Quotient rule with chain rule on ln",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the x coordinates of three turning points",
+     "difficulty_basis": "Solve product equation including ln condition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the upper limit for k from the number of turning points",
+     "difficulty_basis": "Condition from ln equation having solutions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find S at t = 2 from a log model",
+     "difficulty_basis": "Substitute and convert from log form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the equation S = p q^t from a given log relation",
+     "difficulty_basis": "Take powers of 10 to get p and q",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret the constant q in the model",
+     "difficulty_basis": "q is the yearly factor of change",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the range of a Gaussian-type function",
+     "difficulty_basis": "Maximum from exponent and positive limit",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show f'(x) takes a given form using product and chain rule",
+     "difficulty_basis": "Differentiate product with exponential",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2",
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact range of k for two intersections",
+     "difficulty_basis": "Turning point, shape and range reasoning",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_2_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Prove an identity with cosec 2 theta and cos 2 theta",
+     "difficulty_basis": "Multi-step trig identity proof",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_2_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a trig equation using the part (a) result",
+     "difficulty_basis": "Reduce to quadratic in sec, exclude values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the asymptote value k for a log curve",
+     "difficulty_basis": "Argument of ln equals zero",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the y coordinate of A and exact x coordinate of B",
+     "difficulty_basis": "Substitute x = 0, solve modulus equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a modulus-log inequality with exact answers",
+     "difficulty_basis": "Split into two cases, ln inequalities, domain",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the exact y of P from a sine-squared curve",
+     "difficulty_basis": "Arcsin of an exact value",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate x with respect to y",
+     "difficulty_basis": "Chain rule on sin squared",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3",
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show dy/dx in the form 1/(q + r(x + s)^2)",
+     "difficulty_basis": "Reciprocal and rewrite using trig identities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "difficulty": "medium",
+     "summary": "State the minimum of dy/dx and where it occurs",
+     "difficulty_basis": "Use the form from part (c)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

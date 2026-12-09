@@ -1,0 +1,27 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2021_OCTOBER.json
+1 | a | 2.2 | e | Define the term path in a network | Single definition recall
+1 | b | 2.2 | m | Apply Dijkstra to find shortest path A to J and its length | Full labelling on 10 nodes
+1 | c | 2.2 | m | Find shortest return path J to A via G | Must combine two routes with a constraint
+2 | - | 5.1 | m | Formulate triangle angle problem as an LP in x and y | Eliminate z and simplify constraints
+3 | a | 2.1 | m | Use Prim's algorithm from A on a distance table | Table form, 8 vertices
+3 | b | 2.1 | e | State the weight of the minimum spanning tree | Sum the chosen arcs
+3 | c | 3.3 3.2 | e | Double the MST weight for an initial upper bound | Standard one-step rule
+3 | d | 3.4 | m | Show two nearest neighbour routes from A with costs | Tie handling and two routes
+3 | e | 3.3 | e | State best upper bound from earlier results | Choose smaller bound
+3 | f | 3.3 | m | Delete A, find MST of remainder and add two least arcs | Several steps, method must be shown
+3 | g | 3.3 | e | State interval containing the optimal cost | Combine lower and upper bounds
+4 | a | 4.2 | e | Complete the precedence table from the network | Read dependencies from arcs
+4 | b | 4.3 | m | Use event times and cascade chart to find v, w, x, y, z | Link chart with event times
+4 | c | 4.4 | m | Calculate lower bound for number of workers | Total duration over project time
+4 | d | 4.4 | m | Construct scheduling diagram with fewest workers | Resource scheduling with float
+4 | e | 4.3 4.4 | m | Find new completion time and critical path after delay | Re-run forward and backward pass
+5 | a | 3.1 | m | Route inspection: pair odd nodes, find length and repeated lanes | Pairings of four odd nodes
+5 | b | 3.1 | e | State how many times C appears in the route | Count from vertex degree
+5 | c | 3.1 | m | Choose the finishing vertex minimising route length | Odd-node start and finish reasoning
+6 | a | 5.2 | m | Draw constraints and shade feasible region R | Four lines including 3y>=x
+6 | b(i) | 5.2 | e | Use objective line method to find optimal vertex V | Routine ruler method
+6 | b(ii) | 5.2 | m | Solve simultaneous equations for V and compute P | Solving and substituting
+6 | c | 5.2 | h | Find range of k for which V is not optimal | Gradient comparison with parameter
+7 | a | 1.2 | m | Find range of bin size n from a lower bound of 4 | Inequalities on total over n
+7 | b | 1.2 | m | Quick sort into descending order showing passes and pivots | Long list, careful pivot tracking
+7 | c | 1.2 | h | Deduce n from first-fit and first-fit decreasing allocations | Unfamiliar reasoning from packings

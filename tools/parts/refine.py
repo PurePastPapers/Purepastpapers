@@ -385,10 +385,17 @@ def bridge_region(doc, regs, *, short_given=False):
     for line in lines[start:]:
         text = ' '.join(w['text'] for w in line)
         comes_with_given = short_given and re.match(r'^Given (?:that\b|\w+\s*=)', text)
-        if FURNITURE.search(text) or line[0]['x0'] > W_of(line) * 0.6 or (not comes_with_given and len(re.findall(r'[A-Za-z]{2,}', text)) < 4):
+        # 4MA1 prints only the next part's lead-in between a tariff and the next label,
+        # often a bare relation ("-4 < 2y < 6"): any such line in the text column counts.
+        if RAISE_GLYPHS and any(re.fullmatch(r'\(?[a-h]\)|\([ivx]{1,4}\)', w['text']) and w['x0'] < W_of(line) * 0.3 for w in line):
+            break  # the next part's own label line (its raised numerators reach above the label)
+        lead_relation = RAISE_GLYPHS and line[0]['x0'] < W_of(line) * 0.3 and (
+            re.search(r'[=<>≤≥⩽⩾]', text) or len(re.findall(r'[A-Za-z]{2,}', text)) >= 2)
+        if FURNITURE.search(text) or line[0]['x0'] > W_of(line) * 0.6 or (
+                not comes_with_given and not lead_relation and len(re.findall(r'[A-Za-z]{2,}', text)) < 4):
             continue
         # a sentence starts with a capital; lower-case lines are figure labels
-        if not re.match(r'[A-Z0-9]', text):
+        if not lead_relation and not re.match(r'[A-Z0-9]', text):
             continue
         # a figure printed between the answer space and this text belongs to it too
         floor = (lines[start - 1][0]['page'], max(w['bottom'] for w in lines[start - 1])) if start else (last['page'], last['bottom'])
@@ -502,8 +509,19 @@ def find_labels(doc, units):
     return starts, letters
 
 
+RAISE_GLYPHS = False  # set for 4MA1: fraction numerators print above the part label's line
+
+
 def wpos(doc, w, pad=4):
-    return (w['page'], max(0, (w['top'] - pad) / doc.size(w['page'])[1]))
+    y = w['top'] - pad
+    if RAISE_GLYPHS and 'page' in w:
+        # pdfplumber's top for a raised numerator sits below its drawn ink, hence the margins.
+        for _ in range(6):
+            hit = [o['top'] for o in doc.words(w['page']) if o['top'] - 4 < y < o['bottom'] - 1]
+            if not hit:
+                break
+            y = min(hit) - 6
+    return (w['page'], max(0, y / doc.size(w['page'])[1]))
 
 
 # ---------------------------------------------------------------- mark scheme parsing
@@ -552,6 +570,9 @@ def scheme_blocks(doc, regions, number, *, split_alternatives=False, reverse_nes
                 anchors.append({'word': ws[0], 'tokens': re.findall(r'\(([a-zivx]+)\)', alternative.group(1)),
                                 'alternative': True})
                 continue
+        if RAISE_GLYPHS:
+            # 4MA1 schemes before 2022 print parts bare ("2  a", "i", "ii") in their own column.
+            ws = [{**w, 'text': f"({w['text']})"} if re.fullmatch(r'[a-h]|[ivx]{1,4}', w['text']) else w for w in ws]
         picked = [ws[0]]
         for w in ws[1:]:
             # GCSE 1MA1 tables set "5   (a)" with a wider gap between number and part.
@@ -1087,7 +1108,7 @@ def load_review_module(slug, filename):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'fmaths', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys'])
+    ap.add_argument('--subject', required=True, choices=['biology', 'physics', 'maths', 'fmaths', 'gcsemaths', 'edxigmaths', 'edxialmaths', 'gcsebio', 'gcsechem', 'gcsephys'])
     ap.add_argument('--sources', type=Path, required=True)
     ap.add_argument('--paper')
     ap.add_argument('--dry', action='store_true')
@@ -1115,8 +1136,9 @@ def main():
         sys.path.insert(0, str(ROOT / 'tools' / 'fmaths'))
         import as_sources as further_maths_sources
         from options import reviewed_option_part_scheme as option_part_scheme
-    global MARK_CODES, MARK_COLUMN
-    MARK_CODES = slug == 'gcsemaths'
+    global MARK_CODES, MARK_COLUMN, RAISE_GLYPHS
+    MARK_CODES = slug in ('gcsemaths', 'edxigmaths')  # Pearson maths schemes: M1/A1/B1 codes in the Mark column
+    RAISE_GLYPHS = slug in ('edxigmaths', 'edxialmaths')  # Pearson International maths papers
     MARK_COLUMN = slug in ('gcsebio', 'gcsechem', 'gcsephys')
     stats = defaultdict(int)
     report = []
@@ -1145,7 +1167,7 @@ def main():
         for q in pack['questions']:
             groups[q['parent_question_id']].append(q)
         p0 = pack['questions'][0]['provenance']
-        crop = slug in ('physics', 'gcsemaths', 'gcsebio', 'gcsechem', 'gcsephys')  # tools/physics, gcsemaths, gcsebio, gcsechem and gcsephys render the CropBox
+        crop = slug in ('physics', 'gcsemaths', 'edxigmaths', 'gcsebio', 'gcsechem', 'gcsephys')  # tools/physics, gcsemaths, gcsebio, gcsechem and gcsephys render the CropBox
         qdoc = open_doc(args.sources, alias, p0['question_source_sha256'], p0['original_question_source_sha256'], p0['question_page_offset'], crop)
         sdoc = open_doc(args.sources, alias, p0['scheme_source_sha256'], p0['original_scheme_source_sha256'], p0['scheme_page_offset'], crop)
         if further_maths_sources and pid == further_maths_sources.CORE_2019:
