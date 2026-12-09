@@ -20,7 +20,7 @@ import { resolvePracticeMode, testEntries, testPool } from '../../engine/practic
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
-import { furtherMathsOptionBooklet } from '../assessment-resources.js';
+import { furtherMathsOptionBooklet, synergyPracticeResourcePanel } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -126,6 +126,20 @@ const toggle = (list, value) => (list.includes(value) ? list.filter((item) => it
 
 let pendingChoiceFocus;
 
+
+// Questions whose official stimulus (e.g. a listening recording) is not public are kept out of
+// practice. Say so, with the board's reason, so a near-empty bank is not a mystery.
+function unavailableStimulusBanner(bundle, links) {
+  const held = bundle.questions.filter((question) => question.context?.required_stimulus_unavailable);
+  if (!held.length) return '';
+  const reasons = [...new Set(held.map((question) => question.context.required_stimulus_unavailable))];
+  const board = bundle.subject.board || 'the exam board';
+  const reason = held.some((question) => /recording/i.test(question.context.required_stimulus_unavailable))
+    ? `They need ${board}'s listening recordings, which are not public. Use the official papers with your teacher's copy of the recordings.`
+    : reasons.length === 1 ? reasons[0] : 'The original materials they need could not be included.';
+  return banner(html`${plural(held.length, 'question')} from this subject's papers ${held.length === 1 ? 'is' : 'are'} not in practice. ${reason} <a href="${links.papers(bundle.subject.subject_id, 'real_past_paper')}">See them in Past papers</a>.`, { type: 'warn' });
+}
+
 export async function mount(element, context) {
   const choiceFocus = pendingChoiceFocus;
   pendingChoiceFocus = undefined;
@@ -197,7 +211,7 @@ export async function mount(element, context) {
   }
 
   if (!availability.get(bundle.subject.subject_id)?.modes.length) {
-    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    setHtml(element, html`${head(bundle.subject.subject)}${unavailableStimulusBanner(bundle, links)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
     return wireBoardWaitlist(element);
   }
 
@@ -1535,11 +1549,13 @@ export async function mount(element, context) {
         })}
       </div>`;
     }
+    const testPapers = test.question_ids.map(id => bundle.papersById.get(bundle.questionsById.get(id)?.paper_id));
     return html`<div class="card testpreview tilt-2">
       ${doodle('paperclip', 'testpreview__clip')}
       <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
-        ${furtherMathsOptionBooklet(test.question_ids.map(id => bundle.papersById.get(bundle.questionsById.get(id)?.paper_id)))}
+        ${furtherMathsOptionBooklet(testPapers)}
+        ${synergyPracticeResourcePanel(testPapers)}
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
           <div><b>${test.total_marks}</b><span>marks</span></div>
@@ -1698,7 +1714,7 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`${furtherMathsOptionBooklet([paper])}<div class="qsplit" data-qfit>
+        ${open ? html`${furtherMathsOptionBooklet([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
           ${schemeOpen
             // With the mark scheme open, the question stays above it so the two can be compared.
             ? html`<div class="qsplit__main is-scheme is-compare">
@@ -1789,6 +1805,7 @@ export async function mount(element, context) {
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
         ${open ? html`${furtherMathsOptionBooklet([paper])}
+          ${synergyPracticeResourcePanel([paper])}
           ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}
           <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
@@ -2159,6 +2176,7 @@ export async function mount(element, context) {
     html`${head(subject.subject)}
       ${!user ? html`<p><a class="btn btn--sm" href="${links.subjects({ browse: 1, subject: subjectId, mode, tier: state.tier || (linkedBothTiers ? 'both' : null) })}">Choose another subject</a></p>` : ''}
       ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
+      ${unavailableStimulusBanner(bundle, links)}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
         ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}

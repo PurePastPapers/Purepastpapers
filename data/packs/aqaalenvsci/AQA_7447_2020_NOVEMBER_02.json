@@ -161,24 +161,16 @@
             "page": 4,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.429864
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
             ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       }
     },
     {
@@ -274,9 +266,9 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
-              0.439027
+              0.305862
             ]
           }
         ],
@@ -335,7 +327,7 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q02_2.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q02_1_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q02_2_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
@@ -379,13 +371,13 @@
             "page": 5,
             "bbox": [
               0.060472,
-              0.150476,
+              0.314103,
               0.946247,
               0.439027
             ]
           }
         ],
-        "part_scheme_check": "shared_with_02.1",
+        "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.5
       },
@@ -539,7 +531,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=5",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_c87eaf5658dd.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_c87eaf5658dd.webp",
+        "intros": [
+          {
+            "label": "Question 2, printed before 02.4",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_02_4.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -593,20 +591,24 @@
               0.946247,
               0.796356
             ]
-          },
-          {
-            "page": 6,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.07008,
+              0.513023,
+              0.902977,
+              0.5455677
+            ],
+            "before_part": "02.4"
+          }
+        ],
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "02.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q02"
@@ -703,7 +705,7 @@
             "page": 6,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.180335
             ]
@@ -1233,20 +1235,12 @@
               0.946247,
               0.582701
             ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.52
+        "tag_confidence": 0.52,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "03.6",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q03"
@@ -1343,7 +1337,7 @@
             "page": 8,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.180335
             ]
@@ -1450,7 +1444,7 @@
               0.060472,
               0.204639,
               0.946247,
-              0.932624
+              0.931574
             ]
           },
           {
@@ -1461,20 +1455,12 @@
               0.946247,
               0.562034
             ]
-          },
-          {
-            "page": 10,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "04.2",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q04"
@@ -1560,24 +1546,16 @@
             "page": 10,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.538089
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
             ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.47
+        "tag_confidence": 0.47,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       }
     },
     {
@@ -1661,7 +1639,7 @@
             "page": 11,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.35394
             ]
@@ -1876,20 +1854,12 @@
               0.946247,
               0.884424
             ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.060472,
-              0.112531,
-              0.946247,
-              0.156204
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "06.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q06"
@@ -1986,7 +1956,7 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.16587,
+              0.149907,
               0.946247,
               0.290051
             ]
@@ -2102,25 +2072,7 @@
               0.060472,
               0.313676,
               0.946247,
-              0.898986
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.102411,
-              0.946247,
-              0.318584
-            ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
+              0.375456
             ]
           }
         ],
@@ -2180,7 +2132,7 @@
         "question_html": "",
         "question_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q07_3.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q07_2_scheme.webp"
+        "mark_scheme_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q07_3_scheme.webp"
       },
       "provenance": {
         "review_status": "source_verified",
@@ -2233,7 +2185,7 @@
             "page": 12,
             "bbox": [
               0.060472,
-              0.313676,
+              0.399764,
               0.946247,
               0.898986
             ]
@@ -2246,20 +2198,12 @@
               0.946247,
               0.318584
             ]
-          },
-          {
-            "page": 14,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
-        "part_scheme_check": "shared_with_07.2",
+        "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "07.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q07"
@@ -2356,7 +2300,7 @@
             "page": 14,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.228079
             ]
@@ -2588,20 +2532,12 @@
               0.946247,
               0.541933
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "08.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q08"
@@ -2698,7 +2634,7 @@
             "page": 15,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.305763
             ]
@@ -3148,22 +3084,14 @@
               0.060472,
               0.777188,
               0.946247,
-              0.916082
-            ]
-          },
-          {
-            "page": 16,
-            "bbox": [
-              0.060472,
-              0.112531,
-              0.946247,
-              0.156204
+              0.9157387
             ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "09.5",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q09"
@@ -3260,7 +3188,7 @@
             "page": 16,
             "bbox": [
               0.060472,
-              0.16587,
+              0.149907,
               0.946247,
               0.342109
             ]
@@ -3420,7 +3348,13 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.3",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3478,7 +3412,19 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.902977,
+              0.4157181
+            ],
+            "before_part": "10.3"
+          }
+        ]
       },
       "part_label": "10.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q10"
@@ -3525,7 +3471,17 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.3",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
+          },
+          {
+            "label": "Question 10, printed before 10.4",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_4.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3583,7 +3539,29 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.4
+        "tag_confidence": 0.4,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.902977,
+              0.4157181
+            ],
+            "before_part": "10.3"
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.6642502,
+              0.902977,
+              0.6960032
+            ],
+            "before_part": "10.4"
+          }
+        ]
       },
       "part_label": "10.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q10"
@@ -3630,7 +3608,17 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp"
+        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
+        "intros": [
+          {
+            "label": "Question 10, printed before 10.3",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
+          },
+          {
+            "label": "Question 10, printed before 10.4",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_4.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3693,20 +3681,34 @@
               0.946247,
               0.912091
             ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.097137,
-              0.946247,
-              0.14081
-            ]
           }
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.35
+        "tag_confidence": 0.35,
+        "between_parts_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.0617165,
+              0.902977,
+              0.4157181
+            ],
+            "before_part": "10.3"
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.07008,
+              0.6642502,
+              0.902977,
+              0.6960032
+            ],
+            "before_part": "10.4"
+          }
+        ],
+        "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "10.5",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q10"
@@ -3792,7 +3794,7 @@
             "page": 18,
             "bbox": [
               0.060472,
-              0.150476,
+              0.134371,
               0.946247,
               0.889429
             ]

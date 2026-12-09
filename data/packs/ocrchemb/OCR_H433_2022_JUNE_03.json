@@ -1579,6 +1579,10 @@
           {
             "label": "Question 3",
             "image_url": "assets/ocrchemb/OCR_H433_2022_JUNE_03/CTX_Q03.webp"
+          },
+          {
+            "label": "Question 3, printed before part (d)",
+            "image_url": "assets/ocrchemb/OCR_H433_2022_JUNE_03/GAP_Q03_d.webp"
           }
         ],
         "official_resources": [
@@ -1621,7 +1625,19 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "between_parts_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0403174,
+              0.5153983,
+              0.9596826,
+              0.878901
+            ],
+            "before_part": "3(d)"
+          }
+        ]
       }
     },
     {
@@ -1887,8 +1903,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "question wording: \"Use your graph\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H433_2022_JUNE_03_Q04_b_i"
+      ]
     },
     {
       "question_id": "OCR_H433_2022_JUNE_03_Q04_b_iii",

@@ -1027,7 +1027,6 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_U02_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_full.webp"
       },
       "content": {
@@ -1062,17 +1061,7 @@
             ]
           }
         ],
-        "context_regions": [
-          {
-            "page": 10,
-            "bbox": [
-              0.0755952,
-              0.4450829,
-              0.9092858,
-              0.4715531
-            ]
-          }
-        ],
+        "context_regions": [],
         "scheme_regions": [
           {
             "page": 9,
@@ -1086,7 +1075,8 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_dropped": "7 Dec 2026: stem held only an answer line"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
@@ -1160,7 +1150,7 @@
             "page": 11,
             "bbox": [
               0.0755952,
-              0.5438749,
+              0.5362193,
               0.9092858,
               0.6484663
             ]
@@ -1190,11 +1180,16 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2025_JUNE_02_Q09"
+      "parent_question_id": "AQA_7367_2025_JUNE_02_Q09",
+      "depends_on_question_ids": [
+        "AQA_7367_2025_JUNE_02_Q09_U01",
+        "AQA_7367_2025_JUNE_02_Q09_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2025_JUNE_02_Q10_U01",
@@ -2217,11 +2212,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2025_JUNE_02_Q13"
+      "parent_question_id": "AQA_7367_2025_JUNE_02_Q13",
+      "depends_on_question_ids": [
+        "AQA_7367_2025_JUNE_02_Q13_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2025_JUNE_02_Q13_U03",
@@ -2321,11 +2320,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(c)",
       "scheme_part": "(c)",
-      "parent_question_id": "AQA_7367_2025_JUNE_02_Q13"
+      "parent_question_id": "AQA_7367_2025_JUNE_02_Q13",
+      "depends_on_question_ids": [
+        "AQA_7367_2025_JUNE_02_Q13_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2025_JUNE_02_Q14_U01",

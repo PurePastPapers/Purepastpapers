@@ -75,6 +75,8 @@ def entries(page):
                        else 'sample' if 'sample assessment' in title else None)
             series = 'Sample' if section == 'sample' else None
         elif level == '4':
+            if section == 'live' and series and re.match(r'(?:unit group|other links)\b', clean(heading), re.I):
+                continue  # H505 nests "Unit group N" lists inside each exam series
             match = SERIES.match(clean(heading))
             series = ((int(match[1]), match[2].title()) if section == 'live' and match
                       else 'Sample' if section == 'sample' else None)

@@ -1995,8 +1995,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "question wording: \"the experiments you have described\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H422_2021_NOVEMBER_02_Q04_a_i"
+      ]
     },
     {
       "question_id": "OCR_H422_2021_NOVEMBER_02_Q04_a_iii",

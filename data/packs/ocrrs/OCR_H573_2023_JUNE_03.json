@@ -79,7 +79,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_03_ALL"
+        "OCR_H573_03_GOD"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess Augustine’s claim that only God’s grace can overcome human sin.",
@@ -155,7 +155,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -181,9 +184,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_03_ALL"
+        "OCR_H573_03_FIG"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_03_LIFE"
+      ],
       "preview_text": "‘Anonymous Christians can also receive salvation.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -249,7 +254,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -275,7 +283,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_03_ALL"
+        "OCR_H573_03_COMM"
       ],
       "crossover_spec_points": [],
       "preview_text": "‘Christians must challenge secular views of gender roles.’ Discuss.",
@@ -343,7 +351,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -369,7 +380,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_03_ALL"
+        "OCR_H573_03_FIG"
       ],
       "crossover_spec_points": [],
       "preview_text": "Critically assess Marx’s teaching on alienation and exploitation.",
@@ -446,7 +457,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.08
       }
     }
   ]

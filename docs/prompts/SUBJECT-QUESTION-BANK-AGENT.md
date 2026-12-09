@@ -381,6 +381,27 @@ resume if usage runs out. Make small coherent commits and push reviewed source,
 tooling and accepted content checkpoints throughout. An incomplete checkpoint
 must explicitly say what remains; do not label a partial batch “all done.”
 
+### Run the content checks before pushing
+
+From the checkout you intend to push, run the existing report and public catalogue checks together.
+
+```sh
+node --test tests/examiner-report.test.mjs tests/public-pages.test.mjs
+```
+
+Keep a reviewed report's runtime file and its `data/reports/index.json` entry in
+the same commit. The index must match the file's path, paper ID and actual
+`sections.length`. Move reports still under review to the subject's
+`data/imports/` directory until registration. The test scans the runtime
+directory, including files deployment excludes through `.assetsignore`.
+Record publisher evidence for any report withheld at source.
+
+If a branch changes runtime papers, packs or subjects, regenerate the static
+catalogues with `node tools/public/build.mjs` and include its changed outputs in
+the same commit. Run `npm run validate` for activated data and record the test
+results against the exact candidate. If the report count fails, reconcile the
+runtime files and index before pushing.
+
 Check Git status and the remote head before publishing. Preserve unrelated work.
 Use authenticated Git when available. If this host still lacks shell push
 credentials, use the connected GitHub blob/tree/commit/ref tools with the current

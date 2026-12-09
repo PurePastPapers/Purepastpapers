@@ -843,15 +843,6 @@
               0.9243753,
               0.4656319
             ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.0587704,
-              0.4632802,
-              0.9243753,
-              0.5042666
-            ]
           }
         ],
         "original_parts": [
@@ -860,7 +851,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -1540,8 +1532,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "mark scheme: \"ecf from incorrect equation in c(i)\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H433_2018_JUNE_02_Q02_c_i"
+      ]
     },
     {
       "question_id": "OCR_H433_2018_JUNE_02_Q02_d",
@@ -2701,15 +2697,6 @@
               0.9243753,
               0.7453134
             ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.0587704,
-              0.7429618,
-              0.9243753,
-              0.7789088
-            ]
           }
         ],
         "original_parts": [
@@ -2718,7 +2705,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -3384,8 +3372,12 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
-      }
+        "scheme_locator": "ruled_table_label",
+        "dependency_detected": "mark scheme: \"ecf from any value from pH 3 – 6 in 4d(i)\""
+      },
+      "depends_on_question_ids": [
+        "OCR_H433_2018_JUNE_02_Q04_d_i"
+      ]
     },
     {
       "question_id": "OCR_H433_2018_JUNE_02_Q04_e_i",
@@ -3454,9 +3446,9 @@
             "page": 13,
             "bbox": [
               0.0403174,
-              0.5131281,
+              0.5114806,
               0.9596826,
-              0.7481345
+              0.7529691
             ]
           }
         ],
@@ -3655,15 +3647,6 @@
               0.9246603,
               0.6571256
             ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.054352,
-              0.6547739,
-              0.9246603,
-              0.6991198
-            ]
           }
         ],
         "original_parts": [
@@ -3672,7 +3655,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     },
     {
@@ -4519,15 +4503,6 @@
               0.9243753,
               0.6462071
             ]
-          },
-          {
-            "page": 17,
-            "bbox": [
-              0.0587704,
-              0.6438554,
-              0.9243753,
-              0.6848418
-            ]
           }
         ],
         "original_parts": [
@@ -4536,7 +4511,8 @@
         "extraction_version": "ocr-alevel-generic-v1",
         "topic_review_status": "provisional",
         "difficulty_basis": "Printed mark tariff",
-        "scheme_locator": "ruled_table_label"
+        "scheme_locator": "ruled_table_label",
+        "scheme_trimmed": "7 Dec 2026: trailing space, page number or header removed"
       }
     }
   ]

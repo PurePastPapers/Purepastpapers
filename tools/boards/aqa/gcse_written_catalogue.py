@@ -96,7 +96,7 @@ def cover(url):
         tmp.flush()
         text = subprocess.run(["pdftotext", "-l", "2", tmp.name, "-"], capture_output=True, text=True).stdout
     text = re.sub(r"\s+", " ", text)
-    hours = re.search(r"\b(\d) hours?(?: (\d+) minutes)?", text)
+    hours = re.search(r"\b(\d) hours?(?: (\d+) min(?:ute)?s)?", text)
     mins = re.search(r"\b(\d+) minutes\b", text)
     minutes = int(hours.group(1)) * 60 + int(hours.group(2) or 0) if hours else (int(mins.group(1)) if mins else None)
     marks = re.search(r"(?:maximum mark for this paper is|total number of marks available for this paper is)\s*(\d+)", text, re.I)

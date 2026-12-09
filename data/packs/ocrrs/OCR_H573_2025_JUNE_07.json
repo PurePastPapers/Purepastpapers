@@ -79,7 +79,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_07_ALL"
+        "OCR_H573_07_COMM"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess the claim that traditional Hinduism has always supported women’s rights.",
@@ -155,7 +155,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -181,9 +184,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_07_ALL"
+        "OCR_H573_07_GOD"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_07_ETHR"
+      ],
       "preview_text": "To what extent can varnashramadharma be described as the path to moksha?",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -249,7 +254,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -275,7 +283,7 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_07_ALL"
+        "OCR_H573_07_FIG"
       ],
       "crossover_spec_points": [],
       "preview_text": "Assess the claim that all Hindu scriptures are of equal importance to Hindu life.",
@@ -343,7 +351,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -369,9 +380,11 @@
       "difficulty": "hard",
       "estimated_minutes": 40,
       "primary_spec_points": [
-        "OCR_H573_07_ALL"
+        "OCR_H573_07_GOD"
       ],
-      "crossover_spec_points": [],
+      "crossover_spec_points": [
+        "OCR_H573_07_COMM"
+      ],
       "preview_text": "‘The cat analogy is the best way to describe the relationship between a devotee and God.’ Discuss.",
       "include_in_custom_pool": true,
       "extended_response": true,
@@ -446,7 +459,10 @@
         "original_tariff_indices": [
           0
         ],
-        "difficulty_basis": "Official mark tariff and extended-response demand"
+        "difficulty_basis": "Official mark tariff and extended-response demand",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ]

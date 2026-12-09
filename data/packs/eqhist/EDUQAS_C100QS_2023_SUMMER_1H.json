@@ -59,7 +59,7 @@
       "estimated_minutes": 6,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1H"
+        "EDUQAS_C100QS_1H_K5"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the source below and then answer the question which follows. Source A The United States has more money than any country in the world and more gamblers, th",
@@ -102,7 +102,10 @@
           }
         ],
         "difficulty_basis": "5 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.07
       }
     },
     {
@@ -129,7 +132,7 @@
       "estimated_minutes": 9,
       "difficulty": "medium",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1H"
+        "EDUQAS_C100QS_1H_K4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the source below and then answer the question which follows. Source B [A poster published by the Ford Motor Company, June 1924. The caption reads “The 10,",
@@ -172,7 +175,10 @@
           }
         ],
         "difficulty_basis": "8 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -199,7 +205,8 @@
       "estimated_minutes": 11,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1H"
+        "EDUQAS_C100QS_1H_K1",
+        "EDUQAS_C100QS_1H_K4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the interpretations below and then answer the question which follows. Interpretation 1 With the war’s end, the Red Scare increased, especially after the B",
@@ -251,7 +258,10 @@
           }
         ],
         "difficulty_basis": "10 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -278,7 +288,7 @@
       "estimated_minutes": 12,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1H"
+        "EDUQAS_C100QS_1H_K4"
       ],
       "crossover_spec_points": [],
       "preview_text": "Study the sources below and then answer the question which follows. Source C [A cartoon entitled “The Liquor Octopus”, published in the newspaper The American I",
@@ -339,7 +349,10 @@
           }
         ],
         "difficulty_basis": "11 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     },
     {
@@ -366,7 +379,8 @@
       "estimated_minutes": 22,
       "difficulty": "hard",
       "primary_spec_points": [
-        "EDUQAS_C100QS_COMPONENT_1H"
+        "EDUQAS_C100QS_1H_K1",
+        "EDUQAS_C100QS_1H_K2"
       ],
       "crossover_spec_points": [],
       "preview_text": "Read the interpretation below and then answer the question which follows. The KKK capitalized on fears about immigration and recruited members immediately – the",
@@ -427,7 +441,10 @@
           }
         ],
         "difficulty_basis": "19 marks",
-        "extraction_version": "eduqas-bank-v1"
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
       }
     }
   ],

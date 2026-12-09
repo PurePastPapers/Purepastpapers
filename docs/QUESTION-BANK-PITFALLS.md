@@ -18,6 +18,7 @@ rendered questions (scans, tables, graphs, multi-page parts, last questions).
 | Spec codes as numbers (`2.10` read as `2.1`) | codes are strings; `tests/spec-filtering.test.mjs` | spec builders |
 | Changed IDs losing learner history | `legacy_ids` + `js/config/spec-id-migrations.js` (`tools/write_spec_migrations.py`) | spec builders |
 | Model review described as teacher review | `provenance.reviewer_type` is `model` | review compilers |
+| A rebuild deleting published question IDs (split parts rebuilt as one whole question), so saved tests and marks that used them no longer open: 135 IDs on 6 Dec 2026 | keep replaced records as `historical_only: true`, `include_in_custom_pool: false`, off the paper's `question_ids`; before merging, `python3 tools/parts/restore-removed-ids.py --since <date> --dry-run` lists IDs main has dropped; `tests/historical-only-records.test.mjs` | `tools/parts/restore-removed-ids.py` |
 
 ## Paper lists
 

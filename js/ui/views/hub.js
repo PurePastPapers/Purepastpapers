@@ -26,6 +26,8 @@ import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
 import { MAX_CUSTOM_PRESETS, allPresets, customPresets, decodePreview, orderOf, presetId, presetModules } from '../hub-presets.js?v=hub-builder-5';
 import { MARK_BANDS, attemptsByNode, byMarks, markBandOf, paperTypeBreakdown, topicRanking } from '../../engine/hub-breakdown.js';
+import { loadScripts } from '../../data/paper-answers.js?v=paper-scripts-1';
+import { openScriptViewer } from '../paper-script.js?v=paper-scripts-2';
 
 // The Breakdown tab keeps the id "topics" so older links to ?tab=topics still open it.
 const ALL_TABS = [
@@ -738,6 +740,7 @@ export async function mount(element, context) {
   // ───────────────────────────────── papers and tests ─────────────────────────────────
 
   let historyType = 'all';
+  let scripts = null; // session id → whole-paper script (js/ui/paper-script.js)
 
   function historyTable() {
     const rows = paperAttempts.filter((attempt) => historyType === 'all' || attempt.paper_type === historyType);
@@ -765,6 +768,7 @@ export async function mount(element, context) {
               <td class="nowrap">${ragBadge(ragFor(attempt.percentage), attempt.percentage, { label: false })} ${attempt.grade ? html`<span class="tag">Grade ${attempt.grade}</span>` : ''}</td>
               ${has('papers.time-col') ? html`<td class="nowrap small">${attempt.duration_seconds ? fmtDuration(attempt.duration_seconds) : '—'}</td>` : ''}
               <td class="right">
+                ${scripts?.has(attempt.session_id) ? html`<button type="button" class="btn btn--sm" data-hub-script="${attempt.session_id}">${icon('paperclip', { size: 14 })} Script · ${plural(scripts.get(attempt.session_id).pages.length, 'page')}</button> ` : ''}
                 ${attempt.session_kind === 'offline_test'
                   ? (exports.has(attempt.paper_id)
                     ? html`<a class="btn btn--sm btn--ghost" href="${links.exportedTest(attempt.paper_id, { attempt: attempt.session_id })}">Review ${attempt.score_mode === 'overall' ? 'overall score' : 'question marks'}</a>`
@@ -894,6 +898,29 @@ export async function mount(element, context) {
   }
   if (hasData && tab === 'overview') mountOverviewCharts();
   if (hasData && tab === 'papers') mountTrendChart();
+  if (hasData && tab === 'papers') {
+    loadScripts().then((found) => {
+      scripts = found;
+      const table = $('[data-history-table]', element);
+      if (found.size && table?.isConnected) setHtml(table, historyTable());
+    }).catch(() => {});
+  }
+  on(element, 'click', '[data-hub-script]', (event, button) => {
+    const id = button.dataset.hubScript;
+    const record = scripts?.get(id);
+    const attempt = paperAttempts.find((item) => item.session_id === id);
+    if (!record || !attempt) return;
+    const sitting = api.getSession(id);
+    const bundle = bundles.get(attempt.subject_id);
+    const questions = (sitting?.question_ids || []).map((qid) => bundle?.questionsById.get(qid)).filter(Boolean)
+      .map((question) => ({ id: question.question_id, label: questionRef(question), marks: sitting.marks?.[question.question_id], max: question.marks }));
+    openScriptViewer({
+      record,
+      questions,
+      subtitle: [attempt.title, fmtDate(attempt.timestamp), `${attempt.marks_awarded}/${attempt.max_marks}`, attempt.grade ? `Grade ${attempt.grade}` : ''].filter(Boolean).join(' · '),
+      reviewHref: sitting ? links.session(id) : '',
+    });
+  });
   if (tab === 'flashcards') {
     const subjectNames = new Map([...bundles.values()].map((bundle) => [bundle.subject.subject_id, choiceLabel(bundle)]));
     void mountFlashcardsTab($('[data-hub-flashcards]', element), { subjectId, subjectNames, preferences: progress.preferences, preset });

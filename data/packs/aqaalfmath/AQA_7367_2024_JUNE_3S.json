@@ -912,11 +912,15 @@
         ],
         "part_scheme_check": "printed_label_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "dependency_detected": "question wording"
       },
       "part_label": "(b)",
       "scheme_part": "(b)",
-      "parent_question_id": "AQA_7367_2024_JUNE_3S_Q07"
+      "parent_question_id": "AQA_7367_2024_JUNE_3S_Q07",
+      "depends_on_question_ids": [
+        "AQA_7367_2024_JUNE_3S_Q07_U01"
+      ]
     },
     {
       "question_id": "AQA_7367_2024_JUNE_3S_Q08_U01",
@@ -1077,7 +1081,7 @@
               0.0755952,
               0.3388109,
               0.9092858,
-              0.5136638
+              0.5442861
             ]
           }
         ],

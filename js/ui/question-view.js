@@ -156,7 +156,8 @@ export function questionRef(question, papersById) {
   // Older packs may already carry "7(b)"; new part records can keep number "7".
   const normalise = (value) => String(value).replace(/[\s()]/g, '').toLowerCase();
   const hasPart = question.part_label && normalise(number).endsWith(normalise(question.part_label));
-  const label = String(question.part_label || '').trim();
+  // Some OCR packs repeat the number in the part label ("4(c)" on question 4): show Q4(c), not Q4(4)(c).
+  const label = String(question.part_label || '').trim().replace(new RegExp(`^${String(number).replace(/[^\w]/g, '\\$&')}(?=\\()`), '');
   // Accept original "(b)(ii)" labels and compact "b(ii)" without inventing
   // an extra wrapper around the whole nested path.
   const suffix = label.startsWith('(') ? label : label.replace(/^([^()]+)(.*)$/, '($1)$2');
