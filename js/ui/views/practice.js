@@ -730,8 +730,8 @@ export async function mount(element, context) {
               }
             }
             queueInkSync(valueKey, { responseId, partId }, editor, { cleared: !hasStrokes });
-          }).catch(() => {
-            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState('Could not save · Try again');
+          }).catch((error) => {
+            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState(String(error?.message || '').startsWith('This handwritten answer is too long') ? error.message : 'Could not save · Try again');
           });
         },
       });

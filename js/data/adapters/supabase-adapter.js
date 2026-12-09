@@ -579,13 +579,26 @@ export async function loadInkResponses(userId, responseId = null, signal = null)
   ];
 }
 
+/** The cloud's current revision of one answer, and which browser wrote it, without its strokes. */
+export async function loadInkHead(userId, responseId, partId) {
+  const client = await getClient();
+  await requireInkOwner(client, userId);
+  const { data, error } = await client.from('ink_responses')
+    .select('revision,deviceId:record->>deviceId,updatedAt:record->>updatedAt')
+    .eq('user_id', userId).eq('response_id', responseId).eq('part_id', partId).maybeSingle();
+  if (error) throw new Error(`Could not check synced handwriting: ${error.message}`);
+  return data || null;
+}
+
 /** Saves one bounded response with a database-side revision check that preserves divergent edits. */
 export async function saveInkResponse(userId, record, expectedRevision = null) {
   const client = await getClient();
   await requireInkOwner(client, userId);
   const cloudRecord = { ...record, ownerId: userId };
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  // Long answers take a while to upload and check; giving up too early left the cloud a version
+  // ahead of what this page knew, so every later save looked like a conflict.
+  const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     const { data, error } = await client.rpc('save_ink_response', {
       p_response_id: cloudRecord.responseId,

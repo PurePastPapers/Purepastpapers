@@ -7,7 +7,7 @@ import { createBus } from '../core/bus.js';
 import { uid } from '../core/utils.js';
 import { latestByQuestion } from '../engine/analytics.js';
 import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
-import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
+import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkHead, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
@@ -286,7 +286,7 @@ export const currentUser = () => user;
 export const isSignedIn = () => Boolean(user);
 export const cloudAccountId = () => activeAdapter === supabaseAdapter ? user?.user_id ?? null : null;
 const inkOwner = () => user?.user_id || 'guest';
-const inkCloud = { deleteInkConflict, deleteInkResponse, loadInkResponses, saveInkResponse };
+const inkCloud = { deleteInkConflict, deleteInkResponse, loadInkHead, loadInkResponses, saveInkResponse };
 const inkAdapter = () => user && activeAdapter === supabaseAdapter ? inkCloud : null;
 export const inkRepository = () => ink.createInkRepository(inkOwner());
 export async function loadInkState(responseId, partId, { waitForCloudMs } = {}) {

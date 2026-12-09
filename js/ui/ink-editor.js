@@ -56,12 +56,46 @@ function normalizeInk(value, readOnly) {
       })) : [],
     })) : [],
   }));
+  if (!readOnly) for (const section of sections) section.strokes = section.strokes.map(simplifyStroke);
   const last = sections.at(-1);
   if (last && !readOnly) {
     last.height += Math.max(0, STARTING_HEIGHT - writingHeight(sections)) * last.width / LOGICAL_WIDTH;
   }
   return { ...value, schemaVersion: 1, sections: sections.length ? sections : [newSection()] };
 }
+
+// Drops the points a stroke does not need: a stylus reports a sample every fraction of a pixel,
+// which filled a one-page essay to the 1 MB save limit. Points within `tolerance` logical units
+// (1000 = the width of the box) of the simplified line, and with a similar pressure, are dropped.
+const SIMPLIFY_TOLERANCE = { pen: 0.5, eraser: 1.5 };
+export function simplifyPoints(points, tolerance = SIMPLIFY_TOLERANCE.pen) {
+  if (points.length < 3) return points;
+  const keep = new Uint8Array(points.length);
+  keep[0] = keep[points.length - 1] = 1;
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [first, last] = stack.pop();
+    const a = points[first], b = points[last];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const length = Math.hypot(dx, dy);
+    let furthest = -1, distance = tolerance;
+    for (let index = first + 1; index < last; index += 1) {
+      const point = points[index];
+      const away = length ? Math.abs(dy * point.x - dx * point.y + b.x * a.y - b.y * a.x) / length : Math.hypot(point.x - a.x, point.y - a.y);
+      const along = length ? Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / (length * length))) : 0;
+      // Treat a pressure change as distance too, so the line keeps its thick and thin parts.
+      const pressureGap = Math.abs(point.pressure - (a.pressure + (b.pressure - a.pressure) * along)) * 6;
+      const gap = Math.max(away, pressureGap);
+      if (gap > distance) { distance = gap; furthest = index; }
+    }
+    if (furthest > 0) {
+      keep[furthest] = 1;
+      stack.push([first, furthest], [furthest, last]);
+    }
+  }
+  return points.filter((point, index) => keep[index]);
+}
+const simplifyStroke = stroke => ({ ...stroke, points: simplifyPoints(stroke.points, SIMPLIFY_TOLERANCE[stroke.tool] ?? SIMPLIFY_TOLERANCE.pen) });
 
 const midpoint = (first, second) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
 
@@ -204,9 +238,18 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   cursor.setAttribute('aria-hidden', 'true');
   cursor.hidden = true;
   let pointer = null;
-  // A stylus's eraser end (or its eraser button) always rubs out, whichever tool is picked.
-  // Pointer events report it as pen button 5, or bit 32 of buttons while hovering or pressing.
-  const toolFor = (event) => (event?.pointerType === 'pen' && (event.button === 5 || (event.buttons & 32))) ? 'eraser' : drawingMode;
+  // A stylus's eraser end, eraser button or barrel (side) button always rubs out, whichever tool
+  // is picked. Pointer events report the eraser as pen button 5 or bit 32 of buttons, and the
+  // barrel button as button 2 or bit 2. Some drivers (Wacom pens in Firefox, for example) only
+  // say so once the pen moves, so an eraser seen during a contact lasts until the pen lifts.
+  const erasingPointers = new Set();
+  const eraserSignal = (event) => event?.pointerType === 'pen' && (event.button === 5 || event.button === 2 || (event.buttons & 34) !== 0);
+  const noteEraser = (event) => {
+    if (event?.pointerType !== 'pen') return;
+    if (['pointerup', 'pointercancel', 'pointerleave'].includes(event.type) || !event.buttons) erasingPointers.delete(event.pointerId);
+    else if (eraserSignal(event)) erasingPointers.add(event.pointerId);
+  };
+  const toolFor = (event) => (eraserSignal(event) || (event?.pointerType === 'pen' && erasingPointers.has(event.pointerId))) ? 'eraser' : drawingMode;
   const updateCursor = () => {
     if (!pointer || readOnly) { cursor.hidden = true; return; }
     // On the page itself, so tilted cards cannot skew or shift it.
@@ -297,6 +340,13 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       // browser predicts the pen is heading, on a small throwaway layer so the ink keeps up.
       if (stroke.tool === 'pen') drawLiveTail(surface, stroke, predicted.slice(0, 2).map(sample => pointFromEvent(sample, rect, section)));
     };
+    current.becomeEraser = () => {
+      stroke.tool = 'eraser';
+      stroke.color = '#ffffff';
+      stroke.width = Number(thickness.eraser);
+      clearLiveTail(surface);
+      drawSection(surface, stroke);
+    };
     current.finish = (cancelled) => {
       if (active !== current) return;
       active = null;
@@ -308,6 +358,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       }
       clearLiveTail(surface);
       drawStroke(tiles, stroke, stroke.points.length);
+      stroke.points = simplifyStroke(stroke).points;
       emit();
     };
     return current;
@@ -323,6 +374,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     area.addEventListener('touchstart', preventCanvasPan, { passive: false });
     area.addEventListener('touchmove', preventCanvasPan, { passive: false });
     const track = (event) => {
+      noteEraser(event);
       if (event.pointerType === 'touch') { pointer = null; updateCursor(); return; }
       pointer = { surface, x: event.clientX, y: event.clientY, stylusEraser: event.pointerType === 'pen' && toolFor(event) === 'eraser' && drawingMode !== 'eraser' };
       updateCursor();
@@ -343,13 +395,18 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       claimShortcuts();
       track(event);
       if (active || (event.pointerType === 'touch' && !allowTouchDrawing) || (event.button !== 0 && toolFor(event) !== 'eraser')) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
       event.preventDefault();
       try { area.setPointerCapture(event.pointerId); } catch { /* synthetic events have no native capture */ }
       startStroke(surface, event);
     });
+    // A pen's side button opens the right-click menu on Windows, which would end the stroke.
+    area.addEventListener('contextmenu', (event) => event.preventDefault());
     area.addEventListener('pointermove', (event) => {
       if (active?.pointerId !== event.pointerId || active.area !== area) return;
       event.preventDefault();
+      // The eraser is sometimes only reported once the pen starts to move.
+      if (active.stroke.tool === 'pen' && toolFor(event) === 'eraser' && active.stroke.points.length <= 4) active.becomeEraser();
       active.move(pencilSamples(event), event.getPredictedEvents?.() || []);
     });
     const finish = (event, cancelled = false) => {
@@ -357,6 +414,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       active.finish(cancelled);
       if (area.hasPointerCapture(event.pointerId)) area.releasePointerCapture(event.pointerId);
     };
+    area.addEventListener('pointerup', noteEraser);
+    area.addEventListener('pointercancel', noteEraser);
     area.addEventListener('pointerup', (event) => {
       if (active?.pointerId === event.pointerId && active.area === area) active.move([event]);
       finish(event);
@@ -453,8 +512,23 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     undoButton.title = 'Undo (Ctrl+Z)';
     redoButton = button('Redo', redo);
     redoButton.title = 'Redo (Ctrl+Y or Ctrl+Shift+Z)';
-    button('Clear answer', () => {
+    // Clearing takes a second tap, so a slip of the pen near Add writing space cannot wipe an answer.
+    let clearTimer = 0;
+    const clearButton = button('Clear answer', () => {
       if (active) return;
+      if (!clearButton.classList.contains('is-confirming')) {
+        clearButton.classList.add('is-confirming');
+        clearButton.textContent = 'Tap again to clear';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          clearButton.classList.remove('is-confirming');
+          clearButton.textContent = 'Clear answer';
+        }, 3000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearButton.classList.remove('is-confirming');
+      clearButton.textContent = 'Clear answer';
       ink = { ...ink, schemaVersion: 1, sections: [newSection()] };
       renderSections();
       emit();

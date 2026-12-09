@@ -8,6 +8,20 @@ const MAX_STROKES_PER_SECTION = 5_000;
 const MAX_POINTS_PER_STROKE = 20_000;
 const MAX_TOTAL_POINTS = 100_000;
 
+// Names this browser in each saved answer, so a sync can tell its own earlier upload (one that
+// reached the cloud after the page gave up waiting) from a different device's writing.
+function deviceId() {
+  try {
+    let id = globalThis.localStorage?.getItem('ppp:ink-device');
+    if (!id) { id = crypto.randomUUID(); globalThis.localStorage?.setItem('ppp:ink-device', id); }
+    return id;
+  } catch { return null; }
+}
+export const INK_DEVICE_ID = deviceId();
+// Uploads this page sent, by record key: the updatedAt of each version, so an upload that timed
+// out but still landed is recognised even in answers saved before device ids existed.
+const sentUploads = new Map();
+
 function validId(value, name) {
   if (typeof value !== 'string' || value.length === 0 || value.length > 256 || value.includes('\u0000')) {
     throw new TypeError(`${name} must be a non-empty string of at most 256 characters.`);
@@ -80,7 +94,7 @@ function validateRecord(input, ownerId) {
     });
     return { id, width, height, strokes };
   });
-  if (totalPoints > MAX_TOTAL_POINTS) throw new TypeError(`An answer may contain at most ${MAX_TOTAL_POINTS} points.`);
+  if (totalPoints > MAX_TOTAL_POINTS) throw new TypeError('This handwritten answer is too long to save. Undo the last few strokes, or carry on in a new answer box.');
 
   const revision = Number(input.revision || 1);
   if (!Number.isSafeInteger(revision) || revision < 1) throw new TypeError('Ink revision must be a positive integer.');
@@ -97,8 +111,9 @@ function validateRecord(input, ownerId) {
   if (input.conflict === true) record.conflict = true;
   if (typeof input.conflictId === 'string') record.conflictId = input.conflictId;
   if (typeof input.conflictKey === 'string') record.conflictKey = input.conflictKey;
+  if (typeof input.deviceId === 'string' && input.deviceId.length <= 64) record.deviceId = input.deviceId;
   if (new TextEncoder().encode(JSON.stringify(record)).byteLength > MAX_RECORD_BYTES) {
-    throw new TypeError(`An ink answer may not exceed ${MAX_RECORD_BYTES} bytes.`);
+    throw new TypeError('This handwritten answer is too long to save. Undo the last few strokes, or carry on in a new answer box.');
   }
   return record;
 }
@@ -181,6 +196,7 @@ export function createInkRepository(owner) {
         if (previous && sameAnswer(record, previous.record)) return storedRecord(previous);
         const candidate = {
           ...record,
+          ...(INK_DEVICE_ID ? { deviceId: INK_DEVICE_ID } : {}),
           revision: Math.max(record.revision, (previous?.record.revision || 0) + 1),
           cloudRevision: previous?.record.cloudRevision ?? record.cloudRevision,
           updatedAt: new Date().toISOString(),
@@ -344,13 +360,30 @@ async function mergeCloudRecord(ownerId, input) {
         if (identical) {
           records.put({ key, record: { ...storedRecord(existing), cloudRevision } });
           if (queued) outbox.delete(key);
+        } else if (queued && cloudRevision > (queued.record.cloudRevision ?? 0) && INK_DEVICE_ID && record.deviceId === INK_DEVICE_ID
+          && String(queued.record.updatedAt || '') >= String(record.updatedAt || '')) {
+          // An earlier upload from this browser landed after the page stopped waiting. The queued
+          // writing is newer, so send it on top of that upload rather than splitting the answer.
+          records.put({ key, record: { ...existing.record, cloudRevision } });
+          outbox.put({ ...queued, record: { ...queued.record, cloudRevision } });
         } else if (queued && cloudRevision > (queued.record.cloudRevision ?? 0)) {
           // A concurrent cloud edit diverged from this draft's base. Keep both copies.
           storeConflict(records, key, existing.record);
           outbox.delete(key);
           records.put({ key, record: { ...record, cloudRevision, revision: existing.record.revision + 1 } });
         } else if (!queued && cloudRevision > (existing.record.cloudRevision ?? 0)) {
-          records.put({ key, record: { ...record, cloudRevision, revision: existing.record.revision + 1 } });
+          const localIsNewer = String(existing.record.updatedAt || '') > String(record.updatedAt || '');
+          if (localIsNewer && INK_DEVICE_ID && record.deviceId === INK_DEVICE_ID) {
+            // The cloud holds an older upload from this browser (its reply was lost). Keep the
+            // newer writing here and send it again on top of that upload.
+            const latest = { ...existing.record, cloudRevision, revision: existing.record.revision + 1 };
+            records.put({ key, record: latest });
+            outbox.put({ key, record: latest, queuedAt: new Date().toISOString() });
+          } else {
+            // Never drop newer local writing: keep it as a copy the student can choose.
+            if (localIsNewer) storeConflict(records, key, existing.record);
+            records.put({ key, record: { ...record, cloudRevision, revision: existing.record.revision + 1 } });
+          }
         }
       }
     });
@@ -374,7 +407,20 @@ export async function syncInkOutbox(owner, adapter, response = null) {
       revision: (expectedRevision || 0) + 1,
     };
     try {
-      const saved = await adapter.saveInkResponse(ownerId, cloudRecord, expectedRevision);
+      sentUploads.set(entry.key, new Set([...(sentUploads.get(entry.key) || []), cloudRecord.updatedAt].slice(-50)));
+      let saved = await adapter.saveInkResponse(ownerId, cloudRecord, expectedRevision);
+      if (saved?.status === 'conflict' && adapter.loadInkHead) {
+        // A conflict with an earlier upload from this same browser is not a real conflict: the
+        // upload reached the cloud after the page stopped waiting for it. Send again on top of it.
+        const head = await adapter.loadInkHead(ownerId, entry.record.responseId, entry.record.partId).catch(() => null);
+        const ours = head && Number.isSafeInteger(head.revision) && (
+          (INK_DEVICE_ID && head.deviceId === INK_DEVICE_ID) || sentUploads.get(entry.key)?.has(head.updatedAt));
+        if (ours) {
+          if (saved.conflict_id) await adapter.deleteInkConflict?.(ownerId, saved.conflict_id).catch(() => {});
+          const retry = { ...cloudRecord, revision: head.revision + 1 };
+          saved = await adapter.saveInkResponse(ownerId, retry, head.revision);
+        }
+      }
       if (saved?.status === 'conflict') {
         await repository.preserveConflict(entry, saved.conflict_id || null);
         result.conflicts += 1;

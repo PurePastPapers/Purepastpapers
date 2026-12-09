@@ -12,6 +12,8 @@ import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
 import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=marking-ink-2';
 
+const tooLong = (error) => String(error?.message || '').startsWith('This handwritten answer is too long');
+
 export function createSessionInk(element, session, { onChange = () => {} } = {}) {
   const editors = new Map();
   const values = new Map();
@@ -92,8 +94,8 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
           if (synced && editors.get(id) === editor && chains.get(key) === chain && hasStrokes) editor?.setSaveState('Saved and synced');
         }).catch(() => {});
       }, 1500));
-    }).catch(() => {
-      if (chains.get(key) === chain) editor?.setSaveState('Could not save · Try again');
+    }).catch((error) => {
+      if (chains.get(key) === chain) editor?.setSaveState(tooLong(error) ? error.message : 'Could not save · Try again');
     });
   }
 
