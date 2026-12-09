@@ -34,7 +34,7 @@ let count = 0;
  *   source: which page it is on (stored with the sign-up, e.g. 'home', 'subjects').
  *   email: optional value to fill in (the signed-in student's address).
  */
-export const waitlistBoard = (board) => ({ Edexcel: 'Pearson Edexcel', Eduqas: 'WJEC Eduqas' })[board] || board;
+export const waitlistBoard = (board) => ({ Edexcel: 'Pearson Edexcel', Eduqas: 'WJEC Eduqas', Cambridge: 'Cambridge International (CIE)', OxfordAQA: 'Oxford AQA International' })[board] || board;
 
 export function boardWaitlist({ board: requestedBoard = '', subject = '', level = '', source, email = '', title = 'Your exam board not here yet?', text = 'Tell us which board you need and we’ll email you as soon as it’s added. Just your email, no account needed.', compact = false }) {
   const id = `bw-${++count}`;
