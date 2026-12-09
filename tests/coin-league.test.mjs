@@ -1,21 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { coinSeries, dayKeyOf, dayNumber, leagueView, suggestTicker } from '../js/engine/coin-league.js';
+import { coinSeries, dayKeyOf, dayNumber, leagueView, mondayOf, suggestTicker } from '../js/engine/coin-league.js';
 
 const days = (list) => list.map(([day, marks, answers = 1]) => ({ day, marks, answers }));
 
-test('price is the marks of the last 7 days; candles dip as a week-old day leaves', () => {
+test('price is every mark earned: each day rises by its marks, rest days stay flat', () => {
   const start = dayNumber('2026-12-01');
-  const series = coinSeries(days([['2026-12-01', 20], ['2026-12-02', 1], ['2026-12-08', 5]]), start, dayNumber('2026-12-09'));
-  assert.deepEqual(series.map((d) => d.close), [20, 21, 21, 21, 21, 21, 21, 6, 5]);
-  // 8 Dec: opens at 21, the 20 from 1 Dec leaves at midnight (low 1), then 5 marks close it at 6.
-  const eighth = series[7];
-  assert.deepEqual([eighth.open, eighth.low, eighth.close, eighth.high, eighth.state], [21, 1, 6, 21, 'down']);
-  assert.equal(series[0].state, 'up');
-  assert.equal(series[2].state, 'flat');
+  const series = coinSeries(days([['2026-11-20', 7], ['2026-12-01', 20], ['2026-12-02', 1], ['2026-12-08', 5]]), start, dayNumber('2026-12-09'));
+  // The 7 marks from before the chart starts still count.
+  assert.deepEqual(series.map((d) => d.close), [27, 28, 28, 28, 28, 28, 28, 33, 33]);
+  assert.deepEqual([series[7].open, series[7].close, series[7].state], [28, 33, 'up']);
+  assert.equal(series[2].state, 'flat', 'a day off never goes down');
+  assert.ok(series.every((d) => d.close >= d.open));
   // A 20-mark answer moves the price as much as twenty 1-mark answers.
   const many = coinSeries(days([['2026-12-01', 20, 20]]), start, start);
-  assert.equal(many[0].close, series[0].close);
+  assert.equal(many[0].close - many[0].open, 20);
 });
 
 test('league: ranks by price, days won, and nothing about members who have not joined', () => {
@@ -29,11 +28,12 @@ test('league: ranks by price, days won, and nothing about members who have not j
   };
   const league = leagueView(data);
   assert.equal(league.start, dayNumber('2026-12-08'));
+  // Totals: ALEX 40, BO 45, CY 45. BO and CY tie on total, then on this week (Mon 7 Dec on), then slot.
   assert.deepEqual(league.ranked.map((c) => [c.ticker, c.price, c.rank]), [['BO', 45, 1], ['CY', 45, 2], ['ALEX', 40, 3]]);
   assert.equal(league.coins[2].icon, 'bolt', 'unknown icons fall back');
   // 9 Dec: ALEX won outright; 8 Dec was a tie, so nobody won it.
   assert.deepEqual([...league.wins7.values()], [1, 0, 0]);
-  assert.deepEqual([league.coins[0].day.value, league.coins[0].today], [30, 30]);
+  assert.deepEqual([league.coins[0].today, league.coins[0].thisWeek, league.coins[0].last7, league.coins[0].run], [30, 40, 40, 2]);
 
   const invited = leagueView({ today: '2026-12-09', joined: false, members: [
     { slot: 1, name: 'Alex', me: true, days: days([['2026-12-09', 3]]) },
@@ -51,4 +51,6 @@ test('helpers: day numbers and ticker suggestions', () => {
   assert.equal(suggestTicker('Zoë-Ann'), 'ZOAN');
   assert.equal(suggestTicker(''), 'COIN');
   assert.equal(suggestTicker('J'), 'JX');
+  assert.equal(dayKeyOf(mondayOf(dayNumber('2026-12-09'))), '2026-12-07', 'Wednesday 9 Dec is in the week of Monday 7 Dec');
+  assert.equal(dayKeyOf(mondayOf(dayNumber('2026-12-07'))), '2026-12-07');
 });

@@ -88,15 +88,17 @@ the Road card; until it is saved the page uses the next 1 June and says so).
 A second tab on the page, "Coin league", where up to four friends race each other as coins.
 It only appears for accounts an administrator has invited.
 
-- **Price** = marks earned in the last 7 days (every marked answer counts, so a 20-mark answer
-  is worth twenty 1-mark answers, and redoing a question counts again). Earning marks pushes
-  the price up; stopping lets it drain as old days leave the week.
-- **Candles** (one per London day): open = yesterday's price, low wick = the dip at midnight
-  as the day from a week ago leaves, close = after today's marks. Green closed higher than
-  yesterday, red lower. Gold line = 7-day average; volume bars = marks that day.
-- **Head to head:** every coin's price on one chart with its icon. **Markets:** rank, price,
-  24h and 7-day change, today's marks, days won in the last 7 (most marks that day, ties win
-  for nobody) and all-time marks. **Today's race:** marks so far today.
+- **Price** = every mark you have ever earned (every marked answer counts, so a 20-mark answer
+  is worth twenty 1-mark answers, and redoing a question counts again). It only goes up, and
+  only when you earn marks. (The first version used marks in the last 7 days, which made the
+  price fall on days off as old days expired; that was too confusing and was replaced.)
+- **Candles** (one per London day): from the total before the day to the total after it, so
+  the height is that day's marks, labelled +N above when there is room. A day with no marks is
+  a flat grey dash. Nothing is ever red.
+- **Head to head:** every coin's total on one chart with its icon. **This week's race:** marks
+  since Monday, reset every Monday so a newer coin can still win a week. **Markets:** total,
+  today, this week, last 7 days, days won in the last 7 (most marks that day, ties win for
+  nobody) and streak (days in a row with marks).
 - **Code:** `js/engine/coin-league.js` (tests in `tests/coin-league.test.mjs`),
   `js/ui/views/complete-league.js`, and the database in
   `supabase/migrations/20261209180000_coin_league.sql` (tests in `supabase/tests/coin_league.sql`).

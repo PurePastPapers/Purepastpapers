@@ -434,3 +434,5 @@
   .complete-tabs button { flex: 1; }
 }
 .coin .btn--primary { border-color: var(--mkt-blue); background: var(--mkt-blue); color: #fff; }
+.coin-candle__gain { fill: var(--mkt-up); font-weight: 800; font-size: 11.5px; }
+.coin-candle[data-state='flat'] rect { fill: var(--mkt-ink-3); }

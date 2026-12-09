@@ -15,8 +15,8 @@ import {
   resolveTargets, roadPlan, share, subjectCompletion, sumCounts, defaultMockDate, yearTwelveUnits, marketView,
 } from '../../engine/completion.js?v=complete-4';
 import { marketCard, mountMarket } from './complete-market.js?v=market-2';
-import { leagueView } from '../../engine/coin-league.js?v=league-1';
-import { leagueCard, mountLeague } from './complete-league.js?v=league-1';
+import { leagueView } from '../../engine/coin-league.js?v=league-2';
+import { leagueCard, mountLeague } from './complete-league.js?v=league-2';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
