@@ -1,0 +1,498 @@
+{
+ "paper_id": "EDX_4PM1_2019_JUNE_01R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "35c4b83403ef175ffb20f3106f0d17e09989b8bba41f9020809f7cfc1d931352",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "10A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find radius from arc length then the sector area",
+     "difficulty_basis": "Short routine sector formulae, part b needs part a",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show sin ABC = 3 sqrt15 /16 using cosine rule then sine identity",
+     "difficulty_basis": "Cosine rule then exact value of sine",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use area formula with sin ABC to find x",
+     "difficulty_basis": "Substitute into area formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write down log base 9 of 3",
+     "difficulty_basis": "Single index idea",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "1B",
+      "1C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a log equation with change of base, answer in prime form",
+     "difficulty_basis": "Several log laws and base change, exact form",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the derivative of e^(3x)/(1+2x) by quotient rule",
+     "difficulty_basis": "Quotient with chain rule and simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9F",
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find equation of the normal at x=0 in integer form",
+     "difficulty_basis": "Gradient, perpendicular, line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use calculus to estimate percentage increase in area from small change in r",
+     "difficulty_basis": "Small changes with percentage setting",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the sum of 4r-3 from 1 to n is n(2n-1)",
+     "difficulty_basis": "Sigma notation with arithmetic sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the least n with the sum exceeding 1000",
+     "difficulty_basis": "Solve a quadratic inequality in n",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [
+      "3C"
+     ],
+     "difficulty": "hard",
+     "summary": "Find n from a ratio of S_n to t_n type relation",
+     "difficulty_basis": "Algebraic manipulation of sum and term expressions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "7A",
+      "7E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find vector BC then a unit vector parallel to it",
+     "difficulty_basis": "Short routine vector steps, part b needs part a",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "7F",
+      "7D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show M, N and C are collinear using position vectors",
+     "difficulty_basis": "Find vectors and show a scalar multiple",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete a table of values for y = 2 + ln(2x+1)",
+     "difficulty_basis": "Substitute values into function",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Draw the graph of y = 2 + ln(2x+1)",
+     "difficulty_basis": "Plot given points and join",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "4B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a line on the graph to estimate a root",
+     "difficulty_basis": "Rearrange equation to get a straight line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "4B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Rearrange an exponential equation and draw a line to estimate its root",
+     "difficulty_basis": "Unfamiliar rearrangement to a line against the curve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show S = 6x^2 + 1440/x using volume constraint",
+     "difficulty_basis": "Eliminate h and form surface area",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9E",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Minimise S by differentiating and justify the minimum",
+     "difficulty_basis": "Differentiate, solve, second derivative test",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the minimum value of S",
+     "difficulty_basis": "Substitute found x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write 6x - x^2 as D(x+E)^2 + F",
+     "difficulty_basis": "Routine completing the square",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find x at which the maximum of f occurs",
+     "difficulty_basis": "Read from completed square",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find intersection points of a quadratic and a curve",
+     "difficulty_basis": "Equate to give and solve a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use integration to find the area between two curves",
+     "difficulty_basis": "Integrate difference between limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find equation of line AB",
+     "difficulty_basis": "Gradient then line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "8B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show P divides AB in ratio 2:1 at (3,5)",
+     "difficulty_basis": "Direct ratio formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "8E",
+      "8A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find C using perpendicular to AB and circle radius 5",
+     "difficulty_basis": "Combine perpendicular line and distance conditions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "8E",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find D using perpendicular and parallel lines",
+     "difficulty_basis": "Two line equations solved together",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "8A",
+      "8E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find area of trapezium ABCD",
+     "difficulty_basis": "Find parallel side lengths and height",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}
