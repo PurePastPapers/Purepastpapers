@@ -592,6 +592,22 @@ export function previewFeature(feature) {
   return previewChecks.get(key);
 }
 
+/**
+ * The coin league on the 100% page (supabase/migrations/20261209180000_coin_league.sql):
+ * null unless an administrator has invited this account. Other members' marks per day come
+ * back only once this account has joined. Browser-only and demo accounts never have one.
+ */
+async function leagueCall(name, args) {
+  if (!user || user.is_demo || activeAdapter !== supabaseAdapter) return null;
+  const client = await getClient();
+  const { data, error } = await client.rpc(name, args);
+  if (error) throw error;
+  return data ?? null;
+}
+export const coinLeague = () => leagueCall('coin_league');
+export const joinCoinLeague = ({ ticker, icon }) => leagueCall('coin_league_join', { p_ticker: ticker, p_icon: icon });
+export const leaveCoinLeague = () => leagueCall('coin_league_leave');
+
 export const requestPasswordReset = (email) => backendAdapter.requestPasswordReset(email);
 export const setNewPassword = (password) => backendAdapter.setNewPassword(password);
 export const isPasswordRecoverySession = () => activeAdapter === supabaseAdapter && supabaseAdapter.hasPasswordRecoverySession(user?.user_id);

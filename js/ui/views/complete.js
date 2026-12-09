@@ -15,6 +15,8 @@ import {
   resolveTargets, roadPlan, share, subjectCompletion, sumCounts, defaultMockDate, yearTwelveUnits, marketView,
 } from '../../engine/completion.js?v=complete-4';
 import { marketCard, mountMarket } from './complete-market.js?v=market-2';
+import { leagueView } from '../../engine/coin-league.js?v=league-2';
+import { leagueCard, mountLeague } from './complete-league.js?v=league-2';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
@@ -24,6 +26,7 @@ import { emptyState, groupDot, pageHead, subjectName, toast } from '../ui.js';
 const SORT_KEY = 'ppp:complete-sort';
 const ROAD_KEY = 'ppp:complete-road';
 const MODE_KEY = 'ppp:complete-mode';
+const TAB_KEY = 'ppp:complete-tab';
 
 function savedMode() {
   try { return localStorage.getItem(MODE_KEY) === 'y12' ? 'y12' : 'all'; } catch { return 'all'; }
@@ -115,6 +118,11 @@ export async function mount(element, context) {
   let mode = savedMode(); // 'all', or 'y12': Year 12 content only, towards the mock date
   let chartCleanup = null;
   const chartMemory = {}; // the chart's time range, kept when the subject or mode changes
+  // The coin league tab: only for accounts an administrator has invited (public.coin_league).
+  let leagueData = null;
+  let tab = (() => { try { return localStorage.getItem(TAB_KEY) === 'league' ? 'league' : 'road'; } catch { return 'road'; } })();
+  const leagueMemory = { slot: null, range: '1M' };
+  let leagueCleanup = null;
   const openTopics = new Set();
 
   function model() {
@@ -342,7 +350,30 @@ export async function mount(element, context) {
     </section>`;
   }
 
+  function tabs() {
+    if (!leagueData) return '';
+    return html`<nav class="complete-tabs" aria-label="100% views">
+      <button type="button" data-tab="road" aria-pressed="${tab !== 'league'}">Road to 100%</button>
+      <button type="button" data-tab="league" aria-pressed="${tab === 'league'}">Coin league</button>
+    </nav>`;
+  }
+
+  function drawLeague() {
+    const league = leagueView(leagueData);
+    setHtml(element, html`
+      ${pageHead({ title: '100%', sub: html`<span class="hand">race your friends, mark by mark</span>`, crumbs })}
+      ${tabs()}
+      <div class="stack stack--lg complete">${leagueCard(league, leagueMemory)}</div>`);
+    leagueCleanup = mountLeague(element, league, leagueMemory);
+    return current;
+  }
+
   function draw() {
+    chartCleanup?.();
+    chartCleanup = null;
+    leagueCleanup?.();
+    leagueCleanup = null;
+    if (tab === 'league' && leagueData) return drawLeague();
     const data = model();
     const { overall, targets } = data;
     setHtml(element, html`
@@ -351,6 +382,7 @@ export async function mount(element, context) {
         sub: html`<span class="hand">every past paper question, every mark</span>`,
         crumbs,
       })}
+      ${tabs()}
       <nav class="chips complete-mode" aria-label="What to count">
         <span class="label">Count</span>
         <button type="button" class="chip" data-mode="all" aria-pressed="${!data.yearTwelve}">Everything (A-level)</button>
@@ -435,6 +467,70 @@ export async function mount(element, context) {
   }
 
   let current = draw();
+
+  async function loadLeague() {
+    try {
+      const data = await api.coinLeague?.();
+      if (!element.isConnected) return;
+      leagueData = data || null;
+    } catch (error) {
+      console.warn(error);
+      leagueData = null;
+    }
+    current = draw();
+  }
+  loadLeague();
+
+  on(element, 'click', '[data-tab]', (event, button) => {
+    tab = button.dataset.tab === 'league' ? 'league' : 'road';
+    try { localStorage.setItem(TAB_KEY, tab); } catch { /* the choice lasts for this visit */ }
+    current = draw();
+    element.querySelector(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
+  });
+
+  on(element, 'click', '[data-coin]', (event, button) => {
+    leagueMemory.slot = Number(button.dataset.coin);
+    current = draw();
+    element.querySelector(`[data-coin="${leagueMemory.slot}"]`)?.focus({ preventScroll: true });
+  });
+
+  on(element, 'click', '[data-coin-range] [data-range]', (event, button) => {
+    if (button.disabled) return;
+    leagueMemory.range = button.dataset.range;
+    current = draw();
+    element.querySelector(`[data-coin-range] [data-range="${leagueMemory.range}"]`)?.focus({ preventScroll: true });
+  });
+
+  on(element, 'submit', 'form[data-coin-join]', async (event, form) => {
+    event.preventDefault();
+    const ticker = form.ticker.value.trim().toUpperCase();
+    const chosen = form.querySelector('input[name="icon"]:checked')?.value || 'bolt';
+    if (!/^[A-Z]{2,5}$/.test(ticker)) {
+      toast('Your ticker needs 2 to 5 letters.', { type: 'error' });
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const joined = leagueData?.joined;
+      leagueData = await api.joinCoinLeague({ ticker, icon: chosen });
+      toast(joined ? 'Coin saved.' : 'You’re in. Every mark now moves your coin.');
+      current = draw();
+    } catch (error) {
+      button.disabled = false;
+      toast(error.message || 'Could not join the league.', { type: 'error' });
+    }
+  });
+
+  on(element, 'click', '[data-coin-leave]', async () => {
+    if (!window.confirm('Leave the coin league? Your coin disappears for everyone straight away.')) return;
+    try {
+      leagueData = await api.leaveCoinLeague();
+      current = draw();
+    } catch (error) {
+      toast(error.message || 'Could not leave the league.', { type: 'error' });
+    }
+  });
 
   async function saveSettings(change) {
     const settings = structuredClone(progress.preferences.completion || {});
@@ -563,5 +659,5 @@ export async function mount(element, context) {
     }
   });
 
-  return () => chartCleanup?.();
+  return () => { chartCleanup?.(); leagueCleanup?.(); };
 }
