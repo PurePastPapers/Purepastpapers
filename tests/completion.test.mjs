@@ -241,3 +241,40 @@ test('completionText names Year 12 content when asked', () => {
   assert.match(text, /^# PurePastPapers 100% progress: Year 12 content only/);
   assert.match(text, /answer every Year 12 past paper question by 2027-06-01/);
 });
+
+test('stock market view: green and red days, the run, mini goals and 4% levels', async () => {
+  const { roadPlan, marketView, dayKey } = await import('../js/engine/completion.js');
+  const now = new Date(2026, 11, 3, 18, 0); // Thursday 3 Dec 2026
+  const at = (day, count) => Array.from({ length: count }, (_, i) => new Date(2026, 11, day, 9, i).toISOString());
+  const plan = roadPlan({
+    total: 100, target: '2026-12-13', now,
+    events: [...Array.from({ length: 10 }, (_, i) => new Date(2026, 10, 30, 9, i).toISOString()), ...at(1, 11), ...at(2, 12), ...at(3, 5)],
+  });
+  const market = marketView(plan, { now });
+  // Targets 8, 7, 7, 7: three days beaten, today still open at 5 of 7.
+  assert.deepEqual(market.days.map((d) => [d.that, d.target, d.state]), [[10, 8, 'up'], [11, 7, 'up'], [12, 7, 'up'], [5, 7, 'open']]);
+  assert.deepEqual([market.run, market.green, market.closedDays], [3, 3, 3]);
+  assert.equal(dayKey(market.best.day), '2026-12-02');
+  assert.equal(market.trend, 'new', 'under 8 days of history');
+  assert.equal(market.days[1].average, 10.5);
+  // First week: no full week yet, so the growth goal is the plan's weekly need (7 a day).
+  assert.deepEqual([market.goals.growth.target, market.goals.growth.done, market.goals.growth.hit], [49, 38, false]);
+  assert.equal(market.goals.growth.totalGrowth, null);
+  assert.deepEqual([market.goals.streak.target, market.goals.streak.cleared, market.goals.streak.hit], [7, 3, false]);
+  assert.equal(market.goals.week.hit, false, 'no last week to beat');
+  // 38% done: next level 40%, 2 more questions, a day at 38 a week.
+  assert.deepEqual([market.goals.level.level, market.goals.level.left, market.goals.level.days], [40, 2, 1]);
+  assert.equal(market.levels.crossed.length, 9);
+  assert.equal(dayKey(market.levels.crossed[0].day), '2026-11-30');
+  assert.deepEqual(market.levels.upcoming.map((u) => [u.level, u.left]), [[40, 2], [44, 6], [48, 10]]);
+});
+
+test('stock market view: a missed day breaks the run, and today counts once beaten', async () => {
+  const { roadPlan, marketView } = await import('../js/engine/completion.js');
+  const now = new Date(2026, 11, 3, 18, 0);
+  const at = (day, count) => Array.from({ length: count }, (_, i) => new Date(2026, 11, day, 9, i).toISOString());
+  const plan = roadPlan({ total: 100, target: '2026-12-13', now, events: [...at(1, 10), ...at(2, 1), ...at(3, 9)] });
+  const market = marketView(plan, { now });
+  assert.deepEqual(market.days.map((d) => d.state), ['up', 'down', 'up']);
+  assert.equal(market.run, 1);
+});

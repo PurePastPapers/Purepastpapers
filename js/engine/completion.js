@@ -287,6 +287,87 @@ export function roadPlan({ total, events = [], target, now = new Date(), project
   };
 }
 
+// ── the market view (owner request, 9 Dec 2026): the Road to 100% drawn like a stock ──
+
+export const LEVEL_STEP = 4; // the big goal in 4% levels
+const STREAK_LEVELS = [3, 7, 14, 30, 60, 100, 200, 365];
+
+/**
+ * Everything the stock-market card shows, from a roadPlan: each day's answers against
+ * that day's target (green = target beaten, red = missed; today stays "open" until its
+ * target is met), the 7-day average, runs of green days, the best day, weekly mini goals
+ * and the 4% levels of the big goal with a projection at the last 7 days' pace.
+ */
+export function marketView(plan, { now = new Date() } = {}) {
+  const { start, today, total } = plan;
+  const doneAt = (day) => (day < start ? 0 : plan.points[Math.min(day, today) - start]?.done ?? 0);
+  const days = plan.points.map((point) => {
+    const that = point.done - doneAt(point.day - 1);
+    const target = plan.targetFor(point.day);
+    const isToday = point.day === today;
+    const state = that >= target && (target > 0 || that > 0) ? 'up' : isToday ? 'open' : 'down';
+    return { day: point.day, that, target, total: point.done, state, plan: plan.planBy(point.day) };
+  });
+  days.forEach((day, index) => {
+    const window = days.slice(Math.max(0, index - 6), index + 1);
+    day.average = window.reduce((sum, item) => sum + item.that, 0) / window.length;
+  });
+  // A run of green days: up to today if today's target is met, otherwise up to yesterday.
+  let run = 0;
+  for (let index = days.length - 1; index >= 0; index -= 1) {
+    if (days[index].state === 'open') continue;
+    if (days[index].state !== 'up') break;
+    run += 1;
+  }
+  const closed = days.filter((day) => day.state !== 'open');
+  const green = closed.filter((day) => day.state === 'up').length;
+  const best = days.reduce((top, day) => (day.that > (top?.that ?? 0) ? day : top), null);
+  const sumDays = (from, to) => doneAt(to) - doneAt(from - 1);
+  const last7 = sumDays(today - 6, today) / 7;
+  const prev7 = sumDays(today - 13, today - 7) / 7;
+  const historyDays = today - start + 1;
+
+  // Weekly mini goals, Monday to Sunday.
+  const weekStart = today - ((new Date(now).getDay() + 6) % 7);
+  const thisWeek = sumDays(weekStart, today);
+  const lastWeek = weekStart > start ? sumDays(weekStart - 7, weekStart - 1) : 0;
+  const fullWeeks = Math.max(0, Math.min(4, Math.floor((weekStart - start) / 7)));
+  const weekAverage = fullWeeks ? sumDays(weekStart - 7 * fullWeeks, weekStart - 1) / fullWeeks : 0;
+  const neededWeek = Math.ceil(plan.targetToday * 7);
+  // Growth is measured against the 4-week average, so the goal stays winnable as the total grows.
+  const growthTarget = Math.max(1, weekAverage > 0 ? Math.ceil(weekAverage * 1.2) : neededWeek);
+  const streakTarget = STREAK_LEVELS.find((level) => level > run) ?? run + 100;
+  const streakCleared = [...STREAK_LEVELS].reverse().find((level) => level <= run) ?? 0;
+
+  // The big goal in 4% levels.
+  const percent = total ? (100 * plan.done) / total : 0;
+  const nextLevel = Math.min(100, (Math.floor(percent / LEVEL_STEP) + 1) * LEVEL_STEP);
+  const neededFor = (level) => Math.ceil((level * total) / 100);
+  const perDay = last7;
+  const crossed = [];
+  for (let level = LEVEL_STEP; level <= percent + 1e-9 && level <= 100; level += LEVEL_STEP) {
+    const day = days.find((item) => item.total >= neededFor(level));
+    if (day) crossed.push({ level, day: day.day });
+  }
+  const upcoming = [];
+  for (let level = nextLevel; level <= 100 && upcoming.length < 3 && percent < 100; level += LEVEL_STEP) {
+    const left = neededFor(level) - plan.done;
+    upcoming.push({ level, left, day: perDay > 0 ? today + Math.ceil(left / perDay) : null });
+  }
+  return {
+    days, run, green, closedDays: closed.length, best, last7, prev7, historyDays, percent,
+    trend: historyDays < 8 ? 'new' : last7 > prev7 * 1.05 ? 'up' : last7 < prev7 * 0.95 ? 'down' : 'flat',
+    goals: {
+      // Growth of the total since Monday, like a share price's week so far.
+      growth: { target: growthTarget, done: thisWeek, average: weekAverage, weeks: fullWeeks, totalGrowth: plan.done - thisWeek > 0 ? thisWeek / (plan.done - thisWeek) : null, hit: thisWeek >= growthTarget },
+      streak: { run, target: streakTarget, cleared: streakCleared, hit: run >= 7 },
+      week: { done: thisWeek, last: lastWeek, hit: lastWeek > 0 && thisWeek > lastWeek },
+      level: { level: nextLevel, needed: neededFor(nextLevel), left: Math.max(0, neededFor(nextLevel) - plan.done), days: perDay > 0 ? Math.ceil(Math.max(0, neededFor(nextLevel) - plan.done) / perDay) : null, hit: percent >= 100 },
+    },
+    levels: { step: LEVEL_STEP, crossed, upcoming, perDayPercent: total ? (100 * perDay) / total : 0 },
+  };
+}
+
 /** The next 10% step for a subject: how many more answered questions reach it. */
 export function nextMilestone(answered, total, step = 10) {
   if (!total || answered >= total) return null;
