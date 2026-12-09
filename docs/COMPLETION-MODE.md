@@ -84,6 +84,8 @@ competitive ones: 24h % and 7d % (how much the total grew), momentum (this week'
 minus the week before's, in percentage points; blank when the week before started at zero)
 and market share (each coin's slice of all league marks, with its change in points over
 7 days; changes across coins add up to zero).
+The head to head chart plots market share day by day (shares add up to 100% every day), with a
+dashed line at an even split, so a coin's line falls on days the others out-earn it.
 
 - **Price** = every mark you have ever earned (every marked answer counts, so a 20-mark answer
   is worth twenty 1-mark answers, and redoing a question counts again). It only goes up, and

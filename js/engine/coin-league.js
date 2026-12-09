@@ -102,6 +102,13 @@ export function leagueView(data, { span = 400 } = {}) {
     coin.share = total > 0 ? (100 * coin.price) / total : null;
     coin.shareChange = coin.share !== null && totalWeekAgo > 0 ? coin.share - (100 * before) / totalWeekAgo : null;
   }
+  // Market share day by day (null on days before anyone in the league had a mark).
+  const length = coins[0]?.series.length ?? 0;
+  for (const coin of coins) coin.shareSeries = [];
+  for (let i = 0; i < length; i += 1) {
+    const dayTotal = coins.reduce((sum, coin) => sum + coin.series[i].close, 0);
+    for (const coin of coins) coin.shareSeries.push(dayTotal > 0 ? (100 * coin.series[i].close) / dayTotal : null);
+  }
   const ranked = [...coins].sort((a, b) => b.price - a.price || b.thisWeek - a.thisWeek || a.slot - b.slot);
   // This week's race resets every Monday, so a newer coin can still win a week.
   const weekly = [...coins].sort((a, b) => b.thisWeek - a.thisWeek || b.today - a.today || a.slot - b.slot);
