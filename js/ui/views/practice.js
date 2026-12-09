@@ -490,6 +490,7 @@ export async function mount(element, context) {
   }
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
+  let resultIds = []; // ids of every question matching the filters, in list order
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
   const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
@@ -1876,6 +1877,7 @@ export async function mount(element, context) {
       bundle.questionsById,
     );
     const sorted = matches;
+    resultIds = sorted.map((question) => question.question_id);
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
     const matchIds = new Set(matches.map((question) => question.question_id));
@@ -1902,7 +1904,12 @@ export async function mount(element, context) {
       ? html`<p class="small muted tier-search-note" role="status">Your search names ${namedTiers.join(' and ')}, so ${namedTiers.join(' and ')} questions are shown.</p>` : '';
     return html`${searchTierNote}${active.length ? html`<div class="chips" aria-label="Active filters">${active.map((chip) => html`<button type="button" class="chip" data-clear-chip="${chip.key}" data-chip-value="${chip.value || ''}" aria-label="Remove filter ${chip.label}">${chip.label} ×</button>`)}</div>` : ''}<div class="row row--between browser-results-heading">
         <p role="status" aria-live="polite"><strong>${plural(sorted.length, 'question')}</strong> <span class="muted">match</span></p>
+        <div class="row row--tight">
+        ${sorted.length ? html`<label class="select-count small"><input class="input input--sm select-count__input" type="number" min="1" max="${Math.min(LIMITS.questionSetMax, sorted.length)}" value="${state.selectCount || Math.min(10, sorted.length)}" data-select-count aria-label="How many questions to tick" /></label><button class="btn btn--sm" type="button" data-select-n>Select</button>
+        <button class="btn btn--sm" type="button" data-select-all title="${sorted.length > LIMITS.questionSetMax ? `A set holds up to ${LIMITS.questionSetMax} questions, so this ticks the first ${LIMITS.questionSetMax}` : 'Tick every question in this list'}">${icon('check', { size: 16 })} Select all</button>
+        ${sorted.some((question) => state.selected.includes(question.question_id)) ? html`<button class="btn btn--sm btn--ghost" type="button" data-deselect-all>Deselect all</button>` : ''}` : ''}
         <button class="btn btn--primary btn--sm" type="button" data-shuffle-questions>${icon('shuffle', { size: 16 })} ${state.shuffled ? 'Shuffle again' : 'Shuffle questions'}</button>
+        </div>
       </div>
       ${state.shuffled ? html`<p class="small muted" role="status">Questions shuffled. Choose a sort order above to return to a fixed order.</p>` : ''}
       ${chosen.length
@@ -2399,18 +2406,51 @@ export async function mount(element, context) {
       // Only results redraw, so the search input keeps its caret and focus.
     }, 300),
   );
+  // A full parent and one of its parts must not both contribute marks, and a linked
+  // group and one of its own parts must not both be in the set.
+  const overlaps = (question, id) => {
+    const existing = entryOf(id);
+    if (!existing) return false;
+    const existingParts = new Set(existing.part_ids || [id]);
+    if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
+    return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
+  };
+  // "Select all" ticks every question that matches the filters, in list order, up to the
+  // set limit; "Select [n]" ticks the next n. Chosen questions stay; overlapping parts are skipped.
+  const tickMatches = (wanted) => {
+    const picked = [...state.selected];
+    let skipped = 0;
+    let added = 0;
+    for (const id of resultIds) {
+      if (added >= wanted || picked.length >= LIMITS.questionSetMax) break;
+      if (picked.includes(id)) continue;
+      const question = entryOf(id);
+      if (!question) continue;
+      if (picked.some((existing) => overlaps(question, existing))) { skipped += 1; continue; }
+      picked.push(id);
+      added += 1;
+    }
+    state.selected = picked;
+    const full = picked.length >= LIMITS.questionSetMax && added < wanted && resultIds.some((id) => !picked.includes(id));
+    if (full) toast(`Ticked ${plural(added, 'question')}. A set can hold up to ${LIMITS.questionSetMax} questions.`, { type: added ? 'success' : 'error' });
+    else if (skipped) toast(`Ticked ${plural(added, 'question')}. Skipped ${plural(skipped, 'part')} already covered by a whole question.`, { type: 'success' });
+  };
+  on(element, 'click', '[data-select-all]', () => change(() => tickMatches(Infinity), { keepControls: true, keepPage: true }));
+  on(element, 'click', '[data-select-n]', () => change(() => {
+    const value = Math.floor(Number($('[data-select-count]', element)?.value));
+    if (!(value > 0)) { toast('Enter how many questions to tick.', { type: 'error' }); return; }
+    state.selectCount = value;
+    tickMatches(value);
+  }, { keepControls: true, keepPage: true }));
+  on(element, 'keydown', '[data-select-count]', (event) => { if (event.key === 'Enter') { event.preventDefault(); $('[data-select-n]', element)?.click(); } });
+  on(element, 'click', '[data-deselect-all]', () => change(() => {
+    const shown = new Set(resultIds);
+    state.selected = state.selected.filter((id) => !shown.has(id));
+  }, { keepControls: true, keepPage: true }));
   on(element, 'change', '[data-select]', (event, box) => change(() => {
     const question = entryOf(box.dataset.select);
     if (!box.checked) { state.selected = state.selected.filter((id) => id !== question.question_id); return; }
-    // A full parent and one of its parts must not both contribute marks.
-    const conflicts = state.selected.filter((id) => {
-      const existing = entryOf(id);
-      if (!existing) return false;
-      // A linked group and one of its own parts must not both be in the set.
-      const existingParts = new Set(existing.part_ids || [id]);
-      if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
-      return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
-    });
+    const conflicts = state.selected.filter((id) => overlaps(question, id));
     const retained = state.selected.filter((id) => !conflicts.includes(id) && id !== question.question_id);
     if (retained.length >= LIMITS.questionSetMax) {
       toast(`A set can contain up to ${LIMITS.questionSetMax} questions. Remove one before adding another.`, { type: 'error' });

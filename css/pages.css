@@ -3425,3 +3425,7 @@ body.is-sorting {
     margin-left: 0;
   }
 }
+
+/* Practice: "Select [n]" box beside Select all */
+.select-count { display: inline-flex; align-items: center; gap: 6px; }
+.select-count__input { width: 4.2em; text-align: center; }
