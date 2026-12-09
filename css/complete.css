@@ -129,119 +129,190 @@
 .complete-how ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
 .complete-how > summary { cursor: pointer; }
 
-/* Road to 100% (the owner's mock, 3 Dec 2026): a rounded card with today's target, three
-   tiles, the plan chart and the last three days. Colours are the site's tokens. */
+/* Road to 100% drawn like a stock (owner request, 9 Dec 2026; js/ui/views/complete-market.js).
+   A trading-terminal card: dark in light and dark mode alike, in the site's own fonts. */
 .road-scope { margin-bottom: -12px; }
-.road {
-  padding: 26px 26px 22px;
-  background: var(--surface);
+.mkt {
+  --mkt-bg: #0d1117;
+  --mkt-panel: #141b25;
+  --mkt-line: #232d3a;
+  --mkt-ink: #e8edf3;
+  --mkt-ink-2: #9aa6b5;
+  --mkt-ink-3: #6b7786;
+  --mkt-up: #16c784;
+  --mkt-up-wash: rgba(22, 199, 132, 0.14);
+  --mkt-down: #f0555e;
+  --mkt-down-wash: rgba(240, 85, 94, 0.14);
+  --mkt-gold: #f5b942;
+  --mkt-gold-wash: rgba(245, 185, 66, 0.1);
+  --mkt-blue: #4c8dff;
+  overflow: hidden;
   border: 2.5px solid var(--ink);
   border-radius: 18px;
+  background: var(--mkt-bg);
   box-shadow: var(--card-shadow);
+  color: var(--mkt-ink);
+  font-variant-numeric: tabular-nums;
 }
-.road__title { margin: 0; font: 800 clamp(20px, 2.4vw, 24px)/1.2 var(--font); letter-spacing: -0.01em; }
-.road__sub { margin: 6px 0 18px; color: var(--ink-2); font-size: 15px; }
-.road__today {
+.mkt [data-dir='up'] { color: var(--mkt-up); }
+.mkt [data-dir='down'] { color: var(--mkt-down); }
+.mkt [data-dir='flat'] { color: var(--mkt-ink-2); }
+.mkt h3 { margin: 0; color: var(--mkt-ink); font: 400 19px/1.25 var(--font-display); }
+.mkt__tape {
   display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 20px 22px;
-  border: 1.5px solid var(--warn);
-  border-radius: 10px;
-  background: var(--highlight);
-}
-.road__today[data-state='done'],
-.road__today[data-state='finished'] { border-color: var(--good); background: var(--good-wash); }
-.road__today[data-state='late'] { border-color: var(--crit); background: var(--crit-wash); }
-.road__big {
-  flex: none;
-  min-width: 0.7em;
-  font: 800 64px/1 var(--font);
-  letter-spacing: -0.03em;
-  text-align: center;
-}
-.road__big .icon { display: block; }
-.road__today-text { flex: 1; min-width: 0; }
-.road__today-title { margin: 0; font: 800 19px/1.25 var(--font); }
-.road__today-sub { margin: 6px 0 12px; color: var(--ink-2); font-size: 15px; }
-.road__bar {
-  display: block;
-  max-width: 300px;
-  height: 14px;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-.road__bar > span { display: block; height: 100%; background: var(--good); }
-.road__tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-.road__tile { min-width: 0; padding: 12px 10px; border-radius: 8px; background: var(--surface-2); }
-.road__tile b { display: block; font: 800 22px/1.2 var(--font); letter-spacing: -0.01em; }
-.road__tile span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14.5px; }
-.road__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin: 18px 0 0;
-  color: var(--ink-2);
+  gap: 26px;
+  overflow-x: auto;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--mkt-line);
+  background: #0a0e13;
+  color: var(--mkt-ink-2);
+  font-weight: 700;
   font-size: 14px;
+  white-space: nowrap;
+  scrollbar-width: none;
 }
-.road__key {
-  display: inline-block;
-  width: 18px;
-  height: 4px;
-  margin-right: 8px;
-  border-radius: 2px;
-  vertical-align: middle;
-}
-.road__key--plan { background: var(--ink); }
-.road__key--you { background: var(--series-1); }
-.road__key--today { background: var(--crit); }
-.road__zoom {
+.mkt__tape b { margin-right: 6px; color: var(--mkt-ink); }
+.mkt__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 8px 14px;
-  margin-top: 12px;
+  gap: 14px;
+  padding: 18px 22px 8px;
 }
-.road__zoom-hint { color: var(--ink-2); font-size: 13.5px; }
-.road__zoom-buttons { display: flex; gap: 6px; }
-.road__zoom-buttons .btn { min-width: 36px; justify-content: center; }
-.road__zoom-buttons .btn:disabled { opacity: 0.45; cursor: default; }
-.road__chart { min-height: 230px; margin-top: 8px; touch-action: pan-y; user-select: none; }
-.road__chart.is-zoomed { cursor: grab; }
-.road__chart.is-dragging { cursor: grabbing; }
-.road-chart__day { fill: var(--surface); stroke: var(--series-1); stroke-width: 2.5; }
-.road-chart__count { fill: var(--ink); font: 800 11.5px var(--font); }
-.road-chart { display: block; overflow: visible; }
-.road-chart__grid { stroke: var(--line); stroke-width: 1; }
-.road-chart__axis { fill: var(--ink-2); font: 12px var(--font); }
-.road-chart__note { fill: var(--ink-2); font: 11.5px var(--font); }
-.road-chart__plan { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
-.road-chart__actual { fill: none; stroke: var(--series-1); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
-.road-chart__projection { fill: none; stroke: var(--series-1); stroke-width: 3; stroke-dasharray: 1 6; stroke-linecap: round; }
-.road-chart__dot { fill: var(--series-1); stroke: var(--ink); stroke-width: 2; }
-.road-chart__today { stroke: var(--crit); stroke-width: 2; }
-.road-chart__today-label { fill: var(--crit-ink); font: 800 12.5px var(--font); }
-.road__table { margin-top: 2px; }
-.road__days { margin-top: 14px; }
-.road__note { margin: 14px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.mkt__sym { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; color: var(--mkt-ink-2); font-weight: 700; font-size: 14.5px; }
+.mkt__tick { padding: 2px 9px; border-radius: 6px; background: var(--mkt-blue); color: #fff; font-weight: 800; }
+.mkt__live { display: inline-flex; align-items: center; gap: 6px; color: var(--mkt-up); }
+.mkt__live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--mkt-up); box-shadow: 0 0 0 4px var(--mkt-up-wash); }
+.mkt__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 8px 0 0; }
+.mkt__price b { font: 400 clamp(38px, 6vw, 52px)/1 var(--font-display); }
+.mkt__price small { color: var(--mkt-ink-2); font-weight: 700; font-size: 15px; }
+.mkt__chg { font-weight: 800; font-size: clamp(16px, 2.2vw, 20px); }
+.mkt__sub { margin: 8px 0 0; color: var(--mkt-ink-2); font-size: 14.5px; }
+.mkt__sub b { color: var(--mkt-ink); }
+.mkt__mock { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 12px 0 4px; }
+.mkt__mock .field { margin: 0; }
+.mkt__mock .field__label { color: var(--mkt-ink-2); }
+.mkt__mock .input { border-color: var(--mkt-line); background: var(--mkt-panel); color: var(--mkt-ink); color-scheme: dark; }
+.mkt__mock-hint { color: var(--mkt-gold); font-weight: 700; }
+.mkt__tf { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--mkt-line); border-radius: 10px; background: var(--mkt-panel); }
+.mkt__tf button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--mkt-ink-2);
+  font: 800 14px var(--font);
+  cursor: pointer;
+}
+.mkt__tf button[aria-pressed='true'] { background: #243041; color: var(--mkt-ink); }
+.mkt__tf button:focus-visible { outline: 2px solid var(--mkt-blue); outline-offset: 1px; }
+.mkt__badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 6px 22px 10px; }
+.mkt-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid; border-radius: 999px; font-weight: 800; font-size: 13.5px; }
+.mkt-badge[data-kind='bull'] { border-color: rgba(22, 199, 132, 0.4); background: var(--mkt-up-wash); color: var(--mkt-up); }
+.mkt-badge[data-kind='ath'] { border-color: rgba(245, 185, 66, 0.4); background: var(--mkt-gold-wash); color: var(--mkt-gold); }
+.mkt-badge[data-kind='trend'] { border-color: rgba(76, 141, 255, 0.4); background: rgba(76, 141, 255, 0.12); color: #9cbfff; }
+.mkt-badge[data-kind='down'] { border-color: rgba(240, 85, 94, 0.4); background: var(--mkt-down-wash); color: #ff9ca2; }
+.mkt__chart { padding: 0 8px; touch-action: pan-y; user-select: none; }
+.mkt__chart.is-zoomed { cursor: grab; }
+.mkt__chart.is-dragging { cursor: grabbing; }
+.mkt-chart { display: block; overflow: visible; font-family: var(--font); }
+.mkt-chart__grid { stroke: #1c2530; }
+.mkt-chart__split { stroke: var(--mkt-line); }
+.mkt-chart__axis { fill: var(--mkt-ink-3); font-size: 12px; }
+.mkt-chart__axis[data-cleared='true'] { fill: var(--mkt-gold); font-weight: 700; }
+.mkt-chart__label { fill: var(--mkt-ink-2); font-size: 12.5px; font-weight: 700; }
+.mkt-chart__target { fill: none; stroke: var(--mkt-ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.mkt-chart__candle[data-state='up'] { fill: var(--mkt-up); }
+.mkt-chart__candle[data-state='down'] { fill: var(--mkt-down); }
+.mkt-chart__candle[data-state='open'] { fill: none; stroke: var(--mkt-blue); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.mkt-chart__average { fill: none; stroke: var(--mkt-gold); stroke-width: 2.5; stroke-linejoin: round; }
+.mkt-chart__best { fill: var(--mkt-gold); font: 700 21px var(--font-hand); }
+.mkt-chart__plan { fill: none; stroke: var(--mkt-ink-2); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mkt-chart__area { fill: url(#mkt-area); }
+.mkt-chart__total { fill: none; stroke: var(--mkt-up); stroke-width: 2.5; stroke-linejoin: round; }
+.mkt-chart__today { stroke: var(--mkt-blue); stroke-dasharray: 3 3; }
+.mkt-chart__dot { fill: var(--mkt-up); stroke: var(--mkt-bg); stroke-width: 2; }
+.mkt-chart__tag rect { fill: var(--mkt-up); }
+.mkt-chart__tag[data-state='open'] rect { fill: var(--mkt-blue); }
+.mkt-chart__tag[data-state='down'] rect { fill: var(--mkt-down); }
+.mkt-chart__tag text { fill: #04110b; font-weight: 800; font-size: 12.5px; }
+.mkt-chart__tag[data-state='open'] text, .mkt-chart__tag[data-state='down'] text { fill: #fff; }
+.mkt-chart__level { stroke: #1c2530; stroke-dasharray: 2 5; }
+.mkt-chart__level[data-cleared='true'] { stroke: rgba(245, 185, 66, 0.24); stroke-dasharray: none; }
+.mkt-chart__cleared { fill: var(--mkt-gold); stroke: var(--mkt-bg); stroke-width: 2; }
+.mkt-chart__projection { fill: none; stroke: var(--mkt-up); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.mkt-chart__next { fill: var(--mkt-bg); stroke: var(--mkt-up); stroke-width: 2; }
+.mkt-chart__next-label { fill: var(--mkt-up); font-weight: 800; font-size: 12.5px; }
+.mkt__stats { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--mkt-line); }
+.mkt__stats > div { min-width: 0; padding: 12px 16px; border-right: 1px solid var(--mkt-line); }
+.mkt__stats > div:last-child { border-right: 0; }
+.mkt__stats span { display: block; color: var(--mkt-ink-2); font-weight: 700; font-size: 13.5px; }
+.mkt__stats b { display: block; margin-top: 4px; font-weight: 800; font-size: 18px; }
+.mkt__order { display: grid; grid-template-columns: 1.2fr 1fr; border-top: 1px solid var(--mkt-line); }
+.mkt__today { padding: 16px 22px; border-right: 1px solid var(--mkt-line); }
+.mkt__today p { margin: 8px 0 0; color: var(--mkt-ink-2); font-size: 14px; }
+.mkt__big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.mkt .mkt__big { margin-top: 10px; color: var(--mkt-ink); }
+.mkt__big b { color: var(--mkt-gold); font: 400 32px/1.1 var(--font-display); }
+.mkt__big span { font-weight: 800; font-size: 16px; }
+.mkt__meter { display: block; height: 10px; margin-top: 10px; overflow: hidden; border-radius: 6px; background: #1d2632; }
+.mkt__meter i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--mkt-up), #5be3ad); }
+.mkt__book { padding: 16px 22px; }
+.mkt__book h3 { margin-bottom: 8px; }
+.mkt__row { display: grid; grid-template-columns: 56px 1fr 74px; align-items: center; gap: 10px; margin: 0; padding: 3px 0; font-weight: 700; font-size: 14px; }
+.mkt__rowbar { height: 14px; border-left: 3px solid var(--mkt-ink-3); border-radius: 3px; background: #1d2632; }
+.mkt__rowbar[data-state='up'] { border-color: var(--mkt-up); background: var(--mkt-up-wash); }
+.mkt__rowbar[data-state='down'] { border-color: var(--mkt-down); background: var(--mkt-down-wash); }
+.mkt__rowbar[data-state='open'] { border-color: var(--mkt-blue); background: rgba(76, 141, 255, 0.12); }
+.mkt__row em { font-style: normal; text-align: right; }
+.mkt__row em[data-state='up'] { color: var(--mkt-up); }
+.mkt__row em[data-state='down'] { color: var(--mkt-down); }
+.mkt__row em[data-state='open'] { color: #9cbfff; }
+.mkt__sec { padding: 18px 22px 20px; border-top: 1px solid var(--mkt-line); }
+.mkt__lede { margin: 4px 0 14px; color: var(--mkt-ink-2); font-size: 14px; }
+.mkt__goals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mkt-goal { min-width: 0; padding: 12px 14px; border: 1px solid var(--mkt-line); border-radius: 12px; background: var(--mkt-panel); }
+.mkt-goal[data-hit='true'] { border-color: rgba(245, 185, 66, 0.55); background: linear-gradient(180deg, var(--mkt-gold-wash), var(--mkt-panel)); }
+.mkt-goal p { margin: 0; }
+.mkt-goal__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.mkt-goal__name { font-weight: 800; font-size: 15.5px; }
+.mkt-goal__pay { font-weight: 800; font-size: 13.5px; }
+.mkt-goal__pay[data-state='up'] { color: var(--mkt-up); }
+.mkt-goal__pay[data-state='down'] { color: var(--mkt-down); }
+.mkt-goal__pay[data-state='hit'] { color: var(--mkt-gold); }
+.mkt-goal .mkt-goal__how { margin: 3px 0 9px; color: var(--mkt-ink-2); font-size: 13.5px; }
+.mkt-goal__bar { display: block; height: 8px; overflow: hidden; border-radius: 5px; background: #1d2632; }
+.mkt-goal__bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--mkt-up), #5be3ad); }
+.mkt-goal[data-hit='true'] .mkt-goal__bar i { background: linear-gradient(90deg, #e9a92c, #f8d27a); }
+.mkt-goal .mkt-goal__nums { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; color: var(--mkt-ink-2); font-weight: 700; font-size: 13px; }
+.mkt__levels { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.mkt-lvl { padding: 6px 11px; border: 1px solid var(--mkt-line); border-radius: 9px; background: var(--mkt-panel); color: var(--mkt-ink-3); font-weight: 800; font-size: 13.5px; }
+.mkt-lvl[data-kind='done'] { border-color: rgba(245, 185, 66, 0.45); background: var(--mkt-gold-wash); color: var(--mkt-gold); }
+.mkt-lvl[data-kind='next'] { border-color: rgba(22, 199, 132, 0.55); background: var(--mkt-up-wash); color: var(--mkt-up); }
+.mkt__table { padding: 10px 22px; border-top: 1px solid var(--mkt-line); }
+.mkt__table summary { color: var(--mkt-ink-2); font-weight: 700; cursor: pointer; }
+.mkt__table .table { margin-top: 8px; background: var(--surface); color: var(--ink); }
+.mkt__foot { margin: 0; padding: 10px 22px 14px; border-top: 1px solid var(--mkt-line); color: var(--mkt-ink-3); font-size: 13px; }
+@media (max-width: 760px) {
+  .mkt__stats { grid-template-columns: repeat(3, 1fr); }
+  .mkt__stats > div:nth-child(3n) { border-right: 0; }
+  .mkt__stats > div:nth-child(-n + 3) { border-bottom: 1px solid var(--mkt-line); }
+  .mkt__order { grid-template-columns: 1fr; }
+  .mkt__today { border-right: 0; border-bottom: 1px solid var(--mkt-line); }
+}
 @media (max-width: 620px) {
-  .road { padding: 18px 16px; border-radius: 14px; }
-  .road__today { gap: 14px; padding: 14px; }
-  .road__big { font-size: 46px; }
-  .road__today-title { font-size: 17px; }
-  .road__tile b { font-size: 17px; }
-  .road__tile span { font-size: 12.5px; }
+  .mkt { border-radius: 14px; }
+  .mkt__head, .mkt__today, .mkt__book, .mkt__sec { padding-right: 16px; padding-left: 16px; }
+  .mkt__badges { padding-right: 16px; padding-left: 16px; }
+  .mkt__goals { grid-template-columns: 1fr; }
+  .mkt__chart { padding: 0 2px; }
 }
-@media (max-width: 460px) {
-  .road__tiles:not(.road__days) { grid-template-columns: 1fr; }
+@media (max-width: 420px) {
+  .mkt__stats { grid-template-columns: repeat(2, 1fr); }
+  .mkt__stats > div { border-bottom: 1px solid var(--mkt-line); }
+  .mkt__stats > div:nth-child(3n) { border-right: 1px solid var(--mkt-line); }
+  .mkt__stats > div:nth-child(2n) { border-right: 0; }
 }
 
 /* The 100% tab is one more tab in the top bar. Keep the tabs in the bar: shrink them to the
@@ -299,12 +370,3 @@
 /* Count: everything or Year 12 content (towards the Year 12 mocks). */
 .complete-mode { margin-bottom: -6px; }
 .complete-mode__note { margin: 0; }
-.road__mock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 8px 12px;
-  margin: 14px 0 18px;
-}
-.road__mock .field { margin: 0; }
-.road__mock-hint { color: var(--crit-ink); font-weight: 700; }

@@ -43,17 +43,24 @@ The card at the top of the page (built from the owner's mock, 3 December 2026) s
 - **Today's target** is what was left at the start of today divided by the days left, today
   included. It stays fixed through the day; questions answered today count towards it, and
   missing a day raises the next day's target. The goal cards use the same rule.
-- **Tiles:** questions done, ahead or behind the plan line (compared with the end of
-  yesterday, so a morning never reads as behind), the day streak and this week's average.
-- **Chart:** the dashed plan line runs straight from the first day of work to the goal date,
-  the blue line is what has been done, the red line is today, and the dotted line carries the
-  last seven days' pace a week forward. "View as table" lists the last 14 days.
-- **Zoom:** scrolling the mouse wheel (or trackpad) over the chart zooms in around the pointer,
-  and the + and − buttons zoom on today. The closest zoom is 7 days, the widest the whole road;
-  at either limit the wheel scrolls the page as normal. Zoomed in, the y axis fits the days on
-  show (in questions), each day gets a dot with "+N" done that day (hover for the details),
-  and dragging sideways moves along the road. "Show all" goes back to the whole road.
-- **Last three days:** each day's answers against that day's target.
+- **Stock market view** (December 2026, `marketView` in `js/engine/completion.js`, drawn by
+  `js/ui/views/complete-market.js`). The card reads like a share price:
+  - **Price** is questions done, with today's change (+N, and the % growth of the total).
+  - **Candles:** one per day, from that day's target to what was answered. Green beat the
+    target, red missed it, a hollow blue candle is today while it is still open. The dashed
+    step line is each day's target and the gold line the 7-day average. The lower panel is
+    the total against the dashed plan line.
+  - **Badges:** a bull run (green days in a row; today counts once it is beaten), a new
+    all-time high (best day in the last week) and the 7-day trend against the week before
+    (shown once there are 8 days of history, ±5% counts as flat).
+  - **Ranges and zoom:** 1W, 1M, 3M and ALL (default 1M). The mouse wheel zooms around the
+    pointer between 7 days and the whole road, and dragging pans when zoomed in.
+  - **Mini goals** (reset every Monday): grow 20% on the 4-week weekly average (or the plan's
+    weekly need before a full week exists), the next streak level (3, 7, 14, 30, 60, 100,
+    200, 365 days), beat last week, and reach the next 4% level. A hit goal turns gold.
+  - **The big goal in 4% levels:** percent complete over time, gold dots where each level
+    was crossed, and the next three levels with the date the last 7 days' pace reaches them.
+  - "View the last 14 days as a table" lists each day's answers, target and total.
 
 ## Year 12 content (mocks)
 
