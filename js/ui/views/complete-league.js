@@ -5,7 +5,7 @@
 
 import { html, setHtml } from '../../core/dom.js';
 import { plural } from '../../core/utils.js';
-import { COIN_ICONS, dayKeyOf, suggestTicker } from '../../engine/coin-league.js?v=league-2';
+import { COIN_ICONS, dayKeyOf, suggestTicker } from '../../engine/coin-league.js?v=league-3';
 
 const RANGES = [['1W', 7], ['1M', 30], ['3M', 90], ['ALL', Infinity]];
 const DAY_FMT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -34,7 +34,7 @@ export function coinIcon(icon, color, size = 22) {
 }
 /** The same, placed inside a chart's SVG. */
 const coinMark = (icon, color, x, y, size) => html`<g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${size / 24})">
-  <circle cx="12" cy="12" r="11.5" fill="${color}" stroke="#0d1117" stroke-width="2"></circle>
+  <circle cx="12" cy="12" r="11.5" fill="${color}" style="stroke:var(--surface)" stroke-width="2"></circle>
   <g transform="translate(12 12) scale(.62) translate(-12 -12)"><path d="${GLYPHS[icon] || GLYPHS.bolt}" fill="#fff"></path></g>
 </g>`;
 
