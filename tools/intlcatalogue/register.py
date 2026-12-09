@@ -5,8 +5,8 @@ Cambridge IGCSE French (0520), Cambridge IGCSE Drama (0411), OxfordAQA Internati
 Language (9270) and English Literature (9275). These boards make only a few papers public:
 Cambridge's syllabus pages list the June 2024 series and specimen papers (the rest are on the
 School Support Hub, behind a login); OxfordAQA's page lists November 2021 English Language Paper 1.
-Every public question paper is listed with its mark scheme as a full paper to sit from the PDF;
-nothing behind a login is used. Specs are the syllabus's own skill areas and topic areas.
+Every public question paper is listed with its mark scheme; tools/intlcatalogue/build_banks.py then
+splits all but the French Listening papers into Practice questions. Nothing behind a login is used. Specs are the syllabus's own skill areas and topic areas.
 
 Writes data/specs/<id>.json, data/papers/<id>.json, data/questions/<id>.json ([]), and
 data/imports/intlcatalogue/subject-registry-fragment.json (apply with tools/boards/apply_fragments.py).
@@ -133,8 +133,9 @@ def main():
                          'sp_prefix': prefix, 'id_stem': stem, 'official_url': s['page'],
                          'practice_modes': ['picker', 'timed_test'], 'grade_scheme': 'gcse', 'has_written_exam': True,
                          'extra_hard': False, 'has_catalogue': True,
-                         'catalogue_note': (f'{n} public {s["board"]} paper{"s" if n != 1 else ""} with mark schemes, to sit from the official PDF; '
-                                            'the board keeps its other past papers behind a school login.') if n else
+                         'catalogue_note': (f'{n} public {s["board"]} paper{"s" if n != 1 else ""} with mark schemes, split into Practice questions'
+                                            + (' (Listening papers are sat from the PDF with the recording)' if s['spec_code'] == '0520' else '')
+                                            + '; the board keeps its other past papers behind a school login.') if n else
                                            'The board has not made any past papers public yet; the specification topics are listed.',
                          'qualifications': [{'code': s['spec_code'], 'label': s['label']}],
                          'display_pending_approval': "International level label and grade display await William's approval of the mock-ups (brief 8 Dec 2026)."})

@@ -43,7 +43,11 @@ the June 2024 series and specimens (the archive is on the School Support Hub, be
 used); OxfordAQA's page lists only November 2021 English Language Paper 1, and no Literature paper.
 French: June 2024 Papers 11, 21, 41 and the 2021 specimens 1, 2, 4 (listening audio is on Cambridge's
 page). Drama: June 2024 Paper 11 and the 2022 specimen, with the pre-release material linked.
-Not split into questions yet; that is the next step if wanted. Hosts www.cambridgeinternational.org
+Split into Practice questions on the owner's rule (9 Dec: every subject added goes into Practice)
+by `tools/intlcatalogue/build_banks.py --sources DIR`: 7 papers, 48 whole-question units with their
+own scheme crops; French Listening stays a whole paper (needs the recording). Drama questions link the
+pre-release PDF; OxfordAQA Q5 shows the earlier passage lines. The 2021 French specimen schemes are
+turned upright first (`<name>-rot90.pdf`, pypdf rotate 90). Hosts www.cambridgeinternational.org
 and www.oxfordaqa.com were added to the cloud environment's allowed hosts.
 
 Board values: `Cambridge`, `OxfordAQA` (display names in `js/ui/views/landing.js` and the waitlist).
