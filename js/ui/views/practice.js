@@ -1905,9 +1905,9 @@ export async function mount(element, context) {
     return html`${searchTierNote}${active.length ? html`<div class="chips" aria-label="Active filters">${active.map((chip) => html`<button type="button" class="chip" data-clear-chip="${chip.key}" data-chip-value="${chip.value || ''}" aria-label="Remove filter ${chip.label}">${chip.label} ×</button>`)}</div>` : ''}<div class="row row--between browser-results-heading">
         <p role="status" aria-live="polite"><strong>${plural(sorted.length, 'question')}</strong> <span class="muted">match</span></p>
         <div class="row row--tight">
-        ${sorted.length ? (sorted.every((question) => state.selected.includes(question.question_id)) || state.selected.length >= LIMITS.questionSetMax)
-          ? html`<button class="btn btn--sm" type="button" data-deselect-all>${icon('check', { size: 16 })} Deselect all</button>`
-          : html`<button class="btn btn--sm" type="button" data-select-all title="${sorted.length > LIMITS.questionSetMax ? `Ticks the first ${LIMITS.questionSetMax} questions in this list` : 'Tick every question in this list'}">${icon('check', { size: 16 })} ${sorted.length > LIMITS.questionSetMax ? `Select first ${LIMITS.questionSetMax}` : 'Select all'}</button>` : ''}
+        ${sorted.length ? html`<label class="select-count small">Select <input class="input input--sm select-count__input" type="number" min="1" max="${Math.min(LIMITS.questionSetMax, sorted.length)}" value="${state.selectCount || Math.min(10, sorted.length)}" data-select-count aria-label="How many questions to tick" /></label><button class="btn btn--sm" type="button" data-select-n>Tick</button>
+        <button class="btn btn--sm" type="button" data-select-all title="${sorted.length > LIMITS.questionSetMax ? `A set holds up to ${LIMITS.questionSetMax} questions, so this ticks the first ${LIMITS.questionSetMax}` : 'Tick every question in this list'}">${icon('check', { size: 16 })} Select all</button>
+        ${sorted.some((question) => state.selected.includes(question.question_id)) ? html`<button class="btn btn--sm btn--ghost" type="button" data-deselect-all>Deselect all</button>` : ''}` : ''}
         <button class="btn btn--primary btn--sm" type="button" data-shuffle-questions>${icon('shuffle', { size: 16 })} ${state.shuffled ? 'Shuffle again' : 'Shuffle questions'}</button>
         </div>
       </div>
@@ -2416,24 +2416,33 @@ export async function mount(element, context) {
     return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
   };
   // "Select all" ticks every question that matches the filters, in list order, up to the
-  // set limit. Questions already chosen stay; overlapping parts are skipped.
-  on(element, 'click', '[data-select-all]', () => change(() => {
+  // set limit; "Select [n]" ticks the next n. Chosen questions stay; overlapping parts are skipped.
+  const tickMatches = (wanted) => {
     const picked = [...state.selected];
     let skipped = 0;
+    let added = 0;
     for (const id of resultIds) {
-      if (picked.length >= LIMITS.questionSetMax) break;
+      if (added >= wanted || picked.length >= LIMITS.questionSetMax) break;
       if (picked.includes(id)) continue;
       const question = entryOf(id);
       if (!question) continue;
       if (picked.some((existing) => overlaps(question, existing))) { skipped += 1; continue; }
       picked.push(id);
+      added += 1;
     }
-    const added = picked.length - state.selected.length;
     state.selected = picked;
-    const left = resultIds.filter((id) => !picked.includes(id)).length - skipped;
-    if (left > 0) toast(`Ticked ${plural(added, 'question')}. A set can hold up to ${LIMITS.questionSetMax} questions.`, { type: 'success' });
+    const full = picked.length >= LIMITS.questionSetMax && added < wanted && resultIds.some((id) => !picked.includes(id));
+    if (full) toast(`Ticked ${plural(added, 'question')}. A set can hold up to ${LIMITS.questionSetMax} questions.`, { type: added ? 'success' : 'error' });
     else if (skipped) toast(`Ticked ${plural(added, 'question')}. Skipped ${plural(skipped, 'part')} already covered by a whole question.`, { type: 'success' });
+  };
+  on(element, 'click', '[data-select-all]', () => change(() => tickMatches(Infinity), { keepControls: true, keepPage: true }));
+  on(element, 'click', '[data-select-n]', () => change(() => {
+    const value = Math.floor(Number($('[data-select-count]', element)?.value));
+    if (!(value > 0)) { toast('Enter how many questions to tick.', { type: 'error' }); return; }
+    state.selectCount = value;
+    tickMatches(value);
   }, { keepControls: true, keepPage: true }));
+  on(element, 'keydown', '[data-select-count]', (event) => { if (event.key === 'Enter') { event.preventDefault(); $('[data-select-n]', element)?.click(); } });
   on(element, 'click', '[data-deselect-all]', () => change(() => {
     const shown = new Set(resultIds);
     state.selected = state.selected.filter((id) => !shown.has(id));
