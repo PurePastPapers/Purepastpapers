@@ -83,6 +83,44 @@ the Road card; until it is saved the page uses the next 1 June and says so).
   subjects that have one. History has no such filter, so its subject-level buttons are
   replaced by a note pointing to the topic buttons (only Year 12 topics are listed).
 
+## Coin league (December 2026)
+
+A second tab on the page, "Coin league", where up to four friends race each other as coins.
+It only appears for accounts an administrator has invited.
+
+- **Price** = marks earned in the last 7 days (every marked answer counts, so a 20-mark answer
+  is worth twenty 1-mark answers, and redoing a question counts again). Earning marks pushes
+  the price up; stopping lets it drain as old days leave the week.
+- **Candles** (one per London day): open = yesterday's price, low wick = the dip at midnight
+  as the day from a week ago leaves, close = after today's marks. Green closed higher than
+  yesterday, red lower. Gold line = 7-day average; volume bars = marks that day.
+- **Head to head:** every coin's price on one chart with its icon. **Markets:** rank, price,
+  24h and 7-day change, today's marks, days won in the last 7 (most marks that day, ties win
+  for nobody) and all-time marks. **Today's race:** marks so far today.
+- **Code:** `js/engine/coin-league.js` (tests in `tests/coin-league.test.mjs`),
+  `js/ui/views/complete-league.js`, and the database in
+  `supabase/migrations/20261209180000_coin_league.sql` (tests in `supabase/tests/coin_league.sql`).
+
+**Privacy.** An invitation shares nothing. Each person presses "Join the league" themselves,
+choosing a 2 to 5 letter ticker and an icon. Only joined members of the same league see each
+other, and only: first name, ticker, icon, and total marks (and number of answers) per day.
+No questions, answers, subjects, emails or account ids leave the database. "Leave the
+league" hides the coin from everyone at once; the invitation stays so they can rejoin.
+
+**Adding people** (SQL editor only; never put emails in the repository):
+
+```sql
+insert into ppp_league_private.league (id, name) values ('friends', 'The coin league')
+on conflict do nothing;
+insert into ppp_league_private.member (user_id, league_id)
+select id, 'friends' from auth.users
+where lower(email) in ('first@example.com', 'second@example.com') and email_confirmed_at is not null
+on conflict do nothing;
+```
+
+They also need the 100% page itself (`ppp_preview_private.member`, feature `completion`).
+To remove someone: `delete from ppp_league_private.member where user_id = (select id from auth.users where lower(email) = '...');`
+
 ## Who sees it
 
 While `FEATURES.completion.enabled` is `false` in `js/config/phases.js`, only accounts on the
