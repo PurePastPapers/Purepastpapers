@@ -490,6 +490,7 @@ export async function mount(element, context) {
   }
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
+  let resultIds = []; // ids of every question matching the filters, in list order
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
   const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
@@ -1876,6 +1877,7 @@ export async function mount(element, context) {
       bundle.questionsById,
     );
     const sorted = matches;
+    resultIds = sorted.map((question) => question.question_id);
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
     const matchIds = new Set(matches.map((question) => question.question_id));
@@ -1902,7 +1904,12 @@ export async function mount(element, context) {
       ? html`<p class="small muted tier-search-note" role="status">Your search names ${namedTiers.join(' and ')}, so ${namedTiers.join(' and ')} questions are shown.</p>` : '';
     return html`${searchTierNote}${active.length ? html`<div class="chips" aria-label="Active filters">${active.map((chip) => html`<button type="button" class="chip" data-clear-chip="${chip.key}" data-chip-value="${chip.value || ''}" aria-label="Remove filter ${chip.label}">${chip.label} ×</button>`)}</div>` : ''}<div class="row row--between browser-results-heading">
         <p role="status" aria-live="polite"><strong>${plural(sorted.length, 'question')}</strong> <span class="muted">match</span></p>
+        <div class="row row--tight">
+        ${sorted.length ? (sorted.every((question) => state.selected.includes(question.question_id)) || state.selected.length >= LIMITS.questionSetMax)
+          ? html`<button class="btn btn--sm" type="button" data-deselect-all>${icon('check', { size: 16 })} Deselect all</button>`
+          : html`<button class="btn btn--sm" type="button" data-select-all title="${sorted.length > LIMITS.questionSetMax ? `Ticks the first ${LIMITS.questionSetMax} questions in this list` : 'Tick every question in this list'}">${icon('check', { size: 16 })} ${sorted.length > LIMITS.questionSetMax ? `Select first ${LIMITS.questionSetMax}` : 'Select all'}</button>` : ''}
         <button class="btn btn--primary btn--sm" type="button" data-shuffle-questions>${icon('shuffle', { size: 16 })} ${state.shuffled ? 'Shuffle again' : 'Shuffle questions'}</button>
+        </div>
       </div>
       ${state.shuffled ? html`<p class="small muted" role="status">Questions shuffled. Choose a sort order above to return to a fixed order.</p>` : ''}
       ${chosen.length
@@ -2399,18 +2406,42 @@ export async function mount(element, context) {
       // Only results redraw, so the search input keeps its caret and focus.
     }, 300),
   );
+  // A full parent and one of its parts must not both contribute marks, and a linked
+  // group and one of its own parts must not both be in the set.
+  const overlaps = (question, id) => {
+    const existing = entryOf(id);
+    if (!existing) return false;
+    const existingParts = new Set(existing.part_ids || [id]);
+    if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
+    return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
+  };
+  // "Select all" ticks every question that matches the filters, in list order, up to the
+  // set limit. Questions already chosen stay; overlapping parts are skipped.
+  on(element, 'click', '[data-select-all]', () => change(() => {
+    const picked = [...state.selected];
+    let skipped = 0;
+    for (const id of resultIds) {
+      if (picked.length >= LIMITS.questionSetMax) break;
+      if (picked.includes(id)) continue;
+      const question = entryOf(id);
+      if (!question) continue;
+      if (picked.some((existing) => overlaps(question, existing))) { skipped += 1; continue; }
+      picked.push(id);
+    }
+    const added = picked.length - state.selected.length;
+    state.selected = picked;
+    const left = resultIds.filter((id) => !picked.includes(id)).length - skipped;
+    if (left > 0) toast(`Ticked ${plural(added, 'question')}. A set can hold up to ${LIMITS.questionSetMax} questions.`, { type: 'success' });
+    else if (skipped) toast(`Ticked ${plural(added, 'question')}. Skipped ${plural(skipped, 'part')} already covered by a whole question.`, { type: 'success' });
+  }, { keepControls: true, keepPage: true }));
+  on(element, 'click', '[data-deselect-all]', () => change(() => {
+    const shown = new Set(resultIds);
+    state.selected = state.selected.filter((id) => !shown.has(id));
+  }, { keepControls: true, keepPage: true }));
   on(element, 'change', '[data-select]', (event, box) => change(() => {
     const question = entryOf(box.dataset.select);
     if (!box.checked) { state.selected = state.selected.filter((id) => id !== question.question_id); return; }
-    // A full parent and one of its parts must not both contribute marks.
-    const conflicts = state.selected.filter((id) => {
-      const existing = entryOf(id);
-      if (!existing) return false;
-      // A linked group and one of its own parts must not both be in the set.
-      const existingParts = new Set(existing.part_ids || [id]);
-      if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
-      return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
-    });
+    const conflicts = state.selected.filter((id) => overlaps(question, id));
     const retained = state.selected.filter((id) => !conflicts.includes(id) && id !== question.question_id);
     if (retained.length >= LIMITS.questionSetMax) {
       toast(`A set can contain up to ${LIMITS.questionSetMax} questions. Remove one before adding another.`, { type: 'error' });
