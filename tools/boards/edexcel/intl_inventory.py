@@ -42,6 +42,8 @@ SUBJECTS = {
                  file=r'^(4pm1)[-_](01r?|02r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
     '4BS1': dict(slug='edxigbus', subject_id='EDX_IGCSE_BUS_4BS1', spec='igcse-business-2017', queries=[None],
                  file=r'^(4bs1)[-_](01r?|02r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
+    '4HI1': dict(slug='edxighist', subject_id='EDX_IGCSE_HIST_4HI1', spec='igcse17-history', queries=[None],
+                 file=r'^(4hi1)[-_](0[12]r?|[12][ab]r?)[-_](que|rms|msc|pef)[-_](\d{8})\.pdf$'),
 }
 
 
@@ -76,6 +78,11 @@ def build(code, cfg):
                 continue
             unit, comp, kind, date = m.group(1).upper(), m.group(2).upper(), KIND[m.group(3).lower()], m.group(4)
             year, series = int(s.group(2)), MONTH[s.group(1).lower()]
+            if code == '4HI1' and kind != 'question_paper':
+                # 4HI1 lists the June 2024 Paper 1 scheme as "June 2023"; trust the file date
+                # (schemes and reports come out in August for June, January/February for November)
+                y, mo = int(date[:4]), int(date[4:6])
+                year, series = (y, 'June') if 6 <= mo <= 10 else (y - 1, 'November') if mo <= 3 else (year, series)
             key = (unit, comp, year, series)
             if r.get('gating') or '/secure/' in r['url']:
                 gated[key] += 1

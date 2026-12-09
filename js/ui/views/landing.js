@@ -46,7 +46,7 @@ const LEVELS = [
   { title: 'Level 3', levels: ['Level 3'] },
 ];
 
-const BOARD_NAMES = { AQA: 'AQA', Edexcel: 'Pearson Edexcel', OCR: 'OCR', Eduqas: 'WJEC Eduqas', WJEC: 'WJEC Eduqas' };
+const BOARD_NAMES = { AQA: 'AQA', Edexcel: 'Pearson Edexcel', OCR: 'OCR', Eduqas: 'WJEC Eduqas', WJEC: 'WJEC Eduqas', Cambridge: 'Cambridge International', OxfordAQA: 'OxfordAQA' };
 
 const arrow = () =>
   html`<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M70 66C40 70 18 52 16 14" /><path d="M5 26 16 12l12 12" /></svg>`;
