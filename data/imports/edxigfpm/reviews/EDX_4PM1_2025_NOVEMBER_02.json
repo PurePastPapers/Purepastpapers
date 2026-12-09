@@ -1,0 +1,454 @@
+{
+ "paper_id": "EDX_4PM1_2025_NOVEMBER_02",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "10A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the area of a sector from the perimeter",
+     "difficulty_basis": "Arc length from perimeter then area",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "3C",
+      "3D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a quad and line intersection then the related inequality",
+     "difficulty_basis": "Part b uses the roots from part a",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)(i)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write down the asymptotes of the curve",
+     "difficulty_basis": "Read from the denominator and constant",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(i)"
+     ],
+     "statements": [
+      "4A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the axis intercepts",
+     "difficulty_basis": "Set x=0 and y=0",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch the rational curve with asymptotes and intercepts",
+     "difficulty_basis": "Combine asymptotes and intercepts",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9C",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum speed of P",
+     "difficulty_basis": "Stationary value of v then speed",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find T from the acceleration",
+     "difficulty_basis": "Differentiate and solve linear equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the distance XY using integration",
+     "difficulty_basis": "Check direction change then integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the volume formula using the surface area",
+     "difficulty_basis": "Eliminate h from the area equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9E",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find r maximising V and justify it",
+     "difficulty_basis": "Differentiate, solve and test",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the maximum value of V",
+     "difficulty_basis": "Substitute into V",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5B",
+      "1D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact ratio of a geometric series in the form (p+root 3)/q",
+     "difficulty_basis": "Divide and rationalise",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Explain why G is convergent",
+     "difficulty_basis": "Common ratio has modulus less than 1",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "5B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the least n with a condition on T and S using logs",
+     "difficulty_basis": "Geometric sum with a log inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "3B",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show A = 3 and find B using the factor and remainder conditions",
+     "difficulty_basis": "Two equations from factor theorem and derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "3B",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the cubic using algebra",
+     "difficulty_basis": "Divide by the factor and solve the quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact area of the finite region",
+     "difficulty_basis": "Integrate between roots",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve simultaneous logarithmic equations with different bases",
+     "difficulty_basis": "Change of base then substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "7F"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show ABCD is a trapezium",
+     "difficulty_basis": "Find vectors and show parallel",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "7E",
+      "7C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a unit vector parallel to a given vector",
+     "difficulty_basis": "Magnitude using perpendicular unit vectors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(i)"
+     ],
+     "statements": [
+      "7F",
+      "7A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the ratio BX:XY with a vector method",
+     "difficulty_basis": "Two routes to X and equate coefficients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "7F"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the ratio of areas using the ratios from part c(i)",
+     "difficulty_basis": "Use ratios to compare triangle and trapezium",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9F",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p, q and r from the tangent at A",
+     "difficulty_basis": "Derivative then tangent equation in integer form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the volume of revolution of the region",
+     "difficulty_basis": "Subtract volume of cone from the curve volume",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the height of the pyramid then the angle of EB to the base",
+     "difficulty_basis": "Part b uses h from part a",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the angle between planes EPQ and PQCD",
+     "difficulty_basis": "Construct the angle in 3D",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

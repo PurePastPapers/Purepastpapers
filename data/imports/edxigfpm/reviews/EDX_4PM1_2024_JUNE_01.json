@@ -1,0 +1,469 @@
+{
+ "paper_id": "EDX_4PM1_2024_JUNE_01",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "7aac799ad0b34d5bcafd89aba45adab79eb775e684cad7a6485236d6e1b65cbc",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "10D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find x from a triangle with sides 2x, 3x, 4x and area 50",
+     "difficulty_basis": "Needs cosine rule then area formula or Heron",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write the quadratic in the form A(x - B)^2 + C",
+     "difficulty_basis": "Routine completing the square",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the maximum value of 1/f(x) from the completed square",
+     "difficulty_basis": "Must link maximum of reciprocal to minimum of f",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the sum of 5r+3 from r=1 to n equals n(5n+1)/2",
+     "difficulty_basis": "Sigma notation and arithmetic sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Evaluate the sum from r=31 to 60 by subtracting two sums",
+     "difficulty_basis": "Needs the idea of difference of sums",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [
+      "3C"
+     ],
+     "difficulty": "medium",
+     "summary": "Find n given the sum equals 3783",
+     "difficulty_basis": "Form and solve a quadratic in n",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9G",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Connected rates: find exact volume when dr/dt is 5/12",
+     "difficulty_basis": "Multi-step chain rule with sphere formulae",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate acceleration to get velocity and evaluate at t=4",
+     "difficulty_basis": "Single integration with condition",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve v = 0 for T",
+     "difficulty_basis": "Set velocity to zero and solve quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate velocity for displacement from initial position",
+     "difficulty_basis": "Integrate, use constant, evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "8B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find coordinates dividing AB in ratio 3:2",
+     "difficulty_basis": "Direct ratio formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "8E",
+      "8D"
+     ],
+     "prerequisites": [
+      "8C"
+     ],
+     "difficulty": "medium",
+     "summary": "Show the equation of the perpendicular line k through C",
+     "difficulty_basis": "Perpendicular gradient then line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "8A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find D on the x-axis and the exact length CD",
+     "difficulty_basis": "Find intercept then surd distance",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "8A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find X on l giving triangle DXC area 80",
+     "difficulty_basis": "Multi-step with unknown point on a line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show the y-coordinate at x=4 is 6",
+     "difficulty_basis": "Direct substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9F",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the equation of the normal at P",
+     "difficulty_basis": "Differentiate, perpendicular gradient, line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [
+      "8D"
+     ],
+     "difficulty": "hard",
+     "summary": "Find exact area bounded by curve, normal, x-axis and x=1",
+     "difficulty_basis": "Split region, integrate and combine areas",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the common ratio is 1/4 from two term-sum conditions",
+     "difficulty_basis": "Form two equations and divide",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show the first term is 320",
+     "difficulty_basis": "Substitute ratio into first condition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the sum to infinity",
+     "difficulty_basis": "Direct formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "5B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find least n with S_n > 426.6 using logarithms",
+     "difficulty_basis": "Inequality with logs, reverse sign care",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find a such that log base 4 of 8 = a",
+     "difficulty_basis": "Convert to indices or change of base",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show a log expression simplifies to a single log",
+     "difficulty_basis": "Several log laws and change of base",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the equation using the result of part (b)",
+     "difficulty_basis": "Convert log equation to a power equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "4A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a and b from an intercept and the asymptote",
+     "difficulty_basis": "Use two conditions on a rational function",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch the rational curve with asymptotes and intercepts",
+     "difficulty_basis": "Several features to find and show",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "2B",
+      "3C"
+     ],
+     "prerequisites": [
+      "4A"
+     ],
+     "difficulty": "hard",
+     "summary": "Show the range of k for which a line misses the curve",
+     "difficulty_basis": "Discriminant of a derived quadratic, inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "paper_id": "EDX_4PM1_2023_JUNE_01",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "ba28d57c675096ee506fd761a20238d88b708aee24f21a7b5a8fe104bf785293",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the sum of (3r+2) to n then evaluate from r = 10 to 40",
+     "difficulty_basis": "Sigma sum then difference of sums",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dy/dx = (sin 2x)(A + Bx cos 2x type) for a product and power",
+     "difficulty_basis": "Chain and product rules with trig",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "4B",
+      "3B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Estimate roots of a cubic by drawing a line on a given curve",
+     "difficulty_basis": "Rearrange cubic to find line to draw",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find acceleration at t = 5",
+     "difficulty_basis": "Differentiate and substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact distance MN between two rest points",
+     "difficulty_basis": "Solve v = 0, integrate, exact values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show S = 8x^2 + 375/x",
+     "difficulty_basis": "Volume constraint then surface area",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "9E",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find x for minimum S and justify the minimum",
+     "difficulty_basis": "Differentiate and second derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the minimum value of S",
+     "difficulty_basis": "Substitute x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a logarithmic equation with bases 2 and 4",
+     "difficulty_basis": "Change of base then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9G",
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show the small change delta y approximation for y = e^(4x)/(2x-3)",
+     "difficulty_basis": "Quotient rule with exponential",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate delta y for a 0.2% increase in x at x = 2.5",
+     "difficulty_basis": "Percentage change substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "3B",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show the cubic has only one intersection with the x-axis",
+     "difficulty_basis": "Integrate, factor theorem, then discriminant",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "10G"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show cos 2A and sin^2 A forms from the formula sheet",
+     "difficulty_basis": "Direct manipulation of double angle",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10G",
+      "10E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the product of brackets equals (cos 2x - 7 sin 2x + 5)/2",
+     "difficulty_basis": "Expand and use half-angle forms",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "10H",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve dy/dx = 0 for 0 to 180 degrees",
+     "difficulty_basis": "Differentiate result of (b), solve tan",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "7C",
+      "7E"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find exact a and b from the unit vector parallel to OB",
+     "difficulty_basis": "Magnitude equations and simultaneous solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write f(x) = 10 + 6x - x^2 as A(x+B)^2 + C",
+     "difficulty_basis": "Completing the square, negative leading coefficient",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "2A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the x giving the greatest value and the greatest value",
+     "difficulty_basis": "Read from completed square",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the x coordinates where the two curves meet",
+     "difficulty_basis": "Equate and solve quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact area between curves C and S",
+     "difficulty_basis": "Integrate difference between limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}
