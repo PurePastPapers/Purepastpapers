@@ -122,6 +122,100 @@ test('cloud refresh preserves queued ink and keeps divergent versions available 
   });
 });
 
+test('an upload that lands after the page gave up waiting does not turn later saves into conflicts', browserOptions, async () => {
+  await withInkBrowser(async (page) => {
+    const result = await page.evaluate(async () => {
+      const { createInkRepository, loadSyncedInk, syncInkOutbox } = await import('/js/data/ink.js');
+      const owner = 'student-b';
+      const repository = createInkRepository(owner);
+      const section = id => ({ id, width: 1000, height: 360, strokes: [] });
+      let remote = null;
+      const deleted = [];
+      const adapter = {
+        loadInkResponses: async () => (remote ? [remote] : []),
+        loadInkHead: async () => remote && { revision: remote.revision, deviceId: remote.deviceId, updatedAt: remote.updatedAt },
+        deleteInkConflict: async (userId, id) => { deleted.push(id); return true; },
+        saveInkResponse: async (userId, record, expected) => {
+          if ((expected ?? 0) !== (remote?.revision ?? 0)) return { status: 'conflict', conflict_id: 'c' + record.revision };
+          remote = { ...record };
+          return { status: 'saved', revision: record.revision };
+        },
+      };
+      const base = { schemaVersion: 1, ownerId: owner, responseId: 'response', partId: 'part', revision: 1, status: 'saved' };
+      await repository.save({ ...base, sections: [section('first page')] });
+      // The cloud keeps the upload, but the reply never arrives (the old 8 second limit).
+      const lost = await syncInkOutbox(owner, { saveInkResponse: async (...args) => { await adapter.saveInkResponse(...args); throw new Error('timed out'); } });
+      const local = await repository.load('response', 'part');
+      await repository.save({ ...local, sections: [section('second page')] });
+      const retried = await syncInkOutbox(owner, adapter);
+      const reopened = await loadSyncedInk(owner, 'response', 'part', adapter);
+      return { lost, retried, deleted, remote: remote.sections[0].id, reopened: reopened.record.sections[0].id, conflicts: reopened.conflicts.length, outbox: (await repository.listOutbox()).length };
+    });
+    assert.equal(result.lost.failed, 1);
+    assert.deepEqual({ synced: result.retried.synced, conflicts: result.retried.conflicts }, { synced: 1, conflicts: 0 });
+    assert.equal(result.deleted.length, 1);
+    assert.equal(result.remote, 'second page');
+    assert.equal(result.reopened, 'second page');
+    assert.equal(result.conflicts, 0);
+    assert.equal(result.outbox, 0);
+  });
+});
+
+test('reopening never swaps newer writing on this device for an older cloud copy', browserOptions, async () => {
+  await withInkBrowser(async (page) => {
+    const result = await page.evaluate(async () => {
+      const { createInkRepository, loadSyncedInk, INK_DEVICE_ID } = await import('/js/data/ink.js');
+      const owner = 'student-c';
+      const repository = createInkRepository(owner);
+      const section = id => ({ id, width: 1000, height: 360, strokes: [] });
+      const base = { schemaVersion: 1, ownerId: owner, responseId: 'response', partId: 'part', status: 'saved' };
+      // Local copy knows cloud revision 1; nothing queued (the upload was dropped as a conflict).
+      const saved = await repository.save({ ...base, revision: 1, cloudRevision: 1, sections: [section('newer here')] });
+      const outbox = await repository.listOutbox();
+      for (const entry of outbox) await repository.acknowledge(entry.key);
+      const olderCloud = (deviceId) => ({ ...base, revision: 2, cloudRevision: 2, deviceId, updatedAt: '2020-01-01T00:00:00.000Z', sections: [section('older cloud')] });
+      const own = await loadSyncedInk(owner, 'response', 'part', { loadInkResponses: async () => [olderCloud(INK_DEVICE_ID)] });
+      const ownOutbox = (await repository.listOutbox()).length;
+      const other = await loadSyncedInk(owner, 'response', 'part', { loadInkResponses: async () => [{ ...olderCloud('another-device'), revision: 3, cloudRevision: 3 }] });
+      return { saved: saved.sections[0].id, own: own.record.sections[0].id, ownOutbox, other: other.record.sections[0].id, kept: other.conflicts.map(record => record.sections[0].id) };
+    });
+    assert.equal(result.own, 'newer here');
+    assert.equal(result.ownOutbox, 1);
+    assert.equal(result.other, 'older cloud');
+    assert.deepEqual(result.kept, ['newer here']);
+  });
+});
+
+test('Add writing space keeps the answer, and Clear answer needs a second tap', browserOptions, async () => {
+  await withInkBrowser(async (page) => {
+    const result = await page.evaluate(async () => {
+      const { createInkEditor } = await import('/js/ui/ink-editor.js');
+      const host = document.createElement('div');
+      host.style.width = '600px';
+      document.body.append(host);
+      const editor = createInkEditor(host, {});
+      const canvas = host.querySelector('.ink-editor__canvas');
+      canvas.setPointerCapture = () => {};
+      const bounds = canvas.getBoundingClientRect();
+      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 20], ['pointermove', 45], ['pointerup', 60]]) {
+        canvas.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'pen', button: 0, buttons: type === 'pointerup' ? 0 : 1, pressure: 0.5, clientX: bounds.left + 30 + offset, clientY: bounds.top + 30 + offset / 3 }));
+      }
+      const strokes = () => editor.getValue().sections.reduce((total, section) => total + section.strokes.length, 0);
+      const written = strokes();
+      host.querySelector('.ink-editor__add-space').click();
+      const afterSpace = strokes();
+      const height = editor.getValue().sections[0].height;
+      const clear = [...host.querySelectorAll('button')].find(button => button.textContent === 'Clear answer');
+      clear.click();
+      const afterOneTap = strokes();
+      const label = clear.textContent;
+      clear.click();
+      return { written, afterSpace, height, afterOneTap, label, afterTwoTaps: strokes() };
+    });
+    assert.deepEqual(result, { written: 1, afterSpace: 1, height: 1260, afterOneTap: 1, label: 'Tap again to clear', afterTwoTaps: 0 });
+  });
+});
+
 test('only the active Pencil pointer can finish a stroke', browserOptions, async () => {
   await withInkBrowser(async (page) => {
     const result = await page.evaluate(async () => {
@@ -208,8 +302,10 @@ test('the Pencil keeps a vertical first stroke when the answer switches from tex
     assert.equal(result.typingCancelled, true);
     assert.equal(result.touchAction, 'none');
     assert.equal(result.saves, 1);
-    assert.equal(result.points.length, 3);
-    assert.ok(result.points[0].y < result.points[1].y && result.points[1].y < result.points[2].y);
+    // A straight line keeps just its two ends once the stroke is simplified.
+    assert.equal(result.points.length, 2);
+    assert.ok(result.points[0].y < result.points[1].y);
+    assert.ok(result.points[1].y - result.points[0].y > 50);
   });
 });
 
@@ -309,11 +405,11 @@ test("a stylus's eraser end rubs out while the pen tool is picked, then the tip 
       canvas.hasPointerCapture = () => false;
       canvas.releasePointerCapture = () => {};
       const bounds = canvas.getBoundingClientRect();
-      const stroke = (pointerId, button, buttons) => {
+      const stroke = (pointerId, button, buttons, moveButtons = buttons) => {
         for (const [type, offset] of [['pointerdown', 0], ['pointermove', 40], ['pointerup', 40]]) {
           canvas.dispatchEvent(new PointerEvent(type, {
             bubbles: true, cancelable: true, pointerId, pointerType: 'pen', pressure: 0.6,
-            button: type === 'pointermove' ? -1 : button, buttons: type === 'pointerup' ? 0 : buttons,
+            button: type === 'pointermove' ? -1 : button, buttons: type === 'pointerup' ? 0 : type === 'pointermove' ? moveButtons : buttons,
             clientX: bounds.left + 30 + offset, clientY: bounds.top + 30,
           }));
         }
@@ -321,12 +417,18 @@ test("a stylus's eraser end rubs out while the pen tool is picked, then the tip 
       stroke(1, 5, 32); // eraser end (Surface, Wacom)
       stroke(2, 0, 33); // tip with the eraser barrel button held
       stroke(3, 0, 1); // plain tip
+      stroke(5, 2, 2); // side (barrel) button held as the pen touches, which Windows calls right-click
+      stroke(6, 0, 1, 32); // eraser only reported once the pen moves (Wacom in some browsers)
+      stroke(6, 0, 1); // the same pen's tip afterwards writes again
+      const menu = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      const menuBlocked = !canvas.dispatchEvent(menu);
       const hover = new PointerEvent('pointermove', { pointerId: 4, pointerType: 'pen', button: -1, buttons: 32, clientX: bounds.left + 50, clientY: bounds.top + 50 });
       canvas.dispatchEvent(hover);
       const cursor = document.querySelector('.ink-editor__cursor')?.dataset.tool;
-      return { tools: editor.getValue().sections[0].strokes.map(s => s.tool), cursor, mode: host.querySelector('.ink-editor').dataset.tool };
+      return { tools: editor.getValue().sections[0].strokes.map(s => s.tool), cursor, menuBlocked, mode: host.querySelector('.ink-editor').dataset.tool };
     });
-    assert.deepEqual(result.tools, ['eraser', 'eraser', 'pen']);
+    assert.deepEqual(result.tools, ['eraser', 'eraser', 'pen', 'eraser', 'eraser', 'pen']);
+    assert.equal(result.menuBlocked, true);
     assert.equal(result.cursor, 'eraser');
     assert.equal(result.mode, 'pen');
   });
