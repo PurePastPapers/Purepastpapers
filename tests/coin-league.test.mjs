@@ -54,3 +54,28 @@ test('helpers: day numbers and ticker suggestions', () => {
   assert.equal(dayKeyOf(mondayOf(dayNumber('2026-12-09'))), '2026-12-07', 'Wednesday 9 Dec is in the week of Monday 7 Dec');
   assert.equal(dayKeyOf(mondayOf(dayNumber('2026-12-07'))), '2026-12-07');
 });
+
+test('momentum and market share', () => {
+  const run = (from, n, each) => Array.from({ length: n }, (_, i) => [dayKeyOf(dayNumber(from) + i), each]);
+  // A: 10/day for 14 days (days 1-14), B: 5/day then 15/day.
+  const league = leagueView({ today: '2026-12-14', joined: true, members: [
+    { slot: 1, name: 'A', ticker: 'AA', icon: 'bolt', me: true, joined: true, days: days(run('2026-12-01', 14, 10)) },
+    { slot: 2, name: 'B', ticker: 'BB', icon: 'star', me: false, joined: true, days: days([...run('2026-12-01', 7, 5), ...run('2026-12-08', 7, 15)]) },
+  ] });
+  const [a, b] = league.coins;
+  assert.equal(a.price, 140);
+  assert.equal(b.price, 140);
+  assert.equal(a.share, 50);
+  // A week ago: A 70, B 35, so A had 66.7% and has lost 16.7 pts.
+  assert.ok(Math.abs(a.shareChange - (50 - 200 / 3)) < 1e-9);
+  assert.ok(Math.abs(a.shareChange + b.shareChange) < 1e-9, 'share changes cancel out');
+  // A grew 100% this week; the week before is not measurable from zero, so momentum is null.
+  assert.equal(a.week.percent, 100);
+  assert.equal(a.momentum, null);
+  const solo = leagueView({ today: '2026-12-14', joined: true, members: [
+    { slot: 1, name: 'A', ticker: 'AA', icon: 'bolt', me: true, joined: true, days: days(run('2026-11-23', 22, 10)) },
+  ] });
+  // 220 now, 150 a week ago, 80 two weeks ago: +46.7% vs +87.5%, so slowing.
+  assert.ok(Math.abs(solo.coins[0].momentum - (70 / 1.5 - 87.5)) < 1e-9);
+  assert.equal(solo.coins[0].share, 100);
+});

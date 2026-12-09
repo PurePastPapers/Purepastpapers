@@ -79,6 +79,12 @@ It only appears for accounts an administrator has invited. It uses the site's pa
 (same border, shadow and fonts as the Road to 100% card) with a trading feel: ticker tape,
 price, green candles, a time range switch and a markets table.
 
+The price is total marks and never drops. The stock figures that can go red are the
+competitive ones: 24h % and 7d % (how much the total grew), momentum (this week's 7d %
+minus the week before's, in percentage points; blank when the week before started at zero)
+and market share (each coin's slice of all league marks, with its change in points over
+7 days; changes across coins add up to zero).
+
 - **Price** = every mark you have ever earned (every marked answer counts, so a 20-mark answer
   is worth twenty 1-mark answers, and redoing a question counts again). It only goes up, and
   only when you earn marks. (The first version used marks in the last 7 days, which made the

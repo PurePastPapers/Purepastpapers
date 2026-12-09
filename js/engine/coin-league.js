@@ -85,11 +85,23 @@ export function leagueView(data, { span = 400 } = {}) {
     }
     return {
       ...member, series, price: last.close, today: last.marks, todayAnswers: last.answers,
-      day: change(last.close, ago(1)), week: change(last.close, ago(7)),
+      day: change(last.close, ago(1)), week: change(last.close, ago(7)), weekBefore: change(ago(7), ago(14)),
       thisWeek: sumFrom(series, mondayOf(today)), last7: sumFrom(series, today - 6),
       best, run,
     };
   });
+  // Momentum: is the total growing faster than the week before (percentage points)?
+  for (const coin of coins) {
+    coin.momentum = coin.week.percent !== null && coin.weekBefore.percent !== null ? coin.week.percent - coin.weekBefore.percent : null;
+  }
+  // Market share: each coin's slice of all the marks in the league, now and a week ago.
+  const total = coins.reduce((sum, coin) => sum + coin.price, 0);
+  const totalWeekAgo = coins.reduce((sum, coin) => sum + coin.price - coin.week.value, 0);
+  for (const coin of coins) {
+    const before = coin.price - coin.week.value;
+    coin.share = total > 0 ? (100 * coin.price) / total : null;
+    coin.shareChange = coin.share !== null && totalWeekAgo > 0 ? coin.share - (100 * before) / totalWeekAgo : null;
+  }
   const ranked = [...coins].sort((a, b) => b.price - a.price || b.thisWeek - a.thisWeek || a.slot - b.slot);
   // This week's race resets every Monday, so a newer coin can still win a week.
   const weekly = [...coins].sort((a, b) => b.thisWeek - a.thisWeek || b.today - a.today || a.slot - b.slot);

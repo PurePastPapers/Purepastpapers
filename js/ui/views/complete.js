@@ -14,8 +14,8 @@ import {
   completionText, completionUnits, dayKey, nextMilestone, pace, parseDay, progressEvents, questionStates,
   resolveTargets, roadPlan, share, subjectCompletion, sumCounts, defaultMockDate, yearTwelveUnits,
 } from '../../engine/completion.js?v=complete-3';
-import { leagueView } from '../../engine/coin-league.js?v=league-3';
-import { leagueCard, mountLeague } from './complete-league.js?v=league-3';
+import { leagueView } from '../../engine/coin-league.js?v=league-4';
+import { leagueCard, mountLeague } from './complete-league.js?v=league-4';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';

@@ -427,3 +427,11 @@
   .complete-tabs { display: flex; }
   .complete-tabs button { flex: 1; }
 }
+.coin-tape__share { color: var(--ink-3); font-weight: 700; }
+.mkt__stats b small { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.coin-share__title { margin-top: 22px !important; }
+.coin-share { display: flex; height: 22px; overflow: hidden; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface-2); }
+.coin-share i { display: block; height: 100%; }
+.coin-share i + i { border-left: 2px solid var(--surface); }
+.coin-share__key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 14px; }
+.coin-share__key [data-dir] { font-weight: 800; }
