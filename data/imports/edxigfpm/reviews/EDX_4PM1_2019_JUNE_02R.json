@@ -1,0 +1,476 @@
+{
+ "paper_id": "EDX_4PM1_2019_JUNE_02R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "2bc457d396345a48e0b95070bbe198aaee23f652b3e9dcf64a0e2dbbd06a2e89",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "3B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find q in a cubic from a given factor or root condition",
+     "difficulty_basis": "Direct use of the factor theorem",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "2B",
+      "3B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find p so the cubic has only one real root",
+     "difficulty_basis": "Factor then discriminant of remaining quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(iv)"
+     ],
+     "statements": [
+      "4A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a, b, c and the y-intercept p of a rational curve from its asymptotes",
+     "difficulty_basis": "Several conditions on a rational function",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find rate of change of volume of a rod from rate of change of length",
+     "difficulty_basis": "Connected rates with volume in terms of x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate acceleration to get velocity at t=2",
+     "difficulty_basis": "Single integration with condition",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find T when velocity is zero",
+     "difficulty_basis": "Solve v = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find distance travelled in the first 8 seconds",
+     "difficulty_basis": "Integrate velocity and check direction change",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "3E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Draw three straight lines on a grid",
+     "difficulty_basis": "Plot lines from given equations",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "3E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Shade the region R defined by inequalities",
+     "difficulty_basis": "Read off the region from drawn lines",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "3E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the greatest value of F = 2x + 5y over R",
+     "difficulty_basis": "Test vertices of the region",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write the expression as p(1+qx)^2 form",
+     "difficulty_basis": "Factor and match the form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand to x^3 with exact fraction coefficients",
+     "difficulty_basis": "Binomial expansion with rational power",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the expansion with a suitable x to estimate a value to 5 decimal places",
+     "difficulty_basis": "Choose x and substitute",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the common ratio is root 2 and find the first term",
+     "difficulty_basis": "Divide terms of geometric series",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the least n with u_n over 500",
+     "difficulty_basis": "Inequality with indices or logarithms",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "5B",
+      "1C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find S_20 in the form p(1+root 2)",
+     "difficulty_basis": "Geometric sum with surd simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show BN equals 5 cm",
+     "difficulty_basis": "Trigonometry in a right-angled triangle",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the length of EN in the prism",
+     "difficulty_basis": "Pythagoras in 3D",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the angle between plane ABCD and plane AXYD",
+     "difficulty_basis": "Identify the angle between planes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "10C",
+      "10D"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the angle AYE in the prism",
+     "difficulty_basis": "Several 3D lengths then cosine rule",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the volume formed by rotating a region about the y-axis",
+     "difficulty_basis": "Rearrange for x squared, split region and integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10G"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use cos(A+B) to show cos 2A = 2cos^2 A - 1",
+     "difficulty_basis": "Direct use of compound angle formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show cos 4A = 8cos^4 A - 8cos^2 A + 1",
+     "difficulty_basis": "Apply double angle twice",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "10H",
+      "10G"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a trig equation in terms of theta using the identities",
+     "difficulty_basis": "Recognise structure and solve in an interval",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "9C",
+      "10G"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate f(A) exactly between limits",
+     "difficulty_basis": "Rewrite as multiple angle then integrate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find q and an expression for p in terms of k",
+     "difficulty_basis": "Use sum and product of roots with given conditions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k using a second condition on the roots",
+     "difficulty_basis": "Form and solve an equation in k",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Form a new quadratic with roots built from alpha and beta",
+     "difficulty_basis": "Compute sum and product of new roots",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

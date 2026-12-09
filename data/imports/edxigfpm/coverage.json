@@ -1,0 +1,70 @@
+{
+ "checked_at": "2026-12-09",
+ "reviewer_type": "model",
+ "tagging": "Sonnet subagent review sheets; lead checked a random 10% of units twice (214/219 and 208/209 correct) and applied tools/igcsefpm/lead_fixes.py",
+ "subject_id": "EDX_IGCSE_FPM_4PM1",
+ "status": "staged",
+ "groups": {
+  "Paper 1 standard": {
+   "booklets": 12,
+   "source_questions": 129,
+   "scored_units": 308,
+   "marks": 1200
+  },
+  "Paper 1 variant R": {
+   "booklets": 8,
+   "source_questions": 87,
+   "scored_units": 205,
+   "marks": 800
+  },
+  "Paper 2 standard": {
+   "booklets": 13,
+   "source_questions": 140,
+   "scored_units": 351,
+   "marks": 1300
+  },
+  "Paper 2 variant R": {
+   "booklets": 9,
+   "source_questions": 98,
+   "scored_units": 232,
+   "marks": 900
+  }
+ },
+ "totals": {
+  "booklets": 42,
+  "source_questions": 454,
+  "scored_units": 1096,
+  "marks": 4200
+ },
+ "difficulty": {
+  "easy": 273,
+  "medium": 539,
+  "hard": 284
+ },
+ "papers": {
+  "1": 513,
+  "2": 583
+ },
+ "multi_unit_part_schemes": {
+  "reference_matched": 875,
+  "whole_question_scheme_fallback": 72,
+  "joint_tariff_whole_question": 26,
+  "verified": 6
+ },
+ "public_papers_listed": 44,
+ "built": 42,
+ "excluded": {
+  "EDX_4PM1_2019_JUNE_01": "scanned PDF, no text layer; needs OCR layout pass",
+  "EDX_4PM1_2023_NOVEMBER_01": "mark scheme question numbers not in the text layer (Q2 onwards); needs a scheme layout pass"
+ },
+ "not_publicly_available": [
+  "EDX_4PM1_2020_JANUARY_01R",
+  "EDX_4PM1_2020_JANUARY_02",
+  "EDX_4PM1_2026_JUNE_01",
+  "EDX_4PM1_2026_JUNE_01R",
+  "EDX_4PM1_2026_JUNE_02",
+  "EDX_4PM1_2026_JUNE_02R",
+  "EDX_4PM1_2026_NOVEMBER_01",
+  "EDX_4PM1_2026_NOVEMBER_02"
+ ]
+}

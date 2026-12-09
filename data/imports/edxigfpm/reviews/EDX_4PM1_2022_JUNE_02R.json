@@ -1,0 +1,453 @@
+{
+ "paper_id": "EDX_4PM1_2022_JUNE_02R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "9c2fc7f829cc68c3bf32d3c226ad03c2a12310f97156d85b0e22b4b77c77da3a",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "7A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the position vector of B from A and AB",
+     "difficulty_basis": "Vector addition",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "7C"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the magnitude of vector AB",
+     "difficulty_basis": "Direct Pythagoras",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "7E",
+      "7C"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find a unit vector parallel to AB",
+     "difficulty_basis": "Divide by magnitude",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the rate of increase of x given a constant volume rate",
+     "difficulty_basis": "Chain rule connected rates",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "5B",
+      "1C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find r and a from the 3rd and 5th terms",
+     "difficulty_basis": "Divide terms, exact surd value",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5B",
+      "1D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the sum to infinity in the form p + q sqrt 2",
+     "difficulty_basis": "Rationalise denominator",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "3B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p and q from a factor and a remainder",
+     "difficulty_basis": "Two simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "3B",
+      "2B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show f(x) = 0 has only one real root",
+     "difficulty_basis": "Factorise then discriminant of quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "4A",
+      "1A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete the table for y = e^(3x) - 2 and draw the curve",
+     "difficulty_basis": "Table then plot",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "4B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Estimate the root of 3x = 2 + ln(3 - x) with a straight line",
+     "difficulty_basis": "Rearrange using logs to find the line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the angle between plane CVD and the base of a square pyramid",
+     "difficulty_basis": "Equal edges, 3D angle construction",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10H"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve 3 cos(3x - 15) = 2 for 0 to 180",
+     "difficulty_basis": "Scaled angle, several solutions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10H",
+      "10E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve 3 tan y + 4 sin y = 0 for -180 to 180",
+     "difficulty_basis": "Rewrite using sin and cos then factorise",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "10H",
+      "10E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve cos theta = 3 sin^2 theta - 1",
+     "difficulty_basis": "Identity to quadratic in cos",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "1A",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show the intersection satisfies a quadratic in e^(3x), then x = ln 9 / 3",
+     "difficulty_basis": "Substitution then logs",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact area between two exponential curves",
+     "difficulty_basis": "Integrate difference, exact logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write 1/(3-x)^3 in binomial form and expand to x^3",
+     "difficulty_basis": "Rewrite then expand",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the expansion to approximate 24/125 and find percentage error",
+     "difficulty_basis": "Choose x and compute the error",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write down both asymptotes of C",
+     "difficulty_basis": "Read from the equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the axis intersections of C",
+     "difficulty_basis": "Set x = 0 and y = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the gradient of C is always negative",
+     "difficulty_basis": "Quotient rule and sign",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "4A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch C with asymptotes and intercepts",
+     "difficulty_basis": "Several features to combine",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "9F",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact coordinates of B on the normal and the curve",
+     "difficulty_basis": "Normal gradient, tangent point, intersection",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show V = 300r - pi r^3",
+     "difficulty_basis": "Use surface area to eliminate h",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "9E",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the exact r for maximum V and justify",
+     "difficulty_basis": "Differentiate, solve, second derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9E",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the greatest radius p of the sphere formed from the cylinder",
+     "difficulty_basis": "Equate volumes at maximum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}
