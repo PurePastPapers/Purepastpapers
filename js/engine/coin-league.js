@@ -2,13 +2,11 @@
 // (js/ui/views/complete-league.js). The database (public.coin_league) returns each joined
 // member's total marks per London day; everything here is worked out from those totals.
 //
-// Price = marks earned in the last 7 days. Earning marks pushes the price up; stopping lets
-// it drain as old days roll out of the week. So a 20-mark answer moves it as much as twenty
-// 1-mark answers. Each daily candle opens at yesterday's price, dips at midnight as the day
-// from a week ago drops out (the low wick), and closes after the day's marks: green when it
-// closed higher than yesterday, red when lower.
+// Price = every mark you have ever earned. It only goes up, and only when you earn marks:
+// a 20-mark answer moves it as much as twenty 1-mark answers. Each day is one candle from
+// the total before that day to the total after it, so its height is that day's marks.
+// A day with no marks is a flat grey dash. Nothing ever drops on a day off.
 
-export const PRICE_DAYS = 7;
 export const COIN_ICONS = ['bolt', 'flame', 'star', 'diamond', 'crown', 'rocket'];
 export const COIN_COLORS = ['#f7931a', '#8c7bff', '#16c784', '#ff5fa2'];
 
@@ -26,43 +24,36 @@ export function suggestTicker(name) {
   return (letters.slice(0, 4) || 'COIN').padEnd(2, 'X');
 }
 
+/** Monday of the week a day number falls in (day 0, 1 Jan 1970, was a Thursday). */
+export const mondayOf = (day) => day - ((day + 3) % 7);
+
 /**
  * One coin's daily series from its per-day totals, from day `start` to `today` (numbers).
- * Returns [{ day, marks, answers, open, close, high, low, state, average }].
+ * Marks earned before `start` still count towards the total.
+ * Returns [{ day, marks, answers, open, close, state }].
  */
 export function coinSeries(days, start, today) {
   const marks = new Map();
   const answers = new Map();
+  let total = 0;
   for (const item of days || []) {
     const day = dayNumber(item.day);
-    marks.set(day, (marks.get(day) || 0) + (Number(item.marks) || 0));
+    const value = Number(item.marks) || 0;
+    if (day < start) { total += value; continue; }
+    marks.set(day, (marks.get(day) || 0) + value);
     answers.set(day, (answers.get(day) || 0) + (Number(item.answers) || 0));
   }
-  const on = (day) => marks.get(day) || 0;
-  const priceAt = (day) => {
-    let sum = 0;
-    for (let back = 0; back < PRICE_DAYS; back += 1) sum += on(day - back);
-    return sum;
-  };
   const series = [];
   for (let day = start; day <= today; day += 1) {
-    const open = priceAt(day - 1);
-    const close = priceAt(day);
-    const dip = open - on(day - PRICE_DAYS);
-    series.push({
-      day, marks: on(day), answers: answers.get(day) || 0, open, close,
-      high: Math.max(open, close), low: Math.min(dip, close),
-      state: close > open ? 'up' : close < open ? 'down' : 'flat',
-    });
+    const earned = marks.get(day) || 0;
+    series.push({ day, marks: earned, answers: answers.get(day) || 0, open: total, close: total + earned, state: earned > 0 ? 'up' : 'flat' });
+    total += earned;
   }
-  series.forEach((item, index) => {
-    const window = series.slice(Math.max(0, index - 6), index + 1);
-    item.average = window.reduce((sum, point) => sum + point.close, 0) / window.length;
-  });
   return series;
 }
 
 const change = (now, before) => ({ value: now - before, percent: before > 0 ? (100 * (now - before)) / before : null });
+const sumFrom = (series, from) => series.reduce((sum, item) => sum + (item.day >= from ? item.marks : 0), 0);
 
 /**
  * The whole league from public.coin_league's answer. `today` is the database's London date
@@ -84,23 +75,24 @@ export function leagueView(data, { span = 400 } = {}) {
   const coins = shown.map((member) => {
     const series = coinSeries(member.days, start, today);
     const last = series[series.length - 1];
-    const ago = (days) => series[series.length - 1 - days]?.close ?? 0;
-    const allTime = member.days.reduce((sum, d) => sum + (Number(d.marks) || 0), 0);
+    const ago = (days) => series[series.length - 1 - days]?.close ?? series[0].open;
     const best = series.reduce((top, item) => (item.marks > (top?.marks ?? 0) ? item : top), null);
-    const high = series.reduce((top, item) => Math.max(top, item.close), 0);
-    let run = 0; // green days in a row; today only counts once it is green
+    let run = 0; // days in a row with marks; today only counts once it has some
     for (let index = series.length - 1; index >= 0; index -= 1) {
-      if (index === series.length - 1 && series[index].state !== 'up') continue;
-      if (series[index].state !== 'up') break;
+      if (index === series.length - 1 && !series[index].marks) continue;
+      if (!series[index].marks) break;
       run += 1;
     }
     return {
       ...member, series, price: last.close, today: last.marks, todayAnswers: last.answers,
       day: change(last.close, ago(1)), week: change(last.close, ago(7)),
-      allTime, best, high, atHigh: last.close > 0 && last.close >= high, run,
+      thisWeek: sumFrom(series, mondayOf(today)), last7: sumFrom(series, today - 6),
+      best, run,
     };
   });
-  const ranked = [...coins].sort((a, b) => b.price - a.price || b.allTime - a.allTime || a.slot - b.slot);
+  const ranked = [...coins].sort((a, b) => b.price - a.price || b.thisWeek - a.thisWeek || a.slot - b.slot);
+  // This week's race resets every Monday, so a newer coin can still win a week.
+  const weekly = [...coins].sort((a, b) => b.thisWeek - a.thisWeek || b.today - a.today || a.slot - b.slot);
   ranked.forEach((coin, index) => { coin.rank = index + 1; });
   // Days won: who earned the most marks each day (ties win for nobody), over the last 7 and 30 days.
   const wins = (days) => {
@@ -121,6 +113,6 @@ export function leagueView(data, { span = 400 } = {}) {
     me: members.find((member) => member.me) || null,
     // Before you join: who is already in, without their marks.
     hidden: members.filter((member) => !member.me && !Array.isArray(member.days)),
-    coins, ranked, wins7: wins(7), wins30: wins(30),
+    coins, ranked, weekly, wins7: wins(7), wins30: wins(30),
   };
 }
