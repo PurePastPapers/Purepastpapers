@@ -14,7 +14,7 @@ import {
   completionText, completionUnits, nextMilestone, pace, parseDay, progressEvents, questionStates,
   resolveTargets, roadPlan, share, subjectCompletion, sumCounts, defaultMockDate, yearTwelveUnits, marketView,
 } from '../../engine/completion.js?v=complete-4';
-import { marketCard, mountMarket } from './complete-market.js?v=market-1';
+import { marketCard, mountMarket } from './complete-market.js?v=market-2';
 import { savedTier, specForTier } from '../../engine/tiers.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
@@ -114,6 +114,7 @@ export async function mount(element, context) {
   let roadScope = savedRoad();
   let mode = savedMode(); // 'all', or 'y12': Year 12 content only, towards the mock date
   let chartCleanup = null;
+  const chartMemory = {}; // the chart's time range, kept when the subject or mode changes
   const openTopics = new Set();
 
   function model() {
@@ -255,7 +256,7 @@ export async function mount(element, context) {
 
   function mountRoadChart(data) {
     chartCleanup?.();
-    chartCleanup = mountMarket(element, data);
+    chartCleanup = mountMarket(element, data, chartMemory);
   }
 
   function subjectCard(subject, index) {
@@ -455,6 +456,7 @@ export async function mount(element, context) {
     mode = button.dataset.mode === 'y12' ? 'y12' : 'all';
     try { localStorage.setItem(MODE_KEY, mode); } catch { /* the choice lasts for this visit */ }
     current = draw();
+    element.querySelector(`[data-mode="${mode}"]`)?.focus({ preventScroll: true });
   });
 
   on(element, 'submit', 'form[data-mock]', (event, form) => {
@@ -471,6 +473,7 @@ export async function mount(element, context) {
     roadScope = button.dataset.road;
     try { localStorage.setItem(ROAD_KEY, roadScope); } catch { /* the choice lasts for this visit */ }
     current = draw();
+    element.querySelector(`[data-road="${CSS.escape(roadScope)}"]`)?.focus({ preventScroll: true });
   });
 
   on(element, 'click', '[data-sort]', (event, button) => {

@@ -207,6 +207,7 @@
 }
 .mkt__tf button[aria-pressed='true'] { background: #243041; color: var(--mkt-ink); }
 .mkt__tf button:focus-visible { outline: 2px solid var(--mkt-blue); outline-offset: 1px; }
+.mkt__tf button:disabled { opacity: .35; cursor: not-allowed; }
 .mkt__badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 6px 22px 10px; }
 .mkt-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid; border-radius: 999px; font-weight: 800; font-size: 13.5px; }
 .mkt-badge[data-kind='bull'] { border-color: rgba(22, 199, 132, 0.4); background: var(--mkt-up-wash); color: var(--mkt-up); }
