@@ -65,7 +65,7 @@ export function candleSvg(market, width, view) {
   for (let value = 0; value <= topMax + 1e-9; value += steps) grid.push(value);
   const labelEvery = Math.max(1, Math.ceil(shown.length / (narrow ? 4 : 6)));
   const bodyW = Math.max(2, Math.min(28, cw * 0.62));
-  const best = market.best && market.best.that > 0 ? days.findIndex((day) => day.day === market.best.day) : -1;
+  const best = market.best && market.best.that > 0 && market.best.state === 'up' ? days.findIndex((day) => day.day === market.best.day) : -1;
   const stepLine = shown.map((day) => `M${(x(day.index) - cw / 2).toFixed(1)} ${yTop(day.target).toFixed(1)} H${(x(day.index) + cw / 2).toFixed(1)}`).join(' ');
   const titleFor = (day) => `${day.day === today.day ? 'Today' : dayLabel(day.day)}: ${count(day.that)} answered, target ${count(day.target)}${day.state === 'up' ? ' (beaten)' : day.state === 'down' ? ' (missed)' : ' (still open)'}. ${count(day.total)} done in total; the plan wanted ${count(day.plan)}.`;
   return html`<svg class="mkt-chart" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"
@@ -194,7 +194,8 @@ export function marketCard(data, scopeChips) {
     <section class="mkt" aria-labelledby="mkt-title">
       <div class="mkt__tape" aria-label="Today by subject">
         ${tape.map((item) => html`<span><b>${item.code}</b><span data-dir="${item.today > 0 ? 'up' : 'flat'}">${item.today > 0 ? `▲ +${count(item.today)}` : '■ 0'}</span> ${count(item.done)}/${count(item.total)}</span>`)}
-        <span><b>STREAK</b><span data-dir="${streak > 0 ? 'up' : 'flat'}">${streak > 0 ? '▲' : '■'} ${plural(streak, 'day')}</span></span>
+        <span title="Days in a row with at least one question answered"><b>ACTIVE</b><span data-dir="${streak > 0 ? 'up' : 'flat'}">${streak > 0 ? '▲' : '■'} ${plural(streak, 'day')}</span></span>
+        <span title="Days in a row that beat the day's target"><b>GREEN RUN</b><span data-dir="${market.run > 0 ? 'up' : 'flat'}">${market.run > 0 ? '▲' : '■'} ${plural(market.run, 'day')}</span></span>
       </div>
       <div class="mkt__head">
         <div>
@@ -251,7 +252,7 @@ export function marketCard(data, scopeChips) {
         <p class="mkt__lede">Short targets that reset every Monday. Hit one and it turns gold.</p>
         <div class="mkt__goals">
           ${goalCard({
-            name: `Grow 20% this week`,
+            name: goals.growth.average > 0 ? 'Grow 20% this week' : 'Hit the weekly pace',
             pay: goals.growth.hit ? '★ Hit' : goals.growth.totalGrowth !== null ? `▲ total +${one(100 * goals.growth.totalGrowth)}% since Monday` : '▲ your first week',
             how: goals.growth.average > 0
               ? `${count(goals.growth.target)} questions this week: 20% more than your average of ${one(goals.growth.average)} a week over the last ${plural(goals.growth.weeks, 'week')}.`
@@ -304,14 +305,27 @@ export function marketCard(data, scopeChips) {
 }
 
 /** Draw both charts at the card's width and wire the range buttons, wheel zoom and drag. */
-export function mountMarket(root, data) {
+/**
+ * memory: an object the page keeps between redraws, so the range you picked survives
+ * switching subject or mode. memory.range is '1W' | '1M' | '3M' | 'ALL', or null after a wheel zoom.
+ */
+export function mountMarket(root, data, memory = {}) {
   const box = $('[data-road-chart]', root);
   const levelsBox = $('[data-levels-chart]', root);
   const range = $('[data-market-range]', root);
   const { plan, market } = data.road;
   if (!box || !plan.total || !market.days.length) return () => {};
   const length = market.days.length;
-  let view = clampWindow(length, length - 30, length);
+  // A range only differs from ALL once there is more history than it covers.
+  const usable = (label) => label === 'ALL' || length > RANGES.find(([name]) => name === label)[1];
+  const windowFor = (label) => clampWindow(length, length - RANGES.find(([name]) => name === label)[1], length);
+  for (const button of range?.querySelectorAll('[data-range]') || []) {
+    const [, days] = RANGES.find(([name]) => name === button.dataset.range);
+    button.disabled = !usable(button.dataset.range);
+    button.title = button.disabled ? `Unlocks once you have more than ${days} days of history (${plural(length, 'day')} so far)` : `Show the last ${button.dataset.range === 'ALL' ? 'everything' : plural(days, 'day')}`;
+  }
+  memory.range = memory.range === undefined ? '1M' : memory.range;
+  let view = windowFor(memory.range && usable(memory.range) ? memory.range : memory.range ? 'ALL' : '1M');
   let width = 0;
   const marginLeft = 10;
   const marginRight = () => (width < 560 ? 44 : 52);
@@ -319,11 +333,9 @@ export function mountMarket(root, data) {
     setHtml(box, candleSvg(market, width, view));
     box.classList.toggle('is-zoomed', view.to - view.from < length - 0.01);
     // Light one button: the widest range that matches the view (3M and ALL match when there's less than 90 days).
-    const matches = RANGES.filter(([, days]) => {
-      const want = clampWindow(length, length - days, length);
-      return Math.abs(want.from - view.from) < 0.01 && Math.abs(want.to - view.to) < 0.01;
-    }).map(([label]) => label);
-    const lit = matches[matches.length - 1];
+    const same = (label) => { const want = windowFor(label); return Math.abs(want.from - view.from) < 0.01 && Math.abs(want.to - view.to) < 0.01; };
+    const matches = RANGES.map(([label]) => label).filter((label) => usable(label) && same(label));
+    const lit = memory.range && matches.includes(memory.range) ? memory.range : matches[matches.length - 1];
     for (const button of range?.querySelectorAll('[data-range]') || []) button.setAttribute('aria-pressed', String(button.dataset.range === lit));
   };
   const drawLevels = () => { if (levelsBox) setHtml(levelsBox, levelsSvg(market, plan, Math.floor(levelsBox.clientWidth))); };
@@ -353,7 +365,7 @@ export function mountMarket(root, data) {
   const onWheel = (event) => {
     const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
     if (!delta) return;
-    if (zoom(Math.min(1.6, Math.max(0.6, Math.exp(delta * 0.004))), indexAt(event.clientX))) event.preventDefault();
+    if (zoom(Math.min(1.6, Math.max(0.6, Math.exp(delta * 0.004))), indexAt(event.clientX))) { memory.range = null; event.preventDefault(); }
   };
   let drag = null;
   const onDown = (event) => {
@@ -373,8 +385,9 @@ export function mountMarket(root, data) {
   const onRange = (event) => {
     const button = event.target.closest('[data-range]');
     if (!button) return;
-    const days = RANGES.find(([label]) => label === button.dataset.range)[1];
-    view = clampWindow(length, length - days, length);
+    if (button.disabled) return;
+    memory.range = button.dataset.range;
+    view = windowFor(memory.range);
     draw();
   };
   box.addEventListener('wheel', onWheel, { passive: false });

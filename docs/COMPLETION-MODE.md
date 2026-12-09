@@ -53,8 +53,12 @@ The card at the top of the page (built from the owner's mock, 3 December 2026) s
   - **Badges:** a bull run (green days in a row; today counts once it is beaten), a new
     all-time high (best day in the last week) and the 7-day trend against the week before
     (shown once there are 8 days of history, ±5% counts as flat).
-  - **Ranges and zoom:** 1W, 1M, 3M and ALL (default 1M). The mouse wheel zooms around the
-    pointer between 7 days and the whole road, and dragging pans when zoomed in.
+  - **Ranges and zoom:** 1W, 1M, 3M and ALL (default 1M). A range stays greyed out until there
+    is more history than it covers (with 6 days, only ALL works). The range you pick is kept when
+    you switch subject or mode. The mouse wheel zooms around the pointer between 7 days and the
+    whole road, and dragging pans when zoomed in.
+  - **Ticker:** ACTIVE is days in a row with any question answered; GREEN RUN is days in a row
+    that beat the day's target (the bull run). "best day ever!" only marks a day that was green.
   - **Mini goals** (reset every Monday): grow 20% on the 4-week weekly average (or the plan's
     weekly need before a full week exists), the next streak level (3, 7, 14, 30, 60, 100,
     200, 365 days), beat last week, and reach the next 4% level. A hit goal turns gold.
