@@ -295,3 +295,39 @@ test('an interrupted Pencil stroke survives reopening and tall answers retain hi
     assert.equal(reopened.stroke.points.length, 3);
   }, { deviceScaleFactor: 3, hasTouch: true, viewport: { width: 1024, height: 768 } });
 });
+
+test("a stylus's eraser end rubs out while the pen tool is picked, then the tip writes again", browserOptions, async () => {
+  await withInkBrowser(async (page) => {
+    const result = await page.evaluate(async () => {
+      const { createInkEditor } = await import('/js/ui/ink-editor.js');
+      const host = document.createElement('div');
+      host.style.width = '600px';
+      document.body.append(host);
+      const editor = createInkEditor(host, {});
+      const canvas = host.querySelector('.ink-editor__canvas');
+      canvas.setPointerCapture = () => {};
+      canvas.hasPointerCapture = () => false;
+      canvas.releasePointerCapture = () => {};
+      const bounds = canvas.getBoundingClientRect();
+      const stroke = (pointerId, button, buttons) => {
+        for (const [type, offset] of [['pointerdown', 0], ['pointermove', 40], ['pointerup', 40]]) {
+          canvas.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, cancelable: true, pointerId, pointerType: 'pen', pressure: 0.6,
+            button: type === 'pointermove' ? -1 : button, buttons: type === 'pointerup' ? 0 : buttons,
+            clientX: bounds.left + 30 + offset, clientY: bounds.top + 30,
+          }));
+        }
+      };
+      stroke(1, 5, 32); // eraser end (Surface, Wacom)
+      stroke(2, 0, 33); // tip with the eraser barrel button held
+      stroke(3, 0, 1); // plain tip
+      const hover = new PointerEvent('pointermove', { pointerId: 4, pointerType: 'pen', button: -1, buttons: 32, clientX: bounds.left + 50, clientY: bounds.top + 50 });
+      canvas.dispatchEvent(hover);
+      const cursor = document.querySelector('.ink-editor__cursor')?.dataset.tool;
+      return { tools: editor.getValue().sections[0].strokes.map(s => s.tool), cursor, mode: host.querySelector('.ink-editor').dataset.tool };
+    });
+    assert.deepEqual(result.tools, ['eraser', 'eraser', 'pen']);
+    assert.equal(result.cursor, 'eraser');
+    assert.equal(result.mode, 'pen');
+  });
+});

@@ -204,15 +204,19 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
   cursor.setAttribute('aria-hidden', 'true');
   cursor.hidden = true;
   let pointer = null;
+  // A stylus's eraser end (or its eraser button) always rubs out, whichever tool is picked.
+  // Pointer events report it as pen button 5, or bit 32 of buttons while hovering or pressing.
+  const toolFor = (event) => (event?.pointerType === 'pen' && (event.button === 5 || (event.buttons & 32))) ? 'eraser' : drawingMode;
   const updateCursor = () => {
     if (!pointer || readOnly) { cursor.hidden = true; return; }
     // On the page itself, so tilted cards cannot skew or shift it.
     if (!cursor.isConnected) document.body.append(cursor);
     const { surface, x, y } = pointer;
+    const tool = pointer.stylusEraser ? 'eraser' : drawingMode;
     const rect = surface.area.getBoundingClientRect();
-    const size = Math.max(4, lineWidth(Number(thickness[drawingMode])) * rect.width / surface.section.width);
+    const size = Math.max(4, lineWidth(Number(thickness[tool])) * rect.width / surface.section.width);
     cursor.hidden = false;
-    cursor.dataset.tool = drawingMode;
+    cursor.dataset.tool = tool;
     cursor.style.width = cursor.style.height = `${size}px`;
     cursor.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
   };
@@ -267,11 +271,12 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     if (active) return null;
     const rect = area.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
+    const tool = toolFor(event);
     const stroke = {
       id: crypto.randomUUID(),
-      tool: drawingMode,
-      color: drawingMode === 'eraser' ? '#ffffff' : colorInput.value,
-      width: Number(thickness[drawingMode]),
+      tool,
+      color: tool === 'eraser' ? '#ffffff' : colorInput.value,
+      width: Number(thickness[tool]),
       points: [pointFromEvent(event, rect, section)],
     };
     const current = { pointerId: event.pointerId, area, stroke };
@@ -319,7 +324,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     area.addEventListener('touchmove', preventCanvasPan, { passive: false });
     const track = (event) => {
       if (event.pointerType === 'touch') { pointer = null; updateCursor(); return; }
-      pointer = { surface, x: event.clientX, y: event.clientY };
+      pointer = { surface, x: event.clientX, y: event.clientY, stylusEraser: event.pointerType === 'pen' && toolFor(event) === 'eraser' && drawingMode !== 'eraser' };
       updateCursor();
     };
     area.addEventListener('pointerover', track);
@@ -337,7 +342,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     area.addEventListener('pointerdown', (event) => {
       claimShortcuts();
       track(event);
-      if (active || (event.pointerType === 'touch' && !allowTouchDrawing) || event.button !== 0) return;
+      if (active || (event.pointerType === 'touch' && !allowTouchDrawing) || (event.button !== 0 && toolFor(event) !== 'eraser')) return;
       event.preventDefault();
       try { area.setPointerCapture(event.pointerId); } catch { /* synthetic events have no native capture */ }
       startStroke(surface, event);
