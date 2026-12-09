@@ -5,13 +5,16 @@
 
 import { html, setHtml } from '../../core/dom.js';
 import { plural } from '../../core/utils.js';
-import { COIN_ICONS, dayKeyOf, suggestTicker } from '../../engine/coin-league.js?v=league-2';
+import { COIN_ICONS, dayKeyOf, suggestTicker } from '../../engine/coin-league.js?v=league-4';
 
 const RANGES = [['1W', 7], ['1M', 30], ['3M', 90], ['ALL', Infinity]];
 const DAY_FMT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const dateOf = (day) => new Date(`${dayKeyOf(day)}T12:00:00Z`);
 const dayLabel = (day) => DAY_FMT.format(dateOf(day));
 const count = (n) => Math.round(n).toLocaleString('en-GB');
+const dir = (value) => (value === null || value === undefined || Math.abs(value) < 0.05 ? 'flat' : value > 0 ? 'up' : 'down');
+const arrow = (value) => ({ up: '▲', down: '▼', flat: '■' })[dir(value)];
+const pts = (value) => (value === null ? '–' : `${arrow(value)} ${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)} pts`);
 const pctText = (change) => (change.percent === null ? (change.value > 0 ? 'new' : '0%') : `${change.percent > 0 ? '+' : change.percent < 0 ? '−' : ''}${Math.abs(change.percent).toFixed(1)}%`);
 
 // Glyphs drawn in a 24 by 24 box, white on the coin's colour.
@@ -34,7 +37,7 @@ export function coinIcon(icon, color, size = 22) {
 }
 /** The same, placed inside a chart's SVG. */
 const coinMark = (icon, color, x, y, size) => html`<g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${size / 24})">
-  <circle cx="12" cy="12" r="11.5" fill="${color}" stroke="#0d1117" stroke-width="2"></circle>
+  <circle cx="12" cy="12" r="11.5" fill="${color}" style="stroke:var(--surface)" stroke-width="2"></circle>
   <g transform="translate(12 12) scale(.62) translate(-12 -12)"><path d="${GLYPHS[icon] || GLYPHS.bolt}" fill="#fff"></path></g>
 </g>`;
 
@@ -167,7 +170,7 @@ export function leagueCard(league, memory) {
   const alone = league.coins.length < 2;
   return html`<section class="mkt coin" aria-labelledby="coin-title">
     <div class="mkt__tape" aria-label="Every coin today">
-      ${league.ranked.map((c) => html`<span>${coinIcon(c.icon, c.color, 16)} <b>${c.ticker}</b> ${count(c.price)} <span data-dir="${c.today ? 'up' : 'flat'}">${c.today ? `▲ +${count(c.today)}` : '■ 0'} today</span></span>`)}
+      ${league.ranked.map((c) => html`<span>${coinIcon(c.icon, c.color, 16)} <b>${c.ticker}</b> ${count(c.price)} <span data-dir="${c.today ? 'up' : 'flat'}">${c.today ? `▲ ${pctText(c.day)}` : '■ 0.0%'}</span>${alone ? '' : html` <small class="coin-tape__share">${c.share.toFixed(1)}% share</small>`}</span>`)}
     </div>
     <div class="mkt__head">
       <div>
@@ -178,7 +181,7 @@ export function leagueCard(league, memory) {
         <p class="mkt__price" id="coin-title"><span class="coin-price">${coinIcon(coin.icon, coin.color, 34)}<b>${count(coin.price)}</b></span>
           <small>${coin.ticker} · total marks</small>
           <span class="mkt__chg" data-dir="${coin.today ? 'up' : 'flat'}">${coin.today ? `▲ +${count(coin.today)} today (${pctText(coin.day)})` : '■ no marks yet today'}</span></p>
-        <p class="mkt__sub">#${coin.rank} of ${league.coins.length} overall · ${count(coin.thisWeek)} marks this week (since Monday) · ${count(coin.last7)} in the last 7 days</p>
+        <p class="mkt__sub">#${coin.rank} of ${league.coins.length} overall · 7d <b data-dir="${coin.week.value ? 'up' : 'flat'}">${coin.week.value ? '▲' : '■'} ${pctText(coin.week)}</b>${coin.momentum === null ? '' : html` · momentum <b data-dir="${dir(coin.momentum)}">${coin.momentum >= 0.05 ? 'speeding up' : coin.momentum <= -0.05 ? 'slowing down' : 'steady'}</b>`}${alone ? '' : html` · market share <b>${coin.share.toFixed(1)}%</b>`}</p>
       </div>
       <div class="mkt__tf" role="group" aria-label="Time range" data-coin-range>
         ${RANGES.map(([name, days]) => html`<button type="button" data-range="${name}" aria-pressed="${name === label}" ${usable(name) ? '' : 'disabled'} title="${usable(name) ? `Show ${name === 'ALL' ? 'everything' : `the last ${plural(days, 'day')}`}` : `Unlocks once the league has more than ${days} days of history`}">${name}</button>`)}
@@ -186,17 +189,23 @@ export function leagueCard(league, memory) {
     </div>
     <div class="mkt__chart" data-coin-chart></div>
     <div class="mkt__stats">
-      <div><span>Today</span><b data-dir="${coin.today ? 'up' : 'flat'}">+${count(coin.today)}</b></div>
-      <div><span>This week</span><b>${count(coin.thisWeek)}</b></div>
-      <div><span>Last 7 days</span><b>${count(coin.last7)}</b></div>
+      <div><span>24h</span><b data-dir="${coin.today ? 'up' : 'flat'}">+${count(coin.today)} <small>${pctText(coin.day)}</small></b></div>
+      <div><span>7 days</span><b data-dir="${coin.week.value ? 'up' : 'flat'}">+${count(coin.week.value)} <small>${pctText(coin.week)}</small></b></div>
+      <div title="7-day growth compared with the 7 days before"><span>Momentum</span><b data-dir="${dir(coin.momentum)}">${pts(coin.momentum)}</b></div>
+      <div title="Your slice of all the marks in the league, and its change over 7 days"><span>Market share</span><b data-dir="${dir(coin.shareChange)}">${alone ? '100%' : html`${coin.share.toFixed(1)}% <small>${pts(coin.shareChange)}</small>`}</b></div>
       <div><span>Best day</span><b>${count(coin.best?.marks ?? 0)}</b></div>
       <div><span>Streak</span><b data-dir="${coin.run ? 'up' : 'flat'}">${plural(coin.run, 'day')}</b></div>
-      <div><span>Total</span><b>${count(coin.price)}</b></div>
     </div>
     ${alone ? '' : html`<div class="mkt__sec">
       <h3>Head to head</h3>
       <p class="mkt__lede">${leader.price > 0 ? html`${coinIcon(leader.icon, leader.color, 18)} <b>${leader.ticker}</b> leads with ${count(leader.price)}${league.ranked[1] ? `, ${count(leader.price - league.ranked[1].price)} ahead of ${league.ranked[1].ticker}` : ''}.` : 'Nobody has earned a mark yet. First mark takes the lead.'}</p>
       <div class="mkt__chart" data-coin-compare></div>
+      <h3 class="coin-share__title">Market share</h3>
+      <p class="mkt__lede">Each coin’s slice of every mark earned in the league. A slice shrinks when someone else earns faster.</p>
+      <div class="coin-share" role="img" aria-label="${league.ranked.map((c) => `${c.ticker} ${c.share.toFixed(1)}%`).join(', ')}">
+        ${league.ranked.map((c) => html`<i style="width:${c.share.toFixed(2)}%;background:${c.color}"></i>`)}
+      </div>
+      <p class="coin-share__key">${league.ranked.map((c) => html`<span class="coin-chip">${coinIcon(c.icon, c.color, 16)} <b>${c.ticker}</b> ${c.share.toFixed(1)}% <span data-dir="${dir(c.shareChange)}">${pts(c.shareChange)}</span> this week</span>`)}</p>
     </div>`}
     ${alone ? '' : html`<div class="mkt__sec">
       <h3>This week’s race</h3>
@@ -212,14 +221,15 @@ export function leagueCard(league, memory) {
     <div class="mkt__sec">
       <h3>Markets</h3>
       <div class="coin-table-wrap"><table class="coin-table">
-        <thead><tr><th>#</th><th>Coin</th><th>Total</th><th>Today</th><th>This week</th><th>Last 7 days</th><th>Days won (7d)</th><th>Streak</th></tr></thead>
+        <thead><tr><th>#</th><th>Coin</th><th>Total</th><th>24h</th><th>7d</th><th>Momentum</th><th>Share</th><th>Days won (7d)</th><th>Streak</th></tr></thead>
         <tbody>${league.ranked.map((c) => html`<tr data-me="${c.me}">
           <td>${c.rank === 1 && c.price > 0 ? html`<span class="coin-first">★ 1</span>` : c.rank}</td>
           <td><span class="coin-chip">${coinIcon(c.icon, c.color, 20)} <b>${c.ticker}</b> ${c.me || c.name.toUpperCase() !== c.ticker ? html`<small>${c.me ? 'you' : c.name}</small>` : ''}</span></td>
           <td><b>${count(c.price)}</b></td>
-          <td data-dir="${c.today ? 'up' : 'flat'}">+${count(c.today)}</td>
-          <td>${count(c.thisWeek)}</td>
-          <td>${count(c.last7)}</td>
+          <td data-dir="${c.today ? 'up' : 'flat'}">${c.today ? '▲' : '■'} ${pctText(c.day)}</td>
+          <td data-dir="${c.week.value ? 'up' : 'flat'}">${c.week.value ? '▲' : '■'} ${pctText(c.week)}</td>
+          <td data-dir="${dir(c.momentum)}">${pts(c.momentum)}</td>
+          <td>${alone ? '100%' : html`${c.share.toFixed(1)}% <small data-dir="${dir(c.shareChange)}">${arrow(c.shareChange)}</small>`}</td>
           <td>${alone ? '–' : league.wins7.get(c.slot)}</td>
           <td>${plural(c.run, 'day')}</td>
         </tr>`)}</tbody>
@@ -230,7 +240,7 @@ export function leagueCard(league, memory) {
       ${joinForm(league, me)}
       <p class="small"><button type="button" class="btn btn--sm btn--ghost" data-coin-leave>Leave the league</button> Your coin disappears for everyone straight away. You can rejoin later.</p>
     </details>
-    <p class="mkt__foot">Price = every mark you’ve earned. Each candle is one day: its height is that day’s marks (+N above it). A flat grey dash is a day with no marks. The price never drops. Every marked answer counts, including redoing a question.</p>
+    <p class="mkt__foot">24h and 7d = how much your total grew. Momentum = this week’s growth compared with the week before (it goes red if you slow down). Market share = your slice of all the league’s marks (it goes red when someone earns faster than you). Price = every mark you’ve earned. Each candle is one day: its height is that day’s marks (+N above it). A flat grey dash is a day with no marks. The price never drops. Every marked answer counts, including redoing a question.</p>
   </section>`;
 }
 
