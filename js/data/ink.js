@@ -2,11 +2,11 @@ const DATABASE_NAME = 'purepastpapers-ink';
 const DATABASE_VERSION = 1;
 const RECORDS_STORE = 'responses';
 const OUTBOX_STORE = 'outbox';
-const MAX_RECORD_BYTES = 1_000_000;
+const MAX_RECORD_BYTES = 4_000_000; // matches supabase/migrations/20261209220000_ink_size_limit.sql
 const MAX_SECTIONS = 24;
 const MAX_STROKES_PER_SECTION = 5_000;
 const MAX_POINTS_PER_STROKE = 20_000;
-const MAX_TOTAL_POINTS = 100_000;
+const MAX_TOTAL_POINTS = 400_000;
 
 // Names this browser in each saved answer, so a sync can tell its own earlier upload (one that
 // reached the cloud after the page gave up waiting) from a different device's writing.

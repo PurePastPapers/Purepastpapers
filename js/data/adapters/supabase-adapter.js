@@ -598,7 +598,7 @@ export async function saveInkResponse(userId, record, expectedRevision = null) {
   const controller = new AbortController();
   // Long answers take a while to upload and check; giving up too early left the cloud a version
   // ahead of what this page knew, so every later save looked like a conflict.
-  const timeout = setTimeout(() => controller.abort(), 30000);
+  const timeout = setTimeout(() => controller.abort(), 30000 + Math.round(JSON.stringify(cloudRecord).length / 100)); // + 10 s per MB
   try {
     const { data, error } = await client.rpc('save_ink_response', {
       p_response_id: cloudRecord.responseId,
