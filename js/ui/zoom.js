@@ -1,6 +1,6 @@
 // "Enlarge": opens a question, mark scheme or answer box large in the middle of the screen,
 // over the page. Mark an area with data-zoom-src="<title>" and put a zoomButton() inside it;
-// clicking the button (or an image in the area) opens it. An enlarged answer box edits the
+// clicking the button opens it (a tap on the question itself does not). An enlarged answer box edits the
 // original one, so the usual autosave keeps working. The magnifying glass buttons in the
 // header zoom the view in and out; the percentage between them goes back to 100% (fit width).
 
@@ -110,12 +110,20 @@ function open(source) {
   if (original) { const big = body.querySelector('textarea'); big.focus(); big.setSelectionRange(big.value.length, big.value.length); }
 }
 
-/** Installs the click handlers once for the whole app. */
+/** Installs the click handlers once for the whole app. Only the Enlarge button opens the
+ *  popup: tapping or clicking the question itself does nothing (William, 9 Dec), so a tap
+ *  while reading or scrolling on a phone never covers the page. */
 export function installZoom() {
   document.addEventListener('click', (event) => {
     const button = event.target.closest?.('[data-zoom]');
-    const image = !button && event.target.closest?.('[data-zoom-src] img');
-    const source = (button || image)?.closest('[data-zoom-src]');
+    if (!button) {
+      // Question images are links to the full-size image; a tap on one would open it in a
+      // new tab, which is enlarging by another route. Leave them still inside Enlarge areas.
+      const link = event.target.closest?.('[data-zoom-src] a:has(img)');
+      if (link && event.target.closest('img') && !link.closest('dialog')) event.preventDefault();
+      return;
+    }
+    const source = button.closest('[data-zoom-src]');
     if (!source || source.closest('dialog')) return;
     event.preventDefault();
     open(source);

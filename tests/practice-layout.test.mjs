@@ -394,11 +394,14 @@ test('Enlarge: question, mark scheme and answer box open large over the page', {
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('dialog.zoom').count(), 0, 'Escape closes it');
 
-  // Clicking the question image itself also enlarges it.
+  // Tapping the question image itself does nothing: only the Enlarge button enlarges, and
+  // the image link does not open the full-size image in a new tab either.
+  const tabs = [];
+  page.context().on('page', (tab) => tabs.push(tab.url()));
   await card.locator('.qsplit__main img').first().click();
-  await dialog.waitFor();
-  await dialog.locator('[data-zoom-close]').click();
-  assert.equal(await page.locator('dialog.zoom').count(), 0);
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('dialog.zoom').count(), 0, 'tapping the question does not enlarge it');
+  assert.deepEqual(tabs, [], 'tapping the question opens no new tab');
 
   // Typing in the enlarged answer box edits the real answer.
   await card.locator('.qsplit__answerfield [data-zoom]').click();
