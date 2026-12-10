@@ -1,7 +1,7 @@
 // The pupil's Classes tab. #/classes is a shelf of exercise books, one per class, drawn like the
 // teacher's shelf (terminal-book.js). Clicking a book opens #/classes/:classId: the class cover,
 // its homework, and the class settings a pupil has (Data Hub sharing, leave). Accounts outside the
-// partner school (and not administrators) also get "Help us get in touch with your school".
+// partner school (and not administrators) who are in no class yet also get "Help us get in touch with your school".
 import * as api from '../../data/api.js';
 import { html, setHtml, on } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast } from '../ui.js';
@@ -155,14 +155,15 @@ function openBook(c, subject, homework) {
           ${done.length > 5 ? html`<p class="small"><a href="#/homework">See all ${done.length} handed in</a></p>` : ''}` : ''}
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="cls-you">
-        <h2 class="card__title" id="cls-you">You and your ${many ? 'teachers' : 'teacher'}</h2>
-        <label class="join-share">
-          <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
-          <span><b>Share my ${subject?.subject || ''} Data Hub with my ${many ? 'teachers' : 'teacher'}</b><span class="small muted">You can turn this off at any time.</span></span>
-        </label>
-        <h3 class="tb-h">What your ${many ? 'teachers' : 'teacher'} can see</h3>
+        <h2 class="card__title" id="cls-you">What your ${many ? 'teachers' : 'teacher'} can see</h2>
         ${teacherCanSee({ subject, sharing: c.sharing, compact: true })}
-        <div class="cls-leave"><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>
+        <details class="cls-settings"><summary class="small">Class settings</summary>
+          <label class="cls-share small">
+            <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
+            <span>Share my ${subject?.subject || ''} Data Hub with my ${many ? 'teachers' : 'teacher'}</span>
+          </label>
+          <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>
+        </details>
       </section>
     </div>`;
 }
@@ -174,6 +175,7 @@ export async function mount(element, context) {
   context.setTitle('Classes');
   const teacherInfo = typeof api.classTeachers === 'function' ? api.classTeachers().then(rows => new Map(listOf(rows).map(r => [r.class_id, r])), () => new Map()) : Promise.resolve(new Map());
   const [classes, info, school] = await Promise.all([api.myClasses().then(listOf), teacherInfo, classId ? false : showSchoolCard()]);
+  const askSchool = school && !classes.length;
   for (const c of classes) Object.assign(c, info.get(c.id) || {});
   const homework = classes.length ? listOf(await api.studentListHomework().catch(() => [])) : [];
   const perClass = await Promise.all(classes.map(async c => ({ c, subject: c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null, homework: homework.filter(h => h.class_id === c.id) })));
@@ -190,7 +192,7 @@ export async function mount(element, context) {
     body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/classes">Classes</a><span aria-hidden="true">/</span><span>${entry.c.name}</span></nav>
       <h1 class="sr-only" tabindex="-1">${entry.c.name}</h1><p role="alert" data-error></p>${openBook(entry.c, entry.subject, entry.homework)}`;
   } else {
-    body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>${shelf(perClass)}${school ? schoolCard() : ''}`;
+    body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>${shelf(perClass)}${askSchool ? schoolCard() : ''}`;
   }
   setHtml(element, html`<div class="tb ${classId ? 'tb--class' : 'tb--home'} cls-page">${body}</div>`);
 

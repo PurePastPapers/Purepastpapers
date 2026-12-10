@@ -3437,4 +3437,7 @@ body.is-sorting {
 .tb-flag--late { background: var(--crit-wash); color: var(--crit-ink); border-color: var(--crit-ink); }
 .cls-page .cls-school { margin-top: 36px; max-width: 760px; }
 .cls-page .tb-hw .btn { flex: none; }
-.cls-leave { margin-top: 18px; }
+.cls-settings { margin-top: 20px; }
+.cls-settings summary { cursor: pointer; color: var(--ink-3); }
+.cls-settings[open] { display: grid; gap: 12px; }
+.cls-share { display: flex; gap: 10px; align-items: center; cursor: pointer; color: var(--ink-2); }
