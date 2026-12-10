@@ -167,6 +167,14 @@ async function subjectGlance(subject, homework) {
     <div class="row cls-glance__go"><a class="btn btn--primary btn--sm" href="${practise}">Practise ${subject.subject}</a><a class="btn btn--sm" href="${links.hub({ subject: subject.subject_id })}">Open Data Hub</a></div>`;
 }
 
+// Older hand-ins, newest first, under month headings. The box scrolls, so 50 hand-ins don't stretch the page.
+function pastByMonth(rows) {
+  const month = r => new Date(r.submitted_at).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const groups = new Map();
+  for (const row of rows) groups.set(month(row), [...(groups.get(month(row)) || []), row]);
+  return html`${[...groups].map(([name, list]) => html`<section class="cls-past__group"><h4 class="cls-past__month">${name} <span class="muted">${list.length}</span></h4>${list.map(hwRow)}</section>`)}`;
+}
+
 function openBook(c, subject, homework, glance) {
   const todo = homework.filter(h => !h.submitted_at).sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
   const done = homework.filter(h => h.submitted_at).sort((a, b) => Date.parse(b.submitted_at) - Date.parse(a.submitted_at));
@@ -182,7 +190,7 @@ function openBook(c, subject, homework, glance) {
         ${todo.length ? todo.map(hwRow) : html`<p class="muted">${homework.length ? 'Nothing to do. Well done.' : 'No homework yet. When your teacher sets some, it appears here.'}</p>`}
         <h3 class="tb-h">Past homework</h3>
         ${done.length ? html`${done.slice(0, 3).map(hwRow)}
-          ${done.length > 3 ? html`<div class="cls-past" data-past hidden>${done.slice(3).map(hwRow)}</div>` : ''}
+          ${done.length > 3 ? html`<div class="cls-past" data-past hidden tabindex="0" aria-label="All past homework">${pastByMonth(done.slice(3))}</div>` : ''}
           <button type="button" class="btn btn--sm cls-past__all" data-show-past="${done.length}" aria-expanded="false" ${done.length > 3 ? '' : 'hidden'}>See all past homework (${done.length})</button>`
           : html`<p class="small muted">Homework you hand in is kept here, with your answers and marks.</p>`}
       </section>

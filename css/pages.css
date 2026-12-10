@@ -3443,6 +3443,8 @@ body.is-sorting {
 .cls-glance__go { margin-top: 16px; gap: 10px; flex-wrap: wrap; }
 .cls-settings { margin-top: 28px; }
 .cls-past__all { margin-top: 12px; }
+.cls-past { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; margin-top: 4px; border-top: 1.5px solid var(--line-strong); border-bottom: 1.5px solid var(--line-strong); }
+.cls-past__month { margin: 0; padding: 12px 0 2px; font-size: 14px; }
 .cls-settings summary { cursor: pointer; color: var(--ink-3); }
 .cls-settings[open] { display: grid; gap: 12px; }
 .cls-share { display: flex; gap: 10px; align-items: center; cursor: pointer; color: var(--ink-2); }
