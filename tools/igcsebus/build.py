@@ -51,6 +51,17 @@ def clip(regions, start, end):
 
 
 CASE_HEADER = '<p>Case information printed before this part. Only the selected unit is scored:</p>'
+SUPPLIED_FORMULAE = re.compile(
+    r'\b(?:gross profit margin|operating profit margin|return on capital employed|ROCE|current ratio|acid[ -]test ratio)\b',
+    re.I,
+)
+
+
+def formulae_link(paper_url, page, summary):
+    if page and re.match(r'\s*Calculate\b', summary, re.I) and SUPPLIED_FORMULAE.search(summary):
+        return {'kind': 'formula_sheet', 'label': 'Formulae provided with the paper (PDF)',
+                'url': f"{paper_url.split('#')[0]}#page={page}"}
+    return None
 
 
 def with_opening_case(stem_html, opening_case_url):
@@ -83,6 +94,12 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
     schemes, part_schemes = scheme_index(ms, len(candidate['questions']))
     renderer, scheme_renderer = SourceRenderer(qp), SourceRenderer(ms)
     with pdfplumber.open(qp) as doc:
+        formula_page = None
+        for i, page in enumerate(doc.pages[:4], 1):
+            text = ' '.join((page.extract_text() or '').lower().split())
+            if 'formulae' in text and 'gross profit margin' in text and 'return on capital employed' in text:
+                formula_page = i
+                break
         sizes = [(p.cropbox[2] - p.cropbox[0], p.cropbox[3] - p.cropbox[1]) for p in doc.pages]
         # Candidate coordinates are relative to the crop box (tools/gcsemaths/extract.py).
         glyphs, rows = [], []
@@ -304,13 +321,19 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
             if opening_case_url and question['number'] != '1':
                 record['context']['shared_stem_html'] = with_opening_case(
                     record['context'].get('shared_stem_html', ''), opening_case_url)
+            formulae = formulae_link(paper['documents']['question_paper']['url'], formula_page,
+                                    unit['summary'])
+            if formulae:
+                record['context']['official_resources'] = [formulae]
             records.append(record)
     if sum(r['marks'] for r in records) != paper['max_marks']:
         raise ValueError('Published unit marks do not reconcile to the component')
     component = paper['component']
     title = f"{paper['series']} {paper['year']} · {paper['component_title']}"
     if paper.get('is_sample'): title = f"Official sample · {paper['component_title']}"
-    if paper.get('variant', 'standard') != 'standard': title += ' · '+paper['variant'].title()
+    variant = paper.get('variant', 'standard')
+    if variant != 'standard' and not title.lower().endswith(f' · {variant.lower()}'):
+        title += f' · {variant.title()}'
     docs = paper['documents']
     runtime_paper = {'paper_id': paper['paper_id'], 'paper_type': 'real_past_paper', 'subject_id': SUBJECT,
         'board': 'Edexcel', 'level': LEVEL, 'subject': 'Business', 'tier': paper['tier'],
@@ -332,7 +355,7 @@ def build_job(job):
     if not review.exists() or not candidate.exists():
         return {'paper_id': paper_id, 'status': 'awaiting_review_or_source'}
     target = repo/'data/packs'/SLUG/f'{paper_id}.json'
-    signature = hashlib.sha256(b'igcsebus-build-v5' + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    signature = hashlib.sha256(b'igcsebus-build-v6' + candidate.read_bytes() + review.read_bytes()).hexdigest()
     try:
         if target.exists():
             existing = json.loads(target.read_text())
