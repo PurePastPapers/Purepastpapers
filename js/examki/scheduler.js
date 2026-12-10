@@ -1,0 +1,78 @@
+import {
+  createEmptyCard,
+  FSRSVersion,
+  fsrs,
+  generatorParameters,
+  Rating,
+  State,
+} from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+
+export const SCHEDULER_VERSION = `ts-fsrs@5.2.3/${FSRSVersion}`;
+export const DEFAULT_RETENTION = 75;
+export const MIN_RETENTION = 60;
+export const MAX_RETENTION = 90;
+
+const schedulerStates = [State.New, State.Learning, State.Review, State.Relearning];
+
+function timestamp(value) {
+  const milliseconds = value instanceof Date ? value.getTime()
+    : typeof value === 'number' ? value
+      : typeof value === 'string' ? Date.parse(value) : NaN;
+  const result = new Date(milliseconds);
+  if (!Number.isFinite(result.getTime())) throw new TypeError('Examki requires a valid timestamp.');
+  return result;
+}
+
+/** Examki preferences are stored as a whole percentage. FSRS uses a fraction. */
+export function validateExamkiRetention(retention) {
+  if (!Number.isInteger(retention) || retention < MIN_RETENTION || retention > MAX_RETENTION) {
+    throw new RangeError(`Examki retention must be a whole percentage from ${MIN_RETENTION} to ${MAX_RETENTION}.`);
+  }
+  return retention;
+}
+
+export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
+  if (!Number.isSafeInteger(marksAwarded) || !Number.isSafeInteger(maxMarks)
+    || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
+    throw new RangeError('Enter a valid mark before reviewing an Examki question.');
+  }
+  return marksAwarded === maxMarks && unaided === true ? Rating.Good : Rating.Again;
+}
+
+function restoreCard(state, reviewedAt) {
+  if (state == null) return createEmptyCard(reviewedAt);
+  const phase = State[state.state];
+  if (!schedulerStates.includes(phase)) throw new TypeError('Invalid Examki card state.');
+  const due = timestamp(state.due);
+  const lastReview = state.last_review == null ? undefined : timestamp(state.last_review);
+  if (lastReview && reviewedAt < lastReview) throw new RangeError('Examki review predates the previous review.');
+  return { ...createEmptyCard(due), ...state, due, last_review: lastReview, state: phase };
+}
+
+/** Applies a single graded review. Use the trusted persisted preferences and review time. */
+export function rateExamkiCard({ state, marksAwarded, maxMarks, unaided, reviewedAt, retention = DEFAULT_RETENTION }) {
+  const grade = gradeFromMarks({ marksAwarded, maxMarks, unaided });
+  const review = timestamp(reviewedAt);
+  const scheduler = fsrs(generatorParameters({
+    request_retention: validateExamkiRetention(retention) / 100,
+    enable_fuzz: false,
+    learning_steps: ['1m'],
+    relearning_steps: ['5m'],
+  }));
+  const { card } = scheduler.next(restoreCard(state, review), review, grade);
+  return {
+    card: {
+      ...card,
+      due: card.due.toISOString(),
+      state: State[card.state],
+      last_review: card.last_review.toISOString(),
+    },
+    log: {
+      rating: Rating[grade],
+      rating_value: grade,
+      review: review.toISOString(),
+      scheduler_version: SCHEDULER_VERSION,
+      target_retention: retention,
+    },
+  };
+}

@@ -5,6 +5,7 @@
 import { isEnabled, navGroups } from '../config/phases.js?v=ai-marking-pilot-1';
 import { $, $$, focusSection, html, on, setHtml } from '../core/dom.js';
 import * as api from '../data/api.js';
+import { examkiAccess } from '../data/examki.js';
 import { icon } from './icons.js';
 import { pppMark } from './logo.js';
 import { SUBJECT_SWATCHES } from './subject-colours.js';
@@ -71,8 +72,10 @@ function rememberCompletion(allowed) {
     else localStorage.removeItem(completionKey());
   } catch { /* the tab then appears once the check returns */ }
 }
-const completionTab = (className) =>
-  html`<a class="${className}" href="#/complete" data-nav="/complete" data-completion-tab aria-label="100%: every past paper question">100%</a>`;
+const completionTab = (className, examkiOnly = false) =>
+  html`<a class="${className}" href="${examkiOnly ? links.examki() : links.complete()}"
+    data-nav="${examkiOnly ? '/complete/examki' : '/complete'}" data-completion-tab
+    aria-label="${examkiOnly ? '100%: Examki' : '100%: every past paper question'}">100%</a>`;
 
 const homeworkTab = (className) =>
   html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>Homework</a>`;
@@ -209,15 +212,17 @@ export function render() {
   const accountId = api.cloudAccountId();
   const drawn = rememberedStaff(), drawnMember = rememberedMember(), drawnCompletion = rememberedCompletion();
   if (!isEnabled('completion')) {
-    // ?. and Promise.resolve: an older cached api.js without previewFeature leaves the tab hidden.
-    Promise.resolve(api.previewFeature?.('completion') ?? false).then(allowed => {
+    // The existing 100% check resolves before the Examki-only fallback is needed.
+    Promise.resolve(api.previewFeature?.('completion') ?? false).then(async (allowed) => {
+      const examkiAllowed = !allowed && await examkiAccess();
+      if (!root.isConnected || api.cloudAccountId() !== accountId) return;
       rememberCompletion(allowed);
-      if (allowed === drawnCompletion || !root.isConnected) return;
+      if (allowed === drawnCompletion && (allowed || !examkiAllowed)) return;
       for (const tab of $$('[data-completion-tab]', root)) tab.remove();
-      if (allowed) {
+      if (allowed || examkiAllowed) {
         for (const selector of ['.topnav__tabs', '.menu__tabs']) {
           const hub = $(selector, root)?.querySelector('[data-nav="/hub"]');
-          hub?.insertAdjacentHTML('afterend', String(completionTab(selector === '.topnav__tabs' ? 'topnav__tab' : 'menu__item')));
+          hub?.insertAdjacentHTML('afterend', String(completionTab(selector === '.topnav__tabs' ? 'topnav__tab' : 'menu__item', !allowed)));
         }
         setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
       }
