@@ -146,13 +146,18 @@ function drawStroke(tiles, stroke, start = 0, finished = true) {
   }
 }
 
-function drawSection(surface, activeStroke) {
+function drawSection(surface, activeStroke, force = false) {
   const { area, section, tiles } = surface;
-  const { width, height } = area.getBoundingClientRect();
+  const rect = area.getBoundingClientRect();
+  const { width, height } = rect;
   if (!width || !height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, MAX_CANVAS_EDGE / width);
   const pixelWidth = Math.max(1, Math.round(width * dpr));
   const pixelHeight = Math.max(1, Math.round(height * dpr));
+  if (!force && pixelWidth === surface.pixelWidth && pixelHeight === surface.pixelHeight &&
+      tiles.every(tile => tile.context && !tile.context.isContextLost?.())) return;
+  surface.pixelWidth = pixelWidth;
+  surface.pixelHeight = pixelHeight;
   const tileLimit = Math.min(MAX_CANVAS_EDGE, Math.floor(MAX_CANVAS_AREA / pixelWidth));
   const count = Math.ceil(pixelHeight / tileLimit);
   while (tiles.length > count) tiles.pop().canvas.remove();
@@ -180,6 +185,7 @@ function drawSection(surface, activeStroke) {
     context.clearRect(0, tile.top, section.width, tile.bottom - tile.top);
   }
   for (const stroke of section.strokes) drawStroke(tiles, stroke, 0, stroke !== activeStroke);
+  if (activeStroke?.tool === 'pen') drawLiveTail(surface, activeStroke, [], rect);
 }
 
 function addControl(parent, label, control) {
@@ -250,13 +256,13 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     else if (eraserSignal(event)) erasingPointers.add(event.pointerId);
   };
   const toolFor = (event) => (eraserSignal(event) || (event?.pointerType === 'pen' && erasingPointers.has(event.pointerId))) ? 'eraser' : drawingMode;
-  const updateCursor = () => {
+  const updateCursor = (rect) => {
     if (!pointer || readOnly) { cursor.hidden = true; return; }
     // On the page itself, so tilted cards cannot skew or shift it.
     if (!cursor.isConnected) document.body.append(cursor);
     const { surface, x, y } = pointer;
     const tool = pointer.stylusEraser ? 'eraser' : drawingMode;
-    const rect = surface.area.getBoundingClientRect();
+    rect ??= surface.area.getBoundingClientRect();
     const size = Math.max(4, lineWidth(Number(thickness[tool])) * rect.width / surface.section.width);
     cursor.hidden = false;
     cursor.dataset.tool = tool;
@@ -281,7 +287,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     if (undoButton) undoButton.disabled = readOnly || historyIndex <= 0;
     if (redoButton) redoButton.disabled = readOnly || historyIndex >= history.length - 1;
   };
-  const redraw = () => surfaces.forEach(surface => drawSection(surface, active?.stroke));
+  const redraw = () => surfaces.forEach(surface => drawSection(surface, active?.surface === surface ? active.stroke : null));
   const renderSections = () => {
     sectionsHost.replaceChildren();
     surfaces.length = 0;
@@ -315,37 +321,51 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     const rect = area.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
     const tool = toolFor(event);
-    const stroke = {
+    let stroke = {
       id: crypto.randomUUID(),
       tool,
       color: tool === 'eraser' ? '#ffffff' : colorInput.value,
       width: Number(thickness[tool]),
       points: [pointFromEvent(event, rect, section)],
     };
-    const current = { pointerId: event.pointerId, area, stroke };
+    const segments = [stroke];
+    const current = { pointerId: event.pointerId, surface, stroke };
     active = current;
     section.strokes.push(stroke);
     drawStroke(tiles, stroke, 0, false);
-    current.move = (samples, predicted = []) => {
-      if (active !== current) return;
-      const start = stroke.points.length;
+    current.move = (samples, predicted = [], bounds = area.getBoundingClientRect()) => {
+      if (active !== current || !bounds.width || !bounds.height) return;
+      let start = stroke.points.length;
       for (const sample of samples) {
-        if (stroke.points.length >= MAX_POINTS_PER_STROKE) break;
-        const point = pointFromEvent(sample, rect, section);
+        const point = pointFromEvent(sample, bounds, section);
         const last = stroke.points.at(-1);
-        if (last.x !== point.x || last.y !== point.y) stroke.points.push(point);
+        if (last.x === point.x && last.y === point.y) continue;
+        if (stroke.points.length >= MAX_POINTS_PER_STROKE) {
+          // Continue at the same point and commit all segments together at pen-up.
+          drawStroke(tiles, stroke, start);
+          stroke = { ...stroke, id: crypto.randomUUID(), points: [last] };
+          current.stroke = stroke;
+          segments.push(stroke);
+          section.strokes.push(stroke);
+          start = 0;
+        }
+        stroke.points.push(point);
       }
       drawStroke(tiles, stroke, start, false);
       // The smoothed line stops halfway along the newest segment. Draw the rest, plus where the
       // browser predicts the pen is heading, on a small throwaway layer so the ink keeps up.
-      if (stroke.tool === 'pen') drawLiveTail(surface, stroke, predicted.slice(0, 2).map(sample => pointFromEvent(sample, rect, section)));
+      if (stroke.tool === 'pen') {
+        const ahead = predicted.slice(0, 2).map(sample => pointFromEvent(sample, bounds, section));
+        drawLiveTail(surface, stroke, ahead, bounds);
+      }
     };
     current.becomeEraser = () => {
+      if (segments.length > 1 || stroke.points.length > 4) return;
       stroke.tool = 'eraser';
       stroke.color = '#ffffff';
       stroke.width = Number(thickness.eraser);
       clearLiveTail(surface);
-      drawSection(surface, stroke);
+      drawSection(surface, stroke, true);
     };
     current.finish = (cancelled) => {
       if (active !== current) return;
@@ -353,12 +373,12 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       if (cancelled && stroke.points.length === 1) {
         clearLiveTail(surface);
         section.strokes.pop();
-        drawSection({ area, section, tiles });
+        drawSection(surface, null, true);
         return;
       }
       clearLiveTail(surface);
       drawStroke(tiles, stroke, stroke.points.length);
-      stroke.points = simplifyStroke(stroke).points;
+      for (const segment of segments) segment.points = simplifyStroke(segment).points;
       emit();
     };
     return current;
@@ -373,14 +393,13 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     };
     area.addEventListener('touchstart', preventCanvasPan, { passive: false });
     area.addEventListener('touchmove', preventCanvasPan, { passive: false });
-    const track = (event) => {
+    const track = (event, rect) => {
       noteEraser(event);
       if (event.pointerType === 'touch') { pointer = null; updateCursor(); return; }
       pointer = { surface, x: event.clientX, y: event.clientY, stylusEraser: event.pointerType === 'pen' && toolFor(event) === 'eraser' && drawingMode !== 'eraser' };
-      updateCursor();
+      updateCursor(rect);
     };
     area.addEventListener('pointerover', track);
-    area.addEventListener('pointermove', track);
     area.addEventListener('pointerleave', (event) => {
       if (active?.pointerId === event.pointerId) return;
       pointer = null;
@@ -403,21 +422,23 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     // A pen's side button opens the right-click menu on Windows, which would end the stroke.
     area.addEventListener('contextmenu', (event) => event.preventDefault());
     area.addEventListener('pointermove', (event) => {
-      if (active?.pointerId !== event.pointerId || active.area !== area) return;
+      const rect = area.getBoundingClientRect();
+      track(event, rect);
+      if (active?.pointerId !== event.pointerId || active.surface !== surface) return;
       event.preventDefault();
       // The eraser is sometimes only reported once the pen starts to move.
-      if (active.stroke.tool === 'pen' && toolFor(event) === 'eraser' && active.stroke.points.length <= 4) active.becomeEraser();
-      active.move(pencilSamples(event), event.getPredictedEvents?.() || []);
+      if (active.stroke.tool === 'pen' && toolFor(event) === 'eraser') active.becomeEraser();
+      active.move(pencilSamples(event), event.getPredictedEvents?.() || [], rect);
     });
     const finish = (event, cancelled = false) => {
-      if (active?.pointerId !== event.pointerId || active.area !== area) return;
+      if (active?.pointerId !== event.pointerId || active.surface !== surface) return;
       active.finish(cancelled);
       if (area.hasPointerCapture(event.pointerId)) area.releasePointerCapture(event.pointerId);
     };
     area.addEventListener('pointerup', noteEraser);
     area.addEventListener('pointercancel', noteEraser);
     area.addEventListener('pointerup', (event) => {
-      if (active?.pointerId === event.pointerId && active.area === area) active.move([event]);
+      if (active?.pointerId === event.pointerId && active.surface === surface) active.move([event]);
       finish(event);
     });
     area.addEventListener('pointercancel', (event) => finish(event, true));
@@ -614,7 +635,7 @@ function clearLiveTail(surface) {
   if (surface.live) surface.live.hidden = true;
 }
 
-function drawLiveTail(surface, stroke, predicted) {
+function drawLiveTail(surface, stroke, predicted, rect) {
   const { area, section } = surface;
   const points = stroke.points;
   const ahead = predicted.filter(point => Math.hypot(point.x - points.at(-1).x, point.y - points.at(-1).y) < stroke.width * 8 + 40);
@@ -627,7 +648,6 @@ function drawLiveTail(surface, stroke, predicted) {
     live.setAttribute('aria-hidden', 'true');
     area.append(live);
   }
-  const rect = area.getBoundingClientRect();
   const scale = rect.width / section.width;
   const pad = stroke.width;
   const left = Math.min(...tail.map(point => point.x)) - pad;
@@ -636,10 +656,10 @@ function drawLiveTail(surface, stroke, predicted) {
   const height = Math.max(...tail.map(point => point.y)) + pad - top;
   const dpr = window.devicePixelRatio || 1;
   live.hidden = false;
-  live.style.left = `${left * scale}px`;
-  live.style.top = `${top * scale}px`;
-  live.style.width = `${width * scale}px`;
-  live.style.height = `${height * scale}px`;
+  live.style.left = `${left / section.width * 100}%`;
+  live.style.top = `${top / section.height * 100}%`;
+  live.style.width = `${width / section.width * 100}%`;
+  live.style.height = `${height / section.height * 100}%`;
   live.width = Math.max(1, Math.ceil(width * scale * dpr));
   live.height = Math.max(1, Math.ceil(height * scale * dpr));
   const context = live.getContext('2d');
