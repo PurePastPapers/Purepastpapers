@@ -88,6 +88,9 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     raise ValueError(f'Source changed for {qid}')
                 short_id = qid.removeprefix(f'{paper}_')
                 context = question.setdefault('context', {})
+                if 'part_label' in entry:
+                    question['part_label'] = entry['part_label']
+                    pv['original_parts'] = entry['original_parts']
                 if 'source_regions' in entry:
                     pv['source_regions'] = entry['source_regions']
                     own_name = question['content']['question_image_url'].rsplit('/', 1)[-1]
@@ -101,6 +104,10 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     if old_stem:
                         old_stems.add(old_stem.rsplit('/', 1)[-1])
                     regions = entry['context_regions']
+                    if 'context_reasons' in entry:
+                        pv['context_reasons'] = entry['context_reasons']
+                        for field in ('context_bridge_text', 'context_includes_stem_image'):
+                            pv.pop(field, None)
                     if regions:
                         context['stem_image_url'] = render(f'{short_id}_context.webp', regions, renderer, offset)
                         pv['context_regions'] = regions
@@ -121,6 +128,14 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                     if pv['scheme_source_sha256'] != entry['scheme_source_sha256']:
                         raise ValueError(f'Scheme source changed for {qid}')
                     scheme_name = question['content']['mark_scheme_image_url'].rsplit('/', 1)[-1]
+                    reference = entry.get('scheme_reference')
+                    if reference:
+                        if question['scheme_scope'] == 'full_question':
+                            context['full_scheme_image_url'] = question['content']['mark_scheme_image_url']
+                        scheme_name = f'{short_id}_scheme.webp'
+                        question['scheme_scope'] = 'part'
+                        question['scheme_question_number'] = reference
+                        pv['part_scheme_check'] = 'reference_matched'
                     question['content']['mark_scheme_image_url'] = render(
                         scheme_name, entry['scheme_regions'], scheme_renderer, scheme_offset)
                     pv['part_scheme_regions'] = entry['scheme_regions']
@@ -136,6 +151,11 @@ def apply_overrides(sources, renderer_type, root=ROOT, paper_ids=None, require_s
                         raise ValueError(f'Invalid reviewed prerequisites for {qid}')
                     current = question.get('depends_on_question_ids', [])
                     question['depends_on_question_ids'] = list(dict.fromkeys(current + required))
+                if 'context_from_linked_part' in entry:
+                    linked_part = entry['context_from_linked_part']
+                    if linked_part not in question.get('depends_on_question_ids', []):
+                        raise ValueError(f'Context must come from a prerequisite for {qid}')
+                    pv['context_from_linked_part'] = linked_part
 
                 denied = set(entry.get('remove_dependencies', []))
                 if denied:
@@ -186,7 +206,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--slug', choices=('maths', 'fmaths'), default='maths')
+    parser.add_argument('--slug', choices=('maths', 'fmaths', 'edxigfpm'), default='maths')
     args = parser.parse_args()
     count, _ = apply_overrides(args.sources, SourceRenderer, args.root, require_sources=True, slug=args.slug)
     print(f'Regenerated {count} reviewed Maths part displays')

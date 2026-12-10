@@ -73,4 +73,8 @@ export const testSnapshotRevisions = {
     after: 'a2c5722a27c6ea8d4b613bb87125eaa2b41c5df1adae37caa5add9150bd7b067',
     promptRevised: false,
   },
+  // Pearson 4PM1 Q4: restore the plotting grid and the region definition, retaining the scored parts.
+  EDX_4PM1_2025_JUNE_01_Q04_U01: {"before":"dafd1d49a117612c77483d3f32e4b85d08e4b1fd051b6d05cee1012d23ecd890","after":"46030872f24660c65beb62cc8a2b9587295cdbfe76538fd846f32ed1d9893fe1","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q04_U02: {"before":"1f7bd31f58bdf5a0a7803b9611f6534a0bf94df3322af10c01b93d540c128e5e","after":"201da04e8ab888c97b1995f744ed445870ab092ffa7057608154560ea3ef1da6","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q04_U03: {"before":"120732b891ebfc58bd916ec31218f3cf38bc9225fd206d178c3da1efdfe9aa0f","after":"fd7761818b90738c6f42708feb29e8cd0f2e53a4ba389b810846bd2875e8d08c","promptRevised":true},
 };

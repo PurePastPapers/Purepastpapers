@@ -1,0 +1,206 @@
+{
+  "EDX_4PM1_2025_JUNE_01_Q04_U01": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Official Q4(a) awards three marks for the three listed equations. Include the main grid on PDF page 13. The scheme covers Q4(a) and its own additional guidance.",
+    "part_label": "(a)",
+    "original_parts": [
+      "(a)"
+    ],
+    "source_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.097162,
+          0.091641,
+          0.841062,
+          0.160638
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.097162,
+          0.122801,
+          0.841062,
+          0.506739
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "4(a)",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.127637,
+          0.083167,
+          0.873304,
+          0.373063
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.137713,
+          0.104553,
+          0.864907,
+          0.230491
+        ]
+      }
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q04_U02": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q4(b) shades the grid used in Q4(a). The Pearson scheme accepts the correct region drawn using the candidate’s three lines.",
+    "source_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.097162,
+          0.160638,
+          0.841062,
+          0.229636
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.097162,
+          0.091641,
+          0.841062,
+          0.160638
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.097162,
+          0.122801,
+          0.841062,
+          0.506739
+        ]
+      }
+    ],
+    "context_reasons": [
+      "uses the grid and the lines drawn in part (a)"
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_01_Q04_U01"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q04_U01",
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "4(b)",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.127637,
+          0.083167,
+          0.873304,
+          0.11622
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.127637,
+          0.372743,
+          0.873304,
+          0.59689
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.137713,
+          0.104553,
+          0.864907,
+          0.122493
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.137713,
+          0.230135,
+          0.864907,
+          0.260788
+        ]
+      }
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q04_U03": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q4(c) can be answered independently using the published inequalities that define R. Its scored prompt includes the objective function. Both grids belong to the earlier plotting task.",
+    "source_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.097162,
+          0.229636,
+          0.841062,
+          0.326455
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.181522,
+          0.187347,
+          0.673876,
+          0.214056
+        ]
+      }
+    ],
+    "context_reasons": [
+      "the inequalities defining region R"
+    ],
+    "shared_stem_html": "<p>These inequalities define region <em>R</em>.</p>",
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "4(c)",
+    "scheme_regions": [
+      {
+        "page": 13,
+        "bbox": [
+          0.127637,
+          0.083167,
+          0.873304,
+          0.11622
+        ]
+      },
+      {
+        "page": 13,
+        "bbox": [
+          0.127637,
+          0.59689,
+          0.873304,
+          0.860113
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.137713,
+          0.104553,
+          0.864907,
+          0.122493
+        ]
+      },
+      {
+        "page": 14,
+        "bbox": [
+          0.137713,
+          0.260788,
+          0.864907,
+          0.604161
+        ]
+      }
+    ]
+  }
+}
