@@ -263,7 +263,8 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     const { surface, x, y } = pointer;
     const tool = pointer.stylusEraser ? 'eraser' : drawingMode;
     rect ??= surface.area.getBoundingClientRect();
-    const size = Math.max(4, lineWidth(Number(thickness[tool])) * rect.width / surface.section.width);
+    // A fine pen still has room for the ring border on both sides in a narrow pane.
+    const size = Math.max(3, lineWidth(Number(thickness[tool])) * rect.width / surface.section.width);
     cursor.hidden = false;
     cursor.dataset.tool = tool;
     cursor.style.width = cursor.style.height = `${size}px`;
