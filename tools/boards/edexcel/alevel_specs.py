@@ -40,7 +40,7 @@ SPECS = {
         'page': 'biology-b-2015',
         'notes': 'Biology B: Papers 1–3. Imported topic tags are awaiting specification review.',
         'topic_basis': 'keyword match against legacy imported topic groups awaiting Biology B specification review',
-        'image_rights_holds': {'EDX_9BI0_2023_JUNE_02': {3: (9, 'Separate permission for the credited Science Photo Library micrograph is unconfirmed.')}},
+        'image_rights_holds': {'EDX_9BI0_2023_JUNE_02': {3: (9, 'Separate permission for the credited Science Photo Library micrograph is unconfirmed.'), 4: (12, 'Separate permission for the credited Science Photo Library photograph is unconfirmed.')}},
         'papers': {'01': ('Paper 1: Advanced Biochemistry, Microbiology and Genetics', 90, 105),
                    '02': ('Paper 2: Advanced Physiology, Evolution and Ecology', 90, 105),
                    '03': ('Paper 3: General and Practical Principles in Biology', 120, 150)},
