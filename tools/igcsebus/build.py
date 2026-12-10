@@ -50,6 +50,15 @@ def clip(regions, start, end):
     return output
 
 
+CASE_HEADER = '<p>Case information printed before this part. Only the selected unit is scored:</p>'
+
+
+def with_opening_case(stem_html, opening_case_url):
+    """Restore the case that precedes Question 1 on later numbered questions."""
+    case = f'<img data-math-image="{html.escape(opening_case_url, quote=True)}" alt="Opening case study" />'
+    return CASE_HEADER + case + stem_html.removeprefix(CASE_HEADER)
+
+
 def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, higher_only):
     if review.get('reviewer_type') != 'model' or review.get('source_sha256') != candidate['source_sha256']:
         raise ValueError('Review identity/checksum mismatch')
@@ -113,6 +122,7 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         tops = [top for top, bottom, text, _ in rows[page - 1] if b * h < top < d * h and text.upper().startswith('TOTAL FOR PAPER')]
         return {**region, 'bbox': [a, b, c, round((min(tops) - 4) / h, 6)]} if tops else region
     records = []
+    opening_case_url = None
     for question in candidate['questions']:
         question['regions'] = [drop_instructions(question['regions'][0])] + question['regions'][1:]
         question['regions'] = question['regions'][:-1] + [drop_paper_total(question['regions'][-1])]
@@ -135,7 +145,10 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         scheme_image = root / f"Q{int(question['number']):02}_scheme.webp"
         scheme_renderer.render(schemes[question['number']], scheme_image)
         stem_image = root / f"Q{int(question['number']):02}_stem.webp"
-        if prefix: renderer.render(prefix, stem_image)
+        if prefix:
+            renderer.render(prefix, stem_image)
+            if question['number'] == '1':
+                opening_case_url = stem_image.relative_to(repo).as_posix()
         # Body rows inside this question's regions, in reading order: (page, top, bottom, text).
         body = []
         for region in question['regions']:
@@ -287,7 +300,10 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
                 context_image = root / f"Q{int(question['number']):02}_U{ui:02}_context.webp"
                 renderer.render(unit_prefix, context_image)
             if unit_prefix and not whole:
-                record['context']['shared_stem_html'] = '<p>Case information printed before this part. Only the selected unit is scored:</p><img data-math-image="'+rel(context_image)+'" alt="Shared source stem for question '+html.escape(question['number'])+'" />'
+                record['context']['shared_stem_html'] = CASE_HEADER + '<img data-math-image="'+rel(context_image)+'" alt="Shared source stem for question '+html.escape(question['number'])+'" />'
+            if opening_case_url and question['number'] != '1':
+                record['context']['shared_stem_html'] = with_opening_case(
+                    record['context'].get('shared_stem_html', ''), opening_case_url)
             records.append(record)
     if sum(r['marks'] for r in records) != paper['max_marks']:
         raise ValueError('Published unit marks do not reconcile to the component')
@@ -316,7 +332,7 @@ def build_job(job):
     if not review.exists() or not candidate.exists():
         return {'paper_id': paper_id, 'status': 'awaiting_review_or_source'}
     target = repo/'data/packs'/SLUG/f'{paper_id}.json'
-    signature = hashlib.sha256(b'igcsebus-build-v4' + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    signature = hashlib.sha256(b'igcsebus-build-v5' + candidate.read_bytes() + review.read_bytes()).hexdigest()
     try:
         if target.exists():
             existing = json.loads(target.read_text())

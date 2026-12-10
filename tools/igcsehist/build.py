@@ -274,7 +274,27 @@ def scheme_blocks(ms):
     return sblocks, gblocks
 
 
-def build_paper(info, sources, spec_version, options):
+def add_full_question_context(parts):
+    """Reuse the source crops for the complete option in printed order."""
+    first = parts[0]
+    markup = [f"<p>{html.escape(first['route_title'])}</p>"]
+    # The Paper 1 extract precedes (a). Investigation (b) already contains
+    # Sources A and B in its question crop, so the (c) prerequisite is not repeated.
+    stem = first['context'].get('shared_stem_html', '')
+    if stem:
+        markup.append(stem.removeprefix('<p>Source material for this part:</p>'))
+    for part in parts:
+        label = part['part_label']
+        if label == '(c)(i)':
+            markup.append('<p>Answer either part (c)(i) or part (c)(ii).</p>')
+        image = html.escape(part['content']['question_image_url'], quote=True)
+        markup.append(f'<figure><img data-math-image="{image}" alt="Question part {html.escape(label)}" /></figure>')
+    full_question = ''.join(markup)
+    for part in parts:
+        part['context']['full_question_html'] = full_question
+
+
+def build_paper(info, sources, spec_version, options, reviewed_tags):
     pid = info['paper_id']
     qp, ms_path = sources / f'{pid}__question_paper.pdf', sources / f'{pid}__mark_scheme.pdf'
     qsha, msha = hashlib.sha256(qp.read_bytes()).hexdigest(), hashlib.sha256(ms_path.read_bytes()).hexdigest()
@@ -345,6 +365,16 @@ def build_paper(info, sources, spec_version, options):
             bullets = ' '.join(re.findall(r'•\s*([^•]+?)(?=•|You must|$)', wording))
             wording_q = re.split(r'You may use', wording)[0]
             primary, crossover, basis = tag(option, wording_q + ' ' + bullets, bullets, label[1])
+            # Investigation (c) has a generic instruction. The historical claim
+            # being assessed is in Extract C and is reviewed against the spec.
+            key = f'{printed}{label}'
+            if key in reviewed_tags:
+                assessed = reviewed_tags[key]
+                if not assessed or len(set(assessed)) != len(assessed) or not set(assessed) <= {p['id'] for p in option['points']}:
+                    raise ValueError(f'{key}: invalid source-reviewed tags')
+                primary, crossover = assessed[:1], assessed[1:]
+                basis = ('Extract C and question checked against the Pearson specification' if label == '(c)' else
+                         'Official question and source checked against the Pearson specification')
             image = root / f'{qkey}_U{u:02}.webp'
             renderer.render(regions, image)
             letter = label[1]
@@ -400,6 +430,7 @@ def build_paper(info, sources, spec_version, options):
             }
             records.append(rec)
             unit_ids.append(uid)
+        add_full_question_context(records[-len(unit_ids):])
         if code[0] == 'A':
             opts = [unit_ids]
         else:
@@ -443,12 +474,15 @@ def job(args):
     target = ROOT / 'data/packs' / SLUG / f'{pid}.json'
     try:
         spec, options = load_spec()
+        reviews = json.loads((ROOT / 'data/imports' / SLUG / 'source-reviewed-tags.json').read_text())
+        reviewed_tags = reviews.get(pid, {})
         signature = hashlib.sha256(SIGNATURE + Path(__file__).read_bytes() + json.dumps(info, sort_keys=True).encode()
-                                   + json.dumps(spec, sort_keys=True).encode()).hexdigest()
+                                   + json.dumps(spec, sort_keys=True).encode()
+                                   + json.dumps(reviewed_tags, sort_keys=True).encode()).hexdigest()
         if target.exists() and json.loads(target.read_text()).get('build_signature') == signature:
             pack = json.loads(target.read_text())
             return {'paper_id': pid, 'status': 'built', 'units': len(pack['questions']), 'resumed': True}
-        pack = build_paper(info, sources, spec['specification_version'], options)
+        pack = build_paper(info, sources, spec['specification_version'], options, reviewed_tags)
         pack['build_signature'] = signature
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')

@@ -23,13 +23,26 @@ FR_PAGE = 'https://www.cambridgeinternational.org/programmes-and-qualifications/
 DR_PAGE = 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-drama-0411/past-papers/'
 EL_PAGE = 'https://www.oxfordaqa.com/qualification/international-gcse-english-language-9270/'
 LIT_PAGE = 'https://www.oxfordaqa.com/qualification/international-gcse-english-literature-9275/'
+FRENCH_LISTENING = {
+    '2024_JUNE_11': ('569573-june-2024-audio-paper-11.mp3', '569570-june-2024-transcript-paper-11.pdf'),
+    'SPECIMEN_01': ('504536-2021-specimen-paper-1-audio.mp3', '503362-2021-specimen-paper-1-transcript.pdf'),
+}
+
+
+def french_listening_resources(key):
+    audio, transcript = FRENCH_LISTENING[key]
+    return [
+        {'kind': 'listening_audio', 'label': 'Official listening audio (MP3)', 'url': CIE + audio},
+        {'kind': 'listening_transcript', 'label': 'Official listening transcript (PDF)', 'url': CIE + transcript},
+    ]
+
 
 SUBJECTS = [
     dict(subject_id='CIE_IGCSE_FREN_0520', subject='French', board='Cambridge', spec_code='0520', label='IGCSE',
          category=('Languages', 'languages'), page=FR_PAGE, prefix='CIE_IGCSE_FREN',
          notes='Cambridge IGCSE French (Foreign Language). Paper 1 Listening (40 marks), Paper 2 Reading (45), Paper 3 Speaking, Paper 4 Writing (45).',
          spec_url=CIE + '664620-2025-2027-syllabus.pdf', spec_title='Cambridge IGCSE French 0520 syllabus for 2025, 2026 and 2027',
-         sections=[('P', 'Papers and skills', [('L', 'Listening (Paper 1)', 'Understand spoken French in a range of everyday contexts; multiple-choice and short-answer questions.'),
+         sections=[('P', 'Papers and skills', [('L', 'Listening (Paper 1)', 'Understand recorded French in everyday contexts through multiple-choice and matching questions.'),
                                                ('R', 'Reading (Paper 2)', 'Understand written French, from short notices to longer texts; answers in French.'),
                                                ('S', 'Speaking (Paper 3)', 'Role plays and topic conversations, conducted and recorded by the teacher.'),
                                                ('W', 'Writing (Paper 4)', 'Short and longer written tasks in French on everyday and personal topics.')]),
@@ -39,11 +52,11 @@ SUBJECTS = [
                                          ('D', 'The world of work', 'Education and work, including jobs and careers.'),
                                          ('E', 'The international world', 'Countries, nationalities and languages; culture, customs, faiths and celebrations.')])],
          papers=[('2024_JUNE_11', 2024, 'June', '11', 'Paper 1 Listening', 40, 50, '569567-june-2024-question-paper-11.pdf', '569562-june-2024-mark-scheme-paper-11.pdf',
-                  'The recording is on the Cambridge past papers page (June 2024 audio, Paper 11), with a transcript.'),
+                  None),
                  ('2024_JUNE_21', 2024, 'June', '21', 'Paper 2 Reading', 45, 60, '569568-june-2024-question-paper-21.pdf', '569563-june-2024-mark-scheme-paper-21.pdf', None),
                  ('2024_JUNE_41', 2024, 'June', '41', 'Paper 4 Writing', 45, 60, '569569-june-2024-question-paper-41.pdf', '569564-june-2024-mark-scheme-paper-41.pdf', None),
                  ('SPECIMEN_01', None, 'Specimen', '1', 'Paper 1 Listening (specimen, exams from 2021)', 40, 50, '503345-2021-specimen-paper-1.pdf', '503297-2021-specimen-paper-1-mark-scheme.pdf',
-                  'The recording is on the Cambridge past papers page (2021 specimen Paper 1 audio), with a transcript.'),
+                  None),
                  ('SPECIMEN_02', None, 'Specimen', '2', 'Paper 2 Reading (specimen, exams from 2021)', 45, 60, '503347-2021-specimen-paper-2.pdf', '503318-2021-specimen-paper-2-mark-scheme.pdf', None),
                  ('SPECIMEN_04', None, 'Specimen', '4', 'Paper 4 Writing (specimen, exams from 2021)', 45, 60, '503349-2021-specimen-paper-4.pdf', '503321-2021-specimen-paper-4-mark-scheme.pdf', None)],
          report=CIE + '569566-june-2024-examiner-report.pdf'),
@@ -129,6 +142,9 @@ def main():
                 }]
             elif note:
                 paper['catalogue_note'] = note
+            if s['spec_code'] == '0520' and key in FRENCH_LISTENING:
+                paper['assessment_resources'] = french_listening_resources(key)
+                paper['assessment_note'] = 'Open the question paper and play the official recording. Use the transcript after listening.'
             papers.append(paper)
         write(ROOT / 'data/papers' / f'{sid}.json', papers)
         write(ROOT / 'data/questions' / f'{sid}.json', [])
