@@ -1,13 +1,16 @@
 // The pupil's Classes tab. #/classes is a shelf of exercise books, one per class, drawn like the
 // teacher's shelf (terminal-book.js). Clicking a book opens #/classes/:classId: the class cover,
-// its homework, and the class settings a pupil has (Data Hub sharing, leave). Accounts outside the
+// its homework, how the pupil is doing in the subject, and a closed Class settings fold (sharing, leave). Accounts outside the
 // partner school (and not administrators) who are in no class yet also get "Help us get in touch with your school".
 import * as api from '../../data/api.js';
 import { html, setHtml, on } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast } from '../ui.js';
 import { getSubject } from '../../data/content-repository.js';
 import { patternMark } from '../patterns.js';
-import { teacherCanSee } from './join-class.js?v=join-1';
+import { getBundle, specIndex } from '../../data/content-repository.js';
+import { latestByQuestion, totals } from '../../engine/analytics.js';
+import { specPointScores } from '../../engine/study-summary.js';
+import { links } from '../../core/links.js';
 import { coverStyle, subjectLine, specLine } from './terminal-book.js';
 import { PARTNER_SCHOOLS } from './teacher-apply.js';
 import { getClient } from '../../data/adapters/supabase-adapter.js';
@@ -138,7 +141,33 @@ function hwRow(row) {
     <span class="btn btn--sm ${done ? '' : 'btn--primary'}">${done ? 'See answers' : row.started_at ? 'Carry on' : 'Start'}</span></a>`;
 }
 
-function openBook(c, subject, homework) {
+// "Your <subject> so far": homework hand-ins for this class, then the pupil's own practice in the
+// class's subject (answered, average, spec points to work on), all from data already on the device.
+async function subjectGlance(subject, homework) {
+  const handed = homework.filter(h => h.submitted_at);
+  const late = handed.filter(h => Date.parse(h.submitted_at) > Date.parse(h.due_at)).length;
+  const fact = (value, label) => html`<p><b>${value}</b> ${label}</p>`;
+  const homeworkFact = fact(`${handed.length}/${homework.length}`, `homework handed in${late ? ` (${late} late)` : ''}`);
+  if (!subject) return html`<h2 class="card__title" id="cls-you">How you’re doing</h2><div class="tb-facts">${homeworkFact}</div>`;
+  const attempts = (api.getProgress()?.question_attempts || []).filter(a => a.subject_id === subject.subject_id);
+  const latest = latestByQuestion(attempts);
+  const score = totals(latest.values());
+  let weak = [];
+  try {
+    const bundle = await getBundle(subject.subject_id);
+    weak = specPointScores(latest, bundle.questionsById, specIndex)
+      .filter(p => p.node && p.percentage != null && p.percentage < 70).sort((a, b) => a.percentage - b.percentage).slice(0, 3);
+  } catch { /* the facts still show */ }
+  const practise = links.practice({ subject: subject.subject_id });
+  return html`<h2 class="card__title" id="cls-you">Your ${subject.subject} so far</h2>
+    <div class="tb-facts">${homeworkFact}${fact(latest.size, latest.size === 1 ? 'question answered' : 'questions answered')}${fact(score.percentage == null ? '–' : `${Math.round(score.percentage)}%`, 'average mark')}</div>
+    <h3 class="tb-h">Work on next</h3>
+    ${weak.length ? html`<ul class="cls-weak">${weak.map(p => html`<li><span class="cls-weak__pct">${Math.round(p.percentage)}%</span><span>${p.node.code ? html`<b>${p.node.code}</b> ` : ''}${p.node.title}</span></li>`)}</ul>`
+      : html`<p class="small muted">${latest.size ? 'Nothing under 70% right now. Nice work.' : `Answer some ${subject.subject} questions and your weakest spec points show up here.`}</p>`}
+    <div class="row cls-glance__go"><a class="btn btn--primary btn--sm" href="${practise}">Practise ${subject.subject}</a><a class="btn btn--sm" href="${links.hub({ subject: subject.subject_id })}">Open Data Hub</a></div>`;
+}
+
+function openBook(c, subject, homework, glance) {
   const todo = homework.filter(h => !h.submitted_at).sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
   const done = homework.filter(h => h.submitted_at).sort((a, b) => Date.parse(b.submitted_at) - Date.parse(a.submitted_at));
   const many = (c.teachers || []).length > 1;
@@ -155,8 +184,7 @@ function openBook(c, subject, homework) {
           ${done.length > 5 ? html`<p class="small"><a href="#/homework">See all ${done.length} handed in</a></p>` : ''}` : ''}
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="cls-you">
-        <h2 class="card__title" id="cls-you">What your ${many ? 'teachers' : 'teacher'} can see</h2>
-        ${teacherCanSee({ subject, sharing: c.sharing, compact: true })}
+        ${glance}
         <details class="cls-settings"><summary class="small">Class settings</summary>
           <label class="cls-share small">
             <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
@@ -190,7 +218,7 @@ export async function mount(element, context) {
     }
     context.setTitle(entry.c.name);
     body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/classes">Classes</a><span aria-hidden="true">/</span><span>${entry.c.name}</span></nav>
-      <h1 class="sr-only" tabindex="-1">${entry.c.name}</h1><p role="alert" data-error></p>${openBook(entry.c, entry.subject, entry.homework)}`;
+      <h1 class="sr-only" tabindex="-1">${entry.c.name}</h1><p role="alert" data-error></p>${openBook(entry.c, entry.subject, entry.homework, await subjectGlance(entry.subject, entry.homework))}`;
   } else {
     body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>${shelf(perClass)}${askSchool ? schoolCard() : ''}`;
   }
@@ -214,9 +242,6 @@ export async function mount(element, context) {
     api.setClassSharing(el.dataset.sharing, enabled)
       .then(() => {
         toast(enabled ? 'Sharing on' : 'Sharing off');
-        element.querySelector('[data-see-shared]')?.classList.toggle('is-on', enabled);
-        const state = element.querySelector('[data-see-state]');
-        if (state) state.textContent = enabled ? 'Sharing on' : 'Sharing off';
       })
       .catch(error => { el.checked = !enabled; fail(error); })
       .finally(() => { el.disabled = false; });
