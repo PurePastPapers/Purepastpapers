@@ -337,6 +337,29 @@ def apply_reviewed_question_regions(questions, assets, qp, slug, review, write):
     for label, note in review['scheme_notes'].items():
         reviewed[label]['scheme_source_note'] = note
 
+
+def apply_reviewed_resources(questions, paper, review):
+    """Use official page links for shared sources and retain genuine answer dependencies."""
+    url = paper['full_paper_pdf_url'].partition('#')[0]
+    if not url.startswith('https://www.ocr.org.uk/'):
+        raise ValueError(f"{paper['paper_id']}: the reviewed OCR source URL changed")
+    by_label = {q['part_label']: q for q in questions}
+    for entry in review['resources']:
+        page = entry['page']
+        resource = {'kind': 'question_pdf', 'label': f"{entry['label']} (PDF page {page})",
+                    'url': f'{url}#page={page}'}
+        for label in entry['questions']:
+            official = by_label[label].setdefault('context', {}).setdefault('official_resources', [])
+            if resource not in official:
+                official.append(resource)
+    for label, requirements in review.get('dependencies', {}).items():
+        question = by_label[label]
+        deps = question.setdefault('depends_on_question_ids', [])
+        for required in requirements:
+            qid = by_label[required]['question_id']
+            if qid not in deps:
+                deps.append(qid)
+
 def spec_point(unit, cfg, points, sid_prefix):
     """Topic from the section heading (or question text), point from keyword rules."""
     hay = ((unit['section'] or {}).get('topic', '') + ' ').lower()
@@ -433,6 +456,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     review = cfg.get('reviewed_questions', {}).get(pid)
     if review:
         apply_reviewed_question_regions(questions, assets, qp, slug, review, write)
+    resources = cfg.get('reviewed_resources', {}).get(pid)
+    if resources:
+        apply_reviewed_resources(questions, paper, resources)
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)
