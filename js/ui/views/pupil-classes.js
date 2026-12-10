@@ -179,9 +179,12 @@ function openBook(c, subject, homework, glance) {
       <section class="tb-page ruled" aria-labelledby="cls-hw">
         <h2 class="card__title" id="cls-hw">Homework</h2>
         <h3 class="tb-h">To do</h3>
-        ${todo.length ? todo.map(hwRow) : html`<p class="muted">Nothing to do. Well done.</p>`}
-        ${done.length ? html`<h3 class="tb-h">Handed in</h3>${done.slice(0, 5).map(hwRow)}
-          ${done.length > 5 ? html`<p class="small"><a href="#/homework">See all ${done.length} handed in</a></p>` : ''}` : ''}
+        ${todo.length ? todo.map(hwRow) : html`<p class="muted">${homework.length ? 'Nothing to do. Well done.' : 'No homework yet. When your teacher sets some, it appears here.'}</p>`}
+        <h3 class="tb-h">Past homework</h3>
+        ${done.length ? html`${done.slice(0, 3).map(hwRow)}
+          ${done.length > 3 ? html`<div class="cls-past" data-past hidden>${done.slice(3).map(hwRow)}</div>` : ''}
+          <button type="button" class="btn btn--sm cls-past__all" data-show-past="${done.length}" aria-expanded="false" ${done.length > 3 ? '' : 'hidden'}>See all past homework (${done.length})</button>`
+          : html`<p class="small muted">Homework you hand in is kept here, with your answers and marks.</p>`}
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="cls-you">
         ${glance}
@@ -249,6 +252,12 @@ export async function mount(element, context) {
   element.addEventListener('click', event => {
     const el = event.target.closest('button');
     if (!el) return;
+    if (el.hasAttribute('data-show-past')) {
+      const past = element.querySelector('[data-past]');
+      past.hidden = !past.hidden;
+      el.setAttribute('aria-expanded', String(!past.hidden));
+      el.textContent = past.hidden ? `See all past homework (${el.dataset.showPast})` : 'Show fewer';
+    }
     if (el.hasAttribute('data-join-open')) {
       const form = element.querySelector('#cls-join');
       form.hidden = !form.hidden;
