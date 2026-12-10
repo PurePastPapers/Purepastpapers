@@ -122,9 +122,9 @@ test('teacher terminal presentation can be hidden for one account without changi
     const learner = (await accountPage(browser, base, pupil)).page;
     await learner.getByLabel('Account menu for Fixture account').click();
     await learner.getByRole('link', { name: 'I’m a teacher' }).waitFor();
-    const homework = learner.locator('.topnav__tabs [data-homework-tab]');
-    await homework.waitFor({ state: 'attached' });
-    assert.equal(await homework.getAttribute('href'), '#/homework');
+    const classes = learner.locator('.topnav__tabs [data-classes-tab]');
+    await classes.waitFor({ state: 'attached' });
+    assert.equal(await classes.getAttribute('href'), '#/classes');
     assert.equal(await learner.locator('[data-staff-tab]').count(), 0);
     assert.equal(await learner.getByRole('heading', { name: 'Subjects I teach' }).count(), 0);
     await learner.goto(`${base}/#/teacher`);

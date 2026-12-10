@@ -260,31 +260,31 @@
   .app:has([data-completion-tab]) .topnav__tab { font-size: 16px; padding: 8px 10px; }
 }
 @media (min-width: 1081px) and (max-width: 1365px) {
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav { gap: 14px; }
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tabs { display: flex; gap: 2px; }
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .topnav__tab { font-size: 16px; padding: 8px 10px; }
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: inline-flex; }
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .menu__tabs { display: none; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .menu__tabs { display: none; }
 }
 @media (min-width: 1081px) and (max-width: 1185px) {
-  .app:has([data-completion-tab]):is(:has([data-homework-tab]), :has(.topnav__tab--staff)) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):is(:has(:is([data-homework-tab], [data-classes-tab])), :has(.topnav__tab--staff)) .tag.topnav__count { display: none; }
 }
 /* Eight tabs (100%, Homework and Teacher): compact from 1191px, no count up to 1290px,
    folded into the menu below 1191px. */
 @media (min-width: 1191px) {
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav { gap: 14px; }
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs { display: flex; gap: 2px; }
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tab { font-size: 16px; padding: 8px 10px; }
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: inline-flex; }
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: none; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .topnav { gap: 14px; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .topnav__tabs { display: flex; gap: 2px; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .topnav__tab { font-size: 16px; padding: 8px 10px; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .tag.topnav__count { display: inline-flex; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .menu__tabs { display: none; }
 }
 @media (min-width: 1191px) and (max-width: 1290px) {
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
 }
 @media (min-width: 1081px) and (max-width: 1190px) {
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .topnav__tabs,
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
-  .app:has([data-completion-tab]):has([data-homework-tab]):has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .topnav__tabs,
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .tag.topnav__count { display: none; }
+  .app:has([data-completion-tab]):has(:is([data-homework-tab], [data-classes-tab])):has(.topnav__tab--staff) .menu__tabs { display: flex; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line-strong); }
 }
 /* Demo account: its "Sign out of demo" button needs the room, so fold as before. */
 @media (min-width: 1081px) and (max-width: 1360px) {

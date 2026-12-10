@@ -3429,3 +3429,22 @@ body.is-sorting {
 /* Practice: "Select [n]" box beside Select all */
 .select-count { display: inline-flex; align-items: center; gap: 6px; }
 .select-count__input { width: 4.2em; text-align: center; }
+
+/* Pupil Classes tab (#/classes, js/ui/views/pupil-classes.js): the teacher shelf's books (css/terminal.css) */
+.cls-join { max-width: 560px; display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.cls-join p { margin: 0; }
+.cls-join__form { display: flex; flex-direction: column; gap: 10px; }
+.tb-flag--late { background: var(--crit-wash); color: var(--crit-ink); border-color: var(--crit-ink); }
+.cls-page .cls-school { margin-top: 36px; max-width: 760px; }
+.cls-page .tb-hw .btn { flex: none; }
+.cls-weak { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cls-weak li { display: flex; gap: 12px; align-items: baseline; }
+.cls-weak__pct { flex: none; min-width: 48px; text-align: center; font-weight: 800; padding: 1px 8px; border-radius: 99px; border: 1.5px solid var(--ink); background: var(--warn-wash, var(--accent-wash)); }
+.cls-glance__go { margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+.cls-settings { margin-top: 28px; }
+.cls-past__all { margin-top: 12px; }
+.cls-past { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; margin-top: 4px; border-top: 1.5px solid var(--line-strong); border-bottom: 1.5px solid var(--line-strong); }
+.cls-past__month { margin: 0; padding: 12px 0 2px; font-size: 14px; }
+.cls-settings summary { cursor: pointer; color: var(--ink-3); }
+.cls-settings[open] { display: grid; gap: 12px; }
+.cls-share { display: flex; gap: 10px; align-items: center; cursor: pointer; color: var(--ink-2); }
