@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build only reviewed, reconciled source-rendered International GCSE Mathematics A (4PM1) packs.
+"""Build only reviewed, reconciled source-rendered International GCSE Further Pure Mathematics (4PM1) packs.
 
-A copy of tools/gcsemaths/build.py with the 4PM1 subject, scheme layout and paths. Reviews tag
-official 4PM1 topic codes (1.4, 3.3 ...); the build maps them to EDX_IGCSE_MATH_<1_4>. Every unit
-is untiered; reviews tag statement codes such as 9B, mapped to EDX_IGCSE_FPM_9_B.
+This importer uses the 4PM1 subject, scheme layout and paths. Every unit is untiered.
+Reviews tag statement codes such as 9B, mapped to EDX_IGCSE_FPM_9_B.
 
     python3 tools/igcsefpm/build.py data/imports/edxigfpm/papers.json --sources DIR \
         --candidates DIR --reviews DIR [--only PAPER_ID]
