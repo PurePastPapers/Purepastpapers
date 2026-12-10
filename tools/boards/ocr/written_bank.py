@@ -313,6 +313,30 @@ def render(pdf_path, regions, scale=1.6):
     return buf.getvalue()
 
 
+
+def apply_reviewed_question_regions(questions, assets, qp, slug, review, write):
+    """Restore page-verified shared context and exact crop boundaries."""
+    if sha(qp.read_bytes()) != review['question_source_sha256']:
+        raise ValueError(f"{qp.name}: source PDF changed since the crop review")
+    reviewed = {q['part_label']: q for q in questions}
+    first, last = review['shared_questions']
+    stem_regions = review['shared_stem_regions']
+    stem = 'section_d_research_stem.webp'
+    if write:
+        assets[stem] = render(qp, stem_regions)
+    for question in questions:
+        if first <= int(question['question_number']) <= last:
+            pid = question['paper_id']
+            question.setdefault('context', {})['stem_image_url'] = f'assets/{slug}/{pid}/{stem}'
+            question['provenance']['context_regions'] = stem_regions
+    for label, regions in review['question_regions'].items():
+        question = reviewed[label]
+        question['provenance']['question_regions'] = regions
+        if write:
+            assets[Path(question['content']['question_image_url']).name] = render(qp, regions)
+    for label, note in review['scheme_notes'].items():
+        reviewed[label]['scheme_source_note'] = note
+
 def spec_point(unit, cfg, points, sid_prefix):
     """Topic from the section heading (or question text), point from keyword rules."""
     hay = ((unit['section'] or {}).get('topic', '') + ' ').lower()
@@ -406,6 +430,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         if u['section']:
             q['section'] = u['section']['name']
         questions.append(q)
+    review = cfg.get('reviewed_questions', {}).get(pid)
+    if review:
+        apply_reviewed_question_regions(questions, assets, qp, slug, review, write)
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)

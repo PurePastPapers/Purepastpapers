@@ -23,6 +23,65 @@
         ["\\(\\d{4}\\)|\\bet al\\b|\\bstudy\\b", "2"],
         ["\\b(source|scenario|application|apply|campaign|therapy|treatment|intervention|improve|reduce|help)\\b", "3"]
       ]
+    },
+    "reviewed_questions": {
+      "OCR_J203_2021_NOVEMBER_01": {
+        "question_source_sha256": "23213880d021f2053e639f0cf3804621e3123e9ae25cd976c85caabfb26d8d63",
+        "shared_questions": [
+          16,
+          23
+        ],
+        "shared_stem_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0252,
+              0.158,
+              0.9748,
+              0.218
+            ]
+          }
+        ],
+        "question_regions": {
+          "16": [
+            {
+              "page": 13,
+              "bbox": [
+                0.0252,
+                0.477,
+                0.9748,
+                0.5853
+              ]
+            }
+          ],
+          "17": [
+            {
+              "page": 13,
+              "bbox": [
+                0.0252,
+                0.6,
+                0.9748,
+                0.699
+              ]
+            }
+          ],
+          "18": [
+            {
+              "page": 14,
+              "bbox": [
+                0.0252,
+                0.067,
+                0.9748,
+                0.37579
+              ]
+            }
+          ]
+        },
+        "scheme_notes": {
+          "17": "The question paper and OCR’s marking instruction give 1 mark. The Marks column in the official scheme shows 2.",
+          "19": "The question paper and OCR’s marking instruction give up to 3 marks. The Marks column in the official scheme shows 2."
+        }
+      }
     }
   }
 }
