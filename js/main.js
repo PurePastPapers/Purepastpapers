@@ -97,7 +97,7 @@ const ROUTES = [
   { path: '/teacher/personalised/:homeworkId', load: personalisedView('mountTeacherPersonalisedResults'), auth: true, staff: true },
   { path: '/teacher/mark/:homeworkId/:question', load: () => import('./ui/views/mark-by-question.js'), auth: true, staff: true },
   { path: '/teacher/review/:homeworkId/:studentId', load: () => import('./ui/views/homework-review.js?v=marking-1'), auth: true, staff: true },
-  { path: '/classes', load: terminalView, auth: true, member: true },
+  { path: '/classes', load: terminalView, auth: true },
   { path: '/join', load: joinView },
   { path: '/join/:code', load: joinView },
   { path: '/teacher-signup', load: () => import('./ui/views/teacher-apply.js?v=teacher-signup-1'), auth: true },
