@@ -36,7 +36,8 @@ export function metadata(path, title, description, noindex = false) {
     <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Pure Past Papers — past papers and practice" />
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${esc(title)} · Pure Past Papers" /><meta name="twitter:description" content="${esc(description)}" /><meta name="twitter:image" content="${ORIGIN}/assets/brand/share-v1.png" />
     <meta name="theme-color" content="#fffdf8" /><link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/assets/brand/icon-v1.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/assets/brand/apple-touch-v1.png" />`;
+    <link rel="icon" href="/favicon.ico?v=ppp-2" type="image/x-icon" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-v1.png" sizes="180x180" />`;
 }
 function page(path, title, description, body, noindex = false) {
   return `<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
