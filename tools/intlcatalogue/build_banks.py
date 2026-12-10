@@ -13,7 +13,7 @@ Owner rule (9 Dec 2026): every subject added goes into Practice.
 
     python3 tools/intlcatalogue/build_banks.py --sources /tmp/cie
 """
-import argparse, base64, hashlib, html, json, re, sys
+import argparse, base64, hashlib, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
@@ -25,6 +25,10 @@ from build import Doc  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 CIE = 'https://www.cambridgeinternational.org/Images/'
 OXA = 'https://www.oxfordaqa.com/wp-content/uploads/2026/07/'
+DRAMA_EXTRACTS = {
+    'CIE_0411_2024_JUNE_11': [('Hotel Sorrento', 2), ('Sotoba Komachi', 20)],
+    'CIE_0411_SPECIMEN_01': [('Blood Wedding', 2), ('No-Good Friday', 13)],
+}
 TARIFF = re.compile(r'\[(\d{1,2})(?: marks?)?\]\s*$')
 TOTAL = re.compile(r'\[Total\s*:\s*(\d{1,2})\]')
 
@@ -56,6 +60,44 @@ def tag(kind, n, prefix):
         code = 'A' if n <= 6 else 'B' if n <= 9 else 'C'
         return [f'{prefix}_C1_{code}'], {'A': 'Section A: Play extract', 'B': 'Section B: Play extract', 'C': 'Section C: Devised piece'}[code]
     return ([f'{prefix}_P1_A'], 'Section A: Literary non-fiction') if n <= 5 else ([f'{prefix}_P1_B'], 'Section B: Composition')
+
+
+def drama_context(paper, question_number):
+    if question_number >= 10:
+        return {'shared_stem_html': (
+            '<p>Use a devised piece you developed and performed. Briefly give its title, '
+            'the stimulus you used and the part you played before answering. '
+            'Those details help the examiner and carry no marks.</p>'
+        )}
+    extract_index = 0 if question_number <= 6 else 1
+    play, page = DRAMA_EXTRACTS[paper['paper_id']][extract_index]
+    resource = next(r for r in paper['assessment_resources'] if r['kind'] == 'insert')
+    return {'official_resources': [{
+        **resource,
+        'url': f"{resource['url']}#page={page}",
+        'label': f'Extract {extract_index + 1}: {play} (official pre-release PDF)',
+    }]}
+
+
+def oxford_passage_regions(doc):
+    """The passage through line 68, without the four earlier questions."""
+    regions = []
+    for number in range(1, 5):
+        intro = next(i for i, row in enumerate(doc.rows)
+                     if re.fullmatch(rf'(?:Now read|Read) lines .+ and answer Question {number}\.', row['text']))
+        end = next(i for i in range(intro + 1, len(doc.rows))
+                   if doc.rows[i]['text'] == f'Question {number}')
+        regions.extend(doc.regions(intro + 1, end - 1))
+    return regions
+
+
+def oxford_question_5_context():
+    return {'shared_stem_html': (
+        '<p>Question 5 uses the whole passage. The passage starts below (lines 1 to 68) '
+        'and continues with the question (lines 69 to 94).</p>'
+        '<img data-math-image="assets/oxaqaenglang/OXAQA_9270_2021_NOVEMBER_1/'
+        'Passage_lines_1_68.webp" alt="The passage, lines 1 to 68" />'
+    )}
 
 
 def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
@@ -91,7 +133,7 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
     renderer, srender = SourceRenderer(qp), SourceRenderer(msp)
     root = ROOT / 'assets' / slug / pid
     rel = lambda p: p.relative_to(ROOT).as_posix()
-    records, prev_end = [], first - 1
+    records, rendered_paths, prev_end = [], [], first - 1
     for k, (n, si) in enumerate(starts):
         nxt = starts[k + 1][1] if k + 1 < len(starts) else len(doc.rows)
         rows = range(max(prev_end + 1, si if k else first), nxt)
@@ -115,6 +157,7 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
         regions = doc.regions(start, end, pad_bottom=4)
         image = root / f'Q{n:02}_U01.webp'
         renderer.render(regions, image)
+        rendered_paths.append(image)
         ms_start = mstarts.get(n)
         if ms_start is None:
             raise ValueError(f'{pid} Q{n}: no scheme rows')
@@ -124,25 +167,20 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
         scheme_regions = ms.regions(ms_start - 1 if ms_start and re.match(r'^Question\b', ms.rows[ms_start - 1]['text']) else ms_start, ms_end)
         scheme_image = root / f'Q{n:02}_U01_scheme.webp'
         srender.render(scheme_regions, scheme_image)
+        rendered_paths.append(scheme_image)
         points, section = tag(kind, n, prefix)
         text = doc.text(si, end)
         preview = re.sub(r'^\d+\s+', '', text)
         preview = re.sub(r'\.{4,}|\[\d+( marks)?\]|\[Total : \d+\]', ' ', preview)
         preview = re.sub(r'\s+', ' ', preview).strip()[:240]
         context = {}
-        if kind == 'drama' and n <= 9:
-            pre = paper.get('catalogue_note', '').replace('Pre-release material: ', '')
-            context['shared_stem_html'] = (f'<p>This question is on the pre-release play extract'
-                                           f'{" (Extract 1)" if n <= 6 else " (Extract 2)"}: '
-                                           f'<a href="{html.escape(pre)}" target="_blank" rel="noopener">open the pre-release material (PDF)</a>.</p>')
+        if kind == 'drama':
+            context = drama_context(paper, n)
         if kind == 'oaqa' and n == 5:
-            whole = doc.regions(first, starts[3][1] - 1)
-            cimg = root / 'Passage_lines_1_44.webp'
-            renderer.render(whole, cimg)
-            context['shared_stem_html'] = ('<p>Q5 uses the whole passage. Lines 45 to the end are printed with this question; '
-                                           f'the earlier lines are here:</p><img data-math-image="{rel(cimg)}" alt="The passage, lines 1 to 44" />')
-        if kind == 'oaqa' and n <= 4 and n >= 1:
-            pass
+            passage = root / 'Passage_lines_1_68.webp'
+            renderer.render(oxford_passage_regions(doc), passage)
+            rendered_paths.append(passage)
+            context = oxford_question_5_context()
         rec = {'question_id': f'{pid}_Q{n:02}_U01', 'parent_question_id': f'{pid}_Q{n:02}', 'source_type': 'real_past_paper',
                'is_sample': False, 'paper_id': pid, 'subject_id': sid, 'board': paper['board'], 'level': paper['level'],
                'subject': paper['subject'], 'tier': None, 'spec_code': paper['spec_code'], 'qualification_code': paper['spec_code'],
@@ -198,7 +236,7 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
     out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')
     # lossless catalogue of this paper's crops
     assets = {}
-    for p in sorted(root.glob('*.webp')):
+    for p in sorted(rendered_paths):
         data = p.read_bytes()
         assets[p.name] = {'sha256': hashlib.sha256(data).hexdigest(), 'base64': base64.b64encode(data).decode()}
     cat = ROOT / 'data' / f'{slug}-assets' / f'{pid}.json'
