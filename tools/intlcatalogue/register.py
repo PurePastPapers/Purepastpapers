@@ -134,11 +134,11 @@ def main():
                      'official_source_url': s['page']}
             if s['report'] and year:
                 paper['examiner_report_url'] = s['report']
+            if note:
+                paper['catalogue_note'] = note
             if s['spec_code'] == '0520' and key in FRENCH_LISTENING:
                 paper['assessment_resources'] = french_listening_resources(key)
                 paper['assessment_note'] = 'Open the question paper and play the official recording. Use the transcript after listening.'
-            if note:
-                paper['catalogue_note'] = note
             papers.append(paper)
         write(ROOT / 'data/papers' / f'{sid}.json', papers)
         write(ROOT / 'data/questions' / f'{sid}.json', [])

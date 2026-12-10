@@ -41,6 +41,16 @@ PAPERS = [
 ]
 
 
+def include_reading_tariffs(regions, tariffs, sizes):
+    """Keep part tariffs when they are printed on an answer line at a page break."""
+    for region in regions:
+        page = region['page']
+        height = sizes[page - 1][1]
+        bottom = max((row['bottom'] + 4 for row, _ in tariffs if row['page'] + 1 == page),
+                     default=0)
+        region['bbox'][3] = max(region['bbox'][3], round(min(bottom, height) / height, 6))
+
+
 def qstart(kind, text):
     """The question number a row starts, or None."""
     m = re.match(r'^0\s+([1-9])\s+\S', text) if kind == 'oaqa' else re.match(r'^([1-9]|1[0-9])\s+\S', text)
@@ -56,16 +66,6 @@ def tag(kind, n, prefix):
         code = 'A' if n <= 6 else 'B' if n <= 9 else 'C'
         return [f'{prefix}_C1_{code}'], {'A': 'Section A: Play extract', 'B': 'Section B: Play extract', 'C': 'Section C: Devised piece'}[code]
     return ([f'{prefix}_P1_A'], 'Section A: Literary non-fiction') if n <= 5 else ([f'{prefix}_P1_B'], 'Section B: Composition')
-
-
-def include_reading_tariffs(regions, tariffs, sizes):
-    """Keep part tariffs when they are printed on an answer line at a page break."""
-    for region in regions:
-        page = region['page']
-        height = sizes[page - 1][1]
-        bottom = max((row['bottom'] + 4 for row, _ in tariffs if row['page'] + 1 == page),
-                     default=0)
-        region['bbox'][3] = max(region['bbox'][3], round(min(bottom, height) / height, 6))
 
 
 def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
