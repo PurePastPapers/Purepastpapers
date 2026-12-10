@@ -40,8 +40,15 @@ def spec_tree(code):
         topics = [{'id': f'EDX_{code}_T{pid}', 'code': pid, 'title': t,
                    'points': [{'id': f'EDX_{code}_{pid}', 'code': pid, 'title': t}]} for pid, t, _ in rows]
         sections.append({'id': f'EDX_{code}_S{si}', 'code': str(si), 'title': title, 'topics': topics})
+    if spec.get('reviewed_topics'):
+        topics = [
+            {'id': f'EDX_{code}_B_T{number}', 'code': str(number), 'title': title,
+             'points': [{'id': f'EDX_{code}_B_{number}', 'code': str(number), 'title': title}]}
+            for number, title in enumerate(spec['reviewed_topics'], 1)
+        ]
+        sections.append({'id': f'EDX_{code}_B_S1', 'code': '', 'title': 'Biology B specification topics', 'topics': topics})
     return {'subject_id': spec['sid'], 'title': f"Pearson Edexcel A level {spec['subject']} ({code})",
-            'source_url': PEARSON + spec['page'] + '.html', 'sections': sections}
+            'source_url': spec.get('specification_pdf', PEARSON + spec['page'] + '.html'), 'sections': sections}
 
 
 def tag(code, comp, number, text, section):
@@ -157,7 +164,8 @@ def build_paper(code, rec, src, year_label):
             continue
         n = q['number']
         qid = f'{pid}_Q{n:02d}'
-        tags = tag(code, comp, n, q['text'], section)
+        topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(n)
+        tags = [f'EDX_{code}_B_{topic_review[0]}'] if topic_review else tag(code, comp, n, q['text'], section)
         rate = paper['duration_minutes'] / max(1, paper['total_marks'])
         unit = {
             'question_id': f'{qid}_U01', 'parent_question_id': qid, 'source_type': 'real_past_paper', 'is_sample': False,
@@ -181,6 +189,8 @@ def build_paper(code, rec, src, year_label):
         }
         if section in ('B', 'C') and code in ('9FR0', '9GN0') and comp == '02' or section in ('CRIM', 'CHILD', 'HEALTH'):
             groups.setdefault(section, []).append(unit['question_id'])
+        if topic_review:
+            unit['spec_tag_review'] = {'source_url': spec['specification_pdf'], 'references': list(topic_review[1])}
         hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
         if hold:
             page, reason = hold

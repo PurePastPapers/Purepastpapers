@@ -38,6 +38,22 @@ SPECS = {
     '9BI0': {
         'sid': 'EDX_ALEVEL_BIOA_9BI0', 'subject': 'Biology B', 'slug': 'edxalbioa', 'category': 'STEM', 'group': 'stem',
         'page': 'biology-b-2015',
+        'specification_pdf': 'https://qualifications.pearson.com/content/dam/pdf/A%20Level/biology-b/2015/specification-and-sample-assessment-materials/9781446930892-gce2015-a-biob-spec.pdf',
+        'reviewed_topics': (
+            'Biological Molecules',
+            'Cells, Viruses and Reproduction of Living Things',
+            'Classification and Biodiversity',
+            'Exchange and Transport',
+            'Energy for Biological Processes',
+            'Microbiology and Pathogens',
+            'Modern Genetics',
+            'Origins of Genetic Variation',
+            'Control Systems',
+            'Ecosystems',
+        ),
+        'question_topic_reviews': {
+            'EDX_9BI0_2023_JUNE_02': {1: (1, ('1.1', '1.3')), 2: (1, ('1.5',))},
+        },
         'notes': 'Biology B: Papers 1–3. Imported topic tags are awaiting specification review.',
         'topic_basis': 'keyword match against legacy imported topic groups awaiting Biology B specification review',
         'image_rights_holds': {'EDX_9BI0_2023_JUNE_02': {3: (9, 'Separate permission for the credited Science Photo Library micrograph is unconfirmed.'), 4: (12, 'Separate permission for the credited Science Photo Library photograph is unconfirmed.')}},
