@@ -1,0 +1,235 @@
+// The pupil's Classes tab. #/classes is a shelf of exercise books, one per class, drawn like the
+// teacher's shelf (terminal-book.js). Clicking a book opens #/classes/:classId: the class cover,
+// its homework, and the class settings a pupil has (Data Hub sharing, leave). Accounts outside the
+// partner school (and not administrators) also get "Help us get in touch with your school".
+import * as api from '../../data/api.js';
+import { html, setHtml, on } from '../../core/dom.js';
+import { pageHead, confirmDialog, toast } from '../ui.js';
+import { getSubject } from '../../data/content-repository.js';
+import { patternMark } from '../patterns.js';
+import { teacherCanSee } from './join-class.js?v=join-1';
+import { coverStyle, subjectLine, specLine } from './terminal-book.js';
+import { PARTNER_SCHOOLS } from './teacher-apply.js';
+import { getClient } from '../../data/adapters/supabase-adapter.js';
+
+const PERSONALISED = ['topic', 'mistakes'];
+const KIND = { paper: 'Past paper', test: 'Test', questions: 'Question set', topic: 'Personalised', mistakes: 'Personalised' };
+const classHref = id => '#/classes/' + encodeURIComponent(id);
+const hwHref = row => `#/homework/${PERSONALISED.includes(row.kind) ? 'personalised/' : ''}${encodeURIComponent(row.homework_id)}`;
+const dayLabel = d => new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const nameOf = t => typeof t === 'string' ? t : t?.display_name || '';
+const teacherLine = c => {
+  const names = (c.teachers || []).map(nameOf).filter(Boolean);
+  if (!names.length) return c.teacher_name || '';
+  return names.length > 2 ? names.join(', ') : names.join(' and ');
+};
+const listOf = value => Array.isArray(value) ? value : [];
+
+// ── The shelf ──────────────────────────────────────────────────────────────
+
+function book(c, subject, homework, tilt) {
+  const todo = homework.filter(h => !h.submitted_at);
+  const late = todo.filter(h => Date.parse(h.due_at) < Date.now()).length;
+  return html`<a class="tb-book tilt-${tilt}" href="${classHref(c.id)}" style="${coverStyle(c)}">
+    ${subject ? patternMark(subject) : ''}
+    <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span>${subject ? html`<span class="tb-label__line">${specLine(subject)}</span>` : ''}${teacherLine(c) ? html`<span class="tb-label__with">${teacherLine(c)}</span>` : ''}</span>
+    <span class="tb-book__foot"><span>${todo.length ? `${todo.length} to do` : 'All done'}</span>${late ? html`<span class="tb-flag tb-flag--late">${late} overdue</span>` : ''}</span>
+  </a>`;
+}
+
+function joinForm(first) {
+  return html`<form class="cls-join__form" data-action="join-code">
+    <label class="field"><span class="field__label">Class code</span>
+      <input class="input input--code" name="code" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" required /></label>
+    <div><button class="btn ${first ? 'btn--primary' : ''}">Find my class</button></div>
+  </form>`;
+}
+
+function shelf(perClass) {
+  if (!perClass.length) {
+    return html`<section class="card ruled cls-join cls-join--first"><i class="tape tape--c" aria-hidden="true"></i>
+      <h2 class="card__title">You’re not in a class yet</h2>
+      <p class="small muted">Ask your teacher for the class code or link. Before you join, you’ll see the class and exactly what your teacher can see.</p>
+      ${joinForm(true)}</section>`;
+  }
+  return html`<p class="hand tb-hand">pick up an exercise book</p>
+    <div class="tb-shelf">
+      ${perClass.map(({ c, subject, homework }, i) => book(c, subject, homework, [1, 3, 2, 4][i % 4]))}
+      <button type="button" class="tb-book tb-book--new" data-join-open aria-expanded="false" aria-controls="cls-join">
+        <span class="tb-plus" aria-hidden="true">+</span><b>Join a class</b><span class="small">type your teacher’s code</span></button>
+    </div>
+    <section class="card ruled cls-join" id="cls-join" hidden><h2 class="card__title">Join a class</h2>${joinForm(false)}</section>`;
+}
+
+// ── "Help us get in touch with your school" ─────────────────────────────────
+
+async function showSchoolCard() {
+  const email = String(api.currentUser()?.email || '').toLowerCase();
+  if (PARTNER_SCHOOLS.some(s => email.endsWith('@' + s.domain))) return false;
+  return !(await Promise.resolve(api.isSiteOwner?.() ?? false).catch(() => false));
+}
+
+function schoolCard() {
+  return html`<section class="card ruled site-feedback cls-school" data-school-contact>
+    <i class="tape tape--c" aria-hidden="true"></i>
+    <h2 class="site-feedback__title">Help us get in touch with your school</h2>
+    <p class="site-feedback__text">Want your teachers to set homework here? Tell us your school and we’ll get in touch with them. Your name is never shared with the school.</p>
+    <form class="site-feedback__form" novalidate>
+      <div class="site-feedback__who">
+        <label class="field"><span class="field__label">School</span>
+          <input class="input" type="text" name="school" maxlength="120" autocomplete="organization" required placeholder="e.g. Riverside Academy" /></label>
+        <label class="field"><span class="field__label">Town <span class="muted">(optional)</span></span>
+          <input class="input" type="text" name="town" maxlength="80" placeholder="e.g. Reading" /></label>
+      </div>
+      <label class="field"><span class="field__label">A teacher we could contact <span class="muted">(optional)</span></span>
+        <input class="input" type="text" name="teacher" maxlength="160" placeholder="e.g. Ms Green, Head of Psychology" /></label>
+      <div class="site-feedback__actions">
+        <button type="submit" class="btn btn--primary">Send</button>
+        <p class="site-feedback__status small" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+  </section>`;
+}
+
+function wireSchoolCard(root) {
+  return on(root, 'submit', '[data-school-contact] form', async (event, form) => {
+    event.preventDefault();
+    const status = form.querySelector('[data-status]');
+    const button = form.querySelector('button[type="submit"]');
+    const say = (text, type = '') => { status.textContent = text; status.className = `site-feedback__status small ${type ? `is-${type}` : ''}`; };
+    const school = form.school.value.trim();
+    if (school.length < 3) { form.school.focus(); return say('Type your school’s name first.', 'error'); }
+    if (button.disabled) return;
+    button.disabled = true;
+    say('Sending…');
+    try {
+      const user = api.currentUser();
+      const town = form.town.value.trim(), teacher = form.teacher.value.trim();
+      const client = await getClient();
+      // Stored with the site feedback (page "school-contact"), so the existing email alerts pick it up.
+      const { error } = await client.rpc('submit_site_feedback', {
+        p_kind: 'other',
+        p_message: `Please get in touch with my school: ${school}${town ? ` (${town})` : ''}.${teacher ? ` Teacher to contact: ${teacher}.` : ''}`,
+        p_email: user?.email || '',
+        p_page: 'school-contact',
+        p_name: user?.display_name || '',
+        p_school: school,
+      });
+      if (error) throw error;
+      form.reset();
+      say('Thanks, we’ll get in touch with your school.', 'success');
+    } catch (error) {
+      console.warn('School contact failed', error);
+      say('That didn’t go through. Check your connection and try again.', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+// ── One class: the open book ────────────────────────────────────────────────
+
+function hwRow(row) {
+  const done = Boolean(row.submitted_at), overdue = !done && Date.parse(row.due_at) < Date.now();
+  const late = done && Date.parse(row.submitted_at) > Date.parse(row.due_at);
+  return html`<a class="tb-hw" href="${hwHref(row)}"><span class="tb-due">${dayLabel(done ? row.submitted_at : row.due_at)}</span>
+    <span class="tb-grow"><b>${row.title}</b><span class="small muted">${KIND[row.kind] || 'Homework'}${done ? (late ? ' · handed in late' : ' · handed in') : ''}</span></span>
+    ${overdue ? html`<span class="tb-flag tb-flag--late">Overdue</span>` : ''}
+    <span class="btn btn--sm ${done ? '' : 'btn--primary'}">${done ? 'See answers' : row.started_at ? 'Carry on' : 'Start'}</span></a>`;
+}
+
+function openBook(c, subject, homework) {
+  const todo = homework.filter(h => !h.submitted_at).sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+  const done = homework.filter(h => h.submitted_at).sort((a, b) => Date.parse(b.submitted_at) - Date.parse(a.submitted_at));
+  const many = (c.teachers || []).length > 1;
+  return html`<header class="tb-head" style="${coverStyle(c)}">
+      <div class="tb-cover">${subject ? patternMark(subject) : ''}
+        <div class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subject ? `${subjectLine(subject)} · ${specLine(subject)}` : 'No subject yet'}</span>
+          ${teacherLine(c) ? html`<span class="tb-label__with">${many ? 'Teachers' : 'Teacher'}: ${teacherLine(c)}</span>` : ''}</div></div></header>
+    <div class="tb-spread">
+      <section class="tb-page ruled" aria-labelledby="cls-hw">
+        <h2 class="card__title" id="cls-hw">Homework</h2>
+        <h3 class="tb-h">To do</h3>
+        ${todo.length ? todo.map(hwRow) : html`<p class="muted">Nothing to do. Well done.</p>`}
+        ${done.length ? html`<h3 class="tb-h">Handed in</h3>${done.slice(0, 5).map(hwRow)}
+          ${done.length > 5 ? html`<p class="small"><a href="#/homework">See all ${done.length} handed in</a></p>` : ''}` : ''}
+      </section>
+      <section class="tb-page tb-page--r" aria-labelledby="cls-you">
+        <h2 class="card__title" id="cls-you">You and your ${many ? 'teachers' : 'teacher'}</h2>
+        <label class="join-share">
+          <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
+          <span><b>Share my ${subject?.subject || ''} Data Hub with my ${many ? 'teachers' : 'teacher'}</b><span class="small muted">You can turn this off at any time.</span></span>
+        </label>
+        <h3 class="tb-h">What your ${many ? 'teachers' : 'teacher'} can see</h3>
+        ${teacherCanSee({ subject, sharing: c.sharing, compact: true })}
+        <div class="cls-leave"><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>
+      </section>
+    </div>`;
+}
+
+// ── Mount ───────────────────────────────────────────────────────────────────
+
+export async function mount(element, context) {
+  const { classId } = context.params;
+  context.setTitle('Classes');
+  const teacherInfo = typeof api.classTeachers === 'function' ? api.classTeachers().then(rows => new Map(listOf(rows).map(r => [r.class_id, r])), () => new Map()) : Promise.resolve(new Map());
+  const [classes, info, school] = await Promise.all([api.myClasses().then(listOf), teacherInfo, classId ? false : showSchoolCard()]);
+  for (const c of classes) Object.assign(c, info.get(c.id) || {});
+  const homework = classes.length ? listOf(await api.studentListHomework().catch(() => [])) : [];
+  const perClass = await Promise.all(classes.map(async c => ({ c, subject: c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null, homework: homework.filter(h => h.class_id === c.id) })));
+
+  let body;
+  if (classId) {
+    const entry = perClass.find(p => p.c.id === classId);
+    if (!entry) {
+      setHtml(element, html`<div class="tb">${pageHead({ title: 'Class not found', crumbs: [{ label: 'Classes', href: '#/classes' }, { label: 'Not found' }] })}
+        <p>You’re not in this class. You may have left it, or your teacher removed you.</p><p><a class="btn" href="#/classes">Back to Classes</a></p></div>`);
+      return;
+    }
+    context.setTitle(entry.c.name);
+    body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/classes">Classes</a><span aria-hidden="true">/</span><span>${entry.c.name}</span></nav>
+      <h1 class="sr-only" tabindex="-1">${entry.c.name}</h1><p role="alert" data-error></p>${openBook(entry.c, entry.subject, entry.homework)}`;
+  } else {
+    body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>${shelf(perClass)}${school ? schoolCard() : ''}`;
+  }
+  setHtml(element, html`<div class="tb ${classId ? 'tb--class' : 'tb--home'} cls-page">${body}</div>`);
+
+  const errorBox = element.querySelector('[data-error]');
+  const fail = error => { if (errorBox) errorBox.textContent = error?.message || 'Please try again.'; };
+  wireSchoolCard(element);
+  element.addEventListener('submit', event => {
+    const form = event.target;
+    if (form.dataset.action !== 'join-code') return;
+    event.preventDefault();
+    // The join page shows the class and what the teacher can see before joining.
+    context.navigate(`/join/${encodeURIComponent(String(new FormData(form).get('code') || '').trim().toUpperCase())}`);
+  });
+  element.addEventListener('change', event => {
+    const el = event.target;
+    if (!el.dataset.sharing) return;
+    const enabled = el.checked;
+    el.disabled = true;
+    api.setClassSharing(el.dataset.sharing, enabled)
+      .then(() => {
+        toast(enabled ? 'Sharing on' : 'Sharing off');
+        element.querySelector('[data-see-shared]')?.classList.toggle('is-on', enabled);
+        const state = element.querySelector('[data-see-state]');
+        if (state) state.textContent = enabled ? 'Sharing on' : 'Sharing off';
+      })
+      .catch(error => { el.checked = !enabled; fail(error); })
+      .finally(() => { el.disabled = false; });
+  });
+  element.addEventListener('click', event => {
+    const el = event.target.closest('button');
+    if (!el) return;
+    if (el.hasAttribute('data-join-open')) {
+      const form = element.querySelector('#cls-join');
+      form.hidden = !form.hidden;
+      el.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.querySelector('input')?.focus();
+    }
+    if (el.dataset.leave) confirmDialog({ title: 'Leave this class?', confirmLabel: 'Leave class',
+      message: 'Your teacher stops seeing your homework and anything you shared. You can join again with the class code.' })
+      .then(ok => ok && api.leaveClass(el.dataset.leave).then(() => context.navigate('/classes'), fail));
+  });
+}

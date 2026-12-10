@@ -3,7 +3,6 @@ import * as api from '../../data/api.js';
 import { html, setHtml } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast } from '../ui.js';
 import { icon } from '../icons.js';
-import { scStyle } from '../subject-colours.js';
 import { getSubject, getSubjects } from '../../data/content-repository.js';
 import { teacherCanSee } from './join-class.js?v=join-1';
 import { classHomework, classSubject, initMarkbook, openBook, shelf } from './terminal-book.js';
@@ -178,54 +177,16 @@ function archivedClasses(classes) {
       <button type="button" class="btn btn--sm" data-restore="${c.id}">Restore</button></li>`)}</ul></details>`;
 }
 
-// The pupil's Classes tab (#/classes): each class with its homework to do, sharing and leaving,
-// then a code box to join another class. Pupils in no class see only the code box.
-const hwHref = row => `#/homework/${row.kind === 'topic' || row.kind === 'mistakes' ? 'personalised/' : ''}${encodeURIComponent(row.homework_id)}`;
-
-function joinBox(first) {
-  return html`<form class="card cls-join ${first ? 'cls-join--first' : ''}" data-action="join-code">
-    <h2 class="cls-join__title">${first ? 'You’re not in a class yet' : 'Join another class'}</h2>
-    <p class="small muted">${first ? 'Ask your teacher for the class code or link. Before you join, you’ll see the class and exactly what your teacher can see.' : 'Type the code your teacher gave you.'}</p>
-    <label class="field"><span class="field__label">Class code</span>
-      <input class="input input--code" name="code" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" required /></label>
-    <div><button class="btn ${first ? 'btn--primary' : ''}">Find my class</button></div>
-  </form>`;
-}
-
-function classHomeworkList(rows, dueText) {
-  const todo = rows.filter(row => !row.submitted_at);
-  const done = rows.length - todo.length;
-  const shown = todo.slice(0, 3);
-  return html`<div class="cls-hw">
-    <h3 class="cls-hw__title">Homework <span class="tag ${todo.length ? 'cls-hw__count' : ''}">${todo.length ? `${todo.length} to do` : 'All done'}</span></h3>
-    ${shown.length ? html`<ul class="cls-hw__list">${shown.map(row => {
-      const overdue = Date.parse(row.due_at) < Date.now();
-      return html`<li><a href="${hwHref(row)}">${row.title}</a><span class="small ${overdue ? 'cls-hw__late' : 'muted'}">${overdue ? 'Was due' : 'Due'} ${dueText(row.due_at).replace(/^(Today|Tomorrow|Yesterday)/, w => w.toLowerCase())}</span></li>`;
-    })}</ul>` : html`<p class="small muted">${done ? 'Nothing to do. Well done.' : 'No homework yet. When your teacher sets some, it appears here.'}</p>`}
-    ${todo.length > shown.length || done ? html`<a class="small cls-hw__all" href="#/homework">${todo.length > shown.length ? `See all ${todo.length} to do` : `See ${done} handed in`}</a>` : ''}
-  </div>`;
-}
-
-function pupilClasses(classes, subjects, homework, dueText) {
-  if (!classes.length) return html`<div class="cls-grid cls-grid--empty">${joinBox(true)}</div>`;
-  return html`<div class="cls-grid">
-    ${classes.map(c => {
-      const subject = subjects.get(c.id);
-      const teachers = c.teachers?.length ? `${c.teachers.length > 1 ? 'Teachers' : 'Teacher'}: ${c.teachers.join(c.teachers.length > 2 ? ', ' : ' and ')}` : c.teacher_name || '';
-      return html`<article class="card cls-card" style="${subject ? scStyle(subject) : ''}">
-        <div class="cls-card__head"><h2 class="cls-card__name">${c.name}</h2>
-          <p class="small muted">${[subject?.subject, teachers].filter(Boolean).join(' · ')}</p></div>
-        ${classHomeworkList(homework.filter(row => row.class_id === c.id), dueText)}
-        <label class="join-share">
-          <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
-          <span><b>Share my ${subject?.subject || ''} Data Hub with my ${c.teachers?.length > 1 ? 'teachers' : 'teacher'}</b><span class="small muted">You can turn this off at any time.</span></span>
-        </label>
-        <details class="join-details"><summary>What your teacher can see</summary>${teacherCanSee({ subject, sharing: c.sharing, compact: true })}</details>
-        <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>
-      </article>`;
-    })}
-    ${joinBox(false)}
-  </div>`;
+function pupilClasses(classes, subjects) {
+  return html`<div class="stack">
+    ${classes.map(c => card(c.name, html`<p class="small muted">${c.teachers?.length ? `${c.teachers.length > 1 ? 'Teachers' : 'Teacher'}: ${c.teachers.join(c.teachers.length > 2 ? ', ' : ' and ')} · ` : c.teacher_name ? `${c.teacher_name} · ` : ''}${subjects.get(c.id)?.subject || ''}</p>
+      <label class="join-share">
+        <span class="switch"><input type="checkbox" role="switch" data-sharing="${c.id}" ${c.sharing ? 'checked' : ''} /><span aria-hidden="true"></span></span>
+        <span><b>Share my ${subjects.get(c.id)?.subject || ''} Data Hub with my ${c.teachers?.length > 1 ? 'teachers' : 'teacher'}</b><span class="small muted">You can turn this off at any time.</span></span>
+      </label>
+      <details class="join-details"><summary>What your teacher can see</summary>${teacherCanSee({ subject: subjects.get(c.id), sharing: c.sharing, compact: true })}</details>
+      <div><button type="button" class="btn btn--sm btn--ghost" data-leave="${c.id}">Leave class</button></div>`))}
+    <div class="row"><a class="btn" href="#/homework">My homework</a><a class="btn" href="#/join">Join a class</a></div></div>`;
 }
 
 export async function mount(element, context) {
@@ -241,14 +202,13 @@ export async function mount(element, context) {
   // The teacher's own subjects go first in the subject picker. None if the functions are not deployed.
   const mine = pupil || typeof api.teacherMySubjects !== 'function' ? Promise.resolve([]) : api.teacherMySubjects().then(r => r?.subjects || [], () => []);
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
-  const title = settings ? 'Classroom settings' : detail?.name || (pupil ? 'Classes' : 'Teacher terminal');
+  const title = settings ? 'Classroom settings' : detail?.name || (pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
   let content;
   if (pupil) {
     const classes = await Promise.all((await api.myClasses()).map(withTeachers));
     const subjectsById = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
-    const [homework, { dueText }] = await Promise.all([classes.length ? api.studentListHomework().catch(() => []) : [], import('./homework.js')]);
-    content = pupilClasses(classes, subjectsById, Array.isArray(homework) ? homework : [], dueText);
+    content = pupilClasses(classes, subjectsById);
   }
   else if (settings) content = classSettings(detail, subject, subjects, (await api.teacherClassOverview(classId)).homework.length, await mine);
   else if (detail) {
@@ -297,10 +257,7 @@ export async function mount(element, context) {
     event.preventDefault();
     const values = new FormData(form);
     const submit = event.submitter || form.querySelector('button');
-    if (form.dataset.action === 'join-code') {
-      // The join page shows the class and what the teacher can see before joining.
-      context.navigate(`/join/${encodeURIComponent(String(values.get('code') || '').trim().toUpperCase())}`);
-    } else if (form.dataset.action === 'create-class') {
+    if (form.dataset.action === 'create-class') {
       act(submit, async () => {
         const c = await api.teacherCreateClass(values.get('name'), values.get('subject'));
         if (element.isConnected) context.navigate(classUrl(c.id).slice(1));
@@ -358,7 +315,7 @@ export async function mount(element, context) {
     if (remove && confirm('Remove this student from the class?')) act(el, () => api.removeClassMember(classId, remove));
     if (leave && confirm('Leave this class and revoke access to shared activity?')) act(el, async () => {
       await api.leaveClass(leave);
-      if (element.isConnected) context.navigate('/classes');
+      if (element.isConnected) context.navigate('/join');
     }, { refresh:false });
     const name = el.dataset.name;
     if (el.dataset.acceptInvite) act(el, async () => { await api.teacherAnswerInvite(el.dataset.acceptInvite, true); context.navigate(classUrl(el.dataset.acceptInvite).slice(1)); }, { refresh:false });

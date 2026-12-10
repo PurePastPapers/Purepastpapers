@@ -16,15 +16,15 @@ export const pupilUrl = (classId, studentId) => classUrl(classId) + '/pupil/' + 
 const homeworkHref = h => '#/teacher/' + (PERSONALISED.includes(h.kind) ? 'personalised' : 'results') + '/' + encodeURIComponent(h.homework_id);
 const kindLabel = kind => ({ paper: 'Past paper', test: 'Test', questions: 'Questions', topic: 'Personalised: new topic', mistakes: 'Personalised: mistakes' })[kind] || 'Homework';
 const dayLabel = d => new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-const subjectLine = s => s ? `${s.level} ${s.subject}` : 'No subject yet';
-const specLine = s => s ? `${s.board} ${s.spec_code}` : 'Choose one in Settings';
+export const subjectLine = s => s ? `${s.level} ${s.subject}` : 'No subject yet';
+export const specLine = s => s ? `${s.board} ${s.spec_code}` : 'Choose one in Settings';
 // Each class book keeps one colour, picked from its id, so two classes in one subject still look different.
 const classColour = c => {
   let h = 0;
   for (const ch of String(c?.id ?? '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return SUBJECT_SWATCHES[h % SUBJECT_SWATCHES.length].hex;
 };
-const coverStyle = c => `--sc:${classColour(c)}`;
+export const coverStyle = c => `--sc:${classColour(c)}`;
 const ragOf = pct => pct == null ? 'none' : pct >= 70 ? 'green' : pct >= 50 ? 'amber' : 'red';
 const partsOf = snapshot => (snapshot?.groups || []).flatMap(g => g.parts || []);
 // Shared classes: "you and Ms Hart".
