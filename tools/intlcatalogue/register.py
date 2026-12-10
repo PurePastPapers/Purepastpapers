@@ -121,7 +121,13 @@ def main():
                      'official_source_url': s['page']}
             if s['report'] and year:
                 paper['examiner_report_url'] = s['report']
-            if note:
+            if s['spec_code'] == '0411':
+                paper['assessment_resources'] = [{
+                    'kind': 'insert',
+                    'label': 'Official pre-release material (PDF)',
+                    'url': note.removeprefix('Pre-release material: '),
+                }]
+            elif note:
                 paper['catalogue_note'] = note
             papers.append(paper)
         write(ROOT / 'data/papers' / f'{sid}.json', papers)
