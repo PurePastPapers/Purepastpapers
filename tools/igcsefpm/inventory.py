@@ -2,7 +2,7 @@
 """Turn the Pearson listing (data/imports/edxigfpm/inventory.json) into the 4PM1 paper inventory.
 
 Each public booklet gets a stable paper id EDX_4PM1_<year>_<SERIES>_<component>, paper number, official marks (100) and duration (2 hours; both papers allow a calculator).
-Variant "R" papers (1FR, 1HR, 2FR, 2HR) are separate sittings with their own scheme and keep
+Variant "R" papers (01R and 02R) are separate sittings with their own scheme and keep
 their own component code. With --cache the question paper and mark scheme are downloaded into
 DIR as <paper_id>__question_paper.pdf / __mark_scheme.pdf and their SHA-256 recorded.
 
@@ -53,7 +53,7 @@ def main():
                        'component_title': f"Paper {int(comp[:2])}" + (' · variant R' if variant != 'standard' else ''),
                        'calculator': True, 'variant': variant, 'max_marks': 100, 'duration_minutes': 120,
                        'documents': docs})
-    OUT.write_text(json.dumps({'qualification': 'Pearson Edexcel International GCSE Mathematics A (4PM1)',
+    OUT.write_text(json.dumps({'qualification': 'Pearson Edexcel International GCSE Further Pure Mathematics (4PM1)',
                                'papers': papers}, indent=1) + '\n')
     print(len(papers), 'papers;', sum(bool(p['documents']) for p in papers), 'with verified sources')
 
