@@ -3,20 +3,21 @@ import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { startTestServer } from './helpers/server.mjs';
 
-let chromium;
-try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {}
+let browserType;
+const engine = process.env.PPP_INK_BROWSER || 'chromium';
+try { browserType = createRequire(import.meta.url)('playwright')[engine]; } catch {}
 
 async function withInkBrowser(run, contextOptions = {}) {
   const { server, base } = await startTestServer();
   let browser;
   try {
-    browser = await chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? {
+    browser = await browserType.launch(engine === 'chromium' && process.env.PPP_CHROMIUM_EXECUTABLE ? {
       executablePath: process.env.PPP_CHROMIUM_EXECUTABLE,
       args: ['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage'],
     } : {});
     const context = await browser.newContext(contextOptions);
     await context.route(`${base}/fixture`, route => route.fulfill({
-      contentType: 'text/html', body: '<title>Handwriting fixture</title><link rel="stylesheet" href="/css/ink-editor.css">',
+      contentType: 'text/html', body: '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Handwriting fixture</title><link rel="stylesheet" href="/css/ink-editor.css">',
     }));
     const first = await context.newPage();
     const second = await context.newPage();
@@ -28,7 +29,7 @@ async function withInkBrowser(run, contextOptions = {}) {
   }
 }
 
-const browserOptions = { skip: !chromium && 'Playwright is not installed' };
+const browserOptions = { skip: !browserType && 'Playwright is not installed' };
 
 test('resuming current handwriting updates it and a stale tab keeps a separate version', browserOptions, async () => {
   await withInkBrowser(async (first, second) => {
@@ -431,5 +432,115 @@ test("a stylus's eraser end rubs out while the pen tool is picked, then the tip 
     assert.equal(result.menuBlocked, true);
     assert.equal(result.cursor, 'eraser');
     assert.equal(result.mode, 'pen');
+  });
+});
+
+
+const ipadProfiles = [
+  ['Chrome', 'CriOS/133.0.6943.33'],
+  ['Safari', 'Version/18.3'],
+];
+for (const [name, browser] of ipadProfiles) {
+  test(`an active Pencil stroke follows the writing surface through layout changes (iPad ${name} profile)`, browserOptions, async () => {
+    await withInkBrowser(async (page) => {
+      const result = await page.evaluate(async () => {
+        const { createInkEditor } = await import('/js/ui/ink-editor.js');
+        const host = document.body.appendChild(document.createElement('div'));
+        host.style.width = '600px';
+        const changes = [];
+        const editor = createInkEditor(host, { controlsBelow: true, onChange: ink => changes.push(ink) });
+        const surface = host.querySelector('.ink-editor__canvas');
+        const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const send = (type, x, y) => {
+          const rect = surface.getBoundingClientRect();
+          surface.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, cancelable: true, pointerId: 7, pointerType: 'pen',
+            button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1,
+            clientX: rect.left + x * rect.width / 1000,
+            clientY: rect.top + y * rect.height / 900,
+            pressure: 0.6,
+          }));
+        };
+        await frame();
+        send('pointerdown', 60, 100);
+        send('pointermove', 120, 200);
+        const tile = surface.querySelector('canvas');
+        const context = tile.getContext('2d');
+        const clearRect = context.clearRect.bind(context);
+        let clears = 0;
+        context.clearRect = (...args) => { clears += 1; clearRect(...args); };
+        editor.setSaveState('Another version was saved on a different device. Your writing here is kept.');
+        window.dispatchEvent(new Event('resize')); // a viewport resize with the same writing surface dimensions
+        await frame();
+        const unchangedLayoutClears = clears;
+        const liveTail = surface.querySelector('.ink-editor__live');
+        const tailPosition = () => {
+          const bounds = surface.getBoundingClientRect();
+          return (liveTail.getBoundingClientRect().top - bounds.top) / bounds.height;
+        };
+        const tailBefore = tailPosition();
+        host.style.width = '500px';
+        host.style.marginTop = '72px';
+        await frame();
+        const tailAfter = tailPosition();
+        send('pointermove', 180, 300);
+        const active = editor.getValue().sections[0].strokes[0].points.at(-1);
+        const savesBeforePenUp = changes.length;
+        send('pointerup', 220, 400);
+        return {
+          unchangedLayoutClears, tailBefore, tailAfter, active, savesBeforePenUp,
+          saved: changes[0].sections[0].strokes[0].points.at(-1),
+        };
+      });
+      assert.deepEqual(result.active, { x: 180, y: 300, pressure: 0.6 });
+      assert.deepEqual(result.saved, { x: 220, y: 400, pressure: 0.6 });
+      assert.equal(result.savesBeforePenUp, 0);
+      assert.equal(result.unchangedLayoutClears, 0);
+      assert.ok(Math.abs(result.tailAfter - result.tailBefore) < 0.001);
+    }, {
+      viewport: { width: 834, height: 1194 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+      userAgent: `Mozilla/5.0 (iPad; CPU OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${browser} Mobile/15E148 Safari/604.1`,
+    });
+  });
+}
+
+test('a long coalesced Pencil gesture still records its final movement', browserOptions, async () => {
+  await withInkBrowser(async (page) => {
+    const result = await page.evaluate(async () => {
+      const { createInkEditor } = await import('/js/ui/ink-editor.js');
+      const host = document.body.appendChild(document.createElement('div'));
+      host.style.width = '600px';
+      const changes = [];
+      const editor = createInkEditor(host, { onChange: ink => changes.push(ink) });
+      const surface = host.querySelector('.ink-editor__canvas');
+      const rect = surface.getBoundingClientRect();
+      const send = (type, index, count = 0) => {
+        const point = (sample) => ({
+          clientX: rect.left + 20 + sample * 0.08,
+          clientY: rect.top + 80 + 12 * Math.sin(sample / 80),
+          pointerType: 'pen', pointerId: 1, pressure: 0.6,
+        });
+        const event = new PointerEvent(type, { ...point(index), button: type === 'pointermove' ? -1 : 0 });
+        if (count) Object.defineProperty(event, 'getCoalescedEvents', {
+          value: () => Array.from({ length: count }, (_, offset) => point(index - count + 1 + offset)),
+        });
+        surface.dispatchEvent(event);
+      };
+      send('pointerdown', 0);
+      for (let index = 100; index <= 6200; index += 100) send('pointermove', index, 100);
+      const active = editor.getValue().sections[0].strokes.at(-1).points.at(-1);
+      const savesBeforePenUp = changes.length;
+      send('pointerup', 6300);
+      const saved = changes[0].sections[0].strokes.at(-1).points.at(-1);
+      [...host.querySelectorAll('button')].find(button => button.textContent === 'Undo').click();
+      return {
+        active, saved, savesBeforePenUp, cssWidth: rect.width,
+        afterUndo: editor.getValue().sections[0].strokes.length,
+      };
+    });
+    assert.ok(Math.abs(result.active.x - 516 / result.cssWidth * 1000) < 0.1);
+    assert.ok(Math.abs(result.saved.x - 524 / result.cssWidth * 1000) < 0.1);
+    assert.equal(result.savesBeforePenUp, 0);
+    assert.equal(result.afterUndo, 0);
   });
 });
