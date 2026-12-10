@@ -25,7 +25,7 @@ import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
 import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
-import { createSessionInk } from '../session-ink.js?v=marking-ink-2';
+import { createSessionInk } from '../session-ink.js?v=ipad-panel-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
@@ -783,7 +783,7 @@ export async function mount(element, context) {
     </section>`;
   };
 
-  function drawRun() {
+  function drawRun(target = element) {
     if (wholePaper) return drawWholePaper();
     if (scrollMode) return drawScroll();
     const index = clamp(session.current_index, 0, questions.length - 1);
@@ -797,7 +797,7 @@ export async function mount(element, context) {
     const compare = each && revealed; // question and mark scheme side by side
 
     setHtml(
-      element,
+      target,
       html`<div class="runner ${exam ? 'runner--exam' : 'runner--practice'}">
         ${bar({ stage: 'run', question, position })}
         ${eachPalette(position)}
@@ -829,16 +829,16 @@ export async function mount(element, context) {
               <div data-zoom-body>${markSchemeBody(question)}</div>
               ${reportFold({ key: question.question_id, units: [question], paper: bundle.papersById.get(question.paper_id) })}
             </article>
-            <section class="card stack">${marksInput(question)} ${session.timer.mode !== 'off' ? '' : aiControls(question)} ${aiMarkingNote()}</section>`
+            <section class="card stack" data-run-scheme-marks>${marksInput(question)} ${session.timer.mode !== 'off' ? '' : aiControls(question)} ${aiMarkingNote()}</section>`
           : ''}
         <section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
+          ${ink.controls(id)}
           <label class="field">
             <span class="card__title row row--between">Your answer <span class="muted">(optional)</span> ${zoomButton('answer box')}</span>
             ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
             <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${numberOf(question)}" placeholder="Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
           </label>
-          ${ink.controls(id)}
         </section>
         </div>
         </div>
@@ -874,7 +874,7 @@ export async function mount(element, context) {
         </footer>`}`}
       </div>`,
     );
-    if (!compare && !paused()) fitQuestions();
+    if (target === element && !compare && !paused()) fitQuestions();
     return undefined;
   }
 
@@ -913,9 +913,9 @@ export async function mount(element, context) {
             ${scheme ? answerBlock(part) : ''}
             ${scheme
               ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
-              : html`<label class="field"><span class="field__label">Your answer to ${label}</span>
-                  <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>
-                  ${ink.controls(part.question_id)}`}
+              : html`${ink.controls(part.question_id)}
+                <label class="field"><span class="field__label">Your answer to ${label}</span>
+                  <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
           </section>`;
         })}
       </div>`;
@@ -1064,12 +1064,12 @@ export async function mount(element, context) {
                     <div class="stack runner__side">
                       <section class="card ruled answer-card" data-zoom-src="Your answer · ${label.toLowerCase()}">
                         <i class="tape tape--c" aria-hidden="true"></i>
+                        ${ink.controls(id)}
                         <label class="field">
                           <span class="card__title row row--between">Your answer ${zoomButton('answer box')}</span>
                           ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
                           <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${label}" placeholder="Optional. Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
                         </label>
-                        ${ink.controls(id)}
                       </section>
                       ${flagButton(id)}
                     </div>
@@ -1104,6 +1104,9 @@ export async function mount(element, context) {
   let layoutObserver;
   function fitQuestions() {
     layoutObserver?.disconnect();
+    // Tablet browser chrome and the on-screen keyboard change the viewport height
+    // during an answer. Use the responsive CSS layout so they cannot rearrange the editor.
+    if (window.matchMedia('(any-pointer: coarse)').matches) return;
     if (scrollMode) {
       layoutObserver = observeQuestionLayouts($$('.runner__grid', element), grid => placeQuestion(grid, {
         body: $('[data-fit]', grid),
@@ -1121,6 +1124,7 @@ export async function mount(element, context) {
       card: $('.qview', grid),
       available: () => window.innerHeight - (grid.getBoundingClientRect().top + window.scrollY) - (footer ? footer.offsetHeight + 28 : 24),
       answer: ANSWER_MIN + 28,
+      isCurrent: () => grid.hasAttribute('data-qfit'),
     });
   }
 
@@ -1679,15 +1683,37 @@ export async function mount(element, context) {
     persist();
     draw({ focus: false });
   });
-  on(element, 'click', '[data-unreveal]', (event, button) => {
-    session.revealed[button.dataset.unreveal] = false;
+  on(element, 'click', '[data-reveal], [data-unreveal]', (event, button) => {
+    const opening = button.dataset.reveal !== undefined;
+    session.revealed[button.dataset.reveal ?? button.dataset.unreveal] = opening;
     persist();
-    draw({ focus: false });
-  });
-  on(element, 'click', '[data-reveal]', (event, button) => {
-    session.revealed[button.dataset.reveal] = true;
-    persist();
-    draw({ focus: false });
+
+    const item = items[itemAt(session.current_index)];
+    const grid = $('.runner__grid', element);
+    if (item.group || !grid) {
+      draw({ focus: false });
+    } else {
+      // Swapping the comparison alone keeps the loaded question and live answer editor.
+      const updates = document.createElement('div');
+      drawRun(updates);
+      const side = $('.runner__side', grid);
+      grid.classList.toggle('runner__grid--compare', opening);
+      grid.toggleAttribute('data-qfit', !opening);
+      if (opening) {
+        delete grid.dataset.qlayout;
+        grid.style.removeProperty('--qfit-room');
+        side.prepend($('.qview--scheme', updates), $('[data-run-scheme-marks]', updates));
+      } else {
+        $('.qview--scheme', side)?.remove();
+        $('[data-run-scheme-marks]', side)?.remove();
+        fitQuestions();
+      }
+      $('.runner__nav--pinned', element).replaceWith($('.runner__nav--pinned', updates));
+      startCapabilityChecks();
+    }
+    const heading = opening && grid && !item.group ? $('.qview--scheme .qview__num', element) : null;
+    heading?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    if (event.detail === 0) (heading || $(opening ? '[data-unreveal]' : '[data-reveal]', element))?.focus({ preventScroll: true });
   });
   bindMarkPickers(element);
   on(element, 'change', '[data-marks]', (event, input) => {

@@ -46,7 +46,7 @@ import { moduleScopeBanner } from '../module-scope.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=ipad-panel-2';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
@@ -889,7 +889,7 @@ export async function mount(element, context) {
       ${paperPanel(record, { editable: !compare, big: compare, busy, ...(api.cloudAccountId() ? { status: 'Saved to your account' } : { note: 'Kept in this tab only. Sign in to an account to save it.' }) })}`;
   }
   function writingControls(cardId, partId, open) {
-    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div></div>`;
+    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div></div>`;
   }
   function paperBoxOf(cardId, partId) {
     return [...element.querySelectorAll('.ink-answer[data-paper-card]')].find((box) => box.dataset.paperCard === cardId && box.dataset.paperPart === partId) || null;
@@ -1717,27 +1717,22 @@ export async function mount(element, context) {
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
         ${open ? html`${furtherMathsOptionBooklet([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
-          ${schemeOpen
-            // With the mark scheme open, the question stays above it so the two can be compared.
-            ? html`<div class="qsplit__main is-scheme is-compare">
-              <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
-                <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
-                ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
-              </div>
-              <div class="qcompare__scheme" data-zoom-src="Mark scheme · ${questionRef(question, bundle.papersById)}">
-                <div class="qsplit__head"><span class="field__label">${icon('eye', { size: 14 })} Mark scheme</span>${zoomButton('mark scheme')}</div>
-                ${markSchemeBody(question)}
-              </div>`
-            : html`<div class="qsplit__main" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
+          <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
+            <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
               <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
-              ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}`}
+              ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
+            </div>
+            ${schemeOpen ? html`<div class="qcompare__scheme" data-zoom-src="Mark scheme · ${questionRef(question, bundle.papersById)}">
+              <div class="qsplit__head" tabindex="-1"><span class="field__label">${icon('eye', { size: 14 })} Mark scheme</span>${zoomButton('mark scheme')}</div>
+              ${markSchemeBody(question)}
+            </div>` : ''}
             ${reportOpen ? reportPanel({ key: qid, units: [question], paper, view: schemeOpen ? 'scheme' : 'question', label: reportQuestionLabel(question), closeAttr: html`data-report="${qid}"` }) : ''}
           </div>
           <div class="qsplit__side stack stack--sm">
             ${pupilTools ? html`${goLine(qid)}
+            ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${draftStatusLine(qid)}
-            ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
@@ -1817,24 +1812,19 @@ export async function mount(element, context) {
             const key = partStateKey(id, partId);
             return html`<section class="qgroup__part" aria-label="Part ${label(part)}">
               <div class="qsplit">
-                ${schemeOpen
-                  ? html`<div class="qsplit__main is-scheme is-compare">
-                    <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
-                      <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span></span>${zoomButton('question')}</div>
-                      ${linkedPartBody(part, entry)}
-                    </div>
-                    <div class="qcompare__scheme" data-zoom-src="Mark scheme ${label(part)} · ${ref}">
-                      <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>${icon('eye', { size: 14 })} Mark scheme ${label(part)}</b></span>${zoomButton('mark scheme')}</div>
-                      ${markSchemeBody(part, { wholeQuestion: false })}
-                    </div>
-                  </div>`
-                  : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
+                <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
+                  <div class="qcompare__question" data-zoom-src="Part ${label(part)} · ${ref}">
                     <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses ${pupilTools ? 'your answer to' : 'the answer to'} ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
                     ${linkedPartBody(part, entry)}
-                  </div>`}
+                  </div>
+                  ${schemeOpen ? html`<div class="qcompare__scheme" data-zoom-src="Mark scheme ${label(part)} · ${ref}">
+                    <div class="qsplit__head" tabindex="-1"><span class="field__label qgroup__partlabel"><b>${icon('eye', { size: 14 })} Mark scheme ${label(part)}</b></span>${zoomButton('mark scheme')}</div>
+                    ${markSchemeBody(part, { wholeQuestion: false })}
+                  </div>` : ''}
+                </div>
                 ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
                 </div>` : ''}
@@ -2035,68 +2025,12 @@ export async function mount(element, context) {
   }
 
   const cardSelector = (id) => `[data-card="${CSS.escape(id)}"], [data-group="${CSS.escape(id)}"]`;
-  let stopHolding = null;
-  /**
-   * Keeps one question card where it was on screen while a redraw settles. Redrawing rebuilds
-   * every card, and their pictures and handwriting load back in over the next moments, so going
-   * back to the old scroll position alone left the page about two questions further down. With
-   * `pan`, once the card has settled the page glides to its question or mark scheme.
-   */
-  function holdCard(id, top, { pan = false } = {}) {
-    stopHolding?.();
-    const card = () => element.querySelector(cardSelector(id));
-    const pin = () => {
-      const node = card();
-      if (!node) return;
-      const shift = node.getBoundingClientRect().top - top;
-      if (Math.abs(shift) >= 1) window.scrollBy(0, shift);
-    };
-    let settle;
-    const observer = new ResizeObserver(() => {
-      pin();
-      clearTimeout(settle);
-      settle = setTimeout(finish, 250);
-    });
-    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-    const stop = () => {
-      observer.disconnect();
-      clearTimeout(settle);
-      clearTimeout(limit);
-      inputs.forEach((type) => removeEventListener(type, stop, true));
-      if (stopHolding === stop) stopHolding = null;
-    };
-    function finish() {
-      stop();
-      if (!pan) return;
-      const main = card()?.querySelector('.qsplit__main');
-      if (!main) return;
-      // Question and mark scheme together: show both if they fit, else start at the mark scheme.
-      const scheme = main.querySelector('.qcompare__scheme');
-      const schemeBelowView = scheme && scheme.getBoundingClientRect().top > window.innerHeight * 0.55;
-      const view = scheme && (schemeBelowView || main.getBoundingClientRect().height > window.innerHeight * 0.85) ? scheme : main;
-      const box = view.getBoundingClientRect();
-      const header = document.querySelector('.topnav');
-      const headerBottom = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position) ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-      const wanted = headerBottom + 16;
-      if (box.top < wanted || box.top > window.innerHeight * 0.4) {
-        window.scrollBy({ top: box.top - wanted, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      }
-    }
-    const limit = setTimeout(finish, 2500);
-    stopHolding = stop;
-    inputs.forEach((type) => addEventListener(type, stop, { capture: true, passive: true }));
-    observer.observe(element);
-    pin();
-  }
-
   /** Re-renders after a filter change. The topic tree keeps its own state, so only the rest redraws. */
-  function update({ keepControls = false, resetControls = false, anchor = null, pan = false } = {}) {
+  function update({ keepControls = false, resetControls = false } = {}) {
     disposeInkEditors();
     const controls = resetControls ? null : controlSnapshot();
     const scroll = window.scrollY;
     const active = document.activeElement;
-    const anchorCard = anchor ? element.querySelector(cardSelector(anchor)) : null;
-    const anchorTop = anchorCard?.getBoundingClientRect().top;
     const focusKeys = ['open', 'scheme', 'report', 'saveMark', 'reattempt', 'undo', 'select', 'removeSelected', 'filter', 'flag', 'topicOrganisation', 'topicCoverage', 'multi', 'progress', 'sort', 'resetFilters', 'clearGroup', 'removeFocus', 'toggleTree', 'shuffleQuestions'];
     const key = focusKeys.find((name) => active?.dataset?.[name] !== undefined);
     const value = key ? active.dataset[key] : null;
@@ -2106,7 +2040,6 @@ export async function mount(element, context) {
         element.querySelector(`[data-${attribute}="${CSS.escape(value)}"]${key === 'multi' ? `[data-value="${CSS.escape(active.dataset.value)}"]` : ''}`)?.focus({ preventScroll: true });
       }
       window.scrollTo(0, scroll);
-      if (anchorCard) holdCard(anchor, anchorTop, { pan });
     };
     if (keepControls) {
       if (timed()) {
@@ -2465,7 +2398,63 @@ export async function mount(element, context) {
   on(element, 'click', '[data-open]', (event, button) => change(() => {
     state.closedQuestions = toggle(state.closedQuestions, button.dataset.open);
   }, { keepControls: true, keepPage: true }));
-  on(element, 'click', '[data-scheme]', (event, button) => change(() => (state.schemeQuestions = toggle(state.schemeQuestions, button.dataset.scheme)), { keepControls: true, keepPage: true, anchor: button.dataset.scheme, pan: true }));
+  on(element, 'click', '[data-scheme]', (event, button) => {
+    const id = button.dataset.scheme;
+    const card = button.closest('.qcard');
+    const entry = entryOf(id);
+    const opening = !state.schemeQuestions.includes(id);
+    state.schemeQuestions = toggle(state.schemeQuestions, id);
+    save();
+
+    // Update only comparison controls. Keep the question images, typed fields and live
+    // Pencil editors connected, including the ones in the rest of the question list.
+    const fresh = setHtml(document.createElement('div'), questionCard(entry)).firstElementChild;
+    const replaceBlock = (parent, next, selector, before = null) => {
+      const current = parent.querySelector(`:scope > ${selector}`);
+      const incoming = next.querySelector(`:scope > ${selector}`);
+      if (current) {
+        if (incoming) current.replaceWith(incoming);
+        else current.remove();
+      } else if (incoming) parent.insertBefore(incoming, before);
+    };
+    const mains = card.querySelectorAll('.qsplit__main');
+    const nextMains = fresh.querySelectorAll('.qsplit__main');
+    mains.forEach((main, index) => {
+      main.classList.toggle('is-scheme', opening);
+      main.classList.toggle('is-compare', opening);
+      replaceBlock(main, nextMains[index], '.qcompare__scheme', main.querySelector(':scope > .erpanel'));
+      replaceBlock(main, nextMains[index], '.erpanel');
+    });
+    const sides = card.querySelectorAll('.qsplit__side');
+    const nextSides = fresh.querySelectorAll('.qsplit__side');
+    sides.forEach((side, index) => {
+      replaceBlock(side, nextSides[index], '.markbox', side.querySelector(':scope > .row'));
+    });
+    const prevFoot = card.querySelector('.qgroup__foot');
+    if (prevFoot) {
+      replaceBlock(prevFoot.parentElement, fresh.querySelector('.qgroup__foot').parentElement, '.erpanel', prevFoot);
+      prevFoot.replaceWith(fresh.querySelector('.qgroup__foot'));
+    } else {
+      const replacement = fresh.querySelector('[data-scheme]');
+      button.className = replacement.className;
+      button.setAttribute('aria-expanded', String(opening));
+      button.replaceChildren(...replacement.childNodes);
+      card.querySelector('[data-next]')?.classList.toggle('btn--primary', opening);
+    }
+    for (const { dataset: { paperCard, paperPart } } of card.querySelectorAll('[data-paper-card]')) {
+      if (paperOf(paperCard, paperPart)?.pages?.length) refreshPaper(paperCard, paperPart);
+    }
+    const keyboard = event.detail === 0;
+    const writingArea = !keyboard && card.querySelector('[data-ink-target]:not([hidden]) .ink-editor__canvas');
+    const destination = opening
+      ? card.querySelector('.qcompare__scheme .qsplit__head')
+      : writingArea || card.querySelector('[data-scheme]');
+    // Make room to read the comparison when its heading starts near the bottom of a desktop viewport.
+    const needsRoom = opening && !window.matchMedia('(any-pointer: coarse)').matches
+      && destination?.getBoundingClientRect().top > window.innerHeight * 0.55;
+    destination?.scrollIntoView({ block: needsRoom ? 'center' : 'nearest', behavior: 'instant' });
+    if (keyboard) destination?.focus({ preventScroll: true });
+  });
   // The report is independent of the mark scheme: it stays open under whichever is showing.
   on(element, 'click', '[data-report]', (event, button) => {
     const id = button.dataset.report;
@@ -2521,6 +2510,15 @@ export async function mount(element, context) {
     value.source = input.value;
     invalidatePracticeAi(value.partId);
   });
+  function unmountWriting(key, target) {
+    pencilTransfers.get(target)?.cancel();
+    pencilTransfers.delete(target);
+    inkEditors.get(key)?.destroy();
+    inkEditors.delete(key);
+    inkConflictPreviews.get(key)?.forEach(preview => preview.destroy());
+    inkConflictPreviews.delete(key);
+  }
+
   function setWritingMode(button, open, pencil = null) {
     const partId = button.dataset.inkPart;
     const cardId = button.dataset.inkCard;
@@ -2546,15 +2544,10 @@ export async function mount(element, context) {
       target.textContent = 'Opening handwriting…';
       void mountInkEditors([target]);
     } else {
-      pencilTransfers.get(target)?.cancel();
-      pencilTransfers.delete(target);
-      inkEditors.get(key)?.destroy();
-      inkEditors.delete(key);
-      inkConflictPreviews.get(key)?.forEach(preview => preview.destroy());
-      inkConflictPreviews.delete(key);
+      unmountWriting(key, target);
       target.replaceChildren();
     }
-    refreshPaper(cardId, partId);
+    if (hasPaper(cardId, partId)) refreshPaper(cardId, partId);
     save();
   }
   on(element, 'click', '[data-ink-toggle]', (event, button) => {
@@ -2953,16 +2946,41 @@ export async function mount(element, context) {
     const next = here.nextElementSibling;
     const id = button.dataset.next;
     const nextId = next?.dataset.card || next?.dataset.group || here.parentElement.dataset.nextPageFirst;
-    change(() => {
+    const nextWasClosed = state.closedQuestions.includes(nextId);
+    const navigate = () => {
       if (!next && nextId) state.page += 1;
       if (!state.closedQuestions.includes(id)) state.closedQuestions.push(id);
       state.schemeQuestions = state.schemeQuestions.filter((item) => item !== id);
       if (nextId) state.closedQuestions = state.closedQuestions.filter((item) => item !== nextId);
-    }, { keepControls: true, keepPage: true });
+    };
+    if (!next && nextId) {
+      change(navigate, { keepControls: true, keepPage: true });
+    } else {
+      navigate();
+      save();
+      // Only the question being closed loses its editor. Keep the next question's already
+      // loaded images and answer controls connected when navigating within a results page.
+      for (const box of here.querySelectorAll('[data-paper-card]')) {
+        const target = box.querySelector('[data-ink-target]');
+        const key = partStateKey(box.dataset.paperCard, box.dataset.paperPart);
+        inkEditors.get(key)?.finishStroke();
+        unmountWriting(key, target);
+      }
+      here.replaceWith(setHtml(document.createElement('div'), questionCard(entryOf(id))).firstElementChild);
+      if (next && nextWasClosed) {
+        const opened = setHtml(document.createElement('div'), questionCard(entryOf(nextId))).firstElementChild;
+        next.replaceWith(opened);
+        fitOpenQuestions();
+        void mountInkEditors(opened.querySelectorAll('[data-ink-target]'));
+        void mountPaperPanels();
+        void refreshPracticeAiCapabilities();
+      }
+    }
     if (nextId) requestAnimationFrame(() => {
       const card = element.querySelector(cardSelector(nextId));
       if (event.detail === 0) card?.querySelector('[data-open]')?.focus({ preventScroll: true });
-      card?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      const instant = window.matchMedia('(any-pointer: coarse), (prefers-reduced-motion: reduce)').matches;
+      card?.scrollIntoView({ block: 'start', behavior: instant ? 'instant' : 'smooth' });
     });
     else toast('That was the last question in this list.', { type: 'info' });
   });
@@ -3182,7 +3200,6 @@ export async function mount(element, context) {
     void accountDrafts.flush();
     window.removeEventListener('resize', onResize);
     layoutObserver?.disconnect();
-    stopHolding?.();
     disposeInkEditors();
   };
 }
