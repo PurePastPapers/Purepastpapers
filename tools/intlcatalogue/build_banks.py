@@ -58,6 +58,16 @@ def tag(kind, n, prefix):
     return ([f'{prefix}_P1_A'], 'Section A: Literary non-fiction') if n <= 5 else ([f'{prefix}_P1_B'], 'Section B: Composition')
 
 
+def include_reading_tariffs(regions, tariffs, sizes):
+    """Keep part tariffs when they are printed on an answer line at a page break."""
+    for region in regions:
+        page = region['page']
+        height = sizes[page - 1][1]
+        bottom = max((row['bottom'] + 4 for row, _ in tariffs if row['page'] + 1 == page),
+                     default=0)
+        region['bbox'][3] = max(region['bbox'][3], round(min(bottom, height) / height, 6))
+
+
 def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
     qp, msp = sources / qp_rel, sources / ms_rel
     doc, ms = Doc(qp), Doc(msp)
@@ -113,6 +123,8 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
         elif n >= 2:
             start = next((j for j in range(prev_end + 1, si) if re.match(r'^(Now|Read)\b', doc.rows[j]['text'])), si)
         regions = doc.regions(start, end, pad_bottom=4)
+        if kind == 'fr_read':
+            include_reading_tariffs(regions, tariffs, doc.sizes)
         image = root / f'Q{n:02}_U01.webp'
         renderer.render(regions, image)
         ms_start = mstarts.get(n)
