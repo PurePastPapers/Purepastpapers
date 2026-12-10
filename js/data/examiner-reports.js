@@ -102,11 +102,17 @@ export function reportPanel({ key, units, paper, view = 'question', label = '', 
 }
 
 export function reportQuestionLabel(question) {
+  const number = String(question.question_number ?? '').trim();
   const part = String(question.part_label || '').replace(/\s+/g, '');
   const decimal = part.match(/^(\d+)\.(\d+)$/);
-  return decimal ? `Q${decimal[1].padStart(2, '0')}.${decimal[2]}` : `Q${question.question_number}${part}`;
+  if (decimal && Number(decimal[1]) === Number(number)) return `Q${decimal[1].padStart(2, '0')}.${decimal[2]}`;
+  const numberedPart = part.match(/^(\d+)(?=\()/)?.[1];
+  return `Q${number}${numberedPart && Number(numberedPart) === Number(number) ? part.slice(numberedPart.length) : part}`;
 }
 const partName = (part) => part.part_label || `Question ${part.question_number}`;
+const displayOrder = { own: 0, whole: 1, parent: 2, section: 3 };
+const ordered = (matches) => [...matches].sort((a, b) => displayOrder[a.relation] - displayOrder[b.relation]);
+const wholeQuestionNote = 'The report gives feedback on the whole question. It has no separate comment for this part here.';
 
 const SAFE_IMG = /^[a-z][a-z0-9]*\/img\/[A-Za-z0-9_]+\.webp$/;
 
@@ -161,7 +167,8 @@ function sectionBlock(section, report, { relation = 'own', showSource = false } 
   const diagramLinks = links(pagesFor('examiner_diagram'));
   const sectionNames = [...new Set((section.targets || []).map((target) => target.section).filter(Boolean))];
   const sectionScope = sectionNames.length === 1 ? `Section ${sectionNames[0]}` : `Sections ${sectionNames.join(' and ')}`;
-  const badge = relation === 'whole' ? 'On the whole question' : relation === 'parent' ? 'On the whole part'
+  const badge = section.feedback_scope === 'question_type' ? 'On this question type'
+    : relation === 'whole' ? 'On the whole question' : relation === 'parent' ? 'On a broader part'
     : relation === 'section' ? `On ${sectionScope} as a whole` : '';
   const shared = section.targets?.length > 1;
   const page = section.pages?.[0];
@@ -207,13 +214,15 @@ function sourceLine(report, paper, section) {
 
 function noComment(report, paper, units) {
   const overviewPage = report.general?.pages?.[0];
-  const overviewUrl = report.coverage_status === 'page_only' && overviewPage
-    ? pageLink(sourceForSection(report, report.general), overviewPage) : null;
-  const general = report.general?.paras?.length ? html`<details class="er-general"><summary>The examiners’ general comments on this paper</summary>${paragraphs(report.general.paras)}</details>`
-    : overviewUrl ? html`<p class="small"><a href="${overviewUrl}" target="_blank" rel="noopener">General feedback on this paper · Page ${overviewPage}</a></p>` : '';
+  const overviewUrl = overviewPage ? pageLink(sourceForSection(report, report.general), overviewPage) : null;
+  const overviewLabel = report.source_kind === 'qualification_summary'
+    ? 'General feedback on this qualification' : 'General feedback on this paper';
+  const general = report.general?.paras?.length ? html`<details class="er-general"><summary>${overviewLabel}</summary>${paragraphs(report.general.paras)}</details>`
+    : overviewUrl ? html`<p class="small"><a href="${overviewUrl}" target="_blank" rel="noopener">${overviewLabel} · Page ${overviewPage}</a></p>` : '';
   const paperOnly = ['page_only', 'pdf_only', 'unreadable'].includes(report.coverage_status);
-  const omission = report.source_kind === 'sample_commentary' ? 'The published sample-answer commentary does not cover this question.'
-    : 'The examiners didn’t comment on this question in their report.';
+  const selection = units.length === 1 ? (units[0].part_label ? 'this part' : 'this question') : 'these parts';
+  const omission = report.source_kind === 'sample_commentary' ? `The published sample-answer commentary gives no separate feedback for ${selection}.`
+    : `The examiners gave no separate feedback for ${selection} in their report.`;
   const message = report.source_kind === 'qualification_summary' ? 'The board published a summary for the whole qualification.'
     : report.coverage_status === 'general_only' ? 'This report gives general feedback on the paper.'
     : report.coverage_status === 'pdf_only' ? 'The report is available as a full PDF.'
@@ -229,42 +238,49 @@ function render(panel, report) {
   }
   if (group) {
     const { whole, sectionWide, perPart } = groupSections(units, report);
-    const partSections = [...perPart.values()].flatMap((entry) => entry.matches.map((match) => match.section));
-    const sourceSection = partSections[0] || whole[0] || sectionWide[0];
+    const matches = ordered([...perPart.values()].flatMap((entry) => entry.matches));
+    const sourceSection = matches.find((match) => match.relation === 'own')?.section || whole[0]
+      || matches[0]?.section || sectionWide[0];
     if (!sourceSection) return noComment(report, paper, units);
     const sourceUrl = pageLink(report.source_url);
     const blocks = [];
-    for (const section of sectionWide) blocks.push(sectionBlock(section, report, { relation: 'section' }));
-    for (const section of whole) blocks.push(sectionBlock(section, report, { relation: 'whole', showSource: section !== sourceSection }));
     for (const part of units) {
       const entry = perPart.get(part.question_id);
-      blocks.push(html`<p class="er-part">Part ${partName(part)}</p>`);
-      if (!entry.matches.length) {
+      const partMatches = ordered(entry.matches);
+      const partFeedback = partMatches.some((match) => match.relation === 'own');
+      const wholeFeedback = whole.length || partMatches.some((match) => match.relation === 'whole');
+      blocks.push(html`<p class="er-part">${part.part_label ? `Part ${partName(part)}` : partName(part)}</p>`);
+      if (part.part_label && !partFeedback && wholeFeedback) {
+        blocks.push(html`<p class="small muted">${wholeQuestionNote}</p>`);
+      } else if (!partMatches.length) {
         blocks.push(html`<p class="small muted">${sourceUrl && !reportScopeReviewedFor(part, report)
           ? html`<a href="${sourceUrl}" target="_blank" rel="noopener">Check the full PDF for this part</a>`
           : 'No separate feedback for this part.'}</p>`);
       }
-      for (const match of entry.matches) {
+      for (const match of partMatches) {
         const first = match.firstShownWith && units.find((unit) => unit.question_id === match.firstShownWith);
         blocks.push(first
           ? html`<p class="small muted er-sec">The comment on ${match.section.heading} is shown with part ${partName(first)} above.</p>`
           : sectionBlock(match.section, report, { relation: match.relation, showSource: match.section !== sourceSection }));
       }
     }
+    for (const section of whole) blocks.push(sectionBlock(section, report, { relation: 'whole', showSource: section !== sourceSection }));
+    for (const section of sectionWide) blocks.push(sectionBlock(section, report, { relation: 'section' }));
     return html`${blocks}${sourceLine(report, paper, sourceSection)}`;
   }
   const [unit] = units;
-  const { scope, matches, parts } = sectionsFor(unit, report);
-  if (scope === 'none') return noComment(report, paper, units);
-  const note = parts.length && scope === 'full_question' ? 'The report comments on the whole question, not this part on its own.'
-    : scope === 'parent_part' ? 'The report comments on this part as a whole.' : '';
-  const sourceMatch = matches.find((match) => match.relation === 'own') || matches.find((match) => match.relation !== 'section') || matches[0];
+  const { matches, parts } = sectionsFor(unit, report);
+  if (!matches.length) return noComment(report, paper, units);
+  const inDisplayOrder = ordered(matches);
+  const [first] = inDisplayOrder;
+  const note = unit.part_label && first.relation === 'whole' ? wholeQuestionNote
+    : first.relation === 'parent' ? 'The report covers the broader part that includes this one.' : '';
   return html`${note ? html`<p class="small muted">${note}</p>` : ''}
-    ${matches.map((match) => sectionBlock(match.section, report, {
-      relation: !parts.length && match.relation === 'whole' ? 'own' : match.relation,
-      showSource: match !== sourceMatch,
+    ${inDisplayOrder.map((match) => sectionBlock(match.section, report, {
+      relation: !parts.length && !unit.part_label && match.relation === 'whole' ? 'own' : match.relation,
+      showSource: match !== first,
     }))}
-    ${sourceLine(report, paper, sourceMatch?.section)}`;
+    ${sourceLine(report, paper, first.section)}`;
 }
 
 async function hydrate(element) {
@@ -315,7 +331,7 @@ export function revealPanel(root, key) {
 export function reportFold({ key, units, paper, group = false }) {
   if (!hasExaminerReport(paper)) return '';
   return html`<details class="erfold" data-er-fold="${key}">
-    <summary>${icon('book', { size: 15 })} ${reportLabel(paper)}${group ? ` for all ${units.length} parts` : ''}</summary>
-    ${reportPanel({ key: `fold:${key}`, units, paper, view: 'scheme', group, lazy: true })}
+    <summary>${icon('book', { size: 15 })} ${reportLabel(paper)}</summary>
+    ${reportPanel({ key: `fold:${key}`, units, paper, view: 'scheme', label: group ? '' : reportQuestionLabel(units[0]), group, lazy: true })}
   </details>`;
 }
