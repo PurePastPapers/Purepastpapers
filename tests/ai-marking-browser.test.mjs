@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { aiMarkingCandidate } from '../js/data/ai-marking-evidence.js';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 import { startTestServer } from './helpers/server.mjs';
 
@@ -14,7 +15,7 @@ const speed = paper + '_Q01_U01';
 const vector = paper + '_Q04_U01';
 const selfMarked = paper + '_Q02_U01';
 const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
-const asQuestion = asPaper + '_Q03_U02';
+const asQuestion = asPaper + '_Q03_U03';
 
 async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', {
   failFirstCatalogue = false, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
@@ -208,12 +209,20 @@ test('Build a Test marks more than five typed answers in order and reviews handw
     const areas = page.locator('.runner textarea[data-answer]');
     const ids = await areas.evaluateAll(elements => elements.map(area => area.dataset.answer));
     assert.ok(ids.length >= 8, 'the test can exercise a queue longer than the old quota');
-    const inkId = ids.at(-1);
-    const typedIds = ids.slice(0, -1);
+    const { questions } = JSON.parse(readFileSync(new URL(`../data/packs/maths/${paper}.json`, import.meta.url)));
+    const eligible = new Set(questions.filter(aiMarkingCandidate).map(question => question.question_id));
+    const supportedIds = ids.filter(id => eligible.has(id));
+    const unsupportedIds = ids.filter(id => !eligible.has(id));
+    assert.ok(supportedIds.length > 6);
+    const inkId = supportedIds.at(-1);
+    const typedIds = supportedIds.slice(0, -1);
     for (const [index, questionId] of typedIds.entries()) {
       await page.locator(`textarea[data-answer="${questionId}"]`).fill(
         index ? `Synthetic test answer ${index}` : 'Synthetic answer with an unavailable mark scheme',
       );
+    }
+    for (const id of unsupportedIds) {
+      await page.locator(`textarea[data-answer="${id}"]`).fill('Synthetic answer requiring manual marking');
     }
     const ink = page.locator(`[data-session-ink="${inkId}"]`);
     await ink.getByRole('button', { name: 'Write with Pencil' }).click();
@@ -245,11 +254,16 @@ test('Build a Test marks more than five typed answers in order and reviews handw
     assert.equal(await batch.locator('[data-ai-batch-item]').count(), typedIds.length);
     await batch.getByRole('button', { name: 'Use these marks' }).click();
     await batch.getByText(`Added ${typedIds.length} suggested marks to this attempt.`).waitFor();
-    const selfMark = page.locator(`[data-markbox="${typedIds[0]}"] [data-pick="0"]`);
-    await selfMark.click();
+    for (const id of [typedIds[0], ...unsupportedIds]) {
+      await page.locator(`[data-markbox="${id}"]`).locator('[data-pick="0"], [data-nudge="-1"]').click();
+    }
     await page.getByRole('button', { name: 'Save results' }).click();
     await page.waitForFunction(async id => (await import('/js/data/api.js')).getSession(id)?.status === 'completed', id);
     const saved = await page.evaluate(async id => (await import('/js/data/api.js')).getSession(id), id);
+    for (const id of unsupportedIds) {
+      assert.equal(saved.marks[id], 0);
+      assert.equal(Object.hasOwn(saved.mark_provenance, id), false);
+    }
     assert.equal(saved.kind, 'custom_test');
     assert.equal(saved.marks[typedIds[0]], 0);
     assert.equal(Object.keys(saved.mark_provenance).length, typedIds.length);
@@ -285,7 +299,7 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     await question.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
     assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.map(call => call.action)), ['catalogue']);
     await question.getByRole('button', { name: 'Mark handwriting', exact: true }).click();
-    await question.getByText(/Suggested mark: 2 out of 2/).waitFor();
+    await question.getByText(/Suggested mark: 1 out of 1/).waitFor();
     await question.getByRole('button', { name: 'Discard feedback and mark it myself', exact: true }).click();
     await mark.waitFor();
     assert.equal(await question.getByText(/Suggested mark:/).count(), 0);
@@ -361,9 +375,9 @@ test('returning school pupil explicitly adds AQA Maths and marks its questions a
     await page.locator('[data-unenrol="' + subject + '"]').waitFor();
     await page.getByRole('searchbox', { name: 'Search subjects' }).fill('Mathematics');
     await page.getByRole('combobox', { name: 'Filter by exam board', exact: true }).selectOption('AQA');
-    const result = page.locator('[data-catalogue] article');
+    // AQA also offers Further Mathematics 7367, so pick the Mathematics 7357 card.
+    const result = page.locator('[data-catalogue] article').filter({ hasText: /AQA\s*7357/ });
     assert.equal(await result.count(), 1);
-    assert.match(await result.textContent(), /AQA · 7357/);
     await result.getByRole('button', { name: 'Add subject' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     assert.deepEqual((await progress()).enrolled_subjects, [subject]);
@@ -464,6 +478,38 @@ test('a staged AQA Maths timed paper preserves typed and written answers for mar
   assert.equal(Object.hasOwn(scores[1], 'answerText'), false);
 });
 
+test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent parts keep self-marking', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    const subjectId = 'AQA_ALEVEL_CHEM_7405';
+    const paperId = 'AQA_7405_2025_JUNE_03';
+    const supported = paperId + '_Q01_1';
+    const requiresBooklet = paperId + '_Q01_2';
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
+    await mockAccount(page, paperId, subjectId, 'aqachem');
+    await page.goto(base + '/#/practice?subject=' + subjectId + '&mode=individual');
+    const answer = page.locator(`textarea[data-answer="${supported}"]`);
+    await answer.fill('KOH(s) → K+(aq) + OH−(aq).');
+    const card = page.locator(`[data-card="${supported}"]`);
+    await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await card.getByText(/Suggested mark: 1 out of 1/).waitFor();
+    await card.getByRole('button', { name: 'Use 1/1' }).click();
+    await card.getByText(/Saved 1 out of 1/).waitFor();
+    const manual = page.locator('article.qcard').filter({ has: page.locator(`textarea[data-answer="${requiresBooklet}"]`) });
+    await manual.getByRole('button', { name: /Show mark scheme/ }).waitFor();
+    assert.equal(await manual.locator(`[data-ai-practice$=":${requiresBooklet}"]`).count(), 0);
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [supported]);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
 test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 60_000,
@@ -494,3 +540,4 @@ test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
     server.kill();
   }
 });
+

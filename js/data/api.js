@@ -7,7 +7,7 @@ import { createBus } from '../core/bus.js';
 import { uid } from '../core/utils.js';
 import { latestByQuestion } from '../engine/analytics.js';
 import { localAdapter } from './adapters/local-adapter.js?v=exported-tests-2';
-import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
+import { getClient, deleteInkConflict, deleteInkResponse, listInkDraftsForPart, loadInkHead, loadInkResponses, saveInkResponse, supabaseAdapter } from './adapters/supabase-adapter.js';
 import * as ink from './ink.js';
 import { SUPABASE_CONFIGURED } from '../config/supabase.config.js';
 import { PRIVACY_POLICY_VERSION, PRIVACY_REQUIRED_FROM } from '../config/privacy.config.js';
@@ -286,7 +286,7 @@ export const currentUser = () => user;
 export const isSignedIn = () => Boolean(user);
 export const cloudAccountId = () => activeAdapter === supabaseAdapter ? user?.user_id ?? null : null;
 const inkOwner = () => user?.user_id || 'guest';
-const inkCloud = { deleteInkConflict, deleteInkResponse, loadInkResponses, saveInkResponse };
+const inkCloud = { deleteInkConflict, deleteInkResponse, loadInkHead, loadInkResponses, saveInkResponse };
 const inkAdapter = () => user && activeAdapter === supabaseAdapter ? inkCloud : null;
 export const inkRepository = () => ink.createInkRepository(inkOwner());
 export async function loadInkState(responseId, partId, { waitForCloudMs } = {}) {
@@ -566,6 +566,48 @@ export function isSiteOwner() {
   return ownerCheck.promise;
 }
 
+/**
+ * Whether a feature that is still being tried out (for example 'completion', the 100% page)
+ * is switched on for the signed-in account. The early-access list is the Supabase table
+ * ppp_preview_private.member, read only through public.preview_feature_enabled. Browser-only
+ * and demo accounts are never on it. The answer is cached per account and feature for this visit.
+ */
+const previewChecks = new Map();
+export function previewFeature(feature) {
+  if (!user || user.is_demo || activeAdapter !== supabaseAdapter) return Promise.resolve(false);
+  const key = `${user.user_id}:${feature}`;
+  if (!previewChecks.has(key)) {
+    const promise = (async () => {
+      const client = await getClient();
+      const { data, error } = await client.rpc('preview_feature_enabled', { p_feature: feature });
+      if (error) throw error;
+      return data === true;
+    })().catch((error) => {
+      console.warn(error);
+      if (previewChecks.get(key) === promise) previewChecks.delete(key); // try again next time
+      return false;
+    });
+    previewChecks.set(key, promise);
+  }
+  return previewChecks.get(key);
+}
+
+/**
+ * The coin league on the 100% page (supabase/migrations/20261209180000_coin_league.sql):
+ * null unless an administrator has invited this account. Other members' marks per day come
+ * back only once this account has joined. Browser-only and demo accounts never have one.
+ */
+async function leagueCall(name, args) {
+  if (!user || user.is_demo || activeAdapter !== supabaseAdapter) return null;
+  const client = await getClient();
+  const { data, error } = await client.rpc(name, args);
+  if (error) throw error;
+  return data ?? null;
+}
+export const coinLeague = () => leagueCall('coin_league');
+export const joinCoinLeague = ({ ticker, icon }) => leagueCall('coin_league_join', { p_ticker: ticker, p_icon: icon });
+export const leaveCoinLeague = () => leagueCall('coin_league_leave');
+
 export const requestPasswordReset = (email) => backendAdapter.requestPasswordReset(email);
 export const setNewPassword = (password) => backendAdapter.setNewPassword(password);
 export const isPasswordRecoverySession = () => activeAdapter === supabaseAdapter && supabaseAdapter.hasPasswordRecoverySession(user?.user_id);
@@ -725,17 +767,18 @@ const waitingIndex = (doc, attemptId) => (attemptId ? doc.saved_answers.findInde
 const markedAttempt = (doc, attemptId) => (attemptId ? doc.question_attempts.find((entry) => entry.attempt_id === attemptId) : null);
 
 /** Adds a go saved to mark later, or updates one when its attempt_id is already waiting. */
-function keepWaiting(doc, { attempt_id = null, question_id, subject_id, answer = '', session_id = null, group_attempt_id = null, has_ink = undefined }, now = new Date().toISOString()) {
+function keepWaiting(doc, { attempt_id = null, question_id, subject_id, answer = '', session_id = null, group_attempt_id = null, has_ink = undefined, has_paper = undefined }, now = new Date().toISOString()) {
   const index = waitingIndex(doc, attempt_id);
   if (index >= 0) {
     Object.assign(doc.saved_answers[index], { answer, updated_at: now }, session_id ? { session_id } : {},
-      has_ink === undefined ? {} : { has_ink });
+      has_ink === undefined ? {} : { has_ink }, has_paper === undefined ? {} : { has_paper });
     return doc.saved_answers[index];
   }
   const entry = { attempt_id: attempt_id || uid('att'), question_id, subject_id, answer, timestamp: now, updated_at: now };
   if (session_id) entry.session_id = session_id;
   if (group_attempt_id) entry.group_attempt_id = group_attempt_id;
   if (has_ink) entry.has_ink = true;
+  if (has_paper) entry.has_paper = true;
   doc.saved_answers.push(entry);
   return entry;
 }
@@ -748,6 +791,7 @@ function absorbWaiting(doc, attempt) {
   if (hasText(entry.answer) && !hasText(attempt.answer)) attempt.answer = entry.answer;
   attempt.answered_at = entry.timestamp;
   if (entry.has_ink && attempt.has_ink === undefined) attempt.has_ink = true;
+  if (entry.has_paper && attempt.has_paper === undefined) attempt.has_paper = true;
   if (entry.group_attempt_id && !attempt.group_attempt_id) attempt.group_attempt_id = entry.group_attempt_id;
   if (attempt.inline) attempt.saved_answer = entry;
 }
@@ -785,7 +829,7 @@ export function answerFor(questionId) {
  */
 // Apply one answer's change to the current account document. An old Practice
 // tab may otherwise overwrite answers saved on another device.
-export async function saveAnswerUnmarked(question, answer = '', { attemptId = null, groupAttemptId = null, hasInk = undefined } = {}) {
+export async function saveAnswerUnmarked(question, answer = '', { attemptId = null, groupAttemptId = null, hasInk = undefined, hasPaper = undefined } = {}) {
   const doc = requireProgress();
   const text = String(answer || '');
   const id = attemptId || uid('att');
@@ -796,19 +840,26 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
       if (marked.question_id !== question.question_id) throw new Error('This answer belongs to another question.');
       marked.answer = text;
       if (hasInk !== undefined) marked.has_ink = hasInk;
+      if (hasPaper !== undefined) marked.has_paper = hasPaper;
       marked.answer_edited_at = now;
       return { ...marked, waiting: false };
     }
-    if (hasInk === false && !hasText(text)) {
+    if ((hasInk === false || hasPaper === false) && !hasText(text)) {
       const index = waitingIndex(target, id);
-      if (index >= 0 && target.saved_answers[index].question_id === question.question_id) target.saved_answers.splice(index, 1);
-      return null;
+      const entry = index >= 0 ? target.saved_answers[index] : null;
+      // Keep the go while it still has handwriting or paper pages.
+      const stillHas = entry && ((hasInk === false ? false : entry.has_ink) || (hasPaper === false ? false : entry.has_paper));
+      if (entry && entry.question_id === question.question_id && !stillHas) {
+        target.saved_answers.splice(index, 1);
+        return null;
+      }
+      if (!entry) return null;
     }
     const entry = keepWaiting(target, { attempt_id: id, question_id: question.question_id, subject_id: question.subject_id,
-      answer: text, group_attempt_id: groupAttemptId, has_ink: hasInk }, now);
+      answer: text, group_attempt_id: groupAttemptId, has_ink: hasInk, has_paper: hasPaper }, now);
     return { ...entry, waiting: true };
   };
-  if (user && activeAdapter === supabaseAdapter && hasInk !== undefined) {
+  if (user && activeAdapter === supabaseAdapter && (hasInk !== undefined || hasPaper !== undefined)) {
     const { value } = await queueProgressWrite(change);
     events.emit('progress', doc);
     return value;
@@ -824,7 +875,7 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, markedBy = 'self', aiFeedback = null } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, hasPaper = undefined, markedBy = 'self', aiFeedback = null } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
@@ -834,6 +885,7 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
     if (hasInk !== undefined) target.has_ink = hasInk;
     // Feedback describes one answer: a different answer, or a self-marked save, drops it.
     if (hasText(answer) && answer !== target.answer) delete target.ai_feedback;
+    if (hasPaper !== undefined) target.has_paper = hasPaper;
     if (hasText(answer)) target.answer = answer;
     if (markedBy === 'ai-suggested' && aiFeedback) target.ai_feedback = aiFeedback;
     if (target.marks_awarded !== marks) {
@@ -854,6 +906,7 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;
+  if (hasPaper !== undefined) attempt.has_paper = hasPaper;
   absorbWaiting(doc, attempt);
   doc.question_attempts.push(attempt);
   await persist();
@@ -1114,6 +1167,20 @@ export const ownerTeacherRequests = () => terminalRpc('owner_teacher_requests');
 export const ownerDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('owner_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
 export const ownerTeachers = () => terminalRpc('owner_teachers');
 export const ownerRemoveTeacher = (userId, note = '') => terminalRpc('owner_remove_teacher', { p_user: userId, p_note: note });
+export const ownerSetStaffRole = (userId, role) => terminalRpc('owner_set_staff_role', { p_user: userId, p_role: role });
+// Schools (#/teacher/school): the caller's school and role, and its exam board choices.
+export const mySchool = () => terminalRpc('my_school');
+export const schoolCourses = (school = null) => terminalRpc('school_courses', school ? { p_school: school } : {});
+export const sltSetCourse = (course, subjectIds, school = null) =>
+  terminalRpc('slt_set_course', { p_course: course, p_subject_ids: subjectIds, ...(school ? { p_school: school } : {}) });
+// Whole-school progress (#/teacher/school/progress), SLT and site owners only. Marks only.
+export const sltSchoolSummary = (school = null) => terminalRpc('slt_school_summary', school ? { p_school: school } : {});
+export const sltSchoolSubject = (subjectId, school = null) =>
+  terminalRpc('slt_school_subject', { p_subject: subjectId, ...(school ? { p_school: school } : {}) });
+// School tools for senior leaders: staff and classes, teacher requests, one pupil's marks.
+export const sltSchoolStaff = (school = null) => terminalRpc('slt_school_staff', school ? { p_school: school } : {});
+export const sltDecideTeacherRequest = (id, decision, reason = '') => terminalRpc('slt_decide_teacher_request', { p_id: id, p_decision: decision, p_reason: reason });
+export const sltPupil = (studentId, school = null) => terminalRpc('slt_pupil', { p_student: studentId, ...(school ? { p_school: school } : {}) });
 export const studentClassAverage = id => terminalRpc('student_class_average', { p_homework_id: id });
 export const myClasses = () => terminalRpc('teacher_my_classes');
 export const joinClass = code => terminalRpc('teacher_join_class', { p_code: code });

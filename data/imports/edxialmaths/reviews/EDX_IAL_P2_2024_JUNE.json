@@ -1,0 +1,431 @@
+{
+ "paper_id": "EDX_IAL_P2_2024_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "7c23a38496e5e5ccad1e3dec6ab8425ed98c2e0bd9c0d9b4a8b304f27760849d",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (1 + x/6) to the power 9 to four terms in simplest form",
+     "difficulty_basis": "Binomial expansion with fractional coefficient",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use part (a) to find the coefficient of x cubed in a product",
+     "difficulty_basis": "Combine expansion terms in a product",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Form two equations from sixth term and sum to find a and d",
+     "difficulty_basis": "Simultaneous equations from arithmetic series",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "difficulty": "medium",
+     "summary": "Find smallest n for which the sum exceeds 8000",
+     "difficulty_basis": "Quadratic inequality with integer restriction",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "hard",
+     "summary": "Combine logarithms and solve to a quadratic with extraneous roots",
+     "difficulty_basis": "Multi-step log laws then quadratic with domain check",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Evaluate a logarithm of a power in terms of base a",
+     "difficulty_basis": "One-step log law",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State remainder using the remainder theorem",
+     "difficulty_basis": "Direct reading of the form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use factor theorem with x = 1/2 to show k = 11",
+     "difficulty_basis": "Routine substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_4"
+     ],
+     "difficulty": "medium",
+     "summary": "State number of real roots of the cubic with a reason",
+     "difficulty_basis": "Needs discriminant of remaining quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Prove y greater than x from a cubic inequality",
+     "difficulty_basis": "Algebraic proof needing a factorised inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Give a counter example for real numbers including negatives",
+     "difficulty_basis": "Choose suitable values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch exponential curve with intercept and asymptote",
+     "difficulty_basis": "Shifted exponential with a general base",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Trapezium rule with uneven strips to estimate an integral",
+     "difficulty_basis": "Strips of unequal width",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use result of (b) and area of rectangle to estimate related integrals",
+     "difficulty_basis": "Link integral properties to given estimate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find centre and exact radius from circle equation",
+     "difficulty_basis": "Complete the square",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "difficulty": "medium",
+     "summary": "Prove circles neither touch nor intersect using centre distance and radii",
+     "difficulty_basis": "Compare distance between centres with radii sum and difference",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1",
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Convert equation to quadratic in cosine and solve in radians",
+     "difficulty_basis": "Identity use then a quadratic with domain choice",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use 6 am data to find all possible k with sine equation",
+     "difficulty_basis": "Multiple solutions in degrees",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the maximum temperature of the model",
+     "difficulty_basis": "Read maximum of sine function",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find time at which maximum occurs to nearest minute",
+     "difficulty_basis": "Solve for t then convert to time",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate and set derivative to zero for stationary point",
+     "difficulty_basis": "Product expanded then differentiated",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Equate area of two regions with integration and solve for k",
+     "difficulty_basis": "Definite integrals with unknown limit",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use the geometric growth formula for 6 years",
+     "difficulty_basis": "Routine formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find ratio and first term from two terms of a geometric sequence",
+     "difficulty_basis": "Form and solve with powers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3",
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Equate two exponential models and solve with logarithms",
+     "difficulty_basis": "Take logs of unlike bases",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

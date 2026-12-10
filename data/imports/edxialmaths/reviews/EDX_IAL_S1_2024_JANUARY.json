@@ -1,0 +1,464 @@
+{
+ "paper_id": "EDX_IAL_S1_2024_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "b2de83f047f963a7e58b3e51afe4525505d3bf0511d5df5ce9a898b15a48658f",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use a histogram with known total to complete a frequency table",
+     "difficulty_basis": "Frequency density and area scaling",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate the median by interpolation",
+     "difficulty_basis": "Standard method",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Describe the skew of the data with a reason",
+     "difficulty_basis": "Compare mean and median",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_1",
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Estimate the probability both of two plants lie in a range",
+     "difficulty_basis": "Interpolate proportion then product without replacement",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the standard deviation from sums of squares",
+     "difficulty_basis": "Standard formula, show-that",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Calculate the product moment correlation coefficient",
+     "difficulty_basis": "Needs S_xx first from the summaries",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Convert the mean and standard deviation to Celsius",
+     "difficulty_basis": "Linear coding of mean and standard deviation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State the correlation after a linear change with reason",
+     "difficulty_basis": "Correlation unaffected by positive linear coding",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete a tree diagram in terms of p",
+     "difficulty_basis": "Complement probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p from total probability of left-handed",
+     "difficulty_basis": "Solve linear equation from tree",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the probability of Year 12 and left-handed",
+     "difficulty_basis": "Multiply along tree branch",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a conditional probability given right-handed",
+     "difficulty_basis": "Conditional probability with tree values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show 90 is an outlier using quartiles and the stated rule",
+     "difficulty_basis": "Find quartiles then apply the rule",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the equation of the regression line from summary statistics",
+     "difficulty_basis": "Calculate gradient then intercept",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1",
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret the gradient of the regression line",
+     "difficulty_basis": "Standard interpretation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1",
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate a Spanish mark from the regression line for a low French mark",
+     "difficulty_basis": "Substitute into equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2",
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Decide which estimate is more reliable and explain",
+     "difficulty_basis": "Interpolation versus extrapolation reasoning",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show a normal probability by standardising",
+     "difficulty_basis": "Single standardisation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find a conditional probability across several throws",
+     "difficulty_basis": "Conditional with geometric style sequence",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show a linear equation from union and conditional probability",
+     "difficulty_basis": "Multiplication and addition laws",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Use mutual exclusivity to find x and y",
+     "difficulty_basis": "Second equation then simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Test statistical independence using probabilities",
+     "difficulty_basis": "Compare P(A and B) with P(A)P(B)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show k = 4 from the cumulative distribution",
+     "difficulty_basis": "Use F(4) = 1",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the probability distribution from the CDF",
+     "difficulty_basis": "Differences of CDF values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the mode of X",
+     "difficulty_basis": "Read the largest probability",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the variance of a linear function of X",
+     "difficulty_basis": "Compute E(X) and E(X^2) then coding",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k from a symmetric normal probability",
+     "difficulty_basis": "Inverse normal on one tail",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find mu and sigma from a relation and a normal probability",
+     "difficulty_basis": "Simultaneous equations with inverse normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

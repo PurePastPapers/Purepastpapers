@@ -62,12 +62,28 @@ do $$ begin
 end $$;
 update auth.users set banned_until=null where id=pg_temp.school_id();
 
--- A private exception is an explicit pair of UID and normalized verified email.
+-- A legacy developer binding grants no role. Staff removal takes effect on the same session.
 insert into ppp_ai_private.developer_binding(user_id,email)
 values ('00000000-0000-4000-8000-000000000032','fixture@outside.example');
 do $$ begin
-  assert public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','fixture@outside.example','00000000-0000-4000-8000-000000000042');
+  assert not public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','fixture@outside.example','00000000-0000-4000-8000-000000000042');
+  insert into ppp_teacher_private.staff(user_id) values ('00000000-0000-4000-8000-000000000032');
+  assert public.ai_marking_can_access('00000000-0000-4000-8000-000000000032',' FIXTURE@OUTSIDE.EXAMPLE ','00000000-0000-4000-8000-000000000042');
+  delete from ppp_teacher_private.staff where user_id='00000000-0000-4000-8000-000000000032';
+  assert not public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','fixture@outside.example','00000000-0000-4000-8000-000000000042');
   assert not public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','other@outside.example','00000000-0000-4000-8000-000000000042');
+end $$;
+
+-- Only a current role counts. Owners are also granted Teacher Terminal staff
+-- by the existing owner trigger, so remove the fixture's staff row to isolate the owner check.
+insert into public.site_owners(user_id) values ('00000000-0000-4000-8000-000000000032');
+delete from ppp_teacher_private.staff where user_id = '00000000-0000-4000-8000-000000000032';
+do $$ begin
+  assert public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','fixture@outside.example','00000000-0000-4000-8000-000000000042');
+end $$;
+delete from public.site_owners where user_id = '00000000-0000-4000-8000-000000000032';
+do $$ begin
+  assert not public.ai_marking_can_access('00000000-0000-4000-8000-000000000032','fixture@outside.example','00000000-0000-4000-8000-000000000042');
 end $$;
 
 -- HMAC-like fixture key and ciphertext fixture (never plaintext answer/model text).
@@ -151,6 +167,7 @@ end $$;
 
 -- The former shared daily cap also does not block an eligible user, and the
 -- global counter still records the claim.
+insert into ppp_teacher_private.staff(user_id) values ('00000000-0000-4000-8000-000000000032');
 update ppp_ai_private.daily_global_usage set claims=100 where usage_day=(now() at time zone 'UTC')::date;
 do $$ begin
   assert public.ai_marking_reserve('00000000-0000-4000-8000-000000000032',

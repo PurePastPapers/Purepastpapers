@@ -1,0 +1,478 @@
+{
+ "paper_id": "EDX_IAL_P2_2021_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "e10d2f11cb2b89161df6cd21e4771c1cd0f7ac9e583f789a11285eab90a397f5",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k and p from the first three terms of a binomial expansion",
+     "difficulty_basis": "Compare coefficients, then solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the x^2 term of a product involving the expansion",
+     "difficulty_basis": "Combine terms from two factors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find u3 in terms of k from a recurrence",
+     "difficulty_basis": "Apply the recurrence twice",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "medium",
+     "summary": "Use the sum of three terms to find k",
+     "difficulty_basis": "Form and solve a quadratic in k",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the trapezium rule with four strips to estimate the area",
+     "difficulty_basis": "Table of values then formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Explain how to improve the trapezium estimate",
+     "difficulty_basis": "Use more strips",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2",
+      "EDX_IAL_MATH_P2_5_2",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use the area estimate to estimate related integrals",
+     "difficulty_basis": "Log laws and transformation of integrand",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the remainder using the remainder theorem",
+     "difficulty_basis": "Evaluate at x=3/2",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show x-3 is a factor using the factor theorem",
+     "difficulty_basis": "Evaluate f(3)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_4"
+     ],
+     "difficulty": "medium",
+     "summary": "Factorise f(x) and show only one real root",
+     "difficulty_basis": "Division then discriminant of quadratic factor",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the 14th term of an arithmetic sequence",
+     "difficulty_basis": "Direct formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the sum of terms to show a quadratic in N",
+     "difficulty_basis": "Sum formula and rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the value of N from the quadratic",
+     "difficulty_basis": "Solve and choose valid root",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the centre of a circle from its equation",
+     "difficulty_basis": "Complete the square",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State the range of k for a real circle",
+     "difficulty_basis": "Radius squared positive",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Find p using QR as a diameter of the circle",
+     "difficulty_basis": "Angle in a semicircle or centre and radius",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4",
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the least n for which the term exceeds 10^100",
+     "difficulty_basis": "Logarithms with inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use second term and sum to infinity to show a quadratic in r",
+     "difficulty_basis": "Eliminate a",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "easy",
+     "summary": "Solve the quadratic in r",
+     "difficulty_basis": "Factorise or formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State r with reason",
+     "difficulty_basis": "Convergence needs modulus of r below 1",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the sum of the first four terms",
+     "difficulty_basis": "Substitute into sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show k=28 using the maximum at x=2",
+     "difficulty_basis": "Differentiate and set to zero",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_9"
+     ],
+     "difficulty": "medium",
+     "summary": "Find the range where the curve is increasing",
+     "difficulty_basis": "Solve quadratic inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_1",
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the exact area of region R by integration",
+     "difficulty_basis": "Find M, set up the area and integrate exact",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove x+y >= 2 root xy for positive x, y",
+     "difficulty_basis": "Algebraic proof",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Give a counter-example for negative x and y",
+     "difficulty_basis": "Choose values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "difficulty": "medium",
+     "summary": "Solve a tan^2 equation for a compound angle in a range",
+     "difficulty_basis": "Solve and adjust interval for 2x+pi/4",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1",
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a trig equation after expanding a square",
+     "difficulty_basis": "Convert to tan and solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

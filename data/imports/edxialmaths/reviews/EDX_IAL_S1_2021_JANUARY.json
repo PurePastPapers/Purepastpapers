@@ -1,0 +1,503 @@
+{
+ "paper_id": "EDX_IAL_S1_2021_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "5f3cf0b2372aebf06f8a46bad597e0ff8bff8b54729fd20b5b6a78382dd37287",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(B') from a Venn diagram",
+     "difficulty_basis": "Read probabilities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(A or C) from a Venn diagram",
+     "difficulty_basis": "Add regions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find conditional probability P(A given B')",
+     "difficulty_basis": "Use Venn regions and ratio",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the median age from a stem and leaf diagram",
+     "difficulty_basis": "Locate middle value",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the interquartile range",
+     "difficulty_basis": "Quartiles from ordered data",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Test for outliers using the 1.5 IQR rule",
+     "difficulty_basis": "Compute fences and compare data",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a box plot including outliers",
+     "difficulty_basis": "Needs quartiles and outlier marking",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(weight < 10) for a normal distribution",
+     "difficulty_basis": "Standardise and use tables",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the weight at the 85th percentile",
+     "difficulty_basis": "Inverse normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find P(weight > 18 given not moved)",
+     "difficulty_basis": "Conditional probability with normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find probability exactly 2 of 4 packages are moved",
+     "difficulty_basis": "Binomial-type counting of independent events",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Name the distribution of X",
+     "difficulty_basis": "Discrete uniform",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3",
+      "EDX_IAL_MATH_S1_5_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write down E(X)",
+     "difficulty_basis": "Symmetry of the values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3",
+      "EDX_IAL_MATH_S1_5_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find Var(X)",
+     "difficulty_basis": "Variance formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find E(Y)",
+     "difficulty_basis": "Sum of y times probability",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find Var(Y)",
+     "difficulty_basis": "E(Y^2) minus E(Y)^2",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find a and b so W=aX+b matches the mean and variance of Y",
+     "difficulty_basis": "Coding formulae with simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P(W=Y) for two independent spinners",
+     "difficulty_basis": "Sum over matching values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Describe the correlation on the scatter diagram",
+     "difficulty_basis": "Positive strong",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show Sxy = 2006",
+     "difficulty_basis": "Substitute into the formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find Syy",
+     "difficulty_basis": "Substitute into the formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the product moment correlation coefficient",
+     "difficulty_basis": "Substitute Sxy, Sxx, Syy",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Say whether data are consistent with linear belief",
+     "difficulty_basis": "Interpret r",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the regression line y on x",
+     "difficulty_basis": "Gradient then intercept",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(f)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret the gradient b",
+     "difficulty_basis": "Salary change per score point",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(g)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Plot the regression line on the scatter diagram",
+     "difficulty_basis": "Choose two points",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(h)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Circle the point identifying an underperformer",
+     "difficulty_basis": "Read from diagram",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(h)(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate a salary for a score of 30",
+     "difficulty_basis": "Substitute into the line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show probability of winning is 1/5 using positions of the centre",
+     "difficulty_basis": "Geometric argument in an unfamiliar setting",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the standard deviation of prizes per student",
+     "difficulty_basis": "Variance formula from sums",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2",
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Combine two groups to find overall mean and standard deviation",
+     "difficulty_basis": "Recover sums of squares from each group",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_1",
+      "EDX_IAL_MATH_S1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use the corner probability to estimate pi",
+     "difficulty_basis": "Unfamiliar link between probability and geometry",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

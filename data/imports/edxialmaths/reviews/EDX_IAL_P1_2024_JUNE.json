@@ -1,0 +1,481 @@
+{
+ "paper_id": "EDX_IAL_P1_2024_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "1387ba6053e09a179263379d68b10defac6576b4fc088c93998460a3f75286a8",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate a sum of fractional and negative power terms, simplifying each term",
+     "difficulty_basis": "Direct term-by-term rule after rewriting roots as indices",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Rewrite 2^(n+3) in terms of m using m = 2^n",
+     "difficulty_basis": "One application of the index laws",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rewrite 16^(3n) as a power of 2 then express in terms of m",
+     "difficulty_basis": "Needs 16 = 2^4 then two index steps",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve x root3 - 3 = x + 3 by factoring x and rationalising the denominator",
+     "difficulty_basis": "Several steps with surd rationalisation, no calculator",
+     "review_status": "model_reviewed",
+     "display_part_label": "(ii)",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_12",
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch y = f(x+3) from a given curve, translating and marking intercepts",
+     "difficulty_basis": "Horizontal translation with a repeated root and intercepts to track",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_12",
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Sketch y = f(-3x) from a given curve, reflecting and stretching horizontally",
+     "difficulty_basis": "Combined reflection and stretch, easy to slip on intercepts",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_4",
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Equate two curves and use a zero discriminant to show a given equation in k",
+     "difficulty_basis": "Link between single meeting point and discriminant of a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_5",
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_4"
+     ],
+     "difficulty": "medium",
+     "summary": "Solve the repeated-root quadratic for k, then find the coordinates of P",
+     "difficulty_basis": "Substitute k then solve a perfect-square quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the area of a sector with radius 6 and angle 1.3 rad",
+     "difficulty_basis": "Direct use of the sector area formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the cosine rule in triangle ABE to find angle ABE in radians",
+     "difficulty_basis": "Cosine rule with three known sides and radian output",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_1",
+      "EDX_IAL_MATH_P1_3_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "difficulty": "hard",
+     "summary": "Combine triangle ABE, sector BDE and right triangle BCD areas for total area",
+     "difficulty_basis": "Multi-region area needing derived angle DBC and right-angle trig",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_6",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Substitute the line into the curve and solve the quadratic to find P and Q",
+     "difficulty_basis": "Rearrange, factorise quadratic, then find both y coordinates",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_8",
+      "EDX_IAL_MATH_P1_1_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Write inequalities defining a region bounded by curve, line and x-axis",
+     "difficulty_basis": "Must choose correct boundaries and directions for three constraints",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_2",
+      "EDX_IAL_MATH_P1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Differentiate a cubic and then differentiate again to get the second derivative",
+     "difficulty_basis": "Routine repeated term-by-term differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_2",
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Set f'(x) equal to f''(x) at x = 5 and solve for k",
+     "difficulty_basis": "Equate derivatives and substitute, then solve a linear equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_5",
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Solve the resulting quadratic to find the other intersection point B",
+     "difficulty_basis": "Factorise using known root then find the y coordinate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11",
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Factorise a cubic and sketch it with its axis intercepts",
+     "difficulty_basis": "Factorise 4 - x^2 then sketch a cubic with three roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show the intersection of the cubic and reciprocal gives a given quartic",
+     "difficulty_basis": "One line of algebraic rearrangement",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_1_4",
+      "EDX_IAL_MATH_P1_1_9",
+      "EDX_IAL_MATH_P1_1_11"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find A so the quartic has four distinct roots using the discriminant on x^2",
+     "difficulty_basis": "Hidden quadratic in x^2 with sign conditions on roots",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the equation of a line through two points in the form px + qy + r = 0",
+     "difficulty_basis": "Standard gradient and point-slope method",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1",
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the two points on y = 2 at a given distance from B",
+     "difficulty_basis": "Distance equation leading to a quadratic with two solutions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Choose the nearer C and compute the minimum triangle area",
+     "difficulty_basis": "Base along horizontal line, compare two cases",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_4_3",
+      "EDX_IAL_MATH_P1_2_2",
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find f'(4), form the perpendicular gradient and write the normal equation",
+     "difficulty_basis": "Multi-step: gradient, perpendicular slope, line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_5_2",
+      "EDX_IAL_MATH_P1_5_1",
+      "EDX_IAL_MATH_P1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Expand and integrate f'(x) with fractional powers, find the constant using P",
+     "difficulty_basis": "Rewrite in indices, integrate each term, then use the point",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write the coordinates of the maximum point of y = 12 sin x",
+     "difficulty_basis": "Recall the max of a sine curve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3",
+      "EDX_IAL_MATH_P1_1_12"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum point of the vertically shifted sine curve",
+     "difficulty_basis": "Find k from the maximum then locate the minimum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P1_3_3",
+      "EDX_IAL_MATH_P1_1_12"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the smallest positive B from a given minimum point of a shifted sine",
+     "difficulty_basis": "Horizontal translation reasoning with periodicity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

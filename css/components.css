@@ -20,6 +20,12 @@
   white-space: nowrap;
   transition: background 0.12s, border-color 0.12s, transform 0.06s;
 }
+.btn--wrap-label {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .btn:hover {
   background: var(--surface-2);
   border-color: var(--ink-3);
@@ -73,6 +79,12 @@
 .btn--icon {
   width: 40px;
   padding: 0;
+}
+.btn--fmfb16 {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .btn--icon.btn--sm {
   width: 32px;
@@ -209,7 +221,7 @@
 .dot[data-group='applied'] {
   background: var(--series-4);
 }
-.dot[data-group='creative'] {
+.dot[data-group='arts'] {
   background: var(--series-5);
 }
 .chips {
@@ -1369,6 +1381,19 @@ legend {
 .site-feedback__kind input:focus-visible + span {
   outline: 3px solid var(--focus, currentColor);
   outline-offset: 2px;
+}
+.site-feedback__who,
+.board-waitlist__who {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+@media (max-width: 640px) {
+  .site-feedback__who,
+  .board-waitlist__who {
+    grid-template-columns: 1fr;
+  }
 }
 .site-feedback__actions {
   display: flex;

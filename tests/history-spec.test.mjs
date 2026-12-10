@@ -7,12 +7,13 @@ import {LEGACY_SPEC_IDS} from '../js/config/spec-id-migrations.js';
 const spec = JSON.parse(readFileSync(new URL('../data/specs/EDX_ALEVEL_HIST_9HI0.json', import.meta.url), 'utf8'));
 const leaves = spec.sections.flatMap(s => s.topics.flatMap(t => t.points));
 
-test('History leaves are the official Route H content bullets for 1H, 2H.2 and option 33 only', () => {
+test('History leaves are the official content bullets for every option (Route H keeps its counts)', () => {
   assert.equal(spec.official_source.sha256, 'fdb12503123b24101ba7b47c25d1199c39c17493e0aaee98740b03af17a17735');
-  assert.deepEqual(spec.sections.map(s => s.code), ['1H', '2H.2', '33']);
-  assert.deepEqual(spec.sections.map(s => s.topics.reduce((n, t) => n + t.points.length, 0)), [16, 16, 19]);
+  assert.equal(spec.sections.length, 40);
+  const counts = Object.fromEntries(spec.sections.map(s => [s.code, s.topics.reduce((n, t) => n + t.points.length, 0)]));
+  assert.deepEqual([counts['1H'], counts['2H.2'], counts['33']], [16, 16, 19]);
+  for (const [code, n] of Object.entries(counts)) assert.equal(n, code.startsWith('1') && code.length === 2 ? 16 : code.startsWith('2') ? 16 : 19, code);
   assert.deepEqual(leaves.map(p => p.id), spec.point_order);
-  assert(!JSON.stringify(spec.sections).includes('2H.1'));
   for (const p of leaves) assert(p.content.length > p.title.length - 1 && p.official_reference.source_pages.length, p.id);
 });
 

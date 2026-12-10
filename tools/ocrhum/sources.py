@@ -43,13 +43,22 @@ def paper_cover(pdf, code, component, expected, is_sample, year):
         maximum = re.search(r"total mark(?:s)? for this paper is\s+(\d+)", text, re.I)
         if not maximum:
             continue
-        if not re.search(rf"{code}\s*/\s*{component}\b", text):
+        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+|\b){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
             raise ValueError("Question paper component differs from the listing")
         if int(maximum[1]) != expected:
             raise ValueError(f"Cover maximum {maximum[1]} differs from the specification ({expected})")
         if not is_sample and str(year) not in text:
             raise ValueError("Question paper year differs from the listing")
         return page.number + 1
+    if component[0].isalpha() and not is_sample:
+        # Some public OCR PDFs (e.g. H505 Oct 2021) omit the cover; accept the running header instead.
+        # The returned "cover" is then the page before the first question page (0 if it is page 1).
+        header = re.compile(rf"\b{component}/01 (?:Jan|Jun|Oct|Nov)(\d\d)\b")
+        for page in pdf:
+            if page.number > 2:
+                break
+            if (m := header.search(compact(page.get_text()))) and str(year).endswith(m[1]):
+                return page.number  # no cover: questions start on this page
     raise ValueError("No verified question cover")
 
 
@@ -60,7 +69,7 @@ def scheme_cover(pdf, code, component, is_sample, year, offset):
         text = compact(page.get_text())
         if not re.search(r"mark scheme|marking scheme", text, re.I):
             continue
-        if not re.search(rf"{code}\s*/\s*{component}\b", text):
+        if not re.search((rf"(?:{code}\s*/\s*|Unit\s+|\b){component}\b" if component[0].isalpha() else rf"{code}\s*/\s*{component}\b"), text):
             continue
         if is_sample or str(year) in text:
             return page.number + 1
@@ -106,8 +115,9 @@ def download_paper(cfg, source):
 def inventory(cache, code, cfg):
     base_url = f'https://www.ocr.org.uk/qualifications/as-and-a-level/{cfg["path"]}/'
     assessment_url = base_url + "assessment/"
-    components = {f"{i:02}": {"title": title, "marks": marks, "minutes": minutes}
-                  for i, (title, marks, minutes) in enumerate(cfg["components"], 1)}
+    codes = cfg.get("component_codes") or [f"{i:02}" for i in range(1, len(cfg["components"]) + 1)]
+    components = {c: {"title": title, "marks": marks, "minutes": minutes}
+                  for c, (title, marks, minutes) in zip(codes, cfg["components"], strict=True)}
     page = cache / f"{code}-assessment.html"
     papers = listed_papers(page.read_text(), {"qualification_code": code, "components": components})
     if not papers:
@@ -119,6 +129,8 @@ def inventory(cache, code, cfg):
         "version": cfg["version"], "sha256": sha256(spec),
         "qualification_number": cfg["qualification_number"],
     }
+    if not specification["qualification_number"]:
+        specification.pop("qualification_number")
     catalogue = []
     for paper in papers:
         for doc in documents_in(paper):
@@ -158,7 +170,7 @@ def inventory(cache, code, cfg):
         "subject_id": cfg["id"], "subject": cfg["subject"], "board": "OCR",
         "level": "A-Level", "spec_code": code, "sp_prefix": f"OCR_{code}", "id_stem": f"OCR_{code}",
         "spec_notes": f'{cfg["version"]} · first assessment {cfg["first_exam"]}',
-        "subject_category": cfg["category"], "category_group": "humanities",
+        "subject_category": cfg["category"], "category_group": cfg.get("category_group", "humanities"),
         "official_url": assessment_url, "has_catalogue": bool(catalogue), "has_written_exam": True,
         "grade_scheme": "alevel", "extra_hard": False, "practice_modes": [],
         "qualifications": [{"code": code, "label": "A-Level"}],
@@ -171,7 +183,7 @@ def inventory(cache, code, cfg):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
-    parser.add_argument("--code", choices=("H567", "H569", "H580", "H583"), action="append")
+    parser.add_argument("--code", choices=tuple(read_json(CONFIG)), action="append")
     parser.add_argument("--output", type=Path, default=ROOT)
     args = parser.parse_args()
     for code, cfg in read_json(CONFIG).items():

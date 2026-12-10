@@ -963,7 +963,6 @@
 .qsplit__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .qsplit__head .field__label { display: inline-flex; align-items: center; gap: 6px; }
 .qsplit__answerfield .field__label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-[data-zoom-src] img { cursor: zoom-in; }
 .modal.zoom {
   width: min(1100px, calc(100vw - 32px)); max-height: 90vh;
   border: 2px solid var(--ink); border-radius: var(--radius-sm); box-shadow: 8px 8px 0 var(--ink);
@@ -1220,7 +1219,7 @@
 /* Crops of the printed report where it uses equations (Maths). Scaled to the panel; the
    report text is the alt text. */
 .er-crops { position: relative; }
-.er-crops > [data-zoom-body] { display: grid; gap: 4px; cursor: zoom-in; }
+.er-crops > [data-zoom-body] { display: grid; gap: 4px; }
 .er-crops > .zoom-btn { margin-top: 4px; }
 .er-crop { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; background: #fff; }
 
@@ -1478,10 +1477,12 @@
 .tlist .card__title { display: flex; align-items: center; gap: 10px; }
 .treq-page .count--quiet { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); }
 .tlist__list { list-style: none; margin: 8px 0 0; padding: 0; }
-.tlist__row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
+.tlist__row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
 .tlist__who { display: flex; flex-direction: column; min-width: 0; }
 .tlist__meta { overflow-wrap: anywhere; }
-.tlist__end { justify-self: end; }
+.tlist__end { justify-self: end; grid-column: 4; }
+.tlist__role { grid-column: 2; grid-row: 1; justify-self: end; }
+.tlist__classes { grid-column: 3; grid-row: 1; }
 .treq-done__list { list-style: none; margin: 8px 0 0; padding: 0; }
 .treq-done__row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line-strong); }
 .treq-done__row .tag { justify-self: start; }
@@ -1493,6 +1494,8 @@
   .treq-done__row > .small { grid-column: 2; }
   .tlist__row { grid-template-columns: 1fr auto; }
   .tlist__classes { grid-column: 1; grid-row: 2; }
+  .tlist__role { grid-column: 2; grid-row: 2; justify-self: end; }
+  .tlist__end { grid-column: 2; grid-row: 1; }
   .tapply__foot { flex-direction: column-reverse; align-items: stretch; }
   .tapply__foot .btn { justify-content: center; }
 }
@@ -1521,3 +1524,37 @@
 .ai-list__item:first-child { border-top: 0; padding-top: 0; }
 .ai-list__head { display: grid; gap: 2px; }
 .ai-list__item > .btn { justify-self: start; }
+
+/* Exam boards (#/teacher/school), schools step 3 */
+.tt-school { margin: 0 0 12px; }
+.sb-school { max-width: 320px; margin-bottom: 12px; }
+.sb-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.sb-course { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 8px 20px; padding: 12px 0; border-top: 1px dashed var(--line-strong); }
+.sb-course__name { display: flex; flex-direction: column; gap: 2px; }
+.sb-course__options { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 640px) { .sb-course { grid-template-columns: 1fr; } }
+
+/* Whole-school progress (#/teacher/school/progress) */
+.sp-note { margin: 0 0 12px; max-width: 70ch; }
+.sp-tools { flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.sp-search { flex: 1 1 220px; margin: 0; }
+.sp-table td { vertical-align: middle; }
+.sp-avg { display: flex; align-items: center; gap: 8px; min-width: 170px; }
+.sp-avg .topicbar { flex: 1; }
+.sp-bar { display: inline-flex; width: 120px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); vertical-align: middle; }
+.sp-bar i { display: block; height: 100%; flex-basis: 0; }
+.sp-bar i[data-rag='red'] { background: var(--crit); }
+.sp-bar i[data-rag='amber'] { background: var(--warn); }
+.sp-bar i[data-rag='green'] { background: var(--good); }
+.sp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sp-chip { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; text-decoration: none; color: inherit; background: var(--surface); white-space: nowrap; }
+.sp-chip[data-rag='red'] { border-left-color: var(--crit); }
+.sp-chip[data-rag='amber'] { border-left-color: var(--warn); }
+.sp-chip[data-rag='green'] { border-left-color: var(--good); }
+.sp-pupils tr[hidden] { display: none; }
+.sp-dept .sp-table { table-layout: fixed; }
+.sp-dept .sp-table th:nth-child(1) { width: 36%; }
+.sp-dept .sp-table th:nth-child(2) { width: 10%; }
+.sp-dept .sp-table th:nth-child(3) { width: 30%; }
+.sp-dept .sp-table th:nth-child(4), .sp-dept .sp-table th:nth-child(5) { width: 12%; }
+@media (max-width: 700px) { .sp-dept .sp-table { table-layout: auto; } }

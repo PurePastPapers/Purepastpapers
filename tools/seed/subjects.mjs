@@ -21,7 +21,7 @@ export const CATEGORY_RULES = {
   'Languages': { group: 'languages', modes: ['picker'] },
   'Applied / Vocational': { group: 'applied', modes: ['picker', 'timed_test'] },
   'Applied / Mixed': { group: 'applied', modes: ['picker', 'timed_test'] },
-  'Creative': { group: 'creative', modes: [] },
+  'Creative': { group: 'arts', modes: [] },
 };
 
 const PEARSON = 'https://qualifications.pearson.com/en/qualifications';
@@ -145,7 +145,7 @@ export const subjects = [
   },
   {
     subject_id: 'EDX_ALEVEL_ENGLIT_9ET0', level: 'A-Level', subject: 'English Literature', board: 'Edexcel', spec_code: '9ET0',
-    spec_notes: "Drama (Othello/Streetcar), Prose (Handmaid's Tale/Frankenstein), Poetry", subject_category: 'Humanities (Essay)',
+    spec_notes: "Drama (Othello/Streetcar), Prose (Handmaid's Tale/Frankenstein), Poetry", subject_category: 'Humanities (Essay)', category_group: 'arts',
     sp_prefix: 'EDX_ENGLIT', id_stem: 'EDX_9ET0',
     official_url: `${PEARSON}/edexcel-a-levels/english-literature-2015${EXAM_MATERIALS}`,
     catalogue: { first: 2017, pattern: 'summer', papers: [
@@ -178,7 +178,7 @@ export const subjects = [
   },
   {
     subject_id: 'EDUQAS_ALEVEL_FILM_A670QS', level: 'A-Level', subject: 'Film Studies', board: 'WJEC Eduqas', spec_code: 'A670QS',
-    spec_notes: 'Component 1: Varieties of Film, Component 2: Global Filmmaking', subject_category: 'Humanities (Essay)',
+    spec_notes: 'Component 1: Varieties of Film, Component 2: Global Filmmaking', subject_category: 'Humanities (Essay)', category_group: 'arts',
     sp_prefix: 'EDUQAS_FILM', id_stem: 'EDUQAS_A670QS',
     official_url: `${EDUQAS}/film-studies-as-a-level/#tab_pastpapers`,
     catalogue: { first: 2019, pattern: 'summer', papers: [
@@ -188,7 +188,7 @@ export const subjects = [
   },
   {
     subject_id: 'EDUQAS_ALEVEL_DRAMA_A690QS', level: 'A-Level', subject: 'Drama and Theatre', board: 'WJEC Eduqas', spec_code: 'A690QS',
-    spec_notes: 'Component 3: Text in Performance (Trojan Women, Saved, Curious Incident)', subject_category: 'Humanities (Essay)',
+    spec_notes: 'Component 3: Text in Performance (Trojan Women, Saved, Curious Incident)', subject_category: 'Humanities (Essay)', category_group: 'arts',
     sp_prefix: 'EDUQAS_DRAMA', id_stem: 'EDUQAS_A690QS',
     official_url: `${EDUQAS}/drama-and-theatre-as-a-level/#tab_pastpapers`,
     catalogue: { first: 2018, pattern: 'summer', papers: [
@@ -317,7 +317,7 @@ export const subjects = [
   },
   {
     subject_id: 'AQA_GCSE_ENGLANG_8700', level: 'GCSE', subject: 'English Language', board: 'AQA', spec_code: '8700',
-    spec_notes: "Paper 1 (Creative Reading & Writing), Paper 2 (Writers' Viewpoints)", subject_category: 'Humanities (Essay)',
+    spec_notes: "Paper 1 (Creative Reading & Writing), Paper 2 (Writers' Viewpoints)", subject_category: 'Humanities (Essay)', category_group: 'arts',
     grade_policy: 'raw_marks_only',
     sp_prefix: 'AQA_GCSE_ENGLANG', id_stem: 'AQA_8700',
     official_url: `${AQA}/english/gcse/english-8700/assessment-resources`,
@@ -328,7 +328,7 @@ export const subjects = [
   },
   {
     subject_id: 'EDUQAS_GCSE_ENGLIT_C720QS', level: 'GCSE', subject: 'English Literature', board: 'WJEC Eduqas', spec_code: 'C720QS',
-    spec_notes: 'Shakespeare, Post-1914 Prose/Drama, 19th Century Prose & Poetry', subject_category: 'Humanities (Essay)',
+    spec_notes: 'Shakespeare, Post-1914 Prose/Drama, 19th Century Prose & Poetry', subject_category: 'Humanities (Essay)', category_group: 'arts',
     sp_prefix: 'EDUQAS_GCSE_ENGLIT', id_stem: 'EDUQAS_C720QS',
     official_url: `${EDUQAS}/english-literature-gcse/#tab_pastpapers`,
     catalogue: { first: 2017, pattern: 'summer', papers: [
@@ -395,6 +395,16 @@ export const subjects = [
     ] },
   },
   {
+    subject_id: 'AQA_GCSE_BUS_8132', level: 'GCSE', subject: 'Business', board: 'AQA', spec_code: '8132',
+    spec_notes: 'Operations and HRM (Paper 1), Marketing and finance (Paper 2)', subject_category: 'Humanities / Mixed',
+    sp_prefix: 'AQA_GCSE_BUS', id_stem: 'AQA_8132',
+    official_url: `${AQA}/business/gcse/business-8132/assessment-resources`,
+    catalogue: { first: 2019, pattern: 'summer', papers: [
+      ['P1', 'Paper 1: Influences of operations and HRM on business activity', 90, 105],
+      ['P2', 'Paper 2: Influences of marketing and finance on business activity', 90, 105],
+    ] },
+  },
+  {
     subject_id: 'AQA_GCSE_PSYCH_8182', level: 'GCSE', subject: 'Psychology', board: 'AQA', spec_code: '8182',
     spec_notes: 'Cognition & Behaviour (Paper 1), Social Context & Behaviour (Paper 2)', subject_category: 'Humanities / Mixed',
     sp_prefix: 'AQA_GCSE_PSYCH', id_stem: 'AQA_8182',
@@ -406,7 +416,7 @@ export const subjects = [
   },
   {
     subject_id: 'EDUQAS_GCSE_DRAMA_C690QS', level: 'GCSE', subject: 'Drama', board: 'WJEC Eduqas', spec_code: 'C690QS',
-    spec_notes: 'Component 3: Interpreting Theatre (Written Exam)', subject_category: 'Humanities (Essay)',
+    spec_notes: 'Component 3: Interpreting Theatre (Written Exam)', subject_category: 'Humanities (Essay)', category_group: 'arts',
     sp_prefix: 'EDUQAS_GCSE_DRAMA', id_stem: 'EDUQAS_C690QS',
     official_url: `${EDUQAS}/drama-gcse/#tab_pastpapers`,
     catalogue: { first: 2018, pattern: 'summer', papers: [

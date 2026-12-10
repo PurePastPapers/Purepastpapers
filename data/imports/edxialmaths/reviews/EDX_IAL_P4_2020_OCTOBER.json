@@ -1,0 +1,320 @@
+{
+ "paper_id": "EDX_IAL_P4_2020_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "64e6514c352d305b73f81f55b3a1979ffbefcf49823482d4f1b9295fab928c76",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by contradiction that n^3 even implies n even",
+     "difficulty_basis": "Standard contradiction structure",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (4 - 5x)^(-1/2) to x^2 with simplified fractions",
+     "difficulty_basis": "Rational-index binomial, factor out 4",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k by matching the x coefficient of the series",
+     "difficulty_basis": "Expand and compare coefficients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find m by matching the x^2 coefficient of the series",
+     "difficulty_basis": "Product of series, compare coefficients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the volume of revolution of an exponential equals a ln 2 + b",
+     "difficulty_basis": "Square, integrate exponential, evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find A and show B is (20, 0) from the parametric equations",
+     "difficulty_basis": "Solve for t from y = 0",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the tangent at B is 7y + 4x - 80 = 0",
+     "difficulty_basis": "Parametric gradient and line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the other intersection P of the tangent and the curve",
+     "difficulty_basis": "Substitute parametric forms, cubic in t",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate ln x over x^2 by parts",
+     "difficulty_basis": "Parts with a power of x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use part (a) to find the exact area of R",
+     "difficulty_basis": "Split the integrand, exact evaluation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate y = x^(sin x) using logarithms",
+     "difficulty_basis": "Take ln, implicit differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the stationary points satisfy tan x + x ln x = 0",
+     "difficulty_basis": "Set dy/dx = 0 and rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Evaluate an integral using a substitution u = a function of x",
+     "difficulty_basis": "Choose substitution, change limits",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1",
+      "EDX_IAL_MATH_P4_6_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate a rational function using partial fractions",
+     "difficulty_basis": "Improper or three-term decomposition",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the intersection X of two lines",
+     "difficulty_basis": "Equate components, solve simultaneous",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6",
+      "EDX_IAL_MATH_P4_7_7"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find Q on l2 with PQ perpendicular to l2",
+     "difficulty_basis": "Scalar product equal to zero",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4",
+      "EDX_IAL_MATH_P4_6_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve the separable differential equation and show A in the required form",
+     "difficulty_basis": "Separate, partial fractions, find constant",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the limiting area from the model",
+     "difficulty_basis": "Limit as t becomes large",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

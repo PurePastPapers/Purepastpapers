@@ -17,7 +17,7 @@ import { attemptInSubject, practicePool, questionAvailability, scopeBundle } fro
 import { moduleScopeBanner } from '../module-scope.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { saveSubjectSettings, scStyle, targetGrade, tintPage } from '../subject-colours.js';
-import { addSubject, editSubject } from '../enrol.js';
+import { addSubject, editSubject, schoolBoardRefusal } from '../enrol.js';
 import { isTiered, questionsForTier, savedTier, specForTier, tierLeaves, tierRequired, validTier } from '../../engine/tiers.js';
 import { banner, confirmDialog, emptyState, fmtPercent, meter, pageHead, ragBadge, subjectName, toast } from '../ui.js';
 import { links, routeOf } from '../../core/links.js';
@@ -335,7 +335,11 @@ export async function mount(element, context) {
     refresh();
   });
   on(element, 'click', '[data-settings-edit]', async () => {
-    if (await editSubject(subject)) context.refresh();
+    const now = await editSubject(subject);
+    if (!now) return;
+    if (now.subject_id === subject.subject_id) return context.refresh();
+    toast(`Switched to ${now.board} ${now.spec_code}. Your ${subject.board} progress is kept.`, { type: 'success' });
+    context.navigate(routeOf(links.subject(now.subject_id)));
   });
   on(element, 'click', '[data-set-tier]', async (event, button) => {
     const tier = validTier(subject, button.dataset.setTier);
@@ -366,11 +370,15 @@ export async function mount(element, context) {
     if (tiered) {
       // A tiered GCSE is added through the same window as My subjects, with the tier
       // chosen here already selected.
-      if (!(await addSubject(subject, { initialTier: viewTier }))) return;
-      toast(`${subject.subject} added to your subjects.`, { type: 'success' });
-      context.refresh();
+      const added = await addSubject(subject, { initialTier: viewTier });
+      if (!added) return;
+      toast(`${added.subject} (${added.board}) added to your subjects.`, { type: 'success' });
+      if (added.subject_id === subject.subject_id) context.refresh();
+      else context.navigate(routeOf(links.subject(added.subject_id)));
       return;
     }
+    const refusal = await schoolBoardRefusal(subject);
+    if (refusal) return void toast(refusal, { type: 'error', timeout: 7000 });
     await api.setEnrolled(subjectId, true);
     drawSettings();
     drawSide();

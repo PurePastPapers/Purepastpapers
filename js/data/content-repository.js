@@ -13,6 +13,7 @@ import { createSpecIndex } from '../engine/spec-index.js';
 import { createCurriculumMap } from '../engine/curriculum-map.js';
 import { createTextbookIndex } from '../engine/textbook-index.js';
 import { linkGroups } from '../engine/linked-parts.js';
+import { questionPracticeMinutes } from '../engine/paper-choice.js';
 
 const DATA_ROOT = new URL('../../data/', import.meta.url);
 const LOCAL_PACK_KEY = `${APP.storageNamespace}:content-pack`;
@@ -28,10 +29,45 @@ const packPromises = new Map(); // pack file → Promise<pack or null>
 const specPromises = new Map();
 const bundlePromises = new Map();
 
-async function fetchJson(path) {
+async function fetchFresh(path) {
   const response = await fetch(new URL(path, DATA_ROOT), {cache: 'no-cache'}); // revalidate, so a new deploy shows at once
   if (!response.ok) throw new Error(`Could not load data/${path} (HTTP ${response.status}).`);
   return response.json();
+}
+
+// ── data cache (tools/perf/build-data-cache.mjs, run when the site is published) ──
+// data/cache-manifest.json names a content-hashed copy of each data file in data/cache/,
+// one file per subject for its question packs, and each subject's question availability
+// for a visitor with no saved choices. Hashed files never change, so the browser keeps
+// them (see _headers) and only the small manifest is checked on each visit. Without a
+// manifest (local development, or a build that did not run) everything loads as before.
+let manifestPromise = null;
+
+export function getDataManifest() {
+  manifestPromise ??= fetch(new URL('cache-manifest.json', DATA_ROOT), {cache: 'no-cache'})
+    .then(response => response.ok ? response.json() : null)
+    .then(manifest => manifest?.version === 1 ? manifest : null)
+    .catch(() => null);
+  return manifestPromise;
+}
+
+async function fetchCached(hash) {
+  const response = await fetch(new URL(`cache/${hash}.json`, DATA_ROOT));
+  if (!response.ok) throw new Error(`Could not load data/cache/${hash}.json (HTTP ${response.status}).`);
+  return response.json();
+}
+
+async function fetchJson(path) {
+  const hash = (await getDataManifest())?.files?.[path];
+  // A tab opened before a new release can name a hashed file that is gone: load the original.
+  if (hash) try { return await fetchCached(hash); } catch { /* fall through */ }
+  return fetchFresh(path);
+}
+
+/** Question availability worked out when the site was published, for a visitor with no
+ * saved module or set-text choices (null when there is no data cache). */
+export async function getPublishedAvailability() {
+  return (await getDataManifest())?.availability || null;
 }
 
 export function getSubjects() {
@@ -117,6 +153,8 @@ export function getPackIndex() {
 async function getPacks(subjectId) {
   const index = await getPackIndex();
   const wanted = (index.packs || []).filter((entry) => entry.enabled !== false && (!entry.subject_id || entry.subject_id === subjectId));
+  const bundled = await subjectPackFile(subjectId, wanted);
+  if (bundled) return [...bundled, readLocalPack()];
   const packs = await Promise.all(wanted.map((entry) => {
     if (!packPromises.has(entry.file)) {
       packPromises.set(entry.file, fetchJson(`packs/${entry.file}`).then((pack) => ({ ...pack, file: entry.file })).catch((error) => {
@@ -127,6 +165,21 @@ async function getPacks(subjectId) {
     return packPromises.get(entry.file);
   }));
   return [...packs, readLocalPack()];
+}
+
+/** A subject's packs from its single cached file, in index order, when the data cache
+ * has one that matches the index; null to load the packs one by one. */
+async function subjectPackFile(subjectId, wanted) {
+  const hash = (await getDataManifest())?.packs?.[subjectId];
+  if (!hash || wanted.some(entry => packPromises.has(entry.file))) return null;
+  try {
+    const packs = await fetchCached(hash);
+    if (!Array.isArray(packs) || packs.length !== wanted.length || packs.some((pack, i) => pack.file !== wanted[i].file)) return null;
+    for (const pack of packs) packPromises.set(pack.file, Promise.resolve(pack));
+    return packs;
+  } catch {
+    return null;
+  }
 }
 
 /** Call after content changes so the next read rebuilds from source. */
@@ -173,6 +226,13 @@ async function loadBundle(subjectId) {
   const textbooks = await getTextbooks(subjectId);
   if (textbooks) for (const [id, question] of questionsById) {
     questionsById.set(id, textbooks.index.attach(question, textbooks.links[id]));
+  }
+
+  for (const [id, question] of questionsById) {
+    const estimatedMinutes = questionPracticeMinutes(question, papersById.get(question.paper_id));
+    if (estimatedMinutes !== question.estimated_minutes) {
+      questionsById.set(id, { ...question, estimated_minutes: estimatedMinutes });
+    }
   }
 
   // Parts that build on each other's answers are offered together as one question, and

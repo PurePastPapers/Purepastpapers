@@ -1,0 +1,26 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_S1_2023_JANUARY.json
+1 | a | 2.1 | e | Complete frequency table from histogram | Frequency density times width
+1 | b | 2.1 | m | Estimate number taking under 16 minutes | Partial class proportion
+1 | c | 2.2 | e | Estimate the mean from grouped data | Midpoints times frequencies
+1 | d | 2.3 | m | Estimate standard deviation from grouped data | Use given sum of ft^2
+1 | e | 2.3 2.1 | m | Estimate interquartile range by linear interpolation | Find Q1 by interpolation, use given Q3
+2 | a | 3.2 3.4 | m | Complete tree diagram with changing marble counts | Without-replacement, changing bag Y
+2 | b | 3.4 3.2 | e | Find probability the two marbles from X differ | Add two branch products
+2 | c | 3.4 | m | Find probability all three marbles same colour | Two tree paths added
+2 | d | 3.2 | m | Find probability all green given all same colour | Conditional probability from tree
+3 | a | 5.3 | e | Find E(X) in terms of a | Sum x times probability
+3 | b | 5.2 5.3 | m | Find range of E(X) using valid a | Probability limits on a
+3 | c | 5.3 | h | Find possible a from Var(X)=0.56 | Quadratic in a, check validity
+4 | a | 3.2 3.4 | m | Show 2p+2q+2r=5 from Venn probabilities | Set up equations from given values
+4 | b | 3.2 3.4 | m | Find p, q, r and s from Venn diagram | Solve simultaneous equations
+4 | b(ii) | 3.4 3.2 | m | Show C and D cannot be mutually exclusive | Sum of probabilities exceeds 1
+5 | a | 6.1 | e | Find P(L<3.86) for normal distribution | Standardise and use tables
+5 | b(ii) | 6.1 | m | Find the lower quartile of L | Inverse normal with z of 0.6745
+5 | c | 2.4 6.1 | m | Find the two outlier limits | Quartiles and 1.5 IQR rule
+5 | d | 6.1 2.4 | m | Show probability not an outlier is 0.993 | Standardise both limits
+5 | e | 6.1 3.2 | h | Find P(L>5) given not an outlier | Conditional probability with normal
+6 | a | 4.2 | e | Interpret gradient of regression line | Context of rate of change
+6 | b | 4.1 4.2 | e | Estimate weight at 90 degrees from line | Substitute into equation
+6 | c | 4.2 | e | Comment on reliability of estimate | Extrapolation outside the data range
+6 | d | 4.3 4.1 | h | Show correlation coefficient is 0.988 | Use gradient to find Sxy, then r
+6 | e | 4.3 4.1 | m | Discuss suitability of linear model | Scatter shows curvature despite high r

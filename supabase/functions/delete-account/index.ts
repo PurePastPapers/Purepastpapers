@@ -27,6 +27,19 @@ const authenticatedDelete = withSupabase({ auth: 'user' }, async (_request, cont
   const userId = context.userClaims?.id;
   if (!userId) return new Response(JSON.stringify({ error: 'Authentication required.' }), { status: 401 });
 
+  // Storage objects block deleting their owner, so remove the pupil's paper answer pages first.
+  const pages = context.supabaseAdmin.storage.from('paper-answers');
+  for (let round = 0; round < 50; round += 1) {
+    const { data: files, error: listError } = await pages.list(userId, { limit: 1000 });
+    if (listError || !files?.length) break;
+    const { error: removeError } = await pages.remove(files.map((file: { name: string }) => `${userId}/${file.name}`));
+    if (removeError) {
+      console.error('Paper answer cleanup failed:', removeError.message);
+      return new Response(JSON.stringify({ error: 'The account could not be deleted.' }), { status: 500 });
+    }
+    if (files.length < 1000) break;
+  }
+
   const { error } = await context.supabaseAdmin.auth.admin.deleteUser(userId);
   if (error) {
     console.error('Account deletion failed:', error.message);

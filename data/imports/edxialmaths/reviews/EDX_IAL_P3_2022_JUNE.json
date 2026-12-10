@@ -1,0 +1,406 @@
+{
+ "paper_id": "EDX_IAL_P3_2022_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "90fbf34808221dafc60015b013b3ea6c0be02626c7b4d9925ba87f1740a14144",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Differentiate (3x-2)^6 using the chain rule",
+     "difficulty_basis": "Routine chain rule",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_3"
+     ],
+     "difficulty": "medium",
+     "summary": "Gradient at P, then normal equation in integer form",
+     "difficulty_basis": "Differentiate, perpendicular gradient, line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Evaluate fg(5) by composing functions",
+     "difficulty_basis": "Two substitutions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find inverse of a rational function",
+     "difficulty_basis": "Rearranging to make x the subject",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve f(1/a)=g(a+3) leading to a quadratic",
+     "difficulty_basis": "Compose, simplify fractions and solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Integrate 9x/(3x^2+k) by recognition as ln",
+     "difficulty_basis": "Direct f'/f form",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use definite integral equal to ln8 to find k",
+     "difficulty_basis": "Evaluate limits then solve ln equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Equation of line through two given points",
+     "difficulty_basis": "Gradient and intercept",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find a and b from log-linear equation",
+     "difficulty_basis": "Convert from log form to exponential form",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve for T when N is 500000",
+     "difficulty_basis": "Substitute and solve with logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "x coordinate of minimum point of modulus graph",
+     "difficulty_basis": "Solve linear expression equal to zero",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve modulus inequality in terms of k",
+     "difficulty_basis": "Split into two linear inequalities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find k for line to meet modulus graph at two points",
+     "difficulty_basis": "Reasoning with two branches and gradient comparison",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate with product rule and chain rule; show factored form",
+     "difficulty_basis": "Several steps with algebraic factorisation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve f'(x)=0 using result of (a)",
+     "difficulty_basis": "Quadratic factorisation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Exact coordinates of local maximum P",
+     "difficulty_basis": "Choose correct root and evaluate with surds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Range of g=2f(x)+4 on restricted domain",
+     "difficulty_basis": "Transform range of f using domain restriction",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show equation reduces to quadratic in cosec 2 theta",
+     "difficulty_basis": "Several identities with sec and cot",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_1",
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve for theta using cosec 2 theta in an interval",
+     "difficulty_basis": "Solve quadratic then inverse sine with double angle",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate exponential model and find maximum velocity",
+     "difficulty_basis": "Stationary point with exponentials needing substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Integrate velocity over 0 to T and rearrange to show iteration",
+     "difficulty_basis": "Integrate exponentials and rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Iterate to find time to run the race to 4 d.p.",
+     "difficulty_basis": "Repeated calculator iteration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Quotient rule on trig quotient and rearrange to show equation",
+     "difficulty_basis": "Differentiate and simplify with identities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve 2 sin x + cos x = -2 for x coordinate of M",
+     "difficulty_basis": "Harmonic form or squaring and solving with interval",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

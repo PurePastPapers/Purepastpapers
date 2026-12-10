@@ -23,6 +23,32 @@ on conflict do nothing
 returning user_id;
 ```
 
+Since the schools migration (`20261203120000_schools.sql`), every teacher has a school and a role. A teacher approved through the sign-up page gets the school from their request automatically. A hand-added teacher has no school until you set one, and cannot be made SLT before that. Use the school id from `ppp_teacher_private.schools` (Reach Free School is `reach`):
+
+```sql
+update ppp_teacher_private.staff set school_id = 'reach' where user_id = '<teacher-user-uuid>'::uuid;
+```
+
+To add another school, give it a short lowercase id and its email domain:
+
+```sql
+insert into ppp_teacher_private.schools (id, name, domain) values ('<school-id>', '<School name>', '<domain>');
+```
+
+Only site owners make someone SLT (senior leadership), through `public.owner_set_staff_role(user_id, 'slt')`, and `'teacher'` changes them back. Removing a teacher's staff row also removes their SLT role.
+
+SLT choose their school's exam boards (`#/teacher/school`) and see whole-school progress (`#/teacher/school/progress`): every pupil linked to the school who has agreed to the 3 December 2026 privacy policy, with homework and practice marks in every subject, grouped by department, by pupil and by spec point. Marks only, never answers. Site owners can open any school from the same page. Pupils who have not yet agreed are counted but not shown; they appear once they next sign in and agree. See `docs/slt-school-progress-rollback.md`.
+
+Since the school isolation migration (`20261203130000_school_isolation.sql`), a teacher only works with classes at their own school, and a pupil belongs to the school of the first class they join. Joining a class at another school is refused. Site owners work across all schools. To move a pupil to another school, take them out of their old school's classes, then change their school:
+
+```sql
+delete from ppp_teacher_private.members m using ppp_teacher_private.classes c
+  where m.class_id = c.id and m.student_id = '<pupil-user-uuid>'::uuid and c.school_id is distinct from '<new-school-id>';
+update ppp_teacher_private.school_pupils set school_id = '<new-school-id>' where user_id = '<pupil-user-uuid>'::uuid;
+```
+
+Changing a teacher's `school_id` moves them too: they lose their old school's classes at once (the classes and pupils stay for the other teachers).
+
 Revoke teacher access immediately by deleting its staff row (classes and membership persist for possible restoration; all teacher-class operations require current staff status):
 
 ```sql

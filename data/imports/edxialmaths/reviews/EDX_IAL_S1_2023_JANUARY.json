@@ -1,0 +1,408 @@
+{
+ "paper_id": "EDX_IAL_S1_2023_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "d0ff4ff64eabaac955ef9f7efa8f60ba8fcf0e471178c1d7f0544ec5c2aa917d",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete frequency table from histogram",
+     "difficulty_basis": "Frequency density times width",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate number taking under 16 minutes",
+     "difficulty_basis": "Partial class proportion",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate the mean from grouped data",
+     "difficulty_basis": "Midpoints times frequencies",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate standard deviation from grouped data",
+     "difficulty_basis": "Use given sum of ft^2",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_3",
+      "EDX_IAL_MATH_S1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate interquartile range by linear interpolation",
+     "difficulty_basis": "Find Q1 by interpolation, use given Q3",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Complete tree diagram with changing marble counts",
+     "difficulty_basis": "Without-replacement, changing bag Y",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find probability the two marbles from X differ",
+     "difficulty_basis": "Add two branch products",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find probability all three marbles same colour",
+     "difficulty_basis": "Two tree paths added",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find probability all green given all same colour",
+     "difficulty_basis": "Conditional probability from tree",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find E(X) in terms of a",
+     "difficulty_basis": "Sum x times probability",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_2",
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find range of E(X) using valid a",
+     "difficulty_basis": "Probability limits on a",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find possible a from Var(X)=0.56",
+     "difficulty_basis": "Quadratic in a, check validity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show 2p+2q+2r=5 from Venn probabilities",
+     "difficulty_basis": "Set up equations from given values",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_2",
+      "EDX_IAL_MATH_S1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p, q, r and s from Venn diagram",
+     "difficulty_basis": "Solve simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_3_4",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show C and D cannot be mutually exclusive",
+     "difficulty_basis": "Sum of probabilities exceeds 1",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find P(L<3.86) for normal distribution",
+     "difficulty_basis": "Standardise and use tables",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the lower quartile of L",
+     "difficulty_basis": "Inverse normal with z of 0.6745",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_2_4",
+      "EDX_IAL_MATH_S1_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the two outlier limits",
+     "difficulty_basis": "Quartiles and 1.5 IQR rule",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_2_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show probability not an outlier is 0.993",
+     "difficulty_basis": "Standardise both limits",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_6_1",
+      "EDX_IAL_MATH_S1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find P(L>5) given not an outlier",
+     "difficulty_basis": "Conditional probability with normal",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Interpret gradient of regression line",
+     "difficulty_basis": "Context of rate of change",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_1",
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate weight at 90 degrees from line",
+     "difficulty_basis": "Substitute into equation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Comment on reliability of estimate",
+     "difficulty_basis": "Extrapolation outside the data range",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3",
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show correlation coefficient is 0.988",
+     "difficulty_basis": "Use gradient to find Sxy, then r",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_S1_4_3",
+      "EDX_IAL_MATH_S1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Discuss suitability of linear model",
+     "difficulty_basis": "Scatter shows curvature despite high r",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

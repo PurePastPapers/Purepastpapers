@@ -4,19 +4,23 @@
 import { CATEGORY_GROUPS } from '../../config/app.config.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
-import { getBundle, getSubjects } from '../../data/content-repository.js';
+import { getBundle, getPublishedAvailability, getSubjects } from '../../data/content-repository.js';
 import { icon } from '../icons.js';
 import { addSubject, editSubject } from '../enrol.js';
 import { addSubjectButton, addSubjectTile, loadStudent, manageCard, questionAvailability, scopeBundle, subjectSummary, wireColourPicker } from '../student.js';
 import { banner, emptyState, pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
 import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
+import { allowedSpecs, boardAllowed, schoolBoards } from '../../data/school-boards.js';
 
 const LEVELS = [
   { id: 'gcse', label: 'GCSE', level: 'GCSE' },
   { id: 'alevel', label: 'A-Level', level: 'A-Level' },
   { id: 'level3', label: 'Level 3', level: 'Level 3' },
 ];
+
+// One availability check can fetch hundreds of packs for a single subject.
+const MAX_BROWSE_CHECKS = 2;
 
 const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
 const subjectFamily = (subject) => subject.subject_family || shortName(subject.subject);
@@ -44,7 +48,17 @@ export async function mount(element, context) {
   const browsing = context.query.browse === '1';
   context.setTitle(browsing ? 'Choose a subject' : 'My subjects');
   const subjects = await getSubjects();
+  // The pupil's school's exam boards (schools step 4). Only adding subjects follows them;
+  // browsing for questions stays open to every board.
+  const rules = browsing ? null : await schoolBoards();
+  const pickable = (subject) => browsing || boardAllowed(rules, subject);
   const availability = new Map();
+  const published = browsing ? await getPublishedAvailability() : null;
+  const personalScope = (subjectId) => {
+    let preferences = null;
+    try { preferences = api.getProgress().preferences; } catch { return false; }
+    return Boolean(preferences?.moduleRoutes?.[subjectId] || preferences?.setTexts?.[subjectId]);
+  };
   const pending = new Set();
   let disposed = false;
   const enrolledAtStart = api.getProgress().enrolled_subjects;
@@ -67,12 +81,20 @@ export async function mount(element, context) {
     const list = subjects.filter(
       (subject) =>
         subject.level === wanted &&
+        pickable(subject) &&
         (group === 'all' || subject.category_group === group) &&
         (!board || subject.board === board) &&
         (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
     for (const subject of list) {
-      if (!browsing || availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
+      if (!browsing) break;
+      if (availability.has(subject.subject_id) || pending.has(subject.subject_id)) continue;
+      // Worked out when the site was published, unless this pupil has chosen modules or set texts.
+      if (published?.[subject.subject_id] && !personalScope(subject.subject_id)) {
+        availability.set(subject.subject_id, published[subject.subject_id]);
+        continue;
+      }
+      if (pending.size >= MAX_BROWSE_CHECKS) continue;
       pending.add(subject.subject_id);
       getBundle(subject.subject_id).then(bundle => {
         availability.set(subject.subject_id, questionAvailability(scopeBundle(bundle)));
@@ -82,13 +104,42 @@ export async function mount(element, context) {
       });
     }
     if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, exam board, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
+    // Adding: one card per subject, with its boards chosen in the Add window (owner request
+    // 2026-12-04). Browsing for questions keeps one card per board, as it has no window.
+    const cards = [];
+    for (const subject of list) {
+      const family = cards.find((card) => !browsing && card.name === subjectFamily(subject));
+      if (family) continue;
+      const members = browsing ? [subject] : subjects.filter((other) => other.level === wanted && pickable(other) && subjectFamily(other) === subjectFamily(subject));
+      cards.push({ name: subjectFamily(subject), subject, members });
+    }
+    const familyCard = ({ name, subject, members }, index) => {
+      const added = members.find((member) => enrolledIds.has(member.subject_id));
+      const preset = board ? members.find((member) => member.board === board) : null;
+      // Some pupils study one subject on two boards (e.g. Edexcel and AQA Maths).
+      const others = members.filter((member) => !enrolledIds.has(member.subject_id));
+      return html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
+        <i class="tape tape--c" aria-hidden="true"></i>
+        <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
+        <h3>${name}</h3>
+        <p class="small muted">${members.length} exam boards</p>
+        <p class="board-chips">${members.map((member) => html`<a class="board-chip${added?.subject_id === member.subject_id ? ' is-added' : ''}" href="${links.subject(member.subject_id)}" title="View ${member.board} ${member.spec_code} topics">${member.board} <span>${member.spec_code}</span></a>`)}</p>
+        ${members.some((member) => member.has_written_exam) ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
+        <footer class="row row--tight">
+          ${added && !(preset && !enrolledIds.has(preset.subject_id))
+            ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added · ${added.board}</span>
+              ${others.length ? html`<button type="button" class="btn btn--sm" data-enrol="${others[0].subject_id}" ${others.length > 1 ? 'data-choose-in-window' : ''}>+ Another board</button>` : ''}`
+            : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${(preset || subject).subject_id}" ${preset ? '' : 'data-choose-in-window'}>+ Add subject</button>`}
+          <span class="small muted">${added ? 'change board with Edit' : 'choose the board next'}</span>
+        </footer>
+      </article>`;
+    };
     return html`<div class="catalogue">
-      ${list.map(
-        (subject, index) =>
+      ${cards.map((card, index) => card.members.length > 1 ? familyCard(card, index) : ((subject) =>
           html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
             <i class="tape tape--c" aria-hidden="true"></i>
             <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
-            <h3>${subject.subject}</h3>
+            <h3>${browsing ? subject.subject : card.name}</h3>
             <p>${subject.board} · ${subject.spec_code}</p>
             <p class="muted small">${subject.spec_notes}</p>
             ${subject.board_note ? html`<p class="small note">${icon('info', { size: 15 })} <span>${subject.board_note}</span></p>` : ''}
@@ -100,10 +151,9 @@ export async function mount(element, context) {
                   : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : !availability.has(subject.subject_id) ? 'Checking questions…' : availability.get(subject.subject_id).state === 'error' ? 'Could not load questions · View subject' : availability.get(subject.subject_id).state === 'scope-empty' ? 'Check your selection' : 'Questions coming soon'}</a>`
                 : enrolledIds.has(subject.subject_id) ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added</span>`
                 : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add subject</button>`}
-              ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">View topics</a>`}
+              ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : 'View topics'}</a>`}
             </footer>
-          </article>`,
-      )}
+          </article>`)(card.subject))}
     </div>`;
   };
 
@@ -112,7 +162,10 @@ export async function mount(element, context) {
     const student = browsing ? null : await loadStudent();
     const enrolledIds = new Set(student?.progress.enrolled_subjects);
     const enrolled = student?.progress.enrolled_subjects.map((id) => student.bundles.get(id)).filter(Boolean) || [];
-    const suggestions = suggestionsFor(subjects, enrolled.map((bundle) => bundle.subject));
+    const suggestions = suggestionsFor(subjects.filter(pickable), enrolled.map((bundle) => bundle.subject));
+    // Subjects the pupil studies on a board their school did not choose: offer the switch.
+    const offBoard = enrolled.map((bundle) => bundle.subject).filter((subject) => !boardAllowed(rules, subject))
+      .map((subject) => ({ subject, options: [...allowedSpecs(rules, subject)].map((id) => subjects.find((s) => s.subject_id === id)).filter(Boolean) }));
 
     setHtml(
       element,
@@ -125,6 +178,9 @@ export async function mount(element, context) {
           ? banner(html`<strong>Welcome.</strong> Start by adding your subjects below. Next you will tick the topics you have learned so far.`)
           : ''}
         ${!browsing && !api.isSignedIn() ? banner(html`Browse and filter for free. Your guest choices last until you refresh or close this page. <a href="${links.signup()}">Create a free account</a> to save progress across your devices.`) : ''}
+        ${offBoard.map(({ subject, options }) => banner(html`<strong>${rules.school} uses ${options.map((s) => `${s.board} ${s.spec_code}`).join(' or ')} for ${subject.level} ${subject.subject.replace(/\s+[A-Z]$/, '')}.</strong>
+          You’re studying ${subject.board} ${subject.spec_code}. Switching keeps all your ${subject.board} progress, so you can switch back.
+          <span class="row row--tight" style="margin-top:8px">${options.map((s) => html`<button type="button" class="btn btn--sm btn--primary" data-switch-from="${subject.subject_id}" data-switch-to="${s.subject_id}">Switch to ${s.board} ${s.spec_code}</button>`)}</span>`, { type: 'warn' }))}
         ${browsing ? '' : html`<section class="dash-block" style="margin-top:10px" aria-labelledby="now-title">
           <div class="section-title">
             <h2 id="now-title">Studying now</h2>
@@ -152,9 +208,7 @@ export async function mount(element, context) {
                     ({ subject, partners, boards }, index) =>
                       html`<article class="card suggestion tilt-${[2, 3, 1][index]}">
                         <div><h3>${subjectFamily(subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? [...new Set(boards.map(item => item.board))].join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
-                        ${boards.length > 1
-                          ? html`<button type="button" class="btn btn--sm btn--primary" data-choose-board="${subject.subject_id}">Choose exam board</button>`
-                          : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add</button>`}
+                        <button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}" ${boards.length > 1 ? 'data-choose-in-window' : ''}>+ Add</button>
                         <p class="hand">fits with ${listNames(partners.map((partner) => shortName(partner.subject)))}</p>
                       </article>`,
                   )}
@@ -172,6 +226,7 @@ export async function mount(element, context) {
               )}
             </div>
           </div>
+          ${rules?.byCourse.size ? html`<p class="small muted">${rules.school} has chosen exam boards for some courses, so only those boards are listed.</p>` : ''}
           <div id="catalogue-results" role="tabpanel" aria-labelledby="catalogue-level-${level}" tabindex="0" data-catalogue>${catalogue(enrolledIds)}</div>
           ${boardWaitlist({ source: browsing ? 'subjects-browse' : 'my-subjects', title: 'Can’t find your exam board?', text: 'Tell us the board and subject you need and we’ll email you when they’re added. Just your email, no account needed.', compact: true })}
         </section>`,
@@ -228,31 +283,32 @@ export async function mount(element, context) {
     $('#add-title', element)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('[data-search]', element)?.focus({ preventScroll: true });
   };
-  on(element, 'click', '[data-choose-board]', (event, button) => {
-    const suggested = subjects.find(subject => subject.subject_id === button.dataset.chooseBoard);
-    const tab = LEVELS.find(option => option.level === suggested.level);
-    element.querySelector(`[data-level="${tab.id}"]`).click();
-    element.querySelector('[data-group="all"]').click();
-    const input = $('[data-search]', element);
-    search = input.value = subjectFamily(suggested);
-    redrawCatalogue();
-    goToAdd();
-  });
   on(element, 'click', '[data-add-another], [data-add-subject]', (event) => {
     event.preventDefault();
     goToAdd();
   });
   on(element, 'click', '[data-enrol]', async (event, button) => {
     const subject = subjects.find((candidate) => candidate.subject_id === button.dataset.enrol);
-    if (!(await addSubject(subject, { initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null }))) return;
+    const added = await addSubject(subject, { initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null, board: !('chooseInWindow' in button.dataset) });
+    if (!added) return;
     await draw();
     $('[data-search]', element)?.focus();
-    toast(`${subject.subject} added.`, { type: 'success' });
+    toast(`${added.subject} (${added.board} ${added.spec_code}) added.`, { type: 'success' });
   });
   on(element, 'click', '[data-edit]', async (event, button) => {
     const subject = subjects.find((candidate) => candidate.subject_id === button.dataset.edit);
-    if (!(await editSubject(subject))) return;
+    const now = await editSubject(subject);
+    if (!now) return;
     await draw();
+    if (now.subject_id !== subject.subject_id) toast(`Switched to ${now.board} ${now.spec_code}. Your ${subject.board} progress is kept.`, { type: 'success' });
+  });
+  on(element, 'click', '[data-switch-to]', async (event, button) => {
+    const from = subjects.find((s) => s.subject_id === button.dataset.switchFrom);
+    const to = subjects.find((s) => s.subject_id === button.dataset.switchTo);
+    if (!(await addSubject(to))) return;
+    await api.setEnrolled(from.subject_id, false);
+    await draw();
+    toast(`Switched to ${to.board} ${to.spec_code}. Your ${from.board} progress is kept.`, { type: 'success' });
   });
   on(element, 'click', '[data-unenrol]', async (event, button) => {
     button.disabled = true;

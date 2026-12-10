@@ -183,8 +183,8 @@ def add_fragments(overrides, folders):
         new_ids = set()
         for subject in additions:
             sid = subject["subject_id"]
-            if not re.fullmatch(r"[A-Z0-9_]+", sid) or subject["level"] != "A-Level" or sid in subject_ids:
-                raise ValueError(f"{folder}: invalid or duplicate A-level subject {sid}")
+            if not re.fullmatch(r"[A-Z0-9_]+", sid) or subject["level"] not in ("A-Level", "GCSE") or sid in subject_ids:
+                raise ValueError(f"{folder}: invalid or duplicate subject {sid}")
             spec = f"specs/{sid}.json"
             if read(data / spec)["subject_id"] != sid:
                 raise ValueError(f"Specification identity mismatch for {sid}")

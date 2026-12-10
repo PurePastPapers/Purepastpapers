@@ -1,0 +1,464 @@
+{
+ "paper_id": "EDX_IAL_P2_2023_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "cd9168109964df91cc6691f25b383b38689be8c1d295510395e1a670b3a460c6",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Estimate integral with trapezium rule from table",
+     "difficulty_basis": "Standard rule, five values",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_12"
+     ],
+     "difficulty": "medium",
+     "summary": "Use part (a) to estimate integral of f(x-2)",
+     "difficulty_basis": "Translation preserves the area",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show surface area S in terms of x",
+     "difficulty_basis": "Eliminate h using the volume",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "difficulty": "easy",
+     "summary": "Differentiate S with respect to x",
+     "difficulty_basis": "Term-by-term differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find x where S is stationary",
+     "difficulty_basis": "Set derivative to zero",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use second derivative to show a minimum",
+     "difficulty_basis": "Differentiate again, check sign",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find minimum surface area",
+     "difficulty_basis": "Substitute x into S",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (2+kx/8)^7 to four terms",
+     "difficulty_basis": "Binomial with a coefficient inside",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5",
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find k when coefficients form an arithmetic progression",
+     "difficulty_basis": "Link expansion to AP, solve quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve log equation using laws of logarithms",
+     "difficulty_basis": "Combine logs, convert from base 3",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find y in terms of a from log sums",
+     "difficulty_basis": "Unfamiliar sigma notation with logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show 9p+q=-51 using the factor theorem",
+     "difficulty_basis": "Substitute x=3",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show 3p^2+p+q-9=0 using remainder theorem",
+     "difficulty_basis": "Substitute x=-p and expand",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Solve for p and q",
+     "difficulty_basis": "Substitution giving a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find quadratic g(x) by division",
+     "difficulty_basis": "Algebraic division of cubic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact radius of the circle",
+     "difficulty_basis": "Complete the square, surd radius",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Find coordinates of P where tangent meets circle",
+     "difficulty_basis": "Substitute line, repeated root",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Find equation of the normal at P",
+     "difficulty_basis": "Perpendicular gradient",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show r=0.8 from two terms",
+     "difficulty_basis": "Divide terms, root",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find first term a",
+     "difficulty_basis": "Substitute r into third term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4",
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find smallest n with sum above 156",
+     "difficulty_basis": "Sum formula inequality with logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve 5 sin(3x+0.1)+2=0 in radians over given range",
+     "difficulty_basis": "Shift and scaled argument",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_2",
+      "EDX_IAL_MATH_P2_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve 2 tan sin = 5 + cos using identities",
+     "difficulty_basis": "Convert to quadratic in cos",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write coordinates of D",
+     "difficulty_basis": "Read y-intercept",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_5"
+     ],
+     "difficulty": "easy",
+     "summary": "Find x coordinates of E and F",
+     "difficulty_basis": "Solve a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find ratio of areas using integration",
+     "difficulty_basis": "Area between curves and triangle area",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_2",
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Complete proof by exhaustion for remaining cases",
+     "difficulty_basis": "Cases n=3k+1 and 3k+2",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

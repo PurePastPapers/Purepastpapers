@@ -1,0 +1,213 @@
+{
+  "release_state": "staging_only",
+  "subject_id": "AQA_GCSE_COMBSCI_8464",
+  "course_label": "Combined Science (Double Award)",
+  "qualification": "AQA GCSE Combined Science Trilogy",
+  "series": "June 2025",
+  "variant": "standard",
+  "rights_register": {
+    "url": "https://www.aqa.org.uk/filestore/content/copyright/AQA-COPYRIGHT-ACKNOWLEDGEMENTS-JUN-25.PDF",
+    "sha256": "69870375324a519e3d2e980bd4953fc2b249124979872cab294a2b9f067ff5f1"
+  },
+  "part_review": "data/imports/aqatrilogy/june-2025-p1-review.json",
+  "artifact_digests": "data/imports/aqatrilogy/p1-whole-artifact-sha256.txt",
+  "parts": 65,
+  "native_assets": 167,
+  "marks_across_distinct_tiers": 140,
+  "linked_report_parts": 65,
+  "forms": {
+    "P1F": {
+      "paper_id": "AQA_8464_2025_JUNE_P1F",
+      "component": "8464/P/1F",
+      "tier": "Foundation",
+      "part_count": 37,
+      "official_marks": 70,
+      "available_marks": 70,
+      "duration_minutes": 75,
+      "parent_caps": {
+        "1": 9,
+        "2": 16,
+        "3": 10,
+        "4": 15,
+        "5": 9,
+        "6": 11
+      },
+      "question_ids": [
+        "AQA_8464_2025_JUNE_P1F_Q01_1",
+        "AQA_8464_2025_JUNE_P1F_Q01_2",
+        "AQA_8464_2025_JUNE_P1F_Q01_3",
+        "AQA_8464_2025_JUNE_P1F_Q01_4",
+        "AQA_8464_2025_JUNE_P1F_Q01_5",
+        "AQA_8464_2025_JUNE_P1F_Q01_6",
+        "AQA_8464_2025_JUNE_P1F_Q01_7",
+        "AQA_8464_2025_JUNE_P1F_Q01_8",
+        "AQA_8464_2025_JUNE_P1F_Q01_9",
+        "AQA_8464_2025_JUNE_P1F_Q02_1",
+        "AQA_8464_2025_JUNE_P1F_Q02_2",
+        "AQA_8464_2025_JUNE_P1F_Q02_3",
+        "AQA_8464_2025_JUNE_P1F_Q02_4",
+        "AQA_8464_2025_JUNE_P1F_Q02_5",
+        "AQA_8464_2025_JUNE_P1F_Q02_6",
+        "AQA_8464_2025_JUNE_P1F_Q02_7",
+        "AQA_8464_2025_JUNE_P1F_Q03_1",
+        "AQA_8464_2025_JUNE_P1F_Q03_2",
+        "AQA_8464_2025_JUNE_P1F_Q03_3",
+        "AQA_8464_2025_JUNE_P1F_Q03_4",
+        "AQA_8464_2025_JUNE_P1F_Q03_5",
+        "AQA_8464_2025_JUNE_P1F_Q04_1",
+        "AQA_8464_2025_JUNE_P1F_Q04_2",
+        "AQA_8464_2025_JUNE_P1F_Q04_3",
+        "AQA_8464_2025_JUNE_P1F_Q04_4",
+        "AQA_8464_2025_JUNE_P1F_Q04_5",
+        "AQA_8464_2025_JUNE_P1F_Q04_6",
+        "AQA_8464_2025_JUNE_P1F_Q04_7",
+        "AQA_8464_2025_JUNE_P1F_Q05_1",
+        "AQA_8464_2025_JUNE_P1F_Q05_2",
+        "AQA_8464_2025_JUNE_P1F_Q05_3",
+        "AQA_8464_2025_JUNE_P1F_Q05_4",
+        "AQA_8464_2025_JUNE_P1F_Q05_5",
+        "AQA_8464_2025_JUNE_P1F_Q05_6",
+        "AQA_8464_2025_JUNE_P1F_Q06_1",
+        "AQA_8464_2025_JUNE_P1F_Q06_2",
+        "AQA_8464_2025_JUNE_P1F_Q06_3"
+      ],
+      "scored_dependencies": {
+        "AQA_8464_2025_JUNE_P1F_Q01_5": [
+          "AQA_8464_2025_JUNE_P1F_Q01_4"
+        ]
+      },
+      "held_standard_parts": [],
+      "sources": {
+        "insert": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/4d7c2769a43bd9bc091a428dea221d3251fdb74e.pdf",
+          "sha256": "6a84996bbd0364e86223dd5c2efa65c76a49891b4b97194266d8a98fafa01258",
+          "file_name": "AQA-8464P1F-INS-JUN25.PDF"
+        },
+        "mark_scheme": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/d5cf018591b8963b57e79a1065341485e5a898ba.pdf",
+          "sha256": "2846a14645ccff6f9970885f489297657d66dfc08479a3c80eb3eb4606367282",
+          "file_name": "AQA-8464P1F-MS-JUN25.PDF"
+        },
+        "question_paper": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/41e2d00e91fc885a46d0df9ae85309a740c061d3.pdf",
+          "sha256": "9dfecbda334c1b2034f253c0cc47959988d63fea54f1c3cc467374f699552989",
+          "file_name": "AQA-8464P1F-QP-JUN25.PDF"
+        },
+        "examiner_report": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/aa3af58d4940a410453acf7afca5450ecf3d3ba9.pdf",
+          "sha256": "10c1340b49e6ac11e5ba374618b60732044ae7fdc98e26ac9491d6414e51da40",
+          "file_name": "AQA-8464P1F-WRE-JUN25.PDF"
+        }
+      },
+      "asset_count": 92,
+      "asset_manifest_bytes": 1587356,
+      "linked_report_parts": 37,
+      "modified_variants_held": [
+        "AQA-8464P1F-INS-JUN25-MQP18A4.PDF",
+        "AQA-8464P1F-INS-JUN25-MQP36A3.PDF",
+        "AQA-8464P1F-QP-JUN25-MQP18A4.PDF",
+        "AQA-8464P1F-QP-JUN25-MQP36A3.PDF"
+      ]
+    },
+    "P1H": {
+      "paper_id": "AQA_8464_2025_JUNE_P1H",
+      "component": "8464/P/1H",
+      "tier": "Higher",
+      "part_count": 28,
+      "official_marks": 70,
+      "available_marks": 70,
+      "duration_minutes": 75,
+      "parent_caps": {
+        "1": 9,
+        "2": 11,
+        "3": 12,
+        "4": 14,
+        "5": 14,
+        "6": 10
+      },
+      "question_ids": [
+        "AQA_8464_2025_JUNE_P1H_Q01_1",
+        "AQA_8464_2025_JUNE_P1H_Q01_2",
+        "AQA_8464_2025_JUNE_P1H_Q01_3",
+        "AQA_8464_2025_JUNE_P1H_Q01_4",
+        "AQA_8464_2025_JUNE_P1H_Q01_5",
+        "AQA_8464_2025_JUNE_P1H_Q01_6",
+        "AQA_8464_2025_JUNE_P1H_Q02_1",
+        "AQA_8464_2025_JUNE_P1H_Q02_2",
+        "AQA_8464_2025_JUNE_P1H_Q02_3",
+        "AQA_8464_2025_JUNE_P1H_Q03_1",
+        "AQA_8464_2025_JUNE_P1H_Q03_2",
+        "AQA_8464_2025_JUNE_P1H_Q03_3",
+        "AQA_8464_2025_JUNE_P1H_Q03_4",
+        "AQA_8464_2025_JUNE_P1H_Q04_1",
+        "AQA_8464_2025_JUNE_P1H_Q04_2",
+        "AQA_8464_2025_JUNE_P1H_Q04_3",
+        "AQA_8464_2025_JUNE_P1H_Q04_4",
+        "AQA_8464_2025_JUNE_P1H_Q04_5",
+        "AQA_8464_2025_JUNE_P1H_Q04_6",
+        "AQA_8464_2025_JUNE_P1H_Q05_1",
+        "AQA_8464_2025_JUNE_P1H_Q05_2",
+        "AQA_8464_2025_JUNE_P1H_Q05_3",
+        "AQA_8464_2025_JUNE_P1H_Q05_4",
+        "AQA_8464_2025_JUNE_P1H_Q05_5",
+        "AQA_8464_2025_JUNE_P1H_Q06_1",
+        "AQA_8464_2025_JUNE_P1H_Q06_2",
+        "AQA_8464_2025_JUNE_P1H_Q06_3",
+        "AQA_8464_2025_JUNE_P1H_Q06_4"
+      ],
+      "scored_dependencies": {},
+      "held_standard_parts": [],
+      "sources": {
+        "insert": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/cc4072c45b8a06d4ce431b612210d599ad08f714.pdf",
+          "sha256": "4a43adc7f713c87782a1ac5638d63aa69653812e4b571691175c6f3a9a1a553b",
+          "file_name": "AQA-8464P1H-INS-JUN25.PDF"
+        },
+        "mark_scheme": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/bc69c89df31a9a4805e1948984dde3080aa1168a.pdf",
+          "sha256": "0d2249c03a7bd50b8c891ddaedeba77b40215e22eddea70b43093b6210fa8907",
+          "file_name": "AQA-8464P1H-MS-JUN25.PDF"
+        },
+        "question_paper": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/1ef695e518420a8a41ede4fbb5368380454c18ee.pdf",
+          "sha256": "dec559f703e82f45dbb2a4a5e0d767aab499f18f665d5d7d4417f5693b4e002a",
+          "file_name": "AQA-8464P1H-QP-JUN25.PDF"
+        },
+        "examiner_report": {
+          "url": "https://cdn.sanity.io/files/p28bar15/green/db0e826aca6fe9f2b630914e3554d29872bf7c68.pdf",
+          "sha256": "c2d5218bdb9d5917d6ba0ccd49e0f56e9f5be0acb4906e18b3f972bcda535c79",
+          "file_name": "AQA-8464P1H-WRE-JUN25.PDF"
+        }
+      },
+      "asset_count": 75,
+      "asset_manifest_bytes": 1454409,
+      "linked_report_parts": 28,
+      "modified_variants_held": [
+        "AQA-8464P1H-INS-JUN25-MQP18A4.PDF",
+        "AQA-8464P1H-INS-JUN25-MQP36A3.PDF",
+        "AQA-8464P1H-QP-JUN25-MQP18A4.PDF",
+        "AQA-8464P1H-QP-JUN25-MQP36A3.PDF"
+      ]
+    }
+  },
+  "unchanged_pilot_control": {
+    "review": "#229",
+    "commit": "8026564a88a98ae277a9b058c19d7a877e682cbf",
+    "question_id": "AQA_8464_2025_JUNE_P1H_Q01_1",
+    "fields_verified": "Stable IDs, tier, tariff, question/scheme crops and exact report and insert attribution"
+  },
+  "outside_scope": {
+    "chemistry_controls": [
+      "8464/C/1F",
+      "8464/C/1H",
+      "8464/C/2F",
+      "8464/C/2H"
+    ],
+    "other_trilogy_forms": "Outside this Physics Paper 1-only package.",
+    "separate_qualifications": [
+      "AQA 8465 Synergy",
+      "AQA 8463 Physics",
+      "Pearson Edexcel 1SC0"
+    ]
+  }
+}

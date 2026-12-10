@@ -1,0 +1,211 @@
+# Specification topic trees with tagging keywords. "@ CODES" starts a spec; "# CODE Title" starts a section;
+# "- CODE Title: keywords" adds a selectable topic. Keywords are regex fragments separated by commas.
+@ H240 H640
+# P Pure mathematics
+- P1 Proof: \bproof\b, \bprove\b, counter-?example, by contradiction, by exhaustion, by deduction, disprove, conjecture
+- P2 Algebra and functions: quadratic, discriminant, factor theorem, inequalit, partial fraction, modulus, composite function, inverse function, f\^-1, domain, range, transformation, simultaneous, completing the square, polynomial, surd, indices, sketch the curve
+- P3 Coordinate geometry: circle, centre, radius, straight line, gradient of the line, perpendicular, parametric, cartesian equation, tangent to the circle
+- P4 Sequences and series: binomial, sequence, series, arithmetic, geometric, sum to infinity, sigma, recurrence, nth term, convergent, periodic sequence, increasing sequence
+- P5 Trigonometry: sin\b, cos\b, tan\b, radian, sec\b, cosec\b, cot\b, sin\^?-?1, cos\^?-?1, tan\^?-?1, arcsin, arccos, arctan, arc length, sector, identity, R\s*cos, double angle, small angle, trigonometric
+- P6 Exponentials and logarithms: exponential, logarithm, \bln\b, \blog, e\^, growth, decay, half-life, model
+- P7 Differentiation: different, derivative, dy/dx, stationary, gradient of the curve, tangent, normal, maximum, minimum, point of inflection, concave, convex, chain rule, product rule, quotient rule, implicit, rate of change, first principles
+- P8 Integration: integra, area, ∫, definite, by parts, substitution, differential equation, trapezium rule, volume
+- P9 Numerical methods: iteration, Newton-Raphson, change of sign, root, interval, staircase, cobweb, numerical, trapezium
+- P10 Vectors: vector, position vector, magnitude, unit vector, \bi\b.*\bj\b, parallel
+# S Statistics
+- S1 Statistical sampling: sampling method, sampling frame, sampling technique, random sampl, stratified, opportunity sampl, systematic sampl, quota sampl, cluster sampl, self-selected, census, introduce bias, sample or a population
+- S2 Data presentation and interpretation: large data set, pre-release, local authorit, histogram, box plot, cumulative frequency, scatter, correlation, regression, mean, median, standard deviation, variance, outlier, interquartile, skew, frequency
+- S3 Probability: probability, venn, tree diagram, independent, mutually exclusive, conditional, P\(A
+- S4 Statistical distributions: binomial distribution, B\(, normal distribution, N\(, discrete random variable, probability distribution, \bX ~
+- S5 Statistical hypothesis testing: hypothesis, significance, critical region, critical value, test, H0, H1, p-value, null
+# M Mechanics
+- M1 Quantities and units in mechanics: units, SI, dimension
+- M2 Kinematics: velocity, acceleration, displacement, speed, suvat, projectile, velocity-time, constant acceleration, particle moves, distance travelled
+- M3 Forces and Newton's laws: force, newton, tension, friction, coefficient of friction, pulley, inclined plane, weight, normal reaction, equilibrium, resultant, connected particles, rough
+- M4 Moments: moment, rod, beam, ladder, pivot, centre of mass, tilting, uniform plank
+= 01 P
+= 02 P S
+= 03 P M
+@ H640
+= 01 P M
+= 02 P S
+= 03 P
+@ H433
+# PS Practical skills
+- PS1 Planning, implementing, analysis and evaluation: apparatus, method, procedure, uncertainty, percentage error, precision, accurate, improve, reliable, risk, hazard, titration, burette, pipette, graph, results, experiment
+# EL Elements of life
+- EL Elements of life: atomic structure, isotope, mass spectr, relative atomic mass, electron configuration, orbital, sub-shell, ionisation energ, ionic bond, covalent bond, dative, shapes of molecules, bond angle, periodic table, group 2, nuclear fusion, emission spectr, absorption spectr, amount of substance, mole, empirical formula, water of crystallisation, carbonate
+# DF Developing fuels
+- DF Developing fuels: enthalpy, hess, bond enthalp, calorimet, combustion, alkane, alkene, structural isomer, E/Z, cis, catalyst, heterogeneous, crude oil, cracking, octane, fuel, ideal gas, pV ?= ?nRT, addition reaction, electrophilic addition, bromine water
+# ES Elements from the sea
+- ES Elements from the sea: halogen, halide, chlorine, bromine, iodine, redox, oxidation state, oxidation number, electrolysis, half-equation, equilibri, Le Chatelier, Kc, atom economy, iodine.thiosulfate, thiosulfate, disproportionation, hydrogen halide, silver nitrate
+# OZ The ozone story
+- OZ The ozone story: ozone, radical, photodissociation, haloalkane, chlorofluoro, CFC, homolytic, heterolytic, nucleophilic substitution, rate of reaction, activation energy, Boltzmann, intermolecular, hydrogen bond, London, dipole, ultraviolet, frequency, Planck, greenhouse
+# WM What's in a medicine?
+- WM What's in a medicine?: alcohol, phenol, carboxylic acid, ester, aspirin, salicylic, infrared, IR spectr, mass spectrum, fragment, oxidation of alcohols, reflux, distillation, recrystallis, melting point, thin-layer, TLC, functional group, dehydration, Fehling, Tollens, aldehyde, ketone
+# CI The chemical industry
+- CI The chemical industry: rate equation, rate constant, order of reaction, half-life, rate-determining, initial rate, Arrhenius, nitrogen, ammonia, nitrate, nitrite, NOx, industrial process, feedstock, yield, colorimet
+# PL Polymers and life
+- PL Polymers and life: amino acid, protein, peptide, amide, condensation polymer, polyester, polyamide, nylon, hydrolysis, zwitterion, DNA, enzyme, optical isomer, chiral, NMR, enantiomer, acyl chloride, amine, hydrogen bonding in
+# O The oceans
+- O The oceans: pH, buffer, Ka, pKa, Kw, strong acid, weak acid, entropy, ΔS, Gibbs, feasib, solubility, lattice enthalp, hydration enthalp, enthalpy of solution, carbon dioxide dissolv, carbonate, specific heat capacity, ocean
+# DM Developing metals
+- DM Developing metals: transition metal, d-block, complex ion, ligand, coordination, electrode potential, E⦵, cell potential, half-cell, redox titration, manganate, permanganate, dichromate, colorimetr, d-orbital, precipitat, copper, iron, ligand substitution, rusting, corrosion
+# CD Colour by design
+- CD Colour by design: arene, benzene, aromatic, azo, dye, diazonium, coupling, chromophore, conjugat, delocalis, electrophilic substitution, Friedel, nitration, gas chromatography, retention time, chromatography, carbonyl, nitrile, HCN, Grignard, synthetic route, organic synthesis, fats, oils, triglyceride, unsaturated
+= 01 *
+= 02 *
+= 03 *
+@ H422
+# M1 Development of practical skills in biology
+- 1.1 Practical skills assessed in a written examination: plan, method, apparatus, control variable, independent variable, dependent variable, uncertainty, percentage error, reliab, valid, repeat, standard deviation, t-test, chi-squared, spearman, statistical test, null hypothesis, improve
+# M2 Cells, chemicals for life, transport and gas exchange
+- 2.1.1 Cells and microscopy: microscop, magnification, resolution, organelle, eyepiece graticule, stage micrometer, prokaryot, eukaryot, ultrastructure, cell membrane, staining
+- 2.1.2 Water and its importance in plants and animals: water, osmosis, water potential, diffusion, solvent, hydrogen bond, membrane, active transport
+- 2.1.3 Proteins and enzymes: protein, enzyme, amino acid, peptide, active site, substrate, inhibit, denatur, Michaelis, Vmax, cofactor, biuret
+- 2.1.4 Nucleic acids: DNA, RNA, nucleotide, replication, base pair, transcription, translation, genetic code, codon, mutation, protein synthesis
+- 2.2.1 The heart and monitoring heart function: heart, cardiac, ECG, electrocardiogram, atri, ventric, SAN, AVN, Purkyne, heart rate, blood pressure, stroke volume
+- 2.2.2 Transport systems in mammals: blood, artery, arteries, vein, capillar, haemoglobin, oxygen dissociation, Bohr, tissue fluid, lymph, red blood cell, plasma
+- 2.2.3 Gas exchange in mammals and plants: gas exchange, lung, alveol, ventilation, spiromet, tidal volume, vital capacity, stomata, leaf, breathing
+- 2.2.4 Transport systems in plants: xylem, phloem, transpiration, translocation, potometer, root, sieve tube, companion cell, mass flow
+# M3 Cell division, development and disease control
+- 3.1.1 Cell division and cell differentiation: mitosis, cell cycle, stem cell, differentiat, cytokinesis, chromosome, checkpoint
+- 3.1.2 Meiosis, growth and development: meiosis, gamete, crossing over, independent assortment, haploid, diploid, growth, development
+- 3.1.3 Evolution and classification: evolution, natural selection, classification, species, phylogen, taxonom, speciation, biodiversity, selection pressure, adaptation, Simpson
+- 3.2.1 Pathogenic microorganisms: pathogen, bacteri, virus, fung, protoctist, aseptic, culture, agar, malaria, tuberculosis, TB, HIV, Gram
+- 3.2.2 The immune system: immun, antibod, antigen, lymphocyte, T cell, B cell, phagocyt, macrophage, memory cell, inflammation, clonal
+- 3.2.3 Controlling communicable diseases: vaccin, antibiotic, resistan, herd immunity, epidemic, pandemic, transmission, MRSA
+- 3.3.1 The cellular basis of cancer and treatment: cancer, tumour, oncogene, tumour suppressor, chemotherapy, radiotherapy, carcinogen, metasta, malignant, benign
+- 3.3.2 Respiratory diseases and treatment: asthma, COPD, emphysema, bronchitis, smoking, lung cancer, peak flow, bronchodilator, cystic fibrosis
+# M4 Energy, reproduction and populations
+- 4.1.1 Cellular respiration: respiration, glycolysis, Krebs, link reaction, ATP, mitochondri, electron transport, oxidative phosphorylation, chemiosmosis, anaerobic, lactate, respirometer, respiratory quotient, NAD
+- 4.1.2 Metabolism and exercise: exercise, metabolic rate, BMR, muscle, fatigue, training, VO2, obesity, BMI, diet, cardiovascular
+- 4.2.1 Fertility and assisted reproduction: fertili, IVF, menstrual, ovulat, FSH, LH, oestrogen, progesterone, sperm, egg, ovary, testis, contracept, infertil, embryo
+- 4.2.2 The effects of ageing on the reproductive system: ageing, menopause, HRT, osteoporosis, prostate
+- 4.3.1 Photosynthesis, food production and management of the environment: photosynth, chloroplast, Calvin, light-dependent, light-independent, RuBP, rubisco, chlorophyll, limiting factor, crop, fertiliser, pesticide, food production, eutrophication
+- 4.3.2 The impact of population increase: population, human population, carrying capacity, sustainab, conservation, deforestation, biofuel, climate, greenhouse, ecosystem, succession, nitrogen cycle, carbon cycle
+- 4.4.1 Plant reproduction: flower, pollen, pollination, seed, germination, fruit, plant hormone, gibberellin, auxin, double fertilisation, ovule
+# M5 Genetics, control and homeostasis
+- 5.1.1 Patterns of inheritance: inherit, allele, dominant, recessive, codominan, sex-linked, dihybrid, monohybrid, genotype, phenotype, epistasis, linkage, chi-squared, pedigree, cross
+- 5.1.2 Population genetics and epigenetics: Hardy-Weinberg, allele frequenc, gene pool, genetic drift, bottleneck, founder, epigenetic, methylation, histone, gene expression
+- 5.1.3 Gene technologies: PCR, electrophoresis, genetic engineering, genetically modified, recombinant, plasmid, restriction enzyme, ligase, gene therapy, sequencing, genome, CRISPR, DNA profil, stem cell therap
+- 5.2.1 The nervous system: neurone, nerve, action potential, synapse, neurotransmitter, myelin, reflex, brain, spinal, depolaris, resting potential, multiple sclerosis, MRI, CT scan, stroke
+- 5.2.2 Monitoring visual function: eye, retina, rod, cone, rhodopsin, vision, visual, lens, pupil, iris, colour blind, optic
+- 5.2.3 The effect of ageing on the nervous system: Alzheimer, Parkinson, dementia, ageing brain, dopamine, macular degeneration, cataract, glaucoma
+- 5.3.1 The principles and importance of homeostasis: homeostasis, negative feedback, thermoregulat, body temperature, endotherm, ectotherm, set point
+- 5.3.2 Blood glucose and diabetes: glucose, insulin, glucagon, diabetes, pancrea, islets, liver, glycogen
+- 5.3.3 Kidney functions and malfunctions: kidney, nephron, glomerul, urea, ultrafiltration, reabsorption, ADH, dialysis, transplant, urine, osmoregulat
+= 01 *
+= 02 *
+= 03 *
+@ H557
+# M1 Development of practical skills in physics
+- 1.1 Practical skills assessed in a written examination: plan, method, uncertainty, percentage uncertainty, systematic error, precision, accurate, resolution of, line of best fit, error bar, improve, experiment, measure, data logger
+# M2 Fundamental data analysis
+- 2.1 Fundamental data analysis: uncertainty, significant figures, order of magnitude, estimate, SI units, base units, prefix, gradient, logarithmic, exponential graph, best fit, spread, mean, outlier
+# M3 Physics in action
+- 3.1.1 Imaging and signalling: lens, focal length, image, curvature, refraction, magnification, pixel, digital, sampling, bit, resolution, bandwidth, signal, noise, information
+- 3.1.2 Sensing: potential divider, resistance, resistivity, conductance, current, voltage, p.d., e.m.f., internal resistance, circuit, sensor, thermistor, LDR, power, potentiometer, conductivity, resistor
+- 3.2 Mechanical properties of materials: stress, strain, Young modulus, elastic, plastic, brittle, ductile, tough, hard, stiff, breaking, fracture, dislocation, crystal, polymer, metal, ceramic, Hooke, tensile, yield
+# M4 Understanding processes
+- 4.1 Waves and quantum behaviour: wave, superposition, interference, diffraction, path difference, phase, phasor, standing wave, refractive, photon, photoelectric, Planck, electron diffraction, de Broglie, quantum, wavelength, frequency, polarisation, grating, double slit
+- 4.2 Space, time and motion: velocity, acceleration, displacement, vector, projectile, force, momentum, impulse, kinetic energy, potential energy, work done, power, free fall, terminal velocity, drag, suvat, Newton, component
+# M5 Rise and fall of the clockwork universe
+- 5.1.1 Creating models: capacitor, capacitance, discharge, time constant, exponential decay, radioactive decay, half-life, decay constant, simple harmonic, oscillat, resonance, damping, period, spring, pendulum, iterative, model
+- 5.1.2 Out into space: momentum, circular motion, centripetal, orbit, angular velocity, conservation of momentum, collision, rocket, satellite
+- 5.1.3 Our place in the universe: gravitational field, gravitational potential, Newton's law of gravitation, Kepler, escape velocity, red ?shift, Hubble, expanding universe, Doppler, galax, light year, parallax, cosmolog, Big Bang
+- 5.2.1 Matter: very simple: ideal gas, kinetic theory, pV, Boyle, absolute zero, kelvin, mean square speed, root mean square, molecule, Avogadro, Boltzmann constant, gas law, pressure
+- 5.2.2 Matter: hot or cold: Boltzmann factor, activation energy, specific heat capacity, latent heat, internal energy, thermal, temperature, energy kT, evaporation, rate of reaction
+# M6 Field and particle pictures
+- 6.1.1 Electromagnetism: magnetic flux, flux linkage, Faraday, Lenz, induced e.m.f., transformer, generator, motor, permeance, magnetic field, coil, solenoid, alternating, induction
+- 6.1.2 Charge and field: electric field, electric potential, equipotential, Coulomb, charge, field strength, electron gun, force on a moving charge, B ?q ?v, particle in a magnetic field, accelerat, eV, deflect
+- 6.2.1 Probing deep into matter: scattering, Rutherford, alpha scattering, nucleus, nuclear radius, quark, lepton, hadron, baryon, meson, antiparticle, pair production, annihilation, standard model, accelerator, conservation laws, electron energy levels, standing wave model of atom
+- 6.2.2 Ionising radiation and risk: ionising, radiation, alpha, beta, gamma, absorbed dose, effective dose, sievert, gray, binding energy, fission, fusion, E ?= ?mc, mass defect, nuclear stability, risk, activity, becquerel
+= 01 *
+= 02 *
+= 03 *
+@ H414
+# M1 Development of practical skills in geology
+- 1.1 Practical skills assessed in a written examination: plan, method, apparatus, uncertainty, measure, accurate, precision, reliab, improve, graph, experiment, investigation
+- 1.3 Fieldwork skills: field, fieldwork, field sketch, outcrop, logging, graphic log, compass-clinometer, geological map, cross-section, safety
+# M2 Foundations in geology
+- 2.1.1 Minerals: mineral, crystal, cleavage, lustre, hardness, Mohs, streak, silicate, quartz, feldspar, mica, olivine, pyroxene, amphibole, calcite, polarising microscope, birefringence, relief
+- 2.1.2 Igneous rocks: igneous, magma, lava, granite, basalt, gabbro, andesite, rhyolite, intrusion, extrusion, crystallisation, cooling rate, texture, porphyritic, Bowen
+- 2.1.3 Sedimentary rocks: sediment, sandstone, mudstone, limestone, conglomerate, breccia, clast, sorting, rounding, cement, lithification, diagenesis, weathering, erosion, transport, deposition, grain size
+- 2.1.4 Metamorphic rocks: metamorph, slate, schist, gneiss, marble, quartzite, hornfels, foliation, contact metamorphism, regional metamorphism, aureole, index mineral, grade
+- 2.2.1 Fossils: fossil, trilobite, graptolite, ammonite, brachiopod, bivalve, coral, echinoid, crinoid, trace fossil, preservation, mould, cast, taphonomy, microfossil, plant fossil
+- 2.2.2 Geological time: geological time, relative dating, absolute dating, radiometric, half-life, isotope, stratigraphy, superposition, cross-cutting, unconformity, geological column, era, period
+# M3 Global tectonics
+- 3.1.1 The physical structure of the Earth: crust, mantle, core, lithosphere, asthenosphere, seismic wave, P wave, S wave, shadow zone, Moho, discontinuity, density, gravity anomal, isostasy, heat flow
+- 3.1.2 The origin of the Earth's structure: origin of the Earth, accretion, differentiation, meteorite, chondrite, solar nebula, planetary
+- 3.2.1 The plate tectonics paradigm: plate tectonics, continental drift, Wegener, sea-floor spreading, palaeomagnet, magnetic stripe, polar wandering, hot spot, mantle plume, slab pull, ridge push, convection
+- 3.2.2 Plate boundaries and igneous processes: plate boundar, subduction, ocean ridge, transform fault, constructive, destructive, island arc, partial melting, ophiolite, volcan, Benioff
+- 3.3.1 Rock mechanics: stress, strain, brittle, ductile, deformation, competence, shear, compression, tension, confining pressure
+- 3.3.2 Structural geology and plate boundaries: fold, fault, anticline, syncline, dip, strike, joint, thrust, normal fault, reverse fault, cleavage, limb, axial plane, plunge, graben, horst
+# M4 Interpreting the past
+- 4.1.1 Uniformitarianism and the rock cycle: uniformitarian, rock cycle, present is the key
+- 4.1.2 Surface processes and products: sedimentary structure, cross-bedding, ripple, desiccation crack, graded bedding, environment of deposition, palaeoenvironment, desert, fluvial, river, delta, glacial, reef, turbidite, aeolian, marine, facies
+- 4.2.1 Relative dating and biostratigraphy: biostratigraph, zone fossil, correlation, relative dating, lithostratigraph, principle of
+# M5 Petrology and economic geology
+- 5.1.1 Sedimentary processes and resources: porosity, permeability, aquifer, groundwater, coal, evaporite, aggregate, sedimentary resource, diagenesis
+- 5.2.1 Fluids in rocks: fluid, hydrothermal, water table, artesian, groundwater flow, Darcy, pore water, mineralisation
+- 5.3.1 Igneous petrology: igneous petrology, fractional crystallisation, magma differentiation, partial melting, assimilation, geochemist, phase diagram, eutectic, layered intrusion
+- 5.3.2 Mid-ocean ridges: mid-ocean ridge, oceanic crust, pillow lava, sheeted dyke, black smoker, ophiolite
+- 5.4.1 Metamorphic petrology: metamorphic facies, pressure-temperature, P-T, isograd, zone, Barrovian, recrystallisation, metasomatism
+- 5.5.1 Exploration for metals: ore, metal, exploration, geochemical survey, geophysical survey, magnetic survey, gravity survey, vein, placer, porphyry, prospect
+- 5.5.2 Resource extraction and impacts: mining, open pit, quarry, extraction, reserve, cut-off grade, spoil, tailings, acid mine drainage, environmental impact, restoration
+# M6 Geohazards
+- 6.1.1 Earthquake geology: earthquake, seismic, epicentre, focus, magnitude, Richter, moment magnitude, intensity, Mercalli, seismometer, liquefaction, tsunami
+- 6.1.2 Geohazard risk analysis: hazard, risk, prediction, monitoring, mitigation, landslide, mass movement, pyroclastic, lahar, volcanic hazard, slope stability
+- 6.1.3 Geohazards in the British Isles: British Isles, UK, subsidence, radon, coastal erosion, flooding, sinkhole, shrink-swell
+- 6.2.1 Geotechnics: geotechnic, engineering property, rock strength, RQD, shear strength, bearing capacity, site investigation, borehole
+- 6.2.2 Applied engineering geology: dam, reservoir, tunnel, road cutting, landfill, foundation, embankment, engineering, construction
+# M7 Basin analysis
+- 7.1.1 The changing Earth: atmosphere, oxygenation, banded iron, stromatolite, climate change, snowball, sea level change, palaeoclimate, Precambrian
+- 7.1.2 Evolution and applied palaeontology: evolution, adaptive radiation, palaeontolog, morphology, functional, phylogen
+- 7.1.3 Mass extinctions: mass extinction, extinction, K-Pg, K-T, Permian, impact, flood basalt, iridium
+- 7.2.1 Lagerstätten deposits: Lagerst, exceptional preservation, Burgess Shale, soft-bodied, Rhynie
+- 7.2.2 Oil and gas basins: oil, petroleum, natural gas, hydrocarbon, source rock, reservoir rock, cap rock, trap, maturation, migration, fracking, shale gas, seismic reflection
+- 7.2.3 Whole basin facies analysis: basin, facies, transgression, regression, sequence, Walther, basin analysis
+= 01 *
+= 02 *
+= 03 *
+@ H555
+# AP Applied anatomy and physiology
+- 1.1.a Skeletal and muscular systems: joint, bone, muscle, agonist, antagonist, synovial, flexion, extension, abduction, adduction, rotation, plane, axis, fibre type, slow twitch, fast twitch, motor unit, isotonic, isometric, concentric, eccentric, PNF, proprioceptive
+- 1.1.b Cardiovascular system: heart, cardiac, stroke volume, cardiac output, heart rate, blood pressure, venous return, vascular shunt, redistribution, a-VO2, conduction system, SA node, haemoglobin, cardiac hypertrophy, bradycardia
+- 1.1.c Respiratory system: breathing, lung, tidal volume, minute ventilation, gaseous exchange, alveol, partial pressure, diffusion, respiratory centre, chemoreceptor, oxyhaemoglobin, dissociation curve
+- 1.1.d Neuromuscular system: neuromuscular, motor neurone, all or none, wave summation, tetanic, muscle spindle, golgi tendon, sympathetic, parasympathetic, proprioceptor
+- 1.1.e Energy systems: ATP, ATP-PC, phosphocreatine, glycolytic, aerobic system, anaerobic, energy continuum, EPOC, oxygen deficit, lactate, OBLA, VO2 max, recovery, glycogen, mitochondria, Krebs, electron transport, energy system
+- 1.1.f Environmental effects on body systems: altitude, heat, hot, humid, thermoregulat, acclimatis, dehydration, hypoxic, cold
+# EP Exercise physiology
+- 1.2.a Diet and nutritional supplements: diet, nutrition, carbohydrate, protein, fat, vitamin, mineral, fibre, water, hydration, glycogen loading, creatine, caffeine, bicarbonate, nitrate, supplement, energy balance
+- 1.2.b Preparation and training methods: training, interval, circuit, continuous, fartlek, plyometric, flexibility, strength, periodisation, macrocycle, mesocycle, microcycle, tapering, peaking, FITT, overload, specificity, reversibility, fitness test, warm up, cool down, components of fitness, heart rate zone, Karvonen
+- 1.2.c Injury prevention and rehabilitation: injury, rehabilitat, recovery, cryotherapy, ice bath, hyperbaric, massage, sleep, compression garment, acute, chronic, concussion, sprain, strain, fracture, tendinosis, screening, protective equipment
+# BM Biomechanics
+- 1.3.a Biomechanical principles and levers: Newton's law, force, net force, balanced, unbalanced, lever, fulcrum, effort, load, mechanical advantage, centre of mass, stability, base of support, inertia, momentum, impulse, velocity, acceleration, weight, reaction force, friction, air resistance, free body
+- 1.3.b Linear, angular, fluid and projectile motion: angular, moment of inertia, angular momentum, angular velocity, projectile, parabolic, Bernoulli, lift, drag, Magnus, spin, fluid, streamlin, linear motion, distance-time, velocity-time
+# SA Skill acquisition
+- 2.1.a Skill acquisition: skill, ability, classification, continuum, open, closed, gross, fine, discrete, serial, continuous, self-paced, externally paced, transfer, practice, massed, distributed, variable, whole, part, progressive, learning theor, operant, cognitive, Gestalt, social learning, Bandura, constructivism, zone of proximal, stages of learning, guidance, visual, verbal, manual, mechanical, feedback, memory, information processing, Whiting, Welford, reaction time, Hick, psychological refractory, anticipation, schema, motor programme, plateau, learning curve, selective attention
+# SP Sports psychology
+- 2.2.a Sports psychology: personality, trait, social learning, interactionist, attitude, triadic, cognitive dissonance, persuasive communication, arousal, drive theory, inverted U, catastrophe, zone of optimal functioning, peak flow, anxiety, somatic, cognitive anxiety, state anxiety, trait anxiety, aggression, assertion, frustration-aggression, instinct theory, aggressive cue, motivation, intrinsic, extrinsic, achievement motivation, need to achieve, NAch, NAF, social facilitation, inhibition, evaluation apprehension, Zajonc, group, cohesion, Ringelmann, social loafing, Steiner, Carron, Tuckman, goal setting, SMARTER, attribution, Weiner, learned helplessness, self-efficacy, confidence, Vealey, leadership, Chelladurai, Fiedler, autocratic, democratic, laissez-faire, stress management, imagery, mental rehearsal, relaxation, thought stopping, positive self-talk, biofeedback, centring
+# SC Sport and society
+- 3.1.a Sport and society: pre-industrial, popular recreation, mob football, real tennis, rational recreation, industrial revolution, urbanisation, transport, public school, Athleticism, amateur, professional, gentleman, working class, post World War, 1950, Wolfenden, emergence, globalisation, social class, Victorian, Bloomsbury, Wenlock, church, factory, early closing, Saturday half day, Lord's, Wimbledon, NGB
+# CI Contemporary issues in physical activity and sport
+- 3.2.a Contemporary issues: ethics, sportsmanship, gamesmanship, win ethic, Lombardian, deviance, drug, PED, doping, WADA, UKAD, blood doping, EPO, anabolic, violence, hooligan, gambling, betting, match fixing, commercialis, sponsorship, media, golden triangle, Americanisation, technology, hawk-eye, TMO, VAR, Olympic, Paralympic, legacy, hosting, participation, barriers, Sport England, routes to sporting excellence, talent identification, UK Sport, Sport for all, health and fitness, obesity, inclusion, equal opportunit, discrimination, stereotyp, women, disability, BAME, social media, celebrity, role model
+= 01 AP EP BM
+= 02 SA SP
+= 03 SC CI
+@ H404 H405 H406
+# CA Core content
+- 1 Identifying requirements: user, stakeholder, client, requirement, primary user, needs, wants, design brief, specification, ergonomic, anthropometric, accessib, inclusive design, usability
+- 2 Learning from existing products and practice: existing product, product analysis, iconic, designer, design movement, Bauhaus, Art Deco, Arts and Crafts, Modernism, Postmodern, Memphis, Dyson, Starck, Rams, Morris, Brunel, Ive, Eames, history of design, disassembl, primary research, secondary research
+- 3 Implications of wider issues: sustainab, environment, life cycle, LCA, recycl, reuse, circular economy, carbon footprint, ethical, social, moral, cultural, legislation, patent, copyright, trademark, intellectual property, global, fair trade, planned obsolescence, end of life, energy, emissions, WEEE
+- 4 Design thinking and communication: sketch, drawing, rendering, CAD, model, prototype, iterative, iteration, communication, orthographic, isometric, exploded, annotation, modelling, virtual, simulation, presentation, collaboration, design thinking, idea, concept
+- 5 Material and component considerations: material, propert, metal, alloy, ferrous, non-ferrous, aluminium, steel, polymer, plastic, thermoplastic, thermoset, timber, wood, composite, smart material, modern material, fibre, fabric, yarn, natural fibre, synthetic, blend, component, finish, coating, density, tensile, hardness, toughness, conductiv, stock form, standard component, fastening
+- 6 Technical understanding: structure, force, load, stress, mechanism, lever, linkage, gear, cam, pulley, electronic, circuit, sensor, microcontroller, programm, system, input, process, output, feedback, power, energy, battery, motor, function, performance, calculation, torque, voltage, current, resistance, seam, pattern, garment construction, drape, stitch
+- 7 Manufacturing processes and techniques: manufactur, process, injection mould, blow mould, vacuum form, extrusion, casting, die cast, forging, press, CNC, CAM, laser cut, 3D print, additive, machining, milling, turning, welding, brazing, joining, adhesive, scale of production, one-off, batch, mass production, continuous, just in time, lean, jig, template, quality control, tolerance, lay plan, cutting, dye, print, embellish
+- 8 Viability of design solutions: viable, viability, cost, market, testing, evaluat, feasib, commercial, marketing, brand, consumer, unit cost, profit, investment
+- 9 Health and safe practice: health, safety, risk assessment, hazard, COSHH, PPE, safe, legislation, British Standard, BSI, kitemark, CE mark, UKCA, regulation
+= 01 *
+= 02 *

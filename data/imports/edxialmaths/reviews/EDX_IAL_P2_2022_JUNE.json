@@ -1,0 +1,374 @@
+{
+ "paper_id": "EDX_IAL_P2_2022_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "8c6af286f0c00298ec088b0348cc3ee3eafe8fdecf078bde506f98b29c8adbb6",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Expand a binomial with integer coefficients to four terms",
+     "difficulty_basis": "Direct use of the binomial expansion",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Complete a table of values for a log function",
+     "difficulty_basis": "Calculator evaluation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Estimate an integral using the trapezium rule with the table",
+     "difficulty_basis": "Trapezium rule on table values",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use the part (b) estimate to estimate a related integral",
+     "difficulty_basis": "Need to split and reuse the integral",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(i)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Disprove a statement about primes using a counter example",
+     "difficulty_basis": "Single counter example",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1",
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove AB is a diameter using the angle in a semicircle",
+     "difficulty_basis": "Gradients or vectors then circle property",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve simultaneous equations with logarithms and surds",
+     "difficulty_basis": "Logs in base 4 with surd answers",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1",
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve a trigonometric equation by using tan = sin/cos",
+     "difficulty_basis": "Identity then solve in a shifted interval",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show a quadratic in r from conditions on terms of a geometric sequence",
+     "difficulty_basis": "Show-that with two conditions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the quadratic and use convergence to find u1",
+     "difficulty_basis": "Choose valid r then find first term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the sum to infinity",
+     "difficulty_basis": "Direct use of formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1",
+      "EDX_IAL_MATH_P2_8_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use the factor theorem and a definite integral to find A and B",
+     "difficulty_basis": "Two conditions, simultaneous equations",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Differentiate a polynomial with negative powers",
+     "difficulty_basis": "Routine term-by-term differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the stationary points of the curve",
+     "difficulty_basis": "Solve cubic-type equation for derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Sketch a decaying exponential graph",
+     "difficulty_basis": "Standard shape",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the value of lambda from a half-life condition",
+     "difficulty_basis": "Logarithms or roots to solve",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate the carbon-14 predicted for an item",
+     "difficulty_basis": "Substitution into the formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3",
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use logarithms to find the age of Item B",
+     "difficulty_basis": "Solve an exponential equation for time",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_6"
+     ],
+     "difficulty": "medium",
+     "summary": "Show l and C intersect when a quadratic holds",
+     "difficulty_basis": "Substitution of line into circle",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_4"
+     ],
+     "difficulty": "hard",
+     "summary": "Use a repeated root to show 5r^2 = (k + p)^2",
+     "difficulty_basis": "Discriminant with parameters, factor manipulation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "difficulty": "hard",
+     "summary": "Use geometry of a tangent and AB = 2r to find k",
+     "difficulty_basis": "Several circle properties combined",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

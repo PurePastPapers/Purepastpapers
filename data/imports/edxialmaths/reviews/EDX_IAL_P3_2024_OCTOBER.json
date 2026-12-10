@@ -1,0 +1,434 @@
+{
+ "paper_id": "EDX_IAL_P3_2024_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "d6e3aae65983951f911e6d0eb4b464c38a54d1992049c24a6f86738e6715bcca",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_2",
+      "EDX_IAL_MATH_P3_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use tan^2=sec^2-1 to get a quadratic in sec and solve in an interval",
+     "difficulty_basis": "Identity, quadratic, reciprocal and interval handling",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find dx/dy for x defined in terms of y",
+     "difficulty_basis": "Direct differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find P where tangent is vertical so dx/dy=0",
+     "difficulty_basis": "Reciprocal gradient reasoning and coordinates",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve f(∣x∣)=48 for a quadratic with modulus argument",
+     "difficulty_basis": "Split cases and reject invalid roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve inequality with modulus of f(x) and a rational term",
+     "difficulty_basis": "Case analysis with inequality over x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Initial number of bacteria from log model",
+     "difficulty_basis": "Substitute t=0 and undo log",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rewrite log model as N=ab^t and find a and b",
+     "difficulty_basis": "Convert log equation to exponential form",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rate of growth at t=5 by differentiating N=ab^t",
+     "difficulty_basis": "Differentiate exponential and evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand sin3x into P sin x + Q sin^3 x",
+     "difficulty_basis": "Compound and double angle then Pythagorean",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_2_3",
+      "EDX_IAL_MATH_P3_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve 2 sin3 theta = 5 sin2 theta using part (a)",
+     "difficulty_basis": "Factor, solve cubic factors and quadratic in interval",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Evaluate gf(2)",
+     "difficulty_basis": "Two substitutions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find inverse of f with restricted domain",
+     "difficulty_basis": "Rearrange rational function",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve gg(x)=126",
+     "difficulty_basis": "Compose, reduce and solve a quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate quotient with fractional power and show factored form",
+     "difficulty_basis": "Quotient rule and simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the minimum turning point P",
+     "difficulty_basis": "Solve f'(x)=0 and evaluate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Range of g(x)=-4f(x) using minimum of f",
+     "difficulty_basis": "Transform range with reflection and stretch",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Image of Q under combined stretch and translation",
+     "difficulty_basis": "Order of transformations applied to coordinates",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Initial heart rate by substituting t=0",
+     "difficulty_basis": "Direct substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Long term value as t grows",
+     "difficulty_basis": "Limit of exponentials",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find T where heart rate is maximum using calculus",
+     "difficulty_basis": "Differentiate, solve exponential and take logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_3_1",
+      "EDX_IAL_MATH_P3_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show M satisfies given equation by rearranging",
+     "difficulty_basis": "Algebra with exponentials and logs",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Iterate to find M to 4 d.p.",
+     "difficulty_basis": "Repeated calculator iteration",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate rational function with quotient rule and simplify",
+     "difficulty_basis": "Quotient rule with simplification",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_3"
+     ],
+     "difficulty": "medium",
+     "summary": "Show normal equation at P given gradient there",
+     "difficulty_basis": "Gradient at P and perpendicular line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rewrite f(x) as Ax+B+D/(2x+1) using division",
+     "difficulty_basis": "Polynomial division of rational expression",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P3_5_2",
+      "EDX_IAL_MATH_P3_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Exact area of R using integration and ln term",
+     "difficulty_basis": "Triangle and integral split with log result",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

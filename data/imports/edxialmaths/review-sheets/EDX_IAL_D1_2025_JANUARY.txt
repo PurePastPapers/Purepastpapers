@@ -1,0 +1,30 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2025_JANUARY.json
+1 | a | 1.2 | e | Pack eleven numbers into bins of size 55 using first-fit | Routine algorithm
+1 | b | 1.2 | m | Quick sort into descending order, showing passes and pivots | Several passes to track carefully
+1 | c | 1.2 | e | Pack the numbers using first-fit decreasing | Routine, list already sorted
+2 | a(ii) | 2.2 | m | Apply Dijkstra from A to J and state the shortest length | Routine algorithm on nine nodes
+2 | b | 3.1 | m | Pair odd nodes to find length of closed inspection route | Several pairings to compare
+2 | c(ii) | 3.1 | h | Choose finish point minimising route and find difference in lengths | Must compare several end-node choices
+3 | a | 1.1 | m | Complete trace table for a flowchart with a=1980, b=462 | Careful multi-step trace
+3 | b | 1.1 | m | Explain how output h relates to inputs a and b | Recognise the algorithm's purpose
+4 | a | 4.1 | m | Draw the activity network from the precedence table with minimum dummies | Many activities; dummy placement needs care
+4 | b | 4.3 | m | Determine which other activities are critical from given durations | Must work out event times
+5 | a | 5.1 | e | State the profit objective in x, y, z | Direct from the context
+5 | b | 5.1 | m | Show the ingredient constraint is 3x+5y+4z<=1200 | Need to set up a proportion argument
+5 | c | 5.1 | m | Form three constraints from percentage and ratio conditions | Several conditions to translate
+6 | a | 3.2 | e | Explain classical versus practical Travelling Salesman Problem | Recall of definitions
+6 | b | 2.1 | m | Apply Prim's algorithm from A on a distance table | Routine algorithm on ten nodes
+6 | c | 3.3 3.2 | e | Double the MST weight for an initial upper bound | Direct from part (b)
+6 | d | 3.4 | m | Apply nearest neighbour from A and give the route | Routine algorithm on ten nodes
+6 | e | 3.4 3.3 | e | Pick the better nearest neighbour upper bound with reason | Compare two numbers
+6 | f | 3.3 | m | Delete A, find MST of rest plus two shortest arcs for lower bound | Several steps with table
+6 | g | 3.3 | e | State the interval containing the optimal route length | Combine best bounds
+7 | a | 4.1 | m | Explain the purpose of a given dummy activity | Needs understanding of precedence
+7 | b | 4.3 | m | Complete early and late event times on the network | Forward and backward pass
+7 | c | 4.3 | e | State the critical activities | Read from event times
+7 | d | 4.4 | m | Calculate the maximum delay for activity K using total float | Float calculation with clear working
+7 | e | 4.4 | m | Draw a Gantt chart for the project | Needs float and ordering of activities
+7 | f | 4.4 | m | Use the Gantt chart to give a lower bound on workers | Must justify with workers, activities and times
+8 | a | 5.2 | e | State four inequalities defining the feasible region | Read from the graph
+8 | b | 5.2 | h | Determine the objective function from given max and min values | Unfamiliar reverse setting
+8 | c | 5.3 | m | State the minimum integer solution | Check integer points near the vertex

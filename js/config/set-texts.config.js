@@ -78,6 +78,276 @@ export const SET_TEXTS = Object.freeze({
       },
     ],
   },
+  EDX_IGCSE_ENGLIT_4ET1: {
+    "slots": [
+      {
+        "id": "prose",
+        "label": "Paper 1, Section C: modern prose",
+        "options": [
+          {
+            "id": "to-kill-a-mockingbird",
+            "title": "To Kill a Mockingbird",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_1"
+            ]
+          },
+          {
+            "id": "of-mice-and-men",
+            "title": "Of Mice and Men",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_2"
+            ]
+          },
+          {
+            "id": "the-whale-rider",
+            "title": "The Whale Rider",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_3"
+            ]
+          },
+          {
+            "id": "the-joy-luck-club",
+            "title": "The Joy Luck Club",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_4"
+            ]
+          },
+          {
+            "id": "things-fall-apart",
+            "title": "Things Fall Apart",
+            "points": [
+              "EDX_IGCSE_ENGLIT_M_5"
+            ]
+          }
+        ],
+        "elsewhere": "Klara and the Sun, Western Lane (no public papers yet)"
+      },
+      {
+        "id": "drama",
+        "label": "Paper 2, Section A: modern drama",
+        "options": [
+          {
+            "id": "a-view-from-the-bridge",
+            "title": "A View from the Bridge",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_1"
+            ]
+          },
+          {
+            "id": "an-inspector-calls",
+            "title": "An Inspector Calls",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_2"
+            ]
+          },
+          {
+            "id": "the-curious-incident-of-the-dog-",
+            "title": "The Curious Incident of the Dog in the Night-time",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_3"
+            ]
+          },
+          {
+            "id": "kindertransport",
+            "title": "Kindertransport",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_4"
+            ]
+          },
+          {
+            "id": "death-and-the-king-s-horseman",
+            "title": "Death and the King’s Horseman",
+            "points": [
+              "EDX_IGCSE_ENGLIT_D_5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heritage",
+        "label": "Paper 2, Section B: literary heritage text",
+        "options": [
+          {
+            "id": "romeo-and-juliet",
+            "title": "Romeo and Juliet",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_1"
+            ]
+          },
+          {
+            "id": "macbeth",
+            "title": "Macbeth",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_2"
+            ]
+          },
+          {
+            "id": "the-merchant-of-venice",
+            "title": "The Merchant of Venice",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_3"
+            ]
+          },
+          {
+            "id": "pride-and-prejudice",
+            "title": "Pride and Prejudice",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_4"
+            ]
+          },
+          {
+            "id": "great-expectations",
+            "title": "Great Expectations",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_5"
+            ]
+          },
+          {
+            "id": "the-scarlet-letter",
+            "title": "The Scarlet Letter",
+            "points": [
+              "EDX_IGCSE_ENGLIT_H_6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  EDX_IGCSE_ENGLIT_4XET1: {
+    "slots": [
+      {
+        "id": "prose",
+        "label": "Unit 1, Section C: modern prose",
+        "options": [
+          {
+            "id": "to-kill-a-mockingbird",
+            "title": "To Kill a Mockingbird",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_1"
+            ]
+          },
+          {
+            "id": "of-mice-and-men",
+            "title": "Of Mice and Men",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_2"
+            ]
+          },
+          {
+            "id": "the-whale-rider",
+            "title": "The Whale Rider",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_3"
+            ]
+          },
+          {
+            "id": "the-joy-luck-club",
+            "title": "The Joy Luck Club",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_4"
+            ]
+          },
+          {
+            "id": "things-fall-apart",
+            "title": "Things Fall Apart",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_M_5"
+            ]
+          }
+        ],
+        "elsewhere": "Klara and the Sun, Western Lane (no public papers yet)"
+      },
+      {
+        "id": "drama",
+        "label": "Unit 2, Section A: modern drama",
+        "options": [
+          {
+            "id": "a-view-from-the-bridge",
+            "title": "A View from the Bridge",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_1"
+            ]
+          },
+          {
+            "id": "an-inspector-calls",
+            "title": "An Inspector Calls",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_2"
+            ]
+          },
+          {
+            "id": "the-curious-incident-of-the-dog-",
+            "title": "The Curious Incident of the Dog in the Night-time",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_3"
+            ]
+          },
+          {
+            "id": "kindertransport",
+            "title": "Kindertransport",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_4"
+            ]
+          },
+          {
+            "id": "death-and-the-king-s-horseman",
+            "title": "Death and the King’s Horseman",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_D_5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heritage",
+        "label": "Unit 2, Section B: literary heritage text",
+        "options": [
+          {
+            "id": "romeo-and-juliet",
+            "title": "Romeo and Juliet",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_1"
+            ]
+          },
+          {
+            "id": "macbeth",
+            "title": "Macbeth",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_2"
+            ]
+          },
+          {
+            "id": "the-merchant-of-venice",
+            "title": "The Merchant of Venice",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_3"
+            ]
+          },
+          {
+            "id": "pride-and-prejudice",
+            "title": "Pride and Prejudice",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_4"
+            ]
+          },
+          {
+            "id": "great-expectations",
+            "title": "Great Expectations",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_5"
+            ]
+          },
+          {
+            "id": "the-scarlet-letter",
+            "title": "The Scarlet Letter",
+            "points": [
+              "EDX_IGCSE_ENGLITMOD_H_6"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   EDUQAS_GCSE_ENGLIT_C720QS: {
     slots: [
       {
@@ -137,5 +407,6 @@ export const SET_TEXTS = Object.freeze({
   AQA_GCSE_RS_8062: {"noun": "options", "slots": [{"id": "religions", "label": "Paper 1: your two religions", "pick": 2, "pick_words": "the two religions you study", "options": [{"id": "christianity", "title": "Christianity", "prefixes": ["AQA_GCSE_RS_CHR_"]}, {"id": "islam", "title": "Islam", "prefixes": ["AQA_GCSE_RS_ISL_"]}], "elsewhere": "Buddhism, Catholic Christianity, Hinduism, Judaism, Sikhism"}, {"id": "themes", "label": "Paper 2: your four themes", "pick": 4, "pick_words": "the four themes you study", "options": [{"id": "theme-a", "title": "Relationships and families", "points": ["AQA_GCSE_RS_THEMES_A"]}, {"id": "theme-b", "title": "Religion and life", "points": ["AQA_GCSE_RS_THEMES_B"]}, {"id": "theme-c", "title": "The existence of God and revelation", "points": ["AQA_GCSE_RS_THEMES_C"]}, {"id": "theme-d", "title": "Religion, peace and conflict", "points": ["AQA_GCSE_RS_THEMES_D"]}, {"id": "theme-e", "title": "Religion, crime and punishment", "points": ["AQA_GCSE_RS_THEMES_E"]}, {"id": "theme-f", "title": "Religion, human rights and social justice", "points": ["AQA_GCSE_RS_THEMES_F"]}]}]},
   AQA_ALEVEL_POL_7152: {"noun": "options", "slots": [{"id": "ideology", "label": "Paper 3: your other ideology", "options": [{"id": "nationalism", "title": "Nationalism", "points": ["AQA_POL_3.3.2.1"]}, {"id": "feminism", "title": "Feminism", "points": ["AQA_POL_3.3.2.2"]}, {"id": "multiculturalism", "title": "Multiculturalism", "points": ["AQA_POL_3.3.2.3"]}, {"id": "anarchism", "title": "Anarchism", "points": ["AQA_POL_3.3.2.4"]}, {"id": "ecologism", "title": "Ecologism", "points": ["AQA_POL_3.3.2.5"]}]}]},
   OCR_GCSE_HIST_J411: {"noun": "options", "slots": [{"id": "thematic", "label": "Paper 1: British thematic study", "options": [{"id": "crime", "title": "Crime and Punishment, c.1250 to present", "prefixes": ["OCR_GCSE_HIST_CRIME_"]}]}, {"id": "british-depth", "label": "Paper 1: British depth study", "options": [{"id": "norman", "title": "The Norman Conquest, 1065–1087", "prefixes": ["OCR_GCSE_HIST_NORMAN_"]}]}, {"id": "period", "label": "Paper 3: world period study", "options": [{"id": "viking", "title": "Viking Expansion, c.750–c.1050", "prefixes": ["OCR_GCSE_HIST_VIKING_"]}]}, {"id": "world-depth", "label": "Paper 3: world depth study", "options": [{"id": "nazi", "title": "Living under Nazi Rule, 1933–1945", "prefixes": ["OCR_GCSE_HIST_NAZI_"]}]}]},
+  EDX_IGCSE_HIST_4HI1: {"noun": "options", "slots": [{"id": "p1", "label": "Paper 1: your two depth studies", "options": [{"id": "d1", "title": "D1 The French Revolution, c1780–99", "prefixes": ["EDX_IGCSE_HIST_D1_"]}, {"id": "d2", "title": "D2 Development of a nation: unification of Italy, 1848–70", "prefixes": ["EDX_IGCSE_HIST_D2_"]}, {"id": "d3", "title": "D3 Germany: development of dictatorship, 1918–45", "prefixes": ["EDX_IGCSE_HIST_D3_"]}, {"id": "d4", "title": "D4 Colonial rule and the nationalist challenge in India, 1919–47", "prefixes": ["EDX_IGCSE_HIST_D4_"]}, {"id": "d5", "title": "D5 Dictatorship and conflict in the USSR, 1924–53", "prefixes": ["EDX_IGCSE_HIST_D5_"]}, {"id": "d6", "title": "D6 A world divided: superpower relations, 1943–72", "prefixes": ["EDX_IGCSE_HIST_D6_"]}, {"id": "d7", "title": "D7 A divided union: civil rights in the USA, 1945–74", "prefixes": ["EDX_IGCSE_HIST_D7_"]}, {"id": "d8", "title": "D8 South Africa: from union to the end of apartheid, 1948–94", "prefixes": ["EDX_IGCSE_HIST_D8_"]}], "pick": 2}, {"id": "p2a", "label": "Paper 2 Section A: historical investigation", "options": [{"id": "a1", "title": "A1 The origins and course of the First World War, 1905–18", "prefixes": ["EDX_IGCSE_HIST_A1_"]}, {"id": "a2", "title": "A2 Russia and the Soviet Union, 1905–24", "prefixes": ["EDX_IGCSE_HIST_A2_"]}, {"id": "a3", "title": "A3 The USA, 1918–41", "prefixes": ["EDX_IGCSE_HIST_A3_"]}, {"id": "a4", "title": "A4 The Vietnam Conflict, 1945–75", "prefixes": ["EDX_IGCSE_HIST_A4_"]}, {"id": "a5", "title": "A5 East Germany, 1958–90", "prefixes": ["EDX_IGCSE_HIST_A5_"]}]}, {"id": "p2b", "label": "Paper 2 Section B: breadth study in change", "options": [{"id": "b1", "title": "B1 America: from new nation to divided union, 1783–1877", "prefixes": ["EDX_IGCSE_HIST_B1_"]}, {"id": "b2", "title": "B2 Changes in medicine, c1848–c1948", "prefixes": ["EDX_IGCSE_HIST_B2_"]}, {"id": "b3", "title": "B3 Japan in transformation, 1853–1945", "prefixes": ["EDX_IGCSE_HIST_B3_"]}, {"id": "b4", "title": "B4 China: conflict, crisis and change, 1900–89", "prefixes": ["EDX_IGCSE_HIST_B4_"]}, {"id": "b5", "title": "B5 The changing role of international organisations: the League and the UN, 1919–c2011", "prefixes": ["EDX_IGCSE_HIST_B5_"]}, {"id": "b6", "title": "B6 The changing nature of warfare and international conflict, 1919–2011", "prefixes": ["EDX_IGCSE_HIST_B6_"]}, {"id": "b7", "title": "B7 The Middle East: conflict, crisis and change, 1917–2012", "prefixes": ["EDX_IGCSE_HIST_B7_"]}, {"id": "b8", "title": "B8 Diversity, rights and equality in Britain, 1914–2010", "prefixes": ["EDX_IGCSE_HIST_B8_"]}]}]},
   EDX_ALEVEL_HIST_9HI0: {"noun": "options", "slots": [{"id": "p1", "label": "Paper 1: breadth study", "options": [{"id": "1h", "title": "1H: Britain transformed, 1918–97", "prefixes": ["EDX_HIST_1H_"]}]}, {"id": "p2", "label": "Paper 2: depth study", "options": [{"id": "2h2", "title": "2H.2: The USA, 1955–92: conformity and challenge", "prefixes": ["EDX_HIST_2H2_"]}]}, {"id": "p3", "label": "Paper 3: themes in breadth with aspects in depth", "options": [{"id": "33", "title": "33: The witch craze in Britain, Europe and North America, c1580–c1750", "prefixes": ["EDX_HIST_33_"]}]}]},
 });

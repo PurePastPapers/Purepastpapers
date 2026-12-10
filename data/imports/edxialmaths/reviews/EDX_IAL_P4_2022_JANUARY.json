@@ -1,0 +1,340 @@
+{
+ "paper_id": "EDX_IAL_P4_2022_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "8b686740eb603955a2f2b6d7656af3c0be082b44ada9f3795ee57532e9a349c7",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_1"
+     ],
+     "difficulty": "medium",
+     "summary": "Find tangent to an implicitly defined curve at P",
+     "difficulty_basis": "Implicit differentiation with products",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (1+4x/3)^(1/3) to three non-zero terms",
+     "difficulty_basis": "Binomial series with fractional index",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use expansion to approximate a cube root",
+     "difficulty_basis": "Choose x, rearrange to rational value",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P3_2_3"
+     ],
+     "difficulty": "hard",
+     "summary": "Eliminate t to get Cartesian equation",
+     "difficulty_basis": "Double-angle identity, range of x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_2_1",
+      "EDX_IAL_MATH_P4_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Rewrite Cartesian form as partial fractions",
+     "difficulty_basis": "Decompose a rational function",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show surface area of icosahedron is 5 root 3 x^2",
+     "difficulty_basis": "Multiply face area by 20",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show dV/dA equals given expression",
+     "difficulty_basis": "Chain rule with x as parameter",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_2",
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find rate of change of volume at x=2",
+     "difficulty_basis": "Chain rule with given rate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show area of R as an integral in t",
+     "difficulty_basis": "Parametric area, find K",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate by substitution, find exact area",
+     "difficulty_basis": "Substitution with limits and surds",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by contradiction that sequence is not geometric",
+     "difficulty_basis": "Assume common ratio, reach contradiction",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show volume of revolution integral and find K",
+     "difficulty_basis": "Square the function",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_2",
+      "EDX_IAL_MATH_P4_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Integrate by parts twice for exact volume",
+     "difficulty_basis": "Repeated parts with exponentials",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Write vector equation of line through A and B",
+     "difficulty_basis": "Position and direction vector",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show two lines do not meet",
+     "difficulty_basis": "Equate components, inconsistent system",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_7_7",
+      "EDX_IAL_MATH_P4_7_6"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find acute angle between AC and l2",
+     "difficulty_basis": "Scalar product of vectors",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_5_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P3_4_2"
+     ],
+     "difficulty": "easy",
+     "summary": "Differentiate (1+2 ln y)^(-2) with respect to y",
+     "difficulty_basis": "Chain rule",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find general solution by separating variables",
+     "difficulty_basis": "Separation, trig integral, use of part (a)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P4_6_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find particular solution and constant A",
+     "difficulty_basis": "Substitute condition, rearrange",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

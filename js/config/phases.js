@@ -29,12 +29,16 @@ export const PHASES = [
     id: 4,
     status: 'pilot',
     title: 'AI marking',
-    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to verified Reach Free School accounts and approved developer accounts.',
+    summary: 'Suggested marks for typed and handwritten answers on supported questions. The pilot is available to verified Reach Free School accounts, site administrators and approved Teacher Terminal staff.',
   },
 ];
 
 export const FEATURES = {
   teacherTerminal: { phase: 1, enabled: false },
+  // The 100% page (js/ui/views/complete.js): progress towards every past paper question.
+  // Off: only accounts on the early-access list (ppp_preview_private.member, feature
+  // 'completion') see it. On: every signed-in student gets the tab.
+  completion: { phase: 1, enabled: false },
   officialPastPapers: { phase: 1, enabled: true },
   customPractice: { phase: 1, enabled: true },
   dataHub: { phase: 1, enabled: true },

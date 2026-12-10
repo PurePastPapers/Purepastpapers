@@ -6,6 +6,7 @@ import { icon } from '../icons.js';
 import { getSubject, getSubjects } from '../../data/content-repository.js';
 import { teacherCanSee } from './join-class.js?v=join-1';
 import { classHomework, classSubject, initMarkbook, openBook, shelf } from './terminal-book.js';
+import { boardAllowed, schoolBoards } from '../../data/school-boards.js';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
 const card = (title, body) => html`<section class="card ruled stack"><h2 class="card__title">${title}</h2>${body}</section>`;
@@ -13,7 +14,11 @@ const subjectLabel = s => s ? `${s.level} ${s.subject} (${s.board} ${s.spec_code
 const LEVEL_ORDER = ['A-Level', 'Level 3', 'GCSE', 'Level 1/2'];
 // Subject picker for a new class, grouped by level. One class is for one subject.
 // The teacher's own subjects (Account > Subjects I teach) come first.
+// The school's exam boards (schools step 4), set by mount before drawing. A class's current
+// subject always stays in its own list, even if the school has since chosen another board.
+let boardRules = null;
 function subjectSelect(subjects, taken, selected = '', mine = []) {
+  subjects = subjects.filter(s => s.subject_id === selected || boardAllowed(boardRules, s));
   const levels = [...new Set(subjects.map(s => s.level))].sort((a, b) => (LEVEL_ORDER.indexOf(a) + 99) % 99 - (LEVEL_ORDER.indexOf(b) + 99) % 99);
   const option = (s, prefix = '') => html`<option value="${s.subject_id}" ${s.subject_id === selected ? 'selected' : ''} data-name="${s.level} ${s.subject}">${prefix}${s.subject} · ${s.board} ${s.spec_code}${taken.has(s.subject_id) ? ' (you have a class for this)' : ''}</option>`;
   const own = subjects.filter(s => mine.includes(s.subject_id));
@@ -23,8 +28,25 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
     ${own.length ? html`<optgroup label="Your subjects">${own.map(s => option(s, s.level + ' '))}</optgroup>` : ''}
     ${levels.map(level => rest.some(s => s.level === level) ? html`<optgroup label="${own.length ? `Other ${level}` : level}">${rest.filter(s => s.level === level).map(s => option(s))}</optgroup>` : '')}
     </select></label>
+    ${boardRules?.byCourse.size ? html`<p class="small muted" style="margin-top:-4px">Only the exam boards ${boardRules.school} uses are listed. <a href="#/teacher/school">See your school’s exam boards</a>.</p>` : ''}
     ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
+
+// Senior leaders (and site owners) get a "Your school" strip with big buttons; other teachers
+// keep a small link to look at the school's exam boards.
+const schoolLink = school => {
+  if (!school || !(school.school_id || school.is_admin)) return '';
+  if (!(school.role === 'slt' || school.is_admin)) return html`<p class="small tt-school"><a href="#/teacher/school">See your school’s exam boards</a>${school.school ? html` · ${school.school}` : ''}</p>`;
+  const go = tab => `#/teacher/school/progress${tab ? `?tab=${tab}` : ''}`;
+  return html`<section class="card ruled tt-slt"><i class="tape tape--c" aria-hidden="true"></i>
+    <div><h2 class="card__title">Your school</h2><p class="small muted">${school.school || 'Your school'}${school.role === 'slt' ? ' · Senior leadership' : ' · Administrator'}</p></div>
+    <nav class="row tt-slt__links" aria-label="School tools">
+      <a class="btn btn--sm" href="${go('pupils')}">${icon('user', { size: 16 })}<span>Every pupil</span></a>
+      <a class="btn btn--sm" href="${go('')}">${icon('chart', { size: 16 })}<span>Subjects and spec points</span></a>
+      <a class="btn btn--sm" href="${go('staff')}">${icon('users', { size: 16 })}<span>Staff and classes</span></a>
+      <a class="btn btn--sm" href="#/teacher/school">Exam boards</a></nav>
+  </section>`;
+};
 
 const EXTRA_TIME = [0, 10, 25, 50, 100];
 const extraTimeSelect = m => {
@@ -127,8 +149,8 @@ export function classSettings(c, subject, subjects, homeworkCount, mine = []) {
     ${classTeachers(c)}
   </div><div class="account-col">
     ${card('Marking and homework', html`
-      ${toggle('ai_enabled', 'Allow AI marking', 'Lets you choose "AI marked" when you set homework. You check every AI mark.', c.ai_enabled)}
-      ${choice('default_marking', 'Default marking', 'Picked first when you set homework.', [['self', 'Self-marked'], ['ai', 'AI marked, teacher checks', !c.ai_enabled], ['teacher', 'Teacher marked']], c.default_marking || 'self')}
+      ${toggle('ai_enabled', 'Allow AI for this class', 'Turns on the AI mistakes summary in the Class data hub. AI marking for homework is coming soon.', c.ai_enabled)}
+      ${choice('default_marking', 'Default marking', 'Picked first when you set homework.', [['self', 'Self-marked'], ['ai', 'AI marked (coming soon)', true], ['teacher', 'Teacher marked']], c.default_marking === 'ai' ? 'teacher' : c.default_marking || 'self')}
       ${choice('default_scheme_visibility', 'Pupils see the mark scheme', 'The default for new homework.', [['each', 'After each answer'], ['after_submit', 'After handing in'], ['never', 'Not at all']], c.default_scheme_visibility || 'each')}
       ${toggle('mark_by_question', 'Mark one question across the class', 'See every pupil\'s answer to one question, one after another.', !!c.mark_by_question)}
       ${toggle('accept_late', 'Accept late hand-ins', 'Late work is still handed in and labelled late. Turn off to close homework at its due time.', c.accept_late !== false)}
@@ -176,6 +198,7 @@ export async function mount(element, context) {
   const withTeachers = async c => c && Object.assign(c, (await teacherInfo).get(c.id) || {});
   const detail = classId ? await withTeachers(await api.teacherClass({ class_id: classId })) : null;
   const subjects = pupil ? [] : await getSubjects();
+  boardRules = pupil ? null : await schoolBoards();
   // The teacher's own subjects go first in the subject picker. None if the functions are not deployed.
   const mine = pupil || typeof api.teacherMySubjects !== 'function' ? Promise.resolve([]) : api.teacherMySubjects().then(r => r?.subjects || [], () => []);
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
@@ -196,8 +219,9 @@ export async function mount(element, context) {
     hw.homework = hw.homework.map(h => ({ ...h, visible_at: extra.get(h.homework_id)?.visible_at ?? h.visible_at, extensions: extra.get(h.homework_id)?.extensions ?? h.extensions }));
     content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
   } else {
-    const [all, invites] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : []]);
-    content = html`${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects, await mine)}${archivedClasses(all.filter(c => c.archived))}`;
+    const [all, invites, school] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : [],
+      typeof api.mySchool === 'function' ? api.mySchool().catch(() => null) : null]);
+    content = html`${schoolLink(school)}${teacherInvitesCard(invites, subjects)}${await teacherHome(all.filter(c => !c.archived), subjects, await mine)}${archivedClasses(all.filter(c => c.archived))}`;
   }
   const crumbs = settings ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: detail.name, href: classUrl(classId) }, { label: 'Settings' }]
     : detail ? [{ label: 'Teacher terminal', href: '#/teacher' }, { label: title }] : [];

@@ -20,6 +20,7 @@ import { resolvePracticeMode, testEntries, testPool } from '../../engine/practic
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
+import { furtherMathsOptionBooklet, synergyPracticeResourcePanel } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
@@ -47,6 +48,8 @@ import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=marking-ink-2';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
+import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
+import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 
 /** Question sources. The AI options unlock when Phase 2 is enabled in phases.js. */
 const SOURCE_CHOICES = [
@@ -123,6 +126,20 @@ const toggle = (list, value) => (list.includes(value) ? list.filter((item) => it
 
 let pendingChoiceFocus;
 
+
+// Questions whose official stimulus (e.g. a listening recording) is not public are kept out of
+// practice. Say so, with the board's reason, so a near-empty bank is not a mystery.
+function unavailableStimulusBanner(bundle, links) {
+  const held = bundle.questions.filter((question) => question.context?.required_stimulus_unavailable);
+  if (!held.length) return '';
+  const reasons = [...new Set(held.map((question) => question.context.required_stimulus_unavailable))];
+  const board = bundle.subject.board || 'the exam board';
+  const reason = held.some((question) => /recording/i.test(question.context.required_stimulus_unavailable))
+    ? `They need ${board}'s listening recordings, which are not public. Use the official papers with your teacher's copy of the recordings.`
+    : reasons.length === 1 ? reasons[0] : 'The original materials they need could not be included.';
+  return banner(html`${plural(held.length, 'question')} from this subject's papers ${held.length === 1 ? 'is' : 'are'} not in practice. ${reason} <a href="${links.papers(bundle.subject.subject_id, 'real_past_paper')}">See them in Past papers</a>.`, { type: 'warn' });
+}
+
 export async function mount(element, context) {
   const choiceFocus = pendingChoiceFocus;
   pendingChoiceFocus = undefined;
@@ -146,6 +163,8 @@ export async function mount(element, context) {
   const hwRole = teaching || !user ? 'none' : await homeworkRole();
   const canSetHw = hwRole !== 'none';
   const canStart = hwRole !== 'teacher';
+  // Answer boxes, marking and attempt tags are for pupils; teachers only browse and pick.
+  const pupilTools = !teaching && canStart;
   const subjectIds = api.getProgress().enrolled_subjects;
   const [student] = await Promise.all([
     loadStudent(requested ? [...subjectIds, requested] : subjectIds),
@@ -162,7 +181,7 @@ export async function mount(element, context) {
       : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
   const teacherHref = (path = '') => `#/teacher/class/${encodeURIComponent(teacherClass.id)}${path}`;
   const head = (crumb) => teaching ? html`<div class="hw-banner" role="note"><div><b>Teacher mode:</b> setting homework for <b>${teacherClass.name}</b>.
-      ${context.query.mode === 'timed_test' ? html`Build the test, then press <b>Set as homework</b>.` : html`Tick the questions you want, then press <b>Set as homework</b>.`} Nothing here counts towards your own progress.</div>
+      ${context.query.mode === 'timed_test' ? html`Build the test, then press <b>Set as homework</b>.` : html`Tick the questions you want, then press <b>Set as homework</b>.`} Open a mark scheme to see what a question rewards.</div>
       <a class="btn btn--sm" href="${teacherHref('/homework')}">Back to Set homework</a></div>
     ${pageHead({
       title: context.query.mode === 'timed_test' ? 'Build a test' : 'Pick questions',
@@ -192,7 +211,7 @@ export async function mount(element, context) {
   }
 
   if (!availability.get(bundle.subject.subject_id)?.modes.length) {
-    setHtml(element, html`${head(bundle.subject.subject)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
+    setHtml(element, html`${head(bundle.subject.subject)}${unavailableStimulusBanner(bundle, links)}${questionAvailabilityNotice(bundle, bundle.subject.has_written_exam === false ? 'no-written' : 'empty', 'practice-empty')}`);
     return wireBoardWaitlist(element);
   }
 
@@ -337,6 +356,9 @@ export async function mount(element, context) {
   if (teaching) {
     // Homework is built from the whole bank, never from the teacher's own history.
     Object.assign(state, { markStatuses: [], learnedOnly: false, preferUnseen: false, prioritiseWeak: false, stopwatch: false });
+  } else if (!pupilTools && user) {
+    // Teachers get no Progress filter or covered-topics switch, so neither may narrow the list.
+    Object.assign(state, { markStatuses: [], learnedOnly: false });
   }
   delete state.markStatus;
   if (!state.drafts || typeof state.drafts !== 'object') state.drafts = {};
@@ -450,6 +472,12 @@ export async function mount(element, context) {
     const wantedLeaves = specIndex.leavesOf(context.query.topic).filter((id) => subjectLeaves.includes(id));
     if (wantedLeaves.length) { state.focus = wantedLeaves; state.learnedOnly = false; state.topicOrganisation = 'official'; }
   }
+  // Links from the 100% page arrive with ?status=unmarked ("Not tried yet") or ?status=lost
+  // ("Lost marks"), which becomes the progress filter, like ticking that box.
+  if (PROGRESS_FILTERS[context.query.status]) state.markStatuses = [context.query.status];
+  // Year 12 links from the 100% page arrive with ?year=12: choose the "Year 12 / AS content"
+  // view, like picking it under Content year.
+  if (context.query.year === '12' && unitContentYears) state.curriculum = { ...state.curriculum, year: '12', bookId: '', chapterId: '', year13Only: false };
   // Retire the second browser topic selector without leaving invisible saved
   // range constraints. Its inclusive points become the single topic selection.
   function migrateBrowserRange() {
@@ -462,6 +490,7 @@ export async function mount(element, context) {
   }
   migrateBrowserRange();
   // A linked group is selected by its group id (engine/linked-parts.js).
+  let resultIds = []; // ids of every question matching the filters, in list order
   const entryOf = (id) => bundle.questionsById.get(id) || (id.startsWith('LINKED_') ? groupEntry(id, bundle.questionsById) : null);
   const visibleQuestionIds = bundle.unscopedQuestions ? new Set(bundle.questions.map((question) => question.question_id)) : null;
   const selected = Array.isArray(state.selected) ? state.selected.filter((id) => typeof id === 'string') : [];
@@ -549,6 +578,11 @@ export async function mount(element, context) {
   const inkConflictPreviews = new Map();
   const practiceAi = new Map();
   const practiceAiAccepted = new Map();
+  // Paper answers (PDF or photos), keyed like handwriting: practice|<attempt id>|<part id>.
+  const paperRecords = new Map();
+  const paperBusy = new Map();
+  const paperLoading = new Set();
+  let paperPicker = null;
   let practiceCatalogue;
   let practiceAiApplyingPart = null;
   function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
@@ -608,7 +642,7 @@ export async function mount(element, context) {
   async function mountInkEditors(targets = element.querySelectorAll('[data-ink-target]')) {
     for (const target of targets) {
       const partId = target.dataset.inkTarget;
-      const button = target.parentElement.querySelector('[data-ink-toggle]');
+      const button = target.closest('.ink-answer')?.querySelector('[data-ink-toggle]');
       const cardId = button?.dataset.inkCard;
       const key = partStateKey(cardId, partId);
       if (!cardId || !state.inkOpen[key] || inkEditors.has(key) || pendingInkTargets.has(target)) continue;
@@ -696,8 +730,8 @@ export async function mount(element, context) {
               }
             }
             queueInkSync(valueKey, { responseId, partId }, editor, { cleared: !hasStrokes });
-          }).catch(() => {
-            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState('Could not save · Try again');
+          }).catch((error) => {
+            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState(String(error?.message || '').startsWith('This handwritten answer is too long') ? error.message : 'Could not save · Try again');
           });
         },
       });
@@ -824,8 +858,76 @@ export async function mount(element, context) {
       }
     }
   }
+  const paperResponseId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || state.inkAttempts[cardId]?.[partId] || null;
+  const paperKeyOf = (cardId, partId) => {
+    const responseId = paperResponseId(cardId, partId);
+    return responseId ? practiceKey(responseId, partId) : null;
+  };
+  const paperOf = (cardId, partId) => {
+    const key = paperKeyOf(cardId, partId);
+    return key ? paperRecords.get(key) || null : null;
+  };
+  // Before the pages have loaded, trust the attempt's flag so the typed box does not flicker.
+  const hasPaper = (cardId, partId) => {
+    const key = paperKeyOf(cardId, partId);
+    if (!key) return false;
+    return paperRecords.has(key) ? Boolean(paperRecords.get(key)?.pages?.length) : Boolean(partAttempt(cardId, partId)?.has_paper);
+  };
+  function paperBox(cardId, partId, open) {
+    const record = paperOf(cardId, partId);
+    const busy = paperBusy.get(partStateKey(cardId, partId)) || '';
+    const attached = Boolean(record?.pages?.length);
+    const flagged = !attached && hasPaper(cardId, partId);
+    // Beside the mark scheme the pages show large and fixed, ready to mark against.
+    const compare = attached && state.schemeQuestions.includes(cardId);
+    return html`<div class="paper-attach__buttons">
+        ${attached && !open ? '' : html`<button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button>`}
+        ${attached || busy || flagged ? '' : attachButton()}
+      </div>
+      ${attached || busy || flagged ? '' : attachHint()}
+      ${flagged && !busy ? html`<p class="small muted">Loading your paper answer…</p>` : ''}
+      ${paperPanel(record, { editable: !compare, big: compare, busy, ...(api.cloudAccountId() ? { status: 'Saved to your account' } : { note: 'Kept in this tab only. Sign in to an account to save it.' }) })}`;
+  }
   function writingControls(cardId, partId, open) {
-    return html`<div class="ink-answer"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><button type="button" class="btn btn--sm" data-ink-toggle="${partId}" data-ink-card="${cardId}" data-ink-part="${partId}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button></div>`;
+    return html`<div class="ink-answer" data-paper-card="${cardId}" data-paper-part="${partId}"><div data-ink-target="${partId}" ${open ? '' : 'hidden'}></div><div class="paper-attach" data-paper-box>${paperBox(cardId, partId, open)}</div></div>`;
+  }
+  function paperBoxOf(cardId, partId) {
+    return [...element.querySelectorAll('.ink-answer[data-paper-card]')].find((box) => box.dataset.paperCard === cardId && box.dataset.paperPart === partId) || null;
+  }
+  function refreshPaper(cardId, partId) {
+    const box = paperBoxOf(cardId, partId);
+    if (!box) return;
+    const open = Boolean(state.inkOpen[partStateKey(cardId, partId)]);
+    setHtml(box.querySelector('[data-paper-box]'), paperBox(cardId, partId, open));
+    hydrateRecordImages(box, paperOf(cardId, partId));
+    const typed = box.closest('.qsplit__side')?.querySelector('.qsplit__answerfield');
+    if (typed) typed.hidden = open || hasPaper(cardId, partId);
+  }
+  async function mountPaperPanels() {
+    const boxes = [...element.querySelectorAll('.ink-answer[data-paper-card]')];
+    const wanted = new Map();
+    for (const box of boxes) {
+      const { paperCard: cardId, paperPart: partId } = box.dataset;
+      const key = paperKeyOf(cardId, partId);
+      if (key && !paperRecords.has(key) && !paperLoading.has(key)) wanted.set(key, [cardId, partId]);
+      else if (key && paperRecords.has(key)) hydrateRecordImages(box, paperRecords.get(key));
+    }
+    if (!wanted.size) return;
+    const owner = api.cloudAccountId();
+    for (const key of wanted.keys()) paperLoading.add(key);
+    try {
+      const found = await loadPaperAnswers([...wanted.keys()]);
+      if (api.cloudAccountId() !== owner) return;
+      for (const [key, [cardId, partId]] of wanted) {
+        paperRecords.set(key, found.get(key) || null);
+        refreshPaper(cardId, partId);
+        refreshPracticeAi(practiceAiKey(cardId, partId));
+      }
+    } catch {
+      /* the attach button still works; pages load next time */
+    } finally {
+      for (const key of wanted.keys()) paperLoading.delete(key);
+    }
   }
   const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
@@ -833,6 +935,7 @@ export async function mount(element, context) {
     if (timed() || !api.cloudAccountId()) return false;
     return aiMarkingCandidate(question);
   };
+  const aiHasPaper = (cardId, partId) => Boolean(paperOf(cardId, partId)?.pages?.length);
   const aiHasInk = (cardId, partId) => {
     const attempt = partAttempt(cardId, partId);
     const responseId = attempt?.attempt_id || state.inkAttempts[cardId]?.[partId];
@@ -882,12 +985,15 @@ export async function mount(element, context) {
     value.capability = !practiceCatalogue?.result ? 'checking'
       : aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
     if (value.capability === 'unavailable') return '';
-    const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId);
-    const hasAnswer = typed || handwritten;
+    const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId), paper = aiHasPaper(cardId, partId);
+    const sources = [typed && 'typed', handwritten && 'ink', paper && 'paper'].filter(Boolean);
+    const hasAnswer = sources.length > 0;
+    const sourceLabels = { typed: 'Typed answer', ink: 'Handwriting', paper: 'Paper answer' };
+    const imageKind = value.snapshot?.answerSource === 'paper' ? 'paper' : 'ink';
     const busy = value.pending || ['requesting', 'scoring'].includes(value.phase);
     const status = value.phase === 'error' || value.saveRetry ? value.message || 'AI marking is unavailable right now.'
-      : !hasAnswer ? 'Add a typed or handwritten answer before requesting a suggestion.'
-        : value.phase === 'confirm-image' ? 'Check this is the handwriting you want to send for marking.'
+      : !hasAnswer ? 'Add a typed or handwritten answer, or attach your paper answer, before requesting a suggestion.'
+        : value.phase === 'confirm-image' ? (imageKind === 'paper' ? 'Check these are the pages you want to send for marking.' : 'Check this is the handwriting you want to send for marking.')
           : ['accepted', 'result'].includes(value.phase) ? ''
               : value.capability === 'checking' ? 'Checking availability…' : '';
     const labelText = busy ? 'Marking…' : value.phase === 'error' ? 'Retry AI marking'
@@ -896,10 +1002,10 @@ export async function mount(element, context) {
     return html`<section class="ai-marking" data-ai-practice="${key}" aria-label="Suggested AI mark">
       ${aiMarkingHeading()}
       ${value.capability === 'available' && (showButton || value.phase === 'confirm-image') ? aiMarkingIntro(practiceCatalogue.result.privacyUrl) : ''}
-      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || typed && handwritten && !value.source || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
-      ${typed && handwritten ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend><label><input type="radio" name="ai-practice-source-${key}" value="typed" data-ai-practice-source="${key}" ${value.source === 'typed' ? 'checked' : ''}> Typed answer</label><label><input type="radio" name="ai-practice-source-${key}" value="ink" data-ai-practice-source="${key}" ${value.source === 'ink' ? 'checked' : ''}> Handwriting</label></fieldset>` : ''}
+      ${showButton ? html`<div class="row row--tight ai-marking__action"><button type="button" class="btn btn--primary" data-ai-practice-mark="${key}" ${value.capability !== 'available' || !hasAnswer || sources.length > 1 && !sources.includes(value.source) || busy || ['confirm-image', 'result', 'accepted'].includes(value.phase) ? 'disabled' : ''}>${icon('sparkle', { size: 15 })} ${labelText}</button></div>` : ''}
+      ${sources.length > 1 ? html`<fieldset class="ai-marking__sources"><legend class="small muted">Choose the answer to mark</legend>${sources.map((source) => html`<label><input type="radio" name="ai-practice-source-${key}" value="${source}" data-ai-practice-source="${key}" ${value.source === source ? 'checked' : ''}> ${sourceLabels[source]}</label>`)}</fieldset>` : ''}
       ${status ? html`<p class="small muted ai-marking__status" data-ai-status role="status" aria-live="polite" tabindex="-1">${status}</p>` : ''}
-      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="Preview of the handwriting selected for marking"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">Mark handwriting</button></div>` : ''}
+      ${value.phase === 'confirm-image' ? html`<div class="ai-marking__image-review"><img class="ai-marking__preview" src="${value.snapshot.image.dataUrl}" alt="${imageKind === 'paper' ? 'Preview of the paper answer pages selected for marking' : 'Preview of the handwriting selected for marking'}"><button type="button" class="btn btn--sm btn--primary" data-ai-practice-score="${key}">${imageKind === 'paper' ? 'Mark these pages' : 'Mark handwriting'}</button></div>` : ''}
       ${['result','accepted'].includes(value.phase) && value.suggestion ? aiSuggestionBlock({ suggestion: value.suggestion, phase: value.phase, key, attrs: { accept: 'data-ai-practice-accept', dismiss: 'data-ai-practice-dismiss' }, pending: value.pending, saveRetry: value.saveRetry }) : ''}
     </section>`;
   }
@@ -974,6 +1080,7 @@ export async function mount(element, context) {
     if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
       || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
     if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && await aiTextRevision(capture.answerText) === capture.revision;
+    if (capture.source === 'paper') return Boolean(capture.snapshot) && paperRecords.get(capture.snapshot.key)?.revision === capture.snapshot.revision;
     return Boolean(capture.snapshot) && await practiceInkSnapshot.isCurrent(capture.snapshot);
   }
   function practiceAiSuggestion(result, question) {
@@ -989,9 +1096,10 @@ export async function mount(element, context) {
     const value = practiceAi.get(key);
     const question = value && bundle.questionsById.get(value.questionId);
     if (!value || !question || value.pending || value.capability !== 'available' || ['confirm-image', 'result', 'accepted'].includes(value.phase)) return;
-    const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId);
-    if (typed && handwritten && !value.source) return toast('Choose whether to mark your typed answer or handwriting.', { type: 'info' });
-    const source = typed && handwritten ? value.source : handwritten ? 'ink' : typed ? 'typed' : '';
+    const typed = Boolean(answerOf(value.cardId, value.partId).trim()), handwritten = aiHasInk(value.cardId, value.partId), paper = aiHasPaper(value.cardId, value.partId);
+    const sources = [typed && 'typed', handwritten && 'ink', paper && 'paper'].filter(Boolean);
+    if (sources.length > 1 && !sources.includes(value.source)) return toast('Choose which answer to mark.', { type: 'info' });
+    const source = sources.length > 1 ? value.source : sources[0] || '';
     if (!source) return toast('Add an answer before requesting a suggestion.', { type: 'error' });
     value.pending = true;
     const accountId = api.cloudAccountId();
@@ -1013,6 +1121,17 @@ export async function mount(element, context) {
         const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
         applyPracticeAiResult(value, question, result, capture);
+      } else if (source === 'paper') {
+        const paperKey = paperKeyOf(value.cardId, value.partId);
+        const record = paperKey && paperRecords.get(paperKey);
+        if (!record?.pages?.length) throw new Error('Attach your paper answer first.');
+        const image = await paperMarkingImage(record);
+        if (value.token !== token || api.cloudAccountId() !== accountId || paperRecords.get(paperKey)?.revision !== record.revision) return invalidatePracticeAi(value.partId, 'Your paper answer, attempt or account changed. Request a new preview.');
+        value.snapshot = { answerSource: 'paper', key: paperKey, attemptId: paperResponseId(value.cardId, value.partId), revision: record.revision, image };
+        value.phase = 'confirm-image';
+        value.pending = false;
+        refreshPracticeAi(key);
+        return;
       } else {
         const snapshot = await practiceInkSnapshot.snapshot({ cardId: value.cardId, partId: value.partId });
         if (value.token !== token || api.cloudAccountId() !== accountId || !await practiceInkSnapshot.isCurrent(snapshot)) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
@@ -1047,7 +1166,7 @@ export async function mount(element, context) {
     if (!value || !question || value.pending || value.phase !== 'confirm-image' || !value.snapshot) return;
     const snapshot = value.snapshot;
     const capture = {
-      token: value.token, source: 'ink', accountId: value.accountId, cardId: value.cardId,
+      token: value.token, source: snapshot.answerSource === 'paper' ? 'paper' : 'ink', accountId: value.accountId, cardId: value.cardId,
       partId: value.partId, attemptId: snapshot.attemptId, snapshot,
     };
     const isActive = () => element.isConnected && practiceAi.get(key) === value && value.token === capture.token;
@@ -1057,14 +1176,14 @@ export async function mount(element, context) {
     try {
       const ready = await practiceAiCurrent(value, capture);
       if (!isActive()) return;
-      if (!ready) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new preview.');
+      if (!ready) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new preview.');
       const result = await requestAiMarking({
         action: 'score', questionId: question.question_id, attemptId: capture.attemptId,
-        revision: String(snapshot.revision), image: snapshot.image,
+        revision: snapshot.answerSource === 'paper' ? `paper-${snapshot.revision}` : String(snapshot.revision), image: snapshot.image,
       });
       const current = await practiceAiCurrent(value, capture);
       if (!isActive()) return;
-      if (!current) return invalidatePracticeAi(value.partId, 'Your handwriting, attempt or account changed. Request a new suggestion.');
+      if (!current) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
       applyPracticeAiResult(value, question, result, capture);
     } catch (error) {
       if (!isActive()) return;
@@ -1114,7 +1233,7 @@ export async function mount(element, context) {
         reattempt: !attempt,
         answer: answerOf(value.cardId, value.partId),
         groupAttemptId,
-        ...(capture.source === 'ink' ? { hasInk: true } : {}),
+        ...(capture.source === 'ink' ? { hasInk: true } : capture.source === 'paper' ? { hasPaper: true } : {}),
         markedBy: 'ai-suggested',
         aiFeedback: aiFeedbackRecord(value.suggestion),
       });
@@ -1242,7 +1361,7 @@ export async function mount(element, context) {
 
   // The "Only topics I've covered" switch shown on the filter bar and the test builder.
   function coveredSwitch(builder) {
-    if (teaching) return '';
+    if (!pupilTools) return '';
     const on = coveredOnly();
     const ticked = hasLearning(textbookMode());
     const hint = !ticked
@@ -1363,7 +1482,7 @@ export async function mount(element, context) {
       <fieldset class="card ruled builder__card tilt-3">
         <i class="tape tape--c" aria-hidden="true"></i>
         <legend class="builder__title">Length</legend>
-        <p class="hand builder__note">roughly how long you have</p>
+        <p class="hand builder__note">${!pupilTools ? 'roughly how long pupils have' : 'roughly how long you have'}</p>
         <div class="chips">
           ${TEST_DURATIONS.map((minutes) => html`<button type="button" class="chip" data-minutes="${minutes}" aria-pressed="${state.minutes === minutes}">${fmtMinutes(minutes)}</button>`)}
           <label class="row row--tight row--nowrap small">
@@ -1392,7 +1511,7 @@ export async function mount(element, context) {
         <h2 class="builder__title">Topics</h2>
         <button type="button" class="btn btn--sm filter-reset" data-reset-filters>Reset filters</button>
         ${coveredSwitch(true)}
-        <p class="hand builder__note">${teaching ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
+        <p class="hand builder__note">${!pupilTools ? 'Starts with every topic. Add or remove topics below.' : coveredOnly() ? 'Starts with the topics you’ve covered. Add or remove topics below for this test only; your saved topics won’t change.' : 'Starts with every topic. Add or remove topics below for this test only.'}</p>
         <div class="stack">${topicsControl()} ${metadataControls()} ${sourceControl()}</div>
       </div>
       ${teaching ? '' : html`<fieldset class="card ruled builder__card tilt-1">
@@ -1432,20 +1551,23 @@ export async function mount(element, context) {
         })}
       </div>`;
     }
+    const testPapers = test.question_ids.map(id => bundle.papersById.get(bundle.questionsById.get(id)?.paper_id));
     return html`<div class="card testpreview tilt-2">
       ${doodle('paperclip', 'testpreview__clip')}
-      <header class="testpreview__band"><h2>${teaching ? 'This homework' : 'Your test'}</h2><span class="hand">${teaching ? 'same test for every pupil' : 'ready when you are'}</span></header>
+      <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
+        ${furtherMathsOptionBooklet(testPapers)}
+        ${synergyPracticeResourcePanel(testPapers)}
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
           <div><b>${test.total_marks}</b><span>marks</span></div>
           <div><b>${test.total_minutes}</b><span>minutes</span></div>
         </div>
-        ${extraTimeOf(api.getProgress().preferences)
+        ${pupilTools && extraTimeOf(api.getProgress().preferences)
           ? html`<p class="small muted">${icon('clock', { size: 14 })} With your ${extraTimeOf(api.getProgress().preferences)}% extra time, the clock gives you <strong class="nowrap">${fmtMinutes(withExtraTime(test.time_limit_minutes, extraTimeOf(api.getProgress().preferences)))}</strong>. <a href="${links.account()}">Change</a></p>`
           : ''}
         ${test.time_limit_minutes > test.target_minutes
-          ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give you.`)
+          ? banner(html`The shortest question that matches needs about ${fmtMinutes(test.total_minutes)}. That’s how much time this test will give ${pupilTools ? 'you' : 'pupils'}.`)
           : ''}
         ${test.short
           ? banner(
@@ -1478,7 +1600,7 @@ export async function mount(element, context) {
         ${teaching || !canStart ? '' : html`<p class="hand testpreview__luck">good luck! you’ve got this</p>
         <p class="hand testpreview__note">the clock starts when you press start</p>`}
         <p class="small muted">
-          ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
+          ${teaching ? `Every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : !pupilTools ? `Set it as homework and every pupil gets these exact questions, with ${test.total_minutes} minutes as the suggested time.` : user ? 'At the end you mark your answers against the mark scheme, and the result is saved to your Data Hub.' : 'At the end you mark your answers against the mark scheme. Create a free account to save your result across your devices.'}
           ${lockedCount ? html`${plural(lockedCount, 'question')} left out because ${lockedCount === 1 ? 'it needs' : 'they need'} topics you have not ticked.` : ''}
         </p>
       </div>
@@ -1516,7 +1638,7 @@ export async function mount(element, context) {
           <div class="filter-grid filter-grid--two">${[['markMin', 'Minimum'], ['markMax', 'Maximum']].map(([key, label]) => html`<label class="field"><span class="field__label">${label}</span><input type="number" class="input" min="0" step="1" value="${state[key]}" data-filter="${key}" /></label>`)}</div>
           ${state.markMin !== '' && state.markMax !== '' && Number(state.markMin) > Number(state.markMax) ? html`<p class="form-error" role="status">Minimum must not exceed maximum. No questions match this range.</p>` : ''}
         </fieldset>`)}
-        ${teaching ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
+        ${!pupilTools ? '' : pop('progress', 'Progress', progressValue, html`<fieldset class="field"><legend class="field__label">My progress</legend><div class="progress-checkpoints">
           ${Object.entries(PROGRESS_FILTERS).map(([value, label]) => html`<label class="check checkpoint"><input type="checkbox" data-progress="${value}" ${state.markStatuses.includes(value) ? 'checked' : ''} /><span>${label}</span></label>`)}
         </div><p class="field__hint">Leave all unticked to see every question.</p></fieldset>`)}
         ${pop('more', 'More', moreCount ? `${moreCount} set` : 'Year, paper', html`<div class="stack">${metadataControls(true)}</div>`, true)}
@@ -1590,11 +1712,11 @@ export async function mount(element, context) {
         <input type="checkbox" class="tree__check" data-select="${question.question_id}" ${selected ? 'checked' : ''} aria-label="Add ${questionRef(question, bundle.papersById)} to set" />
       </span>
       <div style="min-width:0">
-        <p class="qcard__ref">${questionRef(question, bundle.papersById)} ${attempt ? html`<span class="tag">Saved ${attempt.marks_awarded}/${attempt.max_marks}</span>` : ''}${waiting.has(qid) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : attempt ? '' : html`<span class="tag">Not tried yet</span>`}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}</p>
+        <p class="qcard__ref">${questionRef(question, bundle.papersById)} ${!pupilTools ? '' : html`${attempt ? html`<span class="tag">Saved ${attempt.marks_awarded}/${attempt.max_marks}</span>` : ''}${waiting.has(qid) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : attempt ? '' : html`<span class="tag">Not tried yet</span>`}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}`}</p>
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`<div class="qsplit" data-qfit>
+        ${open ? html`${furtherMathsOptionBooklet([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
           ${schemeOpen
             // With the mark scheme open, the question stays above it so the two can be compared.
             ? html`<div class="qsplit__main is-scheme is-compare">
@@ -1612,19 +1734,19 @@ export async function mount(element, context) {
             ${reportOpen ? reportPanel({ key: qid, units: [question], paper, view: schemeOpen ? 'scheme' : 'question', label: reportQuestionLabel(question), closeAttr: html`data-report="${qid}"` }) : ''}
           </div>
           <div class="qsplit__side stack stack--sm">
-            ${goLine(qid)}
-            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
+            ${pupilTools ? html`${goLine(qid)}
+            <label class="field qsplit__answerfield" data-zoom-src="Your answer · ${questionRef(question, bundle.papersById)}" ${state.inkOpen[qid] || hasPaper(qid, question.question_id) ? 'hidden' : ''}><span class="field__label">Your answer (optional) ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="8" data-answer="${question.question_id}" aria-label="Your answer to ${questionRef(question, bundle.papersById)}" placeholder="Type your answer here, or answer on paper">${answerOf(qid)}</textarea></label>
             ${draftStatusLine(qid)}
             ${writingControls(qid, question.question_id, Boolean(state.inkOpen[qid]))}
             ${aiControlsPractice(question, qid, question.question_id)}
             ${schemeOpen ? html`<section class="markbox stack stack--sm">
               ${markPicker({ id: question.question_id, max: question.marks, value, attr: 'mark' })}
               ${markFoot(qid, { saved: changing && current && !current.waiting ? `Saved ${current.marks_awarded}/${question.marks}` : '', canUndo })}
-            </section>` : ''}
+            </section>` : ''}` : ''}
             <div class="row row--tight">
               <button type="button" class="btn btn--sm ${schemeOpen ? '' : 'btn--primary'}" data-scheme="${question.question_id}" aria-expanded="${schemeOpen}">${schemeOpen ? html`${icon('chevronLeft', { size: 15 })} Back to question` : html`${icon('eye', { size: 15 })} Show mark scheme`}</button>
               ${reportButton(qid, paper)}
-              <button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>
+              ${pupilTools ? html`<button type="button" class="btn btn--sm ${schemeOpen ? 'btn--primary' : ''}" data-next="${qid}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
               ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, question.paper_id)}">View full paper</a>` : ''}
             </div>
           </div>
@@ -1678,14 +1800,16 @@ export async function mount(element, context) {
         <input type="checkbox" class="tree__check" data-select="${id}" ${selected ? 'checked' : ''} aria-label="Add ${ref} to set" />
       </span>
       <div style="min-width:0">
-        <p class="qcard__ref">${ref} ${saved
+        <p class="qcard__ref">${ref} ${!pupilTools ? '' : html`${saved
           ? html`<span class="tag">Saved ${attempts.reduce((sum, attempt) => sum + attempt.marks_awarded, 0)}/${entry.marks}</span>`
-          : attempts.some(Boolean) ? html`<span class="tag">Partly marked</span>` : entry.parts.some((part) => waiting.has(part.question_id)) ? '' : html`<span class="tag">Not tried yet</span>`}${entry.parts.some((part) => waiting.has(part.question_id)) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : ''}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}</p>
+          : attempts.some(Boolean) ? html`<span class="tag">Partly marked</span>` : entry.parts.some((part) => waiting.has(part.question_id)) ? '' : html`<span class="tag">Not tried yet</span>`}${entry.parts.some((part) => waiting.has(part.question_id)) ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Answered, not marked</span>` : ''}${goes > 1 ? html`<span class="tag">${goes} attempts</span>` : ''}`}</p>
         <p class="small muted">${subject.board} · ${subject.subject} · ${entry.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
-        ${open ? html`${linkedNote(entry)}
-          ${goLine(id)}
+        ${open ? html`${furtherMathsOptionBooklet([paper])}
+          ${synergyPracticeResourcePanel([paper])}
+          ${linkedNote(entry)}
+          ${pupilTools ? goLine(id) : ''}
           <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
@@ -1705,33 +1829,33 @@ export async function mount(element, context) {
                     </div>
                   </div>`
                   : html`<div class="qsplit__main" data-zoom-src="Part ${label(part)} · ${ref}">
-                    <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses your answer to ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
+                    <div class="qsplit__head"><span class="field__label qgroup__partlabel"><b>Part ${label(part)}</b><span class="small muted">${plural(part.marks, 'mark')}</span>${uses.length ? html`<span class="qgroup__uses">${icon('chevronLeft', { size: 12 })} uses ${pupilTools ? 'your answer to' : 'the answer to'} ${uses.join(' and ')}</span>` : ''}</span>${zoomButton('question')}</div>
                     ${linkedPartBody(part, entry)}
                   </div>`}
-                <div class="qsplit__side stack stack--sm">
-                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
+                ${pupilTools ? html`<div class="qsplit__side stack stack--sm">
+                  <label class="field qsplit__answerfield" data-zoom-src="Your answer to ${label(part)} · ${ref}" ${state.inkOpen[key] || hasPaper(id, partId) ? 'hidden' : ''}><span class="field__label">Your answer to ${label(part)} ${zoomButton('answer box')}</span><textarea class="textarea qsplit__answer" rows="4" data-answer="${partId}" aria-label="Your answer to ${label(part)} of ${ref}" placeholder="Type your answer to ${label(part)}, or answer on paper">${answerOf(id, partId)}</textarea></label>${draftStatusLine(partStateKey(id, partId))}
                   ${writingControls(id, partId, Boolean(state.inkOpen[key]))}
                   ${aiControlsPractice(part, id, partId)}
                   ${schemeOpen ? html`<section class="markbox">${markPicker({ id: partId, max: part.marks, value: markOf(part), attr: 'mark', labelId: `mp-${key}`, label: `Marks for ${label(part)}, out of ${part.marks}` })}</section>` : ''}
-                </div>
+                </div>` : ''}
               </div>
             </section>`;
           })}
           ${reportOpen ? reportPanel({ key: id, units: entry.parts, paper, view: schemeOpen ? 'scheme' : 'question', label: `${entry.parts.length} parts`, group: true, closeAttr: html`data-report="${id}"` }) : ''}
           <div class="qgroup__foot">
             ${schemeOpen
-              ? html`<p class="qgroup__total" data-group-total>Total <b>${total}</b> / ${entry.marks}</p>
-                ${markFoot(id, { saved: changing ? `Saved ${go.awarded}/${entry.marks}` : '', canUndo, group: true })}
+              ? html`${pupilTools ? html`<p class="qgroup__total" data-group-total>Total <b>${total}</b> / ${entry.marks}</p>` : ''}
+                ${pupilTools ? markFoot(id, { saved: changing ? `Saved ${go.awarded}/${entry.marks}` : '', canUndo, group: true }) : ''}
                 <div class="row row--tight">
                   <button type="button" class="btn btn--sm" data-scheme="${id}" aria-expanded="true">${icon('chevronLeft', { size: 15 })} Back to question</button>
                   ${reportButton(id, paper)}
-                  <button type="button" class="btn btn--sm btn--primary" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
+                  ${pupilTools ? html`<button type="button" class="btn btn--sm btn--primary" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
                 </div>`
-              : html`<p class="small muted">Answer all ${entry.parts.length} parts, then check them together.</p>
+              : html`${pupilTools ? html`<p class="small muted">Answer all ${entry.parts.length} parts, then check them together.</p>` : ''}
                 <div class="row row--tight">
                   <button type="button" class="btn btn--primary btn--sm" data-scheme="${id}" aria-expanded="false">${icon('eye', { size: 15 })} Show mark scheme for all parts</button>
                   ${reportButton(id, paper)}
-                  <button type="button" class="btn btn--sm" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>
+                  ${pupilTools ? html`<button type="button" class="btn btn--sm" data-next="${id}">Next question ${icon('chevronRight', { size: 15 })}</button>` : ''}
                   ${paper ? html`<a class="btn btn--sm" href="${links.paper(subjectId, entry.paper_id)}">View full paper</a>` : ''}
                 </div>`}
           </div>` : ''}
@@ -1754,6 +1878,7 @@ export async function mount(element, context) {
       bundle.questionsById,
     );
     const sorted = matches;
+    resultIds = sorted.map((question) => question.question_id);
     const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     state.page = Math.min(pageCount, state.page);
     const matchIds = new Set(matches.map((question) => question.question_id));
@@ -1780,7 +1905,12 @@ export async function mount(element, context) {
       ? html`<p class="small muted tier-search-note" role="status">Your search names ${namedTiers.join(' and ')}, so ${namedTiers.join(' and ')} questions are shown.</p>` : '';
     return html`${searchTierNote}${active.length ? html`<div class="chips" aria-label="Active filters">${active.map((chip) => html`<button type="button" class="chip" data-clear-chip="${chip.key}" data-chip-value="${chip.value || ''}" aria-label="Remove filter ${chip.label}">${chip.label} ×</button>`)}</div>` : ''}<div class="row row--between browser-results-heading">
         <p role="status" aria-live="polite"><strong>${plural(sorted.length, 'question')}</strong> <span class="muted">match</span></p>
+        <div class="row row--tight">
+        ${sorted.length ? html`<label class="select-count small"><input class="input input--sm select-count__input" type="number" min="1" max="${Math.min(LIMITS.questionSetMax, sorted.length)}" value="${state.selectCount || Math.min(10, sorted.length)}" data-select-count aria-label="How many questions to tick" /></label><button class="btn btn--sm" type="button" data-select-n>Select</button>
+        <button class="btn btn--sm" type="button" data-select-all title="${sorted.length > LIMITS.questionSetMax ? `A set holds up to ${LIMITS.questionSetMax} questions, so this ticks the first ${LIMITS.questionSetMax}` : 'Tick every question in this list'}">${icon('check', { size: 16 })} Select all</button>
+        ${sorted.some((question) => state.selected.includes(question.question_id)) ? html`<button class="btn btn--sm btn--ghost" type="button" data-deselect-all>Deselect all</button>` : ''}` : ''}
         <button class="btn btn--primary btn--sm" type="button" data-shuffle-questions>${icon('shuffle', { size: 16 })} ${state.shuffled ? 'Shuffle again' : 'Shuffle questions'}</button>
+        </div>
       </div>
       ${state.shuffled ? html`<p class="small muted" role="status">Questions shuffled. Choose a sort order above to return to a fixed order.</p>` : ''}
       ${chosen.length
@@ -1900,6 +2030,7 @@ export async function mount(element, context) {
       setHtml($('[data-output]', element), browserResults());
     }
     void mountInkEditors();
+    void mountPaperPanels();
     void refreshPracticeAiCapabilities();
   }
 
@@ -2005,6 +2136,7 @@ export async function mount(element, context) {
       restore();
       fitOpenQuestions();
       void mountInkEditors();
+      void mountPaperPanels();
       void refreshPracticeAiCapabilities();
       return;
     }
@@ -2013,6 +2145,7 @@ export async function mount(element, context) {
     restore();
     fitOpenQuestions();
     void mountInkEditors();
+    void mountPaperPanels();
     void refreshPracticeAiCapabilities();
   }
 
@@ -2051,6 +2184,7 @@ export async function mount(element, context) {
     html`${head(subject.subject)}
       ${!user ? html`<p><a class="btn btn--sm" href="${links.subjects({ browse: 1, subject: subjectId, mode, tier: state.tier || (linkedBothTiers ? 'both' : null) })}">Choose another subject</a></p>` : ''}
       ${!user ? banner(html`Browsing and filters are free. Guest typed answers and marks last until you refresh or close this page. Handwriting is stored in this browser on this device and will not sync across devices. <a href="${links.signup('/practice')}">Create a free account</a> to save your progress.`) : ''}
+      ${unavailableStimulusBanner(bundle, links)}
       ${suppressedParents ? banner(html`${plural(suppressedParents, 'full question')} ${suppressedParents === 1 ? 'is represented by its' : 'are represented by their'} available parts to avoid counting the same content twice.`) : ''}
       <div class="stack stack--lg" style="${scStyle(subject)}">
         ${teaching ? '' : subjectPills(subjects, subjectId, switchSubject)}
@@ -2273,18 +2407,51 @@ export async function mount(element, context) {
       // Only results redraw, so the search input keeps its caret and focus.
     }, 300),
   );
+  // A full parent and one of its parts must not both contribute marks, and a linked
+  // group and one of its own parts must not both be in the set.
+  const overlaps = (question, id) => {
+    const existing = entryOf(id);
+    if (!existing) return false;
+    const existingParts = new Set(existing.part_ids || [id]);
+    if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
+    return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
+  };
+  // "Select all" ticks every question that matches the filters, in list order, up to the
+  // set limit; "Select [n]" ticks the next n. Chosen questions stay; overlapping parts are skipped.
+  const tickMatches = (wanted) => {
+    const picked = [...state.selected];
+    let skipped = 0;
+    let added = 0;
+    for (const id of resultIds) {
+      if (added >= wanted || picked.length >= LIMITS.questionSetMax) break;
+      if (picked.includes(id)) continue;
+      const question = entryOf(id);
+      if (!question) continue;
+      if (picked.some((existing) => overlaps(question, existing))) { skipped += 1; continue; }
+      picked.push(id);
+      added += 1;
+    }
+    state.selected = picked;
+    const full = picked.length >= LIMITS.questionSetMax && added < wanted && resultIds.some((id) => !picked.includes(id));
+    if (full) toast(`Ticked ${plural(added, 'question')}. A set can hold up to ${LIMITS.questionSetMax} questions.`, { type: added ? 'success' : 'error' });
+    else if (skipped) toast(`Ticked ${plural(added, 'question')}. Skipped ${plural(skipped, 'part')} already covered by a whole question.`, { type: 'success' });
+  };
+  on(element, 'click', '[data-select-all]', () => change(() => tickMatches(Infinity), { keepControls: true, keepPage: true }));
+  on(element, 'click', '[data-select-n]', () => change(() => {
+    const value = Math.floor(Number($('[data-select-count]', element)?.value));
+    if (!(value > 0)) { toast('Enter how many questions to tick.', { type: 'error' }); return; }
+    state.selectCount = value;
+    tickMatches(value);
+  }, { keepControls: true, keepPage: true }));
+  on(element, 'keydown', '[data-select-count]', (event) => { if (event.key === 'Enter') { event.preventDefault(); $('[data-select-n]', element)?.click(); } });
+  on(element, 'click', '[data-deselect-all]', () => change(() => {
+    const shown = new Set(resultIds);
+    state.selected = state.selected.filter((id) => !shown.has(id));
+  }, { keepControls: true, keepPage: true }));
   on(element, 'change', '[data-select]', (event, box) => change(() => {
     const question = entryOf(box.dataset.select);
     if (!box.checked) { state.selected = state.selected.filter((id) => id !== question.question_id); return; }
-    // A full parent and one of its parts must not both contribute marks.
-    const conflicts = state.selected.filter((id) => {
-      const existing = entryOf(id);
-      if (!existing) return false;
-      // A linked group and one of its own parts must not both be in the set.
-      const existingParts = new Set(existing.part_ids || [id]);
-      if ((question.part_ids || [question.question_id]).some((partId) => existingParts.has(partId))) return true;
-      return existing.question_id === question.parent_question_id || existing.parent_question_id === question.question_id;
-    });
+    const conflicts = state.selected.filter((id) => overlaps(question, id));
     const retained = state.selected.filter((id) => !conflicts.includes(id) && id !== question.question_id);
     if (retained.length >= LIMITS.questionSetMax) {
       toast(`A set can contain up to ${LIMITS.questionSetMax} questions. Remove one before adding another.`, { type: 'error' });
@@ -2358,7 +2525,7 @@ export async function mount(element, context) {
     const partId = button.dataset.inkPart;
     const cardId = button.dataset.inkCard;
     const key = partStateKey(cardId, partId);
-    const target = button.parentElement.querySelector('[data-ink-target]');
+    const target = button.closest('.ink-answer').querySelector('[data-ink-target]');
     const typedField = button.closest('.qsplit__side').querySelector('.qsplit__answerfield');
     target.style.minBlockSize = open ? `${typedField.offsetHeight}px` : '';
     state.inkOpen[key] = open;
@@ -2387,11 +2554,92 @@ export async function mount(element, context) {
       inkConflictPreviews.delete(key);
       target.replaceChildren();
     }
+    refreshPaper(cardId, partId);
     save();
   }
   on(element, 'click', '[data-ink-toggle]', (event, button) => {
     const key = partStateKey(button.dataset.inkCard, button.dataset.inkPart);
     setWritingMode(button, !state.inkOpen[key]);
+  });
+  // Paper answers: attach a PDF or photos, add/remove pages, view full size.
+  const paperTarget = (button) => {
+    const box = button.closest('.ink-answer[data-paper-card]');
+    return box ? { cardId: box.dataset.paperCard, partId: box.dataset.paperPart } : null;
+  };
+  async function changePaper(cardId, partId, makePages, busyText) {
+    const question = bundle.questionsById.get(partId);
+    const stateKey = partStateKey(cardId, partId);
+    if (!question || paperBusy.has(stateKey)) return;
+    if (needsChoice(cardId) && !paperResponseId(cardId, partId)) autoGo(cardId);
+    const responseId = activeInkResponseId(cardId, partId);
+    const key = practiceKey(responseId, partId);
+    const owner = api.cloudAccountId();
+    const previous = paperRecords.get(key) || null;
+    let pages;
+    try {
+      pages = await makePages(previous);
+    } catch (error) {
+      toast(error?.message || 'Could not read that file.', { type: 'error' });
+      return;
+    }
+    if (!pages) return;
+    paperBusy.set(stateKey, busyText);
+    refreshPaper(cardId, partId);
+    try {
+      const saved = await savePaperAnswer(key, pages, previous);
+      if (api.cloudAccountId() !== owner) return;
+      paperRecords.set(key, saved);
+      invalidatePracticeAi(partId, 'Your paper answer changed. Request a new suggestion.');
+      paperBusy.delete(stateKey);
+      refreshPaper(cardId, partId);
+      refreshPracticeAi(practiceAiKey(cardId, partId));
+      if (api.isSignedIn()) {
+        void api.saveAnswerUnmarked(question, answerOf(cardId, partId), {
+          attemptId: responseId, groupAttemptId: groupAttemptIdFor(cardId), hasPaper: Boolean(saved),
+        }).catch(() => {});
+      }
+      toast(saved ? (previous ? 'Paper answer updated.' : 'Paper answer attached.') : 'Paper answer removed.', { type: 'success' });
+    } catch (error) {
+      toast(error?.message || 'Could not save your paper answer.', { type: 'error' });
+    } finally {
+      paperBusy.delete(stateKey);
+      refreshPaper(cardId, partId);
+    }
+  }
+  const pickPaperFiles = () => (paperPicker ||= createFilePicker(element)).pick();
+  const readingText = (files) => files.some((file) => /pdf/i.test(file.type) || /\.pdf$/i.test(file.name)) ? 'Reading your PDF and uploading…' : 'Preparing and uploading…';
+  on(element, 'click', '[data-paper-attach], [data-paper-add], [data-paper-replace]', async (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const replace = button.matches('[data-paper-replace]');
+    const files = await pickPaperFiles();
+    if (!files.length) return;
+    void changePaper(target.cardId, target.partId, async (previous) => {
+      const kept = replace ? [] : previous?.pages || [];
+      const added = await filesToPages(files, MAX_PAGES - kept.length);
+      return added.length ? [...kept, ...added] : null;
+    }, readingText(files));
+  });
+  on(element, 'click', '[data-paper-remove]', (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const index = Number(button.dataset.paperRemove);
+    void changePaper(target.cardId, target.partId, async (previous) => (previous?.pages || []).filter((_page, i) => i !== index), 'Removing the page…');
+  });
+  on(element, 'click', '[data-paper-clear]', async (event, button) => {
+    const target = paperTarget(button);
+    if (!target) return;
+    const ok = await openModal({
+      title: 'Remove your paper answer?',
+      body: html`<p>The pages you attached for this question will be deleted.</p>`,
+      actions: [{ label: 'Keep it', cancel: true }, { label: 'Remove', variant: 'primary', collect: () => true }],
+    });
+    if (ok) void changePaper(target.cardId, target.partId, async () => [], 'Removing…');
+  });
+  on(element, 'click', '[data-paper-view]', (event, button) => {
+    const target = paperTarget(button);
+    const record = target && paperOf(target.cardId, target.partId);
+    if (record) void openPaperViewer(record, { start: Number(button.dataset.paperView) || 0 });
   });
   on(element, 'pointerdown', 'textarea[data-answer]', (event, input) => {
     if (event.pointerType !== 'pen' || event.button !== 0) return;

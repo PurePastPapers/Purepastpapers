@@ -1,0 +1,436 @@
+{
+ "paper_id": "EDX_IAL_D1_2023_JUNE",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "a4acb9be075a7687a94067f5109635594bf1f342ea4c155829d966d2ad1b5525",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Forward and backward pass to complete early and late event times",
+     "difficulty_basis": "Standard two-pass algorithm on a 14-activity network",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Compute total float of activity H from event times",
+     "difficulty_basis": "One-step float calculation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Lower bound on workers from total activity time over project length",
+     "difficulty_basis": "Needs total of durations and rounding up",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Schedule activities on a grid with the minimum number of workers",
+     "difficulty_basis": "Scheduling with precedence and worker limit",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State the quick sort pivot used and justify",
+     "difficulty_basis": "Spot pivot from the partitioned list",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Bubble sort into descending order, listing each pass",
+     "difficulty_basis": "Several passes tracked carefully",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "First-fit decreasing packing into bins of size 85",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Trace an INT-based algorithm for N=4217 in a table",
+     "difficulty_basis": "Careful step by step tracing",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Explain outputs are the digits of N in reverse order",
+     "difficulty_basis": "Interpret the purpose of the algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1",
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Read the feasible region graph to write three inequalities",
+     "difficulty_basis": "Needs gradients and intercepts of unlabelled lines",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact vertex coordinates by solving simultaneous equations",
+     "difficulty_basis": "Several pairs of lines intersected",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Point testing of vertices to find the optimum of P and its value",
+     "difficulty_basis": "Routine substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the range of k keeping the same optimal vertex",
+     "difficulty_basis": "Compare objective gradients with adjacent constraints",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw activity-on-arc network from precedence table with minimal dummies",
+     "difficulty_basis": "Dummy placement across many activities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Use critical path length to bound the duration of activity J",
+     "difficulty_basis": "Reason about paths relative to the critical path",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Dijkstra from A to J on a nine-node network and state the length",
+     "difficulty_basis": "Longer labelling with several nodes",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Pair odd nodes for a route from C to E and find its length",
+     "difficulty_basis": "Start and end differ so choice of pairings is nonstandard",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "State how many times the route passes through G",
+     "difficulty_basis": "Needs degree reasoning on the route",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Difference between the two route lengths",
+     "difficulty_basis": "One-step subtraction",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Identify edges repeated in one route but not the other",
+     "difficulty_basis": "Compare the two pairings",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Prim's algorithm from A on a distance table, listing arcs in order",
+     "difficulty_basis": "Routine algorithm with unknown x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Double the MST weight for an initial upper bound",
+     "difficulty_basis": "One-step standard method",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Nearest neighbour from A on a table; state route and bound",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Compare two nearest neighbour routes with reasons",
+     "difficulty_basis": "Needs bounds expressed in x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the smallest interval for the optimal length using x range",
+     "difficulty_basis": "Combine lower bound, upper bounds and x range",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Eliminate z and formulate objective and integer coefficient constraints",
+     "difficulty_basis": "Several verbal constraints combined into x and y",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use 16 sport prizes to find the leadership prizes under integer conditions",
+     "difficulty_basis": "Integer reasoning from the formulation",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

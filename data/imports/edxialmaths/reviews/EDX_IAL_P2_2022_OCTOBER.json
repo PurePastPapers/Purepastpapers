@@ -1,0 +1,426 @@
+{
+ "paper_id": "EDX_IAL_P2_2022_OCTOBER",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "da78976c74753e5887d1d3d6b5e1be14824d40094de6cdcc7fa09dfe073f888b",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_1_2",
+      "EDX_IAL_MATH_P2_1_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Prove by exhaustion that the product of a, b, c is even",
+     "difficulty_basis": "Enumerate cases under two constraints",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Use the remainder theorem to show k = 2/5",
+     "difficulty_basis": "Substitute x = 5/4 and solve",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the first three terms of a binomial expansion",
+     "difficulty_basis": "Fractional coefficients to simplify",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_5"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Find the gradient of C at x = 0 from the expansion",
+     "difficulty_basis": "Differentiate expansion terms, use linear term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)(iii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find exact values of a1, a2, a3 for a cosine-squared sequence",
+     "difficulty_basis": "Substitute n and exact cos values",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_3",
+      "EDX_IAL_MATH_P2_4_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Sum the first 50 terms of a periodic sequence plus n",
+     "difficulty_basis": "Periodic pattern with arithmetic sum",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2",
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show a = 1.072 from a logarithm weight model",
+     "difficulty_basis": "Combine logs, solve for base",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2",
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Make t the subject of a logarithmic equation",
+     "difficulty_basis": "Change of base or exponentiate",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find t from w = 15",
+     "difficulty_basis": "Substitute into rearranged formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show an equation reduces to 3 sin^2 + sin - 1 = 0",
+     "difficulty_basis": "Use tan and sin^2 + cos^2 identities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_6_1",
+      "EDX_IAL_MATH_P2_6_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve a double-angle trig equation in a restricted interval",
+     "difficulty_basis": "Quadratic in sin then adjust interval for 2x",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply the trapezium rule to a table of values",
+     "difficulty_basis": "Routine formula with five values",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_2",
+      "EDX_IAL_MATH_P2_8_1",
+      "EDX_IAL_MATH_P2_8_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Estimate the percentage of a logo that is shaded",
+     "difficulty_basis": "Combine area under C2, trapezium estimate and rectangle",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_1_1",
+      "EDX_IAL_MATH_P1_1_10"
+     ],
+     "difficulty": "medium",
+     "summary": "Rewrite a curve equation as a sum of fractional powers",
+     "difficulty_basis": "Index law simplification before differentiation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Show turning point x values satisfy a cubic",
+     "difficulty_basis": "Differentiate and set to zero, simplify",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_2_1",
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the other turning points using the factor theorem",
+     "difficulty_basis": "Factor out known root then quadratic",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show r = 2/3 from sum to infinity condition",
+     "difficulty_basis": "Use S = a/(1 - r)",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find S10 using a difference of terms condition",
+     "difficulty_basis": "Find a from u2 - u4, then sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_7_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_4_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Find the minimum turning point T of a cubic",
+     "difficulty_basis": "Differentiate, solve, choose minimum",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the equation of the circle centred at T through A",
+     "difficulty_basis": "Find A and radius from distance",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_3_1"
+     ],
+     "prerequisites": [
+      "EDX_IAL_MATH_P1_2_2"
+     ],
+     "difficulty": "medium",
+     "summary": "Show the tangent at A has a given equation",
+     "difficulty_basis": "Radius gradient, perpendicular tangent",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_8_1",
+      "EDX_IAL_MATH_P2_8_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact area between the cubic, tangent and y-axis",
+     "difficulty_basis": "Integrate difference of functions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Express logarithms of 9 and 3/16 in terms of a",
+     "difficulty_basis": "Laws of logarithms",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_P2_5_3",
+      "EDX_IAL_MATH_P2_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve 3^x 2^(x+4) = 6 in terms of a",
+     "difficulty_basis": "Take logs then collect and rewrite using a",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

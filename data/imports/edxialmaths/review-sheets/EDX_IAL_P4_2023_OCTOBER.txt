@@ -1,0 +1,24 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_P4_2023_OCTOBER.json
+1 | a | 4.1 | m | Expand (2+5x)^(-?) binomially to four terms | Factor out constant, fractional/negative index
+1 | b | 4.1 | e | State range of x for valid expansion | Modulus condition from expansion
+2 | a | 5.2 5.1 | m | Show dx/dt=k/x for cube with constant area rate | Chain rule on surface area
+2 | b | 5.2 5.1 | m | Show dV/dt is a power of V | Chain rule, express x via V
+3 | i | 6.2 | m | Integrate x^2 e^(2x) by parts, exact value | Parts twice with limits
+3 | ii | 6.2 | h | Use substitution to show integral equals a ln b | Choose substitution, change limits
+4 | a | 1.1 | m | Prove by contradiction that k + 9/k >= 6 | Assume negation, derive contradiction
+4 | b | 1.1 | e | Show result fails for some real numbers | Counter example with negative k
+5 | a | 5.1 | m | Implicit differentiation for dy/dx | Products and powers of x and y
+5 | b | 5.1 | h | Find k using normal y=x at P | Gradient condition and substitute
+6 | a | 7.6 | e | State the intersection point of two lines | Read common point
+6 | b | 7.7 7.6 | m | Find cos theta between the two lines | Scalar product of directions
+6 | c | 7.5 7.7 | m | Find exact area of isosceles triangle QPR | Lengths and angle from part (b)
+6 | d | 7.5 7.6 | h | Find coordinates of possible points R | Equal distance on a line, two solutions
+7 | a | 5.2 | e | Show k=1.8 from initial population | Substitute t=0
+7 | b | 5.2 | e | Find long-term population from model | Limit as t tends to infinity
+7 | c | 2.1 | m | Write 9/(x(9-2x)) in partial fractions | Standard decomposition
+7 | d | 6.4 6.3 | h | Solve differential equation to show given result | Separate, partial fractions, log laws
+7 | e | 6.4 | e | State long-term population of second model | Limit of exponential
+8 | a | 3.1 | e | State value of k where curve meets x-axis | Set y=0, find t then x
+8 | b | 5.1 3.1 | m | Show dy/dx is lambda cosec t | Parametric differentiation
+8 | c | 5.1 3.1 | m | Find y coordinate of N on tangent | Tangent at parameter, set x=0
+8 | d(ii) | 6.1 3.1 | h | Find exact volume by algebraic integration | Squared trig integral, parametric limits

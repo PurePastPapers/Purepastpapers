@@ -53,6 +53,7 @@ export function teacherCanSee({ subject, sharing, compact = false, signingUp = f
         <li>What you write when you practise on your own (only your marks, and only if you share)</li>
       </ul>
     </div>
+    <p class="small muted join-see__school">If this class is at a school, the school’s senior leaders can see your marks in every subject, whether or not you share, but never your answers. <a href="/privacy/#your-school" target="_blank" rel="noopener">What they see</a></p>
   </div>`;
 }
 

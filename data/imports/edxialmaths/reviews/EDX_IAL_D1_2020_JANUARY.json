@@ -1,0 +1,377 @@
+{
+ "paper_id": "EDX_IAL_D1_2020_JANUARY",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "d965c9b733c0c21cd8df21f27f8962a3f0fb94d581b07c95c1ae6252621e9cbd",
+ "tagging_basis": "Pearson IAL Mathematics specification Issue 3 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_4",
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Apply nearest neighbour from A to get an upper bound",
+     "difficulty_basis": "Direct algorithm application",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_3",
+      "EDX_IAL_MATH_D1_3_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Delete B, find MST of rest plus two shortest arcs for lower bound",
+     "difficulty_basis": "Standard method, several steps",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Define tree and minimum spanning tree",
+     "difficulty_basis": "Recall of definitions",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply Kruskal's algorithm, listing edges in order with accept/reject",
+     "difficulty_basis": "Routine algorithm, many edges to track",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Draw the minimum spanning tree and state its weight",
+     "difficulty_basis": "Follows directly from part (b)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3",
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find x, y, z on an activity network using a float relation",
+     "difficulty_basis": "Combine event times with float condition",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw a cascade chart for the project",
+     "difficulty_basis": "Needs float and event times for each activity",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_4"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use cascade chart to give lower bound on workers",
+     "difficulty_basis": "Must justify with time and activities",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Pack the list into bins of size 60 using first-fit",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Quick sort into descending order, showing passes and pivots",
+     "difficulty_basis": "Several passes to track carefully",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Pack the sorted list using first-fit decreasing",
+     "difficulty_basis": "Routine algorithm",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_1_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Deduce constraints on x and y from the list after two bubble sort passes",
+     "difficulty_basis": "Reasoning backwards from partial sort",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw the activity network from the precedence table with minimum dummies",
+     "difficulty_basis": "Many activities; dummy placement needs care",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_4_3"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "State which activities cannot be critical given H is on all critical paths",
+     "difficulty_basis": "Needs reasoning about critical paths",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_2_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Apply Dijkstra from A to J and state the quickest route",
+     "difficulty_basis": "Routine algorithm on a larger network",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Pair odd nodes to find arcs traversed twice for route from H to D",
+     "difficulty_basis": "Several pairings to compare",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "State how often vertices C and D appear in the route",
+     "difficulty_basis": "Uses node degrees",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_3_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Compare route H to D against a closed route from H",
+     "difficulty_basis": "Requires pairing of the new odd nodes",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Formulate a three-variable LP with simplified integer constraints",
+     "difficulty_basis": "Translating wordy conditions to inequalities",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_1"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Write the total constraint and objective in x and y only",
+     "difficulty_basis": "Substitute the 5:3 ratio",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Draw the constraints and identify the feasible region",
+     "difficulty_basis": "Several lines to plot accurately",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Use objective line method to locate the optimal vertex",
+     "difficulty_basis": "Standard graphical method",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(e)(ii)"
+     ],
+     "statements": [
+      "EDX_IAL_MATH_D1_5_3",
+      "EDX_IAL_MATH_D1_5_2"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find optimal cost and integer solution at the vertex",
+     "difficulty_basis": "Part text truncated; integer values likely",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

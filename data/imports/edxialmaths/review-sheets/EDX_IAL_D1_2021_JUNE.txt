@@ -1,0 +1,26 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2021_JUNE.json
+1 | a | 1.2 | e | Calculate a lower bound for the number of bins | Total weight divided by capacity, rounded up
+1 | b | 1.2 | e | Apply first-fit bin packing to twelve parcels | Routine algorithm application
+1 | c | 1.2 | e | Bubble sort the list into descending order, showing each pass | Routine but long algorithm run
+1 | d | 1.2 | e | Apply first-fit decreasing bin packing | Uses sorted list from c, routine
+2 | a | 4.3 | m | Complete early and late event times on an activity network | Forward and backward pass on 16 activities
+2 | b | 4.4 | m | Draw a cascade chart for the project | Needs float and ordering of activities
+2 | c | 4.4 | m | Find the minimum number of workers from the cascade chart | Interpret chart with reference to times
+3 | a | 1.1 | m | Trace a flow chart iteration to find a root, filling a table | Careful multi-step iteration to 6 d.p.
+3 | b | 1.1 | h | Find starting values of a for which the flow chart fails | Unfamiliar reasoning about algorithm behaviour
+4 | a | 3.2 | e | Complete tables of least distances by inspection | Reading shortest paths from network
+4 | b | 3.4 | e | Apply nearest neighbour to get an upper bound and route | Routine algorithm
+4 | c | 3.2 | e | Interpret the route in terms of towns actually visited | Short interpretation
+4 | d | 3.3 | m | Delete A and find a lower bound using a minimum spanning tree | Several steps with MST and two edges
+4 | e | 3.1 | m | Find route inspection length by pairing odd nodes with start A end G | Non-standard start and end, pairings
+5 | a | 2.2 | m | Choose the starting vertex for Dijkstra and justify | Reasoning about using one run for two targets
+5 | b | 2.2 | m | Apply Dijkstra to find shortest routes to J and K | Long labelling on 11 vertices
+5 | c | 2.2 | e | Find the minimal route from F to H via A | Read from Dijkstra results
+6 | a | 4.1 | m | Draw an activity network from a precedence table with minimum dummies | Many activities and dummies needed
+6 | b | 4.3 | m | State which activity is guaranteed to be critical and why | Reasoning about network structure
+6 | c | 4.3 | e | State minimum completion time and the critical path | Count longest path with equal durations
+7 | a | 2.1 | h | Explain why y < x + 7 from CD not being in the MST | Algebraic reasoning about MST property
+7 | b | 2.1 | h | Show y > 2x and find two more constraints from Prim order | Multi-step reasoning with Prim selection
+7 | c | 5.2 | m | Represent four inequalities on a grid | Plot lines and shade regions
+7 | d | 5.3 | m | Read integer pairs (x, y) from the feasible region | Integer points in region
+7 | e | 2.1 | h | Find x and y from MST total weight 73 | Multi-step algebra from MST edges

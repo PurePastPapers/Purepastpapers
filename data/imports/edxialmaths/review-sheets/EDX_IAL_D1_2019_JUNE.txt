@@ -1,0 +1,30 @@
+# Tagged by a Sonnet subagent from payloads/EDX_IAL_D1_2019_JUNE.json
+1 | a | 3.4 3.2 | e | Nearest neighbour from A on a distance table; state route and upper bound | Routine single algorithm application on a table
+1 | b | 3.3 | m | Delete A, find MST of rest, add two shortest arcs from A for lower bound | Several steps; needs correct lower-bound method
+1 | c | 3.3 | e | Write the interval between lower and upper bound | One-step use of earlier answers
+2 | a | 2.2 | m | Dijkstra from A to J on ten-vertex network; give route and length | Long labelling with working values; route tracing
+2 | b | 2.1 | e | Prim's from A on five villages; list edges in order | Routine standard algorithm
+2 | c | 2.1 | e | Kruskal on five villages; state accept or reject for each edge | Routine standard algorithm
+2 | d | 2.1 | e | Add the two minimum connector lengths plus the link between them | Short combining step
+3 | a | 1.2 | e | Lower bound for bins: total divided by 42, round up | Routine one-step calculation
+3 | b | 1.2 | e | First-fit bin packing on the given list | Routine algorithm
+3 | c | 1.2 | m | Quick sort into descending order showing passes and pivots | Several passes and presentation rules
+3 | d | 1.2 | e | First-fit decreasing using the sorted list | Routine algorithm
+3 | e | 3.1 | m | Pair odd nodes and find shortest repeated edges for route inspection | Several pairings and shortest paths to compare
+3 | f | 3.1 | e | Write a shortest route and its length | Uses part (e) result and the total weight
+3 | g | 3.1 | h | Route starting at H ending elsewhere; find finish vertex and length | Unfamiliar variant of route inspection
+4 | a(ii) | 4.1 | e | Explain the significance of the dummy from event 6 to event 7 | Standard explanation of dummy precedence
+4 | b | 4.3 | m | Complete forward and backward pass for early and late event times | Full pass over a nine-event network
+4 | c | 4.3 | e | State minimum completion time and the critical activities | Read from completed passes
+4 | d(ii) | 4.3 | h | New late event time for event 7 in terms of x | Reasoning with a variable duration on a path
+4 | e | 4.3 | h | Find x given completion time increases by four hours | Needs to reason about which path becomes critical
+5 | a | 5.1 | m | Write integer-coefficient inequality for 3 medium to at least 5 large | Interpret ratio statement as inequality
+5 | b | 5.1 | m | Interpret two constraints as statements about total and small shirt share | Context interpretation of given inequalities
+5 | c | 5.1 | e | Write the cost objective function | Direct from stated costs
+5 | d(ii) | 5.2 5.1 | m | Simplify constraints with z=150, draw them, label feasible region R | Several lines to simplify, plot and shade
+5 | e | 5.2 | e | Use objective line method to find optimal vertex V | Standard graphical technique
+5 | f | 5.2 | e | Read numbers of each size at V and compute total cost | Routine calculation from vertex
+5 | g | 5.2 5.1 | h | Find minimum large shirts for fixed small and medium; show cost lower | Reasoning with changed constraints and cost comparison
+6 | a | 4.1 | h | Draw activity network from precedence table with exactly four dummies | Complex network with constrained dummy count
+6 | b | 4.3 | m | State the unique critical path given K is critical | Needs reasoning about which path must be longest
+6 | c | 4.3 | h | List all possible critical paths when all durations are equal | Reasoning about equal durations over the network

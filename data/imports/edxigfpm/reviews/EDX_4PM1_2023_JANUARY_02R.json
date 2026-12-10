@@ -1,0 +1,384 @@
+{
+ "paper_id": "EDX_4PM1_2023_JANUARY_02R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "ede12411c58f71e6557f5c41cecbaa396f83a0260c6ab0314be6e568a1ce2fcd",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "6A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Expand (1 + x/4)^8 to x^3 and approximate (1.035)^8",
+     "difficulty_basis": "Expansion then suitable substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "3D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve the linear inequality 3x - 8 < 5x + 3",
+     "difficulty_basis": "Routine linear inequality",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "3D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Solve the quadratic inequality 4x^2 - 7x + 1 > 6 - 2x^2",
+     "difficulty_basis": "Rearrange, factorise, choose outer regions",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "3D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the set satisfying both inequalities",
+     "difficulty_basis": "Overlap of two solution sets",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show 13y + d2y/dx2 = 6 dy/dx for y = e^(3x) sin 2x",
+     "difficulty_basis": "Two product rule derivatives and substitution",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)(ii)",
+      "(b)",
+      "(c)"
+     ],
+     "statements": [
+      "4A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Read p and r from asymptotes then find q and s from the intercepts",
+     "difficulty_basis": "Rational function features, chained",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)"
+     ],
+     "statements": [
+      "8C",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Show p = 3 from the gradient and find the equation of l",
+     "difficulty_basis": "Gradient formula then line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "8E",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the equation of k perpendicular to l through A",
+     "difficulty_basis": "Perpendicular gradient and line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "8A",
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the exact area of triangle ABC",
+     "difficulty_basis": "Find C then area from coordinates",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9G",
+      "10A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the rate of change of sector area with r increasing",
+     "difficulty_basis": "Chain rule with sector area formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      ""
+     ],
+     "statements": [
+      "9C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find a given volume of revolution about the y-axis",
+     "difficulty_basis": "Integrate x^2 against y, solve for a",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show alpha^2 + beta^2 = (k^2+6)/9",
+     "difficulty_basis": "Sum and product of roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "2C",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k from alpha^4 + beta^4 = 466/81",
+     "difficulty_basis": "Square result and solve for k",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Form an equation with roots (alpha^3+beta)/alpha and (beta^3+alpha)/beta",
+     "difficulty_basis": "New sum and product of roots",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5A",
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show S_n = (sum of 4(3/2)^j) after finding a and r",
+     "difficulty_basis": "Solve for a and r then sum formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)",
+      "(c)"
+     ],
+     "statements": [
+      "5B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the log inequality for k and find the least k",
+     "difficulty_basis": "Inequality with logs then value",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show 9^(3y)(6y-5)/243 simplifies to a power of 3",
+     "difficulty_basis": "Convert bases to 3",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "1B",
+      "3C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve simultaneous index and log equations",
+     "difficulty_basis": "Convert and substitute to solve for x and y",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show h = (625 - r^2)/(2r)",
+     "difficulty_basis": "Surface area of an open cylinder",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9E",
+      "9D"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find r maximising V and justify the maximum",
+     "difficulty_basis": "Differentiate and second derivative",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "9E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find h for the maximising r",
+     "difficulty_basis": "Substitute r",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

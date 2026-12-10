@@ -1,0 +1,438 @@
+{
+ "paper_id": "EDX_4PM1_2022_JANUARY_02R",
+ "reviewer_type": "model",
+ "review_status": "model_reviewed",
+ "source_sha256": "a2167b6bed5eb15190faf0ff84a66638a14f6ed146b2a4bf0e29274227714c9c",
+ "tagging_basis": "Pearson 4PM1 Issue 1 statement codes",
+ "questions": [
+  {
+   "number": "1",
+   "units": [
+    {
+     "parts": [
+      "(a)",
+      "(b)",
+      "(c)"
+     ],
+     "statements": [
+      "3D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Solve a linear and a quadratic inequality and combine the solution sets",
+     "difficulty_basis": "Routine inequalities then overlap",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "2",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "8D"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the equation of line AB in the form ax + by + c = 0",
+     "difficulty_basis": "Gradient and line equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "8E",
+      "7F"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find k such that AB = k AC",
+     "difficulty_basis": "Collinearity via coordinates",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "8E",
+      "8C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find p so that CD is perpendicular to AB",
+     "difficulty_basis": "Perpendicular gradients",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "3",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate e^(2x)(5x - 3) type product",
+     "difficulty_basis": "Product rule with exponential",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Differentiate a quotient with x^3 and cos^3 x",
+     "difficulty_basis": "Quotient and chain rules",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "4",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show alpha^2 + beta^2 = 1 without solving",
+     "difficulty_basis": "Sum and product of roots",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)",
+      "(c)"
+     ],
+     "statements": [
+      "2C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find alpha^4 + beta^4 then form the new quadratic",
+     "difficulty_basis": "Needs earlier result for the new equation",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "5",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the sum to infinity of the geometric series",
+     "difficulty_basis": "Direct formula",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "5B"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show the 6th term can be written as given",
+     "difficulty_basis": "Substitute and simplify powers",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "5B",
+      "1B"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show log u_n = n log 3 - 3n + 5/2",
+     "difficulty_basis": "Law of logs on general term",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "6",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9F",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the point T where the tangent at A meets the x-axis",
+     "difficulty_basis": "Differentiate, tangent equation",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9F",
+      "8E"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the point N where the normal at A meets the x-axis",
+     "difficulty_basis": "Perpendicular gradient and line",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    },
+    {
+     "parts": [
+      "(c)"
+     ],
+     "statements": [
+      "8A"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Calculate the area of triangle ATN",
+     "difficulty_basis": "Base along x-axis and height",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "7",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10E",
+      "10F"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Show cos theta = -1/2 from the given trig equation",
+     "difficulty_basis": "Use identities to form quadratic in cos",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "10H",
+      "10E"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Solve the equation in 3x for 0 to 180 degrees",
+     "difficulty_basis": "Substitution of part (a) with scaled angle",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "8",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the radius at t = 4 from constant area rate",
+     "difficulty_basis": "Area at t then radius",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9G"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the rate of change of the radius at t = 4",
+     "difficulty_basis": "Chain rule connected rates",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "9",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10E"
+     ],
+     "prerequisites": [],
+     "difficulty": "easy",
+     "summary": "Find the exact value of cos alpha from tan alpha",
+     "difficulty_basis": "Right triangle",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)",
+      "(c)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find the pyramid height and show tan theta = 2/3",
+     "difficulty_basis": "Right triangles in 3D, second uses first",
+     "review_status": "model_reviewed",
+     "context_basis": "grouped_dependency"
+    },
+    {
+     "parts": [
+      "(d)"
+     ],
+     "statements": [
+      "10C"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the angle between planes OPQ and BCQP",
+     "difficulty_basis": "Multi-step 3D plane angle",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "10",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "10H"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Find exact x coordinates of A and B",
+     "difficulty_basis": "Solve sin x = cos x",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "9C",
+      "9A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find the ratio of areas of R1 and R2 by integration",
+     "difficulty_basis": "Two areas with exact trig integrals",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  },
+  {
+   "number": "11",
+   "units": [
+    {
+     "parts": [
+      "(a)"
+     ],
+     "statements": [
+      "7F",
+      "7A"
+     ],
+     "prerequisites": [],
+     "difficulty": "hard",
+     "summary": "Find OP using a vector method with AM and NB intersecting",
+     "difficulty_basis": "Two position vector routes equated",
+     "review_status": "model_reviewed",
+     "context_basis": "independent"
+    },
+    {
+     "parts": [
+      "(b)"
+     ],
+     "statements": [
+      "7F"
+     ],
+     "prerequisites": [],
+     "difficulty": "medium",
+     "summary": "Show C, P and Q are collinear",
+     "difficulty_basis": "Use result from part (a)",
+     "review_status": "model_reviewed",
+     "context_basis": "shared_stem"
+    }
+   ],
+   "exceptions": []
+  }
+ ]
+}

@@ -62,7 +62,7 @@ export function describe(n) {
     case 'ai_waiting':
       return { icon: 'sparkle', tone: 'warn', text: html`<b>${d.count ?? 'Some'} ${d.count === 1 ? 'answer' : 'answers'}</b> in ${t} ${d.count === 1 ? 'has' : 'have'} AI marks waiting for you to approve.`, cta: 'Review AI marks', href: d.href || resultsHref(d), group: 'marking' };
     case 'teacher_request':
-      return { icon: 'user', tone: 'warn', text: html`New teacher request from <b>${d.applicant_name || 'someone'}</b>${d.school ? html` at ${d.school}` : ''}.`, cta: 'Review request', href: '#/teacher-requests', group: 'other' };
+      return { icon: 'user', tone: 'warn', text: html`New teacher request from <b>${d.applicant_name || 'someone'}</b>${d.school ? html` at ${d.school}` : ''}.`, cta: 'Review request', href: d.slt ? '#/teacher/school/progress?tab=staff' : '#/teacher-requests', group: 'other' };
     case 'teacher_approved':
       return { icon: 'checkCircle', tone: 'good', text: html`Your teacher request was approved. The Teacher terminal is ready for you.`, cta: 'Open', href: '#/teacher-signup', group: 'other' };
     case 'teacher_removed':
@@ -90,9 +90,11 @@ export function itemHtml(n) {
   const view = describe(n);
   if (!view) return '';
   const unread = !n.read_at;
+  const teacherDestination = /^#\/teacher(?:-signup)?(?:[/?]|$)/.test(view.href);
+  const showAction = !teacherDestination || !api.currentUser()?.hide_teacher_terminal;
   return html`<li class="nitem${unread ? ' is-unread' : ''}">
     <span class="nitem__ic ${view.tone}" aria-hidden="true">${icon(view.icon, { size: 18 })}</span>
-    <div><p class="nitem__t">${view.text}</p><p class="nitem__meta"><span>${whenText(n.created_at)}</span><a href="${view.href}" data-open-notification="${n.id}">${view.cta}</a></p></div>
+    <div><p class="nitem__t">${view.text}</p><p class="nitem__meta"><span>${whenText(n.created_at)}</span>${showAction ? html`<a href="${view.href}" data-open-notification="${n.id}">${view.cta}</a>` : ''}</p></div>
     ${unread ? html`<span class="nitem__dot"><span class="sr-only">Unread</span></span>` : html`<span></span>`}
   </li>`;
 }

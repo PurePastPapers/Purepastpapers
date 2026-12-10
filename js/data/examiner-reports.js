@@ -110,8 +110,8 @@ const partName = (part) => part.part_label || `Question ${part.question_number}`
 
 const SAFE_IMG = /^[a-z][a-z0-9]*\/img\/[A-Za-z0-9_]+\.webp$/;
 
-/** Crops of the printed report, used where equations would not survive as text. Tap or
- *  "Enlarge" opens them in the site's zoom viewer (js/ui/zoom.js), which phones need. */
+/** Crops of the printed report, used where equations would not survive as text. The
+ *  "Enlarge" button opens them in the site's zoom viewer (js/ui/zoom.js), which phones need. */
 function crops(images, alt, title = 'Examiner’s report') {
   const shown = (images || []).filter((image) => SAFE_IMG.test(image.src));
   if (!shown.length) return '';

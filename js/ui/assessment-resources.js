@@ -1,8 +1,23 @@
 import { html, isSafeUrl } from '../core/dom.js';
+import { isAqaFurtherMathsPaper3Option } from '../engine/paper-choice.js';
+
+const isSynergyPaper4 = paper => /^AQA_8465_2025_JUNE_4[FH]$/.test(paper?.paper_id);
+
+const fmfb16 = {
+  url: 'https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF',
+  label: 'Formulae booklet (FMFB16)',
+};
+
+export function furtherMathsOptionBooklet(papers) {
+  return papers.some(isAqaFurtherMathsPaper3Option)
+    ? html`<div class="row row--tight"><a class="btn btn--sm btn--fmfb16" href="${fmfb16.url}" target="_blank" rel="noopener">${fmfb16.label}</a></div>`
+    : '';
+}
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
   const resources = (paper?.assessment_resources || []).filter(resource => (resource.kind === 'transcript') === review);
   if (!review) {
+    if (isAqaFurtherMathsPaper3Option(paper)) resources.unshift(fmfb16);
     resources.push(
       { url: paper?.insert_pdf_url, label: 'Official insert (PDF)' },
       { url: paper?.resource_booklet_pdf_url, label: 'Official resource booklet (PDF)' },
@@ -14,7 +29,22 @@ export function assessmentResourceLinks(paper, { review = false, className = 'bt
     if (!isSafeUrl(url) || seen.has(url)) return false;
     seen.add(url);
     return true;
-  }).map(({ label, url }) => html`<a class="${className}" href="${url}" target="_blank" rel="noopener">${label}</a>`);
+  }).map(({ kind, label, url }) => {
+    const formulae = url === fmfb16.url ? ' btn--fmfb16' : '';
+    const wrapInsert = kind === 'insert' && isSynergyPaper4(paper) ? ' btn--wrap-label' : '';
+    return html`<a class="${className}${formulae}${wrapInsert}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
+  });
+}
+
+export function synergyPracticeResourcePanel(papers) {
+  const unique = new Map(papers.filter(isSynergyPaper4).map(paper => [paper.paper_id, paper]));
+  if (!unique.size) return '';
+  return html`<section class="stack stack--sm" aria-label="Paper reference sheets" data-synergy-practice-inserts>
+    ${[...unique.values()].map(paper => html`<div class="row row--tight">
+      ${unique.size > 1 ? html`<span class="small muted">${paper.tier}</span>` : ''}
+      ${assessmentResourceLinks(paper, { className: 'btn btn--sm' })}
+    </div>`)}
+  </section>`;
 }
 
 export function installAssessmentAudioBounds(root = document) {

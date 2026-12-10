@@ -6,7 +6,7 @@ import * as api from '../data/api.js';
 
 const SUBJECT = 'AQA_ALEVEL_PSYCH_7182';
 export const PREVIEW_SAVE_MESSAGE = 'This is a preview, so nothing is saved. Teacher accounts are for partner schools.';
-const WRITES = new Set(['teacher_create_class', 'teacher_create_group', 'teacher_create_homework', 'teacher_create_personalised_homework', 'teacher_delete_group',
+const WRITES = new Set(['slt_set_course', 'teacher_create_class', 'teacher_create_group', 'teacher_create_homework', 'teacher_create_personalised_homework', 'teacher_delete_group',
   'teacher_remove_member', 'teacher_save_homework_review', 'teacher_set_group_member']);
 
 const iso = days => new Date(Date.now() + days * 86400000).toISOString();
@@ -39,6 +39,9 @@ async function rpc(name, params) {
   if (WRITES.has(name)) throw new Error(PREVIEW_SAVE_MESSAGE);
   switch (name) {
     case 'teacher_status': return { is_teacher: true };
+    case 'my_school': return null;
+    case 'school_courses': return null;
+    case 'slt_school_summary': case 'slt_school_subject': throw new Error('Whole-school progress is not available in the preview.');
     case 'teacher_classes': return [klass];
     case 'teacher_class': return klass;
     case 'teacher_list_homework': return [{ homework_id: 'preview-hw', title: 'Example: memory check', kind: 'test', due_at: iso(-1) }];
