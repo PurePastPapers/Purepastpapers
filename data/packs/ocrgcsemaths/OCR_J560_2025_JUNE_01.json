@@ -48,6 +48,7 @@
         "OCR_J560_2025_JUNE_01_Q13_U01",
         "OCR_J560_2025_JUNE_01_Q13_U02",
         "OCR_J560_2025_JUNE_01_Q14",
+        "OCR_J560_2025_JUNE_01_Q15",
         "OCR_J560_2025_JUNE_01_Q16",
         "OCR_J560_2025_JUNE_01_Q17_U01",
         "OCR_J560_2025_JUNE_01_Q17_U02",
@@ -75,9 +76,7 @@
       "examiner_report_url": "https://www.ocr.org.uk/Images/753167-examiners-report-paper-1.pdf",
       "resources_only": false,
       "question_source_sha256": "b8d16320b0510e504702ea729fb8befa234e5b9586ab15ae87f5a6f1649fa05b",
-      "scheme_source_sha256": "fbe1aa699d95a4c2b4e7f8c301de74ecd66cbb992dab2d386b7663c9fe1951ac",
-      "coverage_status": "partial",
-      "available_marks": 98
+      "scheme_source_sha256": "fbe1aa699d95a4c2b4e7f8c301de74ecd66cbb992dab2d386b7663c9fe1951ac"
     }
   ],
   "questions": [
@@ -2679,20 +2678,100 @@
               805.9199829101562,
               530.7160034179688
             ]
-          },
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
+      }
+    },
+    {
+      "question_id": "OCR_J560_2025_JUNE_01_Q15",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2025,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2025_JUNE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": "Foundation",
+      "question_number": "15",
+      "scheme_question_number": "15",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J560_A12"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Match two graphs to their equations.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/753551-question-paper-paper-1.pdf#page=11"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/753551-question-paper-paper-1.pdf#page=11",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/753558-mark-scheme-paper-1.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2025_JUNE_01/Q15.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2025_JUNE_01/Q15_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_reviewed",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
+        "question_source_url": "https://www.ocr.org.uk/Images/753551-question-paper-paper-1.pdf#page=11",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/753558-mark-scheme-paper-1.pdf#page=14",
+        "question_source_sha256": "b8d16320b0510e504702ea729fb8befa234e5b9586ab15ae87f5a6f1649fa05b",
+        "scheme_source_sha256": "fbe1aa699d95a4c2b4e7f8c301de74ecd66cbb992dab2d386b7663c9fe1951ac",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              37,
+              57.09544372558594,
+              558.2760009765625,
+              382.5237731933594
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
           {
             "page": 14,
             "bbox": [
               36,
-              81.45841217041016,
+              86.74882507324219,
               805.9199829101562,
               121.06880187988281
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "OCR J560 A12: recognise graphs of linear and reciprocal functions."
       }
     },
     {
