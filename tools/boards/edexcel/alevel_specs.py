@@ -36,17 +36,20 @@ SPECS = {
         ])],
     },
     '9BI0': {
-        'sid': 'EDX_ALEVEL_BIOA_9BI0', 'subject': 'Biology A', 'slug': 'edxalbioa', 'category': 'STEM', 'group': 'stem',
-        'page': 'biology-a-2015', 'notes': 'Biology A (Salters-Nuffield): Papers 1-3',
-        'papers': {'01': ('Paper 1: The Natural Environment and Species Survival', 100, 120),
-                   '02': ('Paper 2: Energy, Exercise and Co-ordination', 100, 120),
-                   '03': ('Paper 3: General and Practical Applications in Biology', 100, 120)},
-        'sections': [('Year 12 content (Topics 1-4)', [
+        'sid': 'EDX_ALEVEL_BIOA_9BI0', 'subject': 'Biology B', 'slug': 'edxalbioa', 'category': 'STEM', 'group': 'stem',
+        'page': 'biology-b-2015',
+        'notes': 'Biology B: Papers 1–3. Imported topic tags are awaiting specification review.',
+        'topic_basis': 'keyword match against legacy imported topic groups awaiting Biology B specification review',
+        'image_rights_holds': {'EDX_9BI0_2023_JUNE_02': {3: (9, 'Separate permission for the credited Science Photo Library micrograph is unconfirmed.'), 4: (12, 'Separate permission for the credited Science Photo Library photograph is unconfirmed.')}},
+        'papers': {'01': ('Paper 1: Advanced Biochemistry, Microbiology and Genetics', 90, 105),
+                   '02': ('Paper 2: Advanced Physiology, Evolution and Ecology', 90, 105),
+                   '03': ('Paper 3: General and Practical Principles in Biology', 120, 150)},
+        'sections': [('Imported topic groups 1–4 · review pending', [
             ('1', 'Lifestyle, Health and Risk', 'heart circulat blood vessel atheroscler cardiovascular blood clotting risk factor cholesterol lipoprotein carbohydrate lipid triglyceride'),
             ('2', 'Genes and Health', 'cystic fibrosis cell membrane gas exchange osmosis diffusion active transport protein structure enzyme dna replication mrna transcription translation genetic screening mutation allele'),
             ('3', 'Voice of the Genome', 'cell cycle mitosis meiosis stem cell eukaryotic prokaryotic organelle gamete fertilisation differentiation epigenetic gene expression'),
             ('4', 'Biodiversity and Natural Resources', 'biodiversity species classification adaptation natural selection plant cell wall xylem phloem starch cellulose fibre drug testing conservation niche'),
-        ]), ('Year 13 content (Topics 5-8)', [
+        ]), ('Imported topic groups 5–8 · review pending', [
             ('5', 'On the Wild Side', 'photosynthesis ecosystem succession productivity climate change global warming evolution speciation energy transfer food chain carbon cycle'),
             ('6', 'Immunity, Infection and Forensics', 'immune antibody antigen lymphocyte phagocyt bacteria virus infection tuberculosis hiv antibiotic forensic decomposition dna profiling pcr'),
             ('7', 'Run for your Life', 'muscle respiration atp glycolysis krebs oxidative phosphorylation cardiac output ventilation homeostasis thermoregulation exercise'),

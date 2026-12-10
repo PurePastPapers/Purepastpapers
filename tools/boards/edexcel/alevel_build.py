@@ -174,17 +174,29 @@ def build_paper(code, rec, src, year_label):
             'provenance': {'review_status': 'machine_extracted', 'reviewer_type': 'script',
                            'question_source_url': qp_url, 'scheme_source_url': ms_url,
                            'source_regions': q['regions'], 'scheme_regions': regions[n],
-                           'topic_basis': 'keyword match against specification topic headings' if code not in ('9FR0', '9GN0') else 'paper section',
+                           'topic_basis': ('paper section' if code in ('9FR0', '9GN0') else
+                                           spec.get('topic_basis', 'keyword match against specification topic headings')),
                            'difficulty_basis': 'position in paper and tariff (estimate)'},
             'question_type': 'extended_response' if q['marks'] >= 12 else 'structured',
         }
         if section in ('B', 'C') and code in ('9FR0', '9GN0') and comp == '02' or section in ('CRIM', 'CHILD', 'HEALTH'):
             groups.setdefault(section, []).append(unit['question_id'])
+        hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
+        if hold:
+            page, reason = hold
+            del unit['content']['question_image_url']
+            unit['include_in_custom_pool'] = False
+            unit['context'].update(required_stimulus_unavailable=reason, official_resources=[{
+                'kind': 'question_pdf', 'label': f'Open Question {n} in the official Pearson paper (PDF)',
+                'url': f'{qp_url}#page={page}',
+            }])
         try:
-            full, mark = qr.crop(q['regions']), sr.crop(regions[n])
+            mark = sr.crop(regions[n])
+            if not hold:
+                assets[f'Q{n:02d}_full.webp'] = qr.crop(q['regions'])
         except ValueError:
             continue
-        assets[f'Q{n:02d}_full.webp'], assets[f'Q{n:02d}_scheme.webp'] = full, mark
+        assets[f'Q{n:02d}_scheme.webp'] = mark
         units.append(unit)
     if not units:
         return paper, None, 'no unit without audio and with an indexed scheme'
