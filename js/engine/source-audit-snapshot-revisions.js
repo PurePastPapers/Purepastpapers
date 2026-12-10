@@ -1574,6 +1574,11 @@ export const sourceAuditSnapshotRevisions = {
   OCR_J587_SPECIMEN_02_Q23: [{"before": "003ea3b403db781b211c4e8eb3981a486b30fe6e4b78d88db916a53e3c5c8a49", "after": "3d25a48367b44fa99c253107f5ec7a6a8df1741578695f7640363d82752dfe78", "compatibleSchemeCrops": [null, "a1bd93150e3e08f0af44b39bc863db5bd8f00925933eeaa5f282adf39c215ccc"]}],
   // maths
   EDX_9MA0_2019_JUNE_32_Q05_U01: [{"before": "1578e01dd345993cb71c8ceb7ea2a35df633da03615e51901818875d3ca2b082", "after": "04d2dc09561be1bd04f90212373007da25765756231d1d7aa86df81d34f06b4d"}],
+  // Pearson prerequisite prompt repairs from PR 360.
+  EDX_9MA0_2024_JUNE_01_Q02_U02: [{"before": "a5304b257f31611a6cda3309a2b88aa031437a61b973a5584e9788368e95a54c", "after": "27d55eab3d16ba25a40374c09f234651a1699fc2e567bf57596affb3f0f09c4a", "promptRevised": true}],
+  EDX_9MA0_2024_JUNE_01_Q06_U03: [{"before": "9d01b78dc28f861fe2306af58d9c3d697e5a0337fea2225ab50cba80127a9643", "after": "17b46773a5233f09ab30c5162e1237db1477755227e51d8ae622507d34bd548e", "promptRevised": true}],
+  EDX_9MA0_2018_JUNE_01_Q11_U02: [{"before": "0507ded78c866189a5028d8f1740b21d084ba49b99de7c5d1d98fb8dbf079421", "after": "ed06129a8bd138cb51855ef6cf342c54102cb6a05a4026e20bbf44753e970289", "promptRevised": true}],
+  EDX_9MA0_SAMPLE_02_Q07_U02: [{"before": "8f0729afad79af4bc3c38631e64c6ee2799388b3885e166d833d2fcb9a934de7", "after": "889ebc88fa89fcd519722f003256db793ccbc94867969364e310a2843ddcacd5", "promptRevised": true}],
   // physics
   EDX_8PH0_2019_JUNE_01_Q16_U04: [{"before": "7546cfcace15d85f5e08a2dd0acff2e60b14ab6c330a51502d27815ef8684c2d", "after": "7ce29a6d094504a293ecf92f073da4d5c7756e901a60e281e1eae4881d7246da", "compatibleCrops": ["750a070cab790f04642621cdedeca017ec8f5ebf538bdda87f901e164808b46e", "7f66a443880cf9a0ed02ba7e04dde846f9c529e752b787f2feebac1988e66f0c"]}],
   EDX_9PH0_2019_JUNE_01_Q13_U05: [{"before": "a1da67f7422b92c04a41fca0d0d7c8298ea1232b5a4530b62a9dad341596e15a", "after": "fa32d3639be73ca745368787a788fb1fb2d7968b4f71d3a36ad73036a4888c24", "compatibleCrops": ["a901f12dd4bb9c797f22d8fff105ec22b641ff7d2c257b9c411f1c60a485f189", "d29b8d31786233e165bf7d6689a720039581d152fe14b6a62481db070b22b16c"]}],
