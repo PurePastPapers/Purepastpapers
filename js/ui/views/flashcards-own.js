@@ -119,8 +119,8 @@ export function setPage({ deck, subject, readOnly, query, filter, sortOptions, r
   const parts = deck.card_count || 0;
   const studyCount = (deck.due_count || 0) + (deck.learning_count || 0) + (deck.new_count || 0);
   const actions = readOnly
-    ? html`<button class="btn" data-action="back-set" data-id="${deck.id}">${icon('chevronLeft', { size: 16 })} Back to the set</button><button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button>`
-    : html`<button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button>
+    ? html`<button class="btn" data-action="back-set" data-id="${deck.id}">${icon('chevronLeft', { size: 16 })} Back to the set</button><button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button><button class="btn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram</button>`
+    : html`<button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button><button class="btn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram</button>
       <button class="btn" data-action="add-card">${icon('plus', { size: 16 })} Add card</button>
       <button class="btn" data-action="import-into" data-id="${deck.id}">${icon('upload', { size: 16 })} Import</button>
       <button class="btn" data-action="edit-settings">${icon('sliders', { size: 16 })} Settings</button>`;
@@ -146,6 +146,8 @@ export function setPage({ deck, subject, readOnly, query, filter, sortOptions, r
           ${progressLine(deck)}
           <div class="fc-os__stats"><div><b>${n(deck.due_count)}</b><span>due</span></div><div><b>${n(deck.new_count)}</b><span>new</span></div><div><b>${n(deck.learning_count)}</b><span>learning</span></div></div>
           <button class="btn btn--primary fc-os__wide" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} ${studyCount ? `Study ${plural(studyCount, 'card')}` : 'Study'}</button>
+          <button class="btn fc-os__wide fc-crambtn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram this set</button>
+          <p class="small muted fc-cramnote">Cram uses the same formula, but a card comes back a number of cards later instead of days later. It won’t change your review schedule.</p>
         </section>
         <section class="card ruled tilt-1 fc-os__card"><i class="tape tape--l" aria-hidden="true"></i><h2 class="card__title">Study settings</h2>
           <dl class="fc-os__kv"><div><dt>Remember</dt><dd>${deck.target_retention || 90}% of cards</dd></div><div><dt>New cards a day</dt><dd>${deck.new_limit ?? 999}</dd></div>
