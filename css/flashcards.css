@@ -653,3 +653,11 @@ html.fc-focus .flashcards.flashcards--site { padding-top: 40px; }
   .fc-menu__list { right: auto; left: 0; }
   .fc-os__card { padding: 22px 16px 18px; }
 }
+
+/* Cram mode (10 Dec 2026): same formula, positions instead of times. */
+.fc-crambadge { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; padding: 1px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: #f6d860; color: #2b2419; font: 700 12px/1.4 var(--font-sans, inherit); letter-spacing: .02em; text-transform: uppercase; }
+.flashcards.flashcards--site .flashcards__grades .btn .fc-cramhint { flex: none; display: block; order: 3; font: 600 12px/1.2 var(--font); opacity: .8; white-space: nowrap; }
+.flashcards.flashcards--site .flashcards__grades .btn:has(.fc-cramhint) { flex-wrap: nowrap; }
+.fc-cramend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.fc-crambtn { margin-top: 6px; }
+.fc-cramnote { margin: 8px 2px 0; line-height: 1.4; }

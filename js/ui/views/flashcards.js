@@ -3,12 +3,13 @@ import { $, html, on, raw, setHtml } from '../../core/dom.js';
 import { confirmDialog, openModal, subjectChoiceLabel, toast } from '../ui.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';
 import { icon } from '../icons.js';
+import { createCram } from '../../flashcards/cram.js';
 import { pppMark } from '../logo.js';
 import { cloudAccountId, getProgress, learnedSet, setPreference } from '../../data/api.js';
 import { ensureSpec, getSubject, specIndex } from '../../data/content-repository.js';
 import { subjectColour } from '../subject-colours.js';
 import { catalogueScreen, homePage, setPage } from './flashcards-pages.js?v=own-sets-ppp-1';
-import * as own from './flashcards-own.js?v=own-sets-ppp-1';
+import * as own from './flashcards-own.js?v=cram-1';
 import {
   cardsPerPoint, countInPlay, createTagMapper, describeSets, generalCount, inPlay, progressPerPoint, requestSignature, selectionRequest,
 } from '../../flashcards/spec-map.js?v=flashcard-progress-1';
@@ -500,7 +501,7 @@ export function mount(element, context) {
     try { await fn(); } catch (error) { if (!disposed) presentError(error); } finally { busy = false; }
     if (queued && !disposed) { const next = queued; queued = null; await task(next, { queue: true }); }
   };
-  const navigationActions = new Set(['back-decks', 'catalogue', 'open-deck', 'exit-study', 'study', 'home-tab', 'browse-cards', 'back-set']);
+  const navigationActions = new Set(['back-decks', 'catalogue', 'open-deck', 'exit-study', 'study', 'cram', 'home-tab', 'browse-cards', 'back-set']);
 
   async function refreshDecks({ sync = false } = {}) {
     if (decksRequest) return decksRequest;
@@ -738,13 +739,26 @@ export function mount(element, context) {
       : html`${subject ? html`<span class="fc-dot" aria-hidden="true"></span>` : ''}<span><b>${study.deckTitle}</b>${subject ? ` · ${subject.name}` : ''}</span>`;
     return html`<div class="fc-studytop"><span class="fc-studynav"><button class="linkbtn fc-studyback" data-action="exit-study">← Back to the set</button>
           <button type="button" class="btn btn--sm fc-focusbtn" data-action="focus-mode" aria-pressed="${focusMode ? 'true' : 'false'}">${icon(focusMode ? 'x' : 'eye', { size: 14 })} ${focusMode ? 'Exit focus' : 'Focus mode'}</button></span>
-        <div class="fc-studyset ${deck?.catalogue_id ? '' : 'fc-studyset--own'}" style="--sc:${subject?.colour || 'var(--surface)'}">${label}${study.topic ? html`<span class="small"> · ${study.topic.split('::').join(' › ')}</span>` : ''}</div>
+        <div class="fc-studyset ${deck?.catalogue_id ? '' : 'fc-studyset--own'}" style="--sc:${subject?.colour || 'var(--surface)'}">${label}${study.topic ? html`<span class="small"> · ${study.topic.split('::').join(' › ')}</span>` : ''}${study.cram !== undefined ? html`<span class="fc-crambadge">${icon('bolt', { size: 12 })} Cram</span>` : ''}</div>
         <span class="muted small flashcards__study-progress" data-study-progress></span></div>
       <div class="fc-studymeter" style="--sc:${subject?.colour || 'var(--ink)'}" aria-hidden="true"><i data-study-meter></i></div>
       <section class="fc-studypanel" data-study-card></section>`;
   }
 
+  function cramEmpty(session) {
+    if (session.loading) return status('Getting your cards ready to cram…');
+    if (session.failed) return status('Could not load the cards.', 'retry-cram');
+    if (!session.cram?.total) {
+      return html`<h2 data-study-end tabindex="-1">No cards to cram</h2><p>${activeDeck()?.catalogue_id ? 'None of this set’s cards are in play yet. Tick the spec points you’ve learnt in My subjects, or choose cards yourself.' : 'Every card in this set is paused.'}</p><button class="btn btn--primary" data-action="exit-study">Back to the set</button>`;
+    }
+    return html`${icon('checkCircle', { size: 36 })}<h2 data-study-end tabindex="-1">Cram finished</h2>
+      <p>All ${plural(session.cram.total, 'card')} reached “a day or more” in ${plural(session.cram.seen, 'go', 'goes')}.</p>
+      <p class="small muted">Cramming doesn’t change your review schedule, so these cards still come up on their normal days.</p>
+      <div class="fc-cramend"><button class="btn btn--primary" data-action="cram" data-id="${session.deckId}">${icon('refresh', { size: 14 })} Cram again</button><button class="btn" data-action="exit-study">Back to the set</button></div>`;
+  }
+
   function studyEmpty(session) {
+    if (session.cram !== undefined) return cramEmpty(session);
     if (session.loading) return status(session.reviewed ? 'Loading the next card…' : 'Loading your study queue…');
     if (session.failed) return status('Could not load the study queue.', 'retry-study');
     if (!session.reviewed && !session.nextDue && activeDeck()?.catalogue_id) {
@@ -755,23 +769,36 @@ export function mount(element, context) {
 
   function studyControls(session) {
     if (!session.shown) return html`<button class="btn btn--primary" data-action="show-answer">Show answer <span class="small flashcards__shortcut">Space</span></button>`;
+    const later = session.cram?.preview();
+    const hint = (label) => {
+      if (!later) return '';
+      const n = later[label];
+      return html`<small class="fc-cramhint">${n == null ? 'done' : n === 1 ? 'next but one' : `${n} cards later`}</small>`;
+    };
     return html`<div class="flashcards__grades" role="group" aria-label="Rate this card">${[['Again', 1], ['Hard', 2], ['Good', 3], ['Easy', 4]].map(([label, grade]) => html`
-      <button class="btn" data-action="grade" data-grade="${grade}" data-grade-label="${label}">${label} <span aria-hidden="true">${grade}</span></button>`)}</div>`;
+      <button class="btn" data-action="grade" data-grade="${grade}" data-grade-label="${label}">${label} <span aria-hidden="true">${grade}</span>${hint(label)}</button>`)}</div>`;
   }
 
   function studyMeter(session) {
     const meter = $('[data-study-meter]', element);
     if (!meter) return;
+    if (session.cram) { meter.style.width = `${session.cram.total ? Math.round((100 * session.cram.learnt) / session.cram.total) : 0}%`; return; }
     const left = session.card ? 1 + session.buffer.length : 0;
     const total = Math.max(session.planned || 0, session.reviewed + left);
     meter.style.width = `${total ? Math.round((100 * session.reviewed) / total) : session.reviewed ? 100 : 0}%`;
+  }
+
+  function progressText(session) {
+    if (session.cram) return `${session.cram.learnt} of ${plural(session.cram.total, 'card')} done`;
+    if (session.cram !== undefined) return '';
+    return `${session.reviewed} reviewed`;
   }
 
   function updateStudyFeedback(session) {
     const statusArea = $('[data-rating-status]', element);
     const message = ratingStatus(session);
     if (statusArea.textContent !== message) statusArea.textContent = message;
-    $('[data-study-progress]', element).textContent = `${session.reviewed} reviewed`;
+    $('[data-study-progress]', element).textContent = progressText(session);
     studyMeter(session);
     const pendingGrade = !session.saving && session.pending?.grade;
     for (const button of element.querySelectorAll('[data-action="grade"]')) {
@@ -790,7 +817,7 @@ export function mount(element, context) {
     panel.classList.toggle('flashcards__study-empty', !nextCard);
     scheduleStudyWake();
     if (!nextCard) {
-      $('[data-study-progress]', element).textContent = `${study.reviewed} reviewed`;
+      $('[data-study-progress]', element).textContent = progressText(study);
       studyMeter(study);
       setHtml(panel, studyEmpty(study));
       delete panel.dataset.cardId;
@@ -1188,6 +1215,56 @@ export function mount(element, context) {
     } else void loadStudyQueue(session, saved);
   }
 
+  // Cram: same FSRS formula, but intervals become positions in this session
+  // (1 minute = 1 card later). Nothing is sent to the server's schedule.
+  async function beginCram(deckId) {
+    clearTimeout(searchTimer);
+    selectedDeck = deckId;
+    const deck = activeDeck();
+    study = { deckId, topic: subdeckPath, cram: null, card: null, buffer: [], nextDue: null, refreshAt: Infinity,
+      deckTitle: deck?.title || 'Cram', planned: 0, shown: false, reviewed: 0, pending: null, loading: true };
+    view = 'study';
+    draw();
+    drawStudy();
+    const session = study;
+    try {
+      const now = Date.now();
+      const all = await flashcards.listCards(deckId);
+      if (!isCurrentStudy(session)) return;
+      const topic = session.topic;
+      const rank = (card) => card.revision > 0 ? (Date.parse(card.due_at) <= now ? 0 : 1) : 2;
+      const cards = all.filter((card) => !card.suspended
+        && (!topic || card.subdeck_path === topic || String(card.subdeck_path || '').startsWith(`${topic}::`)))
+        .map((card, index) => ({ card, index }))
+        .sort((a, b) => rank(a.card) - rank(b.card) || (rank(a.card) < 2 ? Date.parse(a.card.due_at) - Date.parse(b.card.due_at) : 0) || a.index - b.index)
+        .map(({ card }) => card);
+      session.cram = createCram(cards, { retention: (deck?.target_retention || 90) / 100, now });
+      session.card = session.cram.current();
+      session.buffer = [session.cram.peek()].filter(Boolean);
+      session.failed = false;
+    } catch {
+      if (!isCurrentStudy(session)) return;
+      session.failed = true;
+    }
+    session.loading = false;
+    drawStudy();
+    preloadNextQuestion(session);
+  }
+
+  function rateCram(grade) {
+    const session = study;
+    if (!session?.cram || !session.card || !session.shown || ![1, 2, 3, 4].includes(grade)) return;
+    session.cram.rate(grade);
+    session.reviewed++;
+    session.card = session.cram.current();
+    session.buffer = [session.cram.peek()].filter(Boolean);
+    session.shown = false;
+    // The same card can come straight back: force its question face to redraw.
+    delete $('[data-study-card]', element)?.dataset.cardId;
+    drawStudy();
+    preloadNextQuestion(session);
+  }
+
   function refillStudy(session) {
     session.buffer = [];
     session.nextDue = null;
@@ -1258,6 +1335,7 @@ export function mount(element, context) {
 
   function rateStudy(grade) {
     const session = study;
+    if (session?.cram !== undefined) { rateCram(grade); return; }
     if (!session || activeReviews.has(session.deckId)) return;
     const request = saveGrade(grade).catch((error) => {
       if (isCurrentStudy(session)) presentError(error);
@@ -1439,6 +1517,7 @@ export function mount(element, context) {
       $('[data-search]', element)?.focus({ preventScroll: true });
       void refreshCards();
     }
+    else if (action === 'retry-cram' && study) void beginCram(study.deckId);
     else if (action === 'retry-study' && study) {
       study.loading = true;
       drawStudy();
@@ -1504,6 +1583,7 @@ export function mount(element, context) {
       if (await confirmDialog({ title: 'Delete card?', message: `Remove this card from study in “${activeDeck().title}”? Its review logs are retained.`, confirmLabel: 'Delete card', danger: true })) { await flashcards.deleteCard(id); deckCountsDirty = true; await Promise.all([refreshCards(), refreshSpecPoints()]); }
     }
     else if (action === 'study') { if (view !== 'deck' || selectedDeck !== id) resetManagerFilters(); beginStudy(id); }
+    else if (action === 'cram') { if (view !== 'deck' && view !== 'study' || selectedDeck !== id) resetManagerFilters(); await beginCram(id); }
     else if ((action === 'topic-unsuspend' || action === 'topic-suspend') && managerStatus === 'ready') {
       const suspended = action === 'topic-suspend';
       const count = suspended ? matchingActive : matchingUnsuspendable;
