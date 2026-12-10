@@ -73,7 +73,7 @@ const same = (left, right) => String(left ?? '').trim().toLowerCase() === String
 const isSubpart = (part, parent) => part.startsWith(parent + '(');
 const RELATION_RANK = { section: 0, whole: 1, parent: 2, own: 3 };
 
-function targetRelation(target, question, key, parts) {
+function targetRelation(target, question, key, parts, unidentifiedPart) {
   if (target.option && !same(target.option, question.option)) return null;
   if (target.route && !same(target.route, question.route)) return null;
   if (target.section) {
@@ -88,8 +88,10 @@ function targetRelation(target, question, key, parts) {
   if (!target.q) return target.section && sectionKey(target.section) ? 'section' : null;
   if (questionKey(target.q) !== key) return null;
   if (!String(target.part ?? '').trim()) return 'whole';
+  // Some printed labels include the question number. Require it to agree with the target.
+  const number = String(target.part).trim().match(/^(\d+)\s*(?=\.|\(|[a-z])/i)?.[1];
   const part = normPart(target.part);
-  if (!part) return null;
+  if (!part || unidentifiedPart || (number && questionKey(number) !== key)) return null;
   if (!parts.length || parts.some((own) => part === own || isSubpart(part, own))) return 'own';
   return parts.some((own) => isSubpart(own, part)) ? 'parent' : null;
 }
@@ -98,6 +100,9 @@ function targetRelation(target, question, key, parts) {
 export function sectionsFor(question, report) {
   const key = questionKey(question?.question_number);
   const parts = unitParts(question);
+  const originalParts = question?.provenance?.original_parts;
+  const unidentifiedPart = !parts.length && (String(question?.part_label ?? '').trim()
+    || (Array.isArray(originalParts) && originalParts.some((label) => String(label ?? '').trim())));
   const matches = [];
   if (!key || (question.paper_id && report?.paper_id && question.paper_id !== report.paper_id)) {
     return { scope: 'none', matches, parts };
@@ -105,7 +110,7 @@ export function sectionsFor(question, report) {
   for (const section of report?.sections || []) {
     let relation = null;
     for (const target of section.targets || []) {
-      const candidate = targetRelation(target, question, key, parts);
+      const candidate = targetRelation(target, question, key, parts, unidentifiedPart);
       if (candidate && (!relation || RELATION_RANK[candidate] > RELATION_RANK[relation])) relation = candidate;
     }
     if (relation) matches.push({ section, relation });

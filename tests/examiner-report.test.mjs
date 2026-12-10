@@ -105,6 +105,23 @@ test('literal decimals match only the right subpart, including zero padded label
   assert.deepEqual(unitParts(unit('3', '(a)(i)', ['3(a)(i)'])), ['(a)(i)']);
 });
 
+test('an unreadable part label does not pick up comments on a different part', () => {
+  const split = { sections: [section('Q3', ['3']), section('Q3b', ['3', '(b)'])] };
+  assert.deepEqual(ids(sectionsFor(unit('3', 'part 3?'), split)), ['Q3:whole']);
+  assert.deepEqual(ids(sectionsFor(unit('3', '', ['unknown label']), split)), ['Q3:whole']);
+  assert.deepEqual(ids(sectionsFor(unit('3', '', ['']), split)), ['Q3:whole', 'Q3b:own']);
+});
+
+test('a printed number on a report target must agree with its parent question', () => {
+  const split = { sections: [
+    section('right', ['3', '03(b)']),
+    section('wrong prefix', ['3', '4(b)']),
+    section('wrong decimal', ['3', '4.2']),
+  ] };
+  assert.deepEqual(ids(sectionsFor(unit('3', '(b)'), split)), ['right:own']);
+  assert.deepEqual(ids(sectionsFor(unit('3'), split)), ['right:own']);
+});
+
 test('section, option, route and paper constrain matches independently', () => {
   const data = { paper_id: 'P1', sections: [
     { ...section('rightScope'), targets: [{ section: 'A', option: '2H.2', route: 'fieldwork' }] },
