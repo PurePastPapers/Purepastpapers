@@ -31,6 +31,9 @@ do $$ declare result jsonb; begin
  if (select count(*) from public.flashcard_cards) <> 0 or (select count(*) from public.flashcard_notes) <> 0 then
    raise exception 'Another account can read cards';
  end if;
+ if public.flashcard_delete_deck('10000000-0000-4000-8000-000000000201') then
+   raise exception 'Another account can delete the deck';
+ end if;
  result := public.flashcard_manage_cards('10000000-0000-4000-8000-000000000201',null,'',1,30);
  if result <> '{"cards":[],"total":0}'::jsonb or public.flashcard_deck_topics('10000000-0000-4000-8000-000000000201') <> '[]'::jsonb then
    raise exception 'Another account can read card pages or topic metadata %',result;
@@ -50,7 +53,39 @@ do $$ declare card uuid; second_card uuid; result jsonb; retry jsonb; begin
  if retry->>'status' <> 'saved' or (select count(*) from public.flashcard_reviews) <> 1 then raise exception 'Retry was applied twice'; end if;
  result := public.flashcard_commit_review('00000000-0000-4000-8000-000000000201',second_card,0,'20000000-0000-4000-8000-000000000202',3,clock_timestamp(),'fsrs-test','{"retention":90}'::jsonb,'{"due":"2100-01-01T00:00:00Z"}'::jsonb,'10000000-0000-4000-8000-000000000201');
  if result->>'status' <> 'new_limit_reached' then raise exception 'Daily limit not enforced %', result; end if;
- delete from public.flashcard_cards where id=card;
+ update public.flashcard_states
+ set state = jsonb_build_object('state', 'Review', 'due', statement_timestamp() - interval '1 day')
+ where card_id = card;
+ if (select count(*) from public.flashcard_reviews) <> 1 then raise exception 'Review was duplicated'; end if;
+end $$;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000201',true);
+do $$ declare summary jsonb; queue jsonb; begin
+ summary := public.flashcard_list_decks()->0;
+ queue := public.flashcard_study_queue('10000000-0000-4000-8000-000000000201', null);
+ if summary->>'new_today' is distinct from '1' or queue->>'newToday' is distinct from '1'
+   or queue->>'newLimitReached' is distinct from 'true' then
+   raise exception 'Deck summary and study queue disagree on the first review % %', summary, queue;
+ end if;
+ if summary->>'new_count' is distinct from '2' or summary->>'due_count' is distinct from '1'
+   or jsonb_array_length(queue->'cards') <> 1 or queue->'cards'->0->>'revision' is distinct from '1' then
+   raise exception 'Daily new-card limit changed the due review queue % %', summary, queue;
+ end if;
+end $$;
+reset role;
+update public.flashcard_reviews
+set reviewed_at = date_trunc('day', statement_timestamp() at time zone 'UTC') at time zone 'UTC' - interval '1 second';
+set local role authenticated;
+do $$ declare summary jsonb; queue jsonb; begin
+ summary := public.flashcard_list_decks()->0;
+ queue := public.flashcard_study_queue('10000000-0000-4000-8000-000000000201', null);
+ if summary->>'new_today' is distinct from '0' or queue->>'newToday' is distinct from '0'
+   or jsonb_array_length(queue->'cards') <> 2 or queue->'cards'->1->>'revision' is distinct from '0' then
+   raise exception 'Previous UTC day still uses today’s quota % %', summary, queue;
+ end if;
+ if not public.flashcard_delete_deck('10000000-0000-4000-8000-000000000201') then
+   raise exception 'Owner cannot delete their personal deck';
+ end if;
  if (select count(*) from public.flashcard_reviews) <> 1 then raise exception 'Review log was deleted'; end if;
 end $$;
 rollback;

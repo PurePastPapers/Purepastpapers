@@ -108,3 +108,40 @@ test('the catalogue offers a PDF sitting only with a paper-specific source', {
   assert.match(await page.getByRole('link', { name: 'Open the question paper' }).getAttribute('href'), /\.pdf$/i);
   assert.match(await page.locator('.runner').textContent(), /out of 70/);
 });
+
+test('International GCSE History requires two different depth studies', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 45_000,
+}, async (t) => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const subjectId = 'EDX_IGCSE_HIST_4HI1';
+  const paperId = 'EDX_4HI1_2024_JUNE_01';
+  await page.route('**/data/packs/index.json', route => route.fulfill({
+    json: { packs: [{ file: `edxighist/${paperId}.json`, subject_id: subjectId }] },
+  }));
+
+  await page.goto(`${base}/#/paper/${subjectId}/${paperId}`);
+  await page.getByRole('button', { name: 'Sit untimed', exact: true }).click();
+  const choice = page.getByRole('dialog', { name: 'Choose your paper questions' });
+  const first = choice.getByRole('checkbox', { name: 'Q1(a), Q1(b), Q1(c)(i)', exact: true });
+  const alternate = choice.getByRole('checkbox', { name: 'Q1(a), Q1(b), Q1(c)(ii)', exact: true });
+  await first.check();
+  await alternate.check();
+  const next = choice.getByRole('button', { name: 'Continue', exact: true });
+  await next.click();
+  await choice.getByText('Choose two different depth studies, with one part (c) option from each.').waitFor();
+  assert.equal(await page.locator('textarea[data-answer]').count(), 0);
+
+  await alternate.uncheck();
+  await choice.getByRole('checkbox', { name: 'Q2(a), Q2(b), Q2(c)(ii)', exact: true }).check();
+  await next.click();
+  const answers = page.locator('textarea[data-answer]');
+  await answers.first().waitFor();
+  const suffixes = ['Q01_U01', 'Q01_U02', 'Q01_U03', 'Q02_U01', 'Q02_U02', 'Q02_U04'];
+  assert.deepEqual(await answers.evaluateAll(fields => fields.map(field => field.dataset.answer)),
+    suffixes.map(suffix => `${paperId}_${suffix}`));
+});

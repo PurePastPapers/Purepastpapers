@@ -70,6 +70,11 @@ export function paperQuestionSelection(paper, groups, selections, questionsById)
   for (const [index, { count, options }] of groups.entries()) {
     const selected = new Set(selections[index]);
     if (selected.size !== count || [...selected].some(option => !Number.isInteger(option) || option < 0 || option >= options.length)) return null;
+    // The two alternatives within a 4HI1 depth study share the compulsory parts.
+    if (paper.subject_id === 'EDX_IGCSE_HIST_4HI1' && selected.size > 1) {
+      const chosenIds = [...selected].flatMap(option => options[option]);
+      if (new Set(chosenIds).size !== chosenIds.length) return null;
+    }
     options.forEach((option, optionIndex) => {
       option.forEach(id => (selected.has(optionIndex) ? kept : excluded).add(id));
     });

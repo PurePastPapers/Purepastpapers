@@ -9,8 +9,9 @@ tag is checked against the specification built by tools/igcseeng/build_spec.py.
 Context shown with each question (all source pixels):
   * Language Paper 1: the Source Booklet extracts it is based on (Questions 1 to 3: Text One;
     Question 4: Text Two; Question 5: both), cut from the booklet bound into the public PDF;
-  * Language Paper 2 Question 1 and Literature Paper 1 Question 1: the poem or prose text
-    printed in Section A before the question;
+  * Language Paper 2 Question 1: the preceding anthology text, or a direct official PDF
+    link if the text is in a separate part of the composite paper;
+  * Literature Paper 1 Question 1: the unseen poem printed before the question;
   * Literature anthology questions: the named poems from the poems booklet bound into the PDF.
 Mark schemes (tools/igcseeng/schemes.py): the question's indicative content and its level grid.
 Papers record their choice groups ("answer ONE question from Section B") so the printed total
@@ -146,6 +147,18 @@ def booklet_texts(paper):
     return paper.span(first, (two[0], two[1] - 1)), paper.span((two[0], two[1]), end)
 
 
+def anthology_extract_resource(paper, title, prompt_page, source_url):
+    """Find the named extract on a different page of the official composite PDF."""
+    title_key = norm(title)
+    pages = [index + 1 for index in range(len(paper.rows))
+             if index != prompt_page - 1
+             and any(norm(row['text']) == title_key for row in paper.content(index))]
+    if len(pages) != 1:
+        raise ValueError(f'{title}: expected one anthology extract page outside page {prompt_page}, found {pages}')
+    return {'kind': 'insert', 'label': f'Read {title} in the official paper (PDF)',
+            'url': f"{source_url.split('#')[0]}#page={pages[0]}"}
+
+
 def set_text_context(question_pdf, regions, title):
     """Name the set text when its printed heading is outside the standalone crop."""
     with fitz.open(question_pdf) as pdf:
@@ -279,6 +292,7 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
         end = (tariff['page'] - 1, tariff['bottom'] + 7)
         text = ' '.join(q['text'].split())
         contexts, primary, crossover, route, section = [], [], [], None, None
+        extract_resource = None
         if lang and number == '1':
             if n <= 3:
                 primary, section = ['R.1'], 'Section A: Reading'
@@ -311,6 +325,9 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                 if number_row and lead:
                     contexts = [('Section_A_text', paper.span(lead, (number_row[0], number_row[1] - 2)), 'The anthology text')]
                     start = (number_row[0], number_row[1])
+                elif route:
+                    extract_resource = anthology_extract_resource(
+                        paper, route, start[0] + 1, paper_info['documents']['question_paper']['url'])
             else:
                 primary, section = ['W.2'], 'Section B: Imaginative Writing'
                 groups.setdefault('B', []).append(n)
@@ -394,12 +411,14 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                            'original_parts': [''], 'original_tariff_indices': [0],
                            'official_codes': primary, 'related_codes': crossover,
                            'difficulty_basis': f'{marks}-mark {"levels-marked essay" if marks >= 12 else "point-marked item"}',
-                           'context_basis': 'independent' if not contexts else 'shared_stem',
+                           'context_basis': 'shared_stem' if contexts or extract_resource else 'independent',
                            'specification_version': json.loads((ROOT / 'data/specs' / f"{cfg['subject']}.json").read_text())['specification_version'],
                            'qualification_code': paper_info['qualification_code'], 'extraction_version': 'igcseeng-layout-v1'},
         }
         if route:
             record['route_title'] = route
+        if extract_resource:
+            record['context']['official_resources'] = [extract_resource]
         if poem_resources:
             record['context']['official_resources'] = poem_resources
             record['provenance']['context_basis'] = 'shared_stem'

@@ -291,10 +291,9 @@ export async function mount(element, context) {
             const selections = choices(dialog);
             const missing = groups.findIndex(({ count }, index) => selections[index].length !== count);
             if (missing >= 0) return workChoices ? 'Choose exactly two essay questions.' : `Choose exactly ${groups[missing].count} in choice ${missing + 1}.`;
-            if (workChoices && !paperQuestionSelection(paper, groups, selections, bundle.questionsById)) {
-              return 'Choose two different texts, or one text and one film.';
-            }
-            return null;
+            if (paperQuestionSelection(paper, groups, selections, bundle.questionsById)) return null;
+            return workChoices ? 'Choose two different texts, or one text and one film.'
+              : 'Choose two different depth studies, with one part (c) option from each.';
           },
           collect: (dialog) => paperQuestionSelection(paper, groups, choices(dialog), bundle.questionsById),
         },
