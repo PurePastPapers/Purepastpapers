@@ -32,6 +32,7 @@
         "OCR_J560_2020_NOVEMBER_05_Q04_U03",
         "OCR_J560_2020_NOVEMBER_05_Q05",
         "OCR_J560_2020_NOVEMBER_05_Q06",
+        "OCR_J560_2020_NOVEMBER_05_Q07",
         "OCR_J560_2020_NOVEMBER_05_Q08",
         "OCR_J560_2020_NOVEMBER_05_Q09",
         "OCR_J560_2020_NOVEMBER_05_Q10",
@@ -61,9 +62,7 @@
       "examiner_report_url": "https://www.ocr.org.uk/Images/650899-examiners-report-paper-5.pdf",
       "resources_only": false,
       "question_source_sha256": "0925057f512089add177d8f6bb60c96c58a046283b397f387de7e1b2ad1139f1",
-      "scheme_source_sha256": "2d8c7f30d97814527a4cc0e7450c5ed6f5ded87ef4d392cdda4dcb1b1b03f14c",
-      "coverage_status": "partial",
-      "available_marks": 95
+      "scheme_source_sha256": "2d8c7f30d97814527a4cc0e7450c5ed6f5ded87ef4d392cdda4dcb1b1b03f14c"
     }
   ],
   "questions": [
@@ -1058,20 +1057,103 @@
               805.7999877929688,
               550.9889526367188
             ]
-          },
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.27
+      }
+    },
+    {
+      "question_id": "OCR_J560_2020_NOVEMBER_05_Q07",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2020,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2020_NOVEMBER_05",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "05",
+      "tier": "Higher",
+      "question_number": "7",
+      "scheme_question_number": "7",
+      "marks": 5,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J560_G11"
+      ],
+      "crossover_spec_points": [
+        "OCR_J560_A8",
+        "OCR_J560_G19"
+      ],
+      "preview_text": "Find two coordinates in a pattern of congruent triangles.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/643917-question-paper-paper-5.pdf#page=7"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/643917-question-paper-paper-5.pdf#page=7",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/643923-mark-scheme-paper-5.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2020_NOVEMBER_05/Q07.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2020_NOVEMBER_05/Q07_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_reviewed",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
+        "question_source_url": "https://www.ocr.org.uk/Images/643917-question-paper-paper-5.pdf#page=7",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/643923-mark-scheme-paper-5.pdf#page=11",
+        "question_source_sha256": "0925057f512089add177d8f6bb60c96c58a046283b397f387de7e1b2ad1139f1",
+        "scheme_source_sha256": "2d8c7f30d97814527a4cc0e7450c5ed6f5ded87ef4d392cdda4dcb1b1b03f14c",
+        "printed_tariffs": [
+          5
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              37,
+              56.58944320678711,
+              558.2760009765625,
+              766.094482421875
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
           {
             "page": 11,
             "bbox": [
               36,
-              78.13600158691406,
+              71.58401489257812,
               805.7999877929688,
               299.7840270996094
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.27
+        "tag_basis": "OCR J560 G11: solve geometrical problems on coordinate axes. A8 coordinate reading and G19 congruent lengths support the task."
       }
     },
     {
