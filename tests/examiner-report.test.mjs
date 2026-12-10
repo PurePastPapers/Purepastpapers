@@ -122,6 +122,14 @@ test('a printed number on a report target must agree with its parent question', 
   assert.deepEqual(ids(sectionsFor(unit('3'), split)), ['right:own']);
 });
 
+test('composite printed question IDs keep their explicitly targeted subparts', () => {
+  const tasks = { sections: [
+    section('same option', ['1.1–1.5', '1.2']),
+    section('different option', ['2.1–2.5', '2.2']),
+  ] };
+  assert.deepEqual(ids(sectionsFor(unit('1.1–1.5', '1.2'), tasks)), ['same option:own']);
+});
+
 test('section, option, route and paper constrain matches independently', () => {
   const data = { paper_id: 'P1', sections: [
     { ...section('rightScope'), targets: [{ section: 'A', option: '2H.2', route: 'fieldwork' }] },

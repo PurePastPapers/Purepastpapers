@@ -88,8 +88,8 @@ function targetRelation(target, question, key, parts, unidentifiedPart) {
   if (!target.q) return target.section && sectionKey(target.section) ? 'section' : null;
   if (questionKey(target.q) !== key) return null;
   if (!String(target.part ?? '').trim()) return 'whole';
-  // Some printed labels include the question number. Require it to agree with the target.
-  const number = String(target.part).trim().match(/^(\d+)\s*(?=\.|\(|[a-z])/i)?.[1];
+  // A part can repeat its numeric parent. Composite question IDs already matched above.
+  const number = /^\d+$/.test(key) ? String(target.part).trim().match(/^(\d+)\s*(?=\.|\(|[a-z])/i)?.[1] : null;
   const part = normPart(target.part);
   if (!part || unidentifiedPart || (number && questionKey(number) !== key)) return null;
   if (!parts.length || parts.some((own) => part === own || isSubpart(part, own))) return 'own';
