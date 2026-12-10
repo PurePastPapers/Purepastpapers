@@ -51,7 +51,12 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     const chain = (chains.get(key) || Promise.resolve()).catch(() => {}).then(async () => {
       const latest = values.get(key) || record;
       const saved = await api.inkRepository().save({ ...latest, revision: latest.revision || 1 });
-      if (!saved.conflict && values.get(key) === latest) values.set(key, saved);
+      if (!saved.conflict) {
+        const pending = values.get(key);
+        if (pending === latest) values.set(key, saved);
+        // A newer stroke may have finished while this write was in IndexedDB.
+        else if (pending?.ownerId === saved.ownerId) values.set(key, { ...pending, revision: saved.revision });
+      }
       return saved;
     });
     chains.set(key, chain);
