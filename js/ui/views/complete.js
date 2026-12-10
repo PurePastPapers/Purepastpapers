@@ -8,6 +8,7 @@ import { $, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
 import { fmtDate, fmtDayMonth, plural, startOfWeek } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { examkiAccess } from '../../data/examki.js';
 import { specIndex } from '../../data/content-repository.js';
 import { currentStreak } from '../../engine/analytics.js';
 import {
@@ -222,8 +223,15 @@ export async function mount(element, context) {
   context.setTitle('100%');
   const crumbs = [{ label: 'Home', href: links.home() }, { label: '100%' }];
   setHtml(element, html`<p class="muted" role="status">Counting every question…</p>`);
-  const allowed = isEnabled('completion') || Boolean(await api.previewFeature?.('completion'));
+  const [allowed, examkiAllowed] = await Promise.all([
+    isEnabled('completion') || api.previewFeature?.('completion'),
+    examkiAccess(),
+  ]);
   if (!element.isConnected) return;
+  if (!allowed && examkiAllowed) {
+    context.navigate('/complete/examki', { replace: true });
+    return;
+  }
   if (!allowed) {
     setHtml(element, html`${pageHead({ title: '100%', crumbs })}
       ${emptyState({
@@ -631,10 +639,11 @@ export async function mount(element, context) {
   }
 
   function tabs() {
-    if (!leagueData) return '';
+    if (!leagueData && !examkiAllowed) return '';
     return html`<nav class="complete-tabs" aria-label="100% views">
       <button type="button" data-tab="road" aria-pressed="${tab !== 'league'}">Road to 100%</button>
-      <button type="button" data-tab="league" aria-pressed="${tab === 'league'}">Coin league</button>
+      ${leagueData ? html`<button type="button" data-tab="league" aria-pressed="${tab === 'league'}">Coin league</button>` : ''}
+      ${examkiAllowed ? html`<a href="${links.examki()}">Examki</a>` : ''}
     </nav>`;
   }
 

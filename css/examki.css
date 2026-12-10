@@ -1,0 +1,61 @@
+.examki {
+  max-width: 1180px;
+  --examki-pad: clamp(14px, 3vw, 28px);
+}
+
+.examki__settings { padding: 0 var(--examki-pad); }
+.examki__settings > summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.examki__settings > summary::-webkit-details-marker { display: none; }
+.examki__settings > summary strong::before { content: '▸'; margin-right: 8px; }
+.examki__settings[open] > summary strong::before { content: '▾'; }
+.examki__settings form { padding: 12px 0 16px; max-width: 420px; }
+.examki__settings .field__label, .examki__range-labels { display: flex; justify-content: space-between; }
+.examki__settings input[type='range'] { width: 100%; min-height: 36px; accent-color: var(--ink); cursor: pointer; }
+
+.examki__review { padding: 0; }
+.examki__question-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-bottom: 1px dashed var(--line-strong);
+  padding: var(--examki-pad);
+}
+.examki__question-head p, .examki__question-head h2 { margin: 0; }
+.examki__question-head h2 { line-height: 1.2; scroll-margin-block-start: 95px; }
+.examki__review-main { padding: var(--examki-pad); }
+.examki__review-main > p { margin: 0; }
+.examki__part { margin-top: 0; }
+.examki__part + .examki__part { padding-top: var(--examki-pad); border-top: 1px dashed var(--line-strong); }
+.examki__part .qsplit__side { min-width: 0; }
+.examki__part textarea { display: block; width: 100%; resize: vertical; }
+.examki__scheme { padding: 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.examki__answer { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.examki__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  cursor: pointer;
+}
+.examki__check input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); }
+.examki__next-due { display: grid; gap: 2px; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.examki__next-due time { color: var(--ink-2); }
+.examki__review [data-mark-error]:empty { display: none; }
+.examki__review [data-mark-error] { color: var(--crit-ink, var(--ink)); }
+.examki__actions .btn { min-height: 44px; }
+
+@media (max-width: 720px) {
+  .examki__part .qsplit__side { position: static; }
+  .examki__settings input[type='range'] { min-height: 44px; }
+}
