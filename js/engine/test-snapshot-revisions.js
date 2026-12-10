@@ -77,4 +77,13 @@ export const testSnapshotRevisions = {
   EDX_4PM1_2025_JUNE_01_Q04_U01: {"before":"dafd1d49a117612c77483d3f32e4b85d08e4b1fd051b6d05cee1012d23ecd890","after":"46030872f24660c65beb62cc8a2b9587295cdbfe76538fd846f32ed1d9893fe1","promptRevised":true},
   EDX_4PM1_2025_JUNE_01_Q04_U02: {"before":"1f7bd31f58bdf5a0a7803b9611f6534a0bf94df3322af10c01b93d540c128e5e","after":"201da04e8ab888c97b1995f744ed445870ab092ffa7057608154560ea3ef1da6","promptRevised":true},
   EDX_4PM1_2025_JUNE_01_Q04_U03: {"before":"120732b891ebfc58bd916ec31218f3cf38bc9225fd206d178c3da1efdfe9aa0f","after":"fd7761818b90738c6f42708feb29e8cd0f2e53a4ba389b810846bd2875e8d08c","promptRevised":true},
+  // Pearson 4PM1 Q6: keep the three binomial expansion steps in their printed order.
+  EDX_4PM1_2025_JUNE_01_Q06_U01: {"before":"9917c7c2c6401ced223c02db0eebb4be91bcc10aee02e83772e90d8c8ed8f0d8","after":"13380dd13680aa2b1b453a4b691eb6478b46c9d565f777fdef5e6c2f6a3e76c6","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q06_U02: {"before":"1adc25c1c7cadbb0ebdb5c0154a868e94d9a46c9c52b1c79506a8a637199281c","after":"a818d456766f72b73b62b6f2b134f7b40272576fbcebf12acd6719ed0c8ca661","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q06_U03: {"before":"e6fb43de1868cf2c8a80168b6796b153cfcf4fb770b88d912e69280cae22d1c5","after":"ceb1bae572bdd06484930b2aeceaecba8fe7004aecb597dcc796859011fec608","promptRevised":true},
+  // Pearson 4PM1 Q1–3: exact standalone context and complete official scheme guidance.
+  EDX_4PM1_2025_JUNE_01_Q01_U02: {"before":"1ebc5407efd63373d9aa3237258aff00fcf92f5ff0a487874e640dac11e8c02d","after":"a36d918faa34669812620a3e0d2310a5fd299d2086866486071537a054bfefd0","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q02_U02: {"before":"77795539775e3234ffd2f6569bacfa1c114aa56b1988203d2126f99137ff1b4e","after":"1ceaf5d80a45f781ed5890247a653e912e7eca7b9027b652ed1ed6aa9d5d7b52","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q02_U03: {"before":"4482c64392d01e4db0977b974f3305f5ffe461c61df7a9e82fbe510a5e035aaf","after":"74a0810d57dd3cdedfc1306ede1fa9e128414dfa693b7715c7fee699105c9cb0","promptRevised":true},
+  EDX_4PM1_2025_JUNE_01_Q03_U01: {"before":"6a6c05db53f75a6e3502ae0b172a58f245741722620b0a08992db071d03c6183","after":"d38780bba036fcc46082356fdf0e9e3471c6669ea94fd2fd58f04808da557581","promptRevised":false},
 };

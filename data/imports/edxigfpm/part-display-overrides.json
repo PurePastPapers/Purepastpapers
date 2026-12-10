@@ -202,5 +202,391 @@
         ]
       }
     ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q06_U01": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q6(a) includes the complete square-root expression and mark tariff.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.097162,
+          0.097205,
+          0.841062,
+          0.153961
+        ]
+      }
+    ],
+    "context_regions": [],
+    "context_reasons": [],
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "6(a)",
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.083167,
+          0.873304,
+          0.11622
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.11622,
+          0.873304,
+          0.162413
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.453854,
+          0.873304,
+          0.472258
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.472258,
+          0.873304,
+          0.534419
+        ]
+      }
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q06_U02": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q6(b) uses the form derived in (a), with follow-through in the scheme. Its crop ends before the next radical.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.097162,
+          0.153961,
+          0.841062,
+          0.208692
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.097162,
+          0.097205,
+          0.841062,
+          0.153961
+        ]
+      }
+    ],
+    "context_reasons": [
+      "uses the answer to part (a)"
+    ],
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "6(b)",
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.083167,
+          0.873304,
+          0.11622
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.162413,
+          0.873304,
+          0.313397
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.453854,
+          0.873304,
+          0.472258
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.534419,
+          0.873304,
+          0.755144
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_01_Q06_U01"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q06_U01"
+  },
+  "EDX_4PM1_2025_JUNE_01_Q06_U03": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q6(c) explicitly uses the candidate’s own expansion from (b). Show parts (a) and (b) in order without repeating them in the scored (c) prompt.",
+    "source_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.097162,
+          0.208692,
+          0.841062,
+          0.280828
+        ]
+      }
+    ],
+    "context_regions": [
+      {
+        "page": 18,
+        "bbox": [
+          0.097162,
+          0.097205,
+          0.841062,
+          0.208692
+        ]
+      }
+    ],
+    "context_reasons": [
+      "uses the answer to part (b)"
+    ],
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "6(c)",
+    "scheme_regions": [
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.083167,
+          0.873304,
+          0.11622
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.134354,
+          0.313397,
+          0.873304,
+          0.404108
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.453854,
+          0.873304,
+          0.472258
+        ]
+      },
+      {
+        "page": 17,
+        "bbox": [
+          0.137713,
+          0.755144,
+          0.873304,
+          0.873515
+        ]
+      }
+    ],
+    "add_dependencies": [
+      "EDX_4PM1_2025_JUNE_01_Q06_U02"
+    ],
+    "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q06_U02"
+  },
+  "EDX_4PM1_2025_JUNE_01_Q01_U02": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q1(b) needs the published velocity function; the earlier proof prompt is unrelated to the acceleration calculation.",
+    "context_regions": [
+      {
+        "page": 4,
+        "bbox": [
+          0.097162,
+          0.171767,
+          0.841062,
+          0.24299
+        ]
+      }
+    ],
+    "context_reasons": [
+      "the original velocity function"
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q02_U02": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q2(b) needs the three coordinates and definition of midpoint M. The triangle proof belongs to (a).",
+    "context_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.097162,
+          0.09498,
+          0.841062,
+          0.14172
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.097162,
+          0.184009,
+          0.841062,
+          0.209604
+        ]
+      }
+    ],
+    "context_reasons": [
+      "the three coordinates and definition of M"
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q02_U03": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Q2(c) needs the shared coordinates, collinearity and angle condition. Preserve Pearson’s worked diagram below the Q2(c) scheme guidance.",
+    "context_regions": [
+      {
+        "page": 6,
+        "bbox": [
+          0.097162,
+          0.09498,
+          0.841062,
+          0.14172
+        ]
+      },
+      {
+        "page": 6,
+        "bbox": [
+          0.097162,
+          0.276376,
+          0.841062,
+          0.330907
+        ]
+      }
+    ],
+    "context_reasons": [
+      "the shared coordinates, collinearity and angle conditions"
+    ],
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "2(c)",
+    "scheme_regions": [
+      {
+        "page": 8,
+        "bbox": [
+          0.033589,
+          0.084384,
+          0.966411,
+          0.111497
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.033589,
+          0.240429,
+          0.966411,
+          0.497095
+        ]
+      },
+      {
+        "page": 8,
+        "bbox": [
+          0.033589,
+          0.497095,
+          0.966411,
+          0.664896
+        ]
+      },
+      {
+        "page": 9,
+        "bbox": [
+          0.033589,
+          0.083204,
+          0.966411,
+          0.604855
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.033589,
+          0.023762,
+          0.966411,
+          0.12352
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.033589,
+          0.438122,
+          0.966411,
+          0.712117
+        ]
+      },
+      {
+        "page": 10,
+        "bbox": [
+          0.033589,
+          0.712117,
+          0.966411,
+          0.890102
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.033589,
+          0.023762,
+          0.966411,
+          0.102253
+        ]
+      },
+      {
+        "page": 11,
+        "bbox": [
+          0.033589,
+          0.102253,
+          0.966411,
+          0.746127
+        ]
+      }
+    ]
+  },
+  "EDX_4PM1_2025_JUNE_01_Q03_U01": {
+    "source_sha256": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4",
+    "review": "Include the full exact-angle fraction in the A1 guidance through the denominator, before the next part begins.",
+    "scheme_source_sha256": "ca02c72c3bf6db697e4f50fd9b478ed675b2a1185d071a5c7a88fbe93145d0c1",
+    "scheme_reference": "3(a)",
+    "scheme_regions": [
+      {
+        "page": 12,
+        "bbox": [
+          0.033589,
+          0.084384,
+          0.966411,
+          0.223178
+        ]
+      },
+      {
+        "page": 12,
+        "bbox": [
+          0.033589,
+          0.473855,
+          0.966411,
+          0.538399
+        ]
+      }
+    ]
   }
 }
