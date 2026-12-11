@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=classes-tab-1';
+import * as shell from './ui/shell.js?v=examki-1';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -44,7 +44,7 @@ function flashcardsView() {
     }, { once: true });
     document.head.append(stylesheet);
   });
-  return Promise.all([import('./ui/views/flashcards.js?v=cram-1'), flashcardsStyles]).then(([view]) => view);
+  return Promise.all([import('./ui/views/flashcards.js?v=daily-new-1'), flashcardsStyles]).then(([view]) => view);
 }
 
 /**
@@ -72,7 +72,8 @@ const ROUTES = [
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
-  { path: '/complete', load: () => import('./ui/views/complete.js?v=league-5'), auth: true },
+  { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-1'), auth: true },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-1'), auth: true },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },

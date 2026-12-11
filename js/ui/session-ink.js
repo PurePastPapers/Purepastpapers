@@ -10,7 +10,7 @@
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=marking-ink-2';
+import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=ipad-panel-2';
 
 const tooLong = (error) => String(error?.message || '').startsWith('This handwritten answer is too long');
 
@@ -32,19 +32,19 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
   };
 
-  /** The switch and writing area for one answer box. Put it after the textarea's field. */
+  /** The switch and writing area for one answer box. Put it before the textarea's field. */
   function controls(id) {
     const open = isOpen(id);
     return html`<div class="ink-answer session-ink" data-session-ink="${id}">
-      <div class="session-ink__target" data-session-ink-target="${id}" ${open ? '' : 'hidden'}></div>
       <div class="row row--tight session-ink__bar">
         <button type="button" class="btn btn--sm" data-session-ink-toggle="${id}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button>
         ${!open && hasInk(id) ? html`<span class="small muted">Handwritten answer saved</span>` : ''}
       </div>
+      <div class="session-ink__target" data-session-ink-target="${id}" ${open ? '' : 'hidden'}></div>
     </div>`;
   }
 
-  const fieldFor = (id) => element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`);
+  const fieldFor = (id) => element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`)?.closest("label");
   const wrapperFor = (id) => element.querySelector(`[data-session-ink="${CSS.escape(id)}"]`);
 
   function writeRecord(key, record) {

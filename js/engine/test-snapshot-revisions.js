@@ -9,8 +9,9 @@ export const testSnapshotRevisions = {
   AQA_8465_2025_JUNE_4H_Q04_2: {"before":"4cdbb3fda63f3baa947dce7902bda31460fe59d9107e1be26b656e876f10dfd2","after":"999415b6b6006c8d8b11332121fadbd3febe08c32c0cf8ae2ed37247457f6f99","compatibleCrops":["d7fb6239079c6f10b49fccfb8056d4417590d5c54f8444062e792a72ebfa9401","527f76f936ae7a3a00ca4968fbe68e4cbffc26eed72893591d9eb41224fb8933"]},
   EDX_9MA0_2020_OCTOBER_01_Q11_U02: {
     before: 'a16dbf51f40cd156a755d4d72a8aa8de9c6abc101c20d0313f90261394d8bad8',
-    after: '536a114372c493f4db55c4cd53b30424c61d3c7a074f137b30558a57329965ca',
+    after: 'c0d59ccdffccfd97984fd4160a0f0e4dec8eb21c498447144bbab87e25d6eba9',
     promptRevised: true,
+    compatibleSchemeCrops: ['d6bec3a1db4d30295d9ec3ee126d3ea5b4f01e9ff083cf70fe0ff220e6d40431', 'a9a547a00e2155216de87145aa226ede8c5299ba0b118bcf3c3b3aea9187e53c'],
   },
   EDX_9MA0_2022_JUNE_32_Q04_U03: {
     before: 'c35045115bb6b740437a1819026cccbe9ec6329fff2498db572aa550fb50f1d8',

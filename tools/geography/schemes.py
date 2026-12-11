@@ -10,7 +10,7 @@ The general "Level of response marking instructions" pages are not repeated per 
 """
 import re
 
-HEADING = re.compile(r'^Question \d+\s+[A-Z]')
+HEADING = re.compile(r'^(?:Question \d+\s+[A-Z]|Section [A-Z]\s*$)')
 END = re.compile(r'^(Copyright information|There are no|END OF)', re.I)
 
 

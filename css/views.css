@@ -912,7 +912,8 @@
 .qsplit__main.is-scheme { padding: 14px; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--surface); }
 /* Question above its mark scheme, so a student can compare them without switching back. */
 .qsplit__main.is-compare { display: grid; gap: 16px; }
-.qcompare__question { padding-bottom: 16px; border-bottom: 2px dashed var(--line, #cbd5e1); }
+.is-compare .qcompare__question { padding-bottom: 16px; border-bottom: 2px dashed var(--line, #cbd5e1); }
+.qcompare__scheme .qsplit__head, [data-scheme] { scroll-margin-block: 75px 16px; }
 .qsplit__label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 8px; }
 .qsplit__side { position: sticky; top: 90px; }
 .qsplit__answer { min-height: 200px; font: 16px/1.6 var(--font); }
@@ -929,6 +930,7 @@
   background: var(--surface); box-shadow: 0 -4px 0 color-mix(in srgb, var(--ink) 8%, transparent);
 }
 .runner__nav--pinned .btn { min-height: 46px; }
+.qview--scheme .qview__num { scroll-margin-block: 75px 16px; }
 .qview--scheme .ms img, .qview--scheme .qcontent img { max-width: 100%; height: auto; }
 @media (max-width: 720px) {
   .runner__nav--pinned { margin: 14px -4px 0; flex-wrap: nowrap; }

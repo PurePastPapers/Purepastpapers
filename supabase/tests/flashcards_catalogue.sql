@@ -22,6 +22,9 @@ do $$ declare r jsonb; v_card uuid; begin
  if (select count(*) from public.flashcard_catalogue_content()) <> 1 then raise exception 'Verified student cannot read content'; end if;
  r:=public.flashcard_add_catalogue_deck('EDX_ALEVEL_BIOL_9BN0_ATOMIC');
  if r->>'status'<>'added' then raise exception 'Subscription failed %',r; end if;
+ if public.flashcard_delete_deck((r->>'deck_id')::uuid) then
+   raise exception 'Personal deck deletion removed a catalogue subscription';
+ end if;
  select id into v_card from public.flashcard_cards where catalogue_card_id is not null;
  if (select front from public.flashcard_notes n join public.flashcard_cards c on c.note_id=n.id where c.id=v_card) <> '' then raise exception 'Restricted content was copied'; end if;
  begin

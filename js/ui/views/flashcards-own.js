@@ -3,7 +3,7 @@
 // flashcards.js owns the state and the actions; everything here is plain markup.
 import { html, raw } from '../../core/dom.js';
 import { icon } from '../icons.js';
-import { progressLine } from './flashcards-pages.js?v=own-sets-ppp-1';
+import { dailyNewProgress, newCardsAvailable, progressLine } from './flashcards-pages.js?v=daily-new-1';
 
 const n = (value) => Number(value || 0).toLocaleString('en-GB');
 const plural = (count, word, many = `${word}s`) => `${n(count)} ${count === 1 ? word : many}`;
@@ -117,7 +117,7 @@ export function filterChips(current) {
 /** The set page frame. Results, spec point filter and topics fill their slots later. */
 export function setPage({ deck, subject, readOnly, query, filter, sortOptions, results, specPoints, topics }) {
   const parts = deck.card_count || 0;
-  const studyCount = (deck.due_count || 0) + (deck.learning_count || 0) + (deck.new_count || 0);
+  const studyCount = (deck.due_count || 0) + (deck.learning_count || 0) + newCardsAvailable(deck);
   const actions = readOnly
     ? html`<button class="btn" data-action="back-set" data-id="${deck.id}">${icon('chevronLeft', { size: 16 })} Back to the set</button><button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button><button class="btn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram</button>`
     : html`<button class="btn btn--primary" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button><button class="btn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram</button>
@@ -144,13 +144,14 @@ export function setPage({ deck, subject, readOnly, query, filter, sortOptions, r
         <section class="card ruled tilt-2 fc-os__card"><i class="tape tape--c" aria-hidden="true"></i><h2 class="card__title">This set</h2>
           <p class="fc-hand">${readOnly ? 'made by PurePastPapers' : 'made by you'}${subject ? ` · ${subject.name}` : ''}</p>
           ${progressLine(deck)}
-          <div class="fc-os__stats"><div><b>${n(deck.due_count)}</b><span>due</span></div><div><b>${n(deck.new_count)}</b><span>new</span></div><div><b>${n(deck.learning_count)}</b><span>learning</span></div></div>
+          <div class="fc-os__stats"><div><b>${n(deck.due_count)}</b><span>due</span></div><div><b>${n(newCardsAvailable(deck))}</b><span>${Number.isInteger(deck.new_today) ? 'new available' : 'unseen'}</span></div><div><b>${n(deck.learning_count)}</b><span>learning</span></div></div>
+          ${dailyNewProgress(deck)}
           <button class="btn btn--primary fc-os__wide" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} ${studyCount ? `Study ${plural(studyCount, 'card')}` : 'Study'}</button>
           <button class="btn fc-os__wide fc-crambtn" data-action="cram" data-id="${deck.id}">${icon('bolt', { size: 14 })} Cram this set</button>
           <p class="small muted fc-cramnote">Cram uses the same formula, but a card comes back a number of cards later instead of days later. It won’t change your review schedule.</p>
         </section>
         <section class="card ruled tilt-1 fc-os__card"><i class="tape tape--l" aria-hidden="true"></i><h2 class="card__title">Study settings</h2>
-          <dl class="fc-os__kv"><div><dt>Remember</dt><dd>${deck.target_retention || 90}% of cards</dd></div><div><dt>New cards a day</dt><dd>${deck.new_limit ?? 999}</dd></div>
+          <dl class="fc-os__kv"><div><dt>Remember</dt><dd>${deck.target_retention || 90}% of cards</dd></div><div><dt>New cards a day</dt><dd>${deck.new_limit ?? 20}</dd></div>
             ${readOnly ? '' : html`<div><dt>Subject</dt><dd>${subject ? html`<span class="dot" style="background:${subject.colour}" aria-hidden="true"></span> ${subject.name}` : 'None'}</dd></div>`}</dl>
           <div class="fc-os__kvfoot"><button class="btn btn--sm" data-action="edit-settings">Change</button>${readOnly ? '' : html`<button class="fc-os__danger" data-action="delete-deck">Delete set</button>`}</div>
         </section>

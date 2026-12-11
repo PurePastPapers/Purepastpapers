@@ -114,8 +114,10 @@ export function markSchemeBody(question, { wholeQuestion = true } = {}) {
   const showSource = source && !displayedLinks.some(link => link.url === source) && (question.context?.official_scheme_required || (!markup && !url));
   const archived = question.provenance?.scheme_host_note || question.provenance?.source_host_note;
   const sourceLabel = archived ? 'Open the archived mark scheme at this question (PDF)' : 'Open the official mark scheme at this question (PDF)';
-  if (!markup && !url && !source) return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
   const full = wholeQuestion && question.scheme_scope === 'part' && question.context?.full_scheme_image_url && isSafeUrl(question.context.full_scheme_image_url) ? question.context.full_scheme_image_url : null;
+  if (!markup && !url && !showSource && !displayedLinks.length && !full && !fullPdf && !transcript) {
+    return html`<p class="muted">No mark scheme has been added for this question yet.</p>`;
+  }
   return html`<div class="ms">${question.scheme_scope === 'full_question' && question.part_label ? html`<p class="small muted">Official scheme for the original question, including other parts. Save marks only for the selected ${question.marks}-mark unit.</p>` : question.scheme_scope === 'parent_part' ? html`<p class="small muted">The board prints this scheme for the whole part${question.scheme_part ? ` ${question.scheme_part}` : ''}. Save marks only for the selected ${question.marks}-mark unit.</p>` : ''}
     ${question.scheme_source_note ? html`<p class="small muted">${question.scheme_source_note}</p>` : ''}
     <div class="qcontent">${sanitizeHtml(markup)}${image(url, question.part_label ? `Mark scheme for part ${question.part_label}` : 'Mark scheme')}</div>
@@ -266,7 +268,10 @@ export function linkedIntro(entry, { openContexts = [] } = {}) {
     const extra = {
       stem_image_url: showStem && firstUse(assets, context.stem_image_url) ? context.stem_image_url : null,
       intros: Array.isArray(context.intros) ? context.intros.filter((intro) => !prompts.has(intro?.image_url) && firstUse(assets, intro?.image_url)) : [],
-      figures: Array.isArray(context.figures) ? context.figures.filter((figure) => firstUse(assets, figure?.image_url)) : [],
+      figures: Array.isArray(context.figures) ? context.figures.filter((figure) => {
+        const url = isSafeUrl(figure?.image_url) ? figure.image_url : officialResourceUrl(figure?.official_url);
+        return firstUse(assets, url);
+      }) : [],
       official_resources: (context.official_resources || []).filter(resource => firstUse(assets, questionResourceUrl(resource))),
     };
     const article = context.article && firstUse(articles, context.article.url || part.paper_id);

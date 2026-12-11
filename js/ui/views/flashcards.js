@@ -8,8 +8,8 @@ import { pppMark } from '../logo.js';
 import { cloudAccountId, getProgress, learnedSet, setPreference } from '../../data/api.js';
 import { ensureSpec, getSubject, specIndex } from '../../data/content-repository.js';
 import { subjectColour } from '../subject-colours.js';
-import { catalogueScreen, homePage, setPage } from './flashcards-pages.js?v=own-sets-ppp-1';
-import * as own from './flashcards-own.js?v=cram-1';
+import { catalogueScreen, dailyNewProgress, homePage, newCardsAvailable, setPage } from './flashcards-pages.js?v=daily-new-1';
+import * as own from './flashcards-own.js?v=daily-new-1';
 import {
   cardsPerPoint, countInPlay, createTagMapper, describeSets, generalCount, inPlay, progressPerPoint, requestSignature, selectionRequest,
 } from '../../flashcards/spec-map.js?v=flashcard-progress-1';
@@ -135,6 +135,7 @@ export function mount(element, context) {
   let specPointsStatus = 'idle';
   let decksRequest = null;
   let deckCountsDirty = true;
+  let deckCountsDay = null;
   let managerRequest = 0;
   let topicsRequest = 0;
   let specPointsRequest = 0;
@@ -463,7 +464,52 @@ export function mount(element, context) {
     if (key >= 0) element.querySelectorAll('input')[key]?.focus({ preventScroll: true });
   }
 
+  async function deleteOwnSet(deck) {
+    if (!mountOwner || mountOwner !== cloudAccountId() || !deck || deck.catalogue_id) return;
+    const confirmed = await confirmDialog({
+      title: `Delete ${deck.title}?`,
+      message: `This removes the set and its ${plural(deck.card_count || 0, 'card')} from study. ${decks.some((item) => item.parent_id === deck.id) ? 'Sets inside it move up a level. ' : ''}Your review history is kept.`,
+      confirmLabel: 'Delete set', danger: true,
+    });
+    if (!confirmed || disposed || mountOwner !== cloudAccountId()) return;
+    const removed = await flashcards.deleteDeck(deck.id);
+    if (disposed) return;
+    if (!removed) {
+      await refreshDecks();
+      if (decks.some((item) => item.id === deck.id)) throw new Error('This set could not be deleted. Refresh and try again.');
+    } else {
+      decks = decks.filter((item) => item.id !== deck.id).map((item) => (
+        item.parent_id === deck.id ? { ...item, parent_id: deck.parent_id } : item
+      ));
+      toast(`${deck.title} deleted.`, { type: 'success' });
+      deckCountsDirty = true;
+    }
+    selectedDeck = null;
+    view = 'decks';
+    draw();
+    $('h1', element)?.focus({ preventScroll: true });
+  }
+
   async function setMenu(deck) {
+    if (!deck.catalogue_id) {
+      const choice = await openModal({
+        title: deck.title,
+        onOpen: (dialog) => dialog.classList.add('flashcards-dialog'),
+        body: dailyNewProgress(deck),
+        actions: [
+          { label: 'Cancel', cancel: true },
+          { label: 'Study settings', value: 'settings', variant: 'primary' },
+          { label: 'Delete set', value: 'delete', variant: 'danger' },
+        ],
+      });
+      if (choice === 'settings') {
+        const saved = await deckDialog(deck, { focusLimit: true });
+        if (saved && view === 'decks') $(`[data-action="set-menu"][data-id="${CSS.escape(deck.id)}"]`, element)?.focus({ preventScroll: true });
+        return;
+      }
+      if (choice === 'delete') return deleteOwnSet(deck);
+      return;
+    }
     const choice = await openModal({
       title: deck.title,
       onOpen: (dialog) => dialog.classList.add('flashcards-dialog'),
@@ -508,6 +554,7 @@ export function mount(element, context) {
     deckCountsDirty = false;
     decksRequest = flashcards.listDecks({ sync }).then((items) => {
       decks = items;
+      deckCountsDay = new Date().toISOString().slice(0, 10);
       decksStatus = 'ready';
     }).catch((error) => {
       deckCountsDirty = true;
@@ -517,7 +564,7 @@ export function mount(element, context) {
   }
 
   async function loadDecks() {
-    if (decksStatus === 'ready' && !deckCountsDirty) return;
+    if (decksStatus === 'ready' && !deckCountsDirty && deckCountsDay === new Date().toISOString().slice(0, 10)) return;
     if (decksStatus === 'error') { decksStatus = 'loading'; if (view === 'decks') draw(); }
     try {
       await Promise.all([
@@ -791,7 +838,10 @@ export function mount(element, context) {
   function progressText(session) {
     if (session.cram) return `${session.cram.learnt} of ${plural(session.cram.total, 'card')} done`;
     if (session.cram !== undefined) return '';
-    return `${session.reviewed} reviewed`;
+    const quota = session.limit;
+    return Number.isInteger(quota?.newToday)
+      ? `${session.reviewed} reviewed · ${quota.newToday}/${quota.newLimit} new today`
+      : `${session.reviewed} reviewed`;
   }
 
   function updateStudyFeedback(session) {
@@ -905,7 +955,7 @@ export function mount(element, context) {
   }
 
   function overviewPage() {
-    const head = html`<header class="fc-head"><div><h1>Flashcards</h1></div></header>`;
+    const head = html`<header class="fc-head"><div><h1 tabindex="-1">Flashcards</h1></div></header>`;
     if (decksStatus === 'loading' || subjectsStatus === 'loading') return html`${head}${status('Loading your sets…')}`;
     if (decksStatus === 'error') return html`${head}${status('Could not load your sets.', 'retry-decks')}`;
     if (view === 'catalogue') {
@@ -1002,35 +1052,53 @@ export function mount(element, context) {
     }
   }
 
-  async function deckDialog(deck = null, { focusLimit = false } = {}) {
-    if (!deck) return (await makeSetDialog())?.deck || null;
-    const isOwn = !deck?.catalogue_id;
-    const currentSubject = deck ? deckSubjectId(deck) : (homeTab !== 'all' ? homeTab : '');
+  async function deckDialog(deck, { focusLimit = false } = {}) {
+    if (!deck) return null;
+    const isOwn = !deck.catalogue_id;
+    const currentSubject = deckSubjectId(deck);
     const subjectField = isOwn && subjects.length ? html`<label class="field"><span class="field__label">Subject (optional)</span><select class="input" name="subject"><option value="">No subject</option>${subjects.map((item) => html`<option value="${item.id}" ${item.id === currentSubject ? raw('selected') : ''}>${item.choiceLabel}</option>`)}</select><span class="field__hint">The set shows on this subject’s tab.</span></label>` : '';
     const result = await openModal({
-      onOpen: (dialog) => {
-        dialog.classList.add('flashcards-dialog');
-        if (focusLimit) setTimeout(() => { const field = dialog.querySelector('[name=newLimit]'); field?.focus(); field?.select(); field?.closest('label')?.scrollIntoView({ block: 'center' }); });
-      },
-      title: deck ? (isOwn ? 'Set settings' : 'Study settings') : 'Make your own set',
-      body: html`<label class="field"><span class="field__label">Set name</span><input class="input" name="title" maxlength="100" required value="${deck?.title || ''}" ${deck?.catalogue_id ? raw('readonly') : ''}></label>${subjectField}${!deck?.catalogue_id ? html`<label class="field"><span class="field__label">Inside another set (optional)</span><select class="input" name="parent"><option value="">Not inside another set</option>${decks.filter((item) => item.id !== deck?.id && !item.catalogue_id).map((item) => html`<option value="${item.id}" ${deck?.parent_id === item.id ? raw('selected') : ''}>${item.title}</option>`)}</select></label>` : ''}${deck ? html`<label class="field"><span class="field__label">Target retention</span><input class="input" name="retention" type="number" min="80" max="92" step="1" value="${deck.target_retention || 90}"><span class="field__hint">A higher target usually means more reviews. Changes apply to future reviews.</span></label><label class="field"><span class="field__label">New cards per day</span><input class="input" name="newLimit" type="number" min="0" max="999" step="1" value="${deck.new_limit ?? 20}"><span class="field__hint">You can have up to 999 a day.</span></label>` : ''}`,
-      actions: [{ label: 'Cancel', cancel: true }, { label: deck ? 'Save changes' : 'Make set', variant: 'primary', validate: (dialog) => {
-        const title = dialog.querySelector('[name=title]').value.trim();
-        const retention = Number(dialog.querySelector('[name=retention]')?.value || 90);
-        const limit = Number(dialog.querySelector('[name=newLimit]')?.value ?? 20);
-        return !title ? 'Enter a set name.' : !Number.isInteger(retention) || retention < 80 || retention > 92 ? 'Choose a whole percentage from 80 to 92.' : !Number.isInteger(limit) || limit < 0 || limit > 999 ? 'Choose a daily limit from 0 to 999.' : null;
-      }, collect: (dialog) => ({ title: dialog.querySelector('[name=title]').value.trim(), target_retention: Number(dialog.querySelector('[name=retention]')?.value || 90), new_limit: Number(dialog.querySelector('[name=newLimit]')?.value ?? 20), parent_id: dialog.querySelector('[name=parent]') ? dialog.querySelector('[name=parent]').value || null : undefined, subject: dialog.querySelector('[name=subject]')?.value }) }],
+      onOpen: (dialog) => dialog.classList.add('flashcards-dialog'),
+      title: isOwn ? 'Set settings' : 'Study settings',
+      body: html`
+        <label class="field"><span class="field__label">New cards per day</span><input class="input" name="newLimit" type="number" min="0" max="999" step="1" required value="${deck.new_limit ?? 20}" ${focusLimit ? raw('autofocus') : ''}>
+          <span class="field__hint">Resets at midnight UTC. Set to 0 to study only cards that are due.</span></label>
+        <label class="field"><span class="field__label">Target retention</span><input class="input" name="retention" type="number" min="80" max="92" step="1" required value="${deck.target_retention ?? 90}">
+          <span class="field__hint">A higher target usually means more reviews. Changes apply to future reviews.</span></label>
+        <label class="field"><span class="field__label">Set name</span><input class="input" name="title" maxlength="100" required value="${deck.title}" ${isOwn ? '' : raw('readonly')}></label>
+        ${subjectField}
+        ${isOwn ? html`<label class="field"><span class="field__label">Inside another set (optional)</span><select class="input" name="parent"><option value="">Not inside another set</option>${decks.filter((item) => item.id !== deck.id && !item.catalogue_id).map((item) => html`<option value="${item.id}" ${deck.parent_id === item.id ? raw('selected') : ''}>${item.title}</option>`)}</select></label>` : ''}`,
+      actions: [{ label: 'Cancel', cancel: true }, { label: 'Save changes', variant: 'primary', validate: (dialog) => {
+        const { title, retention, newLimit } = dialog.querySelector('form').elements;
+        if (!title.value.trim()) return 'Enter a set name.';
+        if (!newLimit.validity.valid) return 'Choose a whole number from 0 to 999 for new cards per day.';
+        if (!retention.validity.valid) return 'Choose a whole percentage from 80 to 92.';
+        return null;
+      }, collect: (dialog) => {
+        const { title, retention, newLimit, parent, subject } = dialog.querySelector('form').elements;
+        const parentId = parent?.value || null;
+        return {
+          title: title.value.trim(),
+          target_retention: retention.valueAsNumber,
+          new_limit: newLimit.valueAsNumber,
+          parent_id: parent && parentId !== deck.parent_id ? parentId : undefined,
+          subject: subject?.value,
+        };
+      } }],
     });
-    if (!result) return null;
+    if (!result || disposed || mountOwner !== cloudAccountId()) return null;
     const { subject, ...fields } = result;
-    const saved = deck ? await flashcards.updateDeck(deck.id, fields) : await flashcards.createDeck(fields);
-    const savedId = deck?.id || saved?.id;
-    if (subject !== undefined && savedId && (subject || null) !== (deckSubjectId(deck || { id: savedId }) || null)) {
+    const saved = await flashcards.updateDeck(deck.id, fields);
+    if (!saved) throw new Error('This set is no longer available. Return to Flashcards and try again.');
+    if (subject !== undefined && (subject || null) !== currentSubject) {
       const subjectLinks = { ...(preferences().flashcardDeckSubjects || {}) };
-      if (subject) subjectLinks[savedId] = subject; else delete subjectLinks[savedId];
+      if (subject) subjectLinks[deck.id] = subject; else delete subjectLinks[deck.id];
       try { await setPreference('flashcardDeckSubjects', subjectLinks); } catch { toast('The set was saved, but its subject could not be saved.', { type: 'error' }); }
     }
-    await refreshDecks(); draw();
+    await decksRequest?.catch(() => {});
+    decks = decks.map((item) => item.id === deck.id ? { ...item, ...saved, target_retention: saved.retention } : item);
+    await refreshDecks().catch(() => {});
+    if (view !== 'study') draw();
     return saved;
   }
 
@@ -1152,6 +1220,12 @@ export function mount(element, context) {
         const untilDue = Date.parse(queue.nextDue) - Date.parse(queue.serverNow);
         session.refreshAt = Number.isFinite(untilDue) ? requestedAt + Math.max(0, untilDue) : Infinity;
         session.limit = queue;
+        const deck = activeDeck();
+        if (deck && Number.isInteger(queue.newToday)) {
+          deck.new_today = queue.newToday;
+          deck.new_limit = queue.newLimit;
+          if (!session.topic) deck.new_count = queue.newWaiting;
+        }
       }
       session.failed = false;
     } catch {
@@ -1162,30 +1236,31 @@ export function mount(element, context) {
     session.loading = false;
     drawStudy();
     preloadNextQuestion(session);
-    void offerLimitChange(session);
+    void offerLimitChange(session).catch((error) => { if (isCurrentStudy(session)) presentError(error); });
   }
 
   // Pop-up once per set per day when the daily new-card limit is reached and
   // unseen cards are still waiting. Reviews keep coming either way.
   async function offerLimitChange(session) {
     const info = session.limit;
-    if (!info?.newLimitReached || session.limitOffered) return;
-    session.limitOffered = true;
-    const key = `ppp:flashcard-limit-popup:${session.deckId}:${String(info.serverNow || '').slice(0, 10)}`;
+    const day = info?.serverNow?.slice(0, 10);
+    if (!info?.newLimitReached || session.limitOffered === day) return;
+    session.limitOffered = day;
+    const key = `ppp:flashcard-limit-popup:${session.deckId}:${day}`;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch { /* private mode */ }
     const deck = activeDeck();
     if (!deck) return;
     const waiting = Number(info.newWaiting) || 0;
     const choice = await openModal({
       title: `That’s your ${plural(info.newLimit, 'new card')} for today`,
-      body: html`<p>You’ve learnt ${plural(info.newLimit, 'new card')} in <strong>${deck.title}</strong> today, which is this set’s daily limit.${waiting ? ` ${plural(waiting, 'new card')} ${waiting === 1 ? 'is' : 'are'} still waiting.` : ''}</p><p>Stop here and they’ll come in tomorrow, or raise the limit to keep learning new cards now. Cards due for review still show up either way.</p>`,
+      body: html`<p>You’ve learnt ${plural(info.newToday, 'new card')} in <strong>${deck.title}</strong> today. The daily limit is ${info.newLimit}.${waiting ? ` ${plural(waiting, 'new card')} ${waiting === 1 ? 'is' : 'are'} still waiting.` : ''}</p><p>Stop here and they’ll come in tomorrow, or raise the limit to keep learning new cards now. Cards due for review still show up either way.</p>`,
       actions: [{ label: 'Stop for today', cancel: true }, { label: 'Change daily limit', value: 'limit', variant: 'primary' }],
     });
     if (choice !== 'limit' || !isCurrentStudy(session)) return;
     const saved = await deckDialog(activeDeck(), { focusLimit: true });
     if (!isCurrentStudy(session)) return;
     drawStudy();
-    if (saved !== null && !session.card) void refillStudy(session);
+    if (saved !== null) void refillStudy(session);
   }
 
   function preloadNextQuestion(session) {
@@ -1202,7 +1277,7 @@ export function mount(element, context) {
     const saved = readPending(deckId);
     if (saved?.subdeckPath !== undefined) subdeckPath = saved.subdeckPath || '';
     study = { deckId, topic: subdeckPath, card: null, buffer: [], nextDue: null, refreshAt: Infinity,
-      deckTitle: activeDeck()?.title || 'Study', planned: (activeDeck()?.due_count || 0) + (activeDeck()?.learning_count || 0) + (activeDeck()?.new_count || 0), shown: false, reviewed: 0, pending: null, loading: true };
+      deckTitle: activeDeck()?.title || 'Study', planned: (activeDeck()?.due_count || 0) + (activeDeck()?.learning_count || 0) + newCardsAvailable(activeDeck() || {}), shown: false, reviewed: 0, pending: null, loading: true };
     view = 'study';
     draw();
     drawStudy();
@@ -1312,11 +1387,21 @@ export function mount(element, context) {
     deckCountsDirty = true;
     if (!isCurrentStudy(session)) return;
     const previewing = session.previewing;
+    const wasNew = session.pending.card.revision === 0;
     session.previewing = false;
     session.pending = null;
     session.saving = false;
     if (saved) {
       session.reviewed++;
+      const quota = session.limit;
+      if (wasNew && Number.isInteger(quota?.newToday) && saved.reviewed_at?.slice(0, 10) === quota.serverNow?.slice(0, 10)) {
+        quota.newToday++;
+        const deck = activeDeck();
+        if (deck) {
+          deck.new_today = quota.newToday;
+          deck.new_count = Math.max(0, (deck.new_count || 0) - 1);
+        }
+      }
       const untilDue = Date.parse(saved.state?.due) - Date.parse(saved.reviewed_at);
       if (Number.isFinite(untilDue)) session.refreshAt = Math.min(session.refreshAt, requestedAt + Math.max(0, untilDue));
       if (previewing && performance.now() < session.refreshAt) {
@@ -1536,13 +1621,14 @@ export function mount(element, context) {
       }
       void refreshCards();
     }
-    else if (action === 'edit-settings' && activeDeck()) { await deckDialog(activeDeck()); if (view === 'deck') { draw(); void refreshCards(); void refreshSpecPoints(); void refreshTopics(); } }
-    else if (action === 'delete-deck' && activeDeck() && !activeDeck().catalogue_id) {
-      const deck = activeDeck();
-      if (await confirmDialog({ title: `Delete ${deck.title}?`, message: `This removes the set and its ${plural(deck.card_count || cards.length, 'card')} from study. ${decks.some((item) => item.parent_id === deck.id) ? 'Sets inside it move up a level. ' : ''}Your review history is kept.`, confirmLabel: 'Delete set', danger: true })) {
-        await flashcards.deleteDeck(deck.id); selectedDeck = null; view = 'decks'; await refreshDecks(); draw();
+    else if (action === 'edit-settings' && activeDeck()) {
+      if (await deckDialog(activeDeck()) && view === 'deck') {
+        void refreshCards();
+        void refreshSpecPoints();
+        void refreshTopics();
       }
     }
+    else if (action === 'delete-deck') await deleteOwnSet(activeDeck());
     else if (action === 'import-into') {
       selectedDeck = id || selectedDeck;
       clearImportPreview();
@@ -1556,14 +1642,6 @@ export function mount(element, context) {
         selectedDeck = made.deck.id;
         if (made.way === 'write') await startAddingCards(made);
         else { importSource = made.way === 'anki' ? 'anki' : importSource === 'anki' ? 'quizlet' : importSource; clearImportPreview(); draw(); }
-      }
-    }
-    else if (action === 'settings') {
-      const choice = await openModal({ title: activeDeck().title, body: html`<p>Change this deck’s study settings${activeDeck().catalogue_id ? '.' : ', rename it, or remove it and its cards from study.'}</p>`, actions: [{ label: 'Cancel', cancel: true }, { label: 'Edit settings', value: 'edit', variant: 'primary' }, ...(!activeDeck().catalogue_id ? [{ label: 'Delete deck', value: 'delete', variant: 'danger' }] : [])] });
-      if (choice === 'edit') await deckDialog(activeDeck());
-      if (choice === 'delete') {
-        const deck = activeDeck();
-        if (await confirmDialog({ title: 'Delete deck?', message: `Remove “${deck.title}” and its ${plural(deck.card_count || cards.length, 'card')} from study? ${decks.some((item) => item.parent_id === deck.id) ? 'Its subdecks will move to the next level. ' : ''}Their review logs are retained.`, confirmLabel: 'Delete deck', danger: true })) { await flashcards.deleteDeck(deck.id); selectedDeck = null; view = 'decks'; await refreshDecks(); draw(); }
       }
     }
     else if (action === 'prev-page' || action === 'next-page') { page += action === 'prev-page' ? -1 : 1; void refreshCards(); }
@@ -1780,6 +1858,8 @@ export function mount(element, context) {
     else if (study.shown && ['1', '2', '3', '4'].includes(event.key)) { event.preventDefault(); rateStudy(Number(event.key)); }
   };
   document.addEventListener('keydown', onKey);
+  const refreshOnReturn = () => { if (!document.hidden && view === 'decks' && !busy) void loadDecks(); };
+  document.addEventListener('visibilitychange', refreshOnReturn);
   draw();
   // #/flashcards?study=<set id> (the Data Hub's Study buttons) opens that set's study screen.
   const studyFirst = context.query?.study;
@@ -1809,6 +1889,7 @@ export function mount(element, context) {
     offFileName();
     document.removeEventListener('click', closeMenus);
     document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', refreshOnReturn);
     offCardTap();
   };
 }

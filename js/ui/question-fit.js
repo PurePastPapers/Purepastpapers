@@ -136,8 +136,9 @@ export function observeQuestionLayouts(grids, fit) {
  * @param {() => number} options.available  screen height the card may use
  * @param {number} [options.answer]       height the answer card needs when stacked
  * @param {HTMLElement} [options.side]    the answer column, if its stacked height should count
+ * @param {() => boolean} [options.isCurrent]  whether to apply layout after images load
  */
-export async function placeQuestion(grid, { body, card, available, answer = ANSWER_MIN, side = null }) {
+export async function placeQuestion(grid, { body, card, available, answer = ANSWER_MIN, side = null, isCurrent = () => true }) {
   if (!grid || !body || !card) return;
   const images = [...body.querySelectorAll('img')].filter((img) => !img.closest('details'));
   if (window.matchMedia(PHONE).matches) {
@@ -146,9 +147,9 @@ export async function placeQuestion(grid, { body, card, available, answer = ANSW
     return;
   }
   await Promise.all(images.map(loaded));
-  if (!grid.isConnected) return;
+  if (!grid.isConnected || !isCurrent()) return;
   await Promise.all(images.map(trimBlankSpace));
-  if (!grid.isConnected) return;
+  if (!grid.isConnected || !isCurrent()) return;
   let width = 0; // widest the question's images may be in the current layout
   const scale = (k) => {
     images.forEach((img) => { img.style.width = `${Math.round(Math.min(width, (img.naturalWidth || width / READ_MAX) * k))}px`; });

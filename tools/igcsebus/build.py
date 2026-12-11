@@ -50,6 +50,26 @@ def clip(regions, start, end):
     return output
 
 
+CASE_HEADER = '<p>Case information printed before this part. Only the selected unit is scored:</p>'
+SUPPLIED_FORMULAE = re.compile(
+    r'\b(?:gross profit margin|operating profit margin|return on capital employed|ROCE|current ratio|acid[ -]test ratio)\b',
+    re.I,
+)
+
+
+def formulae_link(paper_url, page, summary):
+    if page and re.match(r'\s*Calculate\b', summary, re.I) and SUPPLIED_FORMULAE.search(summary):
+        return {'kind': 'formula_sheet', 'label': 'Formulae provided with the paper (PDF)',
+                'url': f"{paper_url.split('#')[0]}#page={page}"}
+    return None
+
+
+def with_opening_case(stem_html, opening_case_url):
+    """Restore the case that precedes Question 1 on later numbered questions."""
+    case = f'<img data-math-image="{html.escape(opening_case_url, quote=True)}" alt="Opening case study" />'
+    return CASE_HEADER + case + stem_html.removeprefix(CASE_HEADER)
+
+
 def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, higher_only):
     if review.get('reviewer_type') != 'model' or review.get('source_sha256') != candidate['source_sha256']:
         raise ValueError('Review identity/checksum mismatch')
@@ -74,6 +94,12 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
     schemes, part_schemes = scheme_index(ms, len(candidate['questions']))
     renderer, scheme_renderer = SourceRenderer(qp), SourceRenderer(ms)
     with pdfplumber.open(qp) as doc:
+        formula_page = None
+        for i, page in enumerate(doc.pages[:4], 1):
+            text = ' '.join((page.extract_text() or '').lower().split())
+            if 'formulae' in text and 'gross profit margin' in text and 'return on capital employed' in text:
+                formula_page = i
+                break
         sizes = [(p.cropbox[2] - p.cropbox[0], p.cropbox[3] - p.cropbox[1]) for p in doc.pages]
         # Candidate coordinates are relative to the crop box (tools/gcsemaths/extract.py).
         glyphs, rows = [], []
@@ -113,6 +139,7 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         tops = [top for top, bottom, text, _ in rows[page - 1] if b * h < top < d * h and text.upper().startswith('TOTAL FOR PAPER')]
         return {**region, 'bbox': [a, b, c, round((min(tops) - 4) / h, 6)]} if tops else region
     records = []
+    opening_case_url = None
     for question in candidate['questions']:
         question['regions'] = [drop_instructions(question['regions'][0])] + question['regions'][1:]
         question['regions'] = question['regions'][:-1] + [drop_paper_total(question['regions'][-1])]
@@ -135,7 +162,10 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
         scheme_image = root / f"Q{int(question['number']):02}_scheme.webp"
         scheme_renderer.render(schemes[question['number']], scheme_image)
         stem_image = root / f"Q{int(question['number']):02}_stem.webp"
-        if prefix: renderer.render(prefix, stem_image)
+        if prefix:
+            renderer.render(prefix, stem_image)
+            if question['number'] == '1':
+                opening_case_url = stem_image.relative_to(repo).as_posix()
         # Body rows inside this question's regions, in reading order: (page, top, bottom, text).
         body = []
         for region in question['regions']:
@@ -287,14 +317,23 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, h
                 context_image = root / f"Q{int(question['number']):02}_U{ui:02}_context.webp"
                 renderer.render(unit_prefix, context_image)
             if unit_prefix and not whole:
-                record['context']['shared_stem_html'] = '<p>Case information printed before this part. Only the selected unit is scored:</p><img data-math-image="'+rel(context_image)+'" alt="Shared source stem for question '+html.escape(question['number'])+'" />'
+                record['context']['shared_stem_html'] = CASE_HEADER + '<img data-math-image="'+rel(context_image)+'" alt="Shared source stem for question '+html.escape(question['number'])+'" />'
+            if opening_case_url and question['number'] != '1':
+                record['context']['shared_stem_html'] = with_opening_case(
+                    record['context'].get('shared_stem_html', ''), opening_case_url)
+            formulae = formulae_link(paper['documents']['question_paper']['url'], formula_page,
+                                    unit['summary'])
+            if formulae:
+                record['context']['official_resources'] = [formulae]
             records.append(record)
     if sum(r['marks'] for r in records) != paper['max_marks']:
         raise ValueError('Published unit marks do not reconcile to the component')
     component = paper['component']
     title = f"{paper['series']} {paper['year']} · {paper['component_title']}"
     if paper.get('is_sample'): title = f"Official sample · {paper['component_title']}"
-    if paper.get('variant', 'standard') != 'standard': title += ' · '+paper['variant'].title()
+    variant = paper.get('variant', 'standard')
+    if variant != 'standard' and not title.lower().endswith(f' · {variant.lower()}'):
+        title += f' · {variant.title()}'
     docs = paper['documents']
     runtime_paper = {'paper_id': paper['paper_id'], 'paper_type': 'real_past_paper', 'subject_id': SUBJECT,
         'board': 'Edexcel', 'level': LEVEL, 'subject': 'Business', 'tier': paper['tier'],
@@ -316,7 +355,7 @@ def build_job(job):
     if not review.exists() or not candidate.exists():
         return {'paper_id': paper_id, 'status': 'awaiting_review_or_source'}
     target = repo/'data/packs'/SLUG/f'{paper_id}.json'
-    signature = hashlib.sha256(b'igcsebus-build-v4' + candidate.read_bytes() + review.read_bytes()).hexdigest()
+    signature = hashlib.sha256(b'igcsebus-build-v6' + candidate.read_bytes() + review.read_bytes()).hexdigest()
     try:
         if target.exists():
             existing = json.loads(target.read_text())

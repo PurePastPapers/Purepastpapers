@@ -22,9 +22,23 @@ function fan(subjects, size = '') {
   return html`<span class="fc-fan ${size}" aria-hidden="true">${cards.map((subject) => html`<i style="--sc:${subject.colour}">${patternMark(subject, 'fc-pat')}</i>`)}</span>`;
 }
 
+export function newCardsAvailable(deck) {
+  return Number.isInteger(deck.new_today)
+    ? Math.min(deck.new_count || 0, Math.max(0, deck.new_limit - deck.new_today))
+    : deck.new_count || 0;
+}
+
+export function dailyNewProgress(deck) {
+  if (!Number.isInteger(deck.new_limit)) return '';
+  if (!Number.isInteger(deck.new_today)) return html`<p class="small muted">${n(deck.new_limit)} new cards per day</p>`;
+  const note = deck.new_limit === 0 ? 'New cards disabled'
+    : deck.new_today >= deck.new_limit ? 'Daily new limit reached' : '';
+  return html`<p class="small muted" data-daily-new><b>${n(deck.new_today)}/${n(deck.new_limit)} new today</b>${note ? html` · ${note}` : ''}</p>`;
+}
+
 function counts(deck) {
   return html`<div class="fc-counts" aria-label="Study counts">
-    <span><b>${n(deck.due_count)}</b> due</span><span><b>${n(deck.new_count)}</b> new</span><span><b>${n(deck.learning_count)}</b> learning</span>
+    <span><b>${n(deck.due_count)}</b> due</span><span><b>${n(newCardsAvailable(deck))}</b> ${Number.isInteger(deck.new_today) ? 'new available' : 'unseen'}</span><span><b>${n(deck.learning_count)}</b> learning</span>
   </div>`;
 }
 
@@ -112,6 +126,7 @@ export function pppTile(model, deck, { index = 0, showSubject = false } = {}) {
       <p class="small muted">PurePastPapers set${entry?.description ? ` · ${entry.description.replace(/\.$/, '').toLowerCase()}` : ''}</p>
       ${progressLine(deck)}
       ${counts(deck)}
+      ${dailyNewProgress(deck)}
       <footer class="fc-actions"><button class="btn btn--primary btn--sm" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button>
         <button class="btn btn--sm" data-action="open-deck" data-id="${deck.id}">Choose cards</button>
         <button class="fc-more" data-action="set-menu" data-id="${deck.id}" aria-label="More options for ${deck.title}">⋯</button></footer>
@@ -128,8 +143,10 @@ export function ownTile(model, deck, { index = 0, showSubject = false } = {}) {
     <p class="fc-own__by">made by you${showSubject && subject ? ` · ${subject.name}` : ''}${parent ? ` · inside ${parent.title}` : ''} · ${plural(deck.card_count || 0, 'card')}</p>
     ${progressLine(deck)}
     ${counts(deck)}
+    ${dailyNewProgress(deck)}
     <footer class="fc-actions"><button class="btn btn--primary btn--sm" data-action="study" data-id="${deck.id}">${icon('play', { size: 14 })} Study</button>
-      <button class="btn btn--sm" data-action="open-deck" data-id="${deck.id}">Edit cards</button></footer>
+      <button class="btn btn--sm" data-action="open-deck" data-id="${deck.id}">Edit cards</button>
+      <button type="button" class="fc-more" data-action="set-menu" data-id="${deck.id}" aria-label="More options for ${deck.title}">⋯</button></footer>
   </article>`;
 }
 
@@ -151,7 +168,7 @@ function learntSide(model, subject) {
 }
 
 function todaySide(model, decks) {
-  const rows = decks.map((deck) => ({ deck, due: (deck.due_count || 0) + (deck.learning_count || 0), fresh: deck.new_count || 0 }))
+  const rows = decks.map((deck) => ({ deck, due: (deck.due_count || 0) + (deck.learning_count || 0), fresh: newCardsAvailable(deck) }))
     .filter((row) => row.due || row.fresh);
   const total = rows.reduce((sum, row) => sum + row.due, 0);
   return html`<aside class="card ruled fc-side tilt-2"><i class="tape tape--c" aria-hidden="true"></i>
@@ -161,7 +178,7 @@ function todaySide(model, decks) {
       const subject = model.subjectFor(deck);
       const label = deck.catalogue_id ? `${subject?.name || ''} ${model.entryFor(deck)?.deck_type || ''}`.trim() : deck.title;
       return html`<li><span class="fc-dot" style="--sc:${subject?.colour || 'var(--line-strong)'}" aria-hidden="true"></span>
-        <button class="linkbtn" data-action="study" data-id="${deck.id}">${label}</button><span class="small muted">${due} due · ${fresh} new</span></li>`;
+        <button class="linkbtn" data-action="study" data-id="${deck.id}">${label}</button><span class="small muted">${n(due)} due · ${n(fresh)} ${Number.isInteger(deck.new_today) ? 'new available' : 'unseen'}</span></li>`;
     })}</ul>` : html`<p class="small muted">Nothing due. Add a set or study new cards.</p>`}
   </aside>`;
 }
@@ -174,7 +191,7 @@ export function homePage(model) {
   const ppp = decks.filter((deck) => deck.catalogue_id && inTab(deck));
   const own = decks.filter((deck) => !deck.catalogue_id && (subject ? model.subjectFor(deck)?.id === subject.id : true));
   const tabs = [{ id: 'all', name: 'All' }, ...subjects];
-  return html`<header class="fc-head"><div><h1>Flashcards</h1><p class="hand">${subject ? 'cards for the spec points you’ve learnt' : 'all your sets in one place'}</p></div>
+  return html`<header class="fc-head"><div><h1 tabindex="-1">Flashcards</h1><p class="hand">${subject ? 'cards for the spec points you’ve learnt' : 'all your sets in one place'}</p></div>
       <div class="fc-actions"><button class="btn" data-action="import" ${model.cloud ? '' : raw('disabled')}>${icon('upload', { size: 16 })} Import</button>
       <button class="btn btn--primary" data-action="create-deck" ${model.cloud ? '' : raw('disabled')}>${icon('plus', { size: 16 })} Make a set</button></div></header>
     ${model.cloud ? '' : html`<p class="banner banner--warn">Sign in to make, import and sync your own sets.</p>`}
@@ -251,7 +268,7 @@ export function setPage(model, deck) {
         <div><h2 class="fc-sethead__title" tabindex="-1">${entry?.deck_type || deck.title}</h2>
           <p class="small muted">${entry?.description || ''} ${plural(deck.card_count || 0, 'card')} in the set.</p>
           <div class="fc-sethead__prog">${progressLine(deck, { key: false })}</div>
-          <div class="fc-stats"><span><b>${n(deck.due_count)}</b>due</span><span><b>${n(deck.new_count)}</b>new</span><span><b>${n(deck.learning_count)}</b>learning</span><span><b data-in-play>${info ? n(info.inPlay) : '…'}</b>cards in play</span></div></div>
+          <div class="fc-stats"><span><b>${n(deck.due_count)}</b>due</span><span><b>${n(newCardsAvailable(deck))}</b>${Number.isInteger(deck.new_today) ? 'new available' : 'unseen'}</span><span><b>${n(deck.learning_count)}</b>learning</span><span><b data-in-play>${info ? n(info.inPlay) : '…'}</b>cards in play</span></div>${dailyNewProgress(deck)}</div>
         <div class="fc-sethead__go"><button class="btn btn--primary fc-big" data-action="study" data-id="${deck.id}">${icon('play', { size: 16 })} Study now</button>
           <p class="small muted" data-apply-status role="status">${model.applyStatus || ''}</p></div>
       </div>

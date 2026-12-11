@@ -309,11 +309,11 @@
 .road__mock .field { margin: 0; }
 .road__mock-hint { color: var(--crit-ink); font-weight: 700; }
 
-/* ── 100% page tabs: Road to 100% and the coin league ── */
-.complete-tabs { display: inline-flex; gap: 4px; margin-bottom: 14px; padding: 4px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
-.complete-tabs button { padding: 8px 16px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: 800 15px var(--font); cursor: pointer; }
-.complete-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
-.complete-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* ── 100% page tabs ── */
+.complete-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; padding: 4px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.complete-tabs :is(a, button) { padding: 8px 16px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: 800 15px var(--font); text-align: center; text-decoration: none; cursor: pointer; }
+.complete-tabs :is(button[aria-pressed='true'], a[aria-current='page']) { background: var(--ink); color: var(--surface); }
+.complete-tabs :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ── Coin league (js/ui/views/complete-league.js): the site's paper card, with a trading feel ── */
 .mkt {
@@ -425,7 +425,7 @@
   .mkt__head, .mkt__tape, .mkt__sec { padding-left: 16px; padding-right: 16px; }
   .coin-race__row { grid-template-columns: 84px 1fr 44px; }
   .complete-tabs { display: flex; }
-  .complete-tabs button { flex: 1; }
+  .complete-tabs :is(a, button) { flex: 1; }
 }
 .coin-tape__share { color: var(--ink-3); font-weight: 700; }
 .mkt__stats b small { font-size: 12px; font-weight: 800; white-space: nowrap; }

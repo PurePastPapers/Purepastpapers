@@ -9,8 +9,9 @@ tag is checked against the specification built by tools/igcseeng/build_spec.py.
 Context shown with each question (all source pixels):
   * Language Paper 1: the Source Booklet extracts it is based on (Questions 1 to 3: Text One;
     Question 4: Text Two; Question 5: both), cut from the booklet bound into the public PDF;
-  * Language Paper 2 Question 1 and Literature Paper 1 Question 1: the poem or prose text
-    printed in Section A before the question;
+  * Language Paper 2 Question 1: the preceding anthology text, or a direct official PDF
+    link if the text is in a separate part of the composite paper;
+  * Literature Paper 1 Question 1: the unseen poem printed before the question;
   * Literature anthology questions: the named poems from the poems booklet bound into the PDF.
 Mark schemes (tools/igcseeng/schemes.py): the question's indicative content and its level grid.
 Papers record their choice groups ("answer ONE question from Section B") so the printed total
@@ -27,6 +28,7 @@ import re
 import sys
 from pathlib import Path
 
+import fitz
 import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
@@ -145,6 +147,45 @@ def booklet_texts(paper):
     return paper.span(first, (two[0], two[1] - 1)), paper.span((two[0], two[1]), end)
 
 
+def anthology_extract_resource(paper, title, prompt_page, source_url):
+    """Find the named extract on a different page of the official composite PDF."""
+    title_key = norm(title)
+    pages = [index + 1 for index in range(len(paper.rows))
+             if index != prompt_page - 1
+             and any(norm(row['text']) == title_key for row in paper.content(index))]
+    if len(pages) != 1:
+        raise ValueError(f'{title}: expected one anthology extract page outside page {prompt_page}, found {pages}')
+    return {'kind': 'insert', 'label': f'Read {title} in the official paper (PDF)',
+            'url': f"{source_url.split('#')[0]}#page={pages[0]}"}
+
+
+def set_text_context(question_pdf, regions, title):
+    """Name the set text when its printed heading is outside the standalone crop."""
+    with fitz.open(question_pdf) as pdf:
+        printed = []
+        for region in regions:
+            page = pdf[region['page'] - 1]
+            left, top, right, bottom = region['bbox']
+            clip = fitz.Rect(left * page.rect.width, top * page.rect.height,
+                             right * page.rect.width, bottom * page.rect.height)
+            printed.append(page.get_textbox(clip))
+    if f' {norm(title)} ' in f' {norm(" ".join(printed))} ':
+        return ''
+    return f'<p>This question is on <em>{html.escape(title)}</em>.</p>'
+
+
+def anthology_poem_resource(question_pdf, title, source_url):
+    """Link to a poem that starts after another poem on a shared anthology page."""
+    heading = ' '.join(title.casefold().split())
+    with fitz.open(question_pdf) as pdf:
+        pages = [page.number + 1 for page in pdf
+                 if any(' '.join(line.casefold().split()) == heading for line in page.get_text().splitlines())]
+    if len(pages) != 1:
+        raise ValueError(f'{title}: expected one anthology heading, found pages {pages}')
+    return {'kind': 'insert', 'label': f'Read {title} in the official poems booklet (PDF)',
+            'url': f"{source_url.split('#')[0]}#page={pages[0]}"}
+
+
 def poem_pages(paper, title):
     """The poems-booklet page(s) of one anthology poem: the page whose first content row is its
     title, plus following pages that continue it (no title row of another poem, not blank)."""
@@ -251,6 +292,7 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
         end = (tariff['page'] - 1, tariff['bottom'] + 7)
         text = ' '.join(q['text'].split())
         contexts, primary, crossover, route, section = [], [], [], None, None
+        extract_resource = None
         if lang and number == '1':
             if n <= 3:
                 primary, section = ['R.1'], 'Section A: Reading'
@@ -283,6 +325,9 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                 if number_row and lead:
                     contexts = [('Section_A_text', paper.span(lead, (number_row[0], number_row[1] - 2)), 'The anthology text')]
                     start = (number_row[0], number_row[1])
+                elif route:
+                    extract_resource = anthology_extract_resource(
+                        paper, route, start[0] + 1, paper_info['documents']['question_paper']['url'])
             else:
                 primary, section = ['W.2'], 'Section B: Imaginative Writing'
                 groups.setdefault('B', []).append(n)
@@ -314,6 +359,9 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                         regions = poem_pages(paper, t)
                         if regions:
                             contexts.append((f'Poem_{norm(t).replace(" ", "_")[:30]}', regions, t))
+                        else:
+                            poem_resources.append(anthology_poem_resource(
+                                qp, t, paper_info['documents']['question_paper']['url']))
                 elif title:
                     lists = [('M', SPEC.PROSE, 'Modern Prose', 'prose'), ('D', SPEC.DRAMA, 'Modern Drama', 'drama'),
                              ('H', SPEC.HERITAGE, 'Literary Heritage Texts', 'heritage')]
@@ -363,12 +411,22 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                            'original_parts': [''], 'original_tariff_indices': [0],
                            'official_codes': primary, 'related_codes': crossover,
                            'difficulty_basis': f'{marks}-mark {"levels-marked essay" if marks >= 12 else "point-marked item"}',
-                           'context_basis': 'independent' if not contexts else 'shared_stem',
+                           'context_basis': 'shared_stem' if contexts or extract_resource else 'independent',
                            'specification_version': json.loads((ROOT / 'data/specs' / f"{cfg['subject']}.json").read_text())['specification_version'],
                            'qualification_code': paper_info['qualification_code'], 'extraction_version': 'igcseeng-layout-v1'},
         }
         if route:
             record['route_title'] = route
+        if extract_resource:
+            record['context']['official_resources'] = [extract_resource]
+        if poem_resources:
+            record['context']['official_resources'] = poem_resources
+            record['provenance']['context_basis'] = 'shared_stem'
+        if not lang and route and primary[0].startswith(('M.', 'D.', 'H.')):
+            set_text = set_text_context(qp, regions, route)
+            if set_text:
+                record['context']['shared_stem_html'] = set_text
+                record['provenance']['context_basis'] = 'shared_stem'
         if contexts:
             imgs = ''.join(f'<figure><figcaption>{html.escape(label)}</figcaption><img data-math-image="{rel(context_image(name, rs))}" '
                            f'alt="{html.escape(label)}" /></figure>' for name, rs, label in contexts if rs)
