@@ -162,7 +162,7 @@ unset = the DB pilot switch decides), `PPP_AI_MARKING_PRIVACY_URL`, `CLASS_SIGNU
 Supabase injects `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEYS`,
 `SUPABASE_SERVICE_ROLE_KEY`.
 
-**Migrations:** `supabase/migrations/` (91 files on 11 Dec). The live database records 81
+**Migrations:** `supabase/migrations/` (92 files on 11 Dec). The live database records 81
 versions, and many have **different timestamps** from the file names because they were
 applied through the Supabase MCP or pasted into the SQL editor. At least one live migration
 (`scoped_account_feature_grants`, 10 Dec) has no file in the repo. Compare by name, not by
@@ -298,6 +298,11 @@ Never commit `.env*` or `.dev.vars*` (already in `.assetsignore`).
 - `tests/ink-history-scheme.test.mjs` has been flaky in CI.
 - AQA published some mark schemes without the question paper (June 2025 Politics P1, AS
   Psychology P2); those papers are missing on purpose.
+- **Some older docs are out of date; this file and the code win.** `README.md` still says
+  38 subjects (there are 236 in `data/subjects.json`), calls the teacher terminal "planned"
+  and AI marking a placeholder; `docs/SITE-SIZE.md` predates Cloudflare; older sections of
+  `docs/AGENT_HANDOFF.md` mention GitHub Pages; `docs/POLITICS-HANDOVER.md` ends at "awaiting
+  rights", but AQA Politics 7152 is **live**.
 - Several open QA leftovers per subject (shared schemes, lead-in gaps, paper-level-only
   tags) are in the subject handovers in `docs/`.
 
@@ -305,14 +310,16 @@ Never commit `.env*` or `.dev.vars*` (already in `.assetsignore`).
 
 ## 5. Planned features and next steps
 
+Recently shipped (on `main`; listed because older notes say otherwise):
+- Marked teacher-set homework counted in the pupil Data Hub: PR #416 (merged 11 Dec) with
+  migration `20261211120000_student_homework_records.sql` (applied).
+- Teacher "Progress" page per pupil (`js/ui/views/teacher-pupil.js`,
+  `#/teacher/class/:classId/pupil/:studentId`): live since PR #177 (2 Dec).
+
 Built but **waiting for William's approval** (mockups exist; do not ship without his OK):
-- Marked teacher-set homework counted in the pupil Data Hub. The RPC
-  `student_homework_records()` was applied to the live DB on 11 Dec; the frontend is on
-  branch `claude/project-thread-0707y2`, no PR yet.
 - AI feedback saved with attempts + teacher-side AI suggestions on homework: branch
   `claude/project-thread-15k3i9`, migration `20261204210000_homework_ai_feedback.sql`
   **not applied**.
-- Teacher "Progress" page per pupil: approved but **on hold**.
 
 Planned / wanted:
 - Wire AI marking into homework (flag `AI_HOMEWORK_MARKING`).
@@ -360,8 +367,9 @@ Planned / wanted:
 
 - **UI changes: mockups first.** Show screenshots (before/after) and get William's approval
   before any UI change goes live. Keep the existing design language.
-- **New subjects always go into Practice, split into questions** (with part crops and part
-  mark schemes), even when saving effort. Never add catalogue-only, whole-PDF subjects.
+- **New subjects: always split into Practice questions, never catalogue-only.** Every
+  added subject's papers go into Practice as individual questions and parts (part crops and
+  part mark schemes), even when saving effort. Never add whole-PDF, catalogue-only papers.
 - **Flashcards:** SuperMemo minimum-information format, **one fact per card**; no "give
   three…" prompts; context goes on the front. **Every card must carry a
   `PPP::Spec::<site spec id>` tag that maps to exactly one real point in
