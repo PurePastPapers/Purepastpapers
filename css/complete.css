@@ -131,7 +131,6 @@
 
 /* Road to 100% (the owner's mock, 3 Dec 2026): a rounded card with today's target, three
    tiles, the plan chart and the last three days. Colours are the site's tokens. */
-.road-scope { margin-bottom: -12px; }
 .road {
   padding: 26px 26px 22px;
   background: var(--surface);
@@ -296,9 +295,20 @@
 :root[data-flat] .complete-hero__doodle,
 :root[data-flat] .complete-subject__next { transform: none; }
 
-/* Count: everything or Year 12 content (towards the Year 12 mocks). */
-.complete-mode { margin-bottom: -6px; }
-.complete-mode__note { margin: 0; }
+/* Keep both filter groups in flow so a wrapped row leaves room for the next one. */
+:is(.complete-mode, .road-scope) {
+  align-items: center;
+  gap: .5rem .625rem;
+}
+:is(.complete-mode, .road-scope) .label { font-size: .71875rem; }
+:is(.complete-mode, .road-scope) .chip {
+  font-size: .875rem;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.complete-mode { margin-block-end: .875rem; }
+.complete-mode__note { margin: 0 0 .875rem; }
 .road__mock {
   display: flex;
   flex-wrap: wrap;
