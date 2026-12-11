@@ -74,6 +74,9 @@ AQA; five difficulty levels (Easy, Medium, Hard, Extra hard, Mixed).
   even though GitHub's own checks still pass, and the live site falls behind `main`. This
   happened on 11 Dec 2026 (failures from ~02:03 UTC). Check that check run, not just the
   GitHub tests, after merging.
+- **Plan change (decided 11 Dec 2026):** William is buying the **$5/month Cloudflare
+  Workers Paid plan** to get past the free build-minutes quota. Paid plans also raise the
+  per-version file cap from 20,000 to 100,000. Until it is active, merges may not deploy.
 - **Domain:** `purepastpapers.com` (also `www.`). The Cloudflare account, the domain and DNS
   are managed by William; ask him for access. The GitHub org is **PurePastPapers**
   (repo `PurePastPapers/Purepastpapers`, public, default branch `main`).
