@@ -119,6 +119,11 @@ def preview(text):
     return (t[:110].rsplit(' ', 1)[0] + '…') if len(t) > 110 else t
 
 
+def reviewed_topic_tags(code, references):
+    topics = (reference.split('.', 1)[0] for reference in references)
+    return [f'EDX_{code}_B_{topic}' for topic in dict.fromkeys(topics)]
+
+
 def build_paper(code, rec, src, year_label):
     spec = SPECS[code]
     comp, year = rec['component'], rec['year']
@@ -164,8 +169,11 @@ def build_paper(code, rec, src, year_label):
             continue
         n = q['number']
         qid = f'{pid}_Q{n:02d}'
-        topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(n)
-        tags = [f'EDX_{code}_B_{topic_review[0]}'] if topic_review else tag(code, comp, n, q['text'], section)
+        hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
+        topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(str(n))
+        if topic_review and hold:
+            raise ValueError(f'A held question has a verified topic mapping: {qid}')
+        tags = reviewed_topic_tags(code, topic_review) if topic_review else tag(code, comp, n, q['text'], section)
         rate = paper['duration_minutes'] / max(1, paper['total_marks'])
         unit = {
             'question_id': f'{qid}_U01', 'parent_question_id': qid, 'source_type': 'real_past_paper', 'is_sample': False,
@@ -190,8 +198,7 @@ def build_paper(code, rec, src, year_label):
         if section in ('B', 'C') and code in ('9FR0', '9GN0') and comp == '02' or section in ('CRIM', 'CHILD', 'HEALTH'):
             groups.setdefault(section, []).append(unit['question_id'])
         if topic_review:
-            unit['spec_tag_review'] = {'source_url': spec['specification_pdf'], 'references': list(topic_review[1])}
-        hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
+            unit['spec_tag_review'] = {'source_url': spec['specification_pdf'], 'references': topic_review}
         if hold:
             page, reason = hold
             del unit['content']['question_image_url']
