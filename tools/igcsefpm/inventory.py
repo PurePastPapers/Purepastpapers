@@ -42,11 +42,16 @@ def main():
         rec = old.get(pid) or {}
         docs = rec.get('documents') or {}
         if not args.only or pid in args.only:
+            reviewed_report = docs.get('examiner_report')
             docs = {}
             for kind, urls in (('question_paper', row['question_paper']), ('mark_scheme', row['mark_scheme'])):
                 sha, size = fetch(urls[0], args.cache / f'{pid}__{kind}.pdf')
                 docs[kind] = {'availability': 'verified_public_pdf', 'url': urls[0], 'sha256': sha, 'bytes': size}
-            if row['examiner_report']:
+            # Pearson catalogues the combined 01R/02R report under 02R.
+            # Retain the verified 01R mapping recorded in the paper manifest.
+            if pid == 'EDX_4PM1_2019_JUNE_01R' and reviewed_report:
+                docs['examiner_report'] = reviewed_report
+            elif row['examiner_report']:
                 docs['examiner_report'] = {'availability': 'verified_public_pdf', 'url': row['examiner_report'][0]}
         papers.append({'paper_id': pid, 'qualification_code': '4PM1', 'year': row['year'], 'series': row['series'],
                        'component': comp, 'assessment_paper': str(int(comp[:2])),
