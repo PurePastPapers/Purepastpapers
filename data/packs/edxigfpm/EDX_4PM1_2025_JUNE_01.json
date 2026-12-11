@@ -276,16 +276,15 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.22909,
-              0.958003,
-              0.26978
+              0.097162,
+              0.171767,
+              0.841062,
+              0.24299
             ]
           }
         ],
-        "context_includes_stem_image": "Q01_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "the original velocity function"
         ],
         "part_scheme_regions": [
           {
@@ -316,7 +315,20 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.171767,
+              0.841062,
+              0.24299
+            ]
+          }
+        ],
+        "part_display_review": "Q1(b) needs the published velocity function; the earlier proof prompt is unrelated to the acceleration calculation.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(b)"
     },
@@ -733,31 +745,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "The midpoint of BC is M",
         "context_regions": [
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.121742,
-              0.958003,
-              0.162432
+              0.097162,
+              0.09498,
+              0.841062,
+              0.14172
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.166855,
-              0.958003,
-              0.191799
+              0.097162,
+              0.184009,
+              0.841062,
+              0.209604
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "the three coordinates and definition of M"
         ],
         "part_scheme_regions": [
           {
@@ -788,7 +797,29 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.09498,
+              0.841062,
+              0.14172
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.184009,
+              0.841062,
+              0.209604
+            ]
+          }
+        ],
+        "part_display_review": "Q2(b) needs the three coordinates and definition of midpoint M. The triangle proof belongs to (a).",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(b)"
     },
@@ -912,31 +943,28 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(cid:29) (cid:28) AD(cid:31)kAC (cid:30) The points A, C and D are collinear such that k 1 o (cid:31)ABD(cid:30)90 Given that",
         "context_regions": [
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.121742,
-              0.958003,
-              0.162432
+              0.097162,
+              0.09498,
+              0.841062,
+              0.14172
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.26297,
-              0.958003,
-              0.322347
+              0.097162,
+              0.276376,
+              0.841062,
+              0.330907
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result",
-          "text printed just before this part"
+          "the shared coordinates, collinearity and angle conditions"
         ],
         "part_scheme_regions": [
           {
@@ -1017,11 +1045,33 @@
               0.033589,
               0.102253,
               0.966411,
-              0.30568
+              0.746127
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.09498,
+              0.841062,
+              0.14172
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.276376,
+              0.841062,
+              0.330907
+            ]
+          }
+        ],
+        "part_display_review": "Q2(c) needs the shared coordinates, collinearity and angle condition. Preserve Pearson’s worked diagram below the Q2(c) scheme guidance.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(c)"
     },
@@ -1134,11 +1184,13 @@
               0.033589,
               0.473855,
               0.966411,
-              0.533142
+              0.538399
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Include the full exact-angle fraction in the A1 guidance through the denominator, before the next part begins.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(a)"
     },
@@ -1304,13 +1356,13 @@
         "question_html": "",
         "question_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_U01.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_U01_scheme.webp"
       },
-      "scheme_scope": "full_question",
-      "scheme_question_number": "4",
+      "scheme_scope": "part",
+      "scheme_question_number": "4(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_U01_context.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_scheme.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1345,15 +1397,24 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.09043,
-              0.958003,
-              0.142058
+              0.097162,
+              0.091641,
+              0.841062,
+              0.160638
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.097162,
+              0.122801,
+              0.841062,
+              0.506739
             ]
           }
         ],
         "original_parts": [
-          "(a)(i)"
+          "(a)"
         ],
         "original_tariff_indices": [
           0
@@ -1366,21 +1427,32 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [
+        "context_reasons": [],
+        "part_scheme_check": "reference_matched",
+        "part_scheme_regions": [
           {
-            "page": 12,
+            "page": 13,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.09043
+              0.127637,
+              0.083167,
+              0.873304,
+              0.373063
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.137713,
+              0.104553,
+              0.864907,
+              0.230491
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": []
+        "part_display_review": "Official Q4(a) awards three marks for the three listed equations. Include the main grid on PDF page 13. The scheme covers Q4(a) and its own additional guidance.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
-      "part_label": "(a)(i)"
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_4PM1_2025_JUNE_01_Q04_U02",
@@ -1460,10 +1532,10 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.142918,
-              0.958003,
-              0.215649
+              0.097162,
+              0.160638,
+              0.841062,
+              0.229636
             ]
           }
         ],
@@ -1481,41 +1553,96 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
-        "part_scheme_regions": [
+        "context_regions": [
           {
-            "page": 13,
+            "page": 12,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.111497
+              0.097162,
+              0.091641,
+              0.841062,
+              0.160638
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.033589,
-              0.368162,
-              0.966411,
-              0.592309
+              0.097162,
+              0.122801,
+              0.841062,
+              0.506739
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the grid and the lines drawn in part (a)"
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.127637,
+              0.083167,
+              0.873304,
+              0.11622
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.127637,
+              0.372743,
+              0.873304,
+              0.59689
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.033589,
-              0.225412,
-              0.966411,
-              0.261815
+              0.137713,
+              0.104553,
+              0.864907,
+              0.122493
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.137713,
+              0.230135,
+              0.864907,
+              0.260788
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.091641,
+              0.841062,
+              0.160638
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.097162,
+              0.122801,
+              0.841062,
+              0.506739
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q04_U01",
+        "part_display_review": "Q4(b) shades the grid used in Q4(a). The Pearson scheme accepts the correct region drawn using the candidate’s three lines.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_JUNE_01_Q04_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_JUNE_01_Q04_U03",
@@ -1560,7 +1687,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_full.webp",
         "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_JUNE_01/Q04_scheme.webp",
+        "shared_stem_html": "<p>These inequalities define region <em>R</em>.</p>"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1595,28 +1723,10 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.27443,
-              0.958003,
-              0.318683
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.9141
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.942581
+              0.097162,
+              0.229636,
+              0.841062,
+              0.326455
             ]
           }
         ],
@@ -1634,61 +1744,72 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "For all points in R, with coordinates (x, y) P(cid:31)2x(cid:30) y",
         "context_regions": [
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.216509,
-              0.958003,
-              0.269224
+              0.181522,
+              0.187347,
+              0.673876,
+              0.214056
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "the inequalities defining region R"
         ],
         "part_scheme_regions": [
           {
             "page": 13,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.111497
+              0.127637,
+              0.083167,
+              0.873304,
+              0.11622
             ]
           },
           {
             "page": 13,
             "bbox": [
-              0.033589,
-              0.592309,
-              0.966411,
-              0.882764
+              0.127637,
+              0.59689,
+              0.873304,
+              0.860113
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.033589,
-              0.023762,
-              0.966411,
-              0.12352
+              0.137713,
+              0.104553,
+              0.864907,
+              0.122493
             ]
           },
           {
             "page": 14,
             "bbox": [
-              0.033589,
-              0.261815,
-              0.966411,
-              0.608295
+              0.137713,
+              0.260788,
+              0.864907,
+              0.604161
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.181522,
+              0.187347,
+              0.673876,
+              0.214056
+            ]
+          }
+        ],
+        "part_display_review": "Q4(c) can be answered independently using the published inequalities that define R. Its scored prompt includes the objective function. Both grids belong to the earlier plotting task.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(c)"
     },
@@ -2043,10 +2164,10 @@
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.06781,
-              0.958003,
-              0.135199
+              0.097162,
+              0.097205,
+              0.841062,
+              0.153961
             ]
           }
         ],
@@ -2064,30 +2185,48 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.163013
+              0.134354,
+              0.083167,
+              0.873304,
+              0.11622
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.473428,
-              0.966411,
-              0.532722
+              0.134354,
+              0.11622,
+              0.873304,
+              0.162413
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.137713,
+              0.453854,
+              0.873304,
+              0.472258
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.137713,
+              0.472258,
+              0.873304,
+              0.534419
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Q6(a) includes the complete square-root expression and mark tariff.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(a)"
     },
@@ -2160,10 +2299,10 @@
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.132493,
-              0.958003,
-              0.196948
+              0.097162,
+              0.153961,
+              0.841062,
+              0.208692
             ]
           }
         ],
@@ -2185,48 +2324,69 @@
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.06781,
-              0.958003,
-              0.132493
+              0.097162,
+              0.097205,
+              0.841062,
+              0.153961
             ]
           }
         ],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [
-          "builds on the previous answer",
-          "earlier \"show that\" result"
+          "uses the answer to part (a)"
         ],
         "part_scheme_regions": [
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.111497
+              0.134354,
+              0.083167,
+              0.873304,
+              0.11622
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.163013,
-              0.966411,
-              0.30871
+              0.134354,
+              0.162413,
+              0.873304,
+              0.313397
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.532722,
-              0.966411,
-              0.756314
+              0.137713,
+              0.453854,
+              0.873304,
+              0.472258
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.137713,
+              0.534419,
+              0.873304,
+              0.755144
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.097162,
+              0.097205,
+              0.841062,
+              0.153961
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q06_U01",
+        "part_display_review": "Q6(b) uses the form derived in (a), with follow-through in the scheme. Its crop ends before the next radical.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
       "part_label": "(b)",
       "depends_on_question_ids": [
@@ -2302,10 +2462,10 @@
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.132493,
-              0.958003,
-              0.270529
+              0.097162,
+              0.208692,
+              0.841062,
+              0.280828
             ]
           }
         ],
@@ -2327,49 +2487,74 @@
           {
             "page": 18,
             "bbox": [
-              0.041997,
-              0.06781,
-              0.958003,
-              0.131635
+              0.097162,
+              0.097205,
+              0.841062,
+              0.208692
             ]
           }
         ],
-        "context_includes_stem_image": "Q06_stem.webp",
         "context_reasons": [
-          "earlier \"show that\" result"
+          "uses the answer to part (b)"
         ],
         "part_scheme_regions": [
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.111497
+              0.134354,
+              0.083167,
+              0.873304,
+              0.11622
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.30871,
-              0.966411,
-              0.473428
+              0.134354,
+              0.313397,
+              0.873304,
+              0.404108
             ]
           },
           {
             "page": 17,
             "bbox": [
-              0.033589,
-              0.756314,
-              0.966411,
-              0.877649
+              0.137713,
+              0.453854,
+              0.873304,
+              0.472258
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.137713,
+              0.755144,
+              0.873304,
+              0.873515
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 18,
+            "bbox": [
+              0.097162,
+              0.097205,
+              0.841062,
+              0.208692
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2025_JUNE_01_Q06_U02",
+        "part_display_review": "Q6(c) explicitly uses the candidate’s own expansion from (b). Show parts (a) and (b) in order without repeating them in the scored (c) prompt.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_JUNE_01_Q06_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_JUNE_01_Q07_U01",
@@ -3652,10 +3837,7 @@
           }
         ],
         "context_includes_stem_image": "Q09_stem.webp",
-        "context_reasons": [
-          "builds on the previous answer",
-          "earlier \"show that\" result"
-        ],
+        "context_reasons": [],
         "part_scheme_regions": [
           {
             "page": 22,
@@ -3685,12 +3867,11 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "The printed prompt allows the candidate to factorise using the supplied linear factor or another method. The standalone crop supplies the announced coefficients and linear factor.",
+        "part_display_review_source": "34b5dd3b62695311b1c7dff3ec9f919a83ce84889014b5975acf93a359eb26f4"
       },
-      "part_label": "(b)(ii)",
-      "depends_on_question_ids": [
-        "EDX_4PM1_2025_JUNE_01_Q09_U02"
-      ]
+      "part_label": "(b)(ii)"
     },
     {
       "question_id": "EDX_4PM1_2025_JUNE_01_Q09_U04",

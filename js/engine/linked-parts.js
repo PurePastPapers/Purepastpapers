@@ -9,6 +9,7 @@ const BRANCH_PREFIX = 'LINKED_BRANCH_';
 // These published groups were retired after checking the printed context.
 // Preserve their selected parts in drafts saved before the dependency correction.
 const retiredGroups = new Map([
+  ['LINKED_EDX_4PM1_2025_JUNE_01_Q09_U02', ['EDX_4PM1_2025_JUNE_01_Q09_U02', 'EDX_4PM1_2025_JUNE_01_Q09_U03']],
   ['LINKED_AQA_7402_2025_JUNE_03_Q01_1', [
     'AQA_7402_2025_JUNE_03_Q01_1',
     'AQA_7402_2025_JUNE_03_Q01_2',

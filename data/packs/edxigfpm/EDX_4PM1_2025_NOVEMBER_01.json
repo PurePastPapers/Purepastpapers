@@ -783,13 +783,13 @@
         "question_html": "",
         "question_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_U01.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_scheme.webp"
+        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_U01_scheme.webp"
       },
-      "scheme_scope": "full_question",
-      "scheme_question_number": "5",
+      "scheme_scope": "part",
+      "scheme_question_number": "5(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_U01_context.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_scheme.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -824,15 +824,24 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.09023,
-              0.958003,
-              0.142058
+              0.097162,
+              0.090528,
+              0.848731,
+              0.160638
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.118635,
+              0.115011,
+              0.880941,
+              0.659201
             ]
           }
         ],
         "original_parts": [
-          "(a)(i)"
+          "(a)"
         ],
         "original_tariff_indices": [
           0
@@ -845,21 +854,32 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [
+        "context_reasons": [],
+        "part_scheme_check": "reference_matched",
+        "part_scheme_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.117584,
+              0.100722,
+              0.881879,
+              0.210091
+            ]
+          },
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.09023
+              0.117584,
+              0.100722,
+              0.881879,
+              0.135892
             ]
           }
         ],
-        "context_includes_stem_image": "Q05_stem.webp",
-        "context_reasons": []
+        "part_display_review": "Q5(a) is one 3-mark task for drawing all three listed lines; label the combined task (a), not (a)(i). Its source crop is the instruction and all three equations. The main blank grid is on PDF page 13; page 15 is a spare redraw grid.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
-      "part_label": "(a)(i)"
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_01_Q05_U02",
@@ -939,10 +959,10 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.142918,
-              0.958003,
-              0.215649
+              0.097162,
+              0.160638,
+              0.848731,
+              0.228523
             ]
           }
         ],
@@ -960,41 +980,96 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q05_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.848731,
+              0.160638
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.118635,
+              0.115011,
+              0.880941,
+              0.659201
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the grid and lines drawn in part (a)"
+        ],
         "part_scheme_regions": [
           {
             "page": 11,
             "bbox": [
-              0.033595,
-              0.101021,
-              0.966405,
-              0.120358
+              0.117584,
+              0.100722,
+              0.881879,
+              0.118871
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.033595,
-              0.205639,
-              0.966405,
-              0.486771
+              0.117584,
+              0.209972,
+              0.881879,
+              0.491187
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.033595,
-              0.136987,
-              0.966405,
-              0.18673
+              0.117584,
+              0.100722,
+              0.881879,
+              0.118871
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.117584,
+              0.135856,
+              0.881879,
+              0.185623
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.848731,
+              0.160638
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.118635,
+              0.115011,
+              0.880941,
+              0.659201
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2025_NOVEMBER_01_Q05_U01",
+        "part_display_review": "Q5(b) shades the region using the lines drawn in Q5(a). The prompt keeps all three printed inequalities; show the previous part's equations and the main blank grid as context. The scheme permits follow-through with the candidate's lines.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_NOVEMBER_01_Q05_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_01_Q05_U03",
@@ -1039,7 +1114,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_full.webp",
         "stem_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2025_NOVEMBER_01/Q05_scheme.webp",
+        "shared_stem_html": "<p>These inequalities define region <em>R</em>.</p>"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1074,28 +1150,10 @@
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.301952,
-              0.958003,
-              0.346205
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.916267
-            ]
-          },
-          {
-            "page": 15,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.911284
+              0.097162,
+              0.228523,
+              0.848731,
+              0.353164
             ]
           }
         ],
@@ -1113,63 +1171,114 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "(cid:31) (cid:30) For all points in R, with coordinates x,y P(cid:31)3 x(cid:30)2 y Using values from your graph,",
         "context_regions": [
           {
             "page": 12,
             "bbox": [
-              0.041997,
-              0.210038,
-              0.958003,
-              0.298417
+              0.097162,
+              0.090528,
+              0.848731,
+              0.160638
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.160638,
+              0.848731,
+              0.228523
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.118635,
+              0.115011,
+              0.880941,
+              0.659201
             ]
           }
         ],
-        "context_includes_stem_image": "Q05_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "uses graph values from the region plotted in part (b)"
         ],
         "part_scheme_regions": [
           {
             "page": 11,
             "bbox": [
-              0.033595,
-              0.101021,
-              0.966405,
-              0.120358
+              0.117584,
+              0.100722,
+              0.881879,
+              0.118871
             ]
           },
           {
             "page": 11,
             "bbox": [
-              0.033595,
-              0.486771,
-              0.966405,
-              0.721841
+              0.117584,
+              0.491104,
+              0.881879,
+              0.697905
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.033595,
-              0.023755,
-              0.966405,
-              0.120026
+              0.117584,
+              0.100722,
+              0.881879,
+              0.118871
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.033595,
-              0.18673,
-              0.966405,
-              0.509576
+              0.117584,
+              0.185623,
+              0.881879,
+              0.536868
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.848731,
+              0.160638
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.097162,
+              0.160638,
+              0.848731,
+              0.228523
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.118635,
+              0.115011,
+              0.880941,
+              0.659201
+            ]
+          }
+        ],
+        "part_display_review": "Part (c) explicitly uses values from the candidate’s graph. Keep both extrema and the objective function, and score this part after drawing and shading.",
+        "part_display_review_source": "96668b988cd996eba66ee4e7f0ae0bb7b1ad52395c96245fe1184e17209d0ecd",
+        "context_from_linked_part": "EDX_4PM1_2025_NOVEMBER_01_Q05_U02"
       },
-      "part_label": "(c)"
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2025_NOVEMBER_01_Q05_U02"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2025_NOVEMBER_01_Q06_U01",
