@@ -1,0 +1,44 @@
+name: Deploy
+
+# Publishes main to purepastpapers.com (Cloudflare Workers static assets).
+# Runs here instead of Cloudflare Workers Builds, whose monthly build minutes
+# ran out on 11 Dec 2026. GitHub Actions minutes are free for this public repo.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   - token from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  - the account id shown in the Cloudflare dashboard URL
+#
+# `wrangler deploy` runs the build command in wrangler.jsonc
+# (tools/perf/build-data-cache.mjs) before uploading, exactly as Workers Builds did.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Many merges can land close together. Only the newest commit needs publishing,
+# so a newer push cancels a deploy that is still waiting or running.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build data cache and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.173.1 deploy
