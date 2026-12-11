@@ -59,6 +59,7 @@
         "OCR_J560_2017_JUNE_02_Q13_U02",
         "OCR_J560_2017_JUNE_02_Q14",
         "OCR_J560_2017_JUNE_02_Q15",
+        "OCR_J560_2017_JUNE_02_Q16",
         "OCR_J560_2017_JUNE_02_Q17_U01",
         "OCR_J560_2017_JUNE_02_Q17_U02",
         "OCR_J560_2017_JUNE_02_Q17_U03",
@@ -74,9 +75,7 @@
       "official_source_url": "https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/assessment/",
       "resources_only": false,
       "question_source_sha256": "c171d6f541f3c326763de8dfe33fd8ec53f2c5390ca091a89644161c2e59c0a4",
-      "scheme_source_sha256": "ee94ebdcb3470d270224835664c3dc9d05e73c78089744b4196514f1572b2e91",
-      "coverage_status": "partial",
-      "available_marks": 97
+      "scheme_source_sha256": "ee94ebdcb3470d270224835664c3dc9d05e73c78089744b4196514f1572b2e91"
     }
   ],
   "questions": [
@@ -3799,20 +3798,101 @@
               805.9199829101562,
               551.2412719726562
             ]
-          },
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
+        "tag_confidence": 0.55
+      }
+    },
+    {
+      "question_id": "OCR_J560_2017_JUNE_02_Q16",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2017,
+      "series": "June",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2017_JUNE_02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "02",
+      "tier": "Foundation",
+      "question_number": "16",
+      "scheme_question_number": "16",
+      "marks": 3,
+      "estimated_minutes": 3,
+      "difficulty": "medium",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J560_R4",
+        "OCR_J560_R6"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Test an approximate ratio of loan repayments to earnings.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/470235-j560-02-paper-2-foundation-tier.pdf#page=16"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/470235-j560-02-paper-2-foundation-tier.pdf#page=16",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/470949-j560-02-paper-2-foundation-tier-june.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2017_JUNE_02/Q16.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2017_JUNE_02/Q16_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_reviewed",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
+        "question_source_url": "https://www.ocr.org.uk/Images/470235-j560-02-paper-2-foundation-tier.pdf#page=16",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/470949-j560-02-paper-2-foundation-tier-june.pdf#page=14",
+        "question_source_sha256": "c171d6f541f3c326763de8dfe33fd8ec53f2c5390ca091a89644161c2e59c0a4",
+        "scheme_source_sha256": "ee94ebdcb3470d270224835664c3dc9d05e73c78089744b4196514f1572b2e91",
+        "printed_tariffs": [
+          3
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              37,
+              56.58944320678711,
+              558.2760009765625,
+              503.1253967285156
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
           {
             "page": 14,
             "bbox": [
               36,
-              79.2110366821289,
+              73.98127746582031,
               805.9199829101562,
               551.2412719726562
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
-        "tag_basis": "keyword rule + text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
-        "tag_confidence": 0.55
+        "tag_basis": "Verify a ratio between two monetary quantities."
       }
     },
     {

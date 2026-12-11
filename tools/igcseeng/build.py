@@ -28,6 +28,7 @@ import re
 import sys
 from pathlib import Path
 
+import fitz
 import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
@@ -155,6 +156,33 @@ def anthology_extract_resource(paper, title, prompt_page, source_url):
     if len(pages) != 1:
         raise ValueError(f'{title}: expected one anthology extract page outside page {prompt_page}, found {pages}')
     return {'kind': 'insert', 'label': f'Read {title} in the official paper (PDF)',
+            'url': f"{source_url.split('#')[0]}#page={pages[0]}"}
+
+
+def set_text_context(question_pdf, regions, title):
+    """Name the set text when its printed heading is outside the standalone crop."""
+    with fitz.open(question_pdf) as pdf:
+        printed = []
+        for region in regions:
+            page = pdf[region['page'] - 1]
+            left, top, right, bottom = region['bbox']
+            clip = fitz.Rect(left * page.rect.width, top * page.rect.height,
+                             right * page.rect.width, bottom * page.rect.height)
+            printed.append(page.get_textbox(clip))
+    if f' {norm(title)} ' in f' {norm(" ".join(printed))} ':
+        return ''
+    return f'<p>This question is on <em>{html.escape(title)}</em>.</p>'
+
+
+def anthology_poem_resource(question_pdf, title, source_url):
+    """Link to a poem that starts after another poem on a shared anthology page."""
+    heading = ' '.join(title.casefold().split())
+    with fitz.open(question_pdf) as pdf:
+        pages = [page.number + 1 for page in pdf
+                 if any(' '.join(line.casefold().split()) == heading for line in page.get_text().splitlines())]
+    if len(pages) != 1:
+        raise ValueError(f'{title}: expected one anthology heading, found pages {pages}')
+    return {'kind': 'insert', 'label': f'Read {title} in the official poems booklet (PDF)',
             'url': f"{source_url.split('#')[0]}#page={pages[0]}"}
 
 
@@ -331,6 +359,9 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
                         regions = poem_pages(paper, t)
                         if regions:
                             contexts.append((f'Poem_{norm(t).replace(" ", "_")[:30]}', regions, t))
+                        else:
+                            poem_resources.append(anthology_poem_resource(
+                                qp, t, paper_info['documents']['question_paper']['url']))
                 elif title:
                     lists = [('M', SPEC.PROSE, 'Modern Prose', 'prose'), ('D', SPEC.DRAMA, 'Modern Drama', 'drama'),
                              ('H', SPEC.HERITAGE, 'Literary Heritage Texts', 'heritage')]
@@ -388,6 +419,14 @@ def build_paper(cfg, paper_info, candidate, sources, repo, spec_ids):
             record['route_title'] = route
         if extract_resource:
             record['context']['official_resources'] = [extract_resource]
+        if poem_resources:
+            record['context']['official_resources'] = poem_resources
+            record['provenance']['context_basis'] = 'shared_stem'
+        if not lang and route and primary[0].startswith(('M.', 'D.', 'H.')):
+            set_text = set_text_context(qp, regions, route)
+            if set_text:
+                record['context']['shared_stem_html'] = set_text
+                record['provenance']['context_basis'] = 'shared_stem'
         if contexts:
             imgs = ''.join(f'<figure><figcaption>{html.escape(label)}</figcaption><img data-math-image="{rel(context_image(name, rs))}" '
                            f'alt="{html.escape(label)}" /></figure>' for name, rs, label in contexts if rs)

@@ -320,10 +320,12 @@ def build_pack(code, paper, row, sources):
                   'context_regions': u.context, 'text': u.text} for q in extracted for u in q.units]
         known = {(u['question'], u['part']) for u in units}
         keys = mcq_keys(mdoc)
-        schemes = find_schemes(mdoc, units, {(n, '') for n in keys})
-        for u in units:
-            if not u['part'] and u['marks'] == 1 and u['question'] in keys:
-                schemes[(u['question'], '')] = {'key': keys[u['question']]}
+        # Only skip the table row if a one-mark key will actually replace it.
+        # A multi-mark row can also start with a letter, e.g. J560/01 June 2025 Q15.
+        standalone_keys = {(u['question'], ''): {'key': keys[u['question']]} for u in units
+                           if not u['part'] and u['marks'] == 1 and u['question'] in keys}
+        schemes = find_schemes(mdoc, units, standalone_keys)
+        schemes.update(standalone_keys)
         missing = sorted(known - set(schemes), key=lambda k: (int(k[0]), k[1]))
         if len(missing) > max(1, len(known) // 12):
             raise ValueError(f'{len(missing)}/{len(known)} parts not found in mark scheme: '

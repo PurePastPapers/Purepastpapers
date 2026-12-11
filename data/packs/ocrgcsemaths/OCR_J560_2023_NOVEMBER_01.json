@@ -44,6 +44,7 @@
         "OCR_J560_2023_NOVEMBER_01_Q11_U04",
         "OCR_J560_2023_NOVEMBER_01_Q12",
         "OCR_J560_2023_NOVEMBER_01_Q13",
+        "OCR_J560_2023_NOVEMBER_01_Q14",
         "OCR_J560_2023_NOVEMBER_01_Q15",
         "OCR_J560_2023_NOVEMBER_01_Q16_U01",
         "OCR_J560_2023_NOVEMBER_01_Q16_U02",
@@ -72,9 +73,7 @@
       "examiner_report_url": "https://www.ocr.org.uk/Images/722459-examiners-report-paper-1.pdf",
       "resources_only": false,
       "question_source_sha256": "b781818a3df2b9c2962068366bc4e4268d50f3b2eb33c36b47919289586b306b",
-      "scheme_source_sha256": "a1a8bc8203cef8527173de9f5c8f321397e07333dcdb7696dc3e1f952822ad47",
-      "coverage_status": "partial",
-      "available_marks": 98
+      "scheme_source_sha256": "a1a8bc8203cef8527173de9f5c8f321397e07333dcdb7696dc3e1f952822ad47"
     }
   ],
   "questions": [
@@ -2193,13 +2192,102 @@
               36,
               67.7817611694336,
               805.9199829101562,
-              177.82177734375
+              152.02175903320312
             ]
           }
         ],
         "part_scheme_check": "printed_reference_in_order",
         "tag_basis": "text model; trained on Edexcel 1MA1 and AQA 8300 reviewed tags",
         "tag_confidence": 0.3
+      }
+    },
+    {
+      "question_id": "OCR_J560_2023_NOVEMBER_01_Q14",
+      "subject_id": "OCR_GCSE_MATHS_J560",
+      "subject": "Mathematics",
+      "board": "OCR",
+      "level": "GCSE",
+      "spec_code": "J560",
+      "qualification_code": "J560",
+      "year": 2023,
+      "series": "November",
+      "is_as": false,
+      "is_official_sample": false,
+      "paper_id": "OCR_J560_2023_NOVEMBER_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM",
+      "component": "01",
+      "tier": "Foundation",
+      "question_number": "14",
+      "scheme_question_number": "14",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "full_question",
+      "primary_spec_points": [
+        "OCR_J560_A12"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Match each graph to its equation.",
+      "include_in_custom_pool": true,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question paper (PDF)",
+            "url": "https://www.ocr.org.uk/Images/717048-question-paper-paper-1.pdf#page=11"
+          }
+        ],
+        "full_question_pdf_url": "https://www.ocr.org.uk/Images/717048-question-paper-paper-1.pdf#page=11",
+        "full_scheme_pdf_url": "https://www.ocr.org.uk/Images/717049-mark-scheme-paper-1.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/ocrgcsemaths/OCR_J560_2023_NOVEMBER_01/Q14.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/ocrgcsemaths/OCR_J560_2023_NOVEMBER_01/Q14_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_reviewed",
+        "difficulty_basis": "Tier, position in paper and printed tariff",
+        "question_source_url": "https://www.ocr.org.uk/Images/717048-question-paper-paper-1.pdf#page=11",
+        "scheme_source_url": "https://www.ocr.org.uk/Images/717049-mark-scheme-paper-1.pdf#page=14",
+        "question_source_sha256": "b781818a3df2b9c2962068366bc4e4268d50f3b2eb33c36b47919289586b306b",
+        "scheme_source_sha256": "a1a8bc8203cef8527173de9f5c8f321397e07333dcdb7696dc3e1f952822ad47",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [],
+        "source_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              37,
+              56.58944320678711,
+              558.2760009765625,
+              422.5994873046875
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              36,
+              152.02175903320312,
+              805.9199829101562,
+              177.82177734375
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_reference_in_order",
+        "tag_basis": "Recognise graphs of standard functions."
       }
     },
     {
