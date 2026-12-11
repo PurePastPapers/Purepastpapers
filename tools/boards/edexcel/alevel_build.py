@@ -119,6 +119,11 @@ def preview(text):
     return (t[:110].rsplit(' ', 1)[0] + '…') if len(t) > 110 else t
 
 
+def reviewed_topic_tags(code, references):
+    topics = (reference.split('.', 1)[0] for reference in references)
+    return [f'EDX_{code}_B_{topic}' for topic in dict.fromkeys(topics)]
+
+
 def build_paper(code, rec, src, year_label):
     spec = SPECS[code]
     comp, year = rec['component'], rec['year']
@@ -165,8 +170,17 @@ def build_paper(code, rec, src, year_label):
             continue
         n = q['number']
         qid = f'{pid}_Q{n:02d}'
-        topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(n)
-        tags = [f'EDX_{code}_B_{topic_review[0]}'] if topic_review else tag(code, comp, n, q['text'], section)
+        hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
+        topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(str(n))
+        if topic_review and hold:
+            raise ValueError(f'A held question has a verified topic mapping: {qid}')
+        if topic_review:
+            tags = reviewed_topic_tags(code, topic_review)
+            topic_basis = spec['reviewed_topic_basis']
+        else:
+            tags = tag(code, comp, n, q['text'], section)
+            topic_basis = ('paper section' if code in ('9FR0', '9GN0') else
+                           spec.get('topic_basis', 'keyword match against specification topic headings'))
         rate = paper['duration_minutes'] / max(1, paper['total_marks'])
         unit = {
             'question_id': f'{qid}_U01', 'parent_question_id': qid, 'source_type': 'real_past_paper', 'is_sample': False,
@@ -183,16 +197,14 @@ def build_paper(code, rec, src, year_label):
             'provenance': {'review_status': 'machine_extracted', 'reviewer_type': 'script',
                            'question_source_url': qp_url, 'scheme_source_url': ms_url,
                            'source_regions': q['regions'], 'scheme_regions': regions[n],
-                           'topic_basis': ('paper section' if code in ('9FR0', '9GN0') else
-                                           spec.get('topic_basis', 'keyword match against specification topic headings')),
+                           'topic_basis': topic_basis,
                            'difficulty_basis': 'position in paper and tariff (estimate)'},
             'question_type': 'extended_response' if q['marks'] >= 12 else 'structured',
         }
         if section in ('B', 'C') and code in ('9FR0', '9GN0') and comp == '02' or section in ('CRIM', 'CHILD', 'HEALTH'):
             groups.setdefault(section, []).append(unit['question_id'])
         if topic_review:
-            unit['spec_tag_review'] = {'source_url': spec['specification_pdf'], 'references': list(topic_review[1])}
-        hold = spec.get('image_rights_holds', {}).get(pid, {}).get(n)
+            unit['spec_tag_review'] = {'source_url': spec['specification_pdf'], 'references': topic_review}
         if hold:
             page, reason = hold
             del unit['content']['question_image_url']

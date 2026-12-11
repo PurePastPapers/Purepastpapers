@@ -3,7 +3,11 @@ a topic tree per specification. Topic titles follow the published specification 
 keywords are only used to suggest each question's topics (a question with no keyword hit
 is tagged with its paper's component topic, so tags never invent content)."""
 
+import json
+from pathlib import Path
+
 PEARSON = 'https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/'
+BIOLOGY_B_TOPIC_REVIEWS = json.loads(Path(__file__).with_name('biology_b_topic_reviews.json').read_text())
 
 SPECS = {
     '9CH0': {
@@ -51,21 +55,19 @@ SPECS = {
             'Control Systems',
             'Ecosystems',
         ),
-        'question_topic_reviews': {
-            'EDX_9BI0_2023_JUNE_02': {1: (1, ('1.1', '1.3')), 2: (1, ('1.5',))},
-        },
-        'notes': 'Biology B: Papers 1–3. Imported topic tags are awaiting specification review.',
-        'topic_basis': 'keyword match against legacy imported topic groups awaiting Biology B specification review',
+        'question_topic_reviews': BIOLOGY_B_TOPIC_REVIEWS,
+        'reviewed_topic_basis': 'source-reviewed against Pearson Biology B question papers, mark schemes and specification (Issue 4)',
+        'notes': 'Biology B Papers 1–3. Practice topics follow the Pearson specification.',
         'image_rights_holds': {'EDX_9BI0_2023_JUNE_02': {3: (9, 'Separate permission for the credited Science Photo Library micrograph is unconfirmed.'), 4: (12, 'Separate permission for the credited Science Photo Library photograph is unconfirmed.')}},
         'papers': {'01': ('Paper 1: Advanced Biochemistry, Microbiology and Genetics', 90, 105),
                    '02': ('Paper 2: Advanced Physiology, Evolution and Ecology', 90, 105),
                    '03': ('Paper 3: General and Practical Principles in Biology', 120, 150)},
-        'sections': [('Imported topic groups 1–4 · review pending', [
+        'sections': [('Legacy imported topic groups 1–4', [
             ('1', 'Lifestyle, Health and Risk', 'heart circulat blood vessel atheroscler cardiovascular blood clotting risk factor cholesterol lipoprotein carbohydrate lipid triglyceride'),
             ('2', 'Genes and Health', 'cystic fibrosis cell membrane gas exchange osmosis diffusion active transport protein structure enzyme dna replication mrna transcription translation genetic screening mutation allele'),
             ('3', 'Voice of the Genome', 'cell cycle mitosis meiosis stem cell eukaryotic prokaryotic organelle gamete fertilisation differentiation epigenetic gene expression'),
             ('4', 'Biodiversity and Natural Resources', 'biodiversity species classification adaptation natural selection plant cell wall xylem phloem starch cellulose fibre drug testing conservation niche'),
-        ]), ('Imported topic groups 5–8 · review pending', [
+        ]), ('Legacy imported topic groups 5–8', [
             ('5', 'On the Wild Side', 'photosynthesis ecosystem succession productivity climate change global warming evolution speciation energy transfer food chain carbon cycle'),
             ('6', 'Immunity, Infection and Forensics', 'immune antibody antigen lymphocyte phagocyt bacteria virus infection tuberculosis hiv antibiotic forensic decomposition dna profiling pcr'),
             ('7', 'Run for your Life', 'muscle respiration atp glycolysis krebs oxidative phosphorylation cardiac output ventilation homeostasis thermoregulation exercise'),
