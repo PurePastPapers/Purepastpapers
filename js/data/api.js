@@ -1280,6 +1280,11 @@ export const teacherSaveHomeworkReview = (id, student, question, mark, feedback)
   p_homework_id: id, p_student_id: student, p_question_id: question, p_mark: mark, p_feedback: feedback,
 });
 export const studentHomeworkReviews = params => terminalRpc('student_homework_reviews', params);
+/** The pupil's own marked homework answers, for their Data Hub. Cloud accounts only; [] otherwise. */
+export async function studentHomeworkRecords() {
+  if (!cloudAccountId()) return [];
+  try { return (await terminalRpc('student_homework_records')) || []; } catch { return []; }
+}
 export const teacherHomeworkReviewGrades = params => terminalRpc('teacher_homework_review_grades', params);
 
 // On-site notifications (the bell), the pupil homework badge and teacher reminders.

@@ -55,14 +55,38 @@ const HISTORY_TYPES = [
   { id: 'predicted_paper', label: PAPER_TYPES.predicted_paper.plural, feature: 'predictedPapers' },
 ];
 
+/** A marked homework answer in the shape of a practice attempt, flagged so it cannot be changed or removed here. */
+function homeworkAttempt(record) {
+  return {
+    attempt_id: `homework:${record.homework_id}:${record.question_id}`,
+    question_id: record.question_id, subject_id: record.subject_id || undefined,
+    marks_awarded: record.marks_awarded, max_marks: record.max_marks,
+    timestamp: record.timestamp, answered_at: record.timestamp,
+    marked_by: record.marked_by, feedback: record.feedback || null,
+    homework: { id: record.homework_id, title: record.homework_title, personalised: Boolean(record.personalised) },
+  };
+}
+
+/** Small "Homework" label; in the attempts list it also names the homework and who marked it. */
+function homeworkTag(attempt, full = false) {
+  if (!attempt.homework) return '';
+  const by = attempt.marked_by === 'teacher' ? 'marked by your teacher' : 'self-marked';
+  return html` <span class="tag tag--homework" title="${attempt.homework.title} · ${by}">${icon('file', { size: 12 })} Homework</span>${full ? html` <span class="small muted">${attempt.homework.title} · ${by}</span>` : ''}`;
+}
+
 export async function mount(element, context) {
   context.setTitle('Data Hub');
   const student = await loadStudent();
   const { progress } = student;
+  // Teacher-set homework counts once it has a mark (the pupil's own, or the teacher's after a review).
+  // It is read from the homework records each time, never copied into progress, so a later
+  // teacher re-mark shows here and the class Data Hub never counts it twice.
+  const homework = (await api.studentHomeworkRecords()).map(homeworkAttempt);
+  const ownAttempts = [...progress.question_attempts, ...homework];
   const bundles = new Map(student.bundles);
   // Keep history for subjects that have since been removed from "My subjects".
   // Answers saved to mark later count too, so they stay visible and markable after unenrolling.
-  const strays = uniq([...progress.question_attempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
+  const strays = uniq([...ownAttempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
   for (const [id, bundle] of await getBundles(strays)) bundles.set(id, bundle);
   const subjectOrder = [...bundles.keys()];
   const choices = [...bundles.values()].map(bundle => bundle.subject);
@@ -100,7 +124,7 @@ export async function mount(element, context) {
     });
   };
 
-  const attempts = progress.question_attempts.filter((attempt) => scope.some((bundle) => attemptInSubject(attempt, bundle)));
+  const attempts = ownAttempts.filter((attempt) => scope.some((bundle) => attemptInSubject(attempt, bundle)));
   const aiList = progress.question_attempts.filter((attempt) => attempt.ai_feedback && scope.some((bundle) => attemptInSubject(attempt, bundle)))
     .sort((a, b) => ((a.edited_at || a.timestamp) < (b.edited_at || b.timestamp) ? 1 : -1));
   const latest = latestByQuestion(attempts);
@@ -198,12 +222,13 @@ export async function mount(element, context) {
   // ───────────────────────────────── overview ─────────────────────────────────
 
   function overview() {
+    const homeworkCount = attempts.filter((attempt) => attempt.homework).length;
     const score = totals(latestList);
     const levels = byMarks(latestList);
     const recent = [...attempts, ...waitingList.map((entry) => ({ ...entry, waiting: true, timestamp: entry.updated_at }))]
       .sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1)).slice(0, preset.recentCount || 8);
     const statCards = {
-      'stat.answered': has('stat.answered') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>`,
+      'stat.answered': has('stat.answered') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i><span class="stat__label">Questions answered</span><span class="stat__value">${answeredCount}</span><span class="stat__note">${plural(attempts.length, 'marked attempt')}${homeworkCount ? ` · ${homeworkCount} from homework` : ''}${waitingList.length ? html` · <a href="${links.hub({ tab: 'questions', subject: subjectId === 'all' ? null : subjectId, show: 'waiting' })}">${waitingList.length} not marked yet</a>` : ''}</span></div>`,
       'stat.average': has('stat.average') && html`<div class="stat ruled"><i class="tape tape--c" aria-hidden="true"></i>
           <span class="stat__label">Average score</span><span class="stat__value">${fmtPercent(score.percentage)}</span>
           <span class="stat__note">${score.count ? ragBadge(ragFor(score.percentage)) : 'latest attempt at each question'}</span>
@@ -270,7 +295,7 @@ export async function mount(element, context) {
               </span>
               ${attempt.waiting
                 ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
-                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>`}
+                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>${homeworkTag(attempt)}`}
             </li>`;
           })}
         </ul>
@@ -397,7 +422,7 @@ export async function mount(element, context) {
                 <td>${found ? html`<span class="tag">${specIndex.topicOf(found.question.primary_spec_points[0])?.title || '—'}</span>` : ''}</td>
                 <td class="nowrap">${attempt.waiting
                   ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
-                  : html`${ragBadge(ragFor(score), score, { label: false })} <span class="small muted num">${attempt.marks_awarded}/${attempt.max_marks}</span>`}</td>
+                  : html`${ragBadge(ragFor(score), score, { label: false })} <span class="small muted num">${attempt.marks_awarded}/${attempt.max_marks}</span>${homeworkTag(attempt)}`}</td>
                 ${has('questions.tries-col') ? html`<td class="num">${(counts.get(attempt.question_id) || 0) + (waitingCounts.get(attempt.question_id) || 0)}</td>` : ''}
                 <td class="nowrap small">${fmtRelative(attempt.timestamp)}</td>
                 <td class="right">${found ? (attempt.waiting
@@ -870,7 +895,7 @@ export async function mount(element, context) {
     </div>`;
   }
 
-  const hasData = api.exportedTests().length || progress.question_attempts.length > 0 || progress.paper_attempts.length > 0 || (progress.saved_answers || []).length > 0;
+  const hasData = api.exportedTests().length || ownAttempts.length > 0 || progress.paper_attempts.length > 0 || (progress.saved_answers || []).length > 0;
   const body = tab === 'flashcards'
     ? flashcardsTab()
     : !hasData
@@ -1025,7 +1050,8 @@ export async function mount(element, context) {
     const questionId = button.dataset.attempts;
     const found = find(questionId);
     if (!found) return;
-    const list = api.attemptsFor(questionId);
+    const list = [...api.attemptsFor(questionId), ...homework.filter((attempt) => attempt.question_id === questionId)]
+      .sort((a, b) => ((a.answered_at || a.timestamp) < (b.answered_at || b.timestamp) ? 1 : -1));
     const picked = await openModal({
       title: `Your attempts at ${questionRef(found.question, found.bundle.papersById)}`,
       wide: true,
@@ -1036,13 +1062,13 @@ export async function mount(element, context) {
               <b>Attempt ${list.length - index}</b><span class="small muted">${whenLabel(attempt.answered_at || attempt.timestamp)}</span>
               ${attempt.waiting
                 ? html`<span class="tag tag--waiting">${icon('clock', { size: 13 })} Not marked yet</span>`
-                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>${attempt.marked_by === 'ai-suggested' ? html`<span class="tag">AI suggested</span>` : ''}${attempt.mark_edits?.length ? html`<span class="small muted">(changed)</span>` : ''}`}
-              <span class="attempt-full__actions">${attempt.waiting
+                : html`${ragBadge(ragFor(scoreOf(attempt)), null, { label: false })}<span class="num small">${attempt.marks_awarded}/${attempt.max_marks}</span>${attempt.marked_by === 'ai-suggested' ? html`<span class="tag">AI suggested</span>` : ''}${attempt.mark_edits?.length ? html`<span class="small muted">(changed)</span>` : ''}${homeworkTag(attempt, true)}`}
+              ${attempt.homework ? '' : html`<span class="attempt-full__actions">${attempt.waiting
                 ? html`<button type="submit" class="btn btn--sm btn--primary" name="pick" value="mark:${attempt.attempt_id}">Mark it</button>`
                 : html`<button type="submit" class="btn btn--sm" name="pick" value="change:${attempt.attempt_id}">Change mark</button>`}
-                <button type="submit" class="btn btn--sm btn--ghost attempt-full__remove" name="pick" value="remove:${attempt.attempt_id}" aria-label="Remove attempt ${list.length - index}">${icon('trash', { size: 15 })} Remove</button></span>
+                <button type="submit" class="btn btn--sm btn--ghost attempt-full__remove" name="pick" value="remove:${attempt.attempt_id}" aria-label="Remove attempt ${list.length - index}">${icon('trash', { size: 15 })} Remove</button></span>`}
             </div>
-            ${attempt.answer ? html`<p class="attempt-answer small">${attempt.answer}</p>` : !attempt.has_ink ? html`<p class="attempt-answer small muted">No typed answer (done on paper)</p>` : ''}
+            ${attempt.homework ? (attempt.feedback ? html`<p class="attempt-answer small"><b>Teacher feedback:</b> ${attempt.feedback}</p>` : '') : attempt.answer ? html`<p class="attempt-answer small">${attempt.answer}</p>` : !attempt.has_ink ? html`<p class="attempt-answer small muted">No typed answer (done on paper)</p>` : ''}
             ${attempt.has_ink ? inkPreview(attempt.attempt_id, attempt.question_id) : ''}
             ${savedAiFeedback(attempt)}
           </li>`)}
