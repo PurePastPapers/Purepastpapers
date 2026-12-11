@@ -3448,3 +3448,16 @@ body.is-sorting {
 .cls-settings summary { cursor: pointer; color: var(--ink-3); }
 .cls-settings[open] { display: grid; gap: 12px; }
 .cls-share { display: flex; gap: 10px; align-items: center; cursor: pointer; color: var(--ink-2); }
+
+/* ── teacher-set homework counted in the pupil Data Hub ── */
+.tag--homework {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  background: var(--accent-wash);
+  border-color: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

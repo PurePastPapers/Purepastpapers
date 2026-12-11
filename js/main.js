@@ -68,7 +68,7 @@ const ROUTES = [
   { path: '/practice/exported/:paperId', load: exportedTestsView },
   { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=paper-scripts-3'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
-  { path: '/hub', load: () => import('./ui/views/hub.js?v=paper-scripts-3'), auth: true },
+  { path: '/hub', load: () => import('./ui/views/hub.js?v=homework-in-hub-1'), auth: true },
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
