@@ -1,8 +1,8 @@
 import { sanitizeHtml } from '../core/dom.js';
 import { leadInStems, linkedPartStem, questionResourceUrl, questionSchemePdfLinks } from './question-resources.js';
-import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261202-pdfsrc';
-import { displayedPartLabel } from './test-snapshot.js?v=20261202-pdfsrc';
-import { decodePdfImage } from './test-pdf-render.js?v=20261202-pdfsrc';
+import { invalidateSourceImageBytes, sourceImageBytes } from '../data/source-images.js?v=20261211-pdflines';
+import { displayedPartLabel } from './test-snapshot.js?v=20261211-pdflines';
+import { decodePdfImage } from './test-pdf-render.js?v=20261211-pdflines';
 
 const PARAGRAPH_TAGS = new Set(['P', 'DIV', 'LI', 'TR', 'CAPTION', 'FIGCAPTION', 'BLOCKQUOTE', 'H3', 'H4', 'H5']);
 const SOURCE_LABELS = {real_past_paper: 'Official past paper', ai_past_paper: 'AI past paper', ai_spec_question: 'AI specification question', predicted_paper: 'AI predicted paper'};
@@ -116,7 +116,10 @@ export async function prepareTestPdf(snapshot, questions, {kind = 'question', si
         if (parts.length > 1) questionBlocks.push(partHeading);
         await appendHtml(questionBlocks, question.content?.question_html, `Question ${part.reference}`, missing, assetOptions, 'question');
         if (question.content?.question_image_url) {
+          const before = questionBlocks.length;
           await appendImage(questionBlocks, question.content.question_image_url, '', missing, assetOptions, 'question');
+          // The question's own crop: the renderer looks in it for printed answer lines and boxes.
+          if (questionBlocks.length > before) questionBlocks[questionBlocks.length - 1].answerCrop = true;
           seenContext.add(question.content.question_image_url);
         }
         if (!question.content?.question_html?.trim() && !question.content?.question_image_url && !hasExternalQuestion) {

@@ -5,11 +5,11 @@ import * as api from '../../data/api.js';
 import { getBundle } from '../../data/content-repository.js';
 import { offlineRetakeId } from '../../data/offline-progress.js';
 import { getMarkingProvider } from '../../engine/marking.js';
-import { resolveTestSnapshot, scoreTestSnapshot, verifyTestCrops } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
-import { exportRetention, offerTestPdf, promptForOfflineAttempt } from '../test-pdf.js?v=20261202-pdfsrc';
+import { resolveTestSnapshot, scoreTestSnapshot, verifyTestCrops } from '../../engine/test-snapshot.js?v=20261211-pdflines';
+import { exportRetention, offerTestPdf, promptForOfflineAttempt } from '../test-pdf.js?v=20261211-pdflines';
 import { icon } from '../icons.js';
 import { confirmDialog, emptyState, pageHead, toast } from '../ui.js';
-import { renderOfflineMarking } from './offline-test.js?v=20261202-pdfsrc';
+import { renderOfflineMarking } from './offline-test.js?v=20261211-pdflines';
 
 export function savedTestState(attempt) {
   if (!attempt) return 'Ready to complete';
