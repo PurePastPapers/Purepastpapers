@@ -149,7 +149,8 @@ def build_paper(code, rec, src, year_label):
         return paper, None, 'no public mark scheme'
     if not qs:
         return paper, None, 'no question totals found'
-    regions = X.scheme(local(ms_url), [q['number'] for q in qs])
+    regions = X.scheme(local(ms_url), [q['number'] for q in qs], paper_id=pid)
+    reviewed_scheme = X.SCHEME_REGION_REVIEWS.get(pid, {}).get('questions', {})
     qr, sr = X.Renderer(local(qp_url)), X.Renderer(local(ms_url))
     units, assets, section, groups = [], {}, None, {}
     prefix = f"assets/{spec['slug']}/{pid}/"
@@ -201,7 +202,7 @@ def build_paper(code, rec, src, year_label):
                 'url': f'{qp_url}#page={page}',
             }])
         try:
-            mark = sr.crop(regions[n])
+            mark = sr.crop(regions[n], preserve_color=str(n) in reviewed_scheme)
             if not hold:
                 assets[f'Q{n:02d}_full.webp'] = qr.crop(q['regions'])
         except ValueError:

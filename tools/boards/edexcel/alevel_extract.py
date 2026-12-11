@@ -7,7 +7,10 @@ page furniture (side margins, barcode footer) are excluded. Mark-scheme regions 
 the first left-column reference to question N to the first reference to the next
 question. Images are always source pixels: text is read only for tagging and previews.
 """
+import hashlib
 import io
+import json
+from pathlib import Path
 import re
 
 import pdfplumber
@@ -18,6 +21,7 @@ TOTAL = re.compile(r'\(\s*Total\s+for\s+Question\s+(\d{1,2})\s*(?:[=:]|is)\s*(\d
 FOOTER = re.compile(r'^\*?[A-Z]\d{5}[A-Z]?\d*\*?$|^Turn$|^over$|^\*?P\d{5}', re.I)
 SCHEME_REF = re.compile(r'^\*?Q?(\d{1,2})(?:\s*\(?[a-h]\)?|\s*\(?[ivx]+\)?)*\*?$')
 MARGIN, SCALE = 34, 1.6
+SCHEME_REGION_REVIEWS = json.loads(Path(__file__).with_name('alevel_scheme_region_reviews.json').read_text())
 
 
 def _objects(page):
@@ -96,8 +100,12 @@ def questions(path):
     return out, cover
 
 
-def scheme(path, numbers):
-    """{number: [regions]} for the requested question numbers (missing ones are left out)."""
+def scheme(path, numbers, *, paper_id=None):
+    """Map question numbers to scheme regions, preferring reviewed boundaries when available."""
+    review = SCHEME_REGION_REVIEWS.get(paper_id)
+    if review and hashlib.sha256(Path(path).read_bytes()).hexdigest() != review['source_sha256']:
+        raise ValueError(f'Mark scheme differs from the reviewed Pearson PDF: {paper_id}')
+
     with pdfplumber.open(path) as doc:
         pages = [(p, [x for x in p.extract_words() if x.get('upright', True)]) for p in doc.pages]
         found, want = [], sorted(numbers)
@@ -134,6 +142,10 @@ def scheme(path, numbers):
                                                          1 - 12 / p.width, min(p.height, band[1] + 4) / p.height]})
             if regions:
                 out[n] = regions
+        if review:
+            for number, regions in review['questions'].items():
+                if int(number) in numbers:
+                    out[int(number)] = regions
         return out
 
 
@@ -147,7 +159,7 @@ class Renderer:
             self.cache[n] = self.doc[n - 1].render(scale=SCALE).to_pil().convert('RGB')
         return self.cache[n]
 
-    def crop(self, regions):
+    def crop(self, regions, *, preserve_color=False):
         parts = []
         for r in regions:
             im = self.page(r['page'])
@@ -162,7 +174,7 @@ class Renderer:
         y = 0
         for p in parts:
             out.paste(p, (0, y)); y += p.height + gap
-        if _greyish(out):
+        if not preserve_color and _greyish(out):
             out = out.convert('L')
         buf = io.BytesIO()
         out.save(buf, 'WEBP', lossless=True, method=6)
