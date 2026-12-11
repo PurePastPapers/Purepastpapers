@@ -313,6 +313,53 @@ def render(pdf_path, regions, scale=1.6):
     return buf.getvalue()
 
 
+
+def apply_reviewed_question_regions(questions, assets, qp, slug, review, write):
+    """Restore page-verified shared context and exact crop boundaries."""
+    if sha(qp.read_bytes()) != review['question_source_sha256']:
+        raise ValueError(f"{qp.name}: source PDF changed since the crop review")
+    reviewed = {q['part_label']: q for q in questions}
+    first, last = review['shared_questions']
+    stem_regions = review['shared_stem_regions']
+    stem = 'section_d_research_stem.webp'
+    if write:
+        assets[stem] = render(qp, stem_regions)
+    for question in questions:
+        if first <= int(question['question_number']) <= last:
+            pid = question['paper_id']
+            question.setdefault('context', {})['stem_image_url'] = f'assets/{slug}/{pid}/{stem}'
+            question['provenance']['context_regions'] = stem_regions
+    for label, regions in review['question_regions'].items():
+        question = reviewed[label]
+        question['provenance']['question_regions'] = regions
+        if write:
+            assets[Path(question['content']['question_image_url']).name] = render(qp, regions)
+    for label, note in review['scheme_notes'].items():
+        reviewed[label]['scheme_source_note'] = note
+
+
+def apply_reviewed_resources(questions, paper, review):
+    """Use official page links for shared sources and retain genuine answer dependencies."""
+    url = paper['full_paper_pdf_url'].partition('#')[0]
+    if not url.startswith('https://www.ocr.org.uk/'):
+        raise ValueError(f"{paper['paper_id']}: the reviewed OCR source URL changed")
+    by_label = {q['part_label']: q for q in questions}
+    for entry in review['resources']:
+        page = entry['page']
+        resource = {'kind': 'question_pdf', 'label': f"{entry['label']} (PDF page {page})",
+                    'url': f'{url}#page={page}'}
+        for label in entry['questions']:
+            official = by_label[label].setdefault('context', {}).setdefault('official_resources', [])
+            if resource not in official:
+                official.append(resource)
+    for label, requirements in review.get('dependencies', {}).items():
+        question = by_label[label]
+        deps = question.setdefault('depends_on_question_ids', [])
+        for required in requirements:
+            qid = by_label[required]['question_id']
+            if qid not in deps:
+                deps.append(qid)
+
 def spec_point(unit, cfg, points, sid_prefix):
     """Topic from the section heading (or question text), point from keyword rules."""
     hay = ((unit['section'] or {}).get('topic', '') + ' ').lower()
@@ -406,6 +453,12 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         if u['section']:
             q['section'] = u['section']['name']
         questions.append(q)
+    review = cfg.get('reviewed_questions', {}).get(pid)
+    if review:
+        apply_reviewed_question_regions(questions, assets, qp, slug, review, write)
+    resources = cfg.get('reviewed_resources', {}).get(pid)
+    if resources:
+        apply_reviewed_resources(questions, paper, resources)
     pk = dict(paper)
     pk.update({'resources_only': False, 'question_ids': [q['question_id'] for q in questions]})
     pk.pop('catalogue_verified', None)

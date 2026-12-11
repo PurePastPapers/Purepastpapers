@@ -23,6 +23,300 @@
         ["\\(\\d{4}\\)|\\bet al\\b|\\bstudy\\b", "2"],
         ["\\b(source|scenario|application|apply|campaign|therapy|treatment|intervention|improve|reduce|help)\\b", "3"]
       ]
+    },
+    "reviewed_questions": {
+      "OCR_J203_2021_NOVEMBER_01": {
+        "question_source_sha256": "23213880d021f2053e639f0cf3804621e3123e9ae25cd976c85caabfb26d8d63",
+        "shared_questions": [
+          16,
+          23
+        ],
+        "shared_stem_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0252,
+              0.158,
+              0.9748,
+              0.218
+            ]
+          }
+        ],
+        "question_regions": {
+          "16": [
+            {
+              "page": 13,
+              "bbox": [
+                0.0252,
+                0.477,
+                0.9748,
+                0.5853
+              ]
+            }
+          ],
+          "17": [
+            {
+              "page": 13,
+              "bbox": [
+                0.0252,
+                0.6,
+                0.9748,
+                0.699
+              ]
+            }
+          ],
+          "18": [
+            {
+              "page": 14,
+              "bbox": [
+                0.0252,
+                0.067,
+                0.9748,
+                0.37579
+              ]
+            }
+          ]
+        },
+        "scheme_notes": {
+          "17": "The question paper and OCR’s marking instruction give 1 mark. The Marks column in the official scheme shows 2.",
+          "19": "The question paper and OCR’s marking instruction give up to 3 marks. The Marks column in the official scheme shows 2."
+        }
+      }
+    },
+    "reviewed_resources": {
+      "OCR_J203_2021_NOVEMBER_02": {
+        "resources": [
+          {
+            "page": 14,
+            "questions": [
+              "16(b)",
+              "17(a)",
+              "17(b)",
+              "18",
+              "19",
+              "20(a)",
+              "20(b)",
+              "21"
+            ],
+            "label": "Read the official research scenario and results table before answering"
+          }
+        ]
+      },
+      "OCR_J203_2022_JUNE_01": {
+        "resources": [
+          {
+            "page": 13,
+            "questions": [
+              "18",
+              "19(a)",
+              "19(b)",
+              "19(c)",
+              "20(a)",
+              "20(b)",
+              "20(c)",
+              "21",
+              "22"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ],
+        "dependencies": {
+          "19(b)": [
+            "19(a)"
+          ],
+          "19(c)": [
+            "19(a)"
+          ],
+          "20(b)": [
+            "20(a)"
+          ],
+          "20(c)": [
+            "20(a)"
+          ]
+        }
+      },
+      "OCR_J203_2022_JUNE_02": {
+        "resources": [
+          {
+            "page": 15,
+            "questions": [
+              "17(a)",
+              "17(b)",
+              "18",
+              "19(a)",
+              "19(b)",
+              "20"
+            ],
+            "label": "Read the official research scenario and questionnaire before answering"
+          }
+        ]
+      },
+      "OCR_J203_2023_JUNE_01": {
+        "resources": [
+          {
+            "page": 15,
+            "questions": [
+              "20(a)",
+              "20(b)",
+              "21(a)",
+              "21(b)",
+              "21(c)",
+              "22(a)",
+              "22(b)",
+              "23",
+              "24"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ],
+        "dependencies": {
+          "20(b)": [
+            "20(a)"
+          ],
+          "21(b)": [
+            "21(a)"
+          ],
+          "21(c)": [
+            "21(a)",
+            "21(b)"
+          ]
+        }
+      },
+      "OCR_J203_2023_JUNE_02": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "17",
+              "18",
+              "19",
+              "21",
+              "22"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ]
+      },
+      "OCR_J203_2024_JUNE_01": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "18",
+              "19",
+              "20",
+              "21(a)",
+              "21(b)",
+              "22",
+              "23"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ],
+        "dependencies": {
+          "21(b)": [
+            "21(a)"
+          ]
+        }
+      },
+      "OCR_J203_2024_JUNE_02": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "20",
+              "21",
+              "22(b)",
+              "23",
+              "24",
+              "25",
+              "26(b)"
+            ],
+            "label": "Read the official research scenario and happiness ratings table before answering"
+          }
+        ]
+      },
+      "OCR_J203_2025_JUNE_01": {
+        "resources": [
+          {
+            "page": 15,
+            "questions": [
+              "16(a)",
+              "16(b)",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ],
+        "dependencies": {
+          "16(b)": [
+            "16(a)"
+          ]
+        }
+      },
+      "OCR_J203_2025_JUNE_02": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "20(b)",
+              "21",
+              "22",
+              "23",
+              "24",
+              "26(a)",
+              "26(b)"
+            ],
+            "label": "Read the official research scenario before answering"
+          },
+          {
+            "page": 17,
+            "questions": [
+              "25(b)"
+            ],
+            "label": "Open the official tally chart before answering"
+          }
+        ]
+      },
+      "OCR_J203_SAMPLE_01": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "21(a)",
+              "21(b)",
+              "22",
+              "23",
+              "24",
+              "25"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ],
+        "dependencies": {
+          "21(b)": [
+            "21(a)"
+          ]
+        }
+      },
+      "OCR_J203_SAMPLE_02": {
+        "resources": [
+          {
+            "page": 16,
+            "questions": [
+              "21",
+              "22",
+              "24",
+              "25"
+            ],
+            "label": "Read the official research scenario before answering"
+          }
+        ]
+      }
     }
   }
 }
