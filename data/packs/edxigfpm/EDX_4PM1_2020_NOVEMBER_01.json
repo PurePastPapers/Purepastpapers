@@ -216,10 +216,19 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.170539
+              0.097162,
+              0.090528,
+              0.8564,
+              0.18846
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.143176,
+              0.268586,
+              0.848731,
+              0.76381
             ]
           }
         ],
@@ -237,8 +246,6 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
@@ -260,7 +267,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Use the primary graph printed below the part and include the full list of equations.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
       },
       "part_label": "(a)"
     },
@@ -306,7 +315,8 @@
       "scheme_question_number": "2(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_NOVEMBER_01/Q02_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_NOVEMBER_01/Q02_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_NOVEMBER_01/Q02_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_NOVEMBER_01/Q02_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -332,10 +342,10 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.183258,
-              0.958003,
-              0.780738
+              0.097162,
+              0.194024,
+              0.8564,
+              0.265248
             ]
           }
         ],
@@ -353,9 +363,29 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.8564,
+              0.18846
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.143176,
+              0.268586,
+              0.848731,
+              0.76381
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the grid and lines from part (a)"
+        ],
         "part_scheme_regions": [
           {
             "page": 8,
@@ -376,9 +406,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.8564,
+              0.18846
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.143176,
+              0.268586,
+              0.848731,
+              0.76381
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2020_NOVEMBER_01_Q02_U01",
+        "part_display_review": "Part (b) explicitly uses the candidate’s sketch from (a). Give the student the axes with the first scored part.",
+        "part_display_review_source": "7b5f329371af29973b57a52a75b855b91cd59bf99eaf3af496ea00307e933fa9"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_NOVEMBER_01_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_NOVEMBER_01_Q03_U01",

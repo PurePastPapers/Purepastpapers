@@ -719,13 +719,13 @@
         "question_html": "",
         "question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_U01.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_scheme.webp"
+        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_U01_scheme.webp"
       },
-      "scheme_scope": "full_question",
-      "scheme_question_number": "4",
+      "scheme_scope": "part",
+      "scheme_question_number": "4(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_U01_context.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_scheme.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -760,15 +760,24 @@
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.097807,
-              0.958003,
-              0.14206
+              0.104831,
+              0.092754,
+              0.833393,
+              0.160638
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.212198,
+              0.11835,
+              0.787379,
+              0.532335
             ]
           }
         ],
         "original_parts": [
-          "(a)(i)"
+          "(a)"
         ],
         "original_tariff_indices": [
           0
@@ -781,21 +790,32 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [
+        "context_reasons": [],
+        "part_scheme_check": "reference_matched",
+        "part_scheme_regions": [
           {
-            "page": 8,
+            "page": 12,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.097807
+              0.08,
+              0.117,
+              0.96,
+              0.393
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.08,
+              0.27,
+              0.96,
+              0.38
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": []
+        "part_display_review": "Source-checked plotting question. Preserve tariff and ID; include the main grid and region definition appropriate to this part.",
+        "part_display_review_source": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970"
       },
-      "part_label": "(a)(i)"
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01_Q04_U02",
@@ -875,10 +895,10 @@
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.14292,
-              0.958003,
-              0.21568
+              0.104831,
+              0.161751,
+              0.833393,
+              0.228523
             ]
           }
         ],
@@ -896,9 +916,29 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q04_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.104831,
+              0.092754,
+              0.833393,
+              0.160638
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.212198,
+              0.11835,
+              0.787379,
+              0.532335
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the grid and lines from part (a)"
+        ],
         "part_scheme_regions": [
           {
             "page": 12,
@@ -928,9 +968,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.104831,
+              0.092754,
+              0.833393,
+              0.160638
+            ]
+          },
+          {
+            "page": 9,
+            "bbox": [
+              0.212198,
+              0.11835,
+              0.787379,
+              0.532335
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2022_JANUARY_01_Q04_U01",
+        "part_display_review": "Source-checked plotting question. Preserve tariff and ID; include the main grid and region definition appropriate to this part.",
+        "part_display_review_source": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2022_JANUARY_01_Q04_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2022_JANUARY_01_Q04_U03",
@@ -975,7 +1041,8 @@
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_full.webp",
         "stem_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_U03_context.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2022_JANUARY_01/Q04_scheme.webp",
+        "shared_stem_html": "<p>These inequalities define region <em>R</em>.</p>"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1010,28 +1077,10 @@
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.284017,
-              0.958003,
-              0.32827
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.92649
-            ]
-          },
-          {
-            "page": 11,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.941653
+              0.104831,
+              0.228523,
+              0.833393,
+              0.334245
             ]
           }
         ],
@@ -1049,21 +1098,19 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_bridge_text": "For all points in R, with coordinates (x, y) P = x – 2y",
         "context_regions": [
           {
             "page": 8,
             "bbox": [
-              0.041997,
-              0.21654,
-              0.958003,
-              0.275422
+              0.181522,
+              0.187347,
+              0.756702,
+              0.214056
             ]
           }
         ],
-        "context_includes_stem_image": "Q04_stem.webp",
         "context_reasons": [
-          "text printed just before this part"
+          "inequalities defining region R"
         ],
         "part_scheme_regions": [
           {
@@ -1103,7 +1150,20 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 8,
+            "bbox": [
+              0.181522,
+              0.187347,
+              0.756702,
+              0.214056
+            ]
+          }
+        ],
+        "part_display_review": "Source-checked plotting question. Preserve tariff and ID; include the main grid and region definition appropriate to this part.",
+        "part_display_review_source": "f588434d8c9667a99c6c0e39d72ded2d76e0caf3581423b0c4616e56f8777970"
       },
       "part_label": "(c)"
     },

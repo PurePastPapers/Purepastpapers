@@ -186,13 +186,14 @@
         "question_html": "",
         "question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_U01.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_scheme.webp"
+        "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_U01_scheme.webp"
       },
-      "scheme_scope": "full_question",
-      "scheme_question_number": "2",
+      "scheme_scope": "part",
+      "scheme_question_number": "2(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_U01_context.webp"
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_U01_context.webp",
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_02R/Q02_scheme.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -218,15 +219,15 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.68209,
-              0.958003,
-              0.726338
+              0.097162,
+              0.611348,
+              0.847197,
+              0.707054
             ]
           }
         ],
         "original_parts": [
-          "(a)(ii)"
+          "(a)"
         ],
         "original_tariff_indices": [
           0
@@ -243,17 +244,52 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.625128,
-              0.958003,
-              0.68209
+              0.097162,
+              0.090528,
+              0.847197,
+              0.611348
             ]
           }
         ],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": []
+        "context_reasons": [
+          "the diagram and intercepts of both lines"
+        ],
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.847197,
+              0.611348
+            ]
+          }
+        ],
+        "part_scheme_check": "reference_matched",
+        "part_scheme_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.109203,
+              0.438242,
+              0.890427,
+              0.603563
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.109203,
+              0.653682,
+              0.890427,
+              0.747031
+            ]
+          }
+        ],
+        "part_display_review": "The three-mark tariff covers both equations in part (a). Keep the printed diagram and coordinates. The scheme includes both line constructions and form guidance.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
-      "part_label": "(a)(ii)"
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_02R_Q02_U02",
@@ -324,10 +360,10 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.727198,
-              0.958003,
-              0.771451
+              0.097162,
+              0.707054,
+              0.847197,
+              0.749343
             ]
           }
         ],
@@ -345,41 +381,87 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.847197,
+              0.611348
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.611348,
+              0.847197,
+              0.707054
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the equations found in part (a)"
+        ],
         "part_scheme_regions": [
           {
             "page": 7,
             "bbox": [
-              0.033601,
-              0.437686,
-              0.966399,
-              0.467544
+              0.109203,
+              0.438242,
+              0.890427,
+              0.471734
             ]
           },
           {
             "page": 7,
             "bbox": [
-              0.033601,
-              0.604764,
-              0.966399,
-              0.655144
+              0.109203,
+              0.603563,
+              0.890427,
+              0.637055
             ]
           },
           {
             "page": 7,
             "bbox": [
-              0.033601,
-              0.747342,
-              0.966399,
-              0.829169
+              0.109203,
+              0.747268,
+              0.890427,
+              0.825653
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.847197,
+              0.611348
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.611348,
+              0.847197,
+              0.707054
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2020_JANUARY_02R_Q02_U01",
+        "part_display_review": "Part (b) asks for inequalities using the candidates’ equations from (a). The official scheme awards two follow-through marks.",
+        "part_display_review_source": "eeb5574d009817b56f9dd3ef6b6617c7b7f118a7a1fb3ded675037dd06c28ab0"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_JANUARY_02R_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_02R_Q03_U01",

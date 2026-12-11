@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { posix } from 'node:path';
 import { sectionsFor } from '../js/engine/examiner-report.js';
 import { filterQuestionCards } from '../js/engine/filter-engine.js';
 import { expandLinkedIds, linkGroups, restoreBranchDrafts, retiredLinkedMembers, runnerItems } from '../js/engine/linked-parts.js';
@@ -155,11 +156,15 @@ test('reviewed Physics context is supplied through one displayed crop', () => {
 });
 
 test('frozen multipart test records keep marking against the same verified schemes', async () => {
+  const packByPaper = new Map(json('packs/index').packs
+    .filter(({ enabled }) => enabled !== false)
+    .map(({ file }) => [posix.basename(file, '.json'), posix.dirname(file)]));
   for (const [id, review] of Object.entries(testSnapshotRevisions)) {
     const paperId = id.split(/_Q\d+_/)[0];
     const sport = paperId.startsWith('OCR_CTECSPORT_');
     const synergy = paperId.startsWith('AQA_8465_');
-    const slug = sport ? 'ctecsport' : synergy ? 'aqasynergy' : paperId.includes('FM0_') ? 'fmaths' : 'maths';
+    const slug = packByPaper.get(paperId);
+    assert.ok(slug, 'No published pack for ' + paperId);
     const promptRevised = review.promptRevised ?? false;
     const { questionsById, papersById } = bank(slug, paperId);
     const paper = papersById.get(paperId);

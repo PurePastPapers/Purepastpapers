@@ -95,10 +95,9 @@
         "mark_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_U01_scheme.webp"
       },
       "scheme_scope": "part",
-      "scheme_question_number": "1(a)(i)",
+      "scheme_question_number": "1(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_U01_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_scheme.webp"
       },
       "provenance": {
@@ -125,15 +124,24 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.176128,
-              0.958003,
-              0.227271
+              0.097162,
+              0.170654,
+              0.848731,
+              0.240765
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.123237,
+              0.335358,
+              0.879408,
+              0.730424
             ]
           }
         ],
         "original_parts": [
-          "(a)(i)"
+          "(a)"
         ],
         "original_tariff_indices": [
           0
@@ -146,41 +154,32 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [
-          {
-            "page": 4,
-            "bbox": [
-              0.041997,
-              0.154535,
-              0.958003,
-              0.176128
-            ]
-          }
-        ],
         "context_reasons": [],
         "part_scheme_regions": [
           {
             "page": 8,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.148043
+              0.08733,
+              0.084355,
+              0.91361,
+              0.17755
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.033589,
-              0.592499,
-              0.966411,
-              0.623152
+              0.08733,
+              0.574922,
+              0.91361,
+              0.65279
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Q1(a) is the two-line task (i) and (ii), scored together for 2 marks. Both equations and the shared main grid are included. Use combined part label (a), not (a)(i). The matched scheme gives one mark per line.",
+        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e"
       },
-      "part_label": "(a)(i)"
+      "part_label": "(a)"
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_01_Q01_U02",
@@ -224,7 +223,8 @@
       "scheme_question_number": "1(b)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_full.webp",
-        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_scheme.webp"
+        "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_scheme.webp",
+        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2024_NOVEMBER_01/Q01_U02_context.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -250,10 +250,10 @@
           {
             "page": 4,
             "bbox": [
-              0.041997,
-              0.228131,
-              0.958003,
-              0.74919
+              0.097162,
+              0.240765,
+              0.848731,
+              0.335358
             ]
           }
         ],
@@ -275,34 +275,92 @@
           {
             "page": 8,
             "bbox": [
-              0.033589,
-              0.084384,
-              0.966411,
-              0.111497
+              0.08733,
+              0.084355,
+              0.91361,
+              0.116196
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.033589,
-              0.178696,
-              0.966411,
-              0.592499
+              0.08733,
+              0.177478,
+              0.91361,
+              0.525378
             ]
           },
           {
             "page": 8,
             "bbox": [
-              0.033589,
-              0.653805,
-              0.966411,
-              0.895181
+              0.08733,
+              0.574922,
+              0.91361,
+              0.591484
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.08733,
+              0.651887,
+              0.91361,
+              0.891622
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_reasons": [
+          "uses the grid and lines drawn in part (a)"
+        ],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.170654,
+              0.848731,
+              0.240765
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.123237,
+              0.335358,
+              0.879408,
+              0.730424
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097162,
+              0.170654,
+              0.848731,
+              0.240765
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.123237,
+              0.335358,
+              0.879408,
+              0.730424
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2024_NOVEMBER_01_Q01_U01",
+        "part_display_review": "Q1(b) shades the same grid using the two lines from Q1(a). Link it to Q1(a), retaining the complete printed inequalities and R label in the prompt. The mark scheme follow-through is based on the candidate's lines.",
+        "part_display_review_source": "d6c168b41ed9d5981f605293300e38fdab83729ab72615245e96b5621bd2113e"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2024_NOVEMBER_01_Q01_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2024_NOVEMBER_01_Q02_U01",
