@@ -45,7 +45,7 @@ import { classUrl, homeworkSnapshot, openSetHomeworkDialog } from '../homework-s
 import { moduleScopeBanner } from '../module-scope.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
-import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261202-pdfsrc';
+import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261211-pdflines';
 import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=ipad-panel-2';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
@@ -3014,9 +3014,11 @@ export async function mount(element, context) {
     button.disabled = true;
     try {
       const snapshot = createTestSnapshot({ bundle, ids, title });
-      const { offerTestPdf } = await import('../test-pdf.js?v=20261202-pdfsrc');
+      const { offerTestPdf } = await import('../test-pdf.js?v=20261211-pdflines');
       await offerTestPdf({
         snapshot, questions: resolveTestSnapshot(snapshot, bundle), existing: Boolean(api.getCustomTest(snapshot.id)),
+        minutes: built ? currentTest.time_limit_minutes : null,
+        extraTimePct: pupilTools ? extraTimeOf(api.getProgress().preferences) : 0,
       });
     } catch (error) {
       toast(error.message, { type: 'error' });

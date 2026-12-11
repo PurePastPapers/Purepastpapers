@@ -1,5 +1,5 @@
 import { sha256, toHex } from '../core/sha256.js';
-import { sourceImageChecksums } from '../data/source-images.js?v=20261202-pdfsrc';
+import { sourceImageChecksums } from '../data/source-images.js?v=20261211-pdflines';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
 import { printedQuestionNumber } from './paper-identity.js';
 import { testSnapshotRevisions } from './test-snapshot-revisions.js';

@@ -6,6 +6,7 @@
 // in its footer; pages after the first repeat the test title in a running header.
 
 import { PPP_PATH, PPP_VIEWBOX } from '../core/brand-mark.js';
+import { printedAnswerSpace, remainingAnswerLines } from './pdf-answer-space.js?v=20261211-pdflines';
 
 const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
@@ -209,6 +210,12 @@ class PdfLayout {
 
     if (!scheme) {
       const notes = cleanText(this.options.instructions || 'Answer all questions.').split('\n').filter(Boolean);
+      const timing = this.options.timing;
+      if (timing?.minutes > 0) {
+        notes.unshift(timing.extraPct > 0 && timing.withExtra > timing.minutes
+          ? `Time allowed: ${minutesText(timing.withExtra)}, with your ${timing.extraPct}% extra time (${minutesText(timing.minutes)} without).`
+          : `Time allowed: ${minutesText(timing.minutes)}.`);
+      }
       notes.push('Write your answers in the spaces provided. Use extra paper if you need more room.');
       notes.push('The marks for each question are shown beside it. Use them as a guide to how much to write.');
       if (this.compact) notes.push('This is a compact copy with no answer lines. Answer on separate paper.');
@@ -287,9 +294,20 @@ class PdfLayout {
       const kind = role === 'scheme' ? '' : this.groupKind(blocks);
       const source = this.groupSource(group, blocks);
       const firstContent = blocks.findIndex(block => !['meta', 'subheading', 'notice'].includes(block.role) && !['rule', 'answer', 'link'].includes(block.type));
+      const headingSpace = 34 + this.sourceHeight(kind, source) + 8;
+      let space = headingSpace;
       const leading = firstContent < 0 ? [] : blocks.slice(0, firstContent + 1).filter(block => block.role !== 'meta');
-      let space = 34 + this.sourceHeight(kind, source) + 8;
       for (const [position, block] of leading.entries()) space += await this.blockHeight(block, position === leading.length - 1);
+      // Keep the printed context and the first question crop on one page when they fit
+      // there together, so a figure is not left at the foot of a page away from its question.
+      const firstCrop = role === 'questions' ? blocks.findIndex(block => block.answerCrop) : -1;
+      if (firstCrop > firstContent) {
+        let whole = headingSpace + 30; // and room for the marks under the crop
+        for (const block of blocks.slice(0, firstCrop + 1)) {
+          if (block.role !== 'meta' && block.type !== 'answer') whole += await this.blockHeight(block);
+        }
+        if (whole <= USABLE_HEIGHT - 20) space = Math.max(space, whole);
+      }
       this.ensure(space);
 
       // Number badge, title and marks.
@@ -312,6 +330,9 @@ class PdfLayout {
 
       const explicitAnswerAreas = blocks.some((block) => block.type === 'answer');
       const answerBlocks = blocks.filter(block => block.type === 'answer').length;
+      // Answer space printed in the question crops since the last ruled answer area.
+      let printed = null;
+      const linesFor = (marks) => this.compact ? 0 : remainingAnswerLines(answerLineCount(marks), marks, printed);
       for (const [position, block] of blocks.entries()) {
         checkAbort(controls.signal);
         if (block.role === 'meta') continue;
@@ -324,9 +345,21 @@ class PdfLayout {
           this.lineAt(MARGIN, this.y, PAGE_WIDTH - MARGIN, this.y);
           this.y -= 8;
         } else if (block.type === 'answer') {
-          if (role === 'questions' && !this.compact) this.answerLines(block.marks, answerBlocks > 1);
+          if (role === 'questions' && !this.compact) this.answerLines(block.marks, answerBlocks > 1, linesFor(block.marks));
+          printed = null;
         } else if (block.type === 'image') {
-          await this.image(block);
+          if (block.answerCrop && role === 'questions') {
+            const images = await this.preparedImage(block);
+            const found = images.answerSpace || { lines: 0, choiceBoxes: false };
+            printed = printed
+              ? { lines: printed.lines + found.lines, choiceBoxes: printed.choiceBoxes || found.choiceBoxes }
+              : found;
+            // Keep the crop with the start of its answer space.
+            const next = blocks.slice(position + 1).find(other => other.type === 'answer');
+            const marks = next ? next.marks : (explicitAnswerAreas ? null : group.marks);
+            const reserve = this.compact || marks == null ? 0 : Math.min(2, linesFor(marks)) * ANSWER_LINE_GAP + 22;
+            await this.image(block, reserve);
+          } else await this.image(block);
         } else if (block.type === 'link') {
           this.link(block);
         } else if (block.role === 'code') {
@@ -341,7 +374,7 @@ class PdfLayout {
           this.y -= 4;
         }
       }
-      if (role === 'questions' && !this.compact && !explicitAnswerAreas) this.answerLines(group.marks, false);
+      if (role === 'questions' && !this.compact && !explicitAnswerAreas) this.answerLines(group.marks, false, linesFor(group.marks));
       if (role === 'questions' && answerBlocks > 1 && group.marks != null) {
         this.ensure(16);
         const total = `Total for Question ${number}: ${plural(group.marks, 'mark')}`;
@@ -384,9 +417,8 @@ class PdfLayout {
   }
 
   /** Ruled lines for the answer, sized by marks, ending with the marks in brackets. */
-  answerLines(marks, perPart) {
-    const count = answerLineCount(marks);
-    this.y -= 6;
+  answerLines(marks, perPart, count = answerLineCount(marks)) {
+    this.y -= count ? 6 : 0;
     // Keep a short answer's lines together; long answers may run on to the next page.
     this.ensure(ANSWER_LINE_GAP * Math.min(8, count) + 16);
     for (let index = 0; index < count; index += 1) {
@@ -424,19 +456,21 @@ class PdfLayout {
 
   preparedImage(block) {
     if (!this.preparedImages.has(block.data)) {
-      this.preparedImages.set(block.data, prepareImage(block.data, block.mimeType));
+      this.preparedImages.set(block.data, prepareImage(block.data, block.mimeType, Boolean(block.answerCrop)));
     }
     return this.preparedImages.get(block.data);
   }
 
-  async image(block) {
+  async image(block, reserve = 0) {
     const images = await this.preparedImage(block);
     for (const [index, image] of images.entries()) {
       if (index) this.newPage();
       const captions = index
         ? wrapText(`${block.alt || 'Question'} (continued)`, TEXT_WIDTH, 7.6)
         : this.imageCaption(block);
-      this.ensure(image.height + captions.length * 10.5 + 12);
+      const needed = image.height + captions.length * 10.5 + 12;
+      const last = index === images.length - 1;
+      this.ensure(last && needed + reserve <= USABLE_HEIGHT ? needed + reserve : needed);
       if (captions.length) {
         this.lines(captions, { size: 7.6, color: SOFT, lead: 10.5 });
         this.y -= 2;
@@ -820,7 +854,7 @@ function collapseBlankBands(canvas) {
   return output;
 }
 
-async function prepareImage(data, mimeType) {
+async function prepareImage(data, mimeType, findAnswerSpace = false) {
   const blob = data instanceof Blob ? data : new Blob([data], { type: mimeType || 'image/webp' });
   const bitmap = await decodePdfImage(blob);
   const maxHeight = USABLE_HEIGHT - 90;
@@ -831,6 +865,9 @@ async function prepareImage(data, mimeType) {
     sourceContext.fillRect(0, 0, bitmap.width, bitmap.height);
     sourceContext.drawImage(bitmap, 0, 0);
     cleanCropEdges(source);
+    const answerSpace = findAnswerSpace
+      ? printedAnswerSpace(sourceContext.getImageData(0, 0, bitmap.width, bitmap.height))
+      : null;
     const cleaned = collapseBlankBands(source);
     const fullHeight = cleaned.height;
     // Full-width crops fill the text column; small figures keep roughly their printed size.
@@ -850,6 +887,7 @@ async function prepareImage(data, mimeType) {
       const bytes = await canvasJpeg(canvas);
       prepared.push({ bytes, width: bitmap.width * scale, height: rows * scale, originalWidth: bitmap.width, originalHeight: rows });
     }
+    if (answerSpace) prepared.answerSpace = answerSpace;
     return prepared;
   } finally {
     bitmap.close?.();
@@ -913,6 +951,13 @@ function encodePdf(objects) {
   xref += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
   chunks.push(new TextEncoder().encode(xref));
   return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function minutesText(total) {
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const parts = [hours ? plural(hours, 'hour') : '', minutes ? plural(minutes, 'minute') : ''].filter(Boolean);
+  return parts.join(' ') || '0 minutes';
 }
 
 function num(value) { return Number(value.toFixed(2)); }

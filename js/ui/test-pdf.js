@@ -1,9 +1,10 @@
 import { html } from '../core/dom.js';
 import { links } from '../core/links.js';
 import * as api from '../data/api.js';
+import { withExtraTime } from '../engine/extra-time.js';
 // Keep the lazy PDF modules on the same revision when Practice spans a deploy.
-import { pinTestCrops, verifyTestCrops } from '../engine/test-snapshot.js?v=20261202-pdfsrc';
-import { askOfflineCompletion } from './views/offline-test.js?v=20261202-pdfsrc';
+import { pinTestCrops, verifyTestCrops } from '../engine/test-snapshot.js?v=20261211-pdflines';
+import { askOfflineCompletion } from './views/offline-test.js?v=20261211-pdflines';
 import { openModal, toast } from './ui.js';
 
 const labels = { question: 'Question paper', scheme: 'Mark scheme', combined: 'Combined PDF' };
@@ -30,7 +31,7 @@ async function renderPdf(kind, options, signal, onProgress) {
   if ('Worker' in globalThis && 'OffscreenCanvas' in globalThis && 'createImageBitmap' in globalThis) {
     let worker;
     try {
-      worker = new Worker(new URL('../engine/test-pdf-worker.js?v=20261202-pdfsrc', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('../engine/test-pdf-worker.js?v=20261211-pdflines', import.meta.url), { type: 'module' });
       return await new Promise((resolve, reject) => {
         if (signal.aborted) { reject(signal.reason); return; }
         const abort = () => reject(signal.reason);
@@ -53,12 +54,12 @@ async function renderPdf(kind, options, signal, onProgress) {
       worker?.terminate();
     }
   }
-  const { createQuestionPdf, createMarkSchemePdf, createCombinedPdf } = await import('../engine/test-pdf-render.js?v=20261202-pdfsrc');
+  const { createQuestionPdf, createMarkSchemePdf, createCombinedPdf } = await import('../engine/test-pdf-render.js?v=20261211-pdflines');
   const make = { question: createQuestionPdf, scheme: createMarkSchemePdf, combined: createCombinedPdf };
   return make[kind](options, { signal, onProgress });
 }
 
-export async function offerTestPdf({ snapshot, questions, existing = false }) {
+export async function offerTestPdf({ snapshot, questions, existing = false, minutes = null, extraTimePct = 0 }) {
   const owner = api.currentUser()?.user_id ?? null;
   const assertOwner = () => {
     if ((api.currentUser()?.user_id ?? null) !== owner) throw new Error('Your account changed. Open the test again.');
@@ -93,7 +94,7 @@ export async function offerTestPdf({ snapshot, questions, existing = false }) {
         const progress = dialog.querySelector('progress');
         next.hidden = true;
         const { signal } = controller;
-        import('../engine/test-pdf-content.js?v=20261202-pdfsrc')
+        import('../engine/test-pdf-content.js?v=20261211-pdflines')
           .then(async content => {
             const frozen = existing || options.kind === 'scheme' ? snapshot : await pinTestCrops(snapshot, questions, { signal });
             const currentQuestions = existing ? await verifyTestCrops(frozen, questions, { signal }) : questions;
@@ -114,7 +115,8 @@ export async function offerTestPdf({ snapshot, questions, existing = false }) {
             if (signal.aborted) return null;
             message.textContent = 'Laying out the pages…';
             await new Promise(resolve => setTimeout(resolve, 0));
-            const blob = await renderPdf(options.kind, prepared[options.kind], signal, ({ completed, total }) => {
+            const timing = minutes ? { minutes, extraPct: extraTimePct, withExtra: withExtraTime(minutes, extraTimePct) } : null;
+            const blob = await renderPdf(options.kind, { ...prepared[options.kind], timing }, signal, ({ completed, total }) => {
               progress.max = total;
               progress.value = completed;
               message.textContent = `Laying out the pages (${completed} of ${total})…`;
