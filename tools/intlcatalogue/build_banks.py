@@ -16,6 +16,8 @@ Owner rule (9 Dec 2026): every subject added goes into Practice.
 import argparse, base64, hashlib, json, re, sys
 from pathlib import Path
 
+import pdfplumber
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gcsemaths'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'igcsehist'))
 from render import SourceRenderer  # noqa: E402
@@ -53,6 +55,35 @@ def include_reading_tariffs(regions, tariffs, sizes):
         bottom = max((row['bottom'] + 4 for row, _ in tariffs if row['page'] + 1 == page),
                      default=0)
         region['bbox'][3] = max(region['bbox'][3], round(min(bottom, height) / height, 6))
+
+def reading_scheme_regions(path, first_page, question_numbers):
+    """Crop each ruled Reading table with its header and introductory guidance."""
+    regions = {}
+    with pdfplumber.open(path) as pdf:
+        for page in pdf.pages[first_page:]:
+            left, top, right, bottom = page.cropbox
+            width, height = right - left, bottom - top
+            for table in sorted(page.find_tables(), key=lambda table: table.bbox[1]):
+                numbers = set()
+                for row in table.extract():
+                    label = re.fullmatch(r'(\d+)(?:\([a-z]\))?', (row[0] or '').strip())
+                    if label:
+                        numbers.add(int(label.group(1)))
+                if not numbers:
+                    continue
+                if len(numbers) != 1:
+                    raise ValueError(f'{path.name} page {page.page_number}: mixed Reading scheme questions {sorted(numbers)}')
+                number = numbers.pop()
+                x0, y0, x1, y1 = table.bbox
+                bbox = [max(0, (x0 - left - 3) / width), max(0, (y0 - top - 2) / height),
+                        min(1, (x1 - left + 3) / width), min(1, (y1 - top + 2) / height)]
+                regions.setdefault(number, []).append({
+                    'page': page.page_number,
+                    'bbox': [round(coord, 6) for coord in bbox],
+                })
+    if list(regions) != question_numbers:
+        raise ValueError(f'{path.name}: Reading scheme tables cover {list(regions)}, expected {question_numbers}')
+    return regions
 
 
 def qstart(kind, text):
@@ -140,6 +171,10 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
         if m and int(m.group(1)) == want and not re.match(r'^\d+\s*(marks?|Marks)\b', t):
             mstarts[want] = i
             want += 1
+    if kind == 'fr_read':
+        if 1 not in mstarts:
+            raise ValueError(f'{pid}: no Reading scheme rows')
+        reading_regions = reading_scheme_regions(msp, ms.rows[mstarts[1]]['page'], [n for n, _ in starts])
     renderer, srender = SourceRenderer(qp), SourceRenderer(msp)
     root = ROOT / 'assets' / slug / pid
     rel = lambda p: p.relative_to(ROOT).as_posix()
@@ -170,13 +205,16 @@ def build(slug, sid, pid, qp_rel, ms_rel, kind, sources, catalogue):
         image = root / f'Q{n:02}_U01.webp'
         renderer.render(regions, image)
         rendered_paths.append(image)
-        ms_start = mstarts.get(n)
-        if ms_start is None:
-            raise ValueError(f'{pid} Q{n}: no scheme rows')
-        ms_end = (mstarts.get(n + 1) or len(ms.rows)) - 1
-        while ms_end > ms_start and re.match(r'^Question\b', ms.rows[ms_end]['text']):
-            ms_end -= 1
-        scheme_regions = ms.regions(ms_start - 1 if ms_start and re.match(r'^Question\b', ms.rows[ms_start - 1]['text']) else ms_start, ms_end)
+        if kind == 'fr_read':
+            scheme_regions = reading_regions[n]
+        else:
+            ms_start = mstarts.get(n)
+            if ms_start is None:
+                raise ValueError(f'{pid} Q{n}: no scheme rows')
+            ms_end = (mstarts.get(n + 1) or len(ms.rows)) - 1
+            while ms_end > ms_start and re.match(r'^Question\b', ms.rows[ms_end]['text']):
+                ms_end -= 1
+            scheme_regions = ms.regions(ms_start - 1 if ms_start and re.match(r'^Question\b', ms.rows[ms_start - 1]['text']) else ms_start, ms_end)
         scheme_image = root / f'Q{n:02}_U01_scheme.webp'
         srender.render(scheme_regions, scheme_image)
         rendered_paths.append(scheme_image)
