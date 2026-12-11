@@ -1339,7 +1339,7 @@ def main():
                                            separators=(',', ':')) + '\n')
         print(pid, 'assets', len(catalogue['assets']), '->', len(assets), 'bytes', old_size, '->',
               cat_path.stat().st_size if not args.dry else '(dry)', flush=True)
-    if slug in ('maths', 'fmaths') and not args.dry:
+    if slug in ('maths', 'fmaths', 'edxigfpm') and not args.dry:
         spec = importlib.util.spec_from_file_location(
             'maths_part_display_overrides', ROOT / 'tools/maths/apply_part_display_overrides.py')
         module = importlib.util.module_from_spec(spec)

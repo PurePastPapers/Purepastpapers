@@ -370,7 +370,6 @@
       "scheme_question_number": "2(a)",
       "context": {
         "full_question_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_01/Q02_full.webp",
-        "stem_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_01/Q02_U01_context.webp",
         "full_scheme_image_url": "assets/edxigfpm/EDX_4PM1_2020_JANUARY_01/Q02_scheme.webp"
       },
       "provenance": {
@@ -397,10 +396,19 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.069328,
-              0.958003,
-              0.150883
+              0.097162,
+              0.090528,
+              0.8564,
+              0.167316
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.143176,
+              0.271925,
+              0.848731,
+              0.690361
             ]
           }
         ],
@@ -418,8 +426,6 @@
         "context_basis": "independent",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
         "context_reasons": [],
         "part_scheme_regions": [
           {
@@ -441,7 +447,9 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "part_display_review": "Use the primary graph printed below the part and include the full list of equations.",
+        "part_display_review_source": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e"
       },
       "part_label": "(a)"
     },
@@ -514,19 +522,10 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.151743,
-              0.958003,
-              0.707497
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.934374
+              0.097162,
+              0.167316,
+              0.8564,
+              0.270812
             ]
           }
         ],
@@ -544,9 +543,29 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q02_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.8564,
+              0.167316
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.143176,
+              0.271925,
+              0.848731,
+              0.690361
+            ]
+          }
+        ],
+        "context_reasons": [
+          "uses the grid and lines from part (a)"
+        ],
         "part_scheme_regions": [
           {
             "page": 9,
@@ -576,9 +595,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "context_regions_refined": [
+          {
+            "page": 6,
+            "bbox": [
+              0.097162,
+              0.090528,
+              0.8564,
+              0.167316
+            ]
+          },
+          {
+            "page": 6,
+            "bbox": [
+              0.143176,
+              0.271925,
+              0.848731,
+              0.690361
+            ]
+          }
+        ],
+        "context_from_linked_part": "EDX_4PM1_2020_JANUARY_01_Q02_U01",
+        "part_display_review": "Part (b) shades on the same graph as (a). Keep the required label and all four inequalities. The other page is a spare grid.",
+        "part_display_review_source": "cf663ba5c0177bb07782aab3749cab0a1fd05d489614b08530de4e5f5200782e"
       },
-      "part_label": "(b)"
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_4PM1_2020_JANUARY_01_Q02_U01"
+      ]
     },
     {
       "question_id": "EDX_4PM1_2020_JANUARY_01_Q03_U01",
