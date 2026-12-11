@@ -33,6 +33,20 @@ UNITS = {'P1': ('WMA11', 'Pure Mathematics 1'), 'P2': ('WMA12', 'Pure Mathematic
 CODE = re.compile(r'^(\d{1,2})\.(\d{1,2})$')
 HEADING = re.compile(r'^(\d{1,2})\.$')
 
+# Formulae verified against the source table. PDF extraction can reorder or omit glyphs.
+POINT_TEXT_OVERRIDES = {
+    ('P3', '2.2'): "Use the trigonometric identities sec² θ = 1 + tan² θ and cosec² θ = 1 + cot² θ.",
+    ('P3', '2.3'): "Use double-angle and addition/subtraction formulae for sine, cosine and tangent. Rewrite a cos θ + b sin θ in the form r cos(θ ± α) or r sin(θ ± α).",
+    ('P3', '3.1'): "The exponential function e^x and its graph.",
+    ('P3', '3.2'): "The natural logarithm ln x, its graph and its inverse relationship to e^x.",
+    ('P3', '3.3'): "Estimate the parameters of y = ax^n and y = kb^x using logarithmic graphs.",
+    ('P3', '4.1'): "Differentiate e^(kx), ln(kx), sin(kx), cos(kx) and tan(kx), and their sums and differences.",
+    ('P3', '4.3'): "Find an inverse derivative using dy/dx = 1/(dx/dy).",
+    ('P3', '5.1'): "Integrate e^(kx), 1/x^n, sin(kx) and cos(kx), and their sums and differences.",
+    ('P3', '5.2'): "Recognise derivatives when integrating: ∫ f′(x)/f(x) dx = ln(f(x)) + c and ∫ f′(x)[f(x)]^n dx = [f(x)]^(n+1)/(n+1) + c.",
+    ('P3', '6.2'): "Approximate solutions of equations by iteration, including recurrence relations of the form xₙ₊₁ = f(xₙ).",
+}
+
 
 def unit_pages(doc):
     """PDF page indices of each unit's content table, from its "<U>.3 Unit content" page
@@ -124,6 +138,8 @@ def main():
             code, name = UNITS[unit]
             topics = []
             for t in parse(doc, pages):
+                for p in t['points']:
+                    p['text'] = POINT_TEXT_OVERRIDES.get((unit, p['code']), p['text'])
                 points = [{'id': f'EDX_IAL_MATH_{unit}_{p["code"].replace(".", "_")}', 'code': f'{unit} {p["code"]}',
                            'title': p['text'].rstrip('.'),
                            'official_reference': {'reference_id': f'IAL-MATHS-ISSUE3-{unit}-{p["code"]}',
