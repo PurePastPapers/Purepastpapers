@@ -430,6 +430,16 @@ export async function mountHomeworkSession(element, context) {
   on(element, 'click', '[data-reveal]', async (_event, button) => {
     if (busy) return;
     if (paperBusy.size) { status('Wait for your paper answer to finish uploading.'); return; }
+    // Check the pupil has really finished: opening the scheme locks the answer for good.
+    const id = button.dataset.reveal;
+    const n = parts.findIndex(part => part.id === id) + 1;
+    const ok = await openModal({
+      title: 'Are you sure you have finished?',
+      body: html`<p>Opening the mark scheme saves and locks your answer to question ${n}. You won't be able to change it after this.</p>
+        ${hasWork(id) ? '' : html`<p><b>You haven't written an answer to this question yet.</b></p>`}`,
+      actions: [{ label: 'Keep working', cancel: true }, { label: 'Yes, open mark scheme', variant: 'primary', collect: () => true }],
+    });
+    if (!ok || disposed || busy || answers.has(id)) return;
     // Freeze the page while the server commits the answer. On failure, no scheme is shown.
     freeze();
     try { await lock(button.dataset.reveal); void flushDrafts(); if (!disposed) draw(); }
