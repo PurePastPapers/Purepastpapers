@@ -178,6 +178,8 @@ test('extracted report files are well formed and indexed', () => {
     .flatMap((entry) => readdirSync(path.join(dir, entry.name)).filter((name) => name.endsWith('.json')).map((name) => `${entry.name}/${name}`));
   assert.equal(Object.keys(index.papers).length, files.length, 'index.json lists every report file');
   const printedLabel = /^\d+(?:\.\d+|(?:\([a-z]+\))+)?(?:–\d+(?:\.\d+|(?:\([a-z]+\))+)?)*$/;
+  const historyPaper2 = /^EDX_4HI1_\d{4}_[A-Z]+_(?:02R?|2[AB]R?)$/;
+  const historyPaper2Question = /^(?:A[1-5]|B[1-8])$/;
   for (const file of files) {
     const data = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
     assert.equal(data.format, 'examiner-report-text-v1', file);
@@ -196,9 +198,11 @@ test('extracted report files are well formed and indexed', () => {
       sources.set(source.source_url, source.source_pages);
     }
     assert.ok(Array.isArray(data.sections));
+    const validQuestion = (label) => printedLabel.test(label)
+      || (historyPaper2.test(data.paper_id) && historyPaper2Question.test(label));
     for (const entry of data.sections) {
       assert.ok(entry.targets.length && entry.targets.every((target) =>
-        (target.q ? printedLabel.test(target.q) : /^[A-Z]$/.test(target.section)) &&
+        (target.q ? validQuestion(target.q) : /^[A-Z]$/.test(target.section)) &&
         (!target.part || normPart(target.part))), `${file} ${entry.heading}`);
       const lastPage = sources.get(entry.source_url || data.source_url);
       assert.ok(lastPage, `${file} ${entry.heading} has a declared source`);
