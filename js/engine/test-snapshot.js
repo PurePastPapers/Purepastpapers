@@ -8,6 +8,11 @@ const digest = (value) => toHex(sha256(JSON.stringify(value)));
 const sorted = (value) => Array.isArray(value) ? value.map(sorted) : value && typeof value === 'object'
   ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sorted(value[key])])) : value;
 const isApprovedCrop = (pair, before, after) => Boolean(pair && pair[0] === before && pair[1] === after);
+const REVIEWED_BIOLOGY_B_TOPIC_BASIS = 'source-reviewed against Pearson Biology B question papers, mark schemes and specification (Issue 4)';
+const PREVIOUS_BIOLOGY_B_TOPIC_BASES = [
+  'keyword match against specification topic headings',
+  'keyword match against legacy imported topic groups awaiting Biology B specification review',
+];
 
 export const displayedPartLabel = (groupNumber, label) => `Question ${groupNumber}${label ? ` ${label}` : ''}`;
 
@@ -36,6 +41,16 @@ function contentFingerprint(question, paper) {
     resources: [paper?.resources, paper?.insert_pdf_url, paper?.resource_booklet_pdf_url, paper?.data_sheet_url],
     provenance: question.provenance,
   }));
+}
+
+// Topic evidence can change independently of the saved prompt and scheme.
+function matchesPreviousBiologyBTopicBasis(question, paper, fingerprint) {
+  if (question.spec_code !== '9BI0' || !question.spec_tag_review?.references?.length
+    || question.provenance?.topic_basis !== REVIEWED_BIOLOGY_B_TOPIC_BASIS) return false;
+  return PREVIOUS_BIOLOGY_B_TOPIC_BASES.some(topicBasis => contentFingerprint({
+    ...question,
+    provenance: { ...question.provenance, topic_basis: topicBasis },
+  }, paper) === fingerprint);
 }
 
 function partReference(question, paper) {
@@ -137,7 +152,9 @@ export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } =
         || question.paper_id !== part.paperId || question.marks !== part.maxMarks) return null;
       const paper = papersById.get(question.paper_id);
       const current = contentFingerprint(question, paper);
-      if (current === part.fingerprint) return { question, paper };
+      if (current === part.fingerprint || matchesPreviousBiologyBTopicBasis(question, paper, part.fingerprint)) {
+        return { question, paper };
+      }
       const reviews = [testSnapshotRevisions[question.question_id], ...(sourceRevisions[question.question_id] || [])];
       const review = reviews.find((entry) => entry && entry.before === part.fingerprint && entry.after === current);
       if (!review) return null;

@@ -173,7 +173,13 @@ def build_paper(code, rec, src, year_label):
         topic_review = spec.get('question_topic_reviews', {}).get(pid, {}).get(str(n))
         if topic_review and hold:
             raise ValueError(f'A held question has a verified topic mapping: {qid}')
-        tags = reviewed_topic_tags(code, topic_review) if topic_review else tag(code, comp, n, q['text'], section)
+        if topic_review:
+            tags = reviewed_topic_tags(code, topic_review)
+            topic_basis = spec['reviewed_topic_basis']
+        else:
+            tags = tag(code, comp, n, q['text'], section)
+            topic_basis = ('paper section' if code in ('9FR0', '9GN0') else
+                           spec.get('topic_basis', 'keyword match against specification topic headings'))
         rate = paper['duration_minutes'] / max(1, paper['total_marks'])
         unit = {
             'question_id': f'{qid}_U01', 'parent_question_id': qid, 'source_type': 'real_past_paper', 'is_sample': False,
@@ -190,8 +196,7 @@ def build_paper(code, rec, src, year_label):
             'provenance': {'review_status': 'machine_extracted', 'reviewer_type': 'script',
                            'question_source_url': qp_url, 'scheme_source_url': ms_url,
                            'source_regions': q['regions'], 'scheme_regions': regions[n],
-                           'topic_basis': ('paper section' if code in ('9FR0', '9GN0') else
-                                           spec.get('topic_basis', 'keyword match against specification topic headings')),
+                           'topic_basis': topic_basis,
                            'difficulty_basis': 'position in paper and tariff (estimate)'},
             'question_type': 'extended_response' if q['marks'] >= 12 else 'structured',
         }
