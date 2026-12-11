@@ -573,6 +573,10 @@ export async function mount(element, context) {
   const pencilTransfers = new Map();
   const inkValues = new Map();
   const inkSaveChains = new Map();
+  const inkLocalFailures = new Set();
+  const inkFeedback = new Map();
+  const inkSyncRuns = new Map();
+  const inkSyncRequests = new Map();
   const inkRevisions = new Map();
   const inkSyncTimers = new Map();
   const inkConflictPreviews = new Map();
@@ -585,27 +589,120 @@ export async function mount(element, context) {
   let paperPicker = null;
   let practiceCatalogue;
   let practiceAiApplyingPart = null;
-  function queueInkSync(valueKey, response, editor, { cleared = false } = {}) {
-    clearTimeout(inkSyncTimers.get(valueKey));
-    if (!api.cloudAccountId()) return;
-    inkSyncTimers.set(valueKey, setTimeout(async () => {
-      inkSyncTimers.delete(valueKey);
-      const chain = inkSaveChains.get(valueKey);
-      const current = () => chain === inkSaveChains.get(valueKey);
-      try {
-        const synced = await api.syncInk(response);
-        if (!current()) return;
-        const local = cleared ? 'Cleared on this device' : 'Saved on this device';
-        editor.setSaveState(synced ? (cleared ? 'Cleared and synced' : 'Saved and synced') : `${local} · Sync pending`);
-        if (!synced && navigator.onLine) {
-          const latest = await api.loadInkState(response.responseId, response.partId, { waitForCloudMs: 1200 });
-          if (current() && latest.conflicts?.length) editor.setSaveState('Another version is saved. Switch to keyboard and reopen writing to review both.');
-        }
-      } catch {
-        if (current()) editor.setSaveState('Saved on this device · Sync pending');
-      }
-    }, cleared ? 0 : 1200));
+  const inkHasStrokes = record => Boolean(record?.sections.some(section => section.strokes.length));
+  const inkConflictMessage = 'Another version is saved. Switch to keyboard and reopen writing to review both.';
+  function showInkStatus(cardId, record, message, retry = false) {
+    const valueKey = inkKey(record.responseId, record.partId);
+    inkFeedback.set(valueKey, { message, retry });
+    const editor = inkEditors.get(partStateKey(cardId, record.partId));
+    if (editor?.valueKey === valueKey) {
+      editor.setSaveState(message);
+      editor.retry.hidden = !retry;
+    }
   }
+
+  function queueInkSync(cardId, record, groupAttemptId, delay = 1200) {
+    if (!user) return;
+    const { ownerId, responseId, partId } = record;
+    const valueKey = inkKey(responseId, partId);
+    clearTimeout(inkSyncTimers.get(valueKey));
+    const cloud = api.cloudAccountId();
+    const hasInk = inkHasStrokes(record);
+    const local = hasInk ? 'Saved on this device' : 'Cleared on this device';
+    const request = { cardId, record, groupAttemptId };
+    const current = () => inkSyncRequests.get(valueKey) === request && inkValues.get(valueKey) === record &&
+      api.inkRepository().ownerId === ownerId && cloud === api.cloudAccountId();
+    inkSyncRequests.set(valueKey, request);
+    inkSyncTimers.set(valueKey, setTimeout(() => {
+      inkSyncTimers.delete(valueKey);
+      const previous = inkSyncRuns.get(valueKey) || Promise.resolve();
+      const run = previous.then(async () => {
+        if (!current()) return;
+        try {
+          if (cloud) {
+            showInkStatus(cardId, record, `${local} · Syncing…`);
+            if (!await api.syncInk({ responseId, partId })) {
+              if (!current()) return;
+              const conflicts = navigator.onLine
+                ? (await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 })).conflicts
+                : [];
+              if (current()) {
+                showInkStatus(cardId, record, conflicts?.length ? inkConflictMessage : `${local} · Sync pending`, !conflicts?.length);
+                if (conflicts?.length) inkSyncRequests.delete(valueKey);
+              }
+              return;
+            }
+          }
+          if (!current()) return;
+          const attempt = api.attemptsFor(partId).find(item => item.attempt_id === responseId);
+          if (Boolean(attempt?.has_ink) !== hasInk) {
+            const answer = paperResponseId(cardId, partId) === responseId ? answerOf(cardId, partId) : attempt?.answer;
+            await api.saveAnswerUnmarked(bundle.questionsById.get(partId), answer, {
+              attemptId: responseId, groupAttemptId, hasInk,
+            });
+            if (!current()) return;
+            refreshLatest();
+          }
+          if (cloud) showInkStatus(cardId, record, hasInk ? 'Saved and synced' : 'Cleared and synced');
+          inkSyncRequests.delete(valueKey);
+        } catch {
+          if (current()) showInkStatus(cardId, record, `${local} · ${cloud ? 'Sync pending' : 'Could not update your attempts'}`, true);
+        }
+      });
+      inkSyncRuns.set(valueKey, run);
+      void run.finally(() => {
+        if (inkSyncRuns.get(valueKey) === run) inkSyncRuns.delete(valueKey);
+      });
+    }, delay));
+  }
+
+  function retryInkSync() {
+    for (const [key, { cardId, record, groupAttemptId }] of inkSyncRequests) {
+      if (inkValues.get(key) === record) queueInkSync(cardId, record, groupAttemptId, 0);
+    }
+  }
+
+  function persistPracticeInk(cardId, record, groupAttemptId) {
+    const { responseId, partId } = record;
+    const valueKey = inkKey(responseId, partId);
+    clearTimeout(inkSyncTimers.get(valueKey));
+    inkSyncRequests.delete(valueKey);
+    inkValues.set(valueKey, record);
+    showInkStatus(cardId, record, 'Saving on this device…');
+    const repository = api.inkRepository();
+    const previous = inkSaveChains.get(valueKey) || Promise.resolve();
+    const pending = previous.catch(() => {}).then(async () => {
+      const persisted = await repository.save({ ...record, revision: inkRevisions.get(valueKey) || record.revision });
+      if (!persisted.conflict) {
+        inkRevisions.set(valueKey, persisted.revision);
+        state.inkSaved[valueKey] = inkHasStrokes(persisted);
+        save();
+        if (inkValues.get(valueKey) === record) inkValues.set(valueKey, persisted);
+      }
+      return persisted;
+    });
+    inkSaveChains.set(valueKey, pending);
+    void pending.then(persisted => {
+      if (inkSaveChains.get(valueKey) !== pending) return;
+      inkLocalFailures.delete(valueKey);
+      if (persisted.conflict) {
+        inkValues.delete(valueKey);
+        inkRevisions.delete(valueKey);
+        showInkStatus(cardId, record, inkConflictMessage);
+        return;
+      }
+      const hasInk = inkHasStrokes(persisted);
+      showInkStatus(cardId, persisted, hasInk ? 'Saved on this device' : 'Cleared on this device');
+      refreshPracticeAi(practiceAiKey(cardId, partId));
+      queueInkSync(cardId, persisted, groupAttemptId, hasInk ? 1200 : 0);
+    }, error => {
+      if (inkSaveChains.get(valueKey) !== pending) return;
+      inkLocalFailures.add(valueKey);
+      const tooLong = String(error?.message || '').startsWith('This handwritten answer is too long');
+      showInkStatus(cardId, record, tooLong ? error.message : 'Could not save handwriting on this device', !tooLong);
+    });
+  }
+
   const inkKey = (responseId, partId) => `${responseId}\u0000${partId}`;
   function ensureInkAttemptId(cardId, partId) {
     const existing = partAttempt(cardId, partId)?.attempt_id;
@@ -664,85 +761,62 @@ export async function mount(element, context) {
       pendingInkTargets.delete(target);
       if (!target.isConnected || target.hidden) continue;
       target.style.minBlockSize = '';
-      value ||= inkValues.get(valueKey) || null;
-      if (value) {
+      const localFailed = inkLocalFailures.has(valueKey);
+      const cached = inkValues.get(valueKey);
+      // Keep an in-flight save or sync attached to the same record when reopening the editor.
+      if (cached && (localFailed || !value || (
+        cached.revision === value.revision && cached.updatedAt === value.updatedAt && cached.status === value.status
+      ))) value = cached;
+      if (value && !localFailed) {
         inkValues.set(valueKey, value);
         inkRevisions.set(valueKey, value.revision);
-        state.inkSaved[valueKey] = value.status === 'saved' && value.sections.some((section) => section.strokes.length > 0);
+        state.inkSaved[valueKey] = value.status === 'saved' && inkHasStrokes(value);
       }
-      const editor = createInkEditor(target, {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn btn--sm ink-answer__save';
+      retry.textContent = 'Retry handwriting save';
+      retry.hidden = true;
+      retry.addEventListener('click', () => {
+        const record = inkValues.get(valueKey);
+        if (!record) return;
+        if (inkLocalFailures.has(valueKey)) persistPracticeInk(cardId, record, groupAttemptIdFor(cardId));
+        else queueInkSync(cardId, record, groupAttemptIdFor(cardId), 0);
+      });
+      const editor = { ...createInkEditor(target, {
         value,
         controlsBelow: true,
         historyKey: valueKey,
         onChange: (changed) => {
           invalidatePracticeAi(partId, 'Your handwriting changed. Request a new suggestion for the current answer.');
-          clearTimeout(inkSyncTimers.get(valueKey));
-          const hadSavedInk = Boolean(state.inkSaved[valueKey]);
-          const hasStrokes = changed.sections.some((section) => section.strokes.length > 0);
-          const previousValue = inkValues.get(valueKey);
-          const previouslyHadStrokes = previousValue?.sections?.some((section) => section.strokes.length > 0) || false;
-          if (!hasStrokes && !previouslyHadStrokes) return;
-          if (!hasStrokes) delete state.inkSaved[valueKey];
-          const record = {
-            ...(inkValues.get(valueKey) || {}),
+          const previous = inkValues.get(valueKey);
+          if (!inkHasStrokes(changed) && !inkHasStrokes(previous) && !inkLocalFailures.has(valueKey)) return;
+          state.goes[cardId] ||= 'new';
+          persistPracticeInk(cardId, {
+            ...previous,
             schemaVersion: 1,
             ownerId: api.inkRepository().ownerId,
             responseId,
             partId,
-            revision: inkRevisions.get(valueKey) || inkValues.get(valueKey)?.revision || 1,
-            status: !hasStrokes || state.inkSaved[valueKey] ? 'saved' : 'draft',
+            revision: previous?.revision || 1,
+            status: 'saved',
             sections: changed.sections,
-            updatedAt: new Date().toISOString(),
-          };
-          inkValues.set(valueKey, record);
-          save();
-          editor?.setSaveState('Saving on this device…');
-          const repository = api.inkRepository();
-          const previousSave = inkSaveChains.get(valueKey) || Promise.resolve();
-          const pendingSave = previousSave.catch(() => {}).then(async () => {
-            const latestRevision = inkRevisions.get(valueKey) || record.revision;
-            const persisted = await repository.save({ ...record, revision: latestRevision });
-            if (!persisted.conflict) {
-              inkRevisions.set(valueKey, persisted.revision);
-              if (inkValues.get(valueKey) === record) inkValues.set(valueKey, persisted);
-            }
-            return persisted;
-          });
-          inkSaveChains.set(valueKey, pendingSave);
-          void pendingSave.then((persisted) => {
-            if (persisted.conflict) {
-              inkValues.delete(valueKey);
-              inkRevisions.delete(valueKey);
-              editor.setSaveState('Another version is saved. Switch to keyboard and reopen writing to review both.');
-              return;
-            }
-            if (inkSaveChains.get(valueKey) !== pendingSave) return;
-            editor.setSaveState(hasStrokes ? 'Saved on this device' : 'Cleared on this device');
-            if (!hasStrokes) {
-              const saveButton = target.querySelector('[data-ink-save]');
-              if (saveButton) saveButton.textContent = 'Save handwritten answer';
-              if (hadSavedInk) {
-                void api.saveAnswerUnmarked(bundle.questionsById.get(partId), answerOf(cardId, partId), {
-                  attemptId: responseId,
-                  groupAttemptId: groupAttemptIdFor(cardId),
-                  hasInk: false,
-                }).catch(() => {});
-              }
-            }
-            queueInkSync(valueKey, { responseId, partId }, editor, { cleared: !hasStrokes });
-          }).catch((error) => {
-            if (inkSaveChains.get(valueKey) === pendingSave) editor.setSaveState(String(error?.message || '').startsWith('This handwritten answer is too long') ? error.message : 'Could not save · Try again');
-          });
+          }, groupAttemptIdFor(cardId));
         },
-      });
+      }), valueKey, retry };
       inkEditors.set(key, editor);
-      editor.setSaveState(value ? 'Saved on this device' : 'Ready to write');
-      const saveButton = document.createElement('button');
-      saveButton.type = 'button';
-      saveButton.className = 'btn btn--sm btn--primary ink-answer__save';
-      saveButton.dataset.inkSave = partId;
-      saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
-      target.append(saveButton);
+      target.append(retry);
+      const feedback = inkFeedback.get(valueKey);
+      editor.setSaveState(conflicts.length ? inkConflictMessage
+        : feedback?.message || (inkHasStrokes(value) ? 'Saved on this device' : 'Ready to write'));
+      retry.hidden = conflicts.length > 0 || !feedback?.retry;
+      if (value && !localFailed && !conflicts.length) {
+        if (value.status === 'draft' && inkHasStrokes(value)) {
+          persistPracticeInk(cardId, { ...value, status: 'saved' }, groupAttemptIdFor(cardId));
+        } else if (value.status === 'saved' && !feedback) {
+          queueInkSync(cardId, value, groupAttemptIdFor(cardId));
+        }
+      }
       refreshPracticeAi(practiceAiKey(cardId, partId));
       pencilTransfers.get(target)?.attach(editor);
       if (!value && knownSavedInk && api.cloudAccountId() && navigator.onLine) {
@@ -756,9 +830,13 @@ export async function mount(element, context) {
           if (!editor.restoreValue(record)) return;
           inkValues.set(valueKey, record);
           inkRevisions.set(valueKey, record.revision);
-          state.inkSaved[valueKey] = record.status === 'saved' && record.sections.some(section => section.strokes.length);
-          saveButton.textContent = state.inkSaved[valueKey] ? 'Saved answer' : 'Save handwritten answer';
-          editor.setSaveState('Loaded synced handwriting');
+          state.inkSaved[valueKey] = record.status === 'saved' && inkHasStrokes(record);
+          if (record.status === 'draft' && inkHasStrokes(record)) {
+            persistPracticeInk(cardId, { ...record, status: 'saved' }, groupAttemptIdFor(cardId));
+          } else {
+            editor.setSaveState('Loaded synced handwriting');
+            queueInkSync(cardId, record, groupAttemptIdFor(cardId));
+          }
           refreshPracticeAi(practiceAiKey(cardId, partId));
         }).catch(() => {});
       }
@@ -939,25 +1017,24 @@ export async function mount(element, context) {
   const aiHasInk = (cardId, partId) => {
     const attempt = partAttempt(cardId, partId);
     const responseId = attempt?.attempt_id || state.inkAttempts[cardId]?.[partId];
-    return Boolean(attempt?.has_ink || (responseId && state.inkSaved[inkKey(responseId, partId)]));
+    return Boolean(responseId && (state.inkSaved[inkKey(responseId, partId)] ?? attempt?.has_ink));
   };
   const practiceInkSnapshot = createPracticeInkSnapshot({
     getCurrent: ({ cardId, partId }) => {
       const responseId = activeInkResponseId(cardId, partId);
-      const valueKey = inkKey(responseId, partId);
       return {
         cardId, partId, responseId,
         groupAttemptId: groupAttemptIdFor(cardId),
         goIdentity: state.goes[cardId] || currentGo(cardId)?.key || null,
         answerText: answerOf(cardId, partId),
-        saved: Boolean(state.inkSaved[valueKey] || partAttempt(cardId, partId)?.has_ink),
+        saved: aiHasInk(cardId, partId),
         editor: inkEditors.get(partStateKey(cardId, partId)),
       };
     },
     flush: async (selection) => {
       const valueKey = inkKey(selection.responseId, selection.partId);
       try { await inkSaveChains.get(valueKey); } catch { return false; }
-      return Boolean(state.inkSaved[valueKey] || partAttempt(selection.cardId, selection.partId)?.has_ink);
+      return aiHasInk(selection.cardId, selection.partId);
     },
   });
   const markOfPart = (cardId, partId = cardId) => {
@@ -2152,6 +2229,7 @@ export async function mount(element, context) {
   fitOpenQuestions();
   const onResize = debounce(() => { if (element.isConnected) fitOpenQuestions(); else window.removeEventListener('resize', onResize); }, 250);
   window.addEventListener('resize', onResize);
+  window.addEventListener('online', retryInkSync);
 
   // ───────────────────────────────── events ─────────────────────────────────
 
@@ -2639,89 +2717,6 @@ export async function mount(element, context) {
     const button = input.closest('.qsplit__side')?.querySelector('[data-ink-toggle]');
     if (button) setWritingMode(button, true, transferPencilStroke(event, element));
   });
-  on(element, 'click', '[data-ink-save]', async (event, button) => {
-    const partId = button.dataset.inkSave;
-    const cardId = cardOf(button);
-    const key = partStateKey(cardId, partId);
-    const question = bundle.questionsById.get(partId);
-    if (!question || !cardId) return;
-    const editor = inkEditors.get(key);
-    editor?.finishStroke();
-    const sections = editor?.getValue().sections || [];
-    if (!sections.some(section => section.strokes.length)) {
-      toast('Write something before saving a handwritten answer.', { type: 'info' });
-      return;
-    }
-    button.disabled = true;
-    const inkTarget = button.closest('[data-ink-target]');
-    inkTarget?.querySelectorAll('.ink-editor__toolbar button, .ink-editor__toolbar input, .ink-editor__add-space, .ink-editor__canvas').forEach((control) => {
-      control.disabled = true;
-      control.style.pointerEvents = 'none';
-    });
-    const responseId = activeInkResponseId(cardId, partId);
-    const valueKey = inkKey(responseId, partId);
-    const groupAttemptId = groupAttemptIdFor(cardId);
-    const answer = answerOf(cardId, partId);
-    const cloud = api.cloudAccountId();
-    try {
-      await inkSaveChains.get(valueKey)?.catch(() => {});
-      clearTimeout(inkSyncTimers.get(valueKey));
-      editor?.setSaveState('Saving on this device…');
-      const record = {
-        ...(inkValues.get(valueKey) || editor?.getValue() || {}),
-        schemaVersion: 1,
-        ownerId: api.inkRepository().ownerId,
-        responseId,
-        partId,
-        revision: inkRevisions.get(valueKey) || inkValues.get(valueKey)?.revision || 1,
-        status: 'saved',
-        sections: editor?.getValue().sections || inkValues.get(valueKey)?.sections || [],
-        updatedAt: new Date().toISOString(),
-      };
-      const savedRecord = await api.inkRepository().save(record);
-      if (savedRecord.conflict) {
-        inkValues.delete(valueKey);
-        inkRevisions.delete(valueKey);
-        update({ keepControls: true, keepPage: true });
-        toast('This answer changed in another tab. Choose which version to keep.', { type: 'info' });
-        return;
-      }
-      inkValues.set(valueKey, savedRecord);
-      inkRevisions.set(valueKey, savedRecord.revision);
-      state.inkSaved[valueKey] = true;
-      save();
-      refreshPracticeAi(practiceAiKey(cardId, partId));
-      button.textContent = 'Answer saved';
-      editor?.setSaveState(cloud ? 'Saved on this device · Syncing…' : 'Saved on this device');
-      toast('Handwritten answer saved on this device.', { type: 'success' });
-
-      // Keep the ink outbox moving even if updating the account's attempt fails.
-      void Promise.allSettled([
-        api.saveAnswerUnmarked(question, answer, { attemptId: responseId, groupAttemptId, hasInk: true }),
-        api.syncInk({ responseId, partId }),
-      ]).then(async ([attempt, upload]) => {
-        if (!cloud || inkValues.get(valueKey) !== savedRecord || api.cloudAccountId() !== cloud) return;
-        if (attempt.status === 'fulfilled' && upload.status === 'fulfilled' && upload.value) {
-          editor?.setSaveState('Saved and synced');
-          return;
-        }
-        editor?.setSaveState(attempt.status === 'rejected' ? 'Saved on this device · Tap Save to retry' : 'Saved on this device · Sync pending');
-        if (upload.status === 'fulfilled' && !upload.value && navigator.onLine) {
-          const latest = await api.loadInkState(responseId, partId, { waitForCloudMs: 1200 });
-          if (latest.conflicts?.length && inkValues.get(valueKey) === savedRecord) update({ keepControls: true, keepPage: true });
-        }
-      }).catch(() => {});
-    } catch (error) {
-      editor?.setSaveState('Could not save · Try again');
-      toast(error?.message || 'Could not save this handwritten answer.', { type: 'error' });
-    } finally {
-      button.disabled = false;
-      inkTarget?.querySelectorAll('.ink-editor__toolbar button, .ink-editor__toolbar input, .ink-editor__add-space, .ink-editor__canvas').forEach((control) => {
-        control.disabled = false;
-        control.style.pointerEvents = '';
-      });
-    }
-  });
   bindMarkPickers(element);
   on(element, 'input', '[data-mark]', (event, input) => {
     (state.drafts[partStateKey(cardOf(input), input.dataset.mark)] ||= {}).mark = input.value;
@@ -2810,7 +2805,7 @@ export async function mount(element, context) {
   const groupGoId = (cardId) => {
     const go = currentGo(cardId);
     if (go) return go.key.startsWith('at:') ? null : go.key;
-    return (state.goes[cardId] = uid('go'));
+    return (state.goes[cardId] = state.inkGroups[cardId] || uid('go'));
   };
   const goToSignup = () => {
     save();
@@ -2846,7 +2841,7 @@ export async function mount(element, context) {
     pendingMarks.add(id);
     try {
       const attempt = partAttempt(id, id);
-      const saved = await api.saveQuestionMark(question, Number(value), { attemptId: attempt?.attempt_id, reattempt: !attempt, answer: answerOf(id) });
+      const saved = await api.saveQuestionMark(question, Number(value), { attemptId: attempt?.attempt_id || state.inkAttempts[id]?.[id], reattempt: !attempt, answer: answerOf(id) });
       state.goes[id] = saved.attempt_id;
       save();
       refreshLatest();
@@ -2898,7 +2893,7 @@ export async function mount(element, context) {
       const shared = groupGoId(groupId);
       for (const [index, part] of entry.parts.entries()) {
         const attempt = go?.parts.get(part.question_id);
-        await api.saveQuestionMark(part, Number(values[index]), { attemptId: attempt?.attempt_id, reattempt: !attempt, answer: answerOf(groupId, part.question_id), groupAttemptId: shared });
+        await api.saveQuestionMark(part, Number(values[index]), { attemptId: attempt?.attempt_id || state.inkAttempts[groupId]?.[part.question_id], reattempt: !attempt, answer: answerOf(groupId, part.question_id), groupAttemptId: shared });
       }
       state.goes[groupId] = shared || go.key;
       const total = values.reduce((sum, value) => sum + Number(value), 0);
@@ -3201,6 +3196,7 @@ export async function mount(element, context) {
     stopDraftStatus();
     void accountDrafts.flush();
     window.removeEventListener('resize', onResize);
+    window.removeEventListener('online', retryInkSync);
     layoutObserver?.disconnect();
     disposeInkEditors();
   };

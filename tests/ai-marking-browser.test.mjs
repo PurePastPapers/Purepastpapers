@@ -275,7 +275,7 @@ test('Build a Test marks more than five typed answers in order and reviews handw
 });
 
 
-test('AS Statistics shows AI marking and enables it immediately after saving handwriting', {
+test('AS Statistics shows AI marking and enables it when handwriting autosaves', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 60_000,
 }, async () => {
@@ -292,8 +292,8 @@ test('AS Statistics shows AI marking and enables it immediately after saving han
     assert.equal(await mark.isDisabled(), true);
     await question.getByRole('button', { name: 'Write with Pencil' }).click();
     await writeWithPen(question);
-    await question.getByRole('button', { name: 'Save handwritten answer', exact: true }).click();
-    await question.getByRole('button', { name: 'Answer saved', exact: true }).waitFor();
+    assert.equal(await question.getByRole('button', { name: 'Save handwritten answer', exact: true }).count(), 0);
+    await question.getByRole('status').getByText(/Saved on this device/).waitFor();
     assert.equal(await mark.isEnabled(), true);
     await mark.click();
     await question.getByRole('img', { name: 'Preview of the handwriting selected for marking' }).waitFor();
