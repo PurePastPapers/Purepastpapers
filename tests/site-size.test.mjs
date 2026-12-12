@@ -21,6 +21,8 @@ test('deployment excludes review inputs and preserves declared textbook runtime 
     'js/vendor/flashcards/sql-wasm-node.cjs', 'assets/references/maths-textbook-contents/P1.png',
     'data/packs/edxialmaths/EDX_IAL_P1_2025_JUNE.json', 'data/edxialmaths-assets/EDX_IAL_P1_2025_JUNE.json',
     'data/specs/EDX_IAL_MATH_YMA01.json',
+    'data/packs/edxurdu/EDX_1UR0_2020_NOVEMBER_1F.json', 'data/edxurdu-assets/EDX_1UR0_2020_NOVEMBER_1F.json',
+    'data/packs/ocrgcselatin/OCR_J282_2024_JUNE_04.json', 'data/ocrgcselatin-assets/OCR_J282_2024_JUNE_04.json',
     '.agents/rules/purepastpapers.md', '.wrangler/state.json', '.env.production',
   ];
   const subjects = JSON.parse(readFileSync(path.join(root, 'data/subjects.json'), 'utf8'));

@@ -7,11 +7,11 @@ See [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platfo
 
 ## Audit measurement (12 December 2026)
 
-- **Tracked published assets:** **15,318 files** (`6,333,260,673 bytes` / `6,039.87 MiB`), down from 15,508 files (`6,185.75 MiB`) after excluding `.agents/`, `assets/references/`, Node-only `js/vendor/flashcards/sql-wasm-node.cjs`, and the staged `EDX_IAL_MATH_YMA01` (`edxialmaths`) packs/assets/spec in `.assetsignore`.
+- **Tracked published assets:** **15,282 files** (`6,325,219,853 bytes` / `6,032.20 MiB`), down from 15,508 files (`6,185.75 MiB`) after deleting 12 orphaned examiner-report `.webp` images and excluding `.agents/`, `assets/references/`, Node-only `js/vendor/flashcards/sql-wasm-node.cjs`, staged `EDX_IAL_MATH_YMA01` (`edxialmaths`), and 24 unindexed `edxurdu` (`1F`) / `ocrgcselatin` (`03`/`04`) files in `.assetsignore`.
 - **Build-time data cache (`tools/perf/build-data-cache.mjs`):** adds **690 files** (`689` hashed files in `data/cache/` + `data/cache-manifest.json`, ~`275.7 MiB` total; heaviest subject pack bundle `EDX_IGCSE_MATH_4MA1` at `10.58 MiB`).
-- **Total deployed to Cloudflare Workers:** **16,008 files** (`3,992` files of headroom under the `20,000`-file cap enforced by `tests/site-size.test.mjs`).
+- **Total deployed to Cloudflare Workers:** **15,972 files** (`4,028` files of headroom under the `20,000`-file cap enforced by `tests/site-size.test.mjs`).
 - **Largest single file:** `data/gcsegeog-assets/AQA_8035_2023_JUNE_01.json` (`10,400,790 bytes` / `9.92 MiB`), well below Cloudflare's `25 MiB` per-file limit.
-- **Image catalogues:** all `5,701` published `data/*-assets/*.json` catalogues use lossless WebP (`VP8L`, 0 PNGs). Newer text-heavy/humanities subjects with >45 KiB/image averages remain candidates for `python3 tools/assets/compact.py --slug <subject>`.
+- **Image catalogues:** all `5,689` published `data/*-assets/*.json` catalogues use lossless WebP (`VP8L`, 0 PNGs). Newer text-heavy/humanities subjects with >45 KiB/image averages remain candidates for `python3 tools/assets/compact.py --slug <subject>`.
 
 ## Previous audit measurement (28 November 2026)
 
