@@ -33,9 +33,23 @@ function catalogueSourcePair(question, paper) {
     sourceUrl(unitUrl) || (validHash(unitHash) && validHash(paperHash))) ? 'matched' : 'links only';
 }
 
+function stimulusReason(question) {
+  const note = question.context?.required_stimulus_unavailable;
+  if (typeof note !== 'string') return 'required stimulus unavailable; reason unspecified';
+  if (/copyright|permission/i.test(note)) return 'required stimulus redacted or permission unconfirmed';
+  if (/recording|audio/i.test(note)) {
+    return /not public|available to centres/i.test(note)
+      ? 'required audio restricted to centres'
+      : 'required audio unavailable';
+  }
+  if (/video/i.test(note)) return 'required video unavailable';
+  return 'required stimulus unavailable; reason unspecified';
+}
+
 // Inspection only. The review probe below never enters the generated routing
 // table. A catalogue URL or a successful probe is not a source or rights review.
 export function auditEvidenceReason(question, paper, gap, probeRoute) {
+  if (gap === 'required stimulus unavailable') return stimulusReason(question);
   if (gap === 'non-written evidence or automatic credit') {
     if (question.response_type === 'automatic_credit') return 'automatic credit';
     return question.provenance?.recording_archive_sha256 ? 'recording required' : 'other response format';

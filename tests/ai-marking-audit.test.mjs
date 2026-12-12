@@ -47,3 +47,14 @@ test('scope gaps and exact holds keep their independent categories', () => {
   'grouped dependency with unverified combined rubric');
   assert.equal(classify({...question, question_id: 'AQA_7405_2019_JUNE_02_Q02_3'}), 'specific source defect');
 });
+
+test('stimulus notices keep rights restrictions separate from missing media', () => {
+  const withNotice = required_stimulus_unavailable => ({...question, context: {required_stimulus_unavailable}});
+  assert.equal(classify(withNotice('The public insert removes this extract for copyright restrictions.')),
+    'required stimulus redacted or permission unconfirmed');
+  assert.equal(classify(withNotice('This question needs the listening recording, which is not public.')),
+    'required audio restricted to centres');
+  assert.equal(classify(withNotice('The original audio is unavailable here.')), 'required audio unavailable');
+  assert.equal(classify(withNotice('The video extract is unavailable here.')), 'required video unavailable');
+  assert.equal(classify(withNotice(true)), 'required stimulus unavailable; reason unspecified');
+});

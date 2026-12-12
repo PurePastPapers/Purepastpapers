@@ -14,11 +14,15 @@ The denominator is **119,231 positive-tariff records** from enabled packs, group
 | Part scheme missing or scope unverified | 6,510 |
 | Question or scheme crop missing, both paper links recorded | 2,186 |
 | Pack route, crop path or prerequisite incomplete | 827 |
-| Required stimulus unavailable | 541 |
 | Question or scheme provenance conflicts with catalogue | 457 |
+| Required audio restricted to centres | 420 |
 | Grouped dependency with unverified combined rubric | 118 |
+| Required audio unavailable | 53 |
+| Required stimulus redacted or permission unconfirmed | 34 |
+| Required stimulus unavailable with unspecified reason | 22 |
 | Recording required | 22 |
 | Other response format | 19 |
+| Required video unavailable | 12 |
 | Explicitly held source defect | 6 |
 | Automatic credit | 3 |
 | Documented part tariff discrepancy | 2 |
