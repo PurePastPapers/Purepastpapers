@@ -27,7 +27,7 @@ import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
-import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
+import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
@@ -1884,7 +1884,7 @@ export async function mount(element, context) {
     const changing = Boolean(go?.complete);
     const canUndo = entry.parts.some((part) => { const attempt = go?.parts.get(part.question_id); return attempt && !attempt.waiting && (attempt.inline || attempt.mark_edits?.length); });
     const goes = goOptions(id).length;
-    return html`<article class="qcard qgroup ${selected ? 'is-selected' : ''}" data-group="${id}">
+    return html`<article data-question-flow class="qcard qgroup ${selected ? 'is-selected' : ''}" data-group="${id}">
       <span class="qcard__select">
         <input type="checkbox" class="tree__check" data-select="${id}" ${selected ? 'checked' : ''} aria-label="Add ${ref} to set" />
       </span>
@@ -1899,7 +1899,7 @@ export async function mount(element, context) {
           ${synergyPracticeResourcePanel([paper])}
           ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}
-          <div class="qgroup__intro">${linkedIntro(entry, { openContexts: state.contextQuestions })}</div>
+          <div class="qgroup__intro">${linkedIntro(entry)}</div>
           ${entry.parts.map((part) => {
             const uses = linkedUses(part, entry);
             const partId = part.question_id;
@@ -1925,6 +1925,7 @@ export async function mount(element, context) {
               </div>
             </section>`;
           })}
+          ${linkedReferences(entry, { openContexts: state.contextQuestions })}
           ${reportOpen ? reportPanel({ key: id, units: entry.parts, paper, view: schemeOpen ? 'scheme' : 'question', label: `${entry.parts.length} parts`, group: true, closeAttr: html`data-report="${id}"` }) : ''}
           <div class="qgroup__foot">
             ${schemeOpen
@@ -2266,7 +2267,7 @@ export async function mount(element, context) {
       if (question && !body.hasChildNodes()) {
         setHtml(body, html`<p class="small muted">${question.is_linked_group ? linkedRef(question, bundle.papersById) : questionRef(question, bundle.papersById)}</p>
           ${question.is_linked_group
-            ? html`${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part, question))}`
+            ? html`<div class="stack" data-question-flow>${linkedIntro(question)}${question.parts.map(part => linkedPartBody(part, question))}${linkedReferences(question)}</div>`
             : questionBody(question)}`);
       }
     }

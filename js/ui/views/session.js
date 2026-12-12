@@ -24,7 +24,7 @@ import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '..
 import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
-import { linkedIntro, linkedNote, linkedPartBody, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
@@ -919,8 +919,8 @@ export async function mount(element, context) {
   function linkedParts(item, { scheme = false, fit = false, placeholder = 'Type your working here, or answer on paper.' } = {}) {
     const { entry } = item;
     return html`${linkedNote(entry)}
-      <div data-zoom-body ${fit ? 'data-fit' : ''}>
-        <div class="qgroup__intro">${linkedIntro(entry)}</div>
+      <div data-zoom-body data-question-flow ${fit ? 'data-fit' : ''}>
+        <div class="qgroup__intro">${linkedIntro(entry, { showJump: !scheme })}</div>
         ${item.questions.map((part) => {
           const label = linkedPartLabel(part, entry);
           const uses = linkedUses(part, entry);
@@ -935,6 +935,7 @@ export async function mount(element, context) {
                   <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
           </section>`;
         })}
+        ${linkedReferences(entry)}
       </div>`;
   }
 
@@ -1260,13 +1261,14 @@ export async function mount(element, context) {
                     <h2 class="h2">${fullPaper ? linkedRef(entry) : `Question ${index + 1}`}</h2>
                     <div class="row row--tight">${item.questions.some((part) => session.flagged[part.question_id]) ? html`<span class="tag">${icon('flag', { size: 13 })} Flagged</span>` : ''} ${marksPill(entry.marks)}</div>
                   </header>
-                  <details class="fold">
+                  <details class="fold" data-question-flow>
                     <summary>Show the question</summary>
                     ${linkedIntro(entry)}
                     ${item.questions.map((part) => html`<section class="stack stack--sm qgroup__part">
                       <h3 class="field__label">Part ${linkedPartLabel(part, entry)}</h3>
                       ${linkedPartBody(part, entry)}
                     </section>`)}
+                    ${linkedReferences(entry)}
                   </details>
                   ${item.questions.map((part) => {
                     const label = linkedPartLabel(part, entry);
@@ -1449,13 +1451,14 @@ export async function mount(element, context) {
                       <span class="spacer"></span>
                       ${anyMarked ? html`<span class="review-card__marks">${sum(marks, (mark) => mark || 0)}/${item.entry.marks}</span>` : html`<span class="small muted">Not marked</span>`}
                     </summary>
-                    <div class="stack" style="padding-top:12px">
+                    <div class="stack" style="padding-top:12px" data-question-flow>
                       ${linkedIntro(item.entry)}
                       ${item.questions.map((part, index) => html`<section class="stack stack--sm qgroup__part">
                         <h3 class="field__label">Part ${linkedPartLabel(part, item.entry)} · ${marks[index] ?? 'Unmarked'}/${part.marks}</h3>
                         ${linkedPartBody(part, item.entry)}
                         ${answerAndScheme(part, html`<p class="label">Mark scheme</p>${markSchemeBody(part, {wholeQuestion: false})}`)}
                       </section>`)}
+                      ${linkedReferences(item.entry)}
                       ${reportFold({key, units: item.questions, paper: bundle.papersById.get(item.entry.paper_id), group: true})}
                     </div>
                   </details>`;

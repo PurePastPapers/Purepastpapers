@@ -110,6 +110,17 @@ async function trimBlankSpace(img) {
   await (img.decode ? img.decode().catch(() => null) : null);
 }
 
+/** Move focus to the scored prompt without changing the app's route or hiding its setup. */
+export function installQuestionPromptJumps(root = document) {
+  root.addEventListener('click', event => {
+    const button = event.target.closest?.('[data-question-prompt-jump]');
+    const prompt = button?.closest('[data-question-flow]')?.querySelector('[data-question-prompt]');
+    if (!prompt) return;
+    prompt.focus({ preventScroll: true });
+    prompt.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+}
+
 /** Measure long lists as pupils approach each card, before its answer box comes into view. */
 export function observeQuestionLayouts(grids, fit) {
   if (!('IntersectionObserver' in window)) {
@@ -148,7 +159,7 @@ export async function placeQuestion(grid, { body, card, available, answer = ANSW
   }
   await Promise.all(images.map(loaded));
   if (!grid.isConnected || !isCurrent()) return;
-  await Promise.all(images.map(trimBlankSpace));
+  await Promise.all(images.filter(img => !img.closest('[data-question-required-context]')).map(trimBlankSpace));
   if (!grid.isConnected || !isCurrent()) return;
   let width = 0; // widest the question's images may be in the current layout
   const scale = (k) => {
@@ -186,7 +197,8 @@ export async function placeQuestion(grid, { body, card, available, answer = ANSW
   width = Math.max(240, grid.clientWidth - Math.max(SIDE_MIN, grid.clientWidth * SIDE_SHARE) - gap - padding);
   search(READ_MIN, READ_MAX, room);
   if (!fits(room)) {
-    grid.dataset.qlayout = 'long';
+    // An inline setup and its scored prompt should scroll together with the page.
+    if (!body.querySelector('[data-question-required-context]')) grid.dataset.qlayout = 'long';
     scale(LONG_READ);
     grid.style.setProperty('--qfit-room', `${room}px`);
     return;
