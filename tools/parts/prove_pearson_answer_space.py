@@ -241,7 +241,7 @@ def check_crop(question, asset, detected, page, raster):
                                         round((left + original.width) / w, 8), round((top + b) / h, 8)]}
         for a, b in slices
     ]
-    return {
+    receipt = {
         'marks': question['marks'], 'original_sha256': digest,
         'result_sha256': sha256(replacement), 'rows': slices,
         'original_source_regions': [region], 'source_regions': regions,
@@ -250,7 +250,10 @@ def check_crop(question, asset, detected, page, raster):
         'original_height': original.height, 'result_height': preview.height,
         'tariff_pixel_bounds': [mark_cols[0], mark_rows[0], mark_cols[1], mark_rows[1]],
         'registered_ink_share': match,
-    }, preview
+    }
+    if 'own_rows_from_full' in question['provenance']:
+        receipt['original_own_rows_from_full'] = question['provenance']['own_rows_from_full']
+    return receipt, preview
 
 
 def prove_paper(root, sources, pack_name, candidates, previous_holds, previews):

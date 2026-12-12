@@ -58,6 +58,9 @@ def apply_answer_space(assets, units, review):
         page_pixels = crop['source_region_page_pixels']
         if provenance['source_regions'] not in (crop['original_source_regions'], regions):
             raise ValueError(f"{unit['question_id']}: source regions changed since answer-space review")
+        earlier_rows = provenance.get('own_rows_from_full')
+        if earlier_rows is not None and earlier_rows != crop.get('original_own_rows_from_full'):
+            raise ValueError(f"{unit['question_id']}: reviewed full-question rows changed")
         if len(regions) != len(page_pixels) or len(regions) != len(crop['rows']):
             raise ValueError(f"{unit['question_id']}: crop fragments lack source geometry")
         asset = Path(unit['content']['question_image_url']).name
@@ -71,3 +74,4 @@ def apply_answer_space(assets, units, review):
         assets[asset] = result
         provenance['source_regions'] = regions
         provenance['source_region_page_pixels'] = page_pixels
+        provenance.pop('own_rows_from_full', None)
