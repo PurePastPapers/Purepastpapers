@@ -1828,7 +1828,8 @@
       "scheme_question_number": "10",
       "context": {
         "full_question_image_url": "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_full.webp",
-        "stem_image_url": "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_U02_context.webp"
+        "stem_image_url": "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_U02_context.webp",
+        "lead_in_image_url": "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -1950,7 +1951,13 @@
       "part_label": "(b)–(c)",
       "depends_on_question_ids": [
         "EDX_9MA0_2025_JUNE_02_Q10_U01"
-      ]
+      ],
+      "lead_in_overlap": {
+        "lead": "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_U02_leadin.webp",
+        "stems": [
+          "assets/maths/EDX_9MA0_2025_JUNE_02/Q10_U02_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9MA0_2025_JUNE_02_Q11_U01",
@@ -2372,7 +2379,13 @@
       "part_label": "(c)–(d)–(e)",
       "depends_on_question_ids": [
         "EDX_9MA0_2025_JUNE_02_Q11_U01"
-      ]
+      ],
+      "lead_in_overlap": {
+        "lead": "assets/maths/EDX_9MA0_2025_JUNE_02/Q11_U02_leadin.webp",
+        "stems": [
+          "assets/maths/EDX_9MA0_2025_JUNE_02/Q11_U02_context.webp"
+        ]
+      }
     },
     {
       "question_id": "EDX_9MA0_2025_JUNE_02_Q12_U01",

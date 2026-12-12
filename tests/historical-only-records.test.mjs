@@ -7,11 +7,17 @@ import { test } from 'node:test';
 test('historical-only question records stay out of papers and custom tests', async () => {
   const root = new URL('../data/packs/', import.meta.url);
   let seen = 0;
-  for (const slug of await readdir(root, { withFileTypes: true })) {
-    if (!slug.isDirectory()) continue;
-    for (const file of await readdir(new URL(`${slug.name}/`, root))) {
-      if (!file.endsWith('.json')) continue;
-      const pack = JSON.parse(await readFile(new URL(`${slug.name}/${file}`, root), 'utf8'));
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    const packUrls = [];
+    if (entry.isDirectory()) {
+      for (const file of await readdir(new URL(`${entry.name}/`, root))) {
+        if (file.endsWith('.json')) packUrls.push(new URL(`${entry.name}/${file}`, root));
+      }
+    } else if (entry.name.endsWith('.json') && entry.name !== 'index.json') {
+      packUrls.push(new URL(entry.name, root));
+    }
+    for (const packUrl of packUrls) {
+      const pack = JSON.parse(await readFile(packUrl, 'utf8'));
       const listed = new Set((pack.papers || []).flatMap(paper => paper.question_ids || []));
       for (const question of pack.questions || []) {
         if (!question.historical_only) continue;
