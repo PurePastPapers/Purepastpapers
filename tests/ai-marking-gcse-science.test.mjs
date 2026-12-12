@@ -2,17 +2,23 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import review from '../js/data/ai-marking-gcse-science-review.js';
+import archiveReview from '../js/data/ai-marking-gcse-science-archive-review.js';
+import synergyReview from '../js/data/ai-marking-synergy-review.js';
 import { aiMarkingCandidate, evidenceHolds } from '../js/data/ai-marking-evidence.js';
 import { loadOfficialImages, resolveOfficialQuestion, resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
 
-const bankFor = paper => paper.startsWith('AQA_8462_') ? 'aqagcsechem' : 'aqatrilogy';
+const banks = { 8461: 'aqagcsebio', 8462: 'aqagcsechem', 8464: 'aqatrilogy', 8465: 'aqasynergy' };
+const bankFor = paper => banks[paper.split('_')[1]];
 const packPath = paper => `/data/packs/${bankFor(paper)}/${paper}.json`;
 const bundlePath = paper => `/data/${bankFor(paper)}-assets/${paper}.json`;
 const read = async path => JSON.parse(await readFile(new URL('..' + path, import.meta.url), 'utf8'));
 
 test('AQA GCSE science admits exactly the pinned scoring units and tariffs', async () => {
-  assert.ok(Object.keys(review).length > 0);
-  for (const [paper, {parts}] of Object.entries(review)) {
+  assert.ok(Object.keys(archiveReview).length > 0);
+  for (const paper of Object.keys(archiveReview)) {
+    assert.equal(Object.hasOwn(review, paper) || Object.hasOwn(synergyReview, paper), false, paper);
+  }
+  for (const [paper, { parts }] of Object.entries({ ...review, ...archiveReview })) {
     const pack = await read(packPath(paper));
     const fetcher = async url => {
       const { origin, pathname } = new URL(url);
@@ -72,4 +78,23 @@ test('the 2023 Trilogy calculation requiring a separately issued equations sheet
   assert.ok(q);
   assert.equal(aiMarkingCandidate(q), false);
   assert.equal(resolvePackQuestion(q, questions, bankFor(paper), false), null);
+});
+
+
+test('archive parts with cropped prompts, adjacent response areas, or practical evidence stay held', async () => {
+  const cases = [
+    ['AQA_8465_2022_JUNE_3F', '01_1'],
+    ['AQA_8465_2023_JUNE_1F', '07_3'],
+    ['AQA_8461_2023_JUNE_1F', '03_2'],
+    ['AQA_8461_2023_JUNE_1H', '03_4'],
+    ['AQA_8462_2022_JUNE_1F', '07_3'],
+  ];
+  for (const [paper, label] of cases) {
+    const { questions } = await read(packPath(paper));
+    const id = paper + '_Q' + label;
+    const question = questions.find(item => item.question_id === id);
+    assert.ok(question, id);
+    assert.equal(aiMarkingCandidate(question), false, id);
+    assert.equal(resolvePackQuestion(question, questions, bankFor(paper), false), null, id);
+  }
 });
