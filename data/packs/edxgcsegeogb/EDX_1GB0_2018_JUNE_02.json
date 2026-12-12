@@ -24,7 +24,9 @@
         "EDX_1GB0_2018_JUNE_02_Q01A",
         "EDX_1GB0_2018_JUNE_02_Q01B",
         "EDX_1GB0_2018_JUNE_02_Q01C",
-        "EDX_1GB0_2018_JUNE_02_Q02A",
+        "EDX_1GB0_2018_JUNE_02_Q02A_I",
+        "EDX_1GB0_2018_JUNE_02_Q02A_II",
+        "EDX_1GB0_2018_JUNE_02_Q02A_III",
         "EDX_1GB0_2018_JUNE_02_Q02B",
         "EDX_1GB0_2018_JUNE_02_Q03A",
         "EDX_1GB0_2018_JUNE_02_Q03B",
@@ -334,7 +336,7 @@
       "part_label": "(c)"
     },
     {
-      "question_id": "EDX_1GB0_2018_JUNE_02_Q02A",
+      "question_id": "EDX_1GB0_2018_JUNE_02_Q02A_I",
       "parent_question_id": "EDX_1GB0_2018_JUNE_02_Q02",
       "paper_id": "EDX_1GB0_2018_JUNE_02",
       "subject_id": "EDX_GCSE_GEOG_1GB0",
@@ -354,25 +356,22 @@
       "year": 2018,
       "series": "June",
       "question_number": "02",
-      "marks": 4,
-      "estimated_minutes": 4,
+      "marks": 1,
+      "estimated_minutes": 1,
       "difficulty": "medium",
       "include_in_custom_pool": true,
       "crossover_spec_points": [],
-      "preview_text": "2 (a) Study Figure 2 which is a photograph of part of the coastline of Suffolk, looking northwards. N Figure 2 (i) State the process that moves sediment along this coastline. (ii) Identify which one of the following is the most likely direction of sediment movement along this coastline. A east to we",
-      "scheme_scope": "full_question",
+      "preview_text": "State the process that moves sediment along this coastline.",
+      "scheme_scope": "part",
       "context": {
+        "stem_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_shared_coastline.webp",
+        "full_question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_prompt.webp",
         "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf#page=4",
-        "official_resources": [
-          {
-            "label": "Official question paper",
-            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf"
-          }
-        ]
+        "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf"
       },
       "content": {
-        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_prompt.webp",
-        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_scheme.webp"
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_I_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_I_scheme.webp"
       },
       "provenance": {
         "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf",
@@ -383,19 +382,10 @@
           {
             "page": 4,
             "bbox": [
-              0.055,
-              0.09571,
-              0.945,
-              0.86304
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.06723,
-              0.945,
-              0.10971
+              0.062156,
+              0.602217,
+              0.866826,
+              0.642602
             ]
           }
         ],
@@ -403,32 +393,217 @@
           {
             "page": 4,
             "bbox": [
-              0.055,
-              0.60268,
-              0.945,
-              0.74193
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.055,
-              0.07816,
-              0.945,
-              0.39031
+              0.114213,
+              0.584337,
+              0.883469,
+              0.656785
             ]
           }
         ],
-        "review_status": "automated_source_checks",
+        "review_status": "visually_reviewed",
         "reviewer_type": "model",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "reviewer": "Codex source-region visual review",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.062156,
+              0.093837,
+              0.860106,
+              0.598653
+            ]
+          }
+        ]
       },
       "primary_spec_points": [
         "EDX_1GB0_PHYS_L1"
       ],
-      "part_label": "(a)"
+      "part_label": "(a)(i)",
+      "multiple_choice": false
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_02_Q02A_II",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_02_Q02",
+      "paper_id": "EDX_1GB0_2018_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2018,
+      "series": "June",
+      "question_number": "02",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Identify the most likely direction of sediment movement along this coastline.",
+      "scheme_scope": "part",
+      "context": {
+        "stem_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_shared_coastline.webp",
+        "full_question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_prompt.webp",
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf#page=4",
+        "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_II_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_II_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf",
+        "question_source_sha256": "bb106eb849899a410cdb5255295d3783f4c218249ad621f716718e76b317ac21",
+        "scheme_source_sha256": "b03e78bf0cbb617d6902fb03e128ee2cc7db21cf827a26980bb96fbaf49f3853",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.062156,
+              0.680612,
+              0.866826,
+              0.864722
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.114213,
+              0.657973,
+              0.883469,
+              0.744673
+            ]
+          }
+        ],
+        "review_status": "visually_reviewed",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7,
+        "reviewer": "Codex source-region visual review",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.062156,
+              0.093837,
+              0.860106,
+              0.598653
+            ]
+          }
+        ]
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_PHYS_L1"
+      ],
+      "part_label": "(a)(ii)",
+      "multiple_choice": true
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_02_Q02A_III",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_02_Q02",
+      "paper_id": "EDX_1GB0_2018_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2018,
+      "series": "June",
+      "question_number": "02",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "Explain one reason for your answer to (a)(ii).",
+      "scheme_scope": "part",
+      "context": {
+        "stem_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_shared_coastline.webp",
+        "full_question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_prompt.webp",
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf#page=4",
+        "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf"
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_III_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_III_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf",
+        "question_source_sha256": "bb106eb849899a410cdb5255295d3783f4c218249ad621f716718e76b317ac21",
+        "scheme_source_sha256": "b03e78bf0cbb617d6902fb03e128ee2cc7db21cf827a26980bb96fbaf49f3853",
+        "source_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.062156,
+              0.066517,
+              0.866826,
+              0.10809
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.114213,
+              0.074824,
+              0.883469,
+              0.35274
+            ]
+          }
+        ],
+        "review_status": "visually_reviewed",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7,
+        "reviewer": "Codex source-region visual review",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.062156,
+              0.093837,
+              0.860106,
+              0.598653
+            ]
+          }
+        ]
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_PHYS_L1"
+      ],
+      "part_label": "(a)(iii)",
+      "depends_on_question_ids": [
+        "EDX_1GB0_2018_JUNE_02_Q02A_II"
+      ],
+      "multiple_choice": false
     },
     {
       "question_id": "EDX_1GB0_2018_JUNE_02_Q02B",
@@ -2634,6 +2809,104 @@
         "EDX_1GB0_SKILL_F1"
       ],
       "part_label": "(d)"
+    },
+    {
+      "question_id": "EDX_1GB0_2018_JUNE_02_Q02A",
+      "parent_question_id": "EDX_1GB0_2018_JUNE_02_Q02",
+      "paper_id": "EDX_1GB0_2018_JUNE_02",
+      "subject_id": "EDX_GCSE_GEOG_1GB0",
+      "qualifications": [
+        "1GB0"
+      ],
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "board": "Edexcel",
+      "level": "GCSE",
+      "subject": "Geography B",
+      "subject_category": "Humanities (Essay)",
+      "spec_code": "1GB0",
+      "qualification_code": "1GB0",
+      "component": "02",
+      "module_id": "02",
+      "year": 2018,
+      "series": "June",
+      "question_number": "02",
+      "marks": 4,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "include_in_custom_pool": true,
+      "crossover_spec_points": [],
+      "preview_text": "2 (a) Study Figure 2 which is a photograph of part of the coastline of Suffolk, looking northwards. N Figure 2 (i) State the process that moves sediment along this coastline. (ii) Identify which one of the following is the most likely direction of sediment movement along this coastline. A east to we",
+      "scheme_scope": "full_question",
+      "context": {
+        "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf#page=4",
+        "official_resources": [
+          {
+            "label": "Official question paper",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf"
+          }
+        ]
+      },
+      "content": {
+        "question_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_prompt.webp",
+        "mark_scheme_image_url": "assets/edxgcsegeogb/EDX_1GB0_2018_JUNE_02/Q02A_scheme.webp"
+      },
+      "provenance": {
+        "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_que_20180606.pdf",
+        "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-B/2016/exam-materials/1GB0_02_rms_20180822.pdf",
+        "question_source_sha256": "bb106eb849899a410cdb5255295d3783f4c218249ad621f716718e76b317ac21",
+        "scheme_source_sha256": "b03e78bf0cbb617d6902fb03e128ee2cc7db21cf827a26980bb96fbaf49f3853",
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.09571,
+              0.945,
+              0.86304
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.06723,
+              0.945,
+              0.10971
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.055,
+              0.60268,
+              0.945,
+              0.74193
+            ]
+          },
+          {
+            "page": 5,
+            "bbox": [
+              0.055,
+              0.07816,
+              0.945,
+              0.39031
+            ]
+          }
+        ],
+        "review_status": "automated_source_checks",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "primary_spec_points": [
+        "EDX_1GB0_PHYS_L1"
+      ],
+      "part_label": "(a)",
+      "historical_only": true
     }
   ]
 }
