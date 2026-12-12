@@ -2731,7 +2731,8 @@
       "context": {
         "full_question_image_url": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_full.webp",
         "stem_image_url": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_U02_context.webp",
-        "full_scheme_image_url": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_scheme.webp"
+        "full_scheme_image_url": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_scheme.webp",
+        "lead_in_image_url": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_U02_leadin.webp"
       },
       "provenance": {
         "review_status": "model_reviewed",
@@ -2898,7 +2899,13 @@
       "part_label": "(b)",
       "depends_on_question_ids": [
         "EDX_8MA0_SAMPLE_01_Q17_U01"
-      ]
+      ],
+      "lead_in_overlap": {
+        "lead": "assets/maths/EDX_8MA0_SAMPLE_01/Q17_U02_leadin.webp",
+        "stems": [
+          "assets/maths/EDX_8MA0_SAMPLE_01/Q17_U02_context.webp"
+        ]
+      }
     }
   ],
   "build_signature": "5ed07350340340f7d883af67b30ea1b96ab036cf15e5eeefbf68d0ee401e3ca3"
