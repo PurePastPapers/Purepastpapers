@@ -46,6 +46,42 @@ RESEARCH_SETUP = {'page': 6, 'bbox': [0.07008, 0.292, 0.903079, 0.448485]}
 CHECKED_CHOICES = {(NOVEMBER_2021_PAPER_1, label) for label in ('03.3', '03.6')}
 ALLOWED_CONTEXT = {'official_resources', 'full_question_pdf_url', 'full_scheme_pdf_url', 'official_scheme_required', 'stem_image_url'}
 
+# Exact official question crops reviewed where the shared image is unneeded.
+# Coordinates are the page and vertical bounds in original PDF points. An
+# empty tuple means the selected prompt and rubric stand on their own.
+IMAGE_CONTEXT_REPAIRS = {
+    NOVEMBER_2021_PAPER_2: {
+        '07.3': (),  # Standard deviations are compared, without reading values from the graph.
+        '07.4': (),  # The trap estimate is a separate method with no graph input.
+        '08.2': ((18, 60, 337),),  # Table 3 only. The inherited medfly text and conversion graphs are irrelevant.
+        '10.6': ((30, 61, 99), (31, 61, 116)),  # The FEL definition and the circular-economy setup.
+    },
+    'AQA_7447_2022_JUNE_01': {
+        '05.4': (),  # The independent container experiment does not use the loft-insulation costs.
+        '07.1': ((19, 62, 163),),  # Keep the printed description of how the gravimetric analyser works.
+        '07.2': ((19, 62, 163),),
+        '07.4': ((19, 62, 86),),  # The definition of PM10, without apparatus or annual trends.
+        '08.2': ((22, 62, 252),),  # The written El Niño and La Niña setup, without the graph.
+        '08.4': (),
+        '08.5': (),
+    },
+    'AQA_7447_2024_JUNE_01': {
+        '02.3': (),  # The turbine comparison does not use the UK generation graph.
+        '03.2': ((8, 62, 415),),  # Keep the complete USLE table, equation and variable definitions.
+        '03.4': ((8, 375, 395),),  # The printed definition of the C factor.
+        '04.2': ((10, 62, 98),),  # Keep the HS2 setup and omit the preceding soil table.
+        '04.3': (),
+        '04.5': ((13, 279, 326),),  # The printed correlation setup, independent of the measured values.
+        '06.2': (),  # Neither the proxy-data explanation nor the following general questions use Figure 6.
+        '06.3': (),
+        '06.4': (),
+        '07.2': (),  # The soil-fertility explanation is independent of the funnel.
+        '08.2': (),  # Naming a technique other than drilling does not use the cross-section.
+        '10.2': (),  # The statistical comparison is specified in the selected question.
+    },
+}
+
+
 
 def digest(raw):
     return sha256(raw).hexdigest()
@@ -125,8 +161,17 @@ def pins_for(doc, regions, asset):
     return None
 
 
-def part_regions(pid, unit):
+def part_regions(pid, unit, qdoc):
     prompt, stem = unit['regions'], unit['context_regions']
+    reviewed = IMAGE_CONTEXT_REPAIRS.get(pid, {}).get(unit['label'])
+    if reviewed is not None:
+        # These are text/table windows, never regenerated or transcribed data.
+        stem = [
+            {'page': page, 'bbox': [0.07008, round(top / qdoc[page - 1].rect.height, 7),
+                                    0.903079, round(bottom / qdoc[page - 1].rect.height, 7)]}
+            for page, top, bottom in reviewed
+        ]
+        return prompt, stem
     if pid != NOVEMBER_2021_PAPER_1 or unit['parent'] != '03':
         return prompt, stem
     part = unit['label']
@@ -183,7 +228,7 @@ def check_unit(q, unit, paper, qdoc, sdoc, schemes, labels, bundle):
         return 'extended or levelled rubric needs separate verification'
     if q.get('response_type'):
         return 'nonstandard answer format needs separate verification'
-    expected_prompt, expected_stem = part_regions(pid, unit)
+    expected_prompt, expected_stem = part_regions(pid, unit, qdoc)
     if qregions != expected_prompt:
         return 'question crop bounds differ from source replay'
     if p.get('scheme_fallback') or p.get('scheme_document_kind') or p.get('part_scheme_tariff_discrepancy'):
@@ -258,7 +303,7 @@ def restore_2021_assets(pack, bundle, units, qdoc, sdoc, pid):
             label = q['scheme_question_number']
             if label not in {'03.2', '03.3', '03.4', '03.5', '03.6', '03.7'}:
                 continue
-            prompt, stem = part_regions(pid, units[label])
+            prompt, stem = part_regions(pid, units[label], qdoc)
             prov = q['provenance']
             if label in {'03.3', '03.5'}:
                 restore_crop(qdoc, prompt, Path(q['content']['question_image_url']).name, bundle)
@@ -279,7 +324,33 @@ def restore_2021_assets(pack, bundle, units, qdoc, sdoc, pid):
     bundle['assets'] = dict(sorted(bundle['assets'].items()))
 
 
-def review_paper(cache, pid, repair=False):
+def restore_image_context(pack, bundle, units, qdoc, pid):
+    reviewed = IMAGE_CONTEXT_REPAIRS[pid]
+    rows = {q['scheme_question_number']: q for q in pack['questions']}
+    replaced = set()
+    for label in reviewed:
+        q, unit = rows[label], units[label]
+        prov, context = q['provenance'], q['context']
+        _, stem = part_regions(pid, unit, qdoc)
+        original = unit['context_regions']
+        if (prov['context_regions'] not in (original, stem) or not contains_raster(qdoc, original)
+                or contains_raster(qdoc, stem)):
+            raise ValueError(f'{q["question_id"]}: unexpected original or repaired image context')
+        old_name = Path(context.pop('stem_image_url', '')).name
+        if old_name:
+            replaced.add(old_name)
+        prov['context_regions'] = stem
+        if stem:
+            name = 'CTX_' + digest(json.dumps(stem).encode())[:12] + '.webp'
+            restore_crop(qdoc, stem, name, bundle)
+            context['stem_image_url'] = f'assets/{BANK}/{pid}/{name}'
+    referenced = {Path(q['context'].get('stem_image_url', '')).name for q in pack['questions']}
+    for name in replaced - referenced:
+        bundle['assets'].pop(name)
+    bundle['assets'] = dict(sorted(bundle['assets'].items()))
+
+
+def review_paper(cache, pid, repair=False, repair_images=False):
     pack_path = ROOT / f'data/packs/{BANK}/{pid}.json'
     bundle_path = ROOT / f'data/{BANK}-assets/{pid}.json'
     pack = json.loads(pack_path.read_text())
@@ -312,6 +383,9 @@ def review_paper(cache, pid, repair=False):
             if pid == NOVEMBER_2021_PAPER_1:
                 pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + '\n')
             bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + '\n')
+        repair_context = repair_images and pid in IMAGE_CONTEXT_REPAIRS
+        if repair_context:
+            restore_image_context(pack, bundle, units_by_label, qdoc, pid)
         labels = [hit for hit in alayout.label_hits(sdoc, 1) if hit[1] in units_by_label]
         for q in pack['questions']:
             qid = q['question_id']
@@ -319,6 +393,11 @@ def review_paper(cache, pid, repair=False):
             ledger[qid] = {'marks': q['marks'], 'reason': outcome if isinstance(outcome, str) else 'verified'}
             if not isinstance(outcome, str):
                 parts[qid] = outcome
+            elif repair_context and q['scheme_question_number'] in IMAGE_CONTEXT_REPAIRS[pid]:
+                raise ValueError(f'{qid}: repaired source still fails replay: {outcome}')
+        if repair_context:
+            pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + '\n')
+            bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + '\n')
     return dict(zip(('questionSource', 'schemeSource', 'questionUrl', 'schemeUrl'), hashes + urls), parts=parts), ledger
 
 
@@ -327,6 +406,8 @@ def main():
     parser.add_argument('sources', type=Path, help='Directory containing the checked official PDF pairs.')
     parser.add_argument('--ledger', required=True, type=Path)
     parser.add_argument('--repair-2021', action='store_true', help='Restore the reviewed November 2021 crops before replay.')
+    parser.add_argument('--repair-image-context', action='store_true',
+                        help='Rebuild the individually reviewed text and table context crops from their official pages.')
     args = parser.parse_args()
     packs = json.loads((ROOT / 'data/packs/index.json').read_text())['packs']
     papers = [Path(entry['file']).stem for entry in packs if entry.get('enabled') is not False and
@@ -336,7 +417,7 @@ def main():
         if not PAPER.fullmatch(pid):
             parser.error(f'{pid} needs separate source verification')
         try:
-            record, ledger[pid] = review_paper(args.sources, pid, args.repair_2021)
+            record, ledger[pid] = review_paper(args.sources, pid, args.repair_2021, args.repair_image_context)
         except (OSError, ValueError, KeyError) as error:
             parser.error(f'{pid}: {error}')
         if record['parts']:

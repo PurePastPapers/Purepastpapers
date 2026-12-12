@@ -47,7 +47,7 @@ test('Environmental Science serves only the replayed parts with exact source ima
     }
   }
   assert.equal(scored, 322);
-  assert.equal(eligible, 77);
+  assert.equal(eligible, 100);
 });
 
 test('repaired choices, research setup and selected scheme are all checked before grading', async () => {
@@ -80,4 +80,42 @@ test('repaired choices, research setup and selected scheme are all checked befor
   const held = questions.find(item => item.scheme_question_number === '11.1');
   assert.ok(held);
   assert.equal(aiMarkingCandidate({ ...held, provenance: { ...held.provenance, review_status: 'model_reviewed' } }), false);
+});
+
+test('figure repairs use the correct independent prompt or exact reduced shared crop', async () => {
+  const paper2021 = 'AQA_7447_2021_NOVEMBER_02';
+  const paper2022 = 'AQA_7447_2022_JUNE_01';
+  const paper2024 = 'AQA_7447_2024_JUNE_01';
+  for (const [paper, served, held] of [
+    [paper2021, [['07_3', 1, false], ['08_2', 2, true], ['10_6', 4, true]], ['07_1', '09_3', '10_4']],
+    [paper2022, [['05_4', 4, false], ['07_1', 3, true], ['08_2', 1, true]], ['02_2', '07_3', '08_3']],
+    [paper2024, [['03_2', 2, true], ['04_2', 2, true], ['04_3', 2, false], ['04_5', 1, true]], ['04_1', '06_1', '08_4']],
+  ]) {
+    const { questions } = await read(packPath(paper));
+    const row = part => questions.find(q => q.question_id === `${paper}_Q${part}`);
+    const bundle = await read(bundlePath(paper));
+    for (const [label, marks, hasContext] of served) {
+      const question = row(label);
+      const official = resolvePackQuestion(question, questions, bank, false);
+      assert.equal(official?.maxMarks, marks, question.question_id);
+      assert.equal(official.references.length, hasContext ? 3 : 2);
+      if (!hasContext) continue;
+
+      const missing = { ...question, context: { ...question.context, stem_image_url: undefined } };
+      assert.equal(resolvePackQuestion(missing, questions, bank, false), null);
+      const unrelated = {
+        ...question,
+        context: { ...question.context, stem_image_url: row(held[0]).context.stem_image_url },
+      };
+      assert.equal(resolvePackQuestion(unrelated, questions, bank, false), null);
+      const [stem, prompt] = official.references;
+      const substitute = { assets: { ...bundle.assets, [stem.name]: bundle.assets[prompt.name] } };
+      assert.equal(await loadOfficialImages(official, async () => Response.json(substitute)), null);
+    }
+    for (const label of held) {
+      const question = row(label);
+      assert.ok(question);
+      assert.equal(aiMarkingCandidate(question), false, question.question_id);
+    }
+  }
 });
