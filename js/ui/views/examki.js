@@ -50,7 +50,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-reviews', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-subject-chips', import.meta.url).href;
   document.head.append(stylesheet);
 
   let model;
@@ -201,19 +201,7 @@ export async function mount(element, context) {
         <p>${model.items.length ? `${plural(model.items.length, 'review')} ready.` : 'No reviews due.'}</p>
         ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>Start reviews</a>` : noReviews()}
       </div>
-    </section>
-    ${model.subjects.length && !focusId ? html`<section class="examki-subjects" aria-labelledby="examki-subjects-title">
-      <div class="examki-subjects__head"><h2 id="examki-subjects-title" class="card__title">Study one subject</h2></div>
-      <ul class="examki-subjects__grid">${model.subjects.map(([id, { subject }]) => {
-        const ready = model.items.filter(item => item.subject_id === id).length;
-        const name = subjectName(subject);
-        return html`<li class="card examki-subject" style="${scStyle(subject)}">
-          <h3 class="examki-subject__name">${name}</h3>
-          <p class="examki-subject__ready">${ready ? `${plural(ready, 'review')} ready` : 'No reviews due'}</p>
-          <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(id)}" aria-label="Study ${name}">Study</a>
-        </li>`;
-      })}</ul>
-    </section>` : ''}`;
+    </section>`;
   }
 
   function studyBar() {
