@@ -97,7 +97,7 @@ Each is sized by `estimated_minutes`, or max(1, round(marks × 1.2)), including 
 
 ### 4.1a Subject sessions (`onlySubject`)
 
-The study screen accepts `?subject=<subject_id>`. When that subject is one of the pupil's loaded subjects, `buildPlan` is called with `onlySubject`:
+The study screen and the home accept `?subject=<subject_id>` (on the home, the forecast uses that subject's cards and calibration that subject's reviews). When that subject is one of the pupil's loaded subjects, `buildPlan` is called with `onlySubject`:
 - only that subject is analysed, so fresh-question candidates and `points` come from it alone;
 - cards from other subjects are skipped before they are resolved, so they are neither planned nor counted in `unavailableCards`, `waitingCards` or `readyReviews`;
 - the budget is unchanged: same daily minutes, extra minutes and work done today. A subject session spends today's minutes; it does not add to them.

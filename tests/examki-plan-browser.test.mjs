@@ -222,6 +222,10 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
     assert.ok(await page.getByText('A-Level Planner Maths only', { exact: true }).isVisible(), 'the subject session is labelled');
     assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-tint')), 'the page takes the subject colour');
+    await page.goto(`${base}/#/complete/examki?subject=${subject}`);
+    await page.getByRole('heading', { name: 'Examki: Planner Maths' }).waitFor();
+    assert.match(await page.locator('[data-start], [data-extra]').first().getAttribute('href'), new RegExp(`study\\?subject=${subject}$`),
+      'a subject home starts a subject session');
     await page.goto(`${base}/#/complete/examki/study?subject=NOT_MINE`);
     await page.getByText('That subject is not in your plan', { exact: false }).waitFor();
     assert.equal(await page.locator('.examki-focus').count(), 0);

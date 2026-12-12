@@ -215,6 +215,11 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       if (viewport.width < 500 && process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-mobile.png` });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, `no sideways scroll at ${viewport.width}px`);
+      // A subject page (the home's subject tab) shows only that subject, with no picker of its own.
+      await page.goto(`${base}/#/complete/examki?subject=${other}`);
+      await page.locator('[data-memory]').waitFor();
+      assert.equal(await page.locator('[data-memory-subject]').count(), 0, 'no subject picker on a subject page');
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
       assert.deepEqual(errors, []);
       await context.close();
     }
