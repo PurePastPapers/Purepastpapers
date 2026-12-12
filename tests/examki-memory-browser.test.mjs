@@ -79,7 +79,7 @@ async function fixture(context, base) {
       user_id: authId, updated_at: new Date(now - day).toISOString(),
       progress: {
         enrolled_subjects: [subject, other],
-        preferences: { examki: { dailyMinutes: 5 } },
+        preferences: { examki: { dailyMinutes: 5 }, examkiWalkthroughSeen: true },
         question_attempts: [{ attempt_id: 'history', question_id: 'card-q', subject_id: subject, source_type: 'real_past_paper',
           marks_awarded: 1, max_marks: 2, timestamp: new Date(now - 2 * day).toISOString() }],
       },
@@ -211,7 +211,7 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       await page.locator('[data-memory] [aria-pressed="true"]', { hasText: 'Memory Biology' }).waitFor();
       assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
       assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(3).textContent(), '2 of 2');
-      assert.ok(await page.getByRole('heading', { name: 'Today’s plan' }).isVisible(), 'the rest of the page stays');
+      assert.ok(await page.getByRole('heading', { name: 'Due reviews' }).isVisible(), 'the rest of the page stays');
       if (viewport.width < 500 && process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-mobile.png` });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, `no sideways scroll at ${viewport.width}px`);

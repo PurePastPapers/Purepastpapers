@@ -5,7 +5,7 @@
 import { $, $$, html } from '../core/dom.js';
 import { plural } from '../core/utils.js';
 import { daysUntilBelow, subjectMemory } from '../examki/memory.js';
-import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-2';
+import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-3';
 import { scStyle } from './subject-colours.js';
 import { subjectName } from './ui.js';
 
@@ -34,7 +34,7 @@ function sawNote(memory, view, retention, below) {
   const entry = view ? memory.history.questions.find((question) => question.questionId === view) : null;
   if (entry) {
     const partial = entry.sawtooth?.complete ? '' : ' Its earlier reviews are outside the last 120 days, so only the latest one is drawn.';
-    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and resets to 100% just after each one, because you have just seen the mark scheme. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing.${partial}`;
+    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and resets to 100% just after each one, because you have just seen the mark scheme. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing. Retries on the same day share one marker.${partial}`;
   }
   const partial = memory.history.average?.complete ? '' : ' Some questions’ earlier reviews are outside the last 120 days, so they start at their latest review.';
   return `The average of your ${plural(memory.reviewedCards, 'reviewed question')} in this subject, each counted from its first review. Every review lifts the line. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;

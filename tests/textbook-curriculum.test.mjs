@@ -70,10 +70,11 @@ test('strict textbook selections reject crossover requirements and ambiguous cha
   assert(matchesTextbookSelection(ambiguous,['TB_MATH_P1_6.2','TB_MATH_P1_6.4']));
 });
 
-test('all 1110 source units have valid conservative textbook associations without rewriting official IDs or marks', () => {
+test('all 1117 active source units have valid conservative textbook associations without rewriting official IDs or marks', () => {
   let count = 0;
   for (const {file} of read('data/packs/index.json').packs.filter(p => p.file.startsWith('maths/'))) {
     for (const question of read('data/packs/' + file).questions) {
+      if (question.historical_only) continue;
       const attached = books.attach(question, links[question.question_id]);
       assert.deepEqual(attached.primary_spec_points,question.primary_spec_points);
       assert.equal(attached.question_id,question.question_id);
@@ -83,7 +84,7 @@ test('all 1110 source units have valid conservative textbook associations withou
       count++;
     }
   }
-  assert.equal(count,1110);
+  assert.equal(count,1117);
 });
 
 test('textbook ticks persist separately through account reload and never mark a broad official point', async () => {

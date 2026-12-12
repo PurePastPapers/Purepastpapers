@@ -903,7 +903,7 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
     difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (provenance === 'ai-suggested' && aiFeedback) attempt.ai_feedback = aiFeedback;
-  // Examki's daily plan counts its own practice towards today's goal (js/examki/planner.js).
+  // Preserve the source on attempts that include it, including older Examki attempts.
   if (origin === 'examki') attempt.origin = origin;
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;

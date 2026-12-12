@@ -335,7 +335,8 @@ export function sawtoothChart(container, { from, to, now, solid, projection, gho
   const ticks = [];
   for (let tick = 1; tick >= yMin - 1e-9; tick -= yMin >= 0.5 ? 0.1 : 0.2) ticks.push(Math.round(tick * 100) / 100);
   const fullDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
-  const stamp = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  // Days only: retries minutes apart are not shown as separate times.
+  const stamp = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const top = 34;
   const margin = { ...MARGIN, top, left: 40 };
 
@@ -386,8 +387,9 @@ export function sawtoothChart(container, { from, to, now, solid, projection, gho
         `<path d="M${cx - 5},${top - 14}L${cx + 5},${top - 14}L${cx},${top - 6}Z" fill="${fill}" stroke="var(--series-2)" stroke-width="1.5"/>`;
       let text = '';
       const name = review.first ? 'First review' : good ? 'Reviewed' : review.rating ? 'Missed' : 'Last review';
-      if ((labelled || index === 0 || index === shown.length - 1) && cx - lastLabelX > 78) {
-        text = `<text class="direct-label" x="${Math.min(Math.max(cx, margin.left + 30), width - margin.right - 30)}" y="${top - 20}" text-anchor="middle">${esc(name)}</text>`;
+      const label = review.count > 1 ? `${name} (${review.count} tries)` : name;
+      if ((labelled || index === 0 || index === shown.length - 1) && cx - lastLabelX > 96) {
+        text = `<text class="direct-label" x="${Math.min(Math.max(cx, margin.left + 40), width - margin.right - 40)}" y="${top - 20}" text-anchor="middle">${esc(label)}</text>`;
         lastLabelX = cx;
       }
       return arrow + text;

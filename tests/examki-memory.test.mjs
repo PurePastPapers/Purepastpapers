@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { daysUntilBelow, questionSawtooth, recallAt, replayHistory, STABILITY_BANDS, subjectMemory, subjectSawtooth } from '../js/examki/memory.js';
 import { rateExamkiCard } from '../js/examki/scheduler.js';
+import { createEmptyCard, fsrs, generatorParameters, Rating, State } from '../js/flashcards/vendor/ts-fsrs-5.2.3.mjs';
 
 const NOW = new Date('2026-12-12T10:00:00Z').getTime();
 const DAY = 86_400_000;
@@ -173,4 +174,35 @@ test('the subject sawtooth is the mean of its questions, each counted from its f
   assert.equal(memory.history.questions[0].reviews, 2);
   assert.ok(memory.history.from <= NOW - 20 * DAY);
   assert.equal(memory.history.to, NOW + 30 * DAY);
+});
+
+test('cards reviewed before the learning-step change still replay exactly, and same-day retries share one marker', () => {
+  // Old reviews ran with no learning steps; later ones with the current one- and five-minute steps.
+  const legacy = fsrs(generatorParameters({ enable_fuzz: false, learning_steps: [], relearning_steps: [] }));
+  const plan = [[30, 0], [29, 3], [10, 0]];
+  let native = null;
+  const reviews = [];
+  plan.forEach(([ago, marks], index) => {
+    const at = new Date(NOW - ago * DAY);
+    const grade = marks === 3 ? Rating.Good : Rating.Again;
+    native = legacy.next(native ?? createEmptyCard(at), at, grade).card;
+    reviews.push({ question_id: 'L', marks, max_marks: 3, unaided: true, rating: Rating[grade], reviewed_at: at.toISOString() });
+  });
+  let state = { ...native, due: native.due.toISOString(), last_review: native.last_review.toISOString(), state: State[native.state] };
+  // A retry five minutes after the miss, under the new steps.
+  for (const [minutes, marks] of [[5, 3]]) {
+    const at = new Date(NOW - 10 * DAY + minutes * 60_000);
+    state = rateExamkiCard({ state, marksAwarded: marks, maxMarks: 3, unaided: true, reviewedAt: at }).card;
+    reviews.push({ question_id: 'L', marks, max_marks: 3, unaided: true, rating: 'Good', reviewed_at: at.toISOString() });
+  }
+  const card = queued('L', 'S', state, { revision: 4 });
+  const replay = replayHistory(card, reviews);
+  assert.equal(replay.complete, true, 'the switch between the third and fourth review is found');
+  assert.ok(Math.abs(replay.steps.at(-1).stability - card.stability) < 1e-9);
+
+  const saw = questionSawtooth(replay, { from: NOW - 31 * DAY, to: NOW + 30 * DAY, now: NOW });
+  assert.equal(saw.reviews.length, 3, 'four reviews on three days');
+  assert.deepEqual(saw.reviews.map((review) => review.count), [1, 1, 2]);
+  assert.equal(saw.reviews[2].rating, 'Good', 'a day shows its last result');
+  assert.equal(saw.ghosts.length, 2, 'no grey line for the five-minute curve');
 });

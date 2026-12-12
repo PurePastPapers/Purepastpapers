@@ -639,11 +639,10 @@ export async function mount(element, context) {
   }
 
   function tabs() {
-    if (!leagueData && !examkiAllowed) return '';
+    if (!leagueData) return '';
     return html`<nav class="complete-tabs" aria-label="100% views">
       <button type="button" data-tab="road" aria-pressed="${tab !== 'league'}">Road to 100%</button>
       ${leagueData ? html`<button type="button" data-tab="league" aria-pressed="${tab === 'league'}">Coin league</button>` : ''}
-      ${examkiAllowed ? html`<a href="${links.examki()}">Examki</a>` : ''}
     </nav>`;
   }
 

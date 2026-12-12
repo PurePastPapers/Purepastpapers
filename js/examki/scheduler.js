@@ -36,18 +36,13 @@ export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
     || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
     throw new RangeError('Enter a valid mark before reviewing an Examki question.');
   }
-  // A near miss stays Again on purpose. FSRS treats Hard as a pass: with this retention an
-  // already-learned question rated Hard would not return for about three months, which hides
-  // the dropped mark. Consistent small losses are weighted by the planner's spec-point model.
+  // FSRS treats Hard as a pass. Keep every missed mark in learning or relearning.
   return marksAwarded === maxMarks && unaided === true ? Rating.Good : Rating.Again;
 }
 
-/**
- * Whole exam questions are scheduled in days, never minutes. A same-session retry only tests
- * memory of the mark scheme just read, so a miss returns tomorrow at the earliest.
- */
-export const LEARNING_STEPS = Object.freeze([]);
-export const RELEARNING_STEPS = Object.freeze([]);
+// Newly missed cards retry after one minute. Established cards that lapse retry after five.
+export const LEARNING_STEPS = Object.freeze(['1m']);
+export const RELEARNING_STEPS = Object.freeze(['5m']);
 
 function restoreCard(state, reviewedAt) {
   if (state == null) return createEmptyCard(reviewedAt);

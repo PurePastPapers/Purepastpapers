@@ -7,7 +7,8 @@
 // questions the pupil dropped marks on, so none of this describes a whole subject's knowledge.
 
 import { default_w as FSRS_WEIGHTS, forgetting_curve } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
-import { rateExamkiCard } from './scheduler.js';
+import { createEmptyCard, fsrs, generatorParameters, Rating } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+import { gradeFromMarks, LEARNING_STEPS, RELEARNING_STEPS } from './scheduler.js';
 
 const DAY_MS = 86_400_000;
 
@@ -140,35 +141,70 @@ export function daysUntilBelow(curve, target) {
 // complete. A replay that does not end at the stored stability (history older than the server's
 // 120-day window, or a missing record) is not trusted: only the stored last segment is used.
 
-/** Each review of one card, replayed: when, how it went, and the stability it produced. */
+// Scheduler step settings, newest first. Examki used no learning steps until 12 December 2026
+// (PR 517), then one-minute learning and five-minute relearning steps. A card reviewed across
+// the change was scheduled with the old steps before it and the new ones after.
+const STEP_SETS = Object.freeze([
+  { learning: [...LEARNING_STEPS], relearning: [...RELEARNING_STEPS] },
+  { learning: [], relearning: [] },
+]);
+
+function replayWith(own, switchIndex) {
+  const [current, legacy] = STEP_SETS.map(({ learning, relearning }) => fsrs(generatorParameters({
+    enable_fuzz: false, learning_steps: learning, relearning_steps: relearning,
+  })));
+  let card = null;
+  const steps = [];
+  own.forEach((review, index) => {
+    const at = new Date(instant(review.reviewed_at));
+    const grade = gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
+    card = (index < switchIndex ? legacy : current).next(card ?? createEmptyCard(at), at, grade).card;
+    steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability });
+  });
+  return steps;
+}
+
+/**
+ * Each review of one card, replayed: when, how it went, and the stability it produced.
+ * Stability does not depend on the target retention (only due dates do). The replay is trusted
+ * only when it ends exactly at the stored stability and last review; it tries the current steps,
+ * the old steps, and each point at which the change could have happened between two reviews.
+ */
 export function replayHistory(card, reviews = []) {
   const own = (Array.isArray(reviews) ? reviews : [])
     .filter((review) => review?.question_id === card?.question_id && Number.isFinite(instant(review?.reviewed_at))
       && Number.isSafeInteger(review.marks) && Number.isSafeInteger(Number(review.max_marks)))
     .sort((a, b) => instant(a.reviewed_at) - instant(b.reviewed_at));
-  const steps = [];
-  let state = null;
-  try {
-    for (const review of own) {
-      const { card: next, log } = rateExamkiCard({
-        state, marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true,
-        reviewedAt: new Date(instant(review.reviewed_at)),
-      });
-      state = next;
-      steps.push({ at: instant(review.reviewed_at), rating: log.rating, stability: next.stability });
-    }
-  } catch {
-    steps.length = 0;
-  }
   const stored = Number(card?.stability);
-  const last = steps[steps.length - 1];
-  const complete = Boolean(last) && Math.abs(last.stability - stored) <= 1e-6 * Math.max(1, stored)
-    && Math.abs(last.at - instant(card.last_review)) < 1000;
-  if (complete) return { complete, steps };
+  for (let switchIndex = 0; own.length && switchIndex <= own.length; switchIndex += 1) {
+    let steps;
+    try {
+      steps = replayWith(own, switchIndex);
+    } catch {
+      break;
+    }
+    const last = steps[steps.length - 1];
+    if (Math.abs(last.stability - stored) <= 1e-6 * Math.max(1, stored) && Math.abs(last.at - instant(card.last_review)) < 1000) {
+      return { complete: true, steps };
+    }
+  }
   // Fall back to the stored state alone: one segment from the last review.
   return modelled(card, Infinity)
     ? { complete: false, steps: [{ at: instant(card.last_review), rating: null, stability: stored }] }
     : { complete: false, steps: [] };
+}
+
+/** One marker per local day: the day's last result, and whether the day held the first review. */
+function byDay(reviews) {
+  const days = new Map();
+  for (const review of reviews) {
+    const day = new Date(review.t);
+    day.setHours(0, 0, 0, 0);
+    const key = day.getTime();
+    const previous = days.get(key);
+    days.set(key, { t: previous ? previous.t : review.t, rating: review.rating, first: Boolean(previous?.first || review.first), count: (previous?.count ?? 0) + 1 });
+  }
+  return [...days.values()];
 }
 
 const recallSince = (step, time) => forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability);
@@ -195,6 +231,7 @@ export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHo
     const next = steps[index + 1];
     const end = next ? next.at : now;
     if (end > from) solid.push(sample(step, Math.max(step.at, from), end));
+    // Retries a few minutes apart are drawn at day scale: no grey line for a curve that lasted under 12 hours.
     if (next) {
       jumps.push({ t: next.at, from: recallSince(step, next.at), to: 1, rating: next.rating });
       // Where the old curve would have gone with no review: until it falls below the floor.
@@ -205,14 +242,14 @@ export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHo
         ghost.push({ t, value });
         if (value < floor) break;
       }
-      if (ghost.length > 1 && ghost[ghost.length - 1].t > from) ghosts.push(ghost.filter((point) => point.t >= from));
+      if (next.at - step.at >= 12 * 3_600_000 && ghost.length > 1 && ghost[ghost.length - 1].t > from) ghosts.push(ghost.filter((point) => point.t >= from));
     }
   });
   const last = steps[steps.length - 1];
   return {
     complete: history.complete,
     first: steps[0].at,
-    reviews: steps.map(({ at, rating }, index) => ({ t: at, rating, first: index === 0 && history.complete })),
+    reviews: byDay(steps.map(({ at, rating }, index) => ({ t: at, rating, first: index === 0 && history.complete }))),
     solid,
     ghosts,
     jumps,
@@ -268,6 +305,6 @@ export function subjectSawtooth(histories, { from, to, now, sampleHours = 6 }) {
   const projection = [];
   for (let t = now; t < to; t += sampleHours * 3_600_000) projection.push({ t, value: valueAt(t).value });
   projection.push({ t: to, value: valueAt(to).value });
-  const reviews = cards.flatMap((steps) => steps.map(({ at, rating }) => ({ t: at, rating }))).filter(({ t }) => t >= from);
+  const reviews = byDay(cards.flatMap((steps) => steps.map(({ at, rating }) => ({ t: at, rating }))).filter(({ t }) => t >= from).sort((a, b) => a.t - b.t));
   return { solid, ghosts: [], jumps, projection, reviews, cards: cards.length, complete: histories.every((history) => history.complete) };
 }

@@ -6,18 +6,19 @@ import {createHash} from 'node:crypto';
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const packs = read('data/packs/index.json').packs.filter(p => p.file.startsWith('maths/'))
   .map(p => read('data/packs/' + p.file));
-const units = packs.flatMap(p => p.questions);
+const records = packs.flatMap(p => p.questions);
+const units = records.filter(q => !q.historical_only);
 const registry = read('data/imports/maths/identities.json').units;
 
 test('all public current-spec Maths sources are active, with samples separate from exam years', () => {
   assert.equal(packs.length, 60);
-  assert.equal(units.length, 1110);
+  assert.equal(units.length, 1117);
   assert.equal(new Set(units.map(q => q.parent_question_id)).size, 602);
-  assert.equal(new Set(units.map(q => q.question_id)).size, units.length);
+  assert.equal(new Set(records.map(q => q.question_id)).size, records.length);
   assert.equal(units.reduce((sum, q) => sum + q.marks, 0), 4240);
   for (const pack of packs) {
     const paper = pack.papers[0];
-    assert.equal(pack.questions.reduce((sum, q) => sum + q.marks, 0), paper.total_marks);
+    assert.equal(pack.questions.filter(q => !q.historical_only).reduce((sum, q) => sum + q.marks, 0), paper.total_marks);
     assert.equal(paper.is_official_sample, paper.series === 'Sample');
     if (paper.is_official_sample) {
       assert.equal(paper.year, null);
@@ -32,12 +33,20 @@ test('all public current-spec Maths sources are active, with samples separate fr
 });
 
 test('published assessment identities and original tariff occurrences remain complete', () => {
-  assert.deepEqual(Object.keys(registry).sort(), units.map(q => q.question_id).sort());
+  assert.deepEqual(Object.keys(registry).sort(), records.map(q => q.question_id).sort());
+  for (const q of records.filter(unit => unit.historical_only)) {
+    assert.deepEqual(registry[q.question_id], {
+      parent_question_id: q.parent_question_id,
+      source_sha256: q.provenance.question_source_sha256,
+      original_tariff_indices: q.provenance.original_tariff_indices,
+      marks: q.marks,
+    });
+  }
   let tariffs = 0;
   for (const pack of packs) {
     const review = read('data/imports/maths/reviews/' + pack.papers[0].paper_id + '.json');
     for (const question of review.questions) {
-      const selected = pack.questions.filter(q => String(q.question_number) === String(question.number));
+      const selected = pack.questions.filter(q => !q.historical_only && String(q.question_number) === String(question.number));
       assert.equal(selected.length, question.units.length);
       const indices = selected.flatMap(q => q.provenance.original_tariff_indices);
       assert.deepEqual([...indices].sort((a, b) => a - b), Array.from({length: indices.length}, (_, i) => i));
