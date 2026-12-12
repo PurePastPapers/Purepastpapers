@@ -4,7 +4,6 @@ import { collapseLinked } from './linked-parts.js';
 import { officialResourceUrl } from './question-resources.js';
 
 const browserModes = ['individual', 'picker'];
-const modeOrder = ['timed_test', ...browserModes];
 
 function attemptable(question, paper) {
   if (question.is_sample || paper?.is_sample || paper?.resources_only
@@ -47,8 +46,7 @@ export function practiceAvailability(subject, officialEntries) {
   const modes = browserModes.filter(mode => configured.includes(mode));
   if (hasBuilder && !modes.length) modes.push('individual');
   if (hasBuilder) modes.push('timed_test');
-  const defaultMode = modeOrder.find(mode => configured.includes(mode) && modes.includes(mode)) || modes[0];
-  return { modes, defaultMode };
+  return { modes, defaultMode: modes[0] };
 }
 
 export function resolvePracticeMode({ modes, defaultMode }, requested) {

@@ -52,6 +52,13 @@ test('a future bank needs no builder flag and preserves its configured default',
   assert.equal(resolvePracticeMode(future, 'picker'), 'individual');
 });
 
+test('generic Practice opens Individual Questions even when the builder is configured first', () => {
+  const availability = practiceModes(bundleOf([question], { practice_modes: ['timed_test', 'individual'] }));
+  assert.deepEqual(availability, { modes: ['individual', 'timed_test'], defaultMode: 'individual' });
+  assert.equal(resolvePracticeMode(availability), 'individual');
+  assert.equal(resolvePracticeMode(availability, 'timed_test'), 'timed_test');
+});
+
 test('papers-only, demo-only, coursework and missing required material cannot enable the builder', () => {
   const hidden = { include_in_custom_pool: false };
   const demo = { is_sample: true };

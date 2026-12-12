@@ -22,17 +22,17 @@
       "is_official_sample": false,
       "is_sample": false,
       "question_ids": [
-        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P02",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P03",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P04",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P05",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P06",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q03_P07",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P02_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P03_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P04_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P05_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q02_P06_CONTEXT",
+        "EDUQAS_C670QS_2025_SUMMER_1_Q03_P07_CONTEXT",
         "EDUQAS_C670QS_2025_SUMMER_1_Q04_P08",
         "EDUQAS_C670QS_2025_SUMMER_1_Q04_P09",
         "EDUQAS_C670QS_2025_SUMMER_1_Q04_P10",
-        "EDUQAS_C670QS_2025_SUMMER_1_Q05_P11"
+        "EDUQAS_C670QS_2025_SUMMER_1_Q05_P11_CONTEXT"
       ],
       "official_source_url": "https://www.eduqas.co.uk/qualifications/film-studies-gcse/#tab_pastpapers",
       "full_paper_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf",
@@ -42,7 +42,7 @@
   ],
   "questions": [
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -79,7 +79,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(a)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -111,11 +115,22 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.77
+        "tag_confidence": 0.77,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.137451,
+              0.923941,
+              0.45153
+            ]
+          }
+        ]
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P02",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P02_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -152,7 +167,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(b)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -184,11 +203,25 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.74
-      }
+        "tag_confidence": 0.74,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.137451,
+              0.923941,
+              0.45153
+            ]
+          }
+        ]
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01_CONTEXT"
+      ]
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P03",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P03_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -225,7 +258,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "1(c)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -275,11 +312,22 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.137451,
+              0.923941,
+              0.45153
+            ]
+          }
+        ]
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P04",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P04_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -316,7 +364,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(a)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -348,11 +400,22 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.57695,
+              0.923941,
+              0.734227
+            ]
+          }
+        ]
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P05",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P05_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -389,7 +452,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(b)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -421,11 +488,22 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.57695,
+              0.923941,
+              0.734227
+            ]
+          }
+        ]
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P06",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P06_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -462,7 +540,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(c)",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=2"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -503,11 +585,22 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.083995,
+              0.57695,
+              0.923941,
+              0.734227
+            ]
+          }
+        ]
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q03_P07",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q03_P07_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q03",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -544,7 +637,11 @@
       },
       "scheme_scope": "part",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q03_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q03_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=3"
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -585,7 +682,18 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.083995,
+              0.108941,
+              0.923941,
+              0.282862
+            ]
+          }
+        ]
       }
     },
     {
@@ -817,7 +925,7 @@
       }
     },
     {
-      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q05_P11",
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q05_P11_CONTEXT",
       "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q05",
       "source_type": "real_past_paper",
       "is_sample": false,
@@ -845,6 +953,666 @@
       "crossover_spec_points": [],
       "preview_text": "0 5 Discuss your reaction to the specialist film writing. Refer to at least one key sequence from the film you have studied. In your answer, you may: • identify",
       "include_in_custom_pool": true,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q05_P11.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q05_P11_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "5",
+      "context": {
+        "stem_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q05_film_selection.webp",
+        "full_question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q05_linked_full.webp",
+        "full_question_pdf_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C670U10-1.pdf#page=3"
+      },
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.060476,
+              0.789104,
+              0.920581,
+              0.921632
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.060472,
+              0.126524,
+              0.920513,
+              0.836041
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.060472,
+              0.085481,
+              0.920513,
+              0.834662
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.527063
+            ]
+          }
+        ],
+        "difficulty_basis": "15 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.33,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.083995,
+              0.61496,
+              0.923941,
+              0.788866
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P01",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "1",
+      "part_label": "1(a)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "0 1 a) Identify one key prop used in the film you have studied.",
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P01.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P01_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(a)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.451768,
+              0.920581,
+              0.478763
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.060472,
+              0.110135,
+              0.920513,
+              0.396096
+            ]
+          }
+        ],
+        "difficulty_basis": "1 mark",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.77
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P02",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "1",
+      "part_label": "1(b)",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "b) Briefly explain the importance of this prop.",
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P02_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(b)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.480277,
+              0.920581,
+              0.505888
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.060472,
+              0.401179,
+              0.920513,
+              0.892231
+            ]
+          }
+        ],
+        "difficulty_basis": "4 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "text model trained on keyword-tagged questions in this bank",
+        "tag_confidence": 0.74
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01_P03",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "1",
+      "part_label": "1(c)",
+      "marks": 10,
+      "estimated_minutes": 13,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "c) Explore how props and any other aspects of mise-en-scène are used in at least one key sequence from the film you have studied.",
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q01_P03_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "1(c)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.508787,
+              0.920581,
+              0.548652
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.881075
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.060472,
+              0.085481,
+              0.920513,
+              0.695108
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.473194
+            ]
+          }
+        ],
+        "difficulty_basis": "10 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P04",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "2",
+      "part_label": "2(a)",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "easy",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "0 2 a) Identify one genre convention used in the film you have studied.",
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P04.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P04_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "2(a)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.734465,
+              0.920581,
+              0.76146
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.343937
+            ]
+          }
+        ],
+        "difficulty_basis": "1 mark",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P05",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "2",
+      "part_label": "2(b)",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "b) Briefly outline why filmmakers use genre conventions.",
+      "include_in_custom_pool": false,
+      "extended_response": false,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P05.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P05_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "2(b)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.762975,
+              0.920581,
+              0.788585
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 9,
+            "bbox": [
+              0.060472,
+              0.34902,
+              0.920513,
+              0.877557
+            ]
+          }
+        ],
+        "difficulty_basis": "4 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02_P06",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q02",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "2",
+      "part_label": "2(c)",
+      "marks": 10,
+      "estimated_minutes": 13,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F2"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "c) Explore how genre conventions are used in the film you have studied. Refer to at least one key sequence.",
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P06.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q02_P06_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "2(c)",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.060476,
+              0.791485,
+              0.920581,
+              0.83135
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.866538
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.060472,
+              0.085481,
+              0.920513,
+              0.850195
+            ]
+          }
+        ],
+        "difficulty_basis": "10 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q03_P07",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q03",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "3",
+      "part_label": "3",
+      "marks": 20,
+      "estimated_minutes": 26,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F4"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "0 3 Compare the representations of gender in the films you have studied. In your answer you may: • consider social/historical context (for example, changing att",
+      "include_in_custom_pool": false,
+      "extended_response": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q03_P07.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/eqfilm/EDUQAS_C670QS_2025_SUMMER_1/Q03_P07_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "3",
+      "context": {},
+      "provenance": {
+        "review_status": "automated_reconciled",
+        "reviewer_type": "script",
+        "question_source_sha256": "5d77a6ffbbcd1d2e351961977b7e68914c3373872ea3125c56bada0dcbfeb013",
+        "scheme_source_sha256": "16f1e8afced4faa3278c8dd7251f080f68ba65a76400c69c924d640472e4f323",
+        "source_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.060476,
+              0.2831,
+              0.920581,
+              0.415628
+            ]
+          }
+        ],
+        "scheme_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.85015
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.060472,
+              0.081467,
+              0.920513,
+              0.106454
+            ]
+          }
+        ],
+        "difficulty_basis": "20 marks",
+        "extraction_version": "eduqas-bank-v1",
+        "tag_review": "model_inferred",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "historical_only": true
+    },
+    {
+      "question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q05_P11",
+      "parent_question_id": "EDUQAS_C670QS_2025_SUMMER_1_Q05",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDUQAS_C670QS_2025_SUMMER_1",
+      "subject_id": "EDUQAS_GCSE_FILM_C670QS",
+      "board": "WJEC Eduqas",
+      "level": "GCSE",
+      "subject": "Film Studies",
+      "spec_code": "C670QS",
+      "qualification_code": "C670QS",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "Humanities (Essay)",
+      "year": 2025,
+      "series": "Summer",
+      "component": "1",
+      "question_number": "5",
+      "part_label": "5",
+      "marks": 15,
+      "estimated_minutes": 19,
+      "difficulty": "hard",
+      "primary_spec_points": [
+        "EDUQAS_C670QS_FILM_F3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "0 5 Discuss your reaction to the specialist film writing. Refer to at least one key sequence from the film you have studied. In your answer, you may: • identify",
+      "include_in_custom_pool": false,
       "extended_response": true,
       "content": {
         "question_html": "",
@@ -905,7 +1673,8 @@
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.33
-      }
+      },
+      "historical_only": true
     }
   ],
   "build_signature": "b58ca11ed73d7a4672e5fca2a4f37c2113e75db56e91629d5d088f63846b6cfb"

@@ -49,24 +49,25 @@ test('Browse bounds bundle checks and gives the next slot to the filtered catalo
     await page.goto(base + '/#/subjects?level=alevel&browse=1&mode=individual');
     await Promise.all([...gates.values()].map(gate => gate.started.promise));
     const search = page.getByRole('searchbox', { name: 'Search subjects' });
-    const card = code => page.locator('.catalogue-card').filter({ hasText: code });
-    const findQuestions = code => card(code).getByRole('link', { name: 'Find questions' });
+    const boardLink = (boardAndCode, status) => page.locator('[data-catalogue]')
+      .getByRole('link', { name: `${boardAndCode} · ${status}`, exact: true });
+    const findQuestions = boardAndCode => boardLink(boardAndCode, 'Find questions');
 
     await search.fill('H645');
     assert.deepEqual([...papersRequested].sort(), [maths, furtherMaths].sort());
-    await card('OCR · H645').getByRole('link', { name: 'Checking questions…' }).waitFor();
+    await boardLink('OCR H645', 'Checking questions…').waitFor();
 
     gates.get(maths).finish.resolve();
-    await findQuestions('OCR · H645').waitFor();
-    assert.equal(await findQuestions('OCR · H645').getAttribute('href'),
+    await findQuestions('OCR H645').waitFor();
+    assert.equal(await findQuestions('OCR H645').getAttribute('href'),
       '#/practice?subject=' + ocrFurtherMaths + '&mode=individual');
     assert.ok(!papersRequested.has(aqaMaths), 'the hidden card must wait until it is shown');
 
     await search.clear();
-    await findQuestions('AQA · 7357').waitFor();
-    await findQuestions('Edexcel · 9MA0').waitFor();
+    await findQuestions('AQA 7357').waitFor();
+    await findQuestions('Edexcel 9MA0').waitFor();
     gates.get(furtherMaths).finish.resolve();
-    await findQuestions('Edexcel · 9FM0').waitFor();
+    await findQuestions('Edexcel 9FM0').waitFor();
     assert.deepEqual([...papersRequested].sort(), [...ids].sort());
   } finally {
     for (const gate of gates.values()) gate.finish.resolve();
