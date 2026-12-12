@@ -1,6 +1,6 @@
 // Explicit, authenticated requests to the server-side AI marking function.
 // Only capability checks run without a student's explicit marking action.
-import { aiMarkingCandidate } from './ai-marking-evidence.js';
+import { aiMarkingCandidate, aiMarkingEvidenceGap } from './ai-marking-evidence.js?v=combined-question-1';
 export { aiMarkingCandidate };
 import { getClient } from './adapters/supabase-adapter.js';
 
@@ -56,6 +56,7 @@ export async function requestAiMarkingCatalogue() {
   const result = await requestAiMarking({ action: 'catalogue' });
   if (result.status === 'failed') throw new Error('Could not check AI marking availability.');
   return {
+    entitled: result.status === 'available',
     privacyUrl: result.privacyUrl || '',
     routes: result.status === 'available' && Array.isArray(result.routes) ? new Set(result.routes) : null,
     qualifications: new Set(result.status === 'available' && Array.isArray(result.qualifications) ? result.qualifications : []),
@@ -76,4 +77,14 @@ export function aiMarkingCoverage(catalogue, question) {
   const route = JSON.stringify([question.subject_id, question.level, question.qualification_code]);
   const supported = catalogue.routes ? catalogue.routes.has(route) : catalogue.qualifications?.has(question.qualification_code);
   return supported && aiMarkingCandidate(question) ? { requiresAnswerImage: false } : null;
+}
+
+export function aiMarkingUnavailableReason(question) {
+  const gap = aiMarkingEvidenceGap(question);
+  if (gap === 'non-written evidence or automatic credit') return 'AI marking does not support this type of question.';
+  if (gap === 'required stimulus unavailable' || gap === 'additional source or scheme resource needed') {
+    return 'AI marking needs more of the official source material for this question.';
+  }
+  return gap ? 'AI marking needs a verified question and matching mark scheme.'
+    : 'AI marking is not yet available for this qualification.';
 }

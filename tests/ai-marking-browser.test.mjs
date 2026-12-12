@@ -190,6 +190,37 @@ test('AI marking is available before the scheme in Practice and reviews test ans
   }
 });
 
+test('the combined Edexcel Q12 offers AI marking for the whole question before the scheme', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    const paperId = 'EDX_9MA0_2019_JUNE_01';
+    const questionId = `${paperId}_Q12_U01`;
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
+    await mockAccount(page, paperId);
+    await page.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
+    const card = page.locator(`[data-card="${questionId}"]`);
+    await card.waitFor();
+    const answer = card.locator('textarea[data-answer]');
+    if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+    const mark = card.getByRole('button', { name: 'Mark with AI', exact: true });
+    await mark.waitFor();
+    assert.equal(await mark.isDisabled(), true);
+    await answer.fill('Synthetic multipart working for the interface regression.');
+    await mark.click();
+    await card.getByText(/Suggested mark: 10 out of 10/).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls
+      .filter(call => call.action === 'score').map(call => call.questionId)), [questionId]);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
 test('Build a Test marks more than five typed answers in order and reviews handwriting', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 90_000,
@@ -502,7 +533,10 @@ test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent
     await card.getByText(/Saved 1 out of 1/).waitFor();
     const manual = page.locator('article.qcard').filter({ has: page.locator(`textarea[data-answer="${requiresBooklet}"]`) });
     await manual.getByRole('button', { name: /Show mark scheme/ }).waitFor();
-    assert.equal(await manual.locator(`[data-ai-practice$=":${requiresBooklet}"]`).count(), 0);
+    const unavailable = manual.locator(`[data-ai-practice$=":${requiresBooklet}"]`);
+    await unavailable.waitFor();
+    assert.equal(await unavailable.textContent(), 'AI marking needs more of the official source material for this question.');
+    assert.equal(await unavailable.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
     assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [supported]);
   } finally {
     await browser?.close();

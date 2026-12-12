@@ -61,6 +61,21 @@ export function reviewedOfficialCrops(q) {
   return verifiedContext(q)?.assets || reviewedChemistryCrops(q);
 }
 
+// Some papers deliberately keep every part as one scoring unit. Its display
+// label lists subparts, but the published crops and tariff cover the entire item.
+export function isCombinedWholeQuestion(q) {
+  if (q.scheme_scope !== 'full_question' || q.provenance?.context_basis !== 'grouped_dependency') return false;
+  const { original_parts: parts, original_tariff_indices: tariffs } = q.provenance;
+  if (!Array.isArray(parts) || parts.length < 2 || !Array.isArray(tariffs) ||
+      tariffs.length !== parts.length || !tariffs.every((index, position) => index === position) ||
+      q.part_label !== parts.join('–') || q.scheme_question_number !== q.question_number) return false;
+  const parent = `${q.paper_id}_Q${String(q.question_number).padStart(2, '0')}`;
+  const crop = parent.slice(q.paper_id.length + 1);
+  return q.parent_question_id === parent && q.question_id === `${parent}_U01` &&
+    q.content?.question_image_url?.endsWith(`/${crop}_full.webp`) &&
+    q.content?.mark_scheme_image_url?.endsWith(`/${crop}_scheme.webp`);
+}
+
 export function aiMarkingEvidenceGap(q) {
   if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
   if (q?.source_type !== 'real_past_paper') return 'no official question source';
@@ -69,7 +84,8 @@ export function aiMarkingEvidenceGap(q) {
   }
   if (q.context?.required_stimulus_unavailable) return 'required stimulus unavailable';
   if ((!q.content?.question_image_url && !reviewedFoodPrompt(q)) || !q.content?.mark_scheme_image_url) return 'question or scheme crop missing';
-  if (q.scheme_scope !== 'part' && (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
+  if (q.scheme_scope !== 'part' && !isCombinedWholeQuestion(q) &&
+      (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
     return 'scheme scope does not establish the selected part';
   }
   if (!hasReviewedSource(q) || q.provenance.scheme_fallback ||

@@ -11,6 +11,7 @@
 
 import { html, setHtml } from '../core/dom.js';
 import { gradesIn } from '../engine/analytics.js';
+import { catalogueLevel, familyName } from '../engine/subject-catalogue.js';
 import { GRADE_SCHEMES } from '../config/app.config.js';
 import { SUBJECT_SWATCHES, subjectSwatchId, subjectTier, targetGrade } from './subject-colours.js';
 import { openModal } from './ui.js';
@@ -20,9 +21,6 @@ import { hasModuleRoutes } from '../engine/module-routes.js';
 import { readRouteFields, routeFields, savedModuleChoice, wireRouteFields } from './module-scope.js';
 import { choiceNoun, hasSetTexts } from '../engine/set-texts.js';
 import { readTextFields, savedTextChoice, textFields, textQuestionCounts, wireTextFields } from './set-text-scope.js';
-
-/** The subject's name without its board's letter or bracket ("English Literature A" stays). */
-export const familyName = (subject) => subject.subject_family || subject.subject.replace(/\s*\(.*\)$/, '');
 
 const swatchHex = (id) => SUBJECT_SWATCHES.find((s) => s.id === id)?.hex || SUBJECT_SWATCHES[0].hex;
 
@@ -199,7 +197,7 @@ export function subjectDialog({ mode, boards = null, loadBoard = null, ...first 
   const firstBoardStep = 2;
   board = stepsFor(first.subject ? first : null, firstBoardStep, startTarget || '');
   const intro = showBoards
-    ? `${family.level} ${familyName(family)}. You can change all of this later.`
+    ? `${catalogueLevel(family)} ${familyName(family)}. You can change all of this later.`
     : `${family.level} · ${family.board} ${family.spec_code}. You can change all of this later.`;
 
   const body = html`<div class="subject-dialog${showBoards ? ' subject-dialog--boards' : ''}">

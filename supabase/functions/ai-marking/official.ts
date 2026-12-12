@@ -1,6 +1,6 @@
 import { publishedJson } from './official-cache.ts';
 import catalogue from './catalogue.json' with { type: 'json' };
-import { aiMarkingCandidate, reviewedOfficialCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
+import { aiMarkingCandidate, isCombinedWholeQuestion, reviewedOfficialCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
 const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
 export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
 export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
@@ -9,6 +9,7 @@ type Reference = { role: string; name: string; bundleUrl: string; sha256?: strin
 type Pack = { questions?: Question[] };
 type Question = {
   question_id: string;
+  parent_question_id?: string;
   depends_on_question_ids?: string[];
   paper_id: string;
   subject_id: string;
@@ -85,6 +86,8 @@ export function mergePaperQuestions(paper: string, packs: Question[][]) {
 
 export function resolvePackQuestion(q: Question, ordered: Question[], slug: string, humanities: boolean): OfficialQuestion | null {
   if (!aiMarkingCandidate(q) || !q.provenance || canonicalId.exec(q.question_id)?.[1] !== q.paper_id) return null;
+  if (isCombinedWholeQuestion(q) && ordered.some(other =>
+    other.question_id !== q.question_id && other.parent_question_id === q.parent_question_id)) return null;
   const { question_id: id, paper_id: paper, subject_id: subject } = q;
   const asset = (path?: string, scheme = false) => {
     const [, bucket, assetPaper, name] = /^assets\/([a-z0-9-]+)\/([A-Z0-9_]+)\/([A-Za-z0-9_-]+\.webp)$/.exec(path || '') || [];

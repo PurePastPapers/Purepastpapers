@@ -1,5 +1,7 @@
 # Examki: the daily revision planner
 
+For reviewers: [ALGORITHM.md](ALGORITHM.md) lists exactly what is assessed, every formula and the test that pins it.
+
 Examki tells a pupil what to revise today. It replaces "I don't know what to revise" with one
 button: open Examki and work through today's plan. It is an allowlisted pilot (three verified
 accounts, `ppp_examki_private.member`); deploying any of this activates nobody.
@@ -119,10 +121,25 @@ Cards saved under the old minute steps are still accepted and now schedule in da
 
 ## What the page shows
 
-- **Today's plan:** minutes done against the goal, questions left, reviews ready.
+Two screens. **Examki home** (`#/complete/examki`) holds today's plan with a Start or Continue
+button, up next, the forecast, calibration, priorities and both settings panels. The **study
+screen** (`#/complete/examki/study`) uses the focus layout (no site navigation) and shows only an
+Exit link, today's progress, this visit's answers as dots and one question at a time, ending
+in "Done for today" or "You're caught up" with a short session summary and a link back home.
+The study screen takes `?subject=<id>` for a **subject session**: only that subject's reviews
+and fresh questions, inside the same daily minutes, with the subject's colour on the page
+(see ALGORITHM.md 4.1a).
+
+
+- **Today's plan:** a ring for minutes done against the goal, a greeting, questions left,
+  reviews ready, and a streak of consecutive Examki days (from 2 days).
+- **Study one subject** (two or more subjects): a card per subject with reviews ready and
+  topics secure, linking to a subject session. When today's goal is met the card adds 10 minutes.
 - **The question:** answer, open the official scheme, award marks. Reviews keep the unaided
   check. Fresh questions save to progress like any practice (with `origin: 'examki'`), and a
   missed one becomes a review through the existing capture trigger.
+- **The result** tints the header green (full marks, or Good) or amber, with one short line on
+  what happens next.
 - **Why this question** appears with the result, not before, so the topic cannot cue the answer.
 - **Up next** shows only the kind, subject and minutes of the next few items.
 - **Done for today** when the goal is met, with "Do 10 more minutes".

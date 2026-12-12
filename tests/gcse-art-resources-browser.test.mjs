@@ -22,9 +22,9 @@ test('GCSE Art exposes Pearson’s practical assessment resources from the stude
 
   await page.goto(`${base}/#/subjects?level=gcse&browse=1`);
   await page.getByRole('searchbox', { name: 'Search subjects' }).fill('Art & Design');
-  const cards = page.locator('.catalogue-card');
-  const resources = cards.filter({ hasText: 'Edexcel · 1AD0' }).getByRole('link', { name: 'Assessment resources' });
-  await cards.filter({ hasText: 'AQA · 8201' }).getByRole('link', { name: 'Assessment resources' }).waitFor();
+  const art = page.locator('.catalogue-card').filter({ has: page.getByRole('heading', { name: 'Art & Design', exact: true }) });
+  const resources = art.getByRole('link', { name: 'Edexcel 1AD0 · Assessment resources', exact: true });
+  await art.getByRole('link', { name: 'AQA 8201 · Assessment resources', exact: true }).waitFor();
   await resources.click();
 
   await page.waitForURL(`**/#/subject/${subjectId}`);

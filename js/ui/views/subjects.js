@@ -5,16 +5,18 @@ import { CATEGORY_GROUPS } from '../../config/app.config.js';
 import { $, html, on, setHtml } from '../../core/dom.js';
 import * as api from '../../data/api.js';
 import { getBundle, getPublishedAvailability, getSubjects } from '../../data/content-repository.js';
+import { catalogueLevel, familyKey, familyName, specificationCount, subjectFamilies } from '../../engine/subject-catalogue.js';
 import { icon } from '../icons.js';
 import { addSubject, editSubject } from '../enrol.js';
 import { addSubjectButton, addSubjectTile, loadStudent, manageCard, questionAvailability, scopeBundle, subjectSummary, wireColourPicker } from '../student.js';
-import { banner, emptyState, pageHead, toast } from '../ui.js';
+import { banner, emptyState, openModal, pageHead, toast } from '../ui.js';
 import { links } from '../../core/links.js';
 import { boardWaitlist, wireBoardWaitlist } from '../board-waitlist.js';
 import { allowedSpecs, boardAllowed, schoolBoards } from '../../data/school-boards.js';
 
 const LEVELS = [
   { id: 'gcse', label: 'GCSE', level: 'GCSE' },
+  { id: 'igcse', label: 'International GCSE', level: 'International GCSE' },
   { id: 'alevel', label: 'A-Level', level: 'A-Level' },
   { id: 'level3', label: 'Level 3', level: 'Level 3' },
 ];
@@ -23,23 +25,19 @@ const LEVELS = [
 const MAX_BROWSE_CHECKS = 2;
 
 const shortName = (name) => name.replace(/\s*\(.*\)$/, '');
-const subjectFamily = (subject) => subject.subject_family || shortName(subject.subject);
 const listNames = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 /** Up to three subjects that fit the ones already chosen: same level, same subject group. */
 function suggestionsFor(subjects, enrolled) {
   if (!enrolled.length) return [];
-  const chosen = new Set(enrolled.map((subject) => subject.subject_id));
-  const chosenNames = new Set(enrolled.map(subjectFamily));
-  const levels = new Set(enrolled.map((subject) => subject.level));
+  const chosen = new Set(enrolled.map(familyKey));
   const picks = [];
-  for (const subject of subjects) {
-    if (chosen.has(subject.subject_id) || chosenNames.has(subjectFamily(subject)) || !levels.has(subject.level) || !subject.has_written_exam) continue;
-    const partners = enrolled.filter((other) => other.category_group === subject.category_group && other.level === subject.level);
-    if (!partners.length) continue;
-    if (picks.some((pick) => subjectFamily(pick.subject) === subjectFamily(subject))) continue;
-    const boards = subjects.filter(other => other.level === subject.level && subjectFamily(other) === subjectFamily(subject));
-    picks.push({ subject, partners, boards });
+  for (const [key, boards] of subjectFamilies(subjects)) {
+    const subject = boards.find(({ has_written_exam }) => has_written_exam);
+    if (!subject || chosen.has(key)) continue;
+    const partners = enrolled.filter((other) => other.category_group === subject.category_group
+      && catalogueLevel(other) === catalogueLevel(subject));
+    if (partners.length) picks.push({ subject, partners, boards });
   }
   return picks.sort((a, b) => b.partners.length - a.partners.length).slice(0, 3);
 }
@@ -62,16 +60,22 @@ export async function mount(element, context) {
   const pending = new Set();
   let disposed = false;
   const enrolledAtStart = api.getProgress().enrolled_subjects;
-  const startLevel = subjects.find((subject) => subject.subject_id === (context.query.subject || enrolledAtStart[0]))?.level;
-  let level = LEVELS.find((option) => option.id === context.query.level)?.id || LEVELS.find((option) => option.level === startLevel)?.id || 'alevel';
+  const chooserSubject = browsing ? subjects.find((subject) => subject.subject_id === context.query.choose) : null;
+  const startSubject = chooserSubject || subjects.find((subject) => subject.subject_id === (context.query.subject || enrolledAtStart[0]));
+  const startLevel = startSubject && catalogueLevel(startSubject);
+  const inferredLevel = LEVELS.find((option) => option.level === startLevel)?.id;
+  let level = (chooserSubject ? inferredLevel : LEVELS.find((option) => option.id === context.query.level)?.id)
+    || inferredLevel || 'alevel';
   let group = 'all';
   let board = '';
   let search = '';
   let stopPicker = null;
+  let browseDialog = null;
+  let visibleFamilies;
 
   const boardOptions = () => {
     const wanted = LEVELS.find(option => option.id === level).level;
-    const boards = [...new Set(subjects.filter(subject => subject.level === wanted).map(subject => subject.board))].sort();
+    const boards = [...new Set(subjects.filter(subject => catalogueLevel(subject) === wanted && pickable(subject)).map(subject => subject.board))].sort();
     return html`<option value="">All exam boards</option>${boards.map(name => html`<option value="${name}" ${name === board ? 'selected' : ''}>${name}</option>`)}`;
   };
 
@@ -80,11 +84,11 @@ export async function mount(element, context) {
     const words = search.trim().toLowerCase();
     const list = subjects.filter(
       (subject) =>
-        subject.level === wanted &&
+        catalogueLevel(subject) === wanted &&
         pickable(subject) &&
         (group === 'all' || subject.category_group === group) &&
         (!board || subject.board === board) &&
-        (!words || `${subject.subject} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
+        (!words || `${subject.subject} ${familyName(subject)} ${subject.board} ${subject.spec_code} ${subject.subject_category}`.toLowerCase().includes(words)),
     );
     for (const subject of list) {
       if (!browsing) break;
@@ -100,62 +104,72 @@ export async function mount(element, context) {
         availability.set(subject.subject_id, questionAvailability(scopeBundle(bundle)));
       }).catch(() => availability.set(subject.subject_id, { state: 'error', modes: [] })).finally(() => {
         pending.delete(subject.subject_id);
-        if (!disposed && element.isConnected && $('[data-catalogue]', element)) redrawCatalogue();
+        if (disposed || !element.isConnected || !$('[data-catalogue]', element)) return;
+        redrawCatalogue();
+        const boardChoice = browseDialog?.querySelector(`[data-board-choice="${CSS.escape(subject.subject_id)}"]`);
+        if (boardChoice) {
+          boardChoice.href = browseLink(subject);
+          $('[data-board-status]', boardChoice).textContent = browseStatus(subject);
+        }
       });
     }
+    visibleFamilies = subjectFamilies(list);
     if (!list.length) return emptyState({ iconName: 'search', title: 'No subjects match', text: 'Try another level, exam board, group or search. If your exam board isn’t here yet, join the list below and we’ll email you when it’s added.' });
-    // Adding: one card per subject, with its boards chosen in the Add window (owner request
-    // 2026-12-04). Browsing for questions keeps one card per board, as it has no window.
-    const cards = [];
-    for (const subject of list) {
-      const family = cards.find((card) => !browsing && card.name === subjectFamily(subject));
-      if (family) continue;
-      const members = browsing ? [subject] : subjects.filter((other) => other.level === wanted && pickable(other) && subjectFamily(other) === subjectFamily(subject));
-      cards.push({ name: subjectFamily(subject), subject, members });
-    }
-    const familyCard = ({ name, subject, members }, index) => {
-      const added = members.find((member) => enrolledIds.has(member.subject_id));
-      const preset = board ? members.find((member) => member.board === board) : null;
-      // Some pupils study one subject on two boards (e.g. Edexcel and AQA Maths).
-      const others = members.filter((member) => !enrolledIds.has(member.subject_id));
-      return html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
-        <i class="tape tape--c" aria-hidden="true"></i>
-        <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
-        <h3>${name}</h3>
-        <p class="small muted">${members.length} exam boards</p>
-        <p class="board-chips">${members.map((member) => html`<a class="board-chip${added?.subject_id === member.subject_id ? ' is-added' : ''}" href="${links.subject(member.subject_id)}" title="View ${member.board} ${member.spec_code} topics">${member.board} <span>${member.spec_code}</span></a>`)}</p>
-        ${members.some((member) => member.has_written_exam) ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
-        <footer class="row row--tight">
-          ${added && !(preset && !enrolledIds.has(preset.subject_id))
-            ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added · ${added.board}</span>
-              ${others.length ? html`<button type="button" class="btn btn--sm" data-enrol="${others[0].subject_id}" ${others.length > 1 ? 'data-choose-in-window' : ''}>+ Another board</button>` : ''}`
-            : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${(preset || subject).subject_id}" ${preset ? '' : 'data-choose-in-window'}>+ Add subject</button>`}
-          <span class="small muted">${added ? 'change board with Edit' : 'choose the board next'}</span>
-        </footer>
-      </article>`;
-    };
     return html`<div class="catalogue">
-      ${cards.map((card, index) => card.members.length > 1 ? familyCard(card, index) : ((subject) =>
-          html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
-            <i class="tape tape--c" aria-hidden="true"></i>
-            <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
-            <h3>${browsing ? subject.subject : card.name}</h3>
-            <p>${subject.board} · ${subject.spec_code}</p>
-            <p class="muted small">${subject.spec_notes}</p>
-            ${subject.board_note ? html`<p class="small note">${icon('info', { size: 15 })} <span>${subject.board_note}</span></p>` : ''}
-            ${subject.has_written_exam ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
-            <footer class="row row--tight">
-              ${browsing
-                ? availability.get(subject.subject_id)?.modes.length
-                  ? html`<a class="btn btn--sm btn--primary" href="${links.practice({ subject: subject.subject_id, mode: context.query.mode, tier: context.query.subject === subject.subject_id ? context.query.tier : null })}">Find questions</a>`
-                  : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : !availability.has(subject.subject_id) ? 'Checking questions…' : availability.get(subject.subject_id).state === 'error' ? 'Could not load questions · View subject' : availability.get(subject.subject_id).state === 'scope-empty' ? 'Check your selection' : 'Questions coming soon'}</a>`
-                : enrolledIds.has(subject.subject_id) ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} Added</span>`
-                : html`<button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}">+ Add subject</button>`}
-              ${browsing ? '' : html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : 'View topics'}</a>`}
-            </footer>
-          </article>`)(card.subject))}
+      ${[...visibleFamilies].map(([key, members], index) => {
+        const subject = members[0];
+        const count = members.length;
+        const added = members.filter((member) => enrolledIds.has(member.subject_id));
+        const others = members.filter((member) => !enrolledIds.has(member.subject_id));
+        const contextSubject = others.find((member) => member.subject_id === context.query.subject);
+        return html`<article class="card ruled catalogue-card tilt-${[3, 2, 4][index % 3]}">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          <p class="catalogue-card__cat">${CATEGORY_GROUPS[subject.category_group]?.label || subject.subject_category}</p>
+          <h3>${familyName(subject)}</h3>
+          ${count > 1 ? html`<p class="small muted">${specificationCount(members)}</p>` : ''}
+          <p class="board-chips">${members.map((member) => html`<a class="board-chip${enrolledIds.has(member.subject_id) ? ' is-added' : ''}" data-catalogue-focus="board:${member.subject_id}" href="${browsing ? browseLink(member) : links.subject(member.subject_id)}" aria-label="${member.board} ${member.spec_code} · ${browsing ? browseStatus(member) : 'View topics'}">${member.board} <span>${member.spec_code}</span></a>`)}</p>
+          ${count === 1 ? html`<p class="muted small">${subject.spec_notes}</p>
+            ${subject.board_note ? html`<p class="small note">${icon('info', { size: 15 })} <span>${subject.board_note}</span></p>` : ''}` : ''}
+          ${members.some((member) => member.has_written_exam) ? '' : html`<p class="small warn-note">${subject.no_written_exam}</p>`}
+          <footer class="row row--tight">
+            ${browsing ? browseAction(members, key) : html`
+              ${added.length ? html`<span class="btn btn--sm is-added" aria-disabled="true">${icon('check', { size: 15 })} ${count > 1 ? `Added · ${added.map((member) => `${member.board} ${member.spec_code}`).join(', ')}` : 'Added'}</span>` : ''}
+              ${others.length ? html`<button type="button" class="btn btn--sm ${added.length ? '' : 'btn--primary'}" data-enrol="${(contextSubject || others[0]).subject_id}" data-filtered-enrol ${others.length > 1 && !contextSubject ? 'data-choose-in-window' : ''}>${added.length ? '+ Another board' : '+ Add subject'}</button>` : ''}
+              ${count === 1 ? html`<a class="btn btn--sm" href="${links.subject(subject.subject_id)}">${subject.has_written_exam === false ? 'Assessment resources' : 'View topics'}</a>` : ''}
+            `}
+          </footer>
+        </article>`;
+      })}
     </div>`;
   };
+
+  const hasQuestions = (subject) => availability.get(subject.subject_id)?.modes.length > 0;
+  const browseLink = (subject) => hasQuestions(subject)
+    ? links.practice({
+      subject: subject.subject_id,
+      mode: context.query.mode,
+      tier: context.query.subject === subject.subject_id ? context.query.tier : null,
+    })
+    : links.subject(subject.subject_id);
+
+  function browseStatus(subject) {
+    if (hasQuestions(subject)) return 'Find questions';
+    if (subject.has_written_exam === false) return 'Assessment resources';
+    const answer = availability.get(subject.subject_id);
+    if (!answer) return 'Checking questions…';
+    if (answer.state === 'error') return 'Could not load questions · View subject';
+    if (answer.state === 'scope-empty') return 'Check your selection';
+    return 'Questions coming soon';
+  }
+
+  function browseAction(members, key) {
+    const available = members.filter(hasQuestions);
+    if (available.length === 1 || members.length === 1) {
+      const choice = available[0] || members[0];
+      return html`<a class="btn btn--sm ${available.length ? 'btn--primary' : ''}" data-catalogue-focus="action:${key}" href="${browseLink(choice)}">${browseStatus(choice)}</a>`;
+    }
+    return html`<button type="button" class="btn btn--sm ${available.length ? 'btn--primary' : ''}" aria-haspopup="dialog" data-browse-family="${key}" data-catalogue-focus="action:${key}">${available.length ? 'Find questions' : 'View exam boards'}</button>`;
+  }
 
   async function draw() {
     stopPicker?.();
@@ -207,7 +221,7 @@ export async function mount(element, context) {
                   ${suggestions.map(
                     ({ subject, partners, boards }, index) =>
                       html`<article class="card suggestion tilt-${[2, 3, 1][index]}">
-                        <div><h3>${subjectFamily(subject)}</h3><p class="muted small">${subject.level} · ${boards.length > 1 ? [...new Set(boards.map(item => item.board))].join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
+                        <div><h3>${familyName(subject)}</h3><p class="muted small">${catalogueLevel(subject)} · ${boards.length > 1 ? [...new Set(boards.map(item => item.board))].join(', ') : `${subject.board} · ${subject.spec_code}`}</p></div>
                         <button type="button" class="btn btn--sm btn--primary" data-enrol="${subject.subject_id}" ${boards.length > 1 ? 'data-choose-in-window' : ''}>+ Add</button>
                         <p class="hand">fits with ${listNames(partners.map((partner) => shortName(partner.subject)))}</p>
                       </article>`,
@@ -234,7 +248,34 @@ export async function mount(element, context) {
     stopPicker = wireColourPicker(element);
   }
 
-  const redrawCatalogue = () => setHtml($('[data-catalogue]', element), catalogue(new Set(api.getProgress().enrolled_subjects)));
+  const focusCatalogue = (key) => $(`[data-catalogue-focus="${CSS.escape(key)}"]`, element)?.focus({ preventScroll: true });
+  const redrawCatalogue = () => {
+    const focused = document.activeElement?.dataset.catalogueFocus;
+    setHtml($('[data-catalogue]', element), catalogue(new Set(api.getProgress().enrolled_subjects)));
+    if (focused) focusCatalogue(focused);
+  };
+
+  async function chooseExamBoard(key) {
+    const members = visibleFamilies.get(key);
+    if (!members) return;
+    await openModal({
+      title: `Choose an exam board for ${familyName(members[0])}`,
+      body: html`<div class="board-picks">${members.map((member) => html`
+        <a class="tier-pick__card" data-board-choice="${member.subject_id}" href="${browseLink(member)}">
+          <span class="board-pick__name"><b>${member.board}</b> ${member.spec_code} · <span data-board-status>${browseStatus(member)}</span></span>
+          ${member.spec_notes ? html`<small>${member.spec_notes}</small>` : ''}
+        </a>`)}</div>`,
+      onOpen(dialog) {
+        browseDialog = dialog;
+        on(dialog, 'click', 'a', (event) => {
+          if (!event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) dialog.close();
+        });
+      },
+    });
+    browseDialog = null;
+    if (!disposed) focusCatalogue(`action:${key}`);
+  }
+  on(element, 'click', '[data-browse-family]', (event, button) => chooseExamBoard(button.dataset.browseFamily));
 
   function wireCatalogueChoice(selector, ariaState, select) {
     const activate = (button) => {
@@ -289,7 +330,14 @@ export async function mount(element, context) {
   });
   on(element, 'click', '[data-enrol]', async (event, button) => {
     const subject = subjects.find((candidate) => candidate.subject_id === button.dataset.enrol);
-    const added = await addSubject(subject, { initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null, board: !('chooseInWindow' in button.dataset) });
+    const subjectIds = 'filteredEnrol' in button.dataset
+      ? new Set(visibleFamilies.get(familyKey(subject)).map((member) => member.subject_id))
+      : null;
+    const added = await addSubject(subject, {
+      initialTier: context.query.subject === subject.subject_id ? context.query.tier || null : null,
+      board: !('chooseInWindow' in button.dataset),
+      subjectIds,
+    });
     if (!added) return;
     await draw();
     $('[data-search]', element)?.focus();
@@ -320,9 +368,11 @@ export async function mount(element, context) {
 
   const stopWaitlist = wireBoardWaitlist(element);
   await draw();
+  if (chooserSubject) chooseExamBoard(familyKey(chooserSubject));
   if (context.query.add) requestAnimationFrame(goToAdd);
   return () => {
     disposed = true;
+    browseDialog?.close();
     stopWaitlist();
     stopPicker?.();
   };
