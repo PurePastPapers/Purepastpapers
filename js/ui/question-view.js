@@ -11,22 +11,26 @@ import { icon } from './icons.js';
 
 const image = sourceImage;
 
+const promptJump = html`<div><button type="button" class="btn btn--sm" data-question-prompt-jump>Jump to question</button></div>`;
+
 export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
   const context = question.context || {};
-  // A standalone Physics part can have several pages of prerequisite material.
-  // Keep the scored prompt visible first and keep its resources open immediately below it.
-  const promptFirst = question.subject_id === 'EDX_ALEVEL_PHYS_9PH0' && question.part_label;
-  const selectedPart = html`<div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>`;
-  const prerequisites = html`
-    ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
-    ${resources(question)}
-    ${question.provenance?.source_lead_in_regions && !leadInStems(question).includes(context.stem_image_url) ? partLeadIn(question) : ''}
-  `;
-  return html`<div class="stack">
+  const required = resources(question);
+  const lead = question.provenance?.source_lead_in_regions && !leadInStems(question).includes(context.stem_image_url)
+    ? partLeadIn(question) : '';
+  const hasSetup = Boolean(context.shared_stem_html || required || lead);
+  return html`<div class="stack" data-question-flow>
     ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
-    ${promptFirst ? [selectedPart, prerequisites] : [prerequisites, selectedPart]}
+    ${hasSetup ? html`<div class="stack" data-question-required-context>
+      ${promptJump}
+      ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
+      ${required}
+      ${lead}
+    </div>` : ''}
+    <div class="qcontent question-selected-part" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
     ${fullQuestionContext(question, { contextOpen })}
+    ${resources(question, { supplemental: true })}
     ${articleResource(question)}
   </div>`;
 }
@@ -76,17 +80,21 @@ function articleResource(question) {
  * AQA fieldwork scenario) and figures from the insert or printed with an earlier part.
  * Shown open, before the part, and labelled unscored.
  */
-function resources(question) {
+function resources(question, { supplemental = false } = {}) {
   const context = question.context || {};
+  const official = (context.official_resources || []).flatMap(resource => {
+    const url = questionResourceUrl(resource);
+    return url && (resource.kind === 'audio') !== supplemental ? [{ ...resource, url }] : [];
+  });
+  if (supplemental) return official.length
+    ? html`<div class="stack stack--sm" data-question-references>${official.map(({label, url}) =>
+        html`<a class="small" href="${url}" target="_blank" rel="noopener">${label}</a>`)}
+      </div>` : '';
   const stem = context.stem_image_url && isSafeUrl(context.stem_image_url) ? context.stem_image_url : null;
   // Several printed introductions, e.g. a question's code listing and then its part's lead-in.
   const intros = (Array.isArray(context.intros) ? context.intros : []).filter((intro) => intro && isSafeUrl(intro.image_url));
   const figures = (Array.isArray(context.figures) ? context.figures : []).filter((figure) =>
     figure && (isSafeUrl(figure.image_url) || /^https:\/\//i.test(figure.official_url || '')));
-  const official = (context.official_resources || []).flatMap(resource => {
-    const url = questionResourceUrl(resource);
-    return url ? [{ ...resource, url }] : [];
-  });
   if (!stem && !intros.length && !figures.length && !official.length) return '';
   return html`<section class="stack question-resources" aria-label="Resources for this question (unscored)" data-question-resources="${question.question_id}">
     <p class="small muted">Resources for this question. Unscored context: they carry no marks of their own.</p>
@@ -251,24 +259,11 @@ export function linkedNote(entry) {
 const linkedParent = (part) => part.parent_question_id || part.question_number;
 
 /** The question's introduction and printed resources, shown once above the parts. */
-export function linkedIntro(entry, { openContexts = [] } = {}) {
+export function linkedIntro(entry, { showJump = true } = {}) {
   const parents = new Set();
   const assets = new Set();
-  const articles = new Set();
-  const originalQuestions = new Map();
-  for (const part of entry.parts) {
-    const key = linkedParent(part);
-    const context = part.context || {};
-    const current = originalQuestions.get(key);
-    if (!current || (!hasFullQuestion(current.context) && hasFullQuestion(context))) originalQuestions.set(key, part);
-  }
   const prompts = new Set(entry.parts.map(part => part.content?.question_image_url));
-  const firstUse = (seen, key) => {
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  };
-  return html`${entry.parts.map((part) => {
+  const sections = entry.parts.map((part) => {
     const context = part.context || {};
     const showStem = firstUse(parents, linkedParent(part));
     const extra = {
@@ -278,15 +273,45 @@ export function linkedIntro(entry, { openContexts = [] } = {}) {
         const url = isSafeUrl(figure?.image_url) ? figure.image_url : officialResourceUrl(figure?.official_url);
         return firstUse(assets, url);
       }) : [],
-      official_resources: (context.official_resources || []).filter(resource => firstUse(assets, questionResourceUrl(resource))),
+      official_resources: (context.official_resources || []).filter(resource =>
+        resource.kind === 'audio' && firstUse(assets, questionResourceUrl(resource))),
     };
+    const shared = showStem && context.shared_stem_html;
+    const printed = resources({ ...part, part_label: '', context: extra });
+    return shared || printed ? html`
+      ${shared ? html`<div class="qcontent question-stem">${sanitizeHtml(shared)}</div>` : ''}
+      ${printed}` : '';
+  });
+  return sections.some(Boolean)
+    ? html`<div class="stack" data-question-required-context>${showJump ? promptJump : ''}${sections}</div>`
+    : '';
+}
+
+function firstUse(seen, key) {
+  if (!key || seen.has(key)) return false;
+  seen.add(key);
+  return true;
+}
+
+/** Optional reference material follows the scored parts. */
+export function linkedReferences(entry, { openContexts = [] } = {}) {
+  const assets = new Set();
+  const articles = new Set();
+  const originalQuestions = new Map();
+  const references = entry.parts.map((part) => {
+    const key = linkedParent(part);
+    const context = part.context || {};
+    const current = originalQuestions.get(key);
+    if (!current || (!hasFullQuestion(current.context) && hasFullQuestion(context))) originalQuestions.set(key, part);
+    const links = (context.official_resources || []).filter(resource =>
+      resource.kind !== 'audio' && firstUse(assets, questionResourceUrl(resource)));
     const article = context.article && firstUse(articles, context.article.url || part.paper_id);
-    return html`${showStem && context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
-      ${resources({ ...part, part_label: '', context: extra })}
+    return html`${resources({ ...part, context: { official_resources: links } }, { supplemental: true })}
       ${article ? articleResource(part) : ''}`;
-  })}${[...originalQuestions.values()].map(part => fullQuestionContext(part, {
+  });
+  return html`${[...originalQuestions.values()].map(part => fullQuestionContext(part, {
     contextOpen: openContexts.includes(part.question_id), grouped: true, numbered: originalQuestions.size > 1,
-  }))}`;
+  }))}${references}`;
 }
 
 /** One part's own printed text: anything printed just before its label, then its crop. */
@@ -297,9 +322,12 @@ export function linkedPartBody(part, entry) {
   const index = entry.parts.findIndex(other => other.question_id === part.question_id);
   const partStem = linkedPartStem(part, entry.parts.slice(0, index));
   const leadAlreadyShown = leadInStems(part).some(url => url === stem || url === partStem);
-  return html`${partStem ? resources({ ...part, context: { stem_image_url: partStem } }) : ''}
-    ${leadAlreadyShown ? '' : partLeadIn(part)}
-    <div class="qcontent">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>`;
+  const source = partStem ? resources({ ...part, context: { stem_image_url: partStem } }) : '';
+  const lead = leadAlreadyShown ? '' : partLeadIn(part);
+  return html`<div class="stack" data-question-flow>
+    ${source || lead ? html`<div class="stack" data-question-required-context>${promptJump}${source}${lead}</div>` : ''}
+    <div class="qcontent" data-question-prompt tabindex="-1">${sanitizeHtml(markup)}${image(url, `${part.preview_text || 'Question part'}. Part ${part.part_label || part.question_number}`)}</div>
+  </div>`;
 }
 
 function partLeadIn(part) {

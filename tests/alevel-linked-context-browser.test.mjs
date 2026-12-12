@@ -16,6 +16,9 @@ async function checkContext(panel) {
   const context = panel.locator(`details[data-question-context="${a}"]`);
   assert.equal(await context.count(), 1);
   assert.equal(await context.getAttribute('open'), null);
+  const lastPrompt = await panel.locator('[data-question-prompt]').last().elementHandle();
+  assert.equal(await context.evaluate((optional, prompt) =>
+    Boolean(prompt.compareDocumentPosition(optional) & Node.DOCUMENT_POSITION_FOLLOWING), lastPrompt), true);
   await context.getByText('Show full question for context', { exact: true }).click();
   await context.locator('img').scrollIntoViewIfNeeded();
   const image = context.locator('img[src^="blob:"]');
