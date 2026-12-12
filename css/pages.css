@@ -3505,3 +3505,8 @@ body.is-sorting {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Keep long saved test titles within the review heading. */
+.offline-test__head h1 {
+  overflow-wrap: anywhere;
+}
