@@ -1471,6 +1471,13 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Description-to-data-type matching diagram",
+            "source": "question_paper",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q09_P18_reviewed_context.webp"
+          }
         ]
       },
       "provenance": {
@@ -1501,7 +1508,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.55
+        "tag_confidence": 0.55,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.10750520596084183,
+              0.1686621090868599,
+              0.8583618788435965,
+              0.5760642458248384
+            ]
+          }
+        ]
       }
     },
     {
