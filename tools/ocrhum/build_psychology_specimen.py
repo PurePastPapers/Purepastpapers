@@ -1,12 +1,15 @@
 """Build the three separately qualified OCR H569 specimens from reviewed source geometry."""
 import argparse
 from collections import defaultdict
+import io
 from pathlib import Path
 import re
 
 import pypdfium2 as pdfium
+from PIL import Image
 
 from tools.boards.common.packs import ROOT, write_json, write_pack
+from tools.boards.ocr.crop_regions import reviewed_prompt_regions
 from tools.boards.ocr.science import asset_name, render
 from tools.ocrhum.layout import choice_count, locate, marks_for_sitting
 from tools.ocrhum.psychology_schemes import syllabus_schemes
@@ -14,6 +17,7 @@ from tools.ocrhum.sources import CONFIG, read_json, sha256
 
 CODE = "H569"
 TAXONOMY = Path(__file__).with_name("psychology-specimen.json")
+ANSWER_SPACE = Path(__file__).with_name("psychology-specimen-answer-space.json")
 OPTION_TITLES = ("Child psychology", "Environmental psychology", "Sport and exercise psychology")
 
 
@@ -41,7 +45,19 @@ def specification(cfg, source, topics):
     }, point_ids
 
 
-def pack_for(cfg, source, archive, paths, review, points, output):
+def render_reviewed_prompt(document, regions):
+    # The mark often shares the final response row. Keep its approved source crop
+    # right-aligned below the prompt so its pixels and placement are preserved.
+    prompt, tariff = [Image.open(io.BytesIO(render(document, [area]))) for area in regions]
+    canvas = Image.new("RGB", (prompt.width, prompt.height + tariff.height + 10), "white")
+    canvas.paste(prompt, (0, 0))
+    canvas.paste(tariff, (prompt.width - tariff.width, prompt.height + 10))
+    encoded = io.BytesIO()
+    canvas.save(encoded, format="WEBP", lossless=True, method=2)
+    return encoded.getvalue()
+
+
+def pack_for(cfg, source, archive, paths, review, points, output, prompt_reviews=None):
     pid = source["paper_id"]
     documents = source["documents"]
     for key in ("question_paper", "mark_scheme"):
@@ -57,6 +73,9 @@ def pack_for(cfg, source, archive, paths, review, points, output):
     schemes = syllabus_schemes(ms, source, units)
     ids = {unit["label"]: f'{pid}_{asset_name(unit["label"])}_U01' for unit in units}
     order = list(ids)
+    prompt_reviews = prompt_reviews or {}
+    if not prompt_reviews.keys() <= ids.keys():
+        raise ValueError(f"{pid}: answer-space review covers an unknown label")
     by_number = defaultdict(list)
     for unit in units:
         by_number[unit["question"]].append(unit)
@@ -67,10 +86,10 @@ def pack_for(cfg, source, archive, paths, review, points, output):
     records, assets, options = [], {}, defaultdict(list)
     prefix = f'assets/{cfg["slug"]}/{pid}/'
     with pdfium.PdfDocument(qp) as prompt_pdf, pdfium.PdfDocument(ms) as scheme_pdf:
-        def image(name, document, regions):
+        def image(name, document, regions, renderer=render):
             name += ".webp"
             if name not in assets:
-                assets[name] = render(document, regions)
+                assets[name] = renderer(document, regions)
             return prefix + name
 
         for unit, assessed in zip(units, tags, strict=True):
@@ -112,6 +131,10 @@ def pack_for(cfg, source, archive, paths, review, points, output):
             qid = ids[label]
             name = asset_name(label)
             marks = unit["marks"]
+            prompt_review = prompt_reviews.get(label)
+            prompt_regions = reviewed_prompt_regions(
+                prompt_review, documents["question_paper"]["sha256"], marks, unit["regions"],
+            )
             evidence = schemes[label]
             summary = re.sub(r"^\d+[#*]*\s*|^\([a-z]+\)[*#]*\s*", "", unit["text"])
             summary = re.sub(r"(?:\.{3,}|…+)[. …]*", " ", summary)
@@ -128,7 +151,9 @@ def pack_for(cfg, source, archive, paths, review, points, output):
                 "preview_text": summary[:160], "context": ctx, "scheme_scope": "part",
                 "scheme_question_number": label,
                 "content": {
-                    "question_image_url": image(name, prompt_pdf, unit["regions"]),
+                    "question_image_url": image(
+                        name, prompt_pdf, prompt_regions, render_reviewed_prompt if prompt_review else render,
+                    ),
                     "mark_scheme_image_url": image(f"{name}_scheme", scheme_pdf, evidence["regions"]),
                 },
                 "provenance": {
@@ -138,7 +163,7 @@ def pack_for(cfg, source, archive, paths, review, points, output):
                     "question_source_sha256": documents["question_paper"]["sha256"],
                     "scheme_source_url": documents["mark_scheme"]["url"],
                     "scheme_source_sha256": documents["mark_scheme"]["sha256"],
-                    "source_regions": unit["regions"], "scheme_regions": evidence["regions"],
+                    "source_regions": prompt_regions, "scheme_regions": evidence["regions"],
                     "context_source_regions": regions, "original_parts": [label],
                     "original_tariff_indices": [0], "printed_mark": unit["tariff"],
                     "difficulty_basis": "Official mark tariff and extended-response demand",
@@ -175,6 +200,7 @@ def build(cache, output):
     archive = {p["paper_id"]: p for p in read_json(directory / "archive-fragment.json")}
     taxonomy = read_json(TAXONOMY)
     spec, points = specification(cfg, inventory["specification"], taxonomy["topics"])
+    answer_space = read_json(ANSWER_SPACE)
     entries, count = [], 0
     for source in inventory["papers"]:
         if not source["is_sample"]:
@@ -182,7 +208,10 @@ def build(cache, output):
         paths = {kind: cache / doc["file_name"] for kind, doc in source["documents"].items()}
         paper_id = source["paper_id"]
         review = taxonomy["papers"][source["component"]]
-        entry, units = pack_for(cfg, source, archive[paper_id], paths, review, points, output)
+        entry, units = pack_for(
+            cfg, source, archive[paper_id], paths, review, points, output,
+            answer_space.get(source["component"]),
+        )
         print(f"{paper_id}: {units} scored specimen parts", flush=True)
         entries.append(entry)
         count += units
