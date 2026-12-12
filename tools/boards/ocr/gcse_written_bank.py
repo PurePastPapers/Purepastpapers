@@ -25,7 +25,6 @@ selects a topic from the config; keyword rules pick the point within it.
 """
 import argparse
 import hashlib
-import io
 import json
 import re
 import subprocess
@@ -33,6 +32,7 @@ import sys
 from pathlib import Path
 
 from tools.boards.common.packs import ROOT, write_json, write_pack
+from tools.boards.ocr.crop_regions import render, reviewed_prompt_regions
 
 QUALS = Path(__file__).resolve().parent / 'gcse_quals.json'
 VERSION = 'ocr-gcse-written-bank-v1'
@@ -402,25 +402,6 @@ def extract_scheme(pdf, units, first_page=0):
     return out
 
 
-def render(pdf_path, regions, scale=1.6):
-    import pypdfium2 as pdfium
-    from PIL import Image
-    doc = pdfium.PdfDocument(str(pdf_path))
-    pieces = []
-    for r in regions:
-        im = doc[r['page'] - 1].render(scale=scale).to_pil().convert('L')
-        l, t, rr, b = r['bbox']
-        pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
-    canvas = Image.new('L', (max(p.width for p in pieces), sum(p.height for p in pieces) + 12 * (len(pieces) - 1)), 255)
-    y = 0
-    for p in pieces:
-        canvas.paste(p, (0, y))
-        y += p.height + 12
-    buf = io.BytesIO()
-    canvas.save(buf, 'WEBP', lossless=True)
-    return buf.getvalue()
-
-
 def spec_point(unit, cfg, points, component):
     """Topic from the component, the section heading or keyword regexes; point from keyword rules."""
     heading = ((unit['section'] or {}).get('topic', '') + ' ' + (unit['section'] or {}).get('name', '')).lower()
@@ -507,14 +488,22 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             else:
                 qtext[q] += ' ' + last
     overrides = cfg.get('overrides', {}).get(pid, {})
+    source_sha = sha(qp.read_bytes())
+    scheme_sha = sha(ms.read_bytes())
     for u in units:
         qn = f"Q{u['q']:02d}"
         counter[qn] = counter.get(qn, 0) + 1
         qid = f"{pid}_{qn}_P{counter[qn]:02d}"
         scope, sregions = schemes[u['label']]
         stem = qid[len(pid) + 1:]
+        over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
+        answer_space = over.get('answer_space_crop')
+        try:
+            question_regions = reviewed_prompt_regions(answer_space, source_sha, u['marks'], u['regions'])
+        except ValueError as e:
+            return None, f'{qid}: {e}'
         if write:
-            assets[f'{stem}.webp'] = render(qp, u['regions'])
+            assets[f'{stem}.webp'] = render(qp, question_regions)
             assets[f'{stem}_scheme.webp'] = render(ms, sregions)
             if u.get('intro'):
                 assets[f'{qn}_intro.webp'] = render(qp, u['intro'])
@@ -525,7 +514,6 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         tagged = dict(u, text=qtext[u['q']]) if cfg.get('question_topics') else u
         u_text = u['text']
         point = spec_point(tagged, cfg, points, paper.get('paper_code'))
-        over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
         if over.get('point'):
             point = points[over['point']]
         q = {
@@ -542,8 +530,8 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             'content': {'question_html': '', 'question_image_url': f'assets/{slug}/{pid}/{stem}.webp',
                         'mark_scheme_html': '', 'mark_scheme_image_url': f'assets/{slug}/{pid}/{stem}_scheme.webp'},
             'scheme_scope': scope,
-            'provenance': {'extractor': VERSION, 'question_paper_sha256': sha(qp.read_bytes()),
-                           'mark_scheme_sha256': sha(ms.read_bytes()), 'question_regions': u['regions'],
+            'provenance': {'extractor': VERSION, 'question_paper_sha256': source_sha,
+                           'mark_scheme_sha256': scheme_sha, 'question_regions': question_regions,
                            'scheme_regions': sregions},
         }
         if u['section']:
@@ -553,7 +541,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             context['stem_image_url'] = f'assets/{slug}/{pid}/{qn}_intro.webp'
         if u.get('figures'):
             context['figures'] = [{'label': 'Score printed with this question', 'image_url': f'assets/{slug}/{pid}/{qn}_score.webp', 'source': 'question_paper'}]
-        if paper.get('insert_pdf_url'):
+        if answer_space and answer_space.get('official_resources'):
+            context['official_resources'] = answer_space['official_resources']
+        elif paper.get('insert_pdf_url'):
             context['official_resources'] = [{'kind': 'source_booklet', 'label': 'Official insert (PDF)', 'url': paper['insert_pdf_url']}]
         if over.get('erratum'):
             context.setdefault('official_resources', []).append({'kind': 'erratum', 'label': over['erratum'][0], 'url': over['erratum'][1]})

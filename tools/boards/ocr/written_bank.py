@@ -20,7 +20,6 @@ selects a topic from the config; keyword rules pick the point within it.
 """
 import argparse
 import hashlib
-import io
 import json
 import re
 import subprocess
@@ -28,6 +27,7 @@ import sys
 from pathlib import Path
 
 from tools.boards.common.packs import ROOT, write_json, write_pack
+from tools.boards.ocr.crop_regions import render, reviewed_prompt_regions
 
 QUALS = Path(__file__).resolve().parent / 'written_quals.json'
 VERSION = 'ocr-written-bank-v1'
@@ -294,26 +294,6 @@ def extract_scheme(pdf, units, first_page=0):
     return out
 
 
-def render(pdf_path, regions, scale=1.6):
-    import pypdfium2 as pdfium
-    from PIL import Image
-    doc = pdfium.PdfDocument(str(pdf_path))
-    pieces = []
-    for r in regions:
-        im = doc[r['page'] - 1].render(scale=scale).to_pil().convert('L')
-        l, t, rr, b = r['bbox']
-        pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
-    canvas = Image.new('L', (max(p.width for p in pieces), sum(p.height for p in pieces) + 12 * (len(pieces) - 1)), 255)
-    y = 0
-    for p in pieces:
-        canvas.paste(p, (0, y))
-        y += p.height + 12
-    buf = io.BytesIO()
-    canvas.save(buf, 'WEBP', lossless=True)
-    return buf.getvalue()
-
-
-
 def apply_reviewed_question_regions(questions, assets, qp, slug, review, write):
     """Restore page-verified shared context and exact crop boundaries."""
     if sha(qp.read_bytes()) != review['question_source_sha256']:
@@ -456,6 +436,19 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
     review = cfg.get('reviewed_questions', {}).get(pid)
     if review:
         apply_reviewed_question_regions(questions, assets, qp, slug, review, write)
+    answer_space = cfg.get('answer_space_crops', {}).get(pid, {})
+    try:
+        for question in questions:
+            crop = answer_space.get(question['part_label'])
+            if crop:
+                provenance = question['provenance']
+                regions = reviewed_prompt_regions(crop, provenance['question_paper_sha256'],
+                                                  question['marks'], provenance['question_regions'])
+                provenance['question_regions'] = regions
+                if write:
+                    assets[Path(question['content']['question_image_url']).name] = render(qp, regions)
+    except ValueError as exc:
+        return None, f"{question['question_id']}: {exc}"
     resources = cfg.get('reviewed_resources', {}).get(pid)
     if resources:
         apply_reviewed_resources(questions, paper, resources)
