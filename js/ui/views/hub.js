@@ -81,7 +81,7 @@ export async function mount(element, context) {
   // Teacher-set homework counts once it has a mark (the pupil's own, or the teacher's after a review).
   // It is read from the homework records each time, never copied into progress, so a later
   // teacher re-mark shows here and the class Data Hub never counts it twice.
-  const homework = (await api.studentHomeworkRecords()).map(homeworkAttempt);
+  const homework = (typeof api.studentHomeworkRecords === 'function' ? await api.studentHomeworkRecords() : []).map(homeworkAttempt);
   const ownAttempts = [...progress.question_attempts, ...homework];
   const bundles = new Map(student.bundles);
   // Keep history for subjects that have since been removed from "My subjects".

@@ -247,7 +247,7 @@ export async function mountHomeworkSession(element, context) {
   const allLocked = () => parts.every(part => answers.has(part.id));
   const showsScheme = id => answers.has(id) && (scheme === 'each' || (scheme === 'after_submit' && (Boolean(state.submitted_at) || (marking === 'self' && allLocked()))));
   // Paper answers (PDF or photos) for each question, saved straight to the account.
-  const paperOn = Boolean(api.cloudAccountId()) && !api.inTeacherPreview();
+  const paperOn = Boolean(api.cloudAccountId()) && !api.inTeacherPreview?.();
   const paper = new Map(), paperBusy = new Map();
   let paperPicker = null;
   if (paperOn) {
