@@ -28,13 +28,15 @@
         "EDX_9MA0_2021_NOVEMBER_02_Q07_U02",
         "EDX_9MA0_2021_NOVEMBER_02_Q07_U03",
         "EDX_9MA0_2021_NOVEMBER_02_Q07_U04",
-        "EDX_9MA0_2021_NOVEMBER_02_Q08_U01",
+        "EDX_9MA0_2021_NOVEMBER_02_Q08_U02",
+        "EDX_9MA0_2021_NOVEMBER_02_Q08_U03",
         "EDX_9MA0_2021_NOVEMBER_02_Q09_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q10_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q10_U02",
         "EDX_9MA0_2021_NOVEMBER_02_Q11_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q12_U01",
-        "EDX_9MA0_2021_NOVEMBER_02_Q13_U01",
+        "EDX_9MA0_2021_NOVEMBER_02_Q13_U02",
+        "EDX_9MA0_2021_NOVEMBER_02_Q13_U03",
         "EDX_9MA0_2021_NOVEMBER_02_Q14_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q14_U02",
         "EDX_9MA0_2021_NOVEMBER_02_Q15_U01",
@@ -1552,7 +1554,7 @@
         "EDX_MATH_PURE_COORD_3.1"
       ],
       "preview_text": "Determine parameters of an implicit curve from its normal.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "content": {
         "question_html": "",
         "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_full.webp",
@@ -1606,7 +1608,312 @@
           1
         ]
       },
-      "part_label": "(a)–(b)"
+      "part_label": "(a)–(b)",
+      "historical_only": true
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q08_U02",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q08",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "8",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_DIFF_7.5"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Find the derivative of an implicitly defined curve.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_U02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_U02_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "8",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.04199422159510851,
+              0.025408613645001903,
+              0.9580057784048915,
+              0.9585661345496009
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.1822280005738201,
+              0.8947457711016621,
+              0.3119878546844044
+            ]
+          }
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "difficulty_basis": "Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+        "year_basis": "Additional A-level/Year13 demand: Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+        "context_basis": "shared_source_stem",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          0
+        ],
+        "full_question_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.4232741789644938
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.09070751752946028,
+              0.02850627195834252,
+              0.9121144818240173,
+              0.28512210765000506
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.09070751752946028,
+              0.48816990728661563,
+              0.9121144818240173,
+              0.6859321689976169
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(a)",
+            "marks": 4
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.18066999203389886
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.18066999203389886
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": []
+      },
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q08_U03",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q08",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "8",
+      "marks": 5,
+      "estimated_minutes": 6,
+      "difficulty": "hard",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_DIFF_7.3",
+        "EDX_MATH_PURE_ALG_2.4"
+      ],
+      "crossover_spec_points": [
+        "EDX_MATH_PURE_COORD_3.1"
+      ],
+      "preview_text": "Use the normal and derivative to determine both parameters.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_U03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_U03_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "8",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q08_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.04199422159510851,
+              0.025408613645001903,
+              0.9580057784048915,
+              0.9585661345496009
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.3131007179272053,
+              0.8947457711016621,
+              0.4232741789644938
+            ]
+          }
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "difficulty_basis": "Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+        "year_basis": "Additional A-level/Year13 demand: Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+        "context_basis": "depends_on",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          1
+        ],
+        "full_question_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.4232741789644938
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.09070751752946028,
+              0.28512210765000506,
+              0.9121144818240173,
+              0.4711849202447699
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.09070751752946028,
+              0.6859321689976169,
+              0.9121144818240173,
+              0.9537723492728768
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(b)",
+            "marks": 5
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.18066999203389886
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 20,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.18066999203389886
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [
+          "EDX_9MA0_2021_NOVEMBER_02_Q08_U02"
+        ]
+      },
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2021_NOVEMBER_02_Q08_U02"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q09_U01",
@@ -2265,7 +2572,7 @@
         "EDX_MATH_PURE_DIFF_7.2"
       ],
       "preview_text": "Differentiate a reciprocal-trigonometric parametric curve.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "content": {
         "question_html": "",
         "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_full.webp",
@@ -2319,7 +2626,316 @@
           1
         ]
       },
-      "part_label": "(a)–(b)"
+      "part_label": "(a)–(b)",
+      "historical_only": true
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q13_U02",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q13",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "13",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_DIFF_7.5",
+        "EDX_MATH_PURE_DIFF_7.4"
+      ],
+      "crossover_spec_points": [
+        "EDX_MATH_PURE_TRIG_5.4",
+        "EDX_MATH_PURE_DIFF_7.2"
+      ],
+      "preview_text": "Find the derivative from the parametric equations.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_U02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_U02_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "13",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.04199422159510851,
+              0.02875810053211713,
+              0.9580057784048915,
+              0.8977622576966933
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.1678720647416886,
+              0.8947457711016621,
+              0.21516875256072657
+            ]
+          }
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "difficulty_basis": "Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+        "year_basis": "Additional A-level/Year13 demand: Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+        "context_basis": "shared_source_stem",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          0
+        ],
+        "full_question_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.2585704190299615
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.11758381901967074,
+              0.032069555953135334,
+              0.9339514767848134,
+              0.1898042607892973
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.11758381901967074,
+              0.4786678166338348,
+              0.9339514767848134,
+              0.675954973812197
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(a)",
+            "marks": 3
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.16731563312028813
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.16731563312028813
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": []
+      },
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q13_U03",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q13",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "13",
+      "marks": 3,
+      "estimated_minutes": 4,
+      "difficulty": "medium",
+      "introduced_year": 13,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_DIFF_7.4"
+      ],
+      "crossover_spec_points": [
+        "EDX_MATH_PURE_TRIG_5.4",
+        "EDX_MATH_PURE_DIFF_7.2"
+      ],
+      "preview_text": "Use the derivative to find the exact tangent gradient at the given point.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_U03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_U03_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "13",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q13_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.04199422159510851,
+              0.02875810053211713,
+              0.9580057784048915,
+              0.8977622576966933
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.21795091066772881,
+              0.8947457711016621,
+              0.258013987408561
+            ]
+          }
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "difficulty_basis": "Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+        "year_basis": "Additional A-level/Year13 demand: Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+        "context_basis": "depends_on",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          1
+        ],
+        "full_question_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.2585704190299615
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.11758381901967074,
+              0.1898042607892973,
+              0.9339514767848134,
+              0.46180160572514883
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.11758381901967074,
+              0.675954973812197,
+              0.9339514767848134,
+              0.8930777452282391
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(b)",
+            "marks": 3
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.16731563312028813
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 38,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.16731563312028813
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [
+          "EDX_9MA0_2021_NOVEMBER_02_Q13_U02"
+        ]
+      },
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2021_NOVEMBER_02_Q13_U02"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q14_U01",

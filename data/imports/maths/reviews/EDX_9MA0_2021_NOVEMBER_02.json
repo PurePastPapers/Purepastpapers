@@ -254,11 +254,27 @@
       "units": [
         {
           "parts": [
-            "(a)",
+            "(a)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_DIFF_7.5"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "hard",
+          "introduced_year": 13,
+          "year_basis": "Additional A-level/Year13 demand: Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+          "difficulty_basis": "Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
+          "summary": "Find the derivative of an implicitly defined curve.",
+          "context_basis": "shared_source_stem",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U02",
+          "depends_on_parts": []
+        },
+        {
+          "parts": [
             "(b)"
           ],
           "primary_spec_points": [
-            "EDX_MATH_PURE_DIFF_7.5",
             "EDX_MATH_PURE_DIFF_7.3",
             "EDX_MATH_PURE_ALG_2.4"
           ],
@@ -269,9 +285,13 @@
           "introduced_year": 13,
           "year_basis": "Additional A-level/Year13 demand: Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
           "difficulty_basis": "Find the unprinted derivative coefficients, use the point and normal gradient, then solve the resulting simultaneous parameter equations.",
-          "summary": "Determine parameters of an implicit curve from its normal.",
-          "context_basis": "grouped_dependency",
-          "review_status": "model_reviewed"
+          "summary": "Use the normal and derivative to determine both parameters.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U03",
+          "depends_on_parts": [
+            "(a)"
+          ]
         }
       ],
       "exceptions": [
@@ -410,8 +430,7 @@
       "units": [
         {
           "parts": [
-            "(a)",
-            "(b)"
+            "(a)"
           ],
           "primary_spec_points": [
             "EDX_MATH_PURE_DIFF_7.5",
@@ -425,9 +444,34 @@
           "introduced_year": 13,
           "year_basis": "Additional A-level/Year13 demand: Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
           "difficulty_basis": "Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
-          "summary": "Differentiate a reciprocal-trigonometric parametric curve.",
-          "context_basis": "grouped_dependency",
-          "review_status": "model_reviewed"
+          "summary": "Find the derivative from the parametric equations.",
+          "context_basis": "shared_source_stem",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U02",
+          "depends_on_parts": []
+        },
+        {
+          "parts": [
+            "(b)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_DIFF_7.4"
+          ],
+          "crossover_spec_points": [
+            "EDX_MATH_PURE_TRIG_5.4",
+            "EDX_MATH_PURE_DIFF_7.2"
+          ],
+          "difficulty": "medium",
+          "introduced_year": 13,
+          "year_basis": "Additional A-level/Year13 demand: Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+          "difficulty_basis": "Use the chain rule in both parameters, form their derivative ratio and reuse it at an exact trigonometric input selected from the height condition.",
+          "summary": "Use the derivative to find the exact tangent gradient at the given point.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U03",
+          "depends_on_parts": [
+            "(a)"
+          ]
         }
       ],
       "exceptions": [
