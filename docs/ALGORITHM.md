@@ -95,6 +95,17 @@ The budget is the pupil's daily minutes, plus extra minutes added today, minus E
 
 Each is sized by `estimated_minutes`, or max(1, round(marks × 1.2)), including prerequisite parts. If the remainder is 0 or less, there are no items ("Done for today").
 
+### 4.1a Subject sessions (`onlySubject`)
+
+The study screen accepts `?subject=<subject_id>`. When that subject is one of the pupil's loaded subjects, `buildPlan` is called with `onlySubject`:
+- only that subject is analysed, so fresh-question candidates and `points` come from it alone;
+- cards from other subjects are skipped before they are resolved, so they are neither planned nor counted in `unavailableCards`, `waitingCards` or `readyReviews`;
+- the budget is unchanged: same daily minutes, extra minutes and work done today. A subject session spends today's minutes; it does not add to them.
+
+An unknown or unloaded subject id is ignored (the full plan is built, with a notice). Every plan also returns `readyBySubject` (ready review candidates per subject), used only for the counts on the home screen's subject cards.
+
+Test: "a subject session plans only that subject, reviews included, and counts ready reviews per subject".
+
 ### 4.2 Candidates
 
 - **Review:** a card whose `due_at` ≤ now (server `as_of` is used as now) and that resolves through `selectExamkiQuestion`. A card is resting (counted in `waitingCards`) if the question was attempted, reviewed or shown on this device in the last 16 hours. Unresolvable cards go to `unavailableCards`.
@@ -164,6 +175,9 @@ Tests: "zero, partial and aided full marks become Again; only unaided full marks
 | "Why this question" (`describeReason`) | Shown only after marking. Built from the point's mastery, loss rate, days since practised and series appearances |
 | Forecast (`dueForecast`) | Cards per local day for 14 days. Ready time = max(due, last seen + 16 h). Exact only for each card's next due date |
 | Calibration (`reviewCalibration`) | Share of reviews rated Good in 30 days. Shown after 10 reviews |
+| Subject cards | Per subject: `readyBySubject`, and how many of its servable points have status `solid` or `weak`. Counts only, no topic names. Shown when the pupil has two or more subjects |
+| Streak (`studyStreak`) | Consecutive local days with an Examki review or an `origin: 'examki'` attempt, ending today or yesterday. Shown from 2 days. Feedback only: the planner never reads it |
+| Session dots and summary | This visit's answers on the study screen: full marks (for reviews, a Good rating) or not, and planned minutes. Not stored |
 | Priorities | Top 10 points by score. Rendered only when opened, so no topic name sits beside an unanswered question |
 
 ## 7. How to verify

@@ -29,7 +29,7 @@ export const links = {
   /** The 100% page: progress towards every past paper question. */
   complete: (params) => `#/complete${query(params)}`,
   examki: () => '#/complete/examki',
-  examkiStudy: () => '#/complete/examki/study',
+  examkiStudy: (subjectId) => (subjectId ? `#/complete/examki/study?subject=${encodeURIComponent(subjectId)}` : '#/complete/examki/study'),
   aiPapers: () => '#/ai-papers',
   predicted: () => '#/predicted',
   aiMarking: () => '#/ai-marking',
