@@ -31,6 +31,14 @@ const fixtures = [
       { part: 'Q07_P01', marks: 4, maxHeight: 522, passage: [7, 10] },
     ],
   },
+  {
+    subject: 'OCR_GCSE_FOOD_J309',
+    file: 'ocrgcsefood/OCR_J309_2021_NOVEMBER_01.json',
+    units: [
+      { part: 'Q07_P01', marks: 6, maxHeight: 242 },
+      { part: 'Q08_P01', marks: 6, maxHeight: 241 },
+    ],
+  },
 ];
 
 async function selectPublishedUnits(page, { subject, file, units }) {
