@@ -25,7 +25,9 @@
         "EDX_9MA0_2021_NOVEMBER_02_Q04_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q05_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q06_U01",
-        "EDX_9MA0_2021_NOVEMBER_02_Q07_U01",
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U02",
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U03",
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U04",
         "EDX_9MA0_2021_NOVEMBER_02_Q08_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q09_U01",
         "EDX_9MA0_2021_NOVEMBER_02_Q10_U01",
@@ -920,7 +922,7 @@
       ],
       "crossover_spec_points": [],
       "preview_text": "Find a tangent and the polynomial area between it and a curve.",
-      "include_in_custom_pool": true,
+      "include_in_custom_pool": false,
       "content": {
         "question_html": "",
         "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_full.webp",
@@ -994,7 +996,529 @@
           2
         ]
       },
-      "part_label": "(a)–(b)–(c)"
+      "part_label": "(a)–(b)–(c)",
+      "historical_only": true
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07_U02",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "7",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_DIFF_7.2",
+        "EDX_MATH_PURE_DIFF_7.3",
+        "EDX_MATH_PURE_COORD_3.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Use differentiation to find the tangent equation.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U02.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U02_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "7",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.04199422159510851,
+              0.02875810053211713,
+              0.9580057784048915,
+              0.9262115165336373
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.9726624857468643
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.10964937286202969
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.5735107167426146,
+              0.8947457711016621,
+              0.6291538788826592
+            ]
+          }
+        ],
+        "original_parts": [
+          "(a)"
+        ],
+        "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "context_basis": "shared_source_stem",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          0
+        ],
+        "full_question_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.7393273399199477
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.11758381901967074,
+              0.032069555953135334,
+              0.9339514767848134,
+              0.20744251656352172
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.1192635878628089,
+              0.032069555953135334,
+              0.9339514767848134,
+              0.17840175200596026
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(a)",
+            "marks": 4
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": []
+      },
+      "part_label": "(a)"
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07_U03",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "7",
+      "marks": 1,
+      "estimated_minutes": 1,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_COORD_3.1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Verify where the curve and tangent meet again.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U03.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U03_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "7",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.04199422159510851,
+              0.02875810053211713,
+              0.9580057784048915,
+              0.9262115165336373
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.9726624857468643
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.10964937286202969
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.631379605368261,
+              0.8947457711016621,
+              0.6725555453518941
+            ]
+          }
+        ],
+        "original_parts": [
+          "(b)"
+        ],
+        "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "context_basis": "depends_on",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          1
+        ],
+        "full_question_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.7393273399199477
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.11758381901967074,
+              0.20744251656352172,
+              0.9339514767848134,
+              0.2736008227335083
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.1192635878628089,
+              0.181014826935475,
+              0.9339514767848134,
+              0.3097681552806554
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(b)",
+            "marks": 1
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [
+          "EDX_9MA0_2021_NOVEMBER_02_Q07_U02"
+        ]
+      },
+      "part_label": "(b)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U02"
+      ]
+    },
+    {
+      "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07_U04",
+      "parent_question_id": "EDX_9MA0_2021_NOVEMBER_02_Q07",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "paper_id": "EDX_9MA0_2021_NOVEMBER_02",
+      "subject_id": "EDX_ALEVEL_MATH_9MA0",
+      "board": "Edexcel",
+      "level": "A-Level",
+      "subject": "Mathematics",
+      "spec_code": "9MA0",
+      "qualification_code": "9MA0",
+      "is_as": false,
+      "is_official_sample": false,
+      "subject_category": "STEM",
+      "year": 2021,
+      "series": "November",
+      "component": "02",
+      "question_number": "7",
+      "marks": 4,
+      "estimated_minutes": 5,
+      "difficulty": "medium",
+      "introduced_year": 12,
+      "primary_spec_points": [
+        "EDX_MATH_PURE_INT_8.3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Find the exact area between the curve and tangent.",
+      "include_in_custom_pool": true,
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U04.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_U04_scheme.webp"
+      },
+      "scheme_scope": "part",
+      "scheme_question_number": "7",
+      "context": {
+        "stem_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_stem.webp",
+        "full_question_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_reviewed_full.webp",
+        "full_scheme_image_url": "assets/maths/EDX_9MA0_2021_NOVEMBER_02/Q07_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "model_reviewed",
+        "reviewer_type": "model",
+        "question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "original_question_source_sha256": "4ec32398efc10c98c6b6d56ab43fc68577b5adcc9920d0bc67590f1d4e161ba6",
+        "original_scheme_source_sha256": "4fdc31c848c54cfd43c41ee5fd729988cc4aae04711db4795cc29592cf725ebe",
+        "question_page_offset": 0,
+        "scheme_page_offset": 0,
+        "scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.04199422159510851,
+              0.02875810053211713,
+              0.9580057784048915,
+              0.9262115165336373
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.9726624857468643
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.04199422159510851,
+              0.023755226149752947,
+              0.9580057784048915,
+              0.10964937286202969
+            ]
+          }
+        ],
+        "source_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.6742248402160954,
+              0.8947457711016621,
+              0.7393273399199477
+            ]
+          }
+        ],
+        "original_parts": [
+          "(c)"
+        ],
+        "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+        "context_basis": "depends_on",
+        "qualification_code": "9MA0",
+        "original_tariff_indices": [
+          2
+        ],
+        "full_question_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.7393273399199477
+            ]
+          }
+        ],
+        "part_scheme_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.11758381901967074,
+              0.2736008227335083,
+              0.9339514767848134,
+              0.9003230893509846
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.1192635878628089,
+              0.3097681552806554,
+              0.9339514767848134,
+              0.9652936341893736
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.1192635878628089,
+              0.029694033289940126,
+              0.9339514767848134,
+              0.1030976835826721
+            ]
+          }
+        ],
+        "original_tariffs": [
+          {
+            "label": "(c)",
+            "marks": 4
+          }
+        ],
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "context_regions_refined": [
+          {
+            "page": 16,
+            "bbox": [
+              0.10483090608751659,
+              0.09164093260982732,
+              0.8947457711016621,
+              0.5701721270142118
+            ]
+          }
+        ],
+        "part_display": "refined",
+        "part_scheme_check": "verified",
+        "reviewed_dependencies": [
+          "EDX_9MA0_2021_NOVEMBER_02_Q07_U02",
+          "EDX_9MA0_2021_NOVEMBER_02_Q07_U03"
+        ]
+      },
+      "part_label": "(c)",
+      "depends_on_question_ids": [
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U02",
+        "EDX_9MA0_2021_NOVEMBER_02_Q07_U03"
+      ]
     },
     {
       "question_id": "EDX_9MA0_2021_NOVEMBER_02_Q08_U01",
