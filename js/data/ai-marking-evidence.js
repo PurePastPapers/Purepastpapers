@@ -4,6 +4,7 @@ import synergyReview from './ai-marking-synergy-review.js';
 import gcseScienceReview from './ai-marking-gcse-science-review.js';
 import gcseScienceArchiveReview from './ai-marking-gcse-science-archive-review.js';
 import aqaFurtherMathsReview from './ai-marking-aqa-further-maths-review.js';
+import aqaEnvironmentalScienceReview from './ai-marking-aqa-environmental-science-review.js';
 
 const reviewedSciencePapers = { ...gcseScienceArchiveReview, ...gcseScienceReview, ...synergyReview };
 const reviewedScienceBanks = {
@@ -161,7 +162,47 @@ function reviewedAqaFurtherMathsCrops(q) {
   return part.assets;
 }
 
+function reviewedAqaEnvironmentalScienceCrops(q) {
+  if (q.board !== 'AQA' || q.level !== 'A-Level' || q.qualification_code !== '7447' ||
+      q.source_type !== 'real_past_paper' || q.is_official_sample || q.scheme_part ||
+      q.depends_on_question_ids?.length || q.response_type || q.extended_response) return null;
+  const paper = Object.hasOwn(aqaEnvironmentalScienceReview, q.paper_id)
+    ? aqaEnvironmentalScienceReview[q.paper_id] : null;
+  const part = paper && Object.hasOwn(paper.parts, q.question_id) ? paper.parts[q.question_id] : null;
+  if (!part || q.marks !== part.marks || q.provenance?.printed_tariffs?.length !== 1 ||
+      q.provenance.printed_tariffs[0] !== part.marks ||
+      q.provenance.question_source_sha256 !== paper.questionSource ||
+      q.provenance.scheme_source_sha256 !== paper.schemeSource ||
+      q.provenance.question_source_url !== paper.questionUrl + '#page=' + part.questionPage ||
+      q.provenance.scheme_source_url !== paper.schemeUrl + '#page=' + part.schemePage) return null;
+
+  const parent = part.label.split('.')[0];
+  const multipart = part.label !== parent;
+  const base = `Q${part.label.replace('.', '_')}`;
+  const path = `assets/aqaalenvsci/${q.paper_id}/`;
+  if (q.scheme_question_number !== part.label || q.question_number !== String(Number(parent)) ||
+      q.scheme_scope !== (multipart ? 'part' : 'full_question') ||
+      q.part_label !== (multipart ? part.label : undefined) ||
+      q.parent_question_id !== (multipart ? `${q.paper_id}_Q${parent}` : undefined) ||
+      q.question_id !== `${q.paper_id}_${base}` ||
+      q.content?.question_image_url !== path + base + '.webp' ||
+      q.content?.mark_scheme_image_url !== path + base + '_scheme.webp') return null;
+
+  const context = q.context || {};
+  const resources = context.official_resources;
+  if (Object.keys(context).some(field => !['official_resources', 'full_question_pdf_url', 'full_scheme_pdf_url',
+    'official_scheme_required', 'stem_image_url'].includes(field)) ||
+      resources?.length !== 1 || resources[0].kind !== 'question_pdf' ||
+      resources[0].url !== q.provenance.question_source_url ||
+      context.full_question_pdf_url !== q.provenance.question_source_url ||
+      context.full_scheme_pdf_url !== paper.schemeUrl ||
+      context.official_scheme_required !== true ||
+      context.stem_image_url !== (part.stem ? path + part.stem : undefined)) return null;
+  return part.assets;
+}
+
 export function reviewedOfficialCrops(q) {
+  if (q?.subject_id === 'AQA_ALEVEL_ENVSCI_7447') return reviewedAqaEnvironmentalScienceCrops(q);
   if (q?.subject_id === 'AQA_ALEVEL_FMATH_7367') return reviewedAqaFurtherMathsCrops(q);
   return verifiedContext(q)?.assets || reviewedChemistryCrops(q) || verifiedScienceCrops(q);
 }
@@ -207,7 +248,12 @@ export function aiMarkingEvidenceGap(q) {
       ? 'learner prerequisite answer unavailable for reviewed follow-through'
       : 'Further Mathematics question evidence has not passed source replay';
   }
-  if ((!sourceReview && !reviewedMaths && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
+  const environmentalScience = q.subject_id === 'AQA_ALEVEL_ENVSCI_7447';
+  const reviewedEnvironmentalScience = environmentalScience && reviewedAqaEnvironmentalScienceCrops(q);
+  if (environmentalScience && !reviewedEnvironmentalScience) {
+    return 'Environmental Science question evidence has not passed source replay';
+  }
+  if ((!sourceReview && !reviewedMaths && !reviewedEnvironmentalScience && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
       !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {
