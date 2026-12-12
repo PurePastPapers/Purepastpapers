@@ -20,7 +20,7 @@ async function request(path, body = {}, owner = cloudAccountId()) {
   });
   const payload = await response.json().catch(() => null);
   if (cloudAccountId() !== owner) throw new Error('Your account changed.');
-  if (!response.ok && !['conflict', 'not_due'].includes(payload?.status)) throw new Error('Examki request failed.');
+  if (!response.ok && !['conflict', 'not_due', 'unavailable'].includes(payload?.status)) throw new Error('Examki request failed.');
   return payload;
 }
 

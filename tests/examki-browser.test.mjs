@@ -58,7 +58,7 @@ async function fixture(context, base, { pilot, completion }) {
   const cards = ['anchor', 'unrelated'].map((question_id, index) => ({
     question_id, subject_id: subject, max_marks: 1, revision: 0, due_at: new Date(clock - 2000 + index * 1000).toISOString(),
   }));
-  const state = { retention: 75, queueCalls: 0, writes: [], failResponse: true };
+  const state = { retention: 75, queueCalls: 0, writes: [], failResponse: true, withheld: new Set(), cards };
   const reviewed = new Map();
   await context.addInitScript(({ auth, project }) => {
     localStorage.setItem(`sb-${project}-auth-token`, JSON.stringify(auth));
@@ -92,6 +92,7 @@ async function fixture(context, base, { pilot, completion }) {
     if (path.endsWith('/examki-review')) {
       const body = req.postDataJSON();
       state.writes.push(body);
+      if (state.withheld.has(body.questionId)) return reply({ status: 'unavailable' }, 409);
       if (!reviewed.has(body.requestId)) {
         const card = cards.find(({ question_id }) => question_id === body.questionId);
         const good = body.marks === card.max_marks && body.unaided;
@@ -203,6 +204,45 @@ test('Examki uses the 100% entry, isolates pilot access and grades a released ca
     await page.getByRole('button', { name: 'Next question' }).press('Enter');
     await page.getByRole('heading', { name: 'You’re caught up' }).waitFor();
     assert.ok(await page.getByText('Next review', { exact: false }).isVisible());
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
+test('a withheld review leaves the open card and continues with an available question', {
+  skip: !playwright && 'Playwright is not installed', timeout: 30_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  const engine = process.env.PPP_EXAMKI_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+  const executablePath = process.env.PPP_EXAMKI_EXECUTABLE
+    || (engine === 'chromium' ? process.env.PPP_CHROMIUM_EXECUTABLE : undefined);
+  let browser;
+  try {
+    browser = await playwright[engine].launch(executablePath ? { executablePath } : {});
+    const context = await browser.newContext();
+    const state = await fixture(context, base, { pilot: true, completion: true });
+    const page = await context.newPage();
+    await page.goto(`${base}/#/complete/examki/study?subject=${subject}`);
+    await page.getByText('Use your answer to part (a).', { exact: true }).waitFor();
+    state.withheld.add('anchor');
+    state.failResponse = false;
+    await page.getByRole('button', { name: 'Show mark scheme' }).click();
+    for (const pick of await page.getByRole('radio', { name: '1 out of 1' }).all()) await pick.click();
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Save review' }).click();
+    await page.getByText('This question is currently unavailable and is still in your deck.').waitFor();
+    await page.getByText('An unrelated option.', { exact: true }).waitFor();
+    assert.equal(await page.getByText('Use your answer to part (a).').count(), 0);
+    assert.equal(state.cards.find(card => card.question_id === 'anchor').revision, 0);
+    assert.deepEqual(state.writes.map(write => write.questionId), ['anchor']);
+
+    await page.getByRole('button', { name: 'Show mark scheme' }).click();
+    await page.getByRole('radio', { name: '1 out of 1' }).click();
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Save review' }).click();
+    await page.getByRole('heading', { name: 'Good' }).waitFor();
+    assert.deepEqual(state.writes.map(write => write.questionId), ['anchor', 'unrelated']);
   } finally {
     await browser?.close();
     server.kill();

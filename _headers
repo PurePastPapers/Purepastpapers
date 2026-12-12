@@ -26,3 +26,6 @@ https://:version.:subdomain.workers.dev/*
 # name, so browsers can keep these for good. data/cache-manifest.json is revalidated.
 /data/cache/*
   Cache-Control: public, max-age=31536000, immutable
+
+/data/examki-review/*
+  Cache-Control: no-store

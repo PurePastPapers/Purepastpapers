@@ -23,6 +23,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { publishedFilter } from './assets-ignore.mjs';
 import { landingTotals } from './landing-totals.mjs';
+import { collectReviewAvailability, writeReviewAvailability } from './examki-review-availability.mjs';
+import { REVIEW_AVAILABILITY_BUCKETS } from '../../js/examki/review-availability.js';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const DATA = join(ROOT, 'data');
@@ -114,6 +116,8 @@ const student = await import(pathToFileURL(join(ROOT, 'js/ui/student.js')).href)
 
 const totals = landingTotals(published);
 const availability = {};
+const reviewAvailability = Array.from({ length: REVIEW_AVAILABILITY_BUCKETS }, () => new Map());
+let reviewComplete = true;
 let failed = 0;
 for (const subject of subjects) {
   try {
@@ -124,6 +128,9 @@ for (const subject of subjects) {
     const paths = ['specs', 'papers', 'questions'].map(dir => `${dir}/${subject.subject_id}.json`);
     if (paths.every(published) && (bySubject.get(subject.subject_id) || []).every(entry => published(`packs/${entry.file}`))) {
       totals.add(guest, student.bundleLeaves(guest), result);
+      collectReviewAvailability(bundle, reviewAvailability);
+    } else {
+      reviewComplete = false;
     }
     availability[subject.subject_id] = { state, modes };
   } catch (error) {
@@ -133,6 +140,7 @@ for (const subject of subjects) {
   repository.invalidateContent(); // keep memory flat across 200+ subjects
 }
 
+writeReviewAvailability(OUT, reviewAvailability, reviewComplete && !failed);
 writeFileSync(MANIFEST, JSON.stringify({ version: 1, built_at: new Date().toISOString(), files, packs, availability, totals: failed ? undefined : totals.read() }));
 
 if (!failed) console.log('Public catalogue:', totals.read());

@@ -1,4 +1,5 @@
 import { rateExamkiCard, SCHEDULER_VERSION } from '../../../js/examki/scheduler.js';
+import { reviewAvailabilityBucket } from '../../../js/examki/review-availability.js';
 
 const origins = new Set([
   'https://purepastpapers.com',
@@ -128,7 +129,24 @@ export async function handleExamkiReview(
       p_unaided: action.unaided,
     };
     const prepared = await rpc('examki_prepare_review', attempt);
+    // Keep a completed request idempotent, even if its source was later withdrawn.
     if (prepared.status !== 'ready') return reply(prepared);
+
+    const bucket = reviewAvailabilityBucket(action.questionId);
+    const source = await fetchRequest(`https://purepastpapers.com/data/examki-review/${bucket}.json`, {
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000),
+    });
+    if (!source.ok) throw new Error('Review availability could not be checked');
+    const { version, complete, marks } = await source.json();
+    if (version !== 1 || typeof complete !== 'boolean' || !marks || typeof marks !== 'object' || Array.isArray(marks)) {
+      throw new Error('Invalid review availability');
+    }
+    if (!Object.hasOwn(marks, action.questionId) && !complete) {
+      throw new Error('Review availability is incomplete for this question');
+    }
+    if (!Object.hasOwn(marks, action.questionId) || marks[action.questionId] !== prepared.max_marks) {
+      return reply({ status: 'unavailable' }, 409);
+    }
     const { card, log } = rateExamkiCard({
       state: prepared.state,
       marksAwarded: action.marks,

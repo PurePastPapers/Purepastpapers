@@ -15,7 +15,7 @@ import { links } from '../../core/links.js';
 import { fmtMinutes, plural, startOfDay, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { specIndex } from '../../data/content-repository.js';
-import * as examki from '../../data/examki.js';
+import * as examki from '../../data/examki.js?v=review-availability-1';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js';
 import { completionUnits } from '../../engine/completion.js';
 import { partRange } from '../../engine/linked-parts.js';
@@ -132,6 +132,7 @@ export async function mount(element, context) {
   let stopChart = null;
   // This visit's answers on the study screen, for the progress dots and the closing summary.
   const session = [];
+  const withheldThisSession = new Set();
 
   // Question parts shown with their scheme on this device, so a prerequisite seen inside a
   // review is not served again as a fresh question a minute later.
@@ -180,7 +181,8 @@ export async function mount(element, context) {
       subjects.push({
         subjectId: id, bundle, examDate: settings.examDates[id] || null, excluded: excludedBySubject[id] || [],
         units: availability.state === 'populated' ? completionUnits(availability.entries) : [],
-        resolve: (questionId, card) => selectExamkiQuestion(questionId, bundle, { holds: evidenceHolds, maxMarks: card ? card.max_marks : null }),
+        resolve: (questionId, card) => withheldThisSession.has(questionId) ? null
+          : selectExamkiQuestion(questionId, bundle, { holds: evidenceHolds, maxMarks: card ? card.max_marks : null }),
       });
     }
     const minutesFor = (questionId, { part } = {}) => {
@@ -606,14 +608,14 @@ export async function mount(element, context) {
     if (focus) $('h1', element)?.focus();
   }
 
-  async function next(focus = true) {
+  async function next(focus = true, message = '') {
     if (!current()) return;
     if (settingBusy) {
-      setTimeout(() => next(focus), 250);
+      setTimeout(() => next(focus, message), 250);
       return;
     }
     question = result = submission = item = null;
-    notice = '';
+    notice = message;
     answers.clear();
     stage = 'loading';
     draw();
@@ -624,7 +626,7 @@ export async function mount(element, context) {
       question = item ? presentItem(item) : null;
       stage = study ? (question ? 'answer' : 'empty') : 'home';
       if (askedSubject && !focusId) notice = 'That subject is not in your plan, so this is the plan for all your subjects.';
-      else if (model.plan.unavailableCards.length && (question || !study)) {
+      else if (!notice && model.plan.unavailableCards.length && (question || !study)) {
         notice = `${plural(model.plan.unavailableCards.length, 'question')} could not be opened and ${model.plan.unavailableCards.length === 1 ? 'is' : 'are'} still in your deck.`;
       }
     } catch (error) {
@@ -656,7 +658,7 @@ export async function mount(element, context) {
       submission = { marks, unaided, requestId: crypto.randomUUID() };
     }
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
-    if (['conflict', 'not_due'].includes(saved?.status)) return saved;
+    if (['conflict', 'not_due', 'unavailable'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
     if (!model.serverReviews) {
@@ -770,6 +772,11 @@ export async function mount(element, context) {
       try {
         const saved = review ? await saveReview(form, marks) : await saveFresh(form, marks);
         if (!current()) return;
+        if (review && saved?.status === 'unavailable') {
+          withheldThisSession.add(question.item.question_id);
+          await next(true, 'This question is currently unavailable and is still in your deck.');
+          return;
+        }
         if (review && ['conflict', 'not_due'].includes(saved?.status)) {
           setHtml(error, html`This question’s schedule changed. <button type="button" class="btn btn--sm" data-next>Reload reviews</button>`);
           $('[data-next]', error)?.focus();
