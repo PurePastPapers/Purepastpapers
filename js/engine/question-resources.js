@@ -22,9 +22,11 @@ export function questionSchemePdfLinks(question) {
   if (!source || ![grid, indicative, end].every(Number.isInteger) || grid < 1 || grid > indicative || indicative > end) return [];
   const link = (page, label) => ({ url: `${source.split('#')[0]}#page=${page}`, label });
   const reference = `question ${question.scheme_question_number || question.question_number}`;
+  const indicativePages = indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`;
+  if (grid === indicative) return [link(grid, `Official mark scheme for ${reference} (PDF ${indicativePages})`)];
   return [
     link(grid, `Official assessment grid and levels for ${reference} (PDF page ${grid})`),
-    link(indicative, `Official indicative content for ${reference} (PDF ${indicative === end ? `page ${indicative}` : `pages ${indicative}–${end}`})`),
+    link(indicative, `Official indicative content for ${reference} (PDF ${indicativePages})`),
   ];
 }
 
