@@ -1,0 +1,7 @@
+# AQA GCSE Biology June 2023 paper 1F crop repair
+
+Two scored one-mark parts from the Foundation paper had different crop defects. Q01.1 included the next investigation's setup and results. Its corrected crop stops after the final response box. Q01.9 ended before its three response boxes and omitted the investigation method. Its replacement contains all three boxes and links the official setup and method as a separate stem. The stem stops before the data table and any other scored material.
+
+The official PDF and scheme identities, printed tariffs, exact scheme crops and scoring IDs were checked independently. The verifier replays the corrected source regions and checks the part labels, response boxes, matched official answer, and evidence hashes. All other image objects are byte-identical. Saved exports keep their question IDs and scheme fingerprints. Exports pinned to the incomplete Q01.9 prompt flag the prompt as revised.
+
+Replay with the verified local PDF pair and published image bundle using `python3 tools/ai-marking-review-synergy.py /path/to/official-pdfs --shard biology-2023 --paper AQA_8461_2023_JUNE_1F --verified-choices`. Run `node tools/ai-marking-catalogue.mjs --audit` for counts by board, by qualification, and by disjoint blocker reason. Its denominator includes every scored catalogue record, including parts held for access, source, scheme or stimulus problems. These two repairs add two eligible parts without changing that denominator.

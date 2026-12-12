@@ -86,6 +86,7 @@ test('archive parts with cropped prompts, adjacent response areas, or practical 
     ['AQA_8465_2022_JUNE_3F', '01_1'],
     ['AQA_8465_2023_JUNE_1F', '07_3'],
     ['AQA_8461_2023_JUNE_1F', '03_2'],
+    ['AQA_8461_2023_JUNE_2F', '05_3'],
     ['AQA_8461_2023_JUNE_1H', '03_4'],
     ['AQA_8462_2022_JUNE_1F', '07_3'],
   ];
@@ -97,4 +98,73 @@ test('archive parts with cropped prompts, adjacent response areas, or practical 
     assert.equal(aiMarkingCandidate(question), false, id);
     assert.equal(resolvePackQuestion(question, questions, bankFor(paper), false), null, id);
   }
+});
+
+test('an archive one-box part resolves with its exact one-mark scheme and full question image', async () => {
+  const paper = 'AQA_8461_2023_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const id = paper + '_Q01_8';
+  const question = questions.find(item => item.question_id === id);
+  assert.equal(aiMarkingCandidate(question), true);
+  const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+  assert.equal(official.maxMarks, 1);
+  const bundle = await read(bundlePath(paper));
+  const images = await loadOfficialImages(official, async () => Response.json(bundle));
+  assert.equal(images?.length, 3);
+  assert.equal(official.references.find(ref => ref.role === 'Official marking scheme').name, 'Q01_8_scheme.webp');
+});
+
+test('repaired Biology options and investigation context require their newly pinned image bytes', async () => {
+  const paper = 'AQA_8461_2023_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const bundle = await read(bundlePath(paper));
+  for (const suffix of ['01_1', '01_9']) {
+    const id = paper + '_Q' + suffix;
+    const question = questions.find(item => item.question_id === id);
+    const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, 1);
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+  }
+  const question = questions.find(item => item.question_id === paper + '_Q01_9');
+  const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+  const stem = official.references.find(ref => ref.name.startsWith('CTX_'));
+  const staleStem = questions.find(item => item.question_id === paper + '_Q01_1').context.stem_image_url.split('/').at(-1);
+  assert.notEqual(stem.name, staleStem);
+  bundle.assets[stem.name] = bundle.assets[staleStem];
+  assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+});
+
+test('a shared stem correction admits only individually verified Biology parts', async () => {
+  const paper = 'AQA_8461_2023_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const group = questions.filter(question => question.question_number === '2');
+  assert.equal(group.length, 9);
+  assert.ok(group.every(question => question.provenance.context_regions.every(region => region.page >= 6)));
+  const verified = group.filter(aiMarkingCandidate);
+  assert.deepEqual(verified.map(question => question.part_label), ['02.1', '02.7', '02.8']);
+  assert.equal(verified[1].context.stem_image_url, verified[2].context.stem_image_url);
+  const remaining = group.filter(question => !aiMarkingCandidate(question));
+  for (const question of remaining) {
+    assert.equal(resolvePackQuestion(question, questions, bankFor(paper), false), null);
+  }
+});
+
+test('Synergy Q03 uses only the exact repaired written context and retains each printed cap', async () => {
+  const paper = 'AQA_8465_2024_JUNE_3F';
+  const { questions } = await read(packPath(paper));
+  const group = questions.filter(question => question.question_number === '3');
+  const bundle = await read(bundlePath(paper));
+  assert.deepEqual(group.map(question => question.part_label), ['03.1', '03.2', '03.3', '03.4', '03.5', '03.6']);
+  assert.ok(group.slice(0, 4).every(question => question.context.stem_image_url === group[0].context.stem_image_url));
+  assert.equal(group[4].context.stem_image_url, group[5].context.stem_image_url);
+  assert.notEqual(group[0].context.stem_image_url, group[4].context.stem_image_url);
+  const expected = [1, 1, 2, 2, 2, 2];
+  for (const [index, question] of group.entries()) {
+    const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, expected[index]);
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+  }
+  const held = questions.filter(q => ['09.1', '09.2', '09.4'].includes(q.part_label));
+  assert.equal(held.length, 3);
+  assert.ok(held.every(q => !aiMarkingCandidate(q) && resolvePackQuestion(q, questions, bankFor(paper), false) === null));
 });

@@ -11,6 +11,32 @@ export default {
         "label": "01.2",
         "marks": 2
       },
+      "AQA_8461_2022_JUNE_1F_Q01_3": {
+        "assets": {
+          "CTX_ac7bb11a60b0125c.webp": "5a3d24660be0baca12b6891629982a81bf7fb9af195ae6463ec5ad4e5869e27b",
+          "Q01_3.webp": "03eeba152f915575c9c5a718acc3f5b9a17263487fa169e8d1ba1d0a86d3b344",
+          "Q01_3_scheme.webp": "ecc4eb860fe1e3bde4ffb5f5dba8bebe84789c01091a4d81142297f007b12f1e"
+        },
+        "label": "01.3",
+        "marks": 1
+      },
+      "AQA_8461_2022_JUNE_1F_Q01_5": {
+        "assets": {
+          "CTX_ac7bb11a60b0125c.webp": "5a3d24660be0baca12b6891629982a81bf7fb9af195ae6463ec5ad4e5869e27b",
+          "Q01_5.webp": "80b0794159e77da0bf0d1c0441b4cbad1f9e0c1e12d66ad29c17698a2bd913c6",
+          "Q01_5_scheme.webp": "ad68f9fe0f2f22e80a94c9210a12821b43cafe836124d658f252967a7af285d8"
+        },
+        "label": "01.5",
+        "marks": 1
+      },
+      "AQA_8461_2022_JUNE_1F_Q05_5": {
+        "assets": {
+          "Q05_5.webp": "52d701eab4c39d14a40947b022bb9850e8486163cb65520a65a06b9d37073b8a",
+          "Q05_5_scheme.webp": "ef97705220565304712c848e2e81f5dfe938d1d12797256275f8fb258799e9c1"
+        },
+        "label": "05.5",
+        "marks": 1
+      },
       "AQA_8461_2022_JUNE_1F_Q07_2": {
         "assets": {
           "CTX_7e401a70d198f7e3.webp": "aff1eb63850aff9835f610305955ca92249b2a40afe6b71c550d03e25ee258b4",
@@ -27,6 +53,15 @@ export default {
           "Q07_3_scheme.webp": "bf3de88b24f29c9e37e98b0b75526107a9e3ce5c36aca440489d876982f91d3a"
         },
         "label": "07.3",
+        "marks": 1
+      },
+      "AQA_8461_2022_JUNE_1F_Q07_4": {
+        "assets": {
+          "CTX_d8ec9a777ce905ec.webp": "9da13bf04259798c7e2db176e0cb5b3e2962ec0b113c1bd0e933f2fe366e97a7",
+          "Q07_4.webp": "a7932d9613c6a2598dbf722e5c15835edd4756a4979515b6cd4030b9b1fdf93f",
+          "Q07_4_scheme.webp": "c96209e86d6c64a766c3f36031f238e750cb0a5f11e29684eeb08211cafd707b"
+        },
+        "label": "07.4",
         "marks": 1
       },
       "AQA_8461_2022_JUNE_1F_Q07_5": {
@@ -69,6 +104,15 @@ export default {
           "Q01_2_scheme.webp": "405c0ec614045d90adf0707d54a01aff827687bf0baf3e8cf6a0268c5f4f4496"
         },
         "label": "01.2",
+        "marks": 1
+      },
+      "AQA_8461_2022_JUNE_1H_Q01_4": {
+        "assets": {
+          "CTX_694f2de14a513702.webp": "64b30b4fe8ad57efe9174284276af15dbb382e2445fb0e53b5170374194ae489",
+          "Q01_4.webp": "fe62d4c232e443137c7063a5c72bdb9c9aeb5c0983d615d737830681e1fee2a4",
+          "Q01_4_scheme.webp": "b101f1b9d4d958d9db98a040dbe72df7c2f0b1a0cd1b63c2c528eef50bca361b"
+        },
+        "label": "01.4",
         "marks": 1
       },
       "AQA_8461_2022_JUNE_1H_Q01_5": {
@@ -182,6 +226,60 @@ export default {
   },
   "AQA_8461_2023_JUNE_1F": {
     "parts": {
+      "AQA_8461_2023_JUNE_1F_Q01_1": {
+        "assets": {
+          "CTX_f9f6b3d983e4a86e.webp": "8a19f7d8bc4bd9815e6032ad8b3466fd141db753676d650d597453c7ca750a79",
+          "Q01_1.webp": "0e2c511850fcf22e408092845640cdb11a516f7aa9c892dcb3aafbab59d9aa04",
+          "Q01_1_scheme.webp": "b4bb95fbb7f10251dcc3a33546ea4649a72d4242c28bb9a6df8f3915666d739a"
+        },
+        "label": "01.1",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q01_8": {
+        "assets": {
+          "CTX_4b51353280252f78.webp": "a9b35110d35a993284d82792764db23f530574d4511fd74fe549151739b81551",
+          "Q01_8.webp": "0bad6636a1b719897eba51c7ac2f945da14a1fea1cf8595593cbc3399a2c9619",
+          "Q01_8_scheme.webp": "8e6e979007a7a2172ce1506f3d68e12191f61768953d560f705d899c27a19794"
+        },
+        "label": "01.8",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q01_9": {
+        "assets": {
+          "CTX_6c8273a791c0db62.webp": "85d1d8a0d8ac346fadeb0e223dea13e6036df9e4de991b2107e84cc691399319",
+          "Q01_9.webp": "ae8009f61179dc6a498f7046fad78b1a7ae9968e122ab03eb4d217f2f34d174b",
+          "Q01_9_scheme.webp": "694291c3d62d95f48bebc59a25065cc9c04faed2192363fdce9d3871a4a46273"
+        },
+        "label": "01.9",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q02_1": {
+        "assets": {
+          "CTX_8941fc2978aa6d55.webp": "64cc91129a30664cc9622372ea65fbc36f956301d1b3ab6062de9683e8b4d349",
+          "Q02_1.webp": "00cd07026ff9e65d482ec374411e47d4d8553027b0d1176d1a808799eee3fbac",
+          "Q02_1_scheme.webp": "2a1cc84975fe722084bd9242a85ffdea05fcc5cf3fa355635d10ccdc220fc81f"
+        },
+        "label": "02.1",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q02_7": {
+        "assets": {
+          "CTX_48b504ddeb49574b.webp": "28bc470bfa92026a66276756ddbdf0d88455c02cc8906529f5b9c7546c20bfb8",
+          "Q02_7.webp": "707090d17706e682797eedcd4d33179772301174367e719a5f29b557682d2647",
+          "Q02_7_scheme.webp": "eb7a4ee2b8d20d56b200c0896d5a30393a5d52b9f0a55cf093c91cc646f3d25b"
+        },
+        "label": "02.7",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q02_8": {
+        "assets": {
+          "CTX_48b504ddeb49574b.webp": "28bc470bfa92026a66276756ddbdf0d88455c02cc8906529f5b9c7546c20bfb8",
+          "Q02_8.webp": "3771821f218014c6170ad1e25754656079853c5cfd1928344a6f145049786a41",
+          "Q02_8_scheme.webp": "158455ad3ed5c13c02bb00366f74aa3ecc48c821cfce68706c98ccc950b41b69"
+        },
+        "label": "02.8",
+        "marks": 1
+      },
       "AQA_8461_2023_JUNE_1F_Q03_3": {
         "assets": {
           "CTX_5b5f30499d85bf9e.webp": "1a21d5b8f1616df2b47cde34ba7ea8a9edcb60d8b53a97725f43f9ccfeb2504a",
@@ -218,6 +316,15 @@ export default {
         "label": "03.8",
         "marks": 1
       },
+      "AQA_8461_2023_JUNE_1F_Q04_3": {
+        "assets": {
+          "CTX_3838d550b0b2df65.webp": "965f7aad072677e5884d8ca4f00ed416875cfdfb81d0e857ae041d551d187195",
+          "Q04_3.webp": "f8c10c51bbdb79fc1a670db977180569d588c988feb0b5c4df6ff0fdd3082a43",
+          "Q04_3_scheme.webp": "568796908e6f1b707de1f3e6a31826c70b30b1777cb64d2b65c2163303e4d236"
+        },
+        "label": "04.3",
+        "marks": 1
+      },
       "AQA_8461_2023_JUNE_1F_Q05_1": {
         "assets": {
           "CTX_8d60e39c3fe862b8.webp": "bedee0f1a0b044e9dc275c43f11eb9da098d119b08f9252f790f79043d34e19f",
@@ -225,6 +332,15 @@ export default {
           "Q05_1_scheme.webp": "6a5280d8d2be760aa2b7593ce72d4842268f0fb77e1796ea650842a2e6d46421"
         },
         "label": "05.1",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_1F_Q05_2": {
+        "assets": {
+          "CTX_8d60e39c3fe862b8.webp": "bedee0f1a0b044e9dc275c43f11eb9da098d119b08f9252f790f79043d34e19f",
+          "Q05_2.webp": "e9cc47ee05311c58c78f7db2e28e79e3002c9be4c3103214e1b12bc830e4dc50",
+          "Q05_2_scheme.webp": "8b58ed89b6c462b65e6972619b7f206ae27f4cc5f6fabbef6c0346bee7384792"
+        },
+        "label": "05.2",
         "marks": 1
       },
       "AQA_8461_2023_JUNE_1F_Q05_7": {
@@ -419,6 +535,33 @@ export default {
   },
   "AQA_8461_2023_JUNE_2F": {
     "parts": {
+      "AQA_8461_2023_JUNE_2F_Q01_1": {
+        "assets": {
+          "CTX_8e7d7f8d3b3b6fbc.webp": "be3e9ae2c933fc6d531b99ab72bc3db21f41c0ee910d8e2f2cbacafcac1dd3d4",
+          "Q01_1.webp": "49b83bbac09e5a2df88dbe59f487c0a504fd0b3d4f7ed3c29052d2f09348bc88",
+          "Q01_1_scheme.webp": "1945782272d4198a31feff585ce63692dbee549afd8d3c8d26b62f1d5dde393c"
+        },
+        "label": "01.1",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_2F_Q01_5": {
+        "assets": {
+          "CTX_8e7d7f8d3b3b6fbc.webp": "be3e9ae2c933fc6d531b99ab72bc3db21f41c0ee910d8e2f2cbacafcac1dd3d4",
+          "Q01_5.webp": "f836dc5535ff9643cd3e8690baf8a67927ac48eb35ea8655373684d4290afa57",
+          "Q01_5_scheme.webp": "95d01a270f17f115c9bd7d66f7fa52205d6e235bf264bba8131270115bba76f4"
+        },
+        "label": "01.5",
+        "marks": 1
+      },
+      "AQA_8461_2023_JUNE_2F_Q01_7": {
+        "assets": {
+          "CTX_e800d850a2d26298.webp": "ec45672aed8ce98e38487df9922b5390fcdea9bc8f1fe79c459cc51f2524892f",
+          "Q01_7.webp": "098fc1cfe9eed21529062c55dcb57a3a584bcdceefb02df31ed66be272cdf3bc",
+          "Q01_7_scheme.webp": "3b5fdc78654fab4101bb95739abb500dc76dac145d046bbbac53caea64b41b7e"
+        },
+        "label": "01.7",
+        "marks": 1
+      },
       "AQA_8461_2023_JUNE_2F_Q05_6": {
         "assets": {
           "CTX_0f6f0864508f7d95.webp": "d1f143f8d9d105151cb5a4a9c984ba4f865da7b1cf70092d03ddf565c754ecbf",
@@ -556,6 +699,24 @@ export default {
         },
         "label": "01.2",
         "marks": 2
+      },
+      "AQA_8461_2024_JUNE_2F_Q01_3": {
+        "assets": {
+          "CTX_fa4d309b02d0af6b.webp": "a065f4bd40f25298691f5f795976434537011665804ac5ae1fc84a7e929be5fd",
+          "Q01_3.webp": "ad6ae3a07a28b2cf90e7f4dc56fe34c68384760f05ad71e7bad970df7dd03fba",
+          "Q01_3_scheme.webp": "1646353237967a73f77d04510900d1ad5be4046a056c385c6bb70b4191dcfd2a"
+        },
+        "label": "01.3",
+        "marks": 1
+      },
+      "AQA_8461_2024_JUNE_2F_Q02_1": {
+        "assets": {
+          "CTX_1c2b29710e54347c.webp": "830390937ec733c3742076265176a422e0411cc9afe29a20722ff1d7e3e86f13",
+          "Q02_1.webp": "afcef5abccc11e9c2073e1ff8c538af04e3fa7bd55c4f434e95b37181c0c793b",
+          "Q02_1_scheme.webp": "dbe5ac556c19a4a5edd907499c6fe178dac74d8fa7bc8f6d8417114b86fbf695"
+        },
+        "label": "02.1",
+        "marks": 1
       },
       "AQA_8461_2024_JUNE_2F_Q02_5": {
         "assets": {
@@ -1087,6 +1248,60 @@ export default {
           "Q02_7_scheme.webp": "80d633ba77ce1280ea1752457dd5e4062129a09b252e4f2979969574f09f351a"
         },
         "label": "02.7",
+        "marks": 2
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_1": {
+        "assets": {
+          "CTX_d940188b04a2f159.webp": "52c7ef3aeca15c323e47b782eaff5738272612bf93bd4f4c6391439842a0ce44",
+          "Q03_1.webp": "979d65c81cb1cd01685db2ba3ead95b85cbf7b57c000b4ecda9b94d96398a42c",
+          "Q03_1_scheme.webp": "49abd5970d43d49aefc129a9467a25a53b0b1e09b394a5031e72e979558298d5"
+        },
+        "label": "03.1",
+        "marks": 1
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_2": {
+        "assets": {
+          "CTX_d940188b04a2f159.webp": "52c7ef3aeca15c323e47b782eaff5738272612bf93bd4f4c6391439842a0ce44",
+          "Q03_2.webp": "776f6bf8c84768a7735114e25f34812d3d61f974f26ccf156e5b82f1d7e085c5",
+          "Q03_2_scheme.webp": "e836935618f1ff58e887249e7a284a296db93ba4c14a2a48a009c86faf8f5b59"
+        },
+        "label": "03.2",
+        "marks": 1
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_3": {
+        "assets": {
+          "CTX_d940188b04a2f159.webp": "52c7ef3aeca15c323e47b782eaff5738272612bf93bd4f4c6391439842a0ce44",
+          "Q03_3.webp": "9b99eceb2c3143678fd26a3c4457ba5c192e005a62f178e0f657b94fa24f8cae",
+          "Q03_3_scheme.webp": "e28acba0fad5eed9d059f6e9403a46939cb1089b52d29a4c3317e90694dedc22"
+        },
+        "label": "03.3",
+        "marks": 2
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_4": {
+        "assets": {
+          "CTX_d940188b04a2f159.webp": "52c7ef3aeca15c323e47b782eaff5738272612bf93bd4f4c6391439842a0ce44",
+          "Q03_4.webp": "4700bb3955c863621c315f3cfda86a3175799136ed60a92d7b2cde04a89d7622",
+          "Q03_4_scheme.webp": "f3098f125b2665a2560790833dfee2b6e0e1f1c2abe83a3c1899c7d7a1970c8f"
+        },
+        "label": "03.4",
+        "marks": 2
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_5": {
+        "assets": {
+          "CTX_45f34b4261bed62f.webp": "b4e62b7d1ce15bb31584b506dd032b012d0028fb56e78e5b2dbc77b09870e0b7",
+          "Q03_5.webp": "faeb99adf88e15f85f842720a25428b3a274f37f4b9cba348bd75601fd5c3b33",
+          "Q03_5_scheme.webp": "7568b01383050f605e5ae1d5ffe21838cd13f6600308c628b2ead7c264eb6cb5"
+        },
+        "label": "03.5",
+        "marks": 2
+      },
+      "AQA_8465_2024_JUNE_3F_Q03_6": {
+        "assets": {
+          "CTX_45f34b4261bed62f.webp": "b4e62b7d1ce15bb31584b506dd032b012d0028fb56e78e5b2dbc77b09870e0b7",
+          "Q03_6.webp": "8befc456a653446e634c057eedf56416466ec525e089cf2ecc54257876793669",
+          "Q03_6_scheme.webp": "e2f534a84447d070b3336790ab50f3146dbee319684b4fdc849fa89d37c99e11"
+        },
+        "label": "03.6",
         "marks": 2
       },
       "AQA_8465_2024_JUNE_3F_Q04_4": {

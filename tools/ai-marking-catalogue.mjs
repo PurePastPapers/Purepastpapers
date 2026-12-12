@@ -102,23 +102,29 @@ const target = 'supabase/functions/ai-marking/catalogue.json';
 if (process.argv.includes('--write')) fs.writeFileSync(target, output);
 else if (fs.readFileSync(target, 'utf8') !== output) throw Error('Stale AI marking catalogue');
 if (audit) {
-  const totals = {scoringUnits: 0, eligible: 0, ineligible: 0, excludedNonScoring: 0, reasons: {}};
+  const emptyAuditTotals = () => ({scoringUnits: 0, eligible: 0, ineligible: 0, excludedNonScoring: 0, reasons: {}});
+  const totals = emptyAuditTotals();
+  const boards = new Map();
   for (const row of auditRows) {
-    totals.scoringUnits += row.scoringUnits;
-    totals.eligible += row.eligible;
-    totals.excludedNonScoring += row.excludedNonScoring;
     const held = row.scoringUnits - row.eligible;
     if (Object.values(row.reasons).reduce((sum, count) => sum + count, 0) !== held) {
       throw Error('Coverage audit counts do not reconcile for ' + row.qualification.join(' '));
     }
-    totals.ineligible += held;
-    for (const [reason, count] of Object.entries(row.reasons)) {
-      totals.reasons[reason] = (totals.reasons[reason] || 0) + count;
+    if (!boards.has(row.board)) boards.set(row.board, emptyAuditTotals());
+    for (const target of [totals, boards.get(row.board)]) {
+      target.scoringUnits += row.scoringUnits;
+      target.eligible += row.eligible;
+      target.ineligible += held;
+      target.excludedNonScoring += row.excludedNonScoring;
+      for (const [reason, count] of Object.entries(row.reasons)) {
+        target.reasons[reason] = (target.reasons[reason] || 0) + count;
+      }
     }
   }
   console.log(JSON.stringify({
     commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
     totals,
+    boards: Object.fromEntries([...boards].sort(([a], [b]) => a.localeCompare(b))),
     rows: auditRows,
   }, null, 2));
 } else {

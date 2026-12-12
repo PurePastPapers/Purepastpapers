@@ -113,6 +113,14 @@ async function writeWithPen(container) {
 }
 
 const reviewedScienceFixtures = [
+  ['archive Synergy repaired collision stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_3F', '_Q03_3',
+    'Kinetic energy = 0.5 × 60 × 3² = 270 J.'],
+  ['archive Biology corrected shared stem', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q02_8',
+    'The immune response produces antibodies.'],
+  ['archive Biology repaired investigation', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_9',
+    'Test several additional salt concentrations.'],
+  ['archive Biology one-box', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_8',
+    'The membrane lets some particles cross it.'],
   ['archive Biology', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2022_JUNE_1F', '_Q07_9',
     'Water moves out of the potato cells by osmosis because the solution outside the cells is more concentrated.'],
   ['archive Chemistry', 'aqagcsechem', 'AQA_GCSE_CHEM_8462', 'AQA_8462_2022_JUNE_2F', '_Q10_2',
