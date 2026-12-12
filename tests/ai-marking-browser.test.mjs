@@ -113,6 +113,12 @@ async function writeWithPen(container) {
 }
 
 const reviewedScienceFixtures = [
+  ['archive Biology', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2022_JUNE_1F', '_Q07_9',
+    'Water moves out of the potato cells by osmosis because the solution outside the cells is more concentrated.'],
+  ['archive Chemistry', 'aqagcsechem', 'AQA_GCSE_CHEM_8462', 'AQA_8462_2022_JUNE_2F', '_Q10_2',
+    'Mass equals density times volume, so the carton has a mass of 0.40 times 40, or 16 g.'],
+  ['archive Synergy', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2023_JUNE_4F', '_Q03_6',
+    'Power equals voltage times current. 3.0 × 0.25 = 0.75 W.'],
   ['Synergy', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2025_JUNE_3F', '_Q09_2',
     'Carbon is oxidised because it gains oxygen.'],
   ['Chemistry', 'aqagcsechem', 'AQA_GCSE_CHEM_8462', 'AQA_8462_2024_JUNE_1F', '_Q03_6',

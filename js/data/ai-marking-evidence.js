@@ -2,11 +2,14 @@ import reviewedContext from './ai-marking-reviewed-context.js';
 import chemistryReview from './ai-marking-chemistry-review.js';
 import synergyReview from './ai-marking-synergy-review.js';
 import gcseScienceReview from './ai-marking-gcse-science-review.js';
+import gcseScienceArchiveReview from './ai-marking-gcse-science-archive-review.js';
 
+const reviewedSciencePapers = { ...gcseScienceArchiveReview, ...gcseScienceReview, ...synergyReview };
 const reviewedScienceBanks = {
-  AQA_GCSE_COMBSCI_8465: { bank: 'aqasynergy', code: '8465', papers: synergyReview },
-  AQA_GCSE_COMBSCI_8464: { bank: 'aqatrilogy', code: '8464', papers: gcseScienceReview },
-  AQA_GCSE_CHEM_8462: { bank: 'aqagcsechem', code: '8462', papers: gcseScienceReview },
+  AQA_GCSE_COMBSCI_8465: { bank: 'aqasynergy', code: '8465' },
+  AQA_GCSE_COMBSCI_8464: { bank: 'aqatrilogy', code: '8464' },
+  AQA_GCSE_CHEM_8462: { bank: 'aqagcsechem', code: '8462' },
+  AQA_GCSE_BIOL_8461: { bank: 'aqagcsebio', code: '8461' },
 };
 
 export const evidenceHolds = new Set([
@@ -67,10 +70,10 @@ function verifiedContext(q) {
 
 function scienceReview(q) {
   if (!Object.hasOwn(reviewedScienceBanks, q?.subject_id)) return null;
-  const { bank, code, papers } = reviewedScienceBanks[q.subject_id];
+  const { bank, code } = reviewedScienceBanks[q.subject_id];
   if (typeof q.paper_id !== 'string' || !q.paper_id.startsWith(`AQA_${code}_`) ||
-      !Object.hasOwn(papers, q.paper_id)) return null;
-  const paper = papers[q.paper_id];
+      !Object.hasOwn(reviewedSciencePapers, q.paper_id)) return null;
+  const paper = reviewedSciencePapers[q.paper_id];
   if (!Object.hasOwn(paper.parts, q.question_id)) return null;
   return { bank, code, paper, part: paper.parts[q.question_id] };
 }

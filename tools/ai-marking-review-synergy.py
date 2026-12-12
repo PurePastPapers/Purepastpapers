@@ -22,11 +22,27 @@ from tools.boards.aqa import gcse_stem_bank as archive  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 
 SHARDS = {
+    'synergy-2022': ('AQA_GCSE_COMBSCI_8465', 'aqasynergy', '8465', 2022, r'[1-4][FH]'),
+    'synergy-2023': ('AQA_GCSE_COMBSCI_8465', 'aqasynergy', '8465', 2023, r'[1-4][FH]'),
+    'synergy-2024': ('AQA_GCSE_COMBSCI_8465', 'aqasynergy', '8465', 2024, r'[1-4][FH]'),
     'synergy-2025': ('AQA_GCSE_COMBSCI_8465', 'aqasynergy', '8465', 2025, r'[1-4][FH]'),
+    'chemistry-2022': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2022, r'[12][FH]'),
+    'biology-2022': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2022, r'[12][FH]'),
+    'biology-2023': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2023, r'[12][FH]'),
+    'biology-2024': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2024, r'[12][FH]'),
     'chemistry-2023': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2023, r'[12][FH]'),
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
     'trilogy-2024': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2024, r'(?:B[12][FH]|C1[FH]|C2F)'),
+}
+ARCHIVE_SHARDS = {
+    'synergy-2022', 'synergy-2023', 'synergy-2024',
+    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
+}
+ARCHIVE_VISUAL_HOLDS = {
+    'AQA_8465_2022_JUNE_3F_Q01_1': 'question crop omits the sentence to complete',
+    'AQA_8465_2023_JUNE_1F_Q07_3': 'stem includes an adjacent answer field',
+    'AQA_8461_2023_JUNE_1F_Q03_2': 'stem includes the preceding part’s incomplete equation',
 }
 PART = re.compile(r'\d{2}\.\d{1,2}')
 UNSUPPORTED = re.compile(
@@ -81,8 +97,13 @@ def read(path):
 def covers_document(doc, qualification, year, component, is_scheme):
     cover = ' '.join(doc[0].get_text().split())
     session = rf'\bJune {year}\b' if is_scheme else rf'\b(?:May|June) {year}\b'
-    component = r'\s*/?\s*'.join((component[0], component[1:])) if component[0].isalpha() else component
-    return (re.search(rf'\b{qualification}\s*/\s*{component}\b', cover) and re.search(session, cover, re.I)
+    printed_component = r'\s*/?\s*'.join((component[0], component[1:])) if component[0].isalpha() else component
+    matches_session = re.search(session, cover, re.I)
+    # The 2022 question booklet can omit its human-readable exam date.
+    # Its first-page identifier still encodes the series, qualification and tier.
+    if not matches_session and year == 2022 and not is_scheme:
+        matches_session = re.search(rf'\bJUN22{qualification}{re.escape(component)}01\b', cover, re.I)
+    return (re.search(rf'\b{qualification}\s*/\s*{printed_component}\b', cover) and matches_session
             and bool(re.search(r'\bmark scheme\b', cover, re.I)) == is_scheme)
 
 
@@ -165,7 +186,50 @@ def crop_pin(doc, regions, asset):
     return digest, len(encoded)
 
 
-def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds):
+def has_earlier_answer_rules(doc, regions, parent):
+    if not parent:
+        return False
+    for region in regions:
+        number = region['page']
+        if number > parent[0]:
+            continue
+        page = doc[number - 1]
+        left, top, right, bottom = region['bbox']
+        start = top * page.rect.height
+        end = bottom * page.rect.height if number < parent[0] else min(bottom * page.rect.height, parent[1])
+        if end - start < 5:
+            continue
+        for drawing in page.get_drawings():
+            box = drawing['rect']
+            visible_width = min(right * page.rect.width, box.x1) - max(left * page.rect.width, box.x0)
+            if box.height <= 1.5 and visible_width > .22 * page.rect.width and start <= box.y0 < end - 2:
+                return True
+    return False
+
+
+def archive_boundary_hold(question, questions):
+    if reason := ARCHIVE_VISUAL_HOLDS.get(question['question_id']):
+        return reason
+    if question['paper_id'] == 'AQA_8461_2023_JUNE_1H' and question['question_number'] == '3':
+        return 'practical microbiology investigation outside the written archive review'
+    p = question.get('provenance', {})
+    regions = [*p.get('source_regions', []), *p.get('context_regions', [])]
+    for other in questions:
+        if other['question_id'] == question['question_id']:
+            continue
+        for a in regions:
+            for b in other.get('provenance', {}).get('source_regions', []):
+                if a['page'] != b['page']:
+                    continue
+                ax0, ay0, ax1, ay1 = a['bbox']
+                bx0, by0, bx1, by1 = b['bbox']
+                # Ignore small overlaps caused by the renderer's crop padding.
+                if min(ax1, bx1) - max(ax0, bx0) > .02 and min(ay1, by1) - max(ay0, by0) > .003:
+                    return 'crop overlaps the response area of another scoring unit'
+    return None
+
+
+def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review):
     label, marks, pid = q.get('part_label', ''), q['marks'], paper['paper_id']
     p, context = q['provenance'], q.get('context', {})
     if (not PART.fullmatch(label) or q['question_id'] != archive.part_id(pid, label)
@@ -207,7 +271,7 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
         return 'shared context includes unsupported or scored material'
     if unrelated_leading_text(qdoc, unit['context_regions'], positions.get(unit['parent'])):
         return 'shared context includes text before the official parent heading'
-    if qual != '8465':
+    if strict_review:
         if labels_in_regions(qdoc, unit['regions'], positions) != [label] or labels_in_regions(
                 qdoc, unit['context_regions'], positions):
             return 'question or context crop crosses a scored-unit boundary'
@@ -306,8 +370,19 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     selected, held = {}, Counter()
     for q in pack['questions']:
         label = q.get('part_label')
-        outcome = check_unit(q, by_label.get(label), schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
-                             positions, subject, bank, qualification, visual_holds)
+        unit = by_label.get(label)
+        if shard in ARCHIVE_SHARDS:
+            reason = archive_boundary_hold(q, pack['questions'])
+            if not reason and unit and re.search(r'\bcomplete the sentences?\b', unit['text'], re.I):
+                reason = 'sentence-completion prompt requires a verified full blank and surrounding text'
+            if not reason and unit and has_earlier_answer_rules(
+                    qdoc, unit['context_regions'], positions.get(unit['parent'])):
+                reason = 'stem crop shows ruled response space from before the parent question'
+            if reason:
+                held[reason] += 1
+                continue
+        outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
+                             positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025')
         if isinstance(outcome, str):
             held[outcome] += 1
         else:
