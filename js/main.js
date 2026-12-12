@@ -73,7 +73,8 @@ const ROUTES = [
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
   { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-1'), auth: true },
-  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-2'), auth: true },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-3'), auth: true },
+  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-3'), auth: true, layout: 'focus', options: { mode: 'study' } },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },

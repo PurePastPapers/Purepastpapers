@@ -111,6 +111,22 @@
 .examki__exams .field { display: grid; gap: 2px; }
 .examki__exams input[type='date'] { max-width: 220px; }
 
+/* Study screen: progress, one question, an exit. */
+.examki--study { max-width: 1100px; margin-inline: auto; padding-top: 12px; }
+.examki-studybar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  background: var(--plane);
+}
+.examki-studybar__progress { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.examki-today__actions { margin-top: 2px; }
+.examki__empty-actions { justify-content: center; }
+
 @media (max-width: 720px) {
   .examki__part .qsplit__side { position: static; }
   .examki__settings input[type='range'] { min-height: 44px; }
