@@ -347,9 +347,11 @@ Planned / wanted:
    `insert … select` / CTE statements in small steps. For migrations with drops, give
    William one `.sql` file wrapped in `begin; … commit;` to paste into the SQL editor.
 3. **File and size limits.** Cloudflare's free plan allows **20,000 files per version**
-   (currently ~16,200 published) and 25 MiB per file. Each new subject adds hundreds of
-   files. Keep non-runtime files in `.assetsignore`, run `python3 tools/assets/compact.py`
-   after imports or crop rebuilds, and keep `tests/site-size.test.mjs` passing.
+   (16,008 published as of 12 Dec 2026: 15,318 tracked + 690 build-time `data/cache` files;
+   `tests/site-size.test.mjs` continues enforcing the 20,000-file cap) and 25 MiB per file
+   (largest file `9.92 MiB`). Each new subject adds hundreds of files. Keep non-runtime files
+   and staged subjects in `.assetsignore`, run `python3 tools/assets/compact.py` after imports
+   or crop rebuilds, and keep `tests/site-size.test.mjs` passing.
 4. **After any pack rebuild**, re-run `tools/parts/refine.py`,
    `tools/parts/trim-booklet-pages.py` (Pearson maths/science) and `compact.py`, then look
    at real crops (last questions, first parts).

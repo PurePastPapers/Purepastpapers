@@ -18,7 +18,10 @@ test('deployment excludes review inputs and preserves declared textbook runtime 
   const inputs = [
     'data/imports/maths/coverage.json', 'data/imports/politics/review.json',
     'supabase/config.toml', 'js/vendor/supabase/build-lock.json',
-    '.wrangler/state.json', '.env.production',
+    'js/vendor/flashcards/sql-wasm-node.cjs', 'assets/references/maths-textbook-contents/P1.png',
+    'data/packs/edxialmaths/EDX_IAL_P1_2025_JUNE.json', 'data/edxialmaths-assets/EDX_IAL_P1_2025_JUNE.json',
+    'data/specs/EDX_IAL_MATH_YMA01.json',
+    '.agents/rules/purepastpapers.md', '.wrangler/state.json', '.env.production',
   ];
   const subjects = JSON.parse(readFileSync(path.join(root, 'data/subjects.json'), 'utf8'));
   const runtime = [

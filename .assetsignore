@@ -3,6 +3,7 @@
 .git
 .github
 .claude
+.agents
 node_modules
 tests
 tools
@@ -27,6 +28,10 @@ wrangler.jsonc
 /js/vendor/supabase/build-lock.json
 /js/vendor/supabase/build-manifest.json
 !/js/vendor/supabase/licenses/supabase-phoenix-LICENSE.md
+# Node-only sql.js wrapper used by tests; browsers load sql-wasm.js + sql-wasm.wasm.
+/js/vendor/flashcards/sql-wasm-node.cjs
+# Authoring reference scans (e.g. textbook contents pages), not fetched at runtime.
+/assets/references/
 # Wrangler consumes these as deployment metadata, not public asset files.
 /_headers
 /_redirects
@@ -126,3 +131,8 @@ wrangler.jsonc
 !/data/reports/ocrpsychology/OCR_H567_2025_JUNE_01.json
 !/data/reports/ocrpsychology/OCR_H567_2025_JUNE_02.json
 !/data/reports/ocrpsychology/OCR_H567_2025_JUNE_03.json
+
+# Staged Edexcel IAL Mathematics (EDX_IAL_MATH_YMA01): not yet in data/subjects.json or data/packs/index.json.
+/data/packs/edxialmaths/
+/data/edxialmaths-assets/
+/data/specs/EDX_IAL_MATH_YMA01.json
