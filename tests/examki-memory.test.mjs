@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { daysUntilBelow, recallAt, STABILITY_BANDS, subjectMemory } from '../js/examki/memory.js';
+import { daysUntilBelow, questionSawtooth, recallAt, replayHistory, STABILITY_BANDS, subjectMemory, subjectSawtooth } from '../js/examki/memory.js';
 import { rateExamkiCard } from '../js/examki/scheduler.js';
 
 const NOW = new Date('2026-12-12T10:00:00Z').getTime();
@@ -98,4 +98,79 @@ test('weekly results are real reviews, matched to the subject through their card
   assert.deepEqual([memory.weekly[7].good, memory.weekly[7].again], [1, 1]);
   assert.deepEqual([memory.weekly[6].good, memory.weekly[6].again], [1, 0]);
   assert.equal(memory.weekly.reduce((total, week) => total + week.good + week.again, 0), 3);
+});
+
+/** A card and its real review records, built through the scheduler like the server does. */
+function history(questionId, subjectId, steps, retention = 75) {
+  let state = null;
+  const reviews = [];
+  for (const [ago, marks] of steps) {
+    const reviewedAt = new Date(NOW - ago * DAY);
+    state = rateExamkiCard({ state, marksAwarded: marks, maxMarks: 3, unaided: true, reviewedAt, retention }).card;
+    reviews.push({ question_id: questionId, marks, max_marks: 3, unaided: true, rating: marks === 3 ? 'Good' : 'Again', reviewed_at: reviewedAt.toISOString() });
+  }
+  return { card: queued(questionId, subjectId, state, { revision: steps.length }), reviews };
+}
+
+test('replaying real reviews reproduces the stored stability, whatever retention was set at the time', () => {
+  const { card, reviews } = history('Q', 'S', [[40, 3], [39, 0], [30, 3], [12, 3]], 90);
+  const replay = replayHistory(card, reviews);
+  assert.equal(replay.complete, true);
+  assert.equal(replay.steps.length, 4);
+  assert.deepEqual(replay.steps.map((step) => step.rating), ['Good', 'Again', 'Good', 'Good']);
+  assert.ok(Math.abs(replay.steps[3].stability - card.stability) < 1e-9);
+
+  // History older than the server's window: the replay would be wrong, so only the stored state is used.
+  const truncated = replayHistory(card, reviews.slice(1));
+  assert.equal(truncated.complete, false);
+  assert.deepEqual(truncated.steps, [{ at: Date.parse(card.last_review), rating: null, stability: card.stability }]);
+  assert.deepEqual(replayHistory({ question_id: 'X', stability: null }, []).steps, []);
+});
+
+test('one question’s sawtooth decays between reviews, resets at each review and keeps the old curve in grey', () => {
+  const { card, reviews } = history('Q', 'S', [[20, 3], [14, 3], [5, 3]]);
+  const span = { from: NOW - 21 * DAY, to: NOW + 30 * DAY, now: NOW };
+  const saw = questionSawtooth(replayHistory(card, reviews), span);
+  assert.equal(saw.solid.length, 3);
+  assert.equal(saw.jumps.length, 2);
+  assert.equal(saw.ghosts.length, 2);
+  assert.equal(saw.reviews[0].first, true);
+  for (const segment of saw.solid) {
+    assert.equal(segment[0].value, 1, 'each segment starts at 100% just after a review');
+    for (let i = 1; i < segment.length; i += 1) assert.ok(segment[i].value <= segment[i - 1].value);
+  }
+  for (const jump of saw.jumps) assert.ok(jump.from < 1 && jump.to === 1);
+  // Later curves decay more slowly: recall one day after each review rises.
+  const dayAfter = saw.solid.map((segment) => segment.find((point) => point.t >= segment[0].t + DAY)?.value);
+  assert.ok(dayAfter[1] > dayAfter[0] && dayAfter[2] > dayAfter[1], `${dayAfter}`);
+  // The grey line is exactly the earlier segment continued.
+  const ghost = saw.ghosts[0];
+  assert.ok(Math.abs(ghost[0].value - saw.jumps[0].from) < 1e-12);
+  // The projection starts where the solid line ends.
+  const lastSolid = saw.solid.at(-1).at(-1);
+  assert.equal(saw.projection[0].t, NOW);
+  assert.ok(Math.abs(saw.projection[0].value - lastSolid.value) < 1e-12);
+  assert.ok(Math.abs(saw.projection[0].value - recallAt(card, NOW)) < 1e-6);
+});
+
+test('the subject sawtooth is the mean of its questions, each counted from its first review', () => {
+  const a = history('A', 'S', [[20, 3], [10, 3]]);
+  const b = history('B', 'S', [[6, 3]]);
+  const span = { from: NOW - 21 * DAY, to: NOW + 30 * DAY, now: NOW };
+  const ha = replayHistory(a.card, a.reviews);
+  const hb = replayHistory(b.card, b.reviews);
+  const saw = subjectSawtooth([ha, hb], span);
+  assert.equal(saw.cards, 2);
+  assert.ok(Math.abs(saw.projection[0].value - (recallAt(a.card, NOW) + recallAt(b.card, NOW)) / 2) < 1e-6);
+  // Before B's first review, the average is A alone.
+  const early = saw.solid.flat().find((point) => point.t > NOW - 8 * DAY && point.t < NOW - 7 * DAY);
+  assert.ok(Math.abs(early.value - recallAt(a.card, early.t)) < 1e-6);
+  assert.equal(saw.jumps.length, 2, 'A’s second review and B entering');
+
+  const memory = subjectMemory({ cards: [a.card, b.card], reviews: [...a.reviews, ...b.reviews], subjectId: 'S', now: NOW });
+  assert.equal(memory.history.questions.length, 2);
+  assert.equal(memory.history.questions[0].questionId, 'A', 'most reviewed first');
+  assert.equal(memory.history.questions[0].reviews, 2);
+  assert.ok(memory.history.from <= NOW - 20 * DAY);
+  assert.equal(memory.history.to, NOW + 30 * DAY);
 });

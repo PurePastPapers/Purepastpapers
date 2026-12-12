@@ -199,6 +199,10 @@
 .examki-memory__block > p { margin: 0; }
 .examki-memory__title { margin: 0; font-size: 1rem; }
 .examki-memory__chart { min-height: 190px; }
+.examki-memory__chart--saw { min-height: 290px; }
+.examki-memory__title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.examki-memory__pick .select { min-height: 40px; max-width: min(100%, 22rem); }
+.examki-memory .legend__key--dotted { height: 0; background: none; border-top: 3px dotted currentColor; }
 .examki-memory__bands { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .examki-memory__bands li { display: grid; grid-template-columns: minmax(120px, 9rem) 1fr 2.5rem; align-items: center; gap: 10px; }
 .examki-memory__band-track { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }

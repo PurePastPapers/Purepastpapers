@@ -5,14 +5,12 @@
 import { $, $$, html } from '../core/dom.js';
 import { plural } from '../core/utils.js';
 import { daysUntilBelow, subjectMemory } from '../examki/memory.js';
-import { curveChart, stackedColumnChart } from './charts.js?v=memory-1';
+import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-2';
 import { scStyle } from './subject-colours.js';
 import { subjectName } from './ui.js';
 
 const weekFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
-const dayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const pct = (value) => `${Math.round(value * 100)}%`;
-const DAY_MS = 86_400_000;
 
 /** Subjects in display order, each with its memory summary. */
 export function memoryModel({ subjects, cards, reviews, now }) {
@@ -28,11 +26,25 @@ export function defaultMemorySubject(entries, asked = null) {
   return best?.memory.subjectId ?? null;
 }
 
+// The caption under the sawtooth says exactly what is drawn.
+function sawNote(memory, view, retention, below) {
+  const ahead = below == null ? `On average it stays above your ${retention}% target for the next 30 days without reviews.`
+    : below === 0 ? `On average it is already below your ${retention}% target, so reviews are due.`
+      : `On average it drops below your ${retention}% target in about ${plural(below, 'day')} without reviews.`;
+  const entry = view ? memory.history.questions.find((question) => question.questionId === view) : null;
+  if (entry) {
+    const partial = entry.sawtooth?.complete ? '' : ' Its earlier reviews are outside the last 120 days, so only the latest one is drawn.';
+    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and resets to 100% just after each one, because you have just seen the mark scheme. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing.${partial}`;
+  }
+  const partial = memory.history.average?.complete ? '' : ' Some questions’ earlier reviews are outside the last 120 days, so they start at their latest review.';
+  return `The average of your ${plural(memory.reviewedCards, 'reviewed question')} in this subject, each counted from its first review. Every review lifts the line. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;
+}
+
 function stat(value, label) {
   return html`<div class="examki-memory__stat"><dt>${label}</dt><dd>${value}</dd></div>`;
 }
 
-function body(entry, retention) {
+function body(entry, retention, view = null, labelOf = (id) => id) {
   const { memory, subject } = entry;
   const name = subjectName(subject);
   if (!memory.cards) {
@@ -54,13 +66,16 @@ function body(entry, retention) {
     </dl>
 
     <div class="examki-memory__block">
-      <h3 class="examki-memory__title">Predicted recall over the next 30 days</h3>
-      ${memory.curve.length ? html`<div class="examki-memory__chart" data-memory-curve></div>
-        <p class="small muted">This is the scheduler’s prediction, not a measurement: the average chance of full marks without help on the
-          ${plural(memory.reviewedCards, 'reviewed question')} if you did no reviews at all. Each review resets that question’s curve.
-          ${below == null ? `It stays above your ${retention}% target for the whole 30 days.`
-            : below === 0 ? `It is already below your ${retention}% target, so reviews are due.`
-              : `It drops below your ${retention}% target in about ${plural(below, 'day')}.`}</p>`
+      <div class="examki-memory__title-row">
+        <h3 class="examki-memory__title">Your memory over time</h3>
+        ${memory.history && memory.history.questions.length > 1 ? html`<label class="examki-memory__pick small"><span class="sr-only">Show</span>
+          <select class="select" data-memory-question>
+            <option value="" ${view ? '' : 'selected'}>Average of ${plural(memory.history.questions.length, 'reviewed question')}</option>
+            ${memory.history.questions.map((entry) => html`<option value="${entry.questionId}" ${view === entry.questionId ? 'selected' : ''}>${labelOf(entry.questionId)}${entry.reviews ? ` (${plural(entry.reviews, 'review')})` : ''}</option>`)}
+          </select></label>` : ''}
+      </div>
+      ${memory.history ? html`<div class="examki-memory__chart examki-memory__chart--saw" data-memory-curve></div>
+        <p class="small muted">${sawNote(memory, view, retention, below)}</p>`
         : html`<p class="small muted">Review a question once and the scheduler can start predicting how fast you forget it.</p>`}
     </div>
 
@@ -83,7 +98,7 @@ function body(entry, retention) {
 }
 
 /** The section's markup. `selected` is a subject id from `entries`. `fixed` hides the subject picker, for a page already about one subject. */
-export function memorySection(entries, selected, retention, { fixed = false } = {}) {
+export function memorySection(entries, selected, retention, { fixed = false, view = null, labelOf } = {}) {
   if (!entries.length || !entries.some(({ memory }) => memory.cards)) return '';
   const entry = entries.find(({ memory }) => memory.subjectId === selected) || entries[0];
   return html`<section class="card examki-memory" aria-labelledby="examki-memory-title" style="${scStyle(entry.subject)}" data-memory>
@@ -94,21 +109,23 @@ export function memorySection(entries, selected, retention, { fixed = false } = 
     ${entries.length > 1 && !fixed ? html`<div class="examki-memory__tabs" role="group" aria-label="Choose a subject">${entries.map(({ subject, memory }) => html`
       <button type="button" class="examki-memory__tab" style="${scStyle(subject)}" data-memory-subject="${memory.subjectId}"
         aria-pressed="${memory.subjectId === entry.memory.subjectId ? 'true' : 'false'}">${subjectName(subject)}</button>`)}</div>` : ''}
-    <div data-memory-body>${body(entry, retention)}</div>
+    <div data-memory-body>${body(entry, retention, view, labelOf)}</div>
   </section>`;
 }
 
-/** Draws the charts inside a rendered section. Returns a cleanup function. */
-export function drawMemoryCharts(root, entries, selected, retention, now = Date.now()) {
+/** Draws the charts inside a rendered section. `view` is a question id, or null for the subject average. Returns a cleanup function. */
+export function drawMemoryCharts(root, entries, selected, retention, view = null) {
   const entry = entries.find(({ memory }) => memory.subjectId === selected) || entries[0];
   const stops = [];
   if (!entry) return () => {};
   const curve = $('[data-memory-curve]', root);
-  if (curve) {
-    stops.push(curveChart(curve, {
-      label: 'Predicted recall',
+  const history = entry.memory.history;
+  const chosen = view ? history?.questions.find((question) => question.questionId === view)?.sawtooth : history?.average;
+  if (curve && chosen) {
+    stops.push(sawtoothChart(curve, {
+      ...chosen, from: history.from, to: history.to, now: history.now,
       reference: { value: retention, label: `Your target ${retention}%` },
-      points: entry.memory.curve.map(({ day, recall }) => ({ day, value: recall * 100, detail: dayFormat.format(new Date(now + day * DAY_MS)) })),
+      label: view ? 'Predicted recall of one question over time' : 'Average predicted recall over time',
     }));
   }
   const weekly = $('[data-memory-weekly]', root);
@@ -124,9 +141,10 @@ export function drawMemoryCharts(root, entries, selected, retention, now = Date.
   return () => stops.forEach((stop) => stop());
 }
 
-/** Subject buttons switch the section in place. `onSelect` re-renders it. */
-export function bindMemoryTabs(root, onSelect) {
+/** Subject buttons and the question picker switch the section in place. Each callback re-renders it. */
+export function bindMemoryTabs(root, onSelect, onView = () => {}) {
   for (const button of $$('[data-memory-subject]', root)) {
     button.addEventListener('click', () => onSelect(button.dataset.memorySubject));
   }
+  $('[data-memory-question]', root)?.addEventListener('change', (event) => onView(event.target.value || null));
 }

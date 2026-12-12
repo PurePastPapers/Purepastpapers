@@ -243,83 +243,6 @@ export function lineChart(container, { series, height = 230 }) {
 }
 
 /**
- * One percentage curve over whole-day offsets, with an optional dashed reference line.
- * Used for model predictions, so the caption beside it must say so.
- * @param {HTMLElement} container
- * @param {{ points: {day: number, value: number, detail?: string}[], reference?: {value: number, label: string},
- *   label: string, height?: number, slot?: number }} options
- */
-export function curveChart(container, { points, reference, label, height = 200, slot = 1 }) {
-  container.classList.add('chart');
-  const lastDay = Math.max(1, ...points.map((p) => p.day));
-  const dayText = (day) => (day === 0 ? 'Today' : `+${day} ${day === 1 ? 'day' : 'days'}`);
-  return responsive(container, (width) => {
-    const plotW = width - MARGIN.left - MARGIN.right - 8;
-    const plotH = height - MARGIN.top - MARGIN.bottom;
-    const x = (day) => MARGIN.left + (day / lastDay) * plotW;
-    const y = (value) => MARGIN.top + plotH - (Math.min(100, Math.max(0, value)) / 100) * plotH;
-    const colour = `var(--series-${slot})`;
-
-    const grid = [0, 25, 50, 75, 100]
-      .map(
-        (tick) =>
-          `<line x1="${MARGIN.left}" x2="${width - MARGIN.right}" y1="${y(tick)}" y2="${y(tick)}" stroke="${tick === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>` +
-          (tick % 50 === 0 ? `<text class="tick-num" x="${MARGIN.left - 8}" y="${y(tick) + 4}" text-anchor="end">${tick}${tick === 100 ? '%' : ''}</text>` : ''),
-      )
-      .join('');
-    const middle = Math.round(lastDay / 2);
-    const axis =
-      `<text x="${x(0)}" y="${height - 8}" text-anchor="start">Today</text>` +
-      `<text x="${x(middle)}" y="${height - 8}" text-anchor="middle">${esc(dayText(middle))}</text>` +
-      `<text x="${x(lastDay)}" y="${height - 8}" text-anchor="end">${esc(dayText(lastDay))}</text>`;
-    const ref = reference
-      ? `<line x1="${MARGIN.left}" x2="${width - MARGIN.right}" y1="${y(reference.value)}" y2="${y(reference.value)}" stroke="var(--ink-3, var(--axis))" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-        `<text class="direct-label" x="${width - MARGIN.right}" y="${y(reference.value) - 6}" text-anchor="end">${esc(reference.label)}</text>`
-      : '';
-    const coords = points.map((p) => [x(p.day), y(p.value)]);
-    const path = coords.length > 1
-      ? `<path d="M${coords.map((c) => c.map((n) => n.toFixed(1)).join(',')).join('L')}" fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
-      : '';
-    const start = coords.length
-      ? `<circle cx="${coords[0][0]}" cy="${coords[0][1]}" r="5" fill="${colour}" stroke="var(--surface)" stroke-width="2"/>` +
-        `<text class="direct-label" x="${coords[0][0] + 8}" y="${coords[0][1] - 9}" text-anchor="start">${Math.round(points[0].value)}%</text>`
-      : '';
-
-    container.innerHTML =
-      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">` +
-      `${grid}${axis}${ref}<line class="chart__cross" y1="${MARGIN.top}" y2="${MARGIN.top + plotH}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>${path}${start}` +
-      `<circle class="chart__focus" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>` +
-      `<rect class="chart__hit" x="${MARGIN.left}" y="${MARGIN.top}" width="${plotW}" height="${plotH}"/></svg>` +
-      tableTwin([{ label: 'Day' }, { label: label, num: true }], points.map((p) => [p.detail || dayText(p.day), `${Math.round(p.value)}%`]));
-
-    const tip = tooltipFor(container);
-    const cross = container.querySelector('.chart__cross');
-    const focus = container.querySelector('.chart__focus');
-    const hit = container.querySelector('.chart__hit');
-    hit.addEventListener('pointermove', (event) => {
-      const bounds = container.querySelector('svg').getBoundingClientRect();
-      const day = Math.round(((event.clientX - bounds.left - MARGIN.left) / plotW) * lastDay);
-      const point = points.find((p) => p.day === Math.min(lastDay, Math.max(0, day)));
-      if (!point) return;
-      const cx = x(point.day);
-      const cy = y(point.value);
-      cross.setAttribute('x1', cx);
-      cross.setAttribute('x2', cx);
-      cross.setAttribute('visibility', 'visible');
-      focus.setAttribute('cx', cx);
-      focus.setAttribute('cy', cy);
-      focus.setAttribute('visibility', 'visible');
-      tip.show(cx, cy, `<strong>${Math.round(point.value)}%</strong><br>${esc(point.detail || dayText(point.day))}`);
-    });
-    hit.addEventListener('pointerleave', () => {
-      tip.hide();
-      cross.setAttribute('visibility', 'hidden');
-      focus.setAttribute('visibility', 'hidden');
-    });
-  });
-}
-
-/**
  * Stacked column chart of counts: one column per period, one segment per series, bottom first.
  * @param {HTMLElement} container
  * @param {{ data: {label: string, detail?: string, values: number[]}[], series: {name: string, slot: number}[],
@@ -390,5 +313,126 @@ export function stackedColumnChart(container, { data, series, unit, height = 190
       hit.addEventListener('pointerleave', tip.hide);
       hit.addEventListener('blur', tip.hide);
     }
+  });
+}
+
+/**
+ * Forgetting-curve sawtooth: predicted recall decays, steps up at each review, and each
+ * superseded curve continues in grey as if that review had not happened. Values are 0 to 1.
+ * Everything after `now` is drawn as a dotted prediction.
+ * @param {HTMLElement} container
+ * @param {{ from: number, to: number, now: number, solid: {t: number, value: number}[][], projection: {t: number, value: number}[],
+ *   ghosts?: {t: number, value: number}[][], jumps?: {t: number, from: number, to: number}[],
+ *   reviews?: {t: number, rating: string|null, first?: boolean}[], reference?: {value: number, label: string},
+ *   label: string, height?: number }} options
+ */
+export function sawtoothChart(container, { from, to, now, solid, projection, ghosts = [], jumps = [], reviews = [], reference, label, height = 260 }) {
+  container.classList.add('chart');
+  const values = [...solid.flat(), ...projection].map((p) => p.value);
+  if (reference) values.push(reference.value / 100);
+  const low = Math.min(...values);
+  const yMin = Math.max(0, Math.min(0.6, Math.floor((low - 0.02) * 10) / 10));
+  const ticks = [];
+  for (let tick = 1; tick >= yMin - 1e-9; tick -= yMin >= 0.5 ? 0.1 : 0.2) ticks.push(Math.round(tick * 100) / 100);
+  const fullDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+  const stamp = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const top = 34;
+  const margin = { ...MARGIN, top, left: 40 };
+
+  return responsive(container, (width) => {
+    const plotW = width - margin.left - margin.right - 8;
+    const plotH = height - margin.top - margin.bottom;
+    const x = (t) => margin.left + ((t - from) / (to - from)) * plotW;
+    const y = (value) => margin.top + plotH - ((Math.max(yMin, Math.min(1, value)) - yMin) / (1 - yMin)) * plotH;
+    const line = (points) => points.length > 1 ? `M${points.map((p) => `${x(p.t).toFixed(1)},${y(p.value).toFixed(1)}`).join('L')}` : '';
+    const clipId = `saw-${Math.random().toString(36).slice(2)}`;
+
+    const grid = ticks
+      .map((tick) => `<line x1="${margin.left}" x2="${width - margin.right}" y1="${y(tick)}" y2="${y(tick)}" stroke="${tick === yMin ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>` +
+        `<text class="tick-num" x="${margin.left - 8}" y="${y(tick) + 4}" text-anchor="end">${Math.round(tick * 100)}%</text>`)
+      .join('');
+    // Date ticks: about one every 90px, on whole days.
+    const span = to - from;
+    const every = Math.max(1, Math.ceil((span / 86_400_000) / Math.max(3, Math.floor(plotW / 80))));
+    const first = new Date(from);
+    first.setHours(0, 0, 0, 0);
+    if (first.getTime() < from) first.setDate(first.getDate() + 1);
+    let dateTicks = '';
+    for (let day = new Date(first); day.getTime() <= to; day.setDate(day.getDate() + every)) {
+      const t = day.getTime();
+      if (t < from || x(t) > width - margin.right - 18) continue;
+      dateTicks += `<line x1="${x(t)}" x2="${x(t)}" y1="${margin.top}" y2="${margin.top + plotH}" stroke="var(--grid)" stroke-width="1"/>` +
+        `<text x="${x(t)}" y="${height - 8}" text-anchor="middle">${esc(fullDay.format(day))}</text>`;
+    }
+    const nowLine = `<line x1="${x(now)}" x2="${x(now)}" y1="${margin.top}" y2="${margin.top + plotH}" stroke="var(--ink-3, var(--axis))" stroke-width="1"/>` +
+      `<text class="direct-label" x="${x(now) + 4}" y="${margin.top + plotH - 6}" text-anchor="start">Now</text>`;
+    const ref = reference
+      ? `<line x1="${margin.left}" x2="${width - margin.right}" y1="${y(reference.value / 100)}" y2="${y(reference.value / 100)}" stroke="var(--ink-3, var(--axis))" stroke-width="1" stroke-dasharray="2 4"/>` +
+        `<text class="direct-label" x="${width - margin.right}" y="${y(reference.value / 100) + 14}" text-anchor="end">${esc(reference.label)}</text>`
+      : '';
+    const ghostPaths = ghosts.map((points) => `<path d="${line(points)}" fill="none" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>`).join('');
+    const jumpPaths = jumps.map((jump) => `<line x1="${x(jump.t)}" x2="${x(jump.t)}" y1="${y(jump.from)}" y2="${y(jump.to)}" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="3 3"/>`).join('');
+    const solidPaths = solid.map((points) => `<path d="${line(points)}" fill="none" stroke="var(--series-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+    const projectionPath = `<path d="${line(projection)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+    // Review markers above the plot: filled for full marks, hollow for a miss. Only a few are labelled.
+    const shown = reviews.filter((review) => review.t >= from && review.t <= to);
+    const labelled = shown.length <= 6;
+    let lastLabelX = -Infinity;
+    const markers = shown.map((review, index) => {
+      const cx = x(review.t);
+      const good = review.rating === 'Good';
+      const fill = review.rating == null ? 'var(--line-strong)' : good ? 'var(--series-2)' : 'var(--surface)';
+      const arrow = `<line x1="${cx}" x2="${cx}" y1="${top - 12}" y2="${margin.top - 2}" stroke="var(--series-2)" stroke-width="1.5"/>` +
+        `<path d="M${cx - 5},${top - 14}L${cx + 5},${top - 14}L${cx},${top - 6}Z" fill="${fill}" stroke="var(--series-2)" stroke-width="1.5"/>`;
+      let text = '';
+      const name = review.first ? 'First review' : good ? 'Reviewed' : review.rating ? 'Missed' : 'Last review';
+      if ((labelled || index === 0 || index === shown.length - 1) && cx - lastLabelX > 78) {
+        text = `<text class="direct-label" x="${Math.min(Math.max(cx, margin.left + 30), width - margin.right - 30)}" y="${top - 20}" text-anchor="middle">${esc(name)}</text>`;
+        lastLabelX = cx;
+      }
+      return arrow + text;
+    }).join('');
+
+    const all = [...solid.flat(), ...projection].sort((a, b) => a.t - b.t);
+    container.innerHTML =
+      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">` +
+      `<defs><clipPath id="${clipId}"><rect x="${margin.left}" y="${margin.top - 1}" width="${plotW + 2}" height="${plotH + 2}"/></clipPath></defs>` +
+      `${grid}${dateTicks}${ref}${nowLine}<g clip-path="url(#${clipId})">${ghostPaths}${jumpPaths}${solidPaths}${projectionPath}</g>${markers}` +
+      `<line class="chart__cross" y1="${margin.top}" y2="${margin.top + plotH}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>` +
+      `<circle class="chart__focus" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>` +
+      `<rect class="chart__hit" x="${margin.left}" y="${margin.top}" width="${plotW}" height="${plotH}"/></svg>` +
+      `<div class="legend"><span class="legend__item"><span class="legend__key" style="background:var(--series-1)"></span>Predicted recall</span>` +
+      (ghosts.length ? `<span class="legend__item"><span class="legend__key" style="background:var(--line-strong);opacity:.55"></span>Without that review</span>` : '') +
+      `<span class="legend__item"><span class="legend__key legend__key--dotted" style="color:var(--series-1)"></span>Ahead: prediction</span></div>` +
+      tableTwin([{ label: 'When' }, { label: 'Event' }, { label: 'Predicted recall', num: true }], [
+        ...jumps.map((jump) => [stamp.format(jump.t), 'Review: before → after', `${Math.round(jump.from * 100)}% → ${Math.round(jump.to * 100)}%`]),
+        [stamp.format(now), 'Now', `${Math.round(projection[0].value * 100)}%`],
+        [stamp.format(to), 'If no reviews until then', `${Math.round(projection[projection.length - 1].value * 100)}%`],
+      ]);
+
+    const tip = tooltipFor(container);
+    const cross = container.querySelector('.chart__cross');
+    const focus = container.querySelector('.chart__focus');
+    const hit = container.querySelector('.chart__hit');
+    hit.addEventListener('pointermove', (event) => {
+      const bounds = container.querySelector('svg').getBoundingClientRect();
+      const t = from + ((event.clientX - bounds.left - margin.left) / plotW) * (to - from);
+      let nearest = all[0];
+      for (const point of all) if (Math.abs(point.t - t) < Math.abs(nearest.t - t)) nearest = point;
+      const cx = x(nearest.t);
+      const cy = y(nearest.value);
+      cross.setAttribute('x1', cx);
+      cross.setAttribute('x2', cx);
+      cross.setAttribute('visibility', 'visible');
+      focus.setAttribute('cx', cx);
+      focus.setAttribute('cy', cy);
+      focus.setAttribute('visibility', 'visible');
+      tip.show(cx, cy, `<strong>${Math.round(nearest.value * 100)}%</strong>${nearest.t > now ? ' predicted' : ''}<br>${esc(stamp.format(nearest.t))}`);
+    });
+    hit.addEventListener('pointerleave', () => {
+      tip.hide();
+      cross.setAttribute('visibility', 'hidden');
+      focus.setAttribute('visibility', 'hidden');
+    });
   });
 }

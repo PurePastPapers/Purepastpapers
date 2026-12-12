@@ -7,6 +7,7 @@
 // questions the pupil dropped marks on, so none of this describes a whole subject's knowledge.
 
 import { default_w as FSRS_WEIGHTS, forgetting_curve } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+import { rateExamkiCard } from './scheduler.js';
 
 const DAY_MS = 86_400_000;
 
@@ -53,7 +54,7 @@ export function recallAt(card, now, days = 0) {
  * Per subject: the review deck's predicted recall today and over the next `days` if nothing
  * is reviewed, the deck by stability band, and the pupil's real review results by week.
  */
-export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.now(), days = 30, weeks = 8 }) {
+export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.now(), days = 30, weeks = 8, historyDays = 56 }) {
   const at = instant(now);
   if (!Number.isFinite(at)) throw new TypeError('Examki memory requires a valid timestamp.');
   const deck = latestCards(cards).filter((card) => card.subject_id === subjectId);
@@ -98,8 +99,24 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
     else if (review.rating === 'Again') week.again += 1;
   }
 
+  // Review history for the sawtooth: from the first review in view (at most `historyDays` back) to `days` ahead.
+  const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
+  const earliest = Math.min(...histories.flatMap(({ history }) => history.steps.map((step) => step.at)));
+  const from = Number.isFinite(earliest) ? Math.max(earliest - 0.5 * DAY_MS, at - historyDays * DAY_MS) : at;
+  const span = { from: Math.min(from, at - DAY_MS), to: at + days * DAY_MS, now: at };
+  const history = histories.length ? {
+    ...span,
+    average: subjectSawtooth(histories.map(({ history: entry }) => entry), span),
+    questions: histories.map(({ card, history: entry }) => ({
+      questionId: card.question_id,
+      reviews: entry.complete ? entry.steps.length : null,
+      sawtooth: questionSawtooth(entry, span),
+    })).sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0)),
+  } : null;
+
   return {
     subjectId,
+    history,
     cards: deck.length,
     reviewedCards: reviewed.length,
     recallNow: curve.length ? curve[0].recall : null,
@@ -113,4 +130,144 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
 export function daysUntilBelow(curve, target) {
   const point = curve.find(({ recall }) => recall < target);
   return point ? point.day : null;
+}
+
+// ─────────────────────────────── review history ───────────────────────────────
+//
+// The sawtooth chart. Each review is replayed through scheduler.js, the same code the server
+// runs, from the pupil's real review records. Stability does not depend on the target retention
+// (only due dates do), so the replay reproduces the stored state exactly when the history is
+// complete. A replay that does not end at the stored stability (history older than the server's
+// 120-day window, or a missing record) is not trusted: only the stored last segment is used.
+
+/** Each review of one card, replayed: when, how it went, and the stability it produced. */
+export function replayHistory(card, reviews = []) {
+  const own = (Array.isArray(reviews) ? reviews : [])
+    .filter((review) => review?.question_id === card?.question_id && Number.isFinite(instant(review?.reviewed_at))
+      && Number.isSafeInteger(review.marks) && Number.isSafeInteger(Number(review.max_marks)))
+    .sort((a, b) => instant(a.reviewed_at) - instant(b.reviewed_at));
+  const steps = [];
+  let state = null;
+  try {
+    for (const review of own) {
+      const { card: next, log } = rateExamkiCard({
+        state, marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true,
+        reviewedAt: new Date(instant(review.reviewed_at)),
+      });
+      state = next;
+      steps.push({ at: instant(review.reviewed_at), rating: log.rating, stability: next.stability });
+    }
+  } catch {
+    steps.length = 0;
+  }
+  const stored = Number(card?.stability);
+  const last = steps[steps.length - 1];
+  const complete = Boolean(last) && Math.abs(last.stability - stored) <= 1e-6 * Math.max(1, stored)
+    && Math.abs(last.at - instant(card.last_review)) < 1000;
+  if (complete) return { complete, steps };
+  // Fall back to the stored state alone: one segment from the last review.
+  return modelled(card, Infinity)
+    ? { complete: false, steps: [{ at: instant(card.last_review), rating: null, stability: stored }] }
+    : { complete: false, steps: [] };
+}
+
+const recallSince = (step, time) => forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability);
+
+/**
+ * One question's sawtooth, from `from` to `to` (ms), sampled every `sampleHours`.
+ * `solid`: the remembered curve up to now. `projection`: from now to `to`, a prediction.
+ * `ghosts`: each superseded segment continued as if that later review had not happened, until
+ * it falls below `floor`. `jumps`: the step at each later review. Values are 0 to 1.
+ */
+export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHours = 6 }) {
+  const steps = history.steps.filter((step) => step.at <= now);
+  if (!steps.length) return null;
+  const sample = (step, start, end) => {
+    const points = [];
+    for (let t = start; t < end; t += sampleHours * 3_600_000) points.push({ t, value: recallSince(step, t) });
+    points.push({ t: end, value: recallSince(step, end) });
+    return points;
+  };
+  const solid = [];
+  const ghosts = [];
+  const jumps = [];
+  steps.forEach((step, index) => {
+    const next = steps[index + 1];
+    const end = next ? next.at : now;
+    if (end > from) solid.push(sample(step, Math.max(step.at, from), end));
+    if (next) {
+      jumps.push({ t: next.at, from: recallSince(step, next.at), to: 1, rating: next.rating });
+      // Where the old curve would have gone with no review: until it falls below the floor.
+      const stop = Math.min(to, next.at + 400 * DAY_MS);
+      const ghost = [];
+      for (let t = next.at; t <= stop; t += sampleHours * 3_600_000) {
+        const value = recallSince(step, t);
+        ghost.push({ t, value });
+        if (value < floor) break;
+      }
+      if (ghost.length > 1 && ghost[ghost.length - 1].t > from) ghosts.push(ghost.filter((point) => point.t >= from));
+    }
+  });
+  const last = steps[steps.length - 1];
+  return {
+    complete: history.complete,
+    first: steps[0].at,
+    reviews: steps.map(({ at, rating }, index) => ({ t: at, rating, first: index === 0 && history.complete })),
+    solid,
+    ghosts,
+    jumps,
+    projection: sample(last, now, to),
+  };
+}
+
+/**
+ * A subject's average sawtooth: at each moment, the mean predicted recall of the cards reviewed
+ * by then (each enters at its first review). Jumps happen at every review and when a card enters.
+ * Cards whose history could not be fully replayed enter at their stored last review.
+ */
+export function subjectSawtooth(histories, { from, to, now, sampleHours = 6 }) {
+  const cards = histories.map((history) => history.steps.filter((step) => step.at <= now)).filter((steps) => steps.length);
+  if (!cards.length) return null;
+  const events = [...new Set(cards.flatMap((steps) => steps.map((step) => step.at)))].filter((t) => t > from && t <= now).sort((a, b) => a - b);
+  const valueAt = (t, { before = false } = {}) => {
+    let total = 0;
+    let count = 0;
+    for (const steps of cards) {
+      let current = null;
+      for (const step of steps) if (before ? step.at < t : step.at <= t) current = step;
+      if (!current) continue;
+      total += recallSince(current, t);
+      count += 1;
+    }
+    return count ? { value: total / count, count } : null;
+  };
+  const times = [];
+  for (let t = from; t < now; t += sampleHours * 3_600_000) times.push(t);
+  const solid = [];
+  let run = [];
+  const push = (t, point) => {
+    if (point) run.push({ t, value: point.value });
+    else if (run.length) { solid.push(run); run = []; }
+  };
+  let eventIndex = 0;
+  const jumps = [];
+  for (const t of [...times, now]) {
+    while (eventIndex < events.length && events[eventIndex] <= t) {
+      const at = events[eventIndex];
+      const before = valueAt(at, { before: true });
+      const after = valueAt(at);
+      push(at, before);
+      if (run.length) { solid.push(run); run = []; }
+      if (before && after) jumps.push({ t: at, from: before.value, to: after.value });
+      push(at, after);
+      eventIndex += 1;
+    }
+    push(t, valueAt(t));
+  }
+  if (run.length) solid.push(run);
+  const projection = [];
+  for (let t = now; t < to; t += sampleHours * 3_600_000) projection.push({ t, value: valueAt(t).value });
+  projection.push({ t: to, value: valueAt(to).value });
+  const reviews = cards.flatMap((steps) => steps.map(({ at, rating }) => ({ t: at, rating }))).filter(({ t }) => t >= from);
+  return { solid, ghosts: [], jumps, projection, reviews, cards: cards.length, complete: histories.every((history) => history.complete) };
 }

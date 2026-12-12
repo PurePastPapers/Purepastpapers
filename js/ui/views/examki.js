@@ -134,6 +134,8 @@ export async function mount(element, context) {
   let stopMemory = null;
   // The subject shown in "How well you remember it" on the home screen.
   let memorySubject = null;
+  // A question id to show its own memory curve, or null for the subject average.
+  let memoryView = null;
   // This visit's answers on the study screen, for the progress dots and the closing summary.
   const session = [];
 
@@ -620,23 +622,39 @@ export async function mount(element, context) {
     });
     // A page already about one subject (focusId) shows only that subject, with no picker.
     memorySubject = defaultMemorySubject(model.memory, focusId || memorySubject);
-    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId) });
+    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId), view: memoryView, labelOf: memoryLabel });
+  }
+
+  // A question's paper reference, never its topic, so the picker cues nothing.
+  function memoryLabel(questionId) {
+    for (const bundle of model.bundles.values()) {
+      const question = bundle.questionsById.get(questionId);
+      if (question) return questionRef(question, bundle.papersById);
+    }
+    return 'A question';
   }
 
   // Charts and subject buttons for the memory section. Switching subject redraws only that section.
   function drawMemory() {
     const section = $('[data-memory]', element);
     if (!section) return;
-    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, model.now);
-    bindMemoryTabs(section, (subjectId) => {
-      memorySubject = subjectId;
+    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, memoryView);
+    const redraw = (selector) => {
       stopMemory?.();
       const holder = document.createElement('div');
       holder.innerHTML = String(memoryCard());
       const replacement = holder.firstElementChild;
       section.replaceWith(replacement);
       drawMemory();
-      $(`[data-memory-subject="${CSS.escape(subjectId)}"]`, replacement)?.focus();
+      $(selector, replacement)?.focus();
+    };
+    bindMemoryTabs(section, (subjectId) => {
+      memorySubject = subjectId;
+      memoryView = null;
+      redraw(`[data-memory-subject="${CSS.escape(subjectId)}"]`);
+    }, (questionId) => {
+      memoryView = questionId;
+      redraw('[data-memory-question]');
     });
   }
 

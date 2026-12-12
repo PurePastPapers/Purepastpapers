@@ -185,14 +185,26 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       assert.ok(Math.abs(shown - expected) <= 1, `recall today ${shown}% matches the model's ${expected}%`);
       assert.equal(await section.locator('.examki-memory__stat dd').nth(1).textContent(), '5', 'every Maths card, reviewed or not');
       assert.equal(await section.locator('.examki-memory__band-count').first().textContent(), '1', 'one card not reviewed yet');
-      assert.ok(await section.getByText('This is the scheduler’s prediction, not a measurement', { exact: false }).isVisible());
-      assert.equal(await section.locator('[data-memory-curve] svg path').count(), 1, 'the predicted recall curve is drawn');
+      assert.ok(await section.getByText('It is the scheduler’s prediction, not a measurement', { exact: false }).isVisible());
+      assert.ok(await section.locator('[data-memory-curve] svg').isVisible(), 'the memory sawtooth is drawn');
+      assert.equal(await section.locator('[data-memory-question] option').first().textContent(), 'Average of 4 reviewed questions');
       assert.ok(await section.locator('[data-memory-weekly] svg').isVisible(), 'the weekly reviews chart is drawn');
       const mathsReviews = state.reviews.filter((review) => maths.some((card) => card.question_id === review.question_id)
         && Date.parse(review.reviewed_at) > now - 49 * 86_400_000);
       const passed = mathsReviews.filter((review) => review.rating === 'Good').length;
       assert.equal(await section.locator('.examki-memory__stat dd').nth(3).textContent(), `${passed} of ${mathsReviews.length}`);
       if (viewport.width > 500) await page.screenshot({ path: process.env.PPP_MEMORY_SHOTS ? `${process.env.PPP_MEMORY_SHOTS}/memory-desktop.png` : undefined, fullPage: true });
+
+      // One question: its own curve with a reset at each review and grey no-review lines.
+      await page.locator('[data-memory-question]').selectOption({ index: 1 });
+      await page.locator('[data-memory]').getByText('One question.', { exact: false }).waitFor();
+      const chart = page.locator('[data-memory-curve]');
+      assert.equal(await chart.getByText('First review').count(), 1, 'the first review is marked');
+      assert.ok(await chart.getByText('Without that review').isVisible(), 'grey no-review lines are in the legend');
+      assert.equal(await page.locator('[data-memory-question]').inputValue(), 'card-q', 'the most reviewed question is listed first');
+      if (process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-question-${viewport.width}.png` });
+      await page.locator('[data-memory-question]').selectOption({ index: 0 });
+      await page.locator('[data-memory]').getByText('The average of your', { exact: false }).waitFor();
 
       // Switching subject redraws only the section, with that subject's cards.
       await section.getByRole('button', { name: 'Memory Biology' }).click();
