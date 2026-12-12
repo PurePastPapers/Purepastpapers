@@ -83,6 +83,35 @@ const fixtures = [
       { part: 'Q08_P01', marks: 4, maxHeight: 345, passage: [8, 11] },
     ],
   },
+  {
+    subject: 'OCR_GCSE_CLASSCIV_J199',
+    file: 'ocrgcseclassciv/OCR_J199_2025_JUNE_21.json',
+    units: [
+      { part: 'Q02_P01', marks: 4, maxHeight: 111, insert: ['A', 2] },
+      { part: 'Q07_P01', marks: 6, maxHeight: 113, insert: ['B', 4] },
+      { part: 'Q11_P01', marks: 15, maxHeight: 197 },
+      { part: 'Q23_P01', marks: 15, maxHeight: 176 },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_CLASSCIV_J199',
+    file: 'ocrgcseclassciv/OCR_J199_2024_JUNE_22.json',
+    units: [
+      { part: 'Q05_P01', marks: 4, maxHeight: 153, insert: ['C', 3] },
+      { part: 'Q11_P01', marks: 2, maxHeight: 195, insert: ['F', 4] },
+      { part: 'Q12_P01', marks: 4, maxHeight: 112, insert: ['F', 4] },
+      { part: 'Q16_P01', marks: 4, maxHeight: 153, insert: ['G', 4] },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_LATIN_J282',
+    file: 'ocrgcselatin/OCR_J282_2022_JUNE_02.json',
+    units: [
+      { part: 'Q01_P01', marks: 4, maxHeight: 344, passage: [1, 2] },
+      { part: 'Q06_P01', marks: 4, maxHeight: 509, passage: [6, 7] },
+      { part: 'Q08_P01', marks: 10, maxHeight: 120 },
+    ],
+  },
 ];
 
 async function selectPublishedUnits(page, { subject, file, units }) {
