@@ -2,6 +2,9 @@
 // Identities, marks and official documents match. Updated crops require both exact
 // pin hashes. Historic editable snapshots can have more than one reviewed version.
 export const sourceAuditSnapshotRevisions = {
+  // Reviewed crop releases #471, #472.
+  EDX_4PM1_2022_JANUARY_02_Q10_U05: [{"before":"0fed269bfa011d1b7c6705e5b9528fdc722dd526a01abcc72244dd0bb0a7fcec","after":"9c61f9f81dd1ae96dffc7275702f5eab91fe27dad86604d35f46ffa4dd61af1f","compatibleCrops":["c281fd9cafef74def7395b9699fc12fa9195fa819c0f582bf0673e3e4397161d","99d70ab42f73df238d33701a3f3d6a095ed10772bb3ba5ff962111402114f992"]}],
+  EDX_4PM1_2025_NOVEMBER_02_Q03_U03: [{"before":"28bf0a100a3c4800e565fc705b5a8b12642f80d51ee83f20a3298e37ffd579c7","after":"5df2057047519a12495b21dc0dbdc21f8c3c3e7501fa50bbf5bee2ee0cac0de5","compatibleCrops":["76e3380461d1f3261a8af8445a00f5bd20ce02dbee267a27e6a172ee2077426a","f70ffd819069d5f7693b98d11a26e4044dce63311a70d37d60b43e16e9b5a0c7"]}],
   // Reviewed crop releases #463, #462, #461, #460, #466, #465, #464, #468, #469, #467, #470.
   EDUQAS_A290QS_2020_AUTUMN_1_Q07_P07: [{"before":"c935e711e82171af86c18470a2dd136f51196146ba401c7d89539d4626d31ce4","after":"69f48a7aa43a08b65c224fd427e295f467aea29127a38ddecc13a4283f648f94","compatibleCrops":["1f60530a49253707c7529d2aa916968388d79956e53157128204aa47ab26f818","a88978d3126b8794724456bdf5b9ebbc157caf19d70c95a63c4b612f0d93b503"]}],
   EDUQAS_A290QS_2020_AUTUMN_1_Q07_P08: [{"before":"e0a51330e8238bc0bc44e49d0c6f6facf3cefa9de51007182553327fd733502c","after":"05d7f2218b3072cd41483521d3fbe7ca1f411ce6e59f26de213673aaf28b9ef5","compatibleCrops":["4eeb0843ae9c8488060515b6ed23477d746b46cd5c9003b54ffc64ffa7b80763","52a0539b08c86c15e0abd44179a162a1aa223eb4eb333a156f45cb1b63416d8a"]}],

@@ -582,19 +582,28 @@
           {
             "page": 6,
             "bbox": [
-              0.041997,
-              0.292953,
-              0.958003,
-              0.35384
+              0.041972718,
+              0.293026706,
+              0.958027282,
+              0.353857567
             ]
           },
           {
             "page": 7,
             "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.936128
+              0.041972718,
+              0.045252226,
+              0.958027282,
+              0.617952522
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.041972718,
+              0.899109792,
+              0.958027282,
+              0.93620178
             ]
           }
         ],
@@ -612,9 +621,38 @@
         "context_basis": "shared_stem",
         "qualification_code": "4PM1",
         "part_display": "refined",
-        "context_regions": [],
-        "context_includes_stem_image": "Q03_stem.webp",
-        "context_reasons": [],
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.041972718,
+              0.045252226,
+              0.958027282,
+              0.122403561
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.041972718,
+              0.045252226,
+              0.958027282,
+              0.617952522
+            ]
+          },
+          {
+            "page": 7,
+            "bbox": [
+              0.041972718,
+              0.899109792,
+              0.958027282,
+              0.93620178
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Printed sketch axes preserved in the reviewed context"
+        ],
         "part_scheme_regions": [
           {
             "page": 11,
@@ -653,7 +691,35 @@
             ]
           }
         ],
-        "part_scheme_check": "reference_matched"
+        "part_scheme_check": "reference_matched",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ]
+        ],
+        "context_source_region_page_pixels": [
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ]
+        ]
       },
       "part_label": "(c)"
     },
