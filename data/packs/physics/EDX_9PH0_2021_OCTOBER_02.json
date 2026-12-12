@@ -381,7 +381,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "4",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2021_OCTOBER_02/Q04_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -427,7 +429,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.2646421
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The official shared diagrams show two identical springs in series under the same force. Q4 uses the original printed force and energy setup independently of the learner’s Q3 answer."
+        ]
       },
       "question_type": "multiple_choice"
     },
