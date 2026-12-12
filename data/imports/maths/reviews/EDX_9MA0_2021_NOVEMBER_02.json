@@ -9,7 +9,24 @@
       "units": [
         {
           "parts": [
-            "(a)",
+            "(a)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_SEQ_4.4"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "easy",
+          "introduced_year": 13,
+          "year_basis": "Additional A-level/Year13 demand: Determine the common difference from two terms, then reuse it in a finite arithmetic-series sum.",
+          "difficulty_basis": "Determine the common difference from two terms, then reuse it in a finite arithmetic-series sum.",
+          "summary": "Find the common difference from two terms of an arithmetic series.",
+          "context_basis": "shared_source_stem",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U02",
+          "depends_on_parts": []
+        },
+        {
+          "parts": [
             "(b)"
           ],
           "primary_spec_points": [
@@ -20,9 +37,13 @@
           "introduced_year": 13,
           "year_basis": "Additional A-level/Year13 demand: Determine the common difference from two terms, then reuse it in a finite arithmetic-series sum.",
           "difficulty_basis": "Determine the common difference from two terms, then reuse it in a finite arithmetic-series sum.",
-          "summary": "Find an arithmetic difference and a long partial sum.",
-          "context_basis": "grouped_dependency",
-          "review_status": "model_reviewed"
+          "summary": "Use the common difference to sum the first 500 terms.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U03",
+          "depends_on_parts": [
+            "(a)"
+          ]
         }
       ],
       "exceptions": []
@@ -161,8 +182,44 @@
       "units": [
         {
           "parts": [
-            "(a)",
-            "(b)",
+            "(a)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_TRIG_5.1"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "medium",
+          "introduced_year": 13,
+          "year_basis": "Additional A-level/Year13 demand: Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
+          "difficulty_basis": "Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
+          "summary": "Find the indicated sector angle from the diagram.",
+          "context_basis": "shared_source_stem",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U02",
+          "depends_on_parts": []
+        },
+        {
+          "parts": [
+            "(b)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_TRIG_5.1"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "medium",
+          "introduced_year": 13,
+          "year_basis": "Additional A-level/Year13 demand: Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
+          "difficulty_basis": "Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
+          "summary": "Use the earlier angle and the diagram to derive the area.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U03",
+          "depends_on_parts": [
+            "(a)"
+          ]
+        },
+        {
+          "parts": [
             "(c)"
           ],
           "primary_spec_points": [
@@ -173,9 +230,13 @@
           "introduced_year": 13,
           "year_basis": "Additional A-level/Year13 demand: Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
           "difficulty_basis": "Determine the missing radian angle and reuse it to combine sector areas and boundary arc lengths.",
-          "summary": "Find angles, area and perimeter of a composite sector logo.",
-          "context_basis": "grouped_dependency",
-          "review_status": "model_reviewed"
+          "summary": "Use the earlier angle and the diagram to calculate the perimeter.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U04",
+          "depends_on_parts": [
+            "(a)"
+          ]
         }
       ],
       "exceptions": [
