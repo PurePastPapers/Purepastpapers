@@ -12,12 +12,11 @@
   // (tools/perf/build-data-cache.mjs). Output is git-ignored; without it the site loads
   // data file by file as before.
   "build": {
-    "command": "node tools/perf/build-data-cache.mjs"
+    "command": "node -e \"throw new Error('Draft QA: deployment disabled')\""
   },
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  },
-  "previews": {}
+  }
 }
