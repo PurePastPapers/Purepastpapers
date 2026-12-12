@@ -31,6 +31,31 @@ const fixtures = [
       { part: 'Q07_P01', marks: 4, maxHeight: 522, passage: [7, 10] },
     ],
   },
+  {
+    subject: 'OCR_GCSE_FOOD_J309',
+    file: 'ocrgcsefood/OCR_J309_2021_NOVEMBER_01.json',
+    units: [
+      { part: 'Q07_P01', marks: 6, maxHeight: 242 },
+      { part: 'Q08_P01', marks: 6, maxHeight: 241 },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_DRAMA_J316',
+    file: 'ocrgcsedrama/OCR_J316_2025_JUNE_04.json',
+    units: [
+      { part: 'Q02_P01', marks: 4, maxHeight: 262 },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_PSYCH_J203',
+    file: 'ocrgcsepsych/OCR_J203_2025_JUNE_02.json',
+    units: [
+      { part: 'Q04_P01', marks: 4, maxHeight: 154 },
+      { part: 'Q12_P01', marks: 4, maxHeight: 71 },
+      { part: 'Q17_P01', marks: 4, maxHeight: 131 },
+      { part: 'Q20_P01', marks: 1, maxHeight: 241 },
+    ],
+  },
 ];
 
 async function selectPublishedUnits(page, { subject, file, units }) {
