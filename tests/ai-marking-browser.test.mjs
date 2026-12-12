@@ -113,6 +113,8 @@ async function writeWithPen(container) {
 }
 
 const reviewedScienceFixtures = [
+  ['archive Synergy Paper 1F repaired stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_1F', '_Q05_7',
+    '450 milliseconds divided by 1000 is 0.45 seconds.'],
   ['archive Synergy repaired collision stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_3F', '_Q03_3',
     'Kinetic energy = 0.5 × 60 × 3² = 270 J.'],
   ['archive Biology corrected shared stem', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q02_8',

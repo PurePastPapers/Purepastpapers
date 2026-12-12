@@ -185,11 +185,22 @@ SYNERGY_COLLISION_STEM = [
     {'page': 11, 'bbox': [0.058802, 0.073654, 0.907597, 0.116665]},
 ]
 SYNERGY_HILL_STEM = [{'page': 14, 'bbox': [0.058802, 0.073445, 0.907597, 0.108076]}]
+SYNERGY_2024_1F = 'AQA_8465_2024_JUNE_1F'
+SYNERGY_2024_1F_SHA = '4d92d721695ea66900a48127f25c069ae28ca6321af5f6a5c9af5508046fd7e2'
+SYNERGY_NERVOUS_SYSTEM_STEM = [{'page': 17, 'bbox': [0.07, 0.086917, 0.87, 0.120]}]
+SYNERGY_BACTERIAL_CELL_STEM = [{'page': 32, 'bbox': [0.07, 0.086917, 0.87, 0.145]}]
 SYNERGY_REVIEWED_STEMS = {
-    **dict.fromkeys(('03.1', '03.2', '03.3', '03.4'), SYNERGY_COLLISION_STEM),
-    **dict.fromkeys(('03.5', '03.6'), SYNERGY_HILL_STEM),
+    (SYNERGY_2024_3F, SYNERGY_2024_3F_SHA): {
+        **dict.fromkeys(('03.1', '03.2', '03.3', '03.4'), SYNERGY_COLLISION_STEM),
+        **dict.fromkeys(('03.5', '03.6'), SYNERGY_HILL_STEM),
+    },
+    (SYNERGY_2024_1F, SYNERGY_2024_1F_SHA): {
+        **dict.fromkeys(('05.2', '05.6', '05.7'), SYNERGY_NERVOUS_SYSTEM_STEM),
+        **dict.fromkeys(('08.1', '08.2'), SYNERGY_BACTERIAL_CELL_STEM),
+    },
 }
 REVIEWED_CHOICE_ENDS = {
+    SYNERGY_2024_1F + '_Q05_2': 725.0,  # Before the printed continuation notice on page 17.
     SYNERGY_2024_3F + '_Q03_2': 620.0,  # Before the printed continuation notice on page 11.
     BIOLOGY_2023_1F + '_Q01_1': 351.0,  # Before the new investigation stem on page 2.
     BIOLOGY_2023_1F + '_Q01_9': 525.0,  # Before the printed end-of-question notice on page 5.
@@ -213,9 +224,7 @@ def restore_reviewed_biology_regions(paper_id, question_sha, units):
 
 
 def synergy_reviewed_stem(paper_id, question_sha, label):
-    if paper_id == SYNERGY_2024_3F and question_sha == SYNERGY_2024_3F_SHA:
-        return SYNERGY_REVIEWED_STEMS.get(label)
-    return None
+    return SYNERGY_REVIEWED_STEMS.get((paper_id, question_sha), {}).get(label)
 
 
 def restore_reviewed_source_regions(paper_id, question_sha, units):

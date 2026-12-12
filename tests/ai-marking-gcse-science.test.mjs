@@ -168,3 +168,19 @@ test('Synergy Q03 uses only the exact repaired written context and retains each 
   assert.equal(held.length, 3);
   assert.ok(held.every(q => !aiMarkingCandidate(q) && resolvePackQuestion(q, questions, bankFor(paper), false) === null));
 });
+
+test('Synergy Paper 1F admits just the five independently approved parts', async () => {
+  const paper = 'AQA_8465_2024_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const eligible = questions.filter(aiMarkingCandidate);
+  assert.deepEqual(eligible.map(q => q.part_label), ['05.2', '05.6', '05.7', '08.1', '08.2']);
+  const bundle = await read(bundlePath(paper));
+  for (const question of eligible) {
+    const result = resolvePackQuestion(question, questions, bankFor(paper), false);
+    assert.equal(result?.maxMarks, question.marks);
+    assert.equal((await loadOfficialImages(result, async () => Response.json(bundle)))?.length, 3);
+  }
+  const held = questions.filter(q => ['05.4', '05.5', '08.4', '08.5', '08.7', '08.8'].includes(q.part_label));
+  assert.equal(held.length, 6);
+  assert.ok(held.every(q => resolvePackQuestion(q, questions, bankFor(paper), false) === null));
+});

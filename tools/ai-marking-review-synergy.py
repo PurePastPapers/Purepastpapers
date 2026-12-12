@@ -44,6 +44,7 @@ ARCHIVE_SHARDS = {
 APPROVED_ARCHIVE_CHOICES = frozenset({
     *archive.REVIEWED_CHOICE_ENDS,
     archive.SYNERGY_2024_3F + '_Q03_1',
+    archive.SYNERGY_2024_1F + '_Q08_1',
     'AQA_8461_2022_JUNE_1F_Q01_3',
     'AQA_8461_2022_JUNE_1F_Q01_5',
     'AQA_8461_2022_JUNE_1F_Q05_5',
@@ -299,7 +300,8 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
             bounds = fitz.Rect(left * width, top * height, right * width, bottom * height)
             if any(bounds.intersects(fitz.Rect(image['bbox'])) for image in page.get_image_info()):
                 return 'reviewed written context overlaps an image'
-    unsupported_context = any(not reviewed_stem or match.group().casefold() != 'figure'
+    reviewed_figure_description = bool(reviewed_stem and pid == archive.SYNERGY_2024_3F)
+    unsupported_context = any(not reviewed_figure_description or match.group().casefold() != 'figure'
                               for match in UNSUPPORTED.finditer(context_text))
     if (archive.layout.REMOVED.search(question_text + context_text) or unsupported_context
             or re.search(r'\[(?:\d{1,2})\s+marks?\]', context_text, re.I)):

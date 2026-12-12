@@ -3478,4 +3478,10 @@ export const sourceAuditSnapshotRevisions = {
   AQA_8465_2024_JUNE_3F_Q03_4: [{"before":"e666453f839a931b0064c5f4fc84929925cb217c749dfb6f765443fba026201e","after":"5f686a0716c3910c72f35905fe4614df49d2bdbdbc29a9f6f5230b437cd9886a","promptRevised":true}],
   AQA_8465_2024_JUNE_3F_Q03_5: [{"before":"8d8d4c98eaac8dbe0f870ec5d604c88d60b7d30769efcf4496d3766ed7b78423","after":"53479bcb91ec2988108c6d38868a71503544f2d9346fb4fd1dd7ed810af97911","promptRevised":true}],
   AQA_8465_2024_JUNE_3F_Q03_6: [{"before":"442be2409809783aae8ced6ca02ecb6b5628395de9616d5d7cad64ec3bde60ef","after":"b8615ddb1c12e7e9e63744b00725a2eefcc76345fc0a8b3e93bf62eb5d8d2677","promptRevised":true}],
+  // Reviewed AQA 8465 June 2024 Paper 1F written stems.
+  AQA_8465_2024_JUNE_1F_Q05_2: [{"before":"1d9b54778360ad2fbffa8b0ecbc2e2e004cdcd29ec6f786a96e01473b97652cb","after":"94c54606f403b01b3286ea9f296692e3b24a140d406bc7a8a5943ecbb2603aca","promptRevised":true}],
+  AQA_8465_2024_JUNE_1F_Q05_6: [{"before":"fccf08a3e1d59a7ebc086c092903fcef09686ae352c064c1c6e1444774c49d29","after":"2e5a828e9c13b9268688b081d757f87f2ee2a3ca83086c628ce3769268f320a0","promptRevised":true}],
+  AQA_8465_2024_JUNE_1F_Q05_7: [{"before":"90862f1adfd4301a1ef5e89af339fc30ccc267801985068dd29f01eff9c67bd1","after":"c4e00aee9b1be47d4395aa5ee3525f504a0f970db3abcfb12807c77bb83bea96","promptRevised":true}],
+  AQA_8465_2024_JUNE_1F_Q08_1: [{"before":"ac5ebd6785b89127ffaa1940c1eccde0bb6a737adc08138c6d46a228b88f14be","after":"3382f243c08b346d66d90b782b5d7c0c4e50fa3584083c934714e2dd3699014d","promptRevised":true}],
+  AQA_8465_2024_JUNE_1F_Q08_2: [{"before":"98b2edb67c9842c197df5ca82e60e92e33b0388cd92b6291e6e0598435f89f0d","after":"c645b5a3399f0d5372504332bba13d509a8c29228393836c28110c4ca63de835","promptRevised":true}],
 };
