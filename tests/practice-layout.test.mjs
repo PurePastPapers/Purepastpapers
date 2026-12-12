@@ -680,3 +680,41 @@ test('long question lists lay out the next card when the pupil scrolls to it', {
     await page.waitForFunction(() => [...document.querySelectorAll('.qsplit[data-qfit]')].at(-1)?.dataset.qlayout);
   } finally { await page.close(); }
 });
+
+test('a long saved test heading wraps and keeps touch saving usable', { skip }, async () => {
+  const page = await browser.newPage({ viewport: { width: 430, height: 844 }, isMobile: true, hasTouch: true });
+  const id = 'EDX_8PH0_2019_JUNE_01_Q14_U02';
+  const title = 'Physics review EDX_8PH0_2019_JUNE_01_Q14_U02';
+  try {
+    await page.addInitScript(() => localStorage.setItem('ppp:welcome-seen', '1'));
+    await page.goto(`${BASE}#/practice/exported`);
+    await page.getByRole('heading', { name: 'Exported tests', exact: true }).waitFor();
+    const { snapshot, sessionId } = await page.evaluate(async ({ id, title, subject }) => {
+      const api = await import('/js/data/api.js');
+      const { getBundle } = await import('/js/data/content-repository.js');
+      const { createTestSnapshot } = await import('/js/engine/test-snapshot.js');
+      const bundle = await getBundle(subject);
+      const snapshot = createTestSnapshot({ bundle, ids: [id], title });
+      await api.saveExportedTest(snapshot);
+      const attempt = await api.saveOfflineAttempt(snapshot.id);
+      return { snapshot, sessionId: attempt.session_id };
+    }, { id, title, subject: SUBJECT });
+    await page.goto(`${BASE}#/practice/exported/${snapshot.id}?subject=${SUBJECT}&attempt=${sessionId}&mark=1`);
+    await page.getByRole('heading', { name: title, exact: true }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const [width, contentWidth] = await page.evaluate(() => [document.documentElement.clientWidth, document.documentElement.scrollWidth]);
+    assert.equal(contentWidth, width, 'the saved title should wrap within the viewport');
+    const picker = page.locator('[data-markpick]').filter({ has: page.locator(`[data-offline-mark="${id}"]`) });
+    await picker.locator('[data-pick="1"], [data-nudge="1"]').first().tap();
+    await page.getByRole('button', { name: 'Save result', exact: true }).tap();
+    await page.getByRole('button', { name: 'Review or update marks', exact: true }).waitFor();
+    await page.reload();
+    await page.getByRole('button', { name: 'Review or update marks', exact: true }).waitFor();
+    const result = await page.evaluate(async ({ testId, sessionId }) => {
+      const api = await import('/js/data/api.js');
+      return api.offlineAttempts(testId).find(attempt => attempt.session_id === sessionId)?.result;
+    }, { testId: snapshot.id, sessionId });
+    assert.equal(result.marks[id], 1);
+    assert.equal(result.maxMarks, snapshot.totalMarks);
+  } finally { await page.close(); }
+});
