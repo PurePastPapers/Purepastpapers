@@ -7,17 +7,29 @@ import { startTestServer } from './helpers/server.mjs';
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
 
-const subject = 'EDX_GCSE_CHEM_1CH0';
-const reviews = JSON.parse(readFileSync(new URL('../data/imports/gcsechem/answer-space-reviews.json', import.meta.url)));
+const banks = [
+  { slug: 'gcsechem', subject: 'EDX_GCSE_CHEM_1CH0' },
+  { slug: 'gcsebio', subject: 'EDX_GCSE_BIOL_1BI0' },
+];
+const reviews = banks.flatMap(bank => {
+  const file = new URL('../data/imports/' + bank.slug + '/answer-space-reviews.json', import.meta.url);
+  return Object.entries(JSON.parse(readFileSync(file))).map(([paperId, entry]) => ({ ...bank, paperId, entry }));
+});
 const protectedPrompts = {
   EDX_1CH0_2024_JUNE_1H: {
     Q02_U05: '9d4d6dd4e4d52adf2f0b3a8895656b7fe4454363eb0aae861ac37b9af0a22ce6',
     Q08_U01: 'dff18abaebe7b27fcc246df67f3e23390ad41491f194610d184de2995e996665',
   },
+  EDX_1CH0_2025_JUNE_2H: {
+    Q09_U05: '5f0c69952a9b47a4f469074f67ebcf025b7f92e0fbda7cda719f59acd8b05b25',
+  },
+  EDX_1BI0_2020_NOVEMBER_1H: {
+    Q10_U01: '7d6a1890e79d545472aa464293b4cbccc83e0eb15123913c8cd962a16d6ae0d6',
+  },
 };
 
-async function mountPack(page, paperId, parts) {
-  const file = 'gcsechem/' + paperId + '.json';
+async function mountPack(page, { paperId, slug, subject }, parts) {
+  const file = slug + '/' + paperId + '.json';
   const pack = JSON.parse(readFileSync(new URL('../data/packs/' + file, import.meta.url)));
   const ids = new Set(parts.map(part => paperId + '_' + part));
   pack.papers[0].question_ids = pack.papers[0].question_ids.filter(id => ids.has(id));
@@ -57,8 +69,9 @@ async function checkAsset(panel, part, review, unmodifiedHash) {
   }
 }
 
-for (const [paperId, entry] of Object.entries(reviews)) {
-  test(paperId + ' displays corrected prompts and preserves the graph and drawing worksheets', {
+for (const fixture of reviews) {
+  const { paperId, entry, subject } = fixture;
+  test(paperId + ' displays corrected prompts and preserves any protected worksheets', {
     skip: chromium ? false : 'Playwright is not installed', timeout: 90_000,
   }, async (t) => {
     const { server, base } = await startTestServer();
@@ -69,7 +82,7 @@ for (const [paperId, entry] of Object.entries(reviews)) {
     const controls = protectedPrompts[paperId] ?? {};
     const parts = Object.keys(entry.questions).concat(Object.keys(controls));
     const practice = await browser.newPage();
-    const questions = await mountPack(practice, paperId, parts);
+    const questions = await mountPack(practice, fixture, parts);
     await practice.goto(base + '/#/practice?subject=' + subject + '&mode=individual');
     await practice.getByRole('button', { name: 'Higher', exact: true }).click();
     for (const question of questions) {
@@ -86,7 +99,7 @@ for (const [paperId, entry] of Object.entries(reviews)) {
     }
 
     const builder = await browser.newPage();
-    await mountPack(builder, paperId, parts);
+    await mountPack(builder, fixture, parts);
     await builder.goto(base + '/#/practice?subject=' + subject + '&mode=timed_test');
     await builder.getByRole('button', { name: 'Higher', exact: true }).click();
     await builder.locator('[data-start-test]').click();
