@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['AQA Level 2 Further Maths cuboid proof', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_02', '_Q09_P11',
+    'Four edges of each length gives 24x + 8y = 300. Then 2y = 75 − 6x, so y = (75 − 6x)/2.', 'picker'],
+  ['AQA Level 2 Further Maths sequence', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_02', '_Q10_P11',
+    'The second difference is 8, so a = 4. The first term is −1, so b = −5 and the nth term is 4n² − 5.', 'picker'],
   ['AQA Further Maths vector', 'aqaalfmath', 'AQA_ALEVEL_FMATH_7367', 'AQA_7367_2024_JUNE_02', '_Q08_U01',
     'Use anti-commutativity and distribute to get the column vector (16, 8, −18).'],
   ['archive Synergy Paper 1F repaired stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_1F', '_Q05_7',
@@ -144,7 +148,7 @@ const reviewedEvidenceFixtures = [
     "Heat the drink with Benedict’s solution. A brick-red colour is a positive result."],
 ];
 
-for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewedEvidenceFixtures) {
+for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMode = 'individual'] of reviewedEvidenceFixtures) {
   test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
     skip: chromium ? false : 'Playwright is not installed',
     timeout: 60_000,
@@ -156,7 +160,7 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewe
       const pack = JSON.parse(readFileSync(new URL(
         '../data/packs/' + bank + '/' + paperId + '.json', import.meta.url)));
       const question = pack.questions.find(item => item.question_id === questionId);
-      const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=individual';
+      const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=' + practiceMode;
       const max = question.marks;
       browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
       const page = await browser.newPage();

@@ -4,6 +4,7 @@ import synergyReview from './ai-marking-synergy-review.js';
 import gcseScienceReview from './ai-marking-gcse-science-review.js';
 import gcseScienceArchiveReview from './ai-marking-gcse-science-archive-review.js';
 import aqaFurtherMathsReview from './ai-marking-aqa-further-maths-review.js';
+import aqaLevel2FurtherMathsReview from './ai-marking-aqa-level2-further-maths-review.js';
 import aqaEnvironmentalScienceReview from './ai-marking-aqa-environmental-science-review.js';
 
 const reviewedSciencePapers = { ...gcseScienceArchiveReview, ...gcseScienceReview, ...synergyReview };
@@ -208,7 +209,42 @@ function reviewedAqaEnvironmentalScienceCrops(q) {
   return part.assets;
 }
 
+function reviewedAqaLevel2FurtherMathsCrops(q) {
+  const paper = aqaLevel2FurtherMathsReview[q.paper_id];
+  const part = paper && Object.hasOwn(paper.parts, q.question_id) ? paper.parts[q.question_id] : null;
+  const provenance = q.provenance;
+  if (!part || q.board !== 'AQA' || q.level !== 'GCSE' || q.qualification_code !== '8365' ||
+      q.is_official_sample || q.depends_on_question_ids?.length || q.response_type ||
+      q.scheme_scope !== 'part' || q.scheme_part || q.marks !== part.marks || q.part_label !== part.label ||
+      provenance?.extractor !== 'aqa-written-bank-v1' ||
+      provenance.question_paper_sha256 !== paper.questionSource ||
+      provenance.mark_scheme_sha256 !== paper.schemeSource) return null;
+
+  const number = part.label.split('(')[0];
+  const parent = `${q.paper_id}_Q${number.padStart(2, '0')}`;
+  const [prompt, rubric] = Object.keys(part.assets);
+  const prefix = `assets/aqagcsefmath/${q.paper_id}/`;
+  if (q.question_number !== number || q.parent_question_id !== parent ||
+      q.question_id !== q.paper_id + '_' + prompt.slice(0, -5) ||
+      q.content?.question_image_url !== prefix + prompt ||
+      q.content?.mark_scheme_image_url !== prefix + rubric ||
+      q.content.question_html || q.content.mark_scheme_html) return null;
+
+  // The selected prompts contain all their source context. The recorded
+  // paper-wide insert is retained for paper navigation and is unused here.
+  const context = q.context || {};
+  const resources = context.official_resources;
+  if (paper.insert
+    ? Object.keys(context).length !== 1 || resources?.length !== 1 ||
+      resources[0].label !== 'Insert' || resources[0].url !== paper.insert ||
+      Object.keys(resources[0]).length !== 2
+    : Object.keys(context).length !== 0) return null;
+
+  return part.assets;
+}
+
 export function reviewedOfficialCrops(q) {
+  if (q?.subject_id === 'AQA_GCSE_FMATH_8365') return reviewedAqaLevel2FurtherMathsCrops(q);
   if (q?.subject_id === 'AQA_ALEVEL_ENVSCI_7447') return reviewedAqaEnvironmentalScienceCrops(q);
   if (q?.subject_id === 'AQA_ALEVEL_FMATH_7367') return reviewedAqaFurtherMathsCrops(q);
   return verifiedContext(q)?.assets || reviewedChemistryCrops(q) || verifiedScienceCrops(q);
@@ -260,16 +296,22 @@ export function aiMarkingEvidenceGap(q) {
   if (environmentalScience && !reviewedEnvironmentalScience) {
     return 'Environmental Science question evidence has not passed source replay';
   }
-  if ((!sourceReview && !reviewedMaths && !reviewedEnvironmentalScience && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
+  const level2FurtherMaths = q.subject_id === 'AQA_GCSE_FMATH_8365';
+  const reviewedLevel2 = level2FurtherMaths && reviewedAqaLevel2FurtherMathsCrops(q);
+  if (level2FurtherMaths && !reviewedLevel2) {
+    return 'Level 2 Further Mathematics question evidence has not passed source replay';
+  }
+  if ((!sourceReview && !reviewedMaths && !reviewedEnvironmentalScience && !reviewedLevel2 && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
-      !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
+      (!reviewedLevel2 && !['question_source_sha256', 'scheme_source_sha256']
+        .every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key]))) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {
     return 'source review, provenance or tariff incomplete';
   }
   const contextReview = Object.hasOwn(reviewedContext, q.question_id) ? verifiedContext(q) : null;
   if (Object.hasOwn(reviewedContext, q.question_id) && !contextReview) return 'reviewed shared evidence missing or changed';
   if ((q.context?.mark_scheme_resources?.length && !contextReview?.additionalSchemeLink) ||
-      ((q.context?.official_resources || []).some(resource => resource.kind !== 'question_pdf') && !reviewedChemistryCrops(q))) {
+      ((q.context?.official_resources || []).some(resource => resource.kind !== 'question_pdf') && !reviewedLevel2 && !reviewedChemistryCrops(q))) {
     return 'additional source or scheme resource needed';
   }
   return null;
