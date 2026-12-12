@@ -24,7 +24,10 @@ export async function mount(element, context) {
   const back = `#/teacher/school/progress?tab=pupils${school ? `&school=${encodeURIComponent(school)}` : ''}`;
   const crumbs = [{ label: 'Teacher terminal', href: '#/teacher' }, { label: 'Your school', href: back }, { label: 'Pupil' }];
   let pupil;
-  try { pupil = await api.sltPupil(context.params.studentId, school); }
+  try {
+    if (typeof api.sltPupil !== 'function') throw new Error('This page has been updated. Please refresh the page and try again.');
+    pupil = await api.sltPupil(context.params.studentId, school);
+  }
   catch (error) {
     setHtml(element, html`${pageHead({ title: 'Pupil', crumbs })}<p class="card ruled muted">${error.message || 'This pupil is not available.'}</p>`);
     return;

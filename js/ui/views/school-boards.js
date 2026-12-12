@@ -55,6 +55,11 @@ export async function mount(element, context) {
       <p class="card ruled muted">Your account is not linked to a school yet, so there are no exam boards to show.</p>`);
     return;
   }
+  if (typeof api.schoolCourses !== 'function') {
+    setHtml(element, html`${pageHead({ title: 'Exam boards', crumbs: [{ label: 'Teacher terminal', href: '#/teacher' }, { label: 'Exam boards' }] })}
+      <p class="card ruled muted">This page has been updated. Please refresh the page and try again.</p>`);
+    return;
+  }
   const courses = groupCourses(await getSubjects(), { choicesOnly: true });
   let info = await api.schoolCourses(me.is_admin ? schoolId : null);
   const draw = () => setHtml(element, view(info, courses, me.is_admin ? me.schools : null));
@@ -69,6 +74,7 @@ export async function mount(element, context) {
     const ids = [...row.querySelectorAll('[data-spec]:checked')].map((b) => b.dataset.spec);
     row.querySelectorAll('[data-spec]').forEach((b) => { b.disabled = true; });
     try {
+      if (typeof api.sltSetCourse !== 'function') throw new Error('Please refresh the page and try again.');
       info = await api.sltSetCourse(row.dataset.course, ids, me.is_admin ? schoolId : null);
       forgetSchoolBoards();
       toast('Saved.', { type: 'success', timeout: 1800 });

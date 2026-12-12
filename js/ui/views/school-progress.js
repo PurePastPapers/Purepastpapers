@@ -63,6 +63,7 @@ export async function mount(element, context) {
 
   let summary;
   try {
+    if (typeof api.sltSchoolSummary !== 'function') throw new Error('This page has been updated. Please refresh the page and try again.');
     summary = await api.sltSchoolSummary(schoolId);
   } catch (error) {
     refuse(error.message || 'Could not load school progress. Try again.');

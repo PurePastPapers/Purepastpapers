@@ -29,7 +29,7 @@ function subjectSelect(subjects, taken, selected = '', mine = []) {
     ${levels.map(level => rest.some(s => s.level === level) ? html`<optgroup label="${own.length ? `Other ${level}` : level}">${rest.filter(s => s.level === level).map(s => option(s))}</optgroup>` : '')}
     </select></label>
     ${boardRules?.byCourse.size ? html`<p class="small muted" style="margin-top:-4px">Only the exam boards ${boardRules.school} uses are listed. <a href="#/teacher/school">See your school’s exam boards</a>.</p>` : ''}
-    ${api.inTeacherPreview() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
+    ${api.inTeacherPreview?.() ? '' : html`<p class="small muted" style="margin-top:-4px">${own.length ? 'Your subjects are at the top. ' : ''}<a href="#/account">${own.length ? 'Change the subjects you teach' : 'Choose the subjects you teach'}</a> in Account.</p>`}`;
 }
 
 // Senior leaders (and site owners) get a "Your school" strip with big buttons; other teachers

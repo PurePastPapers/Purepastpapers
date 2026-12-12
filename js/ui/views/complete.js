@@ -802,6 +802,7 @@ export async function mount(element, context) {
     button.disabled = true;
     try {
       const joined = leagueData?.joined;
+      if (typeof api.joinCoinLeague !== 'function') throw new Error('Please refresh the page and try again.');
       leagueData = await api.joinCoinLeague({ ticker, icon: chosen });
       toast(joined ? 'Coin saved.' : 'You’re in. Every mark now moves your coin.');
       current = draw();
@@ -814,6 +815,7 @@ export async function mount(element, context) {
   on(element, 'click', '[data-coin-leave]', async () => {
     if (!window.confirm('Leave the coin league? Your coin disappears for everyone straight away.')) return;
     try {
+      if (typeof api.leaveCoinLeague !== 'function') throw new Error('Please refresh the page and try again.');
       leagueData = await api.leaveCoinLeague();
       current = draw();
     } catch (error) {
