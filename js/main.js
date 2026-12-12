@@ -331,6 +331,7 @@ async function start() {
   });
   await api.init();
   shell.mountShell(document.getElementById('app'));
+  document.dispatchEvent(new Event('ppp:app-ready'));
   api.events.on('auth', (user) => {
     if (user) closeWelcome();
     shell.render();
@@ -348,4 +349,7 @@ async function start() {
   if (api.privacyQuestion()) openPrivacyGate();
 }
 
-start();
+start().catch((error) => {
+  console.error(error);
+  document.dispatchEvent(new Event('ppp:app-startup-failed'));
+});

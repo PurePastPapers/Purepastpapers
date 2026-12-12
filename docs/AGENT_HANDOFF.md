@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (Europe/London)
 
+## App startup (12 December 2026)
+
+The root HTML shows a small loading screen until the app shell is ready, including on direct hash routes. The public HTML catalogue remains available with JavaScript disabled, when the entry module fails, or if startup takes more than 12 seconds. Check both `index.html` and `js/main.js` when changing this handoff, and give the entry script a new version query when it changes. The public pages generator still owns the fallback markup and the canonical metadata. Run `node --test tests/app-startup-browser.test.mjs tests/public-pages.test.mjs` to check startup and the public pages.
+
 ## Question banks and scored parts (1 December 2026)
 
 [PR #155](https://github.com/PurePastPapers/Purepastpapers/pull/155) covers the Question Picker, Build a Test and full-paper runner. The reference cases are Edexcel 9MA0/01 October 2020 Q11(a) and Q11(b), which have separate examiner commentary, and 9FM0/02 June 2023 Q7(b), whose two-mark tariff agrees with the question paper. OCR GCSE PE uses 290 printed parts in place of 101 grouped entries across 18 papers. Existing saved tests can still resolve both published shapes of the 101 original records.
