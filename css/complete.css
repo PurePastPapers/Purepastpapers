@@ -446,3 +446,15 @@
 .coin-share__key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 14px; }
 .coin-share__key [data-dir] { font-weight: 800; }
 .coin-share__even { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.7; }
+
+
+/* A pilot account has another main tab. Use the existing menu before the full row gets crowded. */
+@media (max-width: 1320px) {
+  .app:has(.topnav__tabs [data-nav='/complete/examki']) .topnav .topnav__tabs { display: none; }
+  .app:has(.topnav__tabs [data-nav='/complete/examki']) .topnav .menu__tabs {
+    display: flex;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1.5px dashed var(--line-strong);
+  }
+}

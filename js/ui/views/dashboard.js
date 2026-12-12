@@ -6,6 +6,7 @@ import { FEATURES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { html, on, setHtml } from '../../core/dom.js';
 import { fmtDuration, fmtRelative } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { examkiAccess } from '../../data/examki.js';
 import { elapsedMs } from '../../data/sessions.js';
 import { currentStreak, totals } from '../../engine/analytics.js';
 import { doodle } from '../doodles.js';
@@ -26,6 +27,8 @@ const SECTIONS = [
   { href: links.subjects(), icon: 'target', doodle: 'subjects', title: 'My subjects', text: "Subjects and the topics you've learned." },
 ];
 
+const EXAMKI_SECTION = { href: links.examki(), icon: 'target', doodle: 'practice', title: 'Examki', text: 'Review past-paper questions where you dropped marks.' };
+
 const SOON = [
   { href: links.aiPapers(), label: 'AI practice questions', feature: 'aiPastPapers' },
   { href: links.predicted(), label: 'AI predicted papers', feature: 'predictedPapers' },
@@ -34,7 +37,11 @@ const SOON = [
 export async function mount(element, context) {
   context.setTitle('Home');
   const user = api.currentUser();
-  const student = await loadStudent();
+  const [student, examkiAllowed] = await Promise.all([loadStudent(), examkiAccess()]);
+  if (!element.isConnected || api.currentUser()?.user_id !== user.user_id) return;
+  const sections = examkiAllowed
+    ? SECTIONS.flatMap(section => section.href === links.flashcards() ? [section, EXAMKI_SECTION] : [section])
+    : SECTIONS;
   const { progress, bundles, latest } = student;
   const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter(Boolean);
   const overall = totals([...latest.values()]);
@@ -63,7 +70,7 @@ export async function mount(element, context) {
         : ''}
 
       <nav class="dash-sections" aria-label="Sections">
-        ${SECTIONS.map(
+        ${sections.map(
           (section, index) =>
             html`<a class="card card--link ruled dash-section tilt-${[1, 3, 2, 4][index % 4]}" href="${section.href}">
               <i class="tape tape--c" aria-hidden="true"></i>

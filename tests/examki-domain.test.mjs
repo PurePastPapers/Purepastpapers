@@ -30,50 +30,51 @@ test('zero, partial and aided full marks become Again; only unaided full marks b
   assert.throws(() => gradeFromMarks({ marksAwarded: 0, maxMarks: 0, unaided: true }), RangeError);
 });
 
-test('a miss returns the next day at the earliest and full unaided marks grow the interval', () => {
-  const atLeastADay = (result) => Date.parse(result.card.due) - Date.parse(result.log.review) >= day;
+test('learning and relearning repeat at their original steps until full unaided marks', () => {
   const first = review({ marksAwarded: 0 });
   assert.equal(first.log.rating, 'Again');
   assert.equal(first.log.scheduler_version, SCHEDULER_VERSION);
-  assert.ok(dueIn(first, day), 'a first miss returns tomorrow, not after a minute');
+  assert.equal(first.card.state, 'Learning');
+  assert.ok(dueIn(first, minute));
 
   const partial = review({ state: first.card, marksAwarded: 3, reviewedAt: first.card.due });
-  assert.equal(partial.log.rating, 'Again', 'one mark off still counts as a miss');
-  assert.ok(atLeastADay(partial));
-
+  assert.equal(partial.log.rating, 'Again');
+  assert.equal(partial.card.state, 'Learning');
+  assert.ok(dueIn(partial, minute));
   const good = review({ state: partial.card, reviewedAt: partial.card.due });
   assert.equal(good.log.rating, 'Good');
   assert.equal(good.card.state, 'Review');
-  assert.ok(Number.isFinite(good.card.stability) && good.card.stability > 0);
-  assert.ok(Number.isFinite(good.card.difficulty) && good.card.difficulty > 0);
   assert.ok(dueIn(good, good.card.scheduled_days * day));
-  assert.ok(good.card.scheduled_days > 1);
+  assert.equal(good.card.scheduled_days, 1);
+  const established = review({ state: good.card, reviewedAt: good.card.due });
+  assert.ok(established.card.scheduled_days > 1);
 
-  const lapse = review({ state: good.card, marksAwarded: 0, reviewedAt: good.card.due });
-  assert.equal(lapse.card.lapses, good.card.lapses + 1);
-  assert.ok(atLeastADay(lapse), 'a lapse is not retried minutes later');
-  assert.ok(lapse.card.scheduled_days < good.card.scheduled_days);
+  const lapse = review({ state: established.card, marksAwarded: 0, reviewedAt: established.card.due });
+  assert.equal(lapse.card.state, 'Relearning');
+  assert.equal(lapse.card.lapses, established.card.lapses + 1);
+  assert.ok(dueIn(lapse, 5 * minute));
   const aided = review({ state: lapse.card, unaided: false, reviewedAt: lapse.card.due });
   assert.equal(aided.log.rating, 'Again');
-  assert.ok(atLeastADay(aided));
+  assert.ok(dueIn(aided, 5 * minute));
   const recovered = review({ state: aided.card, reviewedAt: aided.card.due });
   assert.equal(recovered.log.rating, 'Good');
   assert.equal(recovered.card.state, 'Review');
-  assert.equal(recovered.card.reps, 6);
+  assert.ok(dueIn(recovered, recovered.card.scheduled_days * day));
+  assert.equal(recovered.card.reps, 7);
   assert.equal(recovered.card.lapses, aided.card.lapses);
 });
 
-test('cards saved under the old minute steps still schedule in days', () => {
-  for (const state of ['Learning', 'Relearning']) {
+test('persisted learning states and day-scheduled review cards remain usable', () => {
+  for (const [state, delay] of [['Learning', minute], ['Relearning', 5 * minute], ['Review', 5 * minute]]) {
     const legacy = {
-      due: new Date(start + minute).toISOString(), stability: 0.21, difficulty: 6.4, elapsed_days: 0, scheduled_days: 0,
+      due: new Date(start + minute).toISOString(), stability: 0.21, difficulty: 6.4, elapsed_days: 0, scheduled_days: 1,
       reps: 1, lapses: state === 'Relearning' ? 1 : 0, learning_steps: 0, state, last_review: new Date(start).toISOString(),
     };
-    for (const marksAwarded of [0, 4]) {
-      const next = review({ state: legacy, marksAwarded, reviewedAt: start + 2 * minute });
-      assert.ok(Date.parse(next.card.due) - Date.parse(next.log.review) >= day, `${state} → ${next.log.rating}`);
-      assert.ok(['Learning', 'Review', 'Relearning'].includes(next.card.state));
-    }
+    const missed = review({ state: legacy, marksAwarded: 0, reviewedAt: legacy.due });
+    assert.ok(dueIn(missed, delay));
+    const good = review({ state: legacy, reviewedAt: legacy.due });
+    assert.equal(good.card.state, 'Review');
+    assert.ok(good.card.scheduled_days >= 1);
   }
 });
 

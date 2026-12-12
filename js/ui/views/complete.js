@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 13301)
+Total output lines: 954
+
 // The 100% page: progress towards answering every official past paper question a student
 // can practise, then getting every one to full marks, by subject, topic and spec point,
 // with the daily pace that finishes by the student's own dates. The counting rules are in
@@ -364,223 +367,7 @@ export async function mount(element, context) {
           ${p.perDay !== null
             ? html`<p class="small">Needs ${p.perDay.toFixed(1)} a day, ${Math.ceil(p.perWeek)} a week. This week so far: <b>${weekCount}</b>.</p>`
             : html`<p class="small">This date has passed. Pick a new one below.</p>`}
-          <p class="small muted">${p.status === 'no_pace'
-            ? `Nothing new in the last ${plural(p.span, 'day')}, so there's no pace to project yet.`
-            : p.projected
-              ? html`Your last ${plural(p.span, 'day')}: ${p.recentPerWeek.toFixed(1)} a week, which finishes on <b>${fmtDay(p.projected)}</b>.`
-              : ''}</p>`}
-    </section>`;
-  }
-
-  // Road to 100% (the owner's mock, 3 Dec 2026): today's target, three tiles, the chart, and
-  // the last three days against their targets.
-  function roadCard(data) {
-    const { plan, streak, name, scope } = data.road;
-    if (!plan.total) return '';
-    const state = plan.left === 0 ? 'finished' : plan.daysLeft <= 0 ? 'late' : plan.moreToday > 0 ? 'todo' : 'done';
-    const barWidth = plan.targetToday > 0 ? Math.min(100, (100 * plan.doneToday) / plan.targetToday) : 100;
-    const average = plan.weekAverage >= 10 ? Math.round(plan.weekAverage) : Math.round(plan.weekAverage * 10) / 10;
-    const ahead = plan.ahead > 0 ? `+${count(plan.ahead)} ahead` : plan.ahead < 0 ? `${count(-plan.ahead)} behind` : 'On plan';
-    const big = state === 'finished' ? icon('check', { size: 54 }) : count(state === 'late' ? plan.left : plan.moreToday);
-    const title = {
-      todo: `more question${plan.moreToday === 1 ? '' : 's'} today to stay on track`,
-      done: 'Today’s target done. Anything extra puts you ahead.',
-      late: `question${plan.left === 1 ? '' : 's'} left, and the goal date has passed`,
-      finished: data.yearTwelve ? 'Every Year 12 question done. Next: every one at full marks.' : 'Every question done. Next: every question at full marks.',
-    }[state];
-    const sub = state === 'late'
-      ? (data.yearTwelve ? 'Pick a new mock date above.' : 'Pick a new date under Change my dates.')
-      : state === 'finished'
-        ? `${count(plan.total)} of ${count(plan.total)} answered.`
-        : `Target today: ${count(plan.targetToday)}. Done: ${count(plan.doneToday)}.`;
-    // The last 14 days for the table, newest first, with what was done on each day.
-    const shown = plan.points.slice(-14);
-    const firstBefore = plan.points[plan.points.length - shown.length - 1]?.done ?? 0;
-    const recent = shown.map((point, index) => ({ ...point, that: point.done - (index ? shown[index - 1].done : firstBefore) })).reverse();
-    return html`
-      <nav class="chips road-scope" aria-label="Road to 100% for">
-        <span class="label">Road to 100% for</span>
-        <button type="button" class="chip" data-road="all" aria-pressed="${scope === 'all'}">All subjects</button>
-        ${data.subjects.map((subject) => html`<button type="button" class="chip" data-road="${subject.bundle.subject.subject_id}" aria-pressed="${scope === subject.bundle.subject.subject_id}">${groupDot(subject.bundle.subject)}${subject.bundle.subject.subject}</button>`)}
-      </nav>
-      <section class="road" aria-labelledby="road-title">
-        <h2 class="road__title" id="road-title">${data.yearTwelve ? `Road to Year 12 mocks: ${name}` : `Road to 100%: ${name}`}</h2>
-        <p class="road__sub">Goal: every ${data.yearTwelve ? 'Year 12 ' : ''}question done by ${fmtDay(data.targets.answeredBy)}${data.yearTwelve ? ', when your mocks start' : ''}. ${plan.daysLeft > 0 ? `${plural(plan.daysLeft, 'day')} left.` : 'That date has passed.'}</p>
-        ${data.yearTwelve ? html`<form class="road__mock" data-mock>
-          <label class="field"><span class="field__label">My Year 12 mocks start on</span><input class="input" type="date" name="year12By" required value="${data.mockDate}" /></label>
-          <button type="submit" class="btn btn--sm btn--primary">Save mock date</button>
-          ${data.mockSaved ? '' : html`<span class="small road__mock-hint">Not set yet: 1 June is a placeholder. Put in your real date.</span>`}
-        </form>` : ''}
-        <div class="road__today" data-state="${state}">
-          <span class="road__big">${big}</span>
-          <div class="road__today-text">
-            <p class="road__today-title">${title}</p>
-            <p class="road__today-sub">${sub}</p>
-            ${state === 'late' ? '' : html`<span class="road__bar" role="img" aria-label="${`Done ${plan.doneToday} of today's target of ${plan.targetToday}`}"><span style="width:${barWidth.toFixed(1)}%"></span></span>`}
-          </div>
-        </div>
-        <div class="road__tiles">
-          <div class="road__tile"><b>${count(plan.done)} / ${count(plan.total)}</b><span>questions done (${pct(plan.done, plan.total)})</span></div>
-          <div class="road__tile"><b>${ahead}</b><span>vs the plan: ${count(plan.planned)} planned by now</span></div>
-          <div class="road__tile"><b>${streak} day streak</b><span>avg ${average} / day this week</span></div>
-        </div>
-        <p class="road__legend">
-          <span><i class="road__key road__key--plan"></i>Plan (needed)</span>
-          <span><i class="road__key road__key--you"></i>You (actual)</span>
-          <span><i class="road__key road__key--today"></i>Today</span>
-        </p>
-        <div class="road__zoom" data-road-zoom>
-          <span class="road__zoom-hint">Scroll on the chart (or use + and −) to zoom in on the days. Drag to move along.</span>
-          <span class="road__zoom-buttons">
-            <button type="button" class="btn btn--sm" data-zoom="out" aria-label="Zoom out">−</button>
-            <button type="button" class="btn btn--sm" data-zoom="in" aria-label="Zoom in">+</button>
-            <button type="button" class="btn btn--sm" data-zoom="all">Show all</button>
-          </span>
-        </div>
-        <div class="road__chart" data-road-chart></div>
-        <details class="chart-table road__table"><summary>View as table</summary>
-          <div class="table-wrap"><table class="table table--compact">
-            <thead><tr><th>Day</th><th class="num">Done that day</th><th class="num">Target that day</th><th class="num">Done in total</th><th class="num">Plan by then</th></tr></thead>
-            <tbody>${recent.map((point) => html`<tr><td>${point.day === plan.today ? 'Today' : fmtDayMonth(dateOfDay(point.day))}</td><td class="num">${count(point.that)}</td><td class="num">${count(plan.targetFor(point.day))}</td><td class="num">${count(point.done)}</td><td class="num">${count(plan.planBy(point.day))}</td></tr>`)}</tbody>
-          </table></div>
-        </details>
-        <div class="road__tiles road__days">
-          ${plan.lastDays.map((day, index) => html`<div class="road__tile"><b>${count(day.done)} / ${count(day.target)}${index === 2 ? ' so far' : ''}</b><span>${index === 2 ? 'Today' : WEEKDAY.format(dateOfDay(day.day))}</span></div>`)}
-        </div>
-        <p class="road__note">Plan = remaining questions divided by remaining days. It recalculates every day from what you’ve done: miss a day and tomorrow’s target rises.</p>
-      </section>`;
-  }
-
-  function mountRoadChart(data) {
-    chartCleanup?.();
-    chartCleanup = null;
-    const box = $('[data-road-chart]', element);
-    const plan = data.road.plan;
-    if (!box || !plan.total) return;
-    const span = Math.max(1, plan.end - plan.start + 1);
-    const controls = $('[data-road-zoom]', element);
-    let view = { from: 0, to: span };
-    let width = 0;
-    const draw = () => {
-      setHtml(box, roadSvg(plan, width, view));
-      const zoomed = view.to - view.from < span - 0.01;
-      box.classList.toggle('is-zoomed', zoomed);
-      if (controls) {
-        $('[data-zoom="in"]', controls).disabled = view.to - view.from <= Math.min(span, ROAD_MIN_DAYS) + 0.01;
-        $('[data-zoom="out"]', controls).disabled = !zoomed;
-        $('[data-zoom="all"]', controls).disabled = !zoomed;
-      }
-    };
-    const render = () => {
-      const next = Math.floor(box.clientWidth);
-      if (!next || next === width) return;
-      width = next;
-      draw();
-    };
-    // Zoom by a factor around a position (in days); returns whether anything changed.
-    const zoom = (factor, anchor = (view.from + view.to) / 2) => {
-      const share = (anchor - view.from) / (view.to - view.from);
-      const size = (view.to - view.from) * factor;
-      const next = clampView(plan, anchor - share * size, anchor - share * size + size);
-      if (Math.abs(next.from - view.from) < 1e-6 && Math.abs(next.to - view.to) < 1e-6) return false;
-      view = next;
-      draw();
-      return true;
-    };
-    const positionAt = (clientX) => {
-      const rect = box.getBoundingClientRect();
-      const plotW = Math.max(1, rect.width - 46 - 14);
-      const share = Math.min(1, Math.max(0, (clientX - rect.left - 46) / plotW));
-      return view.from + share * (view.to - view.from);
-    };
-    // The page only stops scrolling when the chart actually zooms, so at either limit the
-    // wheel scrolls the page as normal.
-    const onWheel = (event) => {
-      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
-      if (!delta) return;
-      const factor = Math.min(1.6, Math.max(0.6, Math.exp(delta * 0.004)));
-      if (zoom(factor, positionAt(event.clientX))) event.preventDefault();
-    };
-    // Drag sideways to move along the road when zoomed in.
-    let drag = null;
-    const onDown = (event) => {
-      if (view.to - view.from >= span - 0.01 || event.button > 0) return;
-      drag = { x: event.clientX, view, id: event.pointerId };
-      box.setPointerCapture?.(event.pointerId);
-      box.classList.add('is-dragging');
-    };
-    const onMove = (event) => {
-      if (!drag || event.pointerId !== drag.id) return;
-      const rect = box.getBoundingClientRect();
-      const perPixel = (drag.view.to - drag.view.from) / Math.max(1, rect.width - 60);
-      const shift = (drag.x - event.clientX) * perPixel;
-      view = clampView(plan, drag.view.from + shift, drag.view.to + shift);
-      draw();
-    };
-    const onUp = () => {
-      drag = null;
-      box.classList.remove('is-dragging');
-    };
-    const onButton = (event) => {
-      const button = event.target.closest('[data-zoom]');
-      if (!button) return;
-      const kind = button.dataset.zoom;
-      if (kind === 'in') {
-        // Zoom in on today, keeping the days before it in view.
-        const size = (view.to - view.from) / 2;
-        const today = plan.today - plan.start + 1;
-        const next = clampView(plan, today - size * 0.8, today + size * 0.2);
-        if (next.to - next.from < view.to - view.from - 1e-6) { view = next; draw(); }
-      }
-      else if (kind === 'out') zoom(2);
-      else { view = { from: 0, to: span }; draw(); }
-    };
-    box.addEventListener('wheel', onWheel, { passive: false });
-    box.addEventListener('pointerdown', onDown);
-    box.addEventListener('pointermove', onMove);
-    box.addEventListener('pointerup', onUp);
-    box.addEventListener('pointercancel', onUp);
-    controls?.addEventListener('click', onButton);
-    const observer = new ResizeObserver(render);
-    observer.observe(box);
-    render();
-    chartCleanup = () => {
-      observer.disconnect();
-      box.removeEventListener('wheel', onWheel);
-      box.removeEventListener('pointerdown', onDown);
-      box.removeEventListener('pointermove', onMove);
-      box.removeEventListener('pointerup', onUp);
-      box.removeEventListener('pointercancel', onUp);
-      controls?.removeEventListener('click', onButton);
-    };
-  }
-
-  function subjectCard(subject, index) {
-    const { bundle, result, everything, excluded } = subject;
-    const id = bundle.subject.subject_id;
-    const counts = result.totals;
-    const milestone = nextMilestone(counts.answered, counts.total);
-    const rows = topicRows(subject);
-    let lastSection = null;
-    const excludedTopics = excluded.map((topicId) => ({ id: topicId, node: specIndex.get(topicId), questions: everything.nodes.get(topicId)?.total || 0 }));
-    // No tilt: a subject card grows tall when topics open, and a rotated tall card sticks out
-    // past the edge of a phone screen.
-    return html`<section class="card ruled complete-subject" data-subject="${id}" data-index="${index}">
-      <i class="tape tape--c" aria-hidden="true"></i>
-      <div class="card__head">
-        <h2 class="card__title">${groupDot(bundle.subject)} ${subjectName(bundle.subject)}</h2>
-        <span class="complete-subject__pct" title="Answered">${pct(counts.answered, counts.total)}</span>
-      </div>
-      ${cbar(counts, barLabel(subjectName(bundle.subject), counts), 'lg')}
-      <p class="small">
-        <b>${counts.answered}</b> of ${counts.total} answered · <b>${counts.full}</b> at full marks (${pct(counts.full, counts.total)})${counts.waiting ? html` · ${counts.waiting} waiting to mark` : ''}
-        ${milestone ? html`<span class="hand complete-subject__next">${milestone.more} more for ${milestone.percent}%</span>` : ''}
-      </p>
-      ${mode === 'y12' && !subject.yearLink
-        ? html`<p class="small muted">Practice has no Year 12 filter for this subject, so use the topic buttons below: they only cover Year 12 topics.</p>`
-        : html`<p class="row row--tight">
-          ${counts.new ? html`<a class="btn btn--sm btn--primary" href="${practiceHref(id, 'unmarked', null, subject.yearLink)}">Answer new questions</a>` : ''}
-          ${counts.lost ? html`<a class="btn btn--sm" href="${practiceHref(id, 'lost', null, subject.yearLink)}">Get lost marks back (${counts.lost})</a>` : ''}
+          <p class="small muted">${…3301 tokens truncated…ef(id, 'lost', null, subject.yearLink)}">Get lost marks back (${counts.lost})</a>` : ''}
         </p>`}
       <div class="complete-topics">
         ${rows.map(({ section, topic, counts: topicCounts }) => {
@@ -639,11 +426,10 @@ export async function mount(element, context) {
   }
 
   function tabs() {
-    if (!leagueData && !examkiAllowed) return '';
+    if (!leagueData) return '';
     return html`<nav class="complete-tabs" aria-label="100% views">
       <button type="button" data-tab="road" aria-pressed="${tab !== 'league'}">Road to 100%</button>
       ${leagueData ? html`<button type="button" data-tab="league" aria-pressed="${tab === 'league'}">Coin league</button>` : ''}
-      ${examkiAllowed ? html`<a href="${links.examki()}">Examki</a>` : ''}
     </nav>`;
   }
 
