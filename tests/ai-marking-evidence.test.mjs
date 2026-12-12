@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { linkGroups } from '../js/engine/linked-parts.js';
+import { aiMarkingEvidenceGap } from '../js/data/ai-marking-evidence.js';
+import { loadOfficialImages, resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
 import { calibrationFixtures, evidenceFixtures, resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 
 const expectedQualificationIds = new Map([
@@ -118,4 +120,26 @@ test('image-dependent physics evidence is explicitly gated on the answer image',
   const evidence = resolveEvidence('EDX_9PH0_2025_JUNE_01_Q11_U01', '(a)');
   assert.equal(evidence.requiresAnswerImage, true);
   assert.equal(resolveEvidence('EDX_9MA0_2025_JUNE_01_Q01_U01', '(a)').requiresAnswerImage, false);
+});
+
+
+test('Edexcel 2019 Q12 has a complete ten-mark scheme for its four combined parts', async () => {
+  const paper = 'EDX_9MA0_2019_JUNE_01';
+  const { questions } = JSON.parse(await readFile(new URL(`../data/packs/maths/${paper}.json`, import.meta.url), 'utf8'));
+  const question = questions.find(q => q.question_id === `${paper}_Q12_U01`);
+  assert.equal(aiMarkingEvidenceGap(question), null);
+  const evidence = resolvePackQuestion(question, questions, 'maths', false);
+  assert.equal(evidence.maxMarks, 10);
+  assert.deepEqual(evidence.references.map(reference => reference.name), ['Q12_full.webp', 'Q12_scheme.webp']);
+  const bundle = await readFile(new URL(`../data/maths-assets/${paper}.json`, import.meta.url));
+  const images = await loadOfficialImages(evidence, async url => {
+    assert.equal(new URL(url).pathname, `/data/maths-assets/${paper}.json`);
+    return new Response(bundle);
+  });
+  assert.equal(images.length, 2);
+
+  const partial = { ...question, part_label: '(a)–(b)' };
+  assert.equal(aiMarkingEvidenceGap(partial), 'scheme scope does not establish the selected part');
+  const sibling = { ...question, question_id: `${paper}_Q12_U02` };
+  assert.equal(resolvePackQuestion(question, [...questions, sibling], 'maths', false), null);
 });

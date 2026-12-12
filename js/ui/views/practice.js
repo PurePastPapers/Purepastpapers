@@ -11,7 +11,7 @@ import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import * as accountDrafts from '../../data/account-drafts.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=ai-marking-controls-1';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=combined-question-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';
@@ -1009,10 +1009,6 @@ export async function mount(element, context) {
   }
   const practiceAiKey = (cardId, partId) => `${encodeURIComponent(cardId)}:${encodeURIComponent(partId)}`;
   const aiAttemptId = (cardId, partId) => partAttempt(cardId, partId)?.attempt_id || activeInkResponseId(cardId, partId);
-  const aiEligiblePractice = (question) => {
-    if (timed() || !api.cloudAccountId()) return false;
-    return aiMarkingCandidate(question);
-  };
   const aiHasPaper = (cardId, partId) => Boolean(paperOf(cardId, partId)?.pages?.length);
   const aiHasInk = (cardId, partId) => {
     const attempt = partAttempt(cardId, partId);
@@ -1051,7 +1047,9 @@ export async function mount(element, context) {
     return value;
   };
   function aiControlsPractice(question, cardId, partId) {
-    if (!aiEligiblePractice(question)) return '';
+    if (timed() || !api.cloudAccountId()) return '';
+    const candidate = aiMarkingCandidate(question);
+    if (!candidate && (question.source_type !== 'real_past_paper' || !(question.marks > 0))) return '';
     const key = practiceAiKey(cardId, partId);
     const value = practiceAiState(key, question, cardId, partId);
     if (practiceCatalogue?.failed) {
@@ -1061,7 +1059,11 @@ export async function mount(element, context) {
     }
     value.capability = !practiceCatalogue?.result ? 'checking'
       : aiMarkingCoverage(practiceCatalogue.result, question) ? 'available' : 'unavailable';
-    if (value.capability === 'unavailable') return '';
+    if (value.capability === 'unavailable' || !candidate) {
+      if (!practiceCatalogue?.result) return html`<div data-ai-practice="${key}" hidden></div>`;
+      return practiceCatalogue.result.entitled
+        ? html`<p class="small muted" data-ai-practice="${key}">${aiMarkingUnavailableReason(question)}</p>` : '';
+    }
     const typed = Boolean(answerOf(cardId, partId).trim()), handwritten = aiHasInk(cardId, partId), paper = aiHasPaper(cardId, partId);
     const sources = [typed && 'typed', handwritten && 'ink', paper && 'paper'].filter(Boolean);
     const hasAnswer = sources.length > 0;
