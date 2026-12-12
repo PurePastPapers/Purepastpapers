@@ -38,7 +38,7 @@ test('cold startup keeps the static catalogue out of the Practice and Flashcards
     }
   } finally {
     await browser?.close();
-    server.close();
+    server.kill();
   }
 });
 
@@ -71,6 +71,6 @@ test('blocked or disabled JavaScript leaves the public catalogue usable', {
     }
   } finally {
     await browser?.close();
-    server.close();
+    server.kill();
   }
 });
