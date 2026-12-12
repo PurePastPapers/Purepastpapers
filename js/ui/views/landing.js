@@ -1,10 +1,9 @@
-// The public front door (approved round 7 design): what the site has, how it works,
-// the subjects and boards it covers, and what is coming later.
+// Guest landing page. The dashboard has its own route for signed-in visitors.
 
 import { FEATURES, PHASES } from '../../config/phases.js?v=ai-marking-pilot-1';
 import { focusSection, html, setHtml } from '../../core/dom.js';
-import { getSubjects } from '../../data/content-repository.js';
-import { doodle } from '../doodles.js';
+import { getDataManifest, getSubjects } from '../../data/content-repository.js';
+import { catalogueLevel, familyName, subjectFamilies } from '../../engine/subject-catalogue.js';
 import { icon } from '../icons.js';
 import { SUBJECT_SWATCHES } from '../subject-colours.js';
 import { liveBadge } from '../ui.js';
@@ -25,248 +24,209 @@ export function roadmap() {
   </ol>`;
 }
 
-const FEATURE_CARDS = [
-  { icon: 'file', doodle: 'papers', title: 'Official past papers', text: 'Browse available exam papers and mark schemes for your specification. Time yourself and log your mark.' },
-  { icon: 'check', title: 'Filter by spec point', text: 'Choose the exact points you’ve covered, such as 2.1–2.6, and find questions tagged to them.' },
-  { icon: 'clock', doodle: 'practice', title: 'Customisable practice', text: 'Timed mini-papers for STEM, or pick essay questions by set text and marks for humanities.' },
-  { icon: 'list', title: 'Difficulty levels', text: 'Easy, medium, hard or mixed, so practice matches where you are.' },
-  { icon: 'chart', doodle: 'hub', title: 'Data Hub', text: 'With a free account, track marks, mistakes and progress across your devices.' },
-  { icon: 'target', doodle: 'subjects', title: 'Your subjects, your colours', text: 'Pick your subjects once, set up for your boards and specs, and give each one its own colour.' },
-];
+const levels = ['GCSE', 'International GCSE', 'A-Level', 'Level 3'];
+const browse = () => html`<a class="btn btn--primary btn--lg" href="${links.subjects({ browse: 1, mode: 'individual' })}">Browse Questions <span aria-hidden="true">→</span></a>`;
+const tape = html`<i class="tape tape--c" aria-hidden="true"></i>`;
 
-const STEPS = [
-  { title: 'Choose a subject', text: 'Pick your level, subject and exam board.' },
-  { title: 'Select what you’ve learned', text: 'Choose the exact spec points you’ve covered.' },
-  { title: 'Practise your way', text: 'Full papers, single questions or a custom test.' },
-];
-
-const LEVELS = [
-  { title: 'GCSE', levels: ['GCSE'] },
-  { title: 'A-Level', levels: ['A-Level'] },
-  { title: 'Level 3', levels: ['Level 3'] },
-];
-
-const BOARD_NAMES = { AQA: 'AQA', Edexcel: 'Pearson Edexcel', OCR: 'OCR', Eduqas: 'WJEC Eduqas', WJEC: 'WJEC Eduqas', Cambridge: 'Cambridge International', OxfordAQA: 'OxfordAQA' };
-
-const arrow = () =>
-  html`<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M70 66C40 70 18 52 16 14" /><path d="M5 26 16 12l12 12" /></svg>`;
-
-const fmt = (number) => Number(number).toLocaleString('en-GB');
-
-async function loadStats(subjects) {
-  try {
-    const response = await fetch('data/stats.json');
-    if (response.ok) return await response.json();
-  } catch {
-    /* fall back to what we know */
-  }
-  return { subjects: subjects.length };
+function illustration() {
+  return html`<div class="lp-art" aria-hidden="true">
+    <div class="card lp-back"></div>
+    <div class="card lp-filter">
+      ${tape}
+      <div class="lp-caption">GCSE Maths <span>01 / Filter</span></div>
+      <strong>✓ Algebra</strong> <strong>✓ Quadratic graphs</strong>
+    </div>
+    <div class="card lp-sheet">
+      <div class="lp-caption">Example question <span>2 marks</span></div>
+      <p>Find the roots of <i>x</i>² − 4 = 0.</p>
+      <svg viewBox="0 0 320 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path opacity=".65" stroke-width="1.6" d="M12 68H307l-7 -4m7 4-7 4M160 139V8l-4 7m4-7 4 7"/>
+        <path stroke="var(--lp-blue)" stroke-width="3.8" d="M55 11Q160 226 265 11"/>
+        <g fill="var(--pen)" stroke="none"><circle cx="88" cy="68" r="5"/><circle cx="232" cy="68" r="5"/></g>
+        <g class="hand" stroke="none" fill="currentColor"><text x="60" y="94">−2</text><text x="235" y="94">2</text><text x="301" y="91">x</text><text x="171" y="19">y</text></g>
+      </svg>
+      <div class="hand">x = −2 or x = 2 <svg viewBox="0 0 55 42" fill="none" stroke="var(--good-ink)" stroke-width="5" stroke-linecap="round"><path d="M4 23l12 13Q30 12 51 5"/></svg></div>
+    </div>
+    <div class="lp-note hand">That’s the one!
+      <svg viewBox="0 0 90 53" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 47Q60 51 79 6m-19 9L80 5l3 22"/></svg>
+    </div>
+  </div>`;
 }
 
-export async function mount(element, context) {
+function numbers(totals) {
+  const labels = { questions: 'questions & parts', subjects: 'subjects', papers: 'past papers', spec_points: 'spec points' };
+  return html`<dl class="card lp-numbers">${Object.entries(labels).map(([key, label]) => html`
+    <div><dt>${label}</dt><dd>${totals[key].toLocaleString('en-GB')}${key === 'questions' ? html`
+      <svg aria-hidden="true" class="lp-ring" viewBox="0 0 340 104" preserveAspectRatio="none">
+        <path pathLength="1" d="M259 10C177 -3 13 7 6 56S226 107 303 82C380 57 300 -6 145 8" />
+      </svg>` : ''}</dd></div>`)}</dl>`;
+}
+
+function catalogue(subjects, availability) {
+  const families = [...subjectFamilies(subjects).values()].sort(([a], [b]) => familyName(a).localeCompare(familyName(b), 'en'));
+  const groups = levels.map(level => families.filter(([s]) => catalogueLevel(s) === level));
+  return html`<div class="lp-tools"><div class="lp-levels" role="group" aria-label="Qualification">
+    ${levels.map((level, i) => html`<button type="button" data-level="${i}" aria-pressed="${i === 0}" aria-controls="lp-list-${i}">${level}</button>`)}
+    </div>
+    <input type="search" class="input" aria-label="Find a subject at this level" placeholder="Find a subject…" /></div>
+    <p hidden data-no-results role="status">No matching subjects at this level. Try another level or search term.</p>
+    ${groups.map((group, i) => html`<ul id="lp-list-${i}" aria-label="${levels[i]} subjects" class="lp-list" ${i ? 'hidden' : ''}>
+      ${group.map((members) => {
+        const first = members[0];
+        const resources = members.every(s => availability?.[s.subject_id]?.modes.length === 0);
+        return html`<li data-name="${familyName(first).toLowerCase()}"><a href="${links.subjects({ browse: 1, mode: 'individual', choose: first.subject_id })}">
+          <span>${familyName(first)}${resources ? html` <small>Resources only</small>` : ''}</span><span aria-hidden="true">→</span>
+        </a></li>`;
+      })}
+    </ul>`)}`;
+}
+
+// The data manifest is already requested by getSubjects. Neither request gates the hero.
+async function fillCatalogue(element) {
+  const list = element.querySelector('[data-levels]');
+  try {
+    const [manifest, subjects] = await Promise.all([getDataManifest(), getSubjects()]);
+    if (!element.isConnected) return;
+    if (manifest?.totals) setHtml(element.querySelector('[data-totals]'), numbers(manifest.totals));
+    else element.querySelector('[data-totals]').hidden = true;
+    setHtml(list, catalogue(subjects, manifest?.availability));
+    const search = list.querySelector('input');
+    function filter() {
+      const query = search.value.trim().toLowerCase().replace(/^maths$/, 'math');
+      const current = list.querySelector('ul:not([hidden])');
+      for (const item of current.children) item.hidden = !item.dataset.name.includes(query);
+      list.querySelector('[data-no-results]').hidden = Boolean(current.querySelector('li:not([hidden])'));
+    }
+    search.addEventListener('input', filter);
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-level]');
+      if (!button) return;
+      for (const tab of list.querySelectorAll('[data-level]')) {
+        tab.setAttribute('aria-pressed', String(tab === button));
+        list.querySelector('#' + tab.getAttribute('aria-controls')).hidden = tab !== button;
+      }
+      filter();
+    });
+  } catch {
+    element.querySelector('[data-totals]').hidden = true;
+    setHtml(list, html`<p>Couldn’t load the subject list. <a href="/subjects/">Open the subject directory</a>.</p>`);
+  }
+}
+
+// Animate only the stationery. The page reads in order without this enhancement.
+function paperMotion(element) {
+  if (!window.matchMedia || !window.requestAnimationFrame) return () => {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce.addEventListener) return () => {};
+  const art = element.querySelector('.lp-art');
+  const totals = element.querySelector('[data-totals]');
+  const steps = element.querySelector('.lp-steps');
+  const review = element.querySelector('.lp-review');
+  let frame;
+  const progress = node => Math.max(0, Math.min(1, (innerHeight - node.getBoundingClientRect().top) / (innerHeight * .68)));
+  function draw() {
+    frame = 0;
+    const turn = Math.min(1, Math.max(0, (100 - art.getBoundingClientRect().top) / art.offsetHeight));
+    const circle = Math.min(1, progress(totals) * 1.7);
+    const align = Math.max(0, 1 - progress(steps) * 1.45);
+    const fan = progress(review);
+    const visible = steps.getBoundingClientRect().top < innerHeight;
+    art.style.setProperty('--turn', turn);
+    totals.style.setProperty('--circle', circle);
+    steps.style.setProperty('--spread', visible ? align : 0);
+    review.style.setProperty('--fan', fan);
+  }
+  function queue() {
+    if (!frame && !reduce.matches) frame = requestAnimationFrame(draw);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    art.style.removeProperty('--turn');
+    totals.style.removeProperty('--circle');
+    steps.style.removeProperty('--spread');
+    review.style.removeProperty('--fan');
+    queue();
+  }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  reduce.addEventListener('change', reset);
+  queue();
+  return () => {
+    cancelAnimationFrame(frame);
+    removeEventListener('scroll', queue);
+    removeEventListener('resize', queue);
+    reduce.removeEventListener('change', reset);
+  };
+}
+
+export function mount(element, context) {
   context.setTitle('Past papers and practice');
-  const subjects = await getSubjects();
-  const stats = await loadStats(subjects);
-  if (!element.isConnected) return;
   const demo = demoForVisit();
   const swatch = SUBJECT_SWATCHES.find(({ id }) => id === demo.swatch);
   element.classList.add('view--landing');
-  const boardOrder = Object.values(BOARD_NAMES);
-  const boards = [...new Set(subjects.map((subject) => BOARD_NAMES[subject.board] || subject.board))].sort((a, b) => boardOrder.indexOf(a) - boardOrder.indexOf(b));
-  const levelOrder = ['GCSE', 'A-Level', 'Level 3'];
-  const levelSet = [...new Set(subjects.map((subject) => subject.level))].sort((a, b) => levelOrder.indexOf(a) - levelOrder.indexOf(b));
-  const soon = ['aiQuestionPool', 'predictedPapers'].filter((key) => !FEATURES[key]?.enabled);
-  const soonLabels = { aiQuestionPool: 'AI practice questions', predictedPapers: 'AI predicted papers' };
-
-  setHtml(
-    element,
-    html`<section class="lp-hero" aria-labelledby="lp-title">
-        <div>
-          <span class="tag">Free for ${levelSet.join(', ').replace(/, ([^,]*)$/, ' & $1')}</span>
-          <h1 id="lp-title" tabindex="-1">Past paper questions, down to the exact spec point.</h1>
-          <p class="lp-hero__lede">
-            Find questions for the topics you’ve covered. Filter by specification point, exam board, subject, year and difficulty.
-          </p>
-          <p class="lp-hero__reassurance">Browse questions and use filters for free. Create a free account to track marks, mistakes and progress across your devices.</p>
-          <div class="lp-hero__actions">
-            <a class="btn btn--primary btn--lg" href="${links.subjects({ browse: 1 })}">Browse questions →</a>
-            <a class="btn btn--lg lp-demo" style="--demo-colour:${swatch.hex}" href="${links.practice({ starter: 1, subject: demo.id })}">Try a ${demo.name} demo</a>
-          </div>
+  setHtml(element, html`<section class="lp-hero" aria-labelledby="lp-title">
+      <div>
+        <p class="lp-eyebrow">GCSE · International GCSE · A-Level · Level&nbsp;3</p>
+        <h1 id="lp-title" tabindex="-1">Past paper questions, by <span>spec point.</span></h1>
+        <p class="lp-lede">Choose your exam board and the topics you’ve covered. Get straight to the questions that match.</p>
+        <div class="lp-actions">${browse()}
+          <a class="btn btn--lg lp-demo" style="--demo-colour:${swatch.hex}" href="${links.practice({ starter: 1, subject: demo.id })}">Try a ${demo.name} demo</a>
         </div>
-        <div class="lp-art" aria-hidden="true">
-          <div class="card ruled lp-art__learned tilt-1">
-            <i class="tape tape--l"></i><i class="tape tape--r"></i>
-            <h3>Example · spec points I’ve learned</h3>
-            <div class="row">
-              <span class="tag is-on">✓ 2.1</span><span class="tag is-on">✓ 2.2</span><span class="tag is-on">✓ 2.3</span>
-              <span class="tag is-on">✓ 2.4</span><span class="tag is-on">✓ 2.5</span><span class="tag is-on">✓ 2.6</span><span class="tag">2.7</span>
-            </div>
-          </div>
-          <div class="card lp-art__qs tilt-4">
-            <i class="tape tape--c"></i>
-            <div class="lp-art__q">
-              <p><span>Example question</span><span>6 marks · Hard</span></p>
-              <p>A ball is projected at 18 m s⁻¹ at 35° above the horizontal from the edge of a cliff…</p>
-            </div>
-            <div class="lp-art__q">
-              <p><span>Example question</span><span>4 marks · Medium</span></p>
-              <p>Explain why the extension of the wire is not proportional to the load beyond point P.</p>
-            </div>
-          </div>
-          <p class="lp-art__arrow hand">${arrow()}<span>find your spec points</span></p>
-        </div>
-      </section>
-
-      <section class="lp-section lp-video" id="video" aria-labelledby="video-title">
-        <h2 id="video-title">See why it works</h2>
-        <figure class="card lp-video__card tilt-3">
-          <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
-          <video class="lp-video__player" muted loop playsinline preload="metadata" poster="assets/promo/purepastpapers-promo-poster.jpg" aria-label="Pure Past Papers promo video, playing silently on a loop">
-            <source src="assets/promo/purepastpapers-promo.mp4" type="video/mp4" />
-            Your browser can’t play this video. <a href="assets/promo/purepastpapers-promo.mp4">Download it (8 MB)</a>.
-          </video>
-          <button type="button" class="lp-video__toggle" data-video-toggle aria-pressed="false" hidden>Pause video</button>
-        </figure>
-      </section>
-
-      <section class="lp-section" id="features" aria-labelledby="features-title">
-        <h2 id="features-title">What’s inside</h2>
-        <p class="hand">Find the right questions and practise your way.</p>
-        <div class="lp-grid">
-          ${FEATURE_CARDS.map(
-            (feature, index) =>
-              html`<article class="card ruled lp-feature ${feature.doodle ? 'lp-feature--doodle' : ''} tilt-${[1, 3, 2, 4, 3, 1][index]}">
-                <i class="tape ${['tape--l', 'tape--c', 'tape--r', 'tape--c', 'tape--br', 'tape--r'][index]}" aria-hidden="true"></i>
-                <span class="ic" aria-hidden="true">${icon(feature.icon, { size: 18 })}</span>
-                <h3>${feature.title}</h3>
-                <p>${feature.text}</p>
-                ${feature.doodle ? doodle(feature.doodle, 'lp-feature__doodle') : ''}
-              </article>`,
-          )}
-        </div>
-      </section>
-
-      <section class="lp-section" id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <p class="hand">Three steps, then it’s up to you.</p>
-        <ol class="lp-grid">
-          ${STEPS.map(
-            (step, index) =>
-              html`<li class="card lp-step tilt-${[3, 2, 4][index]}">
-                <i class="tape tape--c" aria-hidden="true"></i>
-                <span class="num" aria-hidden="true">${index + 1}</span>
-                <div><h3>${step.title}</h3><p>${step.text}</p></div>
-              </li>`,
-          )}
-        </ol>
-        <p class="lp-colours" aria-hidden="true">
-          <span class="hand">pick a colour for each subject →</span>
-          ${SUBJECT_SWATCHES.slice(0, 6).map((swatch) => html`<i style="--sc:${swatch.hex}"></i>`)}
-        </p>
-        <p class="lp-tour"><button type="button" class="btn btn--sm" data-open-welcome>Show the quick tour again</button></p>
-      </section>
-
-      <section class="lp-section" id="subjects" aria-labelledby="subjects-title">
-        <h2 id="subjects-title">Subjects &amp; exam boards</h2>
-        <p class="hand">${boards.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
-        <div class="lp-grid">
-          ${LEVELS.map((level, index) => {
-            const list = subjects.filter((subject) => level.levels.includes(subject.level));
-            const names = [...new Set(list.map((subject) => subject.subject.replace(/\s*\(.*\)$/, '')))];
-            const shown = names.slice(0, 5);
-            const rest = names.slice(5);
-            return html`<article class="card lp-level tilt-${[3, 2, 4][index]}">
-              <i class="tape tape--l" aria-hidden="true"></i><i class="tape tape--r" aria-hidden="true"></i>
-              <h3>${level.title}</h3>
-              <div class="row">
-                ${shown.map((name) => html`<span class="tag">${name}</span>`)}
-                ${rest.length
-                  ? html`<details>
-                      <summary class="tag">+${rest.length} more</summary>
-                      <div class="row" style="margin-top:8px">${rest.map((name) => html`<span class="tag">${name}</span>`)}</div>
-                    </details>`
-                  : ''}
-              </div>
-            </article>`;
-          })}
-        </div>
-        <div class="lp-numbers">
-          <div class="card tilt-1"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.subjects)}</b><span>subjects</span></div>
-          ${stats.catalogue_papers ? html`<div class="card tilt-2"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.catalogue_papers)}</b><span>past papers</span></div>` : ''}
-          ${stats.spec_points ? html`<div class="card tilt-4"><i class="tape tape--c" aria-hidden="true"></i><b>${fmt(stats.spec_points)}</b><span>spec points</span></div>` : ''}
-        </div>
-        ${boardWaitlist({ source: 'home' })}
-      </section>
-
-      <section class="lp-section" aria-labelledby="ai-marking-title">
-        <h2 id="ai-marking-title">AI marking pilot</h2>
-        <p>Get suggested marks for typed answers or saved handwriting on supported questions. The pilot is available to verified Reach Free School accounts, site administrators and approved Teacher Terminal staff.</p>
-        <a class="btn" href="${links.aiMarking()}">About the pilot →</a>
-      </section>
-
-      ${soon.length
-        ? html`<section class="lp-section" aria-labelledby="later-title">
-            <h2 id="later-title">Coming later</h2>
-            <p class="hand">Clearly labelled, and kept apart from official papers.</p>
-            <div class="lp-soon">${soon.map((key) => html`<span class="tag tag--soon">${soonLabels[key]}</span>`)}</div>
-          </section>`
-        : ''}
-
-      <section class="lp-close" aria-labelledby="close-title">
-        <h2 id="close-title">Ready when you are.</h2>
-        <p class="hand">Browse and filter for free. Save your progress with a free account.</p>
-        <a class="btn btn--primary btn--lg" href="${links.signup()}">Create a free account →</a>
-      </section>`,
-  );
-  // Arriving from a top-bar link on another page ("Features", "Subjects", "How it works").
+        <p class="lp-free">Free to browse and filter. No account needed.</p>
+      </div>
+      ${illustration()}
+    </section>
+    <div data-totals></div>
+    <section class="lp-section" id="subjects" aria-labelledby="subjects-title">
+      <div class="lp-row">
+        <div><h2 id="subjects-title">Pick your subject</h2>
+        <p>Choose a level and subject, then select your exam board.</p></div>
+        ${browse()}
+      </div>
+      <div class="card lp-directory">${tape}<div data-levels><a href="/subjects/">Browse all subjects</a></div></div>
+      <p class="lp-resources"><a href="/subjects/">Subject directory</a> · <a href="/papers/">Past papers &amp; mark schemes</a></p>
+    </section>
+    <section class="lp-section" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="lp-steps">
+        <li class="card">${tape}<span class="lp-eyebrow">01 / Choose</span><h3>Find your board</h3><p>Check the code against your course so you’re practising the right specification.</p><div class="hand">GCSE Maths · Edexcel 1MA1</div></li>
+        <li class="card">${tape}<span class="lp-eyebrow">02 / Filter</span><h3>Tick a topic</h3><p>Pick a whole topic or narrow it down to a single spec point. Filter by year, marks or difficulty.</p><div class="hand">✓ Quadratic graphs</div></li>
+        <li class="card">${tape}<span class="lp-eyebrow">03 / Practise</span><h3>Try a question</h3><p>Work through one question at a time, then check your answer against the mark scheme.</p><div class="hand">x = −2 or x = 2 ✓</div></li>
+      </ol>
+      <div class="lp-actions">${browse()}<button type="button" class="btn" data-open-welcome>Show the quick tour</button></div>
+    </section>
+    <section class="lp-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">More ways to revise</h2>
+      <div class="lp-features">
+        <article>${icon('file')}<h3>Full papers</h3><p>Browse available papers and mark schemes for your exam board.</p><a href="${links.papers()}">Explore past papers →</a></article>
+        <article>${icon('clock')}<h3>Build a test</h3><p>Mix questions from different years and topics into a timed practice session.</p></article>
+        <article>${icon('chart')}<h3>Data Hub</h3><p>Save marks, track mistakes and see your progress across devices with a free account.</p></article>
+      </div>
+      <div class="lp-review card ruled">
+        ${tape}
+        <div><p class="lp-eyebrow">Coming soon</p><h3>Examki</h3>
+        <p>Examki brings back questions you got wrong for spaced review. Try them again after a break, then revisit them at longer intervals as you improve.</p>
+        <p><strong>Public access is coming soon.</strong></p></div>
+        <div class="lp-deck" aria-hidden="true"><span class="card"></span><span class="card"></span><span class="card hand">Review again<br>↻</span></div>
+      </div>
+      <div class="lp-links"><a href="${links.aiMarking()}">About the AI marking pilot</a>
+        <a href="assets/promo/purepastpapers-promo.mp4">Watch the site tour (8 MB)</a>
+      </div>
+      ${!FEATURES.aiQuestionPool?.enabled && !FEATURES.predictedPapers?.enabled ? html`<p class="lp-free">Also coming soon · AI practice questions and predicted papers, kept separate from official papers.</p>` : ''}
+    </section>
+    <div class="lp-section">${boardWaitlist({ source: 'home' })}</div>
+    <section class="lp-section lp-close" aria-labelledby="close-title">
+      <h2 id="close-title">Ready for a question?</h2>
+      <div class="lp-actions">${browse()}<a class="btn btn--lg" href="${links.signup()}">Create a free account</a></div>
+    </section>`);
+  const catalogueReady = fillCatalogue(element);
   const section = context.query.section && document.getElementById(context.query.section);
-  if (section) requestAnimationFrame(() => { section.scrollIntoView({ block: 'start' }); focusSection(section); });
+  if (section) catalogueReady.then(() => {
+    if (element.isConnected) { section.scrollIntoView({ block: 'start' }); focusSection(section); }
+  });
   const stopWaitlist = wireBoardWaitlist(element);
-  element.querySelector('[data-open-welcome]')?.addEventListener('click', () => openWelcome({ navigate: context.navigate }));
-
-  // The promo video plays muted on a loop, with no controls, while it is on screen (it only starts
-  // downloading when the visitor scrolls to it). Browsers only allow autoplay when muted. People who
-  // ask for reduced motion, and browsers that block autoplay anyway, get normal controls instead.
-  // While it plays by itself, a small pause button is always available (WCAG 2.2.2).
-  const player = element.querySelector('.lp-video__player');
-  const toggle = element.querySelector('[data-video-toggle]');
-  let watcher = null;
-  let pausedByVisitor = false;
-  if (player) {
-    player.muted = true;
-    const withControls = () => {
-      player.controls = true;
-      player.loop = false;
-      if (toggle) toggle.hidden = true;
-    };
-    const showToggle = () => {
-      if (!toggle || player.controls) return;
-      toggle.hidden = false;
-      toggle.textContent = pausedByVisitor ? 'Play video' : 'Pause video';
-      toggle.setAttribute('aria-pressed', String(pausedByVisitor));
-    };
-    toggle?.addEventListener('click', () => {
-      pausedByVisitor = !pausedByVisitor;
-      if (pausedByVisitor) player.pause();
-      else player.play().catch(withControls);
-      showToggle();
-    });
-    const autoplay = () => player.play().then(showToggle, withControls);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      withControls();
-    } else if ('IntersectionObserver' in window) {
-      watcher = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) { if (!pausedByVisitor) autoplay(); }
-        else player.pause();
-      }, { threshold: 0.35 });
-      watcher.observe(player);
-    } else {
-      autoplay();
-    }
-  }
-  return () => {
-    stopWaitlist();
-    watcher?.disconnect();
-    player?.pause();
-  };
+  element.querySelector('[data-open-welcome]').addEventListener('click', () => openWelcome({ navigate: context.navigate }));
+  const stopMotion = paperMotion(element);
+  return () => { stopWaitlist(); stopMotion(); };
 }
