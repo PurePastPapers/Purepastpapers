@@ -3,6 +3,10 @@
 // points share the pupil's daily minutes. Reviews are private to the signed-in pupil and use
 // the official question renderers. The topic stays hidden until the answer is marked, so it
 // cannot cue the answer; the reason for each question is shown with its result.
+//
+// Two screens share this module: the Examki home (#/complete/examki) holds today's plan,
+// the forecast, priorities and settings; the study screen (#/complete/examki/study, focus
+// layout) shows only progress and one question at a time.
 
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
@@ -96,10 +100,11 @@ export async function mount(element, context) {
   }
   if (!current()) return;
 
-  context.setTitle('Examki');
+  const study = context.options?.mode === 'study';
+  context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-2', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-3', import.meta.url).href;
   document.head.append(stylesheet);
 
   const seenKey = `ppp:examki-seen:${owner}`;
@@ -239,7 +244,33 @@ export async function mount(element, context) {
       </div>
       <progress class="examki-today__bar" max="${plan.budget}" value="${Math.min(done.minutes, plan.budget)}" aria-label="Minutes revised today"></progress>
       <p class="small">${status}${plan.readyReviews ? ` ${plural(plan.readyReviews, 'review')} ready.` : ''}</p>
+      ${todayAction()}
     </section>`;
+  }
+
+  function todayAction() {
+    const { plan, done, forecast } = model;
+    if (plan.remaining <= 0) {
+      return html`<div class="examki-today__actions row row--wrap">
+        <a class="btn" href="${links.examkiStudy()}" data-extra>Do ${EXTRA_MINUTES} more minutes</a></div>`;
+    }
+    if (!plan.items.length) {
+      const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
+      return nextDay ? html`<p class="small muted">Next review on ${longDayFormat.format(nextDay.date)}.</p>` : '';
+    }
+    return html`<div class="examki-today__actions row row--wrap">
+      <a class="btn btn--primary" href="${links.examkiStudy()}" data-start>${done.items ? 'Continue today’s plan' : 'Start today’s plan'}</a></div>`;
+  }
+
+  function studyBar() {
+    const progress = model ? html`<div class="examki-studybar__progress">
+        <span class="small">${plural(model.done.items, 'question')} done · ${fmtMinutes(model.done.minutes)} of ${fmtMinutes(model.plan.budget)}</span>
+        <progress class="examki-today__bar" max="${model.plan.budget}" value="${Math.min(model.done.minutes, model.plan.budget)}" aria-label="Minutes revised today"></progress>
+      </div>` : '';
+    return html`<header class="examki-studybar">
+      <a class="btn btn--sm btn--ghost" href="${links.examki()}" data-exit>Exit</a>
+      ${progress}
+    </header>`;
   }
 
   function partBlock(part, index) {
@@ -319,9 +350,10 @@ export async function mount(element, context) {
     </section>`;
   }
 
+  // Home only: kinds, subjects and minutes, never topics, so nothing cues a question.
   function upNext() {
-    if (!model || !question || stage === 'result') return '';
-    const rest = model.plan.items.filter((entry) => entry !== question.item).slice(0, 4);
+    if (!model || model.plan.remaining <= 0) return '';
+    const rest = model.plan.items.slice(0, 6);
     if (!rest.length) return '';
     return html`<section class="card examki-upnext" aria-labelledby="examki-upnext-title">
       <h2 id="examki-upnext-title" class="card__title">Up next</h2>
@@ -339,7 +371,8 @@ export async function mount(element, context) {
       return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
         iconName: 'check', title: 'Done for today',
         text: html`You revised for ${fmtMinutes(model.done.minutes)} today. Tomorrow’s plan is ready from midnight.`,
-        action: html`<button type="button" class="btn" data-extra>Do ${EXTRA_MINUTES} more minutes</button>`,
+        action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-extra>Do ${EXTRA_MINUTES} more minutes</button>
+          <a class="btn btn--ghost" href="${links.examki()}">Back to Examki</a></div>`,
       })}</section>`;
     }
     const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
@@ -349,7 +382,8 @@ export async function mount(element, context) {
         : 'Questions appear here after you drop marks in an eligible past-paper attempt, or as soon as your subjects have questions to practise.';
     return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
       iconName: 'clock', title: 'You’re caught up', text,
-      action: html`<button type="button" class="btn" data-next>Check for reviews</button>`,
+      action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-next>Check for reviews</button>
+        <a class="btn btn--ghost" href="${links.examki()}">Back to Examki</a></div>`,
     })}</section>`;
   }
 
@@ -428,20 +462,29 @@ export async function mount(element, context) {
     if (!current()) return;
     stopChart?.();
     stopChart = null;
+    const settled = stage !== 'loading' && stage !== 'error';
     const content = stage === 'loading' ? loadingBlock('Planning your revision…')
       : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
-        : question ? questionCard() : emptyContent();
+        : study ? (question ? questionCard() : emptyContent()) : '';
+    if (study) {
+      setHtml(element, html`<div class="examki examki--study stack">
+        ${studyBar()}
+        ${notice ? banner(notice, { type: 'warn' }) : ''}
+        ${content}
+      </div>`);
+      if (focus) ($('#examki-step, [data-empty]', element) || $('[data-exit]', element))?.focus();
+      return;
+    }
     setHtml(element, html`${pageHead({
       title: 'Examki', sub: 'Your daily revision plan, built from the marks you drop.',
       crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
     })}
       <div class="examki stack">
-        ${retention()}
-        ${stage === 'loading' || stage === 'error' ? '' : today()}
+        ${settled ? today() : ''}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
         ${content}
-        ${upNext()}
-        ${stage === 'loading' || stage === 'error' ? '' : html`${forecastCard()}${priorities()}${planSettingsForm()}`}
+        ${settled ? html`${upNext()}${forecastCard()}${priorities()}${planSettingsForm()}` : ''}
+        ${retention()}
       </div>`);
     const chart = $('[data-forecast-chart]', element);
     if (chart && model) {
@@ -452,7 +495,7 @@ export async function mount(element, context) {
         })),
       });
     }
-    if (focus) ($('#examki-step, [data-empty]', element) || $('h1', element))?.focus();
+    if (focus) $('h1', element)?.focus();
   }
 
   async function next(focus = true) {
@@ -469,10 +512,10 @@ export async function mount(element, context) {
     try {
       model = await loadModel();
       if (!model || !current()) return;
-      item = model.plan.items[0] || null;
+      item = study ? model.plan.items[0] || null : null;
       question = item ? presentItem(item) : null;
-      stage = question ? 'answer' : 'empty';
-      if (model.plan.unavailableCards.length && question) {
+      stage = study ? (question ? 'answer' : 'empty') : 'home';
+      if (model.plan.unavailableCards.length && (question || !study)) {
         notice = `${plural(model.plan.unavailableCards.length, 'question')} could not be opened and ${model.plan.unavailableCards.length === 1 ? 'is' : 'are'} still in your deck.`;
       }
     } catch (error) {
@@ -519,7 +562,8 @@ export async function mount(element, context) {
     on(element, 'click', '[data-next]', () => next()),
     on(element, 'click', '[data-extra]', () => {
       writeStore(extraKey, { day: localDay(), minutes: extraMinutes() + EXTRA_MINUTES });
-      next();
+      // On the home screen the link carries on to the study screen.
+      if (study) next();
     }),
     // toggle does not bubble: listen in the capture phase.
     on(element, 'toggle', '[data-priorities]', (_, details) => {

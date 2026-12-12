@@ -139,18 +139,18 @@ test('Examki uses the 100% entry, isolates pilot access and grades a released ca
       blocked.goto(`${base}/#/complete/examki`),
     ]);
     await road.getByRole('link', { name: 'Examki', exact: true }).press('Enter');
+    await road.getByRole('heading', { name: 'Today’s plan' }).waitFor();
+    assert.equal(await road.getByRole('heading', { name: 'Answer the question' }).count(), 0, 'the home screen holds no question');
+    await road.getByRole('link', { name: 'Start today’s plan' }).press('Enter');
     await road.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.match(road.url(), /#\/complete\/examki\/study$/);
+    assert.equal(await road.getByText('Review settings', { exact: true }).count(), 0, 'settings stay on the home screen');
     await blocked.getByRole('heading', { name: 'Page not found' }).waitFor();
     assert.equal(denied.queueCalls, 0, 'a 100% member outside the pilot never loads Examki data');
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    await page.getByRole('heading', { name: 'Today’s plan' }).waitFor();
     assert.match(page.url(), /#\/complete\/examki$/);
     assert.equal(await page.locator('[data-completion-tab][href="#/complete"]').count(), 0);
     await page.locator('[data-completion-tab][href="#/complete/examki"]').first().waitFor({ state: 'attached' });
-    assert.ok(await page.getByText('Use your answer to part (a).', { exact: true }).isVisible());
-    assert.ok(await page.getByText('Find the starting value.', { exact: true }).isVisible());
-    assert.equal(await page.getByText('An unrelated option.').count(), 0);
-    assert.equal(await page.getByText('Hidden topic clue').count(), 0);
-    assert.equal(await page.getByText('Official grading').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
     await page.getByText('Review settings', { exact: true }).click();
@@ -160,6 +160,16 @@ test('Examki uses the 100% entry, isolates pilot access and grades a released ca
     await page.getByRole('button', { name: 'Save setting' }).click();
     await page.getByText('Saved', { exact: true }).waitFor();
     assert.equal(state.retention, 90);
+
+    await page.getByRole('link', { name: 'Start today’s plan' }).click();
+    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.ok(await page.getByText('Use your answer to part (a).', { exact: true }).isVisible());
+    assert.ok(await page.getByText('Find the starting value.', { exact: true }).isVisible());
+    assert.equal(await page.getByText('An unrelated option.').count(), 0);
+    assert.equal(await page.getByText('Hidden topic clue').count(), 0);
+    assert.equal(await page.getByText('Official grading').count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+
 
     await page.getByRole('textbox').first().fill('My workings');
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');

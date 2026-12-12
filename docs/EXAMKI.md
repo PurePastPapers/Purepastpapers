@@ -1,5 +1,7 @@
 # Examki: the daily revision planner
 
+For reviewers: [ALGORITHM.md](ALGORITHM.md) lists exactly what is assessed, every formula and the test that pins it.
+
 Examki tells a pupil what to revise today. It replaces "I don't know what to revise" with one
 button: open Examki and work through today's plan. It is an allowlisted pilot (three verified
 accounts, `ppp_examki_private.member`); deploying any of this activates nobody.
@@ -108,6 +110,13 @@ default 75%). Full marks earned without help is Good; anything else is Again.
 Cards saved under the old minute steps are still accepted and now schedule in days.
 
 ## What the page shows
+
+Two screens. **Examki home** (`#/complete/examki`) holds today's plan with a Start or Continue
+button, up next, the forecast, calibration, priorities and both settings panels. The **study
+screen** (`#/complete/examki/study`) uses the focus layout (no site navigation) and shows only an
+Exit link, today's progress and one question at a time, ending in "Done for today" or "You're
+caught up" with a link back home.
+
 
 - **Today's plan:** minutes done against the goal, questions left, reviews ready.
 - **The question:** answer, open the official scheme, award marks. Reviews keep the unaided
