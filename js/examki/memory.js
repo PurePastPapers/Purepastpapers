@@ -6,8 +6,9 @@
 // the forgetting curve here is the same one that set the card's due date. Cards exist only for
 // questions the pupil dropped marks on, so none of this describes a whole subject's knowledge.
 
-import { default_w as FSRS_WEIGHTS, forgetting_curve } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
-import { createEmptyCard, fsrs, generatorParameters, Rating } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
+import {
+  createEmptyCard, default_w as FSRS_WEIGHTS, forgetting_curve, fsrs, generatorParameters, Rating,
+} from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
 import { gradeFromMarks, LEARNING_STEPS, RELEARNING_STEPS } from './scheduler.js';
 
 const DAY_MS = 86_400_000;
