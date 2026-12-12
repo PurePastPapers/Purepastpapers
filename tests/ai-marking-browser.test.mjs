@@ -112,6 +112,59 @@ async function writeWithPen(container) {
   });
 }
 
+test('reviewed Synergy uses the same part and cap in Individual Questions and Build a Test', {
+  skip: chromium ? false : 'Playwright is not installed',
+  timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    const paperId = 'AQA_8465_2025_JUNE_3F';
+    const subjectId = 'AQA_GCSE_COMBSCI_8465';
+    const questionId = paperId + '_Q09_2';
+    const pack = JSON.parse(readFileSync(new URL(
+      '../data/packs/aqasynergy/' + paperId + '.json', import.meta.url)));
+    const question = pack.questions.find(item => item.question_id === questionId);
+    const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=individual';
+    const syntheticAnswer = 'Carbon is oxidised because it gains oxygen.';
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage();
+    await mockAccount(page, paperId, subjectId, 'aqasynergy', {
+      initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: 'Foundation' } } },
+    });
+    await page.route('**/data/packs/aqasynergy/' + paperId + '.json', route => route.fulfill({
+      json: { ...pack, questions: [question] },
+    }));
+    await page.goto(pageUrl);
+    const card = page.locator('[data-card="' + questionId + '"]');
+    await card.waitFor();
+    const answer = card.locator('textarea[data-answer]');
+    if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+    await answer.fill(syntheticAnswer);
+    await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await card.getByText(/Suggested mark: 2 out of 2/).waitFor();
+    await card.getByRole('button', { name: 'Use 2/2', exact: true }).click();
+    await card.getByText(/Saved 2 out of 2/).waitFor();
+
+    await page.getByRole('tab', { name: 'Build a test', exact: true }).click();
+    await page.getByRole('button', { name: 'Start test', exact: true }).click();
+    await page.locator('textarea[data-answer="' + questionId + '"]').fill(syntheticAnswer);
+    await page.locator('.runner__bar [data-finish]').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+    await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+    await batch.getByText(/Suggested total: 2 out of 2/).waitFor();
+    await batch.getByRole('button', { name: 'Use these marks' }).click();
+    await page.getByRole('button', { name: 'Save results' }).click();
+    await page.getByRole('heading', { name: '2 / 2', exact: true }).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score')
+      .map(call => call.questionId)), [questionId, questionId]);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
+
 test('AI marking is available before the scheme in Practice and reviews test answers in order', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 90_000,

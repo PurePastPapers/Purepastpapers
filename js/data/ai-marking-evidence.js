@@ -1,5 +1,6 @@
 import reviewedContext from './ai-marking-reviewed-context.js';
 import chemistryReview from './ai-marking-chemistry-review.js';
+import synergyReview from './ai-marking-synergy-review.js';
 
 export const evidenceHolds = new Set([
   'AQA_7405_2019_JUNE_02_Q02_3', 'AQA_7405_2020_NOVEMBER_02_Q02_3',
@@ -57,8 +58,39 @@ function verifiedContext(q) {
   return record;
 }
 
+function synergySource(q) {
+  return Object.hasOwn(synergyReview, q.paper_id) ? synergyReview[q.paper_id] : null;
+}
+
+function synergyPart(q, paper = synergySource(q)) {
+  return paper && Object.hasOwn(paper.parts, q.question_id) ? paper.parts[q.question_id] : null;
+}
+
+function verifiedSynergyCrops(q, paper = synergySource(q), part = synergyPart(q, paper)) {
+  if (!part || q.subject_id !== 'AQA_GCSE_COMBSCI_8465' || q.level !== 'GCSE' || q.qualification_code !== '8465' ||
+      q.marks !== part.marks || q.scheme_scope !== 'part' || q.part_label !== part.label ||
+      q.scheme_question_number !== part.label || q.question_number !== String(Number(part.label.split('.')[0])) ||
+      q.depends_on_question_ids?.length || q.response_type ||
+      q.provenance?.question_source_sha256 !== paper.questionSource ||
+      q.provenance?.scheme_source_sha256 !== paper.schemeSource) return null;
+  const context = q.context || {};
+  if (Object.keys(context).some(field => !['full_question_pdf_url', 'full_scheme_pdf_url',
+    'official_scheme_required', 'stem_image_url'].includes(field))) return null;
+  const base = `assets/aqasynergy/${q.paper_id}/`;
+  const name = `Q${part.label.replace('.', '_')}`;
+  const question = `${name}.webp`;
+  const scheme = `${name}_scheme.webp`;
+  if (q.content?.question_image_url !== base + question || q.content?.mark_scheme_image_url !== base + scheme) return null;
+  const stem = context.stem_image_url;
+  if (stem != null && (typeof stem !== 'string' || !stem.startsWith(base) ||
+      !/^CTX_[a-f0-9]+\.webp$/.test(stem.slice(base.length)))) return null;
+  const names = stem ? [question, scheme, stem.slice(base.length)] : [question, scheme];
+  return Object.keys(part.assets).length === names.length && names.every(asset => Object.hasOwn(part.assets, asset))
+    ? part.assets : null;
+}
+
 export function reviewedOfficialCrops(q) {
-  return verifiedContext(q)?.assets || reviewedChemistryCrops(q);
+  return verifiedContext(q)?.assets || reviewedChemistryCrops(q) || verifiedSynergyCrops(q);
 }
 
 // Some papers deliberately keep every part as one scoring unit. Its display
@@ -88,7 +120,10 @@ export function aiMarkingEvidenceGap(q) {
       (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
     return 'scheme scope does not establish the selected part';
   }
-  if (!hasReviewedSource(q) || q.provenance.scheme_fallback ||
+  const synergy = synergySource(q);
+  const synergyRecord = synergyPart(q, synergy);
+  if (synergyRecord && !verifiedSynergyCrops(q, synergy, synergyRecord)) return 'reviewed shared evidence missing or changed';
+  if ((!synergyRecord && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
       !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {

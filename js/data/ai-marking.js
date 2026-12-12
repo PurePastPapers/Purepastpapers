@@ -1,6 +1,6 @@
 // Explicit, authenticated requests to the server-side AI marking function.
 // Only capability checks run without a student's explicit marking action.
-import { aiMarkingCandidate, aiMarkingEvidenceGap } from './ai-marking-evidence.js?v=combined-question-1';
+import { aiMarkingCandidate, aiMarkingEvidenceGap } from './ai-marking-evidence.js?v=synergy-review-1';
 export { aiMarkingCandidate };
 import { getClient } from './adapters/supabase-adapter.js';
 
