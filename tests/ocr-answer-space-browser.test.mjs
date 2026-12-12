@@ -56,6 +56,33 @@ const fixtures = [
       { part: 'Q20_P01', marks: 1, maxHeight: 241 },
     ],
   },
+  {
+    subject: 'OCR_GCSE_CLASSCIV_J199',
+    file: 'ocrgcseclassciv/OCR_J199_2024_JUNE_21.json',
+    duration: 90,
+    units: [
+      { part: 'Q04_P01', marks: 6, maxHeight: 134, insert: ['A', 2], earlierQuestion: [1, 2] },
+      { part: 'Q08_P01', marks: 4, maxHeight: 111, insert: ['B', 3] },
+      { part: 'Q12_P01', marks: 15, maxHeight: 162 },
+      { part: 'Q14_P01', marks: 1, maxHeight: 158, insert: ['D', 5] },
+      { part: 'Q16_P01', marks: 6, maxHeight: 91, insert: ['D', 5] },
+      { part: 'Q20_P01', marks: 4, maxHeight: 132, insert: ['F', 7] },
+      { part: 'Q23_P01', marks: 15, maxHeight: 141 },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_LATIN_J282',
+    file: 'ocrgcselatin/OCR_J282_2021_NOVEMBER_05.json',
+    units: [
+      { part: 'Q01_P01', marks: 2, maxHeight: 410, passage: [1, 2] },
+      { part: 'Q01_P02', marks: 2, maxHeight: 96, passage: [1, 2], intro: 'Q01_intro.webp' },
+      { part: 'Q02_P02', marks: 2, maxHeight: 96, passage: [2, 3], intro: 'Q02_intro.webp' },
+      { part: 'Q03_P01', marks: 4, maxHeight: 473, passage: [3, 4] },
+      { part: 'Q04_P04', marks: 2, maxHeight: 95, passage: [4, 5], intro: 'Q04_intro.webp' },
+      { part: 'Q07_P01', marks: 1, maxHeight: 397, passage: [7, 10] },
+      { part: 'Q08_P01', marks: 4, maxHeight: 345, passage: [8, 11] },
+    ],
+  },
 ];
 
 async function selectPublishedUnits(page, { subject, file, units }) {
@@ -96,6 +123,7 @@ async function checkCrop(panel, unit) {
   const references = [];
   if (unit.insert) references.push(['Source ' + unit.insert[0] + ' in the official insert (PDF)', unit.insert[1]]);
   if (unit.earlier) references.push(['Earlier part ' + unit.earlier[0] + ' in the official paper (PDF)', unit.earlier[1]]);
+  if (unit.earlierQuestion) references.push(['Earlier question ' + unit.earlierQuestion[0] + ' in the official paper (PDF)', unit.earlierQuestion[1]]);
   if (unit.passage) references.push(['Latin passage for question ' + unit.passage[0] + ' (PDF)', unit.passage[1]]);
   for (const [name, page] of references) {
     const href = await panel.getByRole('link', { name, exact: true }).getAttribute('href');
@@ -110,7 +138,7 @@ async function checkCrop(panel, unit) {
 }
 
 for (const fixture of fixtures) {
-  test(fixture.subject + ' keeps the printed tariff and source access when answer lines are removed', {
+  test(fixture.file + ' keeps the printed tariff and source access when answer lines are removed', {
     skip: chromium ? false : 'Playwright is not installed', timeout: 70_000,
   }, async (t) => {
     const { server, base } = await startTestServer();
@@ -137,6 +165,7 @@ for (const fixture of fixtures) {
     const builder = await browser.newPage();
     await selectPublishedUnits(builder, fixture);
     await builder.goto(base + '/#/practice?subject=' + fixture.subject + '&mode=timed_test');
+    if (fixture.duration) await builder.locator('[data-minutes="' + fixture.duration + '"]').click();
     await builder.locator('[data-start-test]').click();
     for (const [index, id] of ids.entries()) {
       const field = builder.locator('textarea[data-answer="' + id + '"]');
