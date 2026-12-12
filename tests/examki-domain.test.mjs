@@ -3,7 +3,7 @@ import test from 'node:test';
 import { linkGroups } from '../js/engine/linked-parts.js';
 import { createCard, rateCard } from '../js/flashcards/scheduler.js';
 import { orderExamkiQueue, resolveExamkiQuestion } from '../js/examki/queue.js';
-import { DEFAULT_RETENTION, gradeFromMarks, rateExamkiCard, SCHEDULER_VERSION } from '../js/examki/scheduler.js';
+import { DEFAULT_RETENTION, gradeFromMarks, MAX_INTERVAL_DAYS, rateExamkiCard, SCHEDULER_VERSION } from '../js/examki/scheduler.js';
 
 const start = Date.parse('2026-12-10T09:00:00Z');
 const minute = 60_000;
@@ -90,6 +90,25 @@ test('the persisted preference is an integer 60–90 with a default of 75', () =
     assert.throws(() => review({ retention }), RangeError);
   }
   assert.throws(() => rateCard(createCard(start), 3, start, 0.75), RangeError);
+});
+
+test('no question waits much longer than 180 days, at any retention, however many Goods', () => {
+  assert.equal(MAX_INTERVAL_DAYS, 180);
+  for (const retention of [60, 75, 90]) {
+    let state = null;
+    let at = start;
+    const intervals = [];
+    for (let goods = 0; goods < 6; goods += 1) {
+      const { card } = review({ state, reviewedAt: at, retention });
+      intervals.push((Date.parse(card.due) - at) / day);
+      state = card;
+      at = Date.parse(card.due);
+    }
+    // ts-fsrs can add one day so that Good stays longer than Hard at the cap. Uncapped, 75% reached 7,944 days.
+    assert.ok(Math.max(...intervals) <= MAX_INTERVAL_DAYS + 1, `retention ${retention}: ${intervals}`);
+    assert.ok(intervals.at(-1) >= MAX_INTERVAL_DAYS, `retention ${retention} reaches the cap: ${intervals}`);
+    assert.ok(intervals[0] < MAX_INTERVAL_DAYS, 'the first interval is untouched');
+  }
 });
 
 test('refresh and retry against the same review inputs produce one identical persisted state', () => {

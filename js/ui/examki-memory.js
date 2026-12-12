@@ -4,7 +4,7 @@
 
 import { $, $$, html } from '../core/dom.js';
 import { plural } from '../core/utils.js';
-import { daysUntilBelow, subjectMemory } from '../examki/memory.js';
+import { daysUntilBelow, subjectMemory } from '../examki/memory.js?v=memory-4';
 import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-3';
 import { scStyle } from './subject-colours.js';
 import { subjectName } from './ui.js';
@@ -34,10 +34,10 @@ function sawNote(memory, view, retention, below) {
   const entry = view ? memory.history.questions.find((question) => question.questionId === view) : null;
   if (entry) {
     const partial = entry.sawtooth?.complete ? '' : ' Its earlier reviews are outside the last 120 days, so only the latest one is drawn.';
-    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and resets to 100% just after each one, because you have just seen the mark scheme. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing. Retries on the same day share one marker.${partial}`;
+    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. After full marks without help it starts again at 100% and decays. After a miss it drops to 0% and stays there until you next get full marks without help. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing. Retries on the same day share one marker, which shows that day’s first result.${partial}`;
   }
   const partial = memory.history.average?.complete ? '' : ' Some questions’ earlier reviews are outside the last 120 days, so they start at their latest review.';
-  return `The average of your ${plural(memory.reviewedCards, 'reviewed question')} in this subject, each counted from its first review. Every review lifts the line. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;
+  return `The average of your ${plural(memory.reviewedCards, 'reviewed question')} in this subject, each counted from its first review. A review with full marks lifts the line and a miss lowers it. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;
 }
 
 function stat(value, label) {
@@ -92,7 +92,7 @@ function body(entry, retention, view = null, labelOf = (id) => id) {
     <div class="examki-memory__block">
       <h3 class="examki-memory__title">Your reviews each week</h3>
       ${done ? html`<div class="examki-memory__chart" data-memory-weekly></div>
-        <p class="small muted">Real results from your ${name} reviews. Full marks without help count as passed.</p>`
+        <p class="small muted">Real results from your ${name} reviews. Full marks without help count as passed. Only your first try at a question each day counts, not the quick retry after reading the mark scheme.</p>`
         : html`<p class="small muted">No ${name} reviews in the last 8 weeks yet.</p>`}
     </div>`;
 }

@@ -2,6 +2,8 @@
 
 For reviewers: [ALGORITHM.md](ALGORITHM.md) lists exactly what Examki reads, how it schedules and
 which test pins each claim.
+For agents changing Examki: start with [js/examki/AGENTS.md](../js/examki/AGENTS.md) (rules and
+traps; `js/examki/CLAUDE.md` loads it for Claude Code).
 
 Examki is a mistakes-only review queue. When a pupil drops marks on an eligible official
 past-paper question in Practice, Build a Test or a paper, that question becomes an Examki card.
@@ -21,6 +23,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Page | `js/ui/views/examki.js`, `css/examki.css`, `tests/examki-browser.test.mjs`, `tests/examki-plan-browser.test.mjs` |
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
+| Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
 | Review endpoint | `supabase/functions/examki-review/index.ts`, `tests/examki-review-edge.test.mjs` |
 | Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `supabase/tests/examki*.sql` |
 
@@ -69,10 +72,12 @@ stored on the server per pupil.
   one mark short or full marks with help, is Again. The database derives the same rating and
   the Edge Function refuses a mismatch.
 - **Steps:** a new miss retries after 1 minute (learning step `1m`). A lapse on an established
-  card retries after 5 minutes (relearning step `5m`). Measured with this code: Good after a
-  learning retry schedules about 1 day; Good after a relearning retry about 38 days.
-- **Intervals grow fast.** Measured at 75%: a first Good gives 13 days, then 156, then 1,294.
-  No maximum interval is set.
+  card retries after 5 minutes (relearning step `5m`). Measured with this code at 75%: Good after
+  a learning retry schedules about 1 day; Good after a relearning retry depends on the card's
+  history (5, 17 or 29 days after one, two or three earlier Goods).
+- **Intervals grow fast, up to a cap.** Measured at 75%: a first Good gives 13 days, then 156,
+  then the 180-day cap (`MAX_INTERVAL_DAYS`; ts-fsrs may make it 181). Without the cap it was
+  1,294 days, then about 21 years.
 
 ## What the page shows
 
@@ -83,16 +88,22 @@ stored on the server per pupil.
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Good or Again and
   the next due time. Spec points appear only after marking.
+- **How well you remember it** (Home, one subject at a time): predicted recall today, deck size,
+  questions whose memory lasts a week or more, reviews passed in the last 8 weeks (first try per
+  question per day only), a memory-over-time chart (subject average or one question; a miss
+  drops the line to 0% until the next full marks) and weekly results. Exact rules:
+  [ALGORITHM.md](ALGORITHM.md) 6a.
 - **AI marking:** where the pupil is entitled and the part is covered, a suggested mark can fill
   the picker. It never saves a review on its own.
-- When nothing is due, the page shows the next due time and checks again then. When the goal is
+- When nothing is due, the page shows the next due time. The study screen checks again then;
+  Home does not refresh itself. The time can belong to a card that could not be opened. When the goal is
   met and reviews are still due, the study screen says "Done for today" with "Do 5 more".
 
 ## Release
 
 Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-review` Edge
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
-times. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
+times (the 180-day cap only takes effect once it is redeployed). `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
 reviews only.
 
@@ -101,6 +112,8 @@ Checks: `npm test`; the SQL tests against a disposable database
 
 ## Limits
 
+- **Midnight.** A retry that crosses local midnight counts towards the next day's goal, and Home
+  left open across midnight keeps yesterday's goal until reloaded.
 - **Marks are self-awarded** (or accepted from an AI suggestion), so the schedule is only as
   good as the marks.
 - **Same-session retries test memory of the scheme.** A 1-minute retry comes right after the
