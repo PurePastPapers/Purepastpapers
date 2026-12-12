@@ -3471,4 +3471,11 @@ export const sourceAuditSnapshotRevisions = {
   AQA_8461_2023_JUNE_1F_Q02_7: [{"before":"8660b63622dfa3de8ddc0cd1214977dd8a628dffaff6752de230a2ce3b793b71","after":"9abac4d7b5229730cf9685e3cf59d5df76e4cf0e5b59967ce49e343bbffb7200","compatibleCrops":["0e2386cb86835b0f868497341afc294b97c5297fe3723b06e7b9cc62f12f6364","009fa5073e8a73d6caab68b46605907bb10c8c044c910efc417c1a343c3a11d6"]}],
   AQA_8461_2023_JUNE_1F_Q02_8: [{"before":"71f1bb9ef49bf8fd80ec5a8958990a25f79fccd9a4d3982f076f73e92c88d53b","after":"3237618c67b697d668cc7b97ddade8002d1685aedea956f63b518d2dac8c50a8","promptRevised":true}],
   AQA_8461_2023_JUNE_1F_Q02_9: [{"before":"8fb5432bbac17347e176bf57524fd301b598b94cfd786587c3faf637c6c69010","after":"a35ffc6472fbbbc59de89506393e858589288cf662d0b47b5da3d47962465a85","compatibleCrops":["38672f2d6ce9bf8195b8b0b63eec5453e09e20468edfb98c7bf933d1f90a9612","836676b2e62e0aa5c2cd56407f5d33c94f6dd39d08f260df8ad7d683d7ed9427"]}],
+  // Reviewed AQA 8465 June 2024 Q03 written context.
+  AQA_8465_2024_JUNE_3F_Q03_1: [{"before":"9334e973fbede728a56ace27f020ae103ae4be204920f47457b58e91cb951b3d","after":"a854b253989a51297de64a1a5d2fb7551b4d38038dfcbf13d5b04f8f366b3efe","promptRevised":true}],
+  AQA_8465_2024_JUNE_3F_Q03_2: [{"before":"52bd2bb6dedfc0eeed5de0b4287891f008b761f5b46e8206bb9ff722f880ad69","after":"67f752b9bcb6caddbe051c839018e4f6ae677f6342465929e69ddc1a83fad3d4","promptRevised":true}],
+  AQA_8465_2024_JUNE_3F_Q03_3: [{"before":"eb1e8679368ca5d9663cbe0b21dce7492143e9e1ec6fe861d002a63d728a74e0","after":"6e481c5079da2e1822788994757e0b6be8c997e64df5f026bdf74fa334d602a8","promptRevised":true}],
+  AQA_8465_2024_JUNE_3F_Q03_4: [{"before":"e666453f839a931b0064c5f4fc84929925cb217c749dfb6f765443fba026201e","after":"5f686a0716c3910c72f35905fe4614df49d2bdbdbc29a9f6f5230b437cd9886a","promptRevised":true}],
+  AQA_8465_2024_JUNE_3F_Q03_5: [{"before":"8d8d4c98eaac8dbe0f870ec5d604c88d60b7d30769efcf4496d3766ed7b78423","after":"53479bcb91ec2988108c6d38868a71503544f2d9346fb4fd1dd7ed810af97911","promptRevised":true}],
+  AQA_8465_2024_JUNE_3F_Q03_6: [{"before":"442be2409809783aae8ced6ca02ecb6b5628395de9616d5d7cad64ec3bde60ef","after":"b8615ddb1c12e7e9e63744b00725a2eefcc76345fc0a8b3e93bf62eb5d8d2677","promptRevised":true}],
 };

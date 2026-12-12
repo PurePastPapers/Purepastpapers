@@ -58,3 +58,20 @@ test('stimulus notices keep rights restrictions separate from missing media', ()
   assert.equal(classify(withNotice('The video extract is unavailable here.')), 'required video unavailable');
   assert.equal(classify(withNotice(true)), 'required stimulus unavailable; reason unspecified');
 });
+
+test('staged Pearson specimen IDs stay out of marking until reviewed independently', () => {
+  const staged = {
+    question_id: 'EDX_9MA0_SAMPLE_02_Q16_U03',
+    source_type: 'real_past_paper',
+    depends_on_question_ids: ['EDX_9MA0_SAMPLE_02_Q16_U02'],
+  };
+  assert.equal(aiMarkingEvidenceGap(staged), 'learner prerequisite answer unavailable for reviewed follow-through');
+  assert.equal(
+    aiMarkingEvidenceGap({ ...staged, question_id: 'EDX_9MA0_SAMPLE_02_Q16_U02', depends_on_question_ids: [] }),
+    'specimen provider use and rubric pending verification',
+  );
+  assert.notEqual(
+    aiMarkingEvidenceGap({ ...staged, question_id: 'EDX_9MA0_SAMPLE_02_Q16_U01' }),
+    'learner prerequisite answer unavailable for reviewed follow-through',
+  );
+});

@@ -19,6 +19,32 @@ export const evidenceHolds = new Set([
   'OCR_H645_2025_JUNE_Y436_Q01_U01', // missing answer-booklet axes
 ]);
 
+// These staged specimen IDs need their own marking review before publication.
+// Their content can be published independently of their access to the marker.
+const stagedPearsonSpecimenHolds = new Set([
+  'EDX_8MA0_SAMPLE_01_Q03_U02',
+  'EDX_8MA0_SAMPLE_01_Q03_U03',
+  'EDX_8MA0_SAMPLE_01_Q07_U02',
+  'EDX_8MA0_SAMPLE_01_Q07_U03',
+  'EDX_8MA0_SAMPLE_01_Q13_U02',
+  'EDX_8MA0_SAMPLE_01_Q13_U03',
+  'EDX_8MA0_SAMPLE_01_Q13_U04',
+  'EDX_9MA0_SAMPLE_01_Q01_U02',
+  'EDX_9MA0_SAMPLE_01_Q01_U03',
+  'EDX_9MA0_SAMPLE_01_Q01_U04',
+  'EDX_9MA0_SAMPLE_01_Q02_U02',
+  'EDX_9MA0_SAMPLE_01_Q02_U03',
+  'EDX_9MA0_SAMPLE_02_Q04_U02',
+  'EDX_9MA0_SAMPLE_02_Q04_U03',
+  'EDX_9MA0_SAMPLE_02_Q12_U02',
+  'EDX_9MA0_SAMPLE_02_Q12_U03',
+  'EDX_9MA0_SAMPLE_02_Q16_U02',
+  'EDX_9MA0_SAMPLE_02_Q16_U03',
+  'EDX_9MA0_SAMPLE_02_Q16_U04',
+  'EDX_9MA0_SAMPLE_03_Q07_U02',
+  'EDX_9MA0_SAMPLE_03_Q07_U03',
+]);
+
 // These exact Chemistry parts contain the necessary source information in the
 // published question and scheme crops. The paper-wide data booklet is a link.
 export function reviewedChemistryCrops(q) {
@@ -125,6 +151,11 @@ export function isCombinedWholeQuestion(q) {
 
 export function aiMarkingEvidenceGap(q) {
   if (evidenceHolds.has(q?.question_id)) return 'specific source defect';
+  if (stagedPearsonSpecimenHolds.has(q?.question_id)) {
+    return q.depends_on_question_ids?.length
+      ? 'learner prerequisite answer unavailable for reviewed follow-through'
+      : 'specimen provider use and rubric pending verification';
+  }
   if (q?.source_type !== 'real_past_paper') return 'no official question source';
   if ((q.response_type && q.response_type !== 'source_code') || q.provenance?.recording_archive_sha256) {
     return 'non-written evidence or automatic credit';

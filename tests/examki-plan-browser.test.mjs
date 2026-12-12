@@ -11,6 +11,12 @@ try { playwright = createRequire(import.meta.url)('playwright'); } catch {}
 const subject = 'EXAMKI_PLAN';
 const otherSubject = 'EXAMKI_OTHER';
 const paper = 'EXAMKI_PLAN_PAPER';
+const otherPaper = 'EXAMKI_OTHER_PAPER';
+const otherQuestion = {
+  question_id: 'other-card', subject_id: otherSubject, paper_id: otherPaper, question_number: '1',
+  source_type: 'real_past_paper', marks: 1,
+  content: { question_html: '<p>A missed question in the other subject.</p>', mark_scheme_html: '<p>One mark.</p>' },
+};
 const question = (id, point, marks, text) => ({
   question_id: id, subject_id: subject, paper_id: paper, question_number: id, source_type: 'real_past_paper',
   year: 2024, series: 'June', marks, estimated_minutes: 3, difficulty: 'medium', primary_spec_points: [point],
@@ -27,6 +33,10 @@ const data = new Map([
   ['/data/subjects.json', [{ subject_id: subject, subject: 'Planner Maths', level: 'A-Level' },
     { subject_id: otherSubject, subject: 'Other subject', level: 'A-Level' }]],
   ['/data/packs/index.json', { packs: [] }],
+  [`/data/questions/${otherSubject}.json`, [otherQuestion]],
+  [`/data/papers/${otherSubject}.json`, [{ paper_id: otherPaper, subject_id: otherSubject, paper_type: 'real_past_paper',
+    year: 2024, series: 'June', title: 'Other Paper', question_ids: [otherQuestion.question_id] }]],
+  [`/data/specs/${otherSubject}.json`, { subject_id: otherSubject, sections: [] }],
   [`/data/questions/${subject}.json`, questions],
   [`/data/papers/${subject}.json`, [{ paper_id: paper, subject_id: subject, paper_type: 'real_past_paper', year: 2024,
     series: 'June', title: 'Planner Paper', question_ids: questions.map(({ question_id }) => question_id) }]],
@@ -86,7 +96,6 @@ async function fixture(context, base) {
     if (url.origin === base) {
       if (path === '/data/cache-manifest.json') return reply(null, 404);
       if (data.has(path)) return reply(data.get(path));
-      if (path.includes(otherSubject)) return reply(path.includes('/specs/') ? { sections: [] } : []);
       return route.continue();
     }
     if (url.hostname !== `${project}.supabase.co`) return route.abort();
@@ -140,28 +149,50 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
     || (engine === 'chromium' ? process.env.PPP_CHROMIUM_EXECUTABLE : undefined);
   const browser = await playwright[engine].launch(executablePath ? { executablePath } : {});
   t.after(() => browser.close());
-  const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true });
+  const mobile = engine === 'webkit';
+  const context = await browser.newContext({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    isMobile: mobile, hasTouch: mobile,
+  });
   const state = await fixture(context, base);
   const initialCards = state.cards.splice(0);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(base + '/#/complete/examki');
+  await page.goto(base + '/#/');
+  await page.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link', { name: /Examki/ }).click();
   await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  const tabs = page.getByRole('navigation', { name: 'Examki by subject' });
+  const all = tabs.getByRole('link', { name: 'All subjects' });
+  const maths = tabs.getByRole('link', { name: 'A-Level Planner Maths' });
+  const other = tabs.getByRole('link', { name: 'A-Level Other subject' });
+  const start = page.getByRole('link', { name: 'Start reviews' });
+  assert.equal(await all.getAttribute('aria-current'), 'page');
+  assert.equal(await page.getByRole('heading', { name: 'Study one subject' }).count(), 0);
+  assert.equal(await page.locator('.examki-subjects, .examki-subject__go').count(), 0);
+  assert.ok(await page.getByText('Review settings', { exact: true }).isVisible());
+  assert.ok(await page.getByRole('button', { name: 'How it works' }).isVisible());
   assert.ok(await page.getByText('No reviews due.').isVisible());
   assert.equal(await page.locator('[data-start], progress').count(), 0);
   assert.doesNotMatch(await page.locator('.examki').innerText(), /minutes|fresh questions|untouched topics/i);
 
-  await page.getByRole('link', { name: 'Study A-Level Planner Maths' }).click();
-  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
-  assert.ok(await page.getByText('A-Level Planner Maths only').isVisible());
-  assert.equal(await page.locator('.examki__review').count(), 0);
+  await maths.click();
+  await page.getByRole('heading', { name: 'Examki · A-Level Planner Maths' }).waitFor();
+  assert.ok(await page.getByText('No reviews due.').isVisible());
+  assert.equal(await start.count(), 0);
 
-  // The existing database enrolment flow has produced one actually missed card. The other
-  // subject and fresh questions remain in the catalogue and have no due card.
+  // A newly enrolled miss is ready immediately on the subject's tab.
   initialCards[0].due_at = new Date(state.now).toISOString();
   state.cards.push(...initialCards);
-  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await all.click();
+  await page.getByText('1 review ready.', { exact: true }).waitFor();
+  await maths.click();
+  await page.getByRole('heading', { name: 'Examki · A-Level Planner Maths' }).waitFor();
+  await page.getByText('1 review ready.', { exact: true }).waitFor();
+  assert.equal(await maths.getAttribute('aria-current'), 'page');
+  assert.equal(await start.getAttribute('href'), '#/complete/examki/study?subject=' + subject);
+  await start.click();
+  await page.getByText('A-Level Planner Maths only', { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
   assert.ok(await page.getByText('A question you missed before.').isVisible());
   assert.equal(await page.getByText('Algebra skills').count(), 0);
@@ -231,10 +262,32 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   await page.getByRole('button', { name: 'Check for reviews' }).click();
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
   await page.getByRole('link', { name: 'Exit' }).click();
-  const tabs = page.getByRole('navigation', { name: 'Examki by subject' });
-  await tabs.getByRole('link', { name: 'A-Level Other subject' }).click();
+  await other.click();
   await page.getByRole('heading', { name: 'Examki · A-Level Other subject' }).waitFor();
-  assert.equal(await page.locator('[data-start]').count(), 0);
+  assert.ok(await page.getByText('No reviews due.').isVisible());
+  assert.equal(await start.count(), 0);
+
+  // An older Maths miss would be served first if the Other subject chip failed to scope study.
+  state.cards.push({ question_id: otherQuestion.question_id, subject_id: otherSubject, max_marks: 1,
+    revision: 0, due_at: new Date(state.now).toISOString() });
+  state.cards[0].due_at = new Date(state.now - 1000).toISOString();
+  await all.click();
+  await page.getByText('2 reviews ready.', { exact: true }).waitFor();
+  assert.equal(await start.getAttribute('href'), '#/complete/examki/study');
+  await other.click();
+  await page.getByText('1 review ready.', { exact: true }).waitFor();
+  assert.equal(await other.getAttribute('aria-current'), 'page');
+  await start.click();
+  await page.getByText('A missed question in the other subject.').waitFor();
+  assert.ok(await page.getByText('A-Level Other subject only', { exact: true }).isVisible());
+  assert.equal(await page.getByText('A question you missed before.').count(), 0);
+  await page.getByRole('link', { name: 'Exit' }).click();
+  await all.click();
+  await page.getByText('2 reviews ready.', { exact: true }).waitFor();
+  await start.click();
+  await page.getByText('A question you missed before.').waitFor();
+  assert.equal(await page.locator('.examki-focus').count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   assert.deepEqual(errors, []);
 });
 
