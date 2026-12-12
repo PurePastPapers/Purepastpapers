@@ -1,0 +1,511 @@
+-- Audit fixes: em-dashes, British English spellings, and full UK Act names (59 cards across 16 catalogues)
+-- Publishes new '2026-12-12-audit' versions preserving all stable_keys and student FSRS progress.
+-- Idempotent: safe to re-run even if already applied.
+-- Copy and run this entire file in Supabase Dashboard -> SQL Editor.
+
+begin;
+
+insert into public.flashcard_catalogue_versions (catalogue_id, version)
+select c.id, '2026-12-12-audit'
+from public.flashcard_catalogue c
+where c.id in ('AQA_ALEVEL_CS_7517_ATOMIC', 'AQA_ALEVEL_POL_7152_ARGUE', 'AQA_ALEVEL_POL_7152_CONTENT', 'AQA_ALEVEL_POL_7152_EXAMPLES', 'AQA_ALEVEL_SOC_7192_ATOMIC', 'AQA_GCSE_CHEM_8462_EXAM', 'AQA_GCSE_COMBSCI_8464_EXAM', 'AQA_GCSE_COMBSCI_8465_EXAM', 'AQA_GCSE_CS_8525_EXAM', 'EDX_ALEVEL_FMATH_9FM0_ATOMIC', 'EDX_ALEVEL_PHYS_9PH0_ATOMIC', 'EDX_ALEVEL_POL_9PL0_CONTENT', 'EDX_ALEVEL_POL_9PL0_EXAMPLES', 'OCR_ALEVEL_CHEM_H432_ATOMIC', 'OCR_ALEVEL_CS_H446_ATOMIC', 'OCR_L3_BUS_CTEC_EXAM')
+on conflict (catalogue_id, version) do nothing;
+
+with patches as (
+  select
+    elem->>'catalogue_id' as catalogue_id,
+    elem->>'stable_key' as stable_key,
+    elem->>'front' as front,
+    elem->>'back' as back
+  from jsonb_array_elements(
+    convert_from(
+      decode(
+        regexp_replace('W3siY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9TT0NfNzE5Ml9BVE9NSUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjEzMzI2
+NjAyOTE3MzciLCJmcm9udCI6IkhvdyBjYW4gc3RhdGUgcG9saWN5IHNoYXBlIGZhbWlseSBsaWZlPyIsImJhY2siOiJQb2xpY2ll
+cyBjYW4gYWx0ZXIgaW5jZW50aXZlcywgcmlnaHRzIGFuZCByZXNvdXJjZXMsIGZvciBleGFtcGxlIHRocm91Z2ggdGF4YXRpb24s
+IHdlbGZhcmUsIGhvdXNpbmcsIGNoaWxkY2FyZSBhbmQgcmVsYXRpb25zaGlwIGxhdy4ifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9B
+TEVWRUxfU09DXzcxOTJfQVRPTUlDIiwic3RhYmxlX2tleSI6ImFua2ktY2FyZDoxMzkzNTQyNTU2MjExIiwiZnJvbnQiOiJXaGF0
+IHNob3VsZCBhbiBleHBsYW5hdGlvbiBvZiBhIHJlbGlnaW91cyBvcmdhbmlzYXRpb27igJlzIGdyb3d0aCBpbmNsdWRlPyIsImJh
+Y2siOiJBIG1lY2hhbmlzbSBjb25uZWN0aW5nIGEgc29jaWFsIGNvbmRpdGlvbiB0byByZWNydWl0bWVudCBvciBjb21taXRtZW50
+IChmb3IgZXhhbXBsZSwgYSBncm91cCBtZWV0aW5nIGEgbmVlZCBmb3IgY29tbXVuaXR5KSwgcGx1cyBldmlkZW5jZSBhbmQgY29u
+c2lkZXJhdGlvbiBvZiBhbHRlcm5hdGl2ZSBleHBsYW5hdGlvbnMuIn0seyJjYXRhbG9ndWVfaWQiOiJBUUFfR0NTRV9DSEVNXzg0
+NjJfRVhBTSIsInN0YWJsZV9rZXkiOiJwcHAtYXFhX2djc2VfY2hlbV84NDYyX2V4YW06MTBmMzQ1ZTMyNWUxY2ZhOTYxYzAiLCJm
+cm9udCI6IldoYXQgaXMgdGhlIGRlcGVuZGVudCB2YXJpYWJsZSBpbiB0aGUgcmF0ZXMgcHJhY3RpY2FsPyIsImJhY2siOiJUaGUg
+dGltZSB0YWtlbiAob3Igdm9sdW1lIG9mIGdhcyBwcm9kdWNlZCksIGFzIGEgbWVhc3VyZSBvZiByYXRlLiJ9LHsiY2F0YWxvZ3Vl
+X2lkIjoiQVFBX0dDU0VfQ09NQlNDSV84NDY0X0VYQU0iLCJzdGFibGVfa2V5IjoicHBwLWFxYV9nY3NlX2NvbWJzY2lfODQ2NF9l
+eGFtOjEwZjM0NWUzMjVlMWNmYTk2MWMwIiwiZnJvbnQiOiJXaGF0IGlzIHRoZSBkZXBlbmRlbnQgdmFyaWFibGUgaW4gdGhlIHJh
+dGVzIHByYWN0aWNhbD8iLCJiYWNrIjoiVGhlIHRpbWUgdGFrZW4gKG9yIHZvbHVtZSBvZiBnYXMgcHJvZHVjZWQpLCBhcyBhIG1l
+YXN1cmUgb2YgcmF0ZS4ifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9HQ1NFX0NPTUJTQ0lfODQ2NV9FWEFNIiwic3RhYmxlX2tleSI6
+InBwcC1hcWFfZ2NzZV9jb21ic2NpXzg0NjVfZXhhbToxMGYzNDVlMzI1ZTFjZmE5NjFjMCIsImZyb250IjoiV2hhdCBpcyB0aGUg
+ZGVwZW5kZW50IHZhcmlhYmxlIGluIHRoZSByYXRlcyBwcmFjdGljYWw/IiwiYmFjayI6IlRoZSB0aW1lIHRha2VuIChvciB2b2x1
+bWUgb2YgZ2FzIHByb2R1Y2VkKSwgYXMgYSBtZWFzdXJlIG9mIHJhdGUuIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX0ZN
+QVRIXzlGTTBfQVRPTUlDIiwic3RhYmxlX2tleSI6InBwcC1hZm0tOWZtMDoxMjQ0YTA1ZGNhM2E3NDZiMDIxNSIsImZyb250Ijoi
+SW4gYSB0LWZvcm11bGEgZXF1YXRpb24sIHdoeSBtaWdodCB0aGUgcXVhZHJhdGljIGluIHQgcmVkdWNlIHRvIGEgbGluZWFyIGVx
+dWF0aW9uPyIsImJhY2siOiJUaGUgdMKyIHRlcm1zIGNhbmNlbDsgdGhpcyBzaWduYWxzIHggPSDPgCBpcyBhIGxvc3Qgc29sdXRp
+b24sIHNvIGNoZWNrIGl0IGRpcmVjdGx5LiJ9LHsiY2F0YWxvZ3VlX2lkIjoiRURYX0FMRVZFTF9GTUFUSF85Rk0wX0FUT01JQyIs
+InN0YWJsZV9rZXkiOiJwcHAtYWZtLTlmbTA6NDM2NGU3NzAxZjcxZmE5YjczNzciLCJmcm9udCI6IlJvdXRlIGluc3BlY3Rpb246
+IG9wZW4gcm91dGUgd2l0aCB0d28gb2RkIHZlcnRpY2VzOiB3aGljaCBhcmNzIHJlcGVhdD8iLCJiYWNrIjoiTm9uZTsgc3RhcnQg
+YXQgb25lIG9kZCB2ZXJ0ZXggYW5kIGZpbmlzaCBhdCB0aGUgb3RoZXIuIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX0ZN
+QVRIXzlGTTBfQVRPTUlDIiwic3RhYmxlX2tleSI6InBwcC1hZm0tOWZtMDo0NGMzYTcxNTg3NzNiYzlmYzI1MyIsImZyb250Ijoi
+U2hvcnRlc3QgcGF0aCBiZXR3ZWVuIHR3byBvZGQgdmVydGljZXMgbWF5IHBhc3MgdGhyb3VnaCBvdGhlcnM6IGhvdyBpcyBpdCBy
+ZXBlYXRlZD8iLCJiYWNrIjoiQWxsIGFyY3Mgb24gdGhhdCBzaG9ydGVzdCBwYXRoIGFyZSByZXBlYXRlZC4ifSx7ImNhdGFsb2d1
+ZV9pZCI6IkVEWF9BTEVWRUxfRk1BVEhfOUZNMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWFmbS05Zm0wOjc2ZmM5OGUyMDk4
+MmE5ODhlOGViIiwiZnJvbnQiOiJSb3V0ZSBpbnNwZWN0aW9uOiA0IG9kZCB2ZXJ0aWNlcyBBLCBCLCBDLCBEOiB3aGF0IHBhaXJp
+bmdzIGFyZSBjb21wYXJlZD8iLCJiYWNrIjoiQUIgKyBDRCwgQUMgKyBCRCwgQUQgKyBCQy4ifSx7ImNhdGFsb2d1ZV9pZCI6IkVE
+WF9BTEVWRUxfRk1BVEhfOUZNMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWFmbS05Zm0wOjk0M2UyOTY3MWQyOWVhMDMwOWY1
+IiwiZnJvbnQiOiJWb2x1bWUgZ2VuZXJhdGVkIGJ5IHJvdGF0aW5nIHRoZSByZWdpb24gYmV0d2VlbiB5ID0gZih4KSBhbmQgdGhl
+IHktYXhpcyBhYm91dCB0aGUgeC1heGlzOiB0eXBpY2FsIGFwcHJvYWNoPyIsImJhY2siOiJTcGxpdCBpbnRvIGEgY3lsaW5kZXIg
+KG9yIGNvbmUpIGFuZCBhIHNvbGlkIG9mIHJldm9sdXRpb24gYW5kIGFkZC9zdWJ0cmFjdC4ifSx7ImNhdGFsb2d1ZV9pZCI6IkVE
+WF9BTEVWRUxfRk1BVEhfOUZNMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWFmbS05Zm0wOmZhMzg4ZjlkY2I4NDBiMTZhNDRm
+IiwiZnJvbnQiOiJTaG9ydGVzdCBkaXN0YW5jZSBiZXR3ZWVuIHNrZXcgbGluZXM6IHdoYXQgcGVycGVuZGljdWxhcml0eSBjb25k
+aXRpb24gZG9lcyB0aGUgY29tbW9uIHBlcnBlbmRpY3VsYXIgc2F0aXNmeT8iLCJiYWNrIjoiUFHCt2TigoEgPSAwIGFuZCBQUcK3
+ZOKCgiA9IDAgZm9yIFAsIFEgb24gdGhlIHR3byBsaW5lcy4ifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVWRUxfRk1BVEhfOUZN
+MF9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWFmbS05Zm0wOmZlYWMxYzA3YmZlMTAzNGVlNjE2IiwiZnJvbnQiOiJJdGVtcyA4
+LCA3LCAxNCwgOSwgNiwgOSwgNSwgMTUsIDYsIDcsIDggaW4gYmlucyBvZiBzaXplIDIwOiBsb3dlciBib3VuZD8iLCJiYWNrIjoi
+U3VtIDk0LzIwID0gNC43LCBzbyA1IGJpbnMuIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BIWVNfOVBIMF9BVE9NSUMi
+LCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3OTIyNTc2OTc3NzUiLCJmcm9udCI6IkhvdyBkb2VzIHZpc2Nvc2l0eSBxdWFudGlm
+eSBmbHVpZCBiZWhhdmlvdXI/IiwiYmFjayI6IlZpc2Nvc2l0eSBtZWFzdXJlcyByZXNpc3RhbmNlIHRvIHNoZWFyIG9yIGZsb3cu
+In0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BIWVNfOVBIMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3
+OTIyNTc2OTc3ODgiLCJmcm9udCI6IldoYXQgZGlzdGluZ3Vpc2hlcyBwbGFzdGljIGRlZm9ybWF0aW9uIGZyb20gZWxhc3RpYyBi
+ZWhhdmlvdXI/IiwiYmFjayI6IlBlcm1hbmVudCBzaGFwZSBvciBsZW5ndGggY2hhbmdlIHJlbWFpbnMgYWZ0ZXIgdW5sb2FkaW5n
+LiJ9LHsiY2F0YWxvZ3VlX2lkIjoiRURYX0FMRVZFTF9QSFlTXzlQSDBfQVRPTUlDIiwic3RhYmxlX2tleSI6ImFua2ktY2FyZDox
+NzkyMjU3Njk3ODQxIiwiZnJvbnQiOiJXaGljaCB0d28gdHlwZXMgb2Ygd2F2ZXMgZXhlbXBsaWZ5IHRyYW5zdmVyc2UgYmVoYXZp
+b3VyPyIsImJhY2siOiJFbGVjdHJvbWFnbmV0aWMgYW5kIGlkZWFsaXNlZCBzdXJmYWNlIHdhdmVzLiJ9LHsiY2F0YWxvZ3VlX2lk
+IjoiRURYX0FMRVZFTF9QSFlTXzlQSDBfQVRPTUlDIiwic3RhYmxlX2tleSI6ImFua2ktY2FyZDoxNzkyMjU3Njk3ODc0IiwiZnJv
+bnQiOiJIb3cgaXMgZGlmZnJhY3Rpb24gZGVmaW5lZCByZWdhcmRpbmcgd2F2ZSBiZWhhdmlvdXI/IiwiYmFjayI6IkRpZmZyYWN0
+aW9uIGlzIHRoZSBzcHJlYWRpbmcgb2Ygd2F2ZXMgdGhyb3VnaCBnYXBzIG9yIGFyb3VuZCBvYnN0YWNsZXMvZWRnZXMuIn0seyJj
+YXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BIWVNfOVBIMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3OTIyNTc2
+OTgwOTEiLCJmcm9udCI6IldoYXQgaXMgdGhlIGJlaGF2aW91ciBvZiBjaGFyZ2luZyBjdXJyZW50IG1hZ25pdHVkZSBvdmVyIHRp
+bWUgZm9yIGEgY2FwYWNpdG9yIGNoYXJnZWQgdGhyb3VnaCBjb25zdGFudCByZXNpc3RhbmNlPyIsImJhY2siOiJJdCBzdGFydHMg
+YXQgYSBtYXhpbXVtIGFuZCBkZWNheXMgZXhwb25lbnRpYWxseSB0b3dhcmRzIHplcm8uIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhf
+QUxFVkVMX1BIWVNfOVBIMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3OTIyNTc2OTgyNDUiLCJmcm9udCI6Ikhv
+dyBkb2VzIHN0ZWxsYXIgdGVtcGVyYXR1cmUgcmVsYXRlIHRvIGJsYWNrLWJvZHkgcGVhayB3YXZlbGVuZ3RoIGFuZCBhcHBhcmVu
+dCBjb2xvdXI/IiwiYmFjayI6IkhvdHRlciBzdGFycyBwZWFrIGF0IHNob3J0ZXIgd2F2ZWxlbmd0aHMgYW5kIGFwcGVhciBibHVl
+cjsgY29vbGVyIHN0YXJzIGFwcGVhciByZWRkZXIuIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BIWVNfOVBIMF9BVE9N
+SUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3OTIyNTc2OTgzMDAiLCJmcm9udCI6IlVuZGVyIHdoYXQgY29uZGl0aW9ucyBk
+byByZWFsIGdhc2VzIGFwcHJveGltYXRlIGlkZWFsIGJlaGF2aW91cj8iLCJiYWNrIjoiTG93IGRlbnNpdHkgb3IgcHJlc3N1cmUg
+YW5kIGhpZ2ggdGVtcGVyYXR1cmUsIGF3YXkgZnJvbSBjb25kZW5zYXRpb24uIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVM
+X1BIWVNfOVBIMF9BVE9NSUMiLCJzdGFibGVfa2V5IjoiYW5raS1jYXJkOjE3OTIyNTc2OTg4MjQiLCJmcm9udCI6IldoYXQgaW5p
+dGlhbCBjb25kaXRpb24gbXVzdCBiZSB2ZXJpZmllZCBiZWZvcmUgYW5hbHlzaW5nIHRlcm1pbmFsIHNwZWVkIGluIHZpc2Nvc2l0
+eSBleHBlcmltZW50cz8iLCJiYWNrIjoiVmVyaWZ5IGVxdWFsIHN1Y2Nlc3NpdmUgc3BlZWRzIGFmdGVyIHBsYWNpbmcgZmlyc3Qg
+bWFya2VyIGJlbG93IGxpcXVpZCBzdXJmYWNlLiJ9LHsiY2F0YWxvZ3VlX2lkIjoiT0NSX0FMRVZFTF9DSEVNX0g0MzJfQVRPTUlD
+Iiwic3RhYmxlX2tleSI6ImFua2ktY2FyZDoxNzk1NTEwMDk3MTc5IiwiZnJvbnQiOiI8cD5Ib3cgY2FuIGNvbmNlbnRyYXRpb27i
+gJN0aW1lIGN1cnZlIHNoYXBlIGlkZW50aWZ5IHplcm8tIGFuZCBmaXJzdC1vcmRlciBiZWhhdmlvdXIgd2l0aCByZXNwZWN0IHRv
+IGEgcmVhY3RhbnQ/PC9wPiIsImJhY2siOiI8cD5aZXJvIG9yZGVyOiBjb25jZW50cmF0aW9uIGRlY3JlYXNlcyBsaW5lYXJseSB3
+aXRoIHRpbWUgKGNvbnN0YW50IGdyYWRpZW50KS4gRmlyc3Qgb3JkZXI6IGNvbmNlbnRyYXRpb24gZGVjcmVhc2VzIGV4cG9uZW50
+aWFsbHk7IGl0cyBncmFkaWVudCBiZWNvbWVzIGxlc3Mgc3RlZXAgYXMgY29uY2VudHJhdGlvbiBmYWxscy48L3A+In0seyJjYXRh
+bG9ndWVfaWQiOiJBUUFfQUxFVkVMX0NTXzc1MTdfQVRPTUlDIiwic3RhYmxlX2tleSI6InBwcC1hY3MtNzUxNzpiZmNlMGFmMDk0
+YmM4OGM1N2U2NSIsImZyb250IjoiR2l2ZSBhIGxlZ2FsIGlzc3VlIGZyb20gY29sbGVjdGluZyBjdXN0b21lciBkYXRhLiIsImJh
+Y2siOiJEYXRhIHByb3RlY3Rpb24gbGF3IChlLmcuIFVLIEdEUFIgLyBEYXRhIFByb3RlY3Rpb24gQWN0IDIwMTgpIHJlcXVpcmVz
+IGxhd2Z1bCwgbGltaXRlZCwgc2VjdXJlIHByb2Nlc3NpbmcgYW5kIGNvbnNlbnQuIn0seyJjYXRhbG9ndWVfaWQiOiJBUUFfQUxF
+VkVMX1BPTF83MTUyX0FSR1VFIiwic3RhYmxlX2tleSI6InBwcC1wb2wtNzE1Mi1hcmd1ZTowOWM3ZGY0MGEwZjkyMjYwY2Y2ZiIs
+ImZyb250IjoiQWdhaW5zdCAndGhlIFVLIG5lZWRzIGEgY29kaWZpZWQgY29uc3RpdHV0aW9uJzogd2hhdCBhbHJlYWR5IHByb3Rl
+Y3RzIHJpZ2h0cyB3aXRob3V0IG9uZT8iLCJiYWNrIjoiVGhlIEh1bWFuIFJpZ2h0cyBBY3QgMTk5OCBhbmQganVkaWNpYWwgcmV2
+aWV3LCBhcyBpbiB0aGUgQmVsbWFyc2ggY2FzZSJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xfNzE1Ml9BUkdVRSIs
+InN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItYXJndWU6NTNhNGFjYWJmMzVkYTNkYzMyZTciLCJmcm9udCI6IkZvciAndGhlIFVL
+IG5lZWRzIGEgY29kaWZpZWQgY29uc3RpdHV0aW9uJzogd2hhdCBkb2VzIHRoZSByZXBlYWwgb2YgdGhlIEZpeGVkLXRlcm0gUGFy
+bGlhbWVudHMgQWN0IDIwMTEgc2hvdz8iLCJiYWNrIjoiTWFqb3IgY29uc3RpdHV0aW9uYWwgcnVsZXMgY2FuIGJlIHVuZG9uZSBi
+eSBhbnkgZ292ZXJubWVudCB3aXRoIGEgQ29tbW9ucyBtYWpvcml0eSJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xf
+NzE1Ml9BUkdVRSIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItYXJndWU6NTgxZGUxOWMyYjk2YWYxOTZlZTkiLCJmcm9udCI6
+IkZvciAndGhlIFVLIG5lZWRzIGEgY29kaWZpZWQgY29uc3RpdHV0aW9uJzogd2h5IGFyZSByaWdodHMgYXQgcmlzayB1bmRlciBw
+YXJsaWFtZW50YXJ5IHNvdmVyZWlnbnR5PyIsImJhY2siOiJQYXJsaWFtZW50IGNvdWxkIHJlcGVhbCB0aGUgSHVtYW4gUmlnaHRz
+IEFjdCAxOTk4IGJ5IGFuIG9yZGluYXJ5IEFjdCJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xfNzE1Ml9BUkdVRSIs
+InN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItYXJndWU6NjIxMzk0ZDExN2VkOGUzYWJkNTMiLCJmcm9udCI6IlNpZ25pZmljYW5j
+ZTogd2h5IGlzIHRoZSBIdW1hbiBSaWdodHMgQWN0IDE5OTggc2VlbiBhcyB0aGUgbW9zdCBpbXBvcnRhbnQgc291cmNlIG9mIFVL
+IHJpZ2h0cz8iLCJiYWNrIjoiSXQgbGV0cyBVSyBjb3VydHMgYXBwbHkgRUNIUiByaWdodHMgZGlyZWN0bHkgd2l0aG91dCBnb2lu
+ZyB0byBTdHJhc2JvdXJnIn0seyJjYXRhbG9ndWVfaWQiOiJBUUFfQUxFVkVMX1BPTF83MTUyX0FSR1VFIiwic3RhYmxlX2tleSI6
+InBwcC1wb2wtNzE1Mi1hcmd1ZTphYjIwNmU5NzgxNTZhNzk4OTBmNyIsImZyb250IjoiRWZmZWN0aXZlbmVzczogd2h5IGRvIFVL
+IGdyb3VwcyB1c2UgdGhlIGNvdXJ0cyBtb3JlIHNpbmNlIDIwMDA/IiwiYmFjayI6IlRoZSBIdW1hbiBSaWdodHMgQWN0IDE5OTgg
+bGV0cyBncm91cHMgbGlrZSBMaWJlcnR5IGNoYWxsZW5nZSBnb3Zlcm5tZW50IHBvbGljeSJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFB
+X0FMRVZFTF9QT0xfNzE1Ml9DT05URU5UIiwic3RhYmxlX2tleSI6InBwcC1wb2wtNzE1Mi1jb250ZW50OjBiMTg2YzliZDA1ZmQ4
+YzNkOTIzIiwiZnJvbnQiOiJDYW4gdGhlIFVLIEh1bWFuIFJpZ2h0cyBBY3QgMTk5OCBiZSByZXBlYWxlZCBieSBhbiBvcmRpbmFy
+eSBBY3Q/IiwiYmFjayI6IlllcyJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xfNzE1Ml9DT05URU5UIiwic3RhYmxl
+X2tleSI6InBwcC1wb2wtNzE1Mi1jb250ZW50OjFkM2QwYTgyMmVlN2U5YWZlY2E3IiwiZnJvbnQiOiJVbmRlciBzZWN0aW9uIDQg
+b2YgdGhlIEh1bWFuIFJpZ2h0cyBBY3QgMTk5OCwgd2hhdCBjYW4gc2VuaW9yIGNvdXJ0cyBpc3N1ZSB3aGVuIGEgbGF3IGJyZWFj
+aGVzIHRoZSBFQ0hSPyIsImJhY2siOiJBIGRlY2xhcmF0aW9uIG9mIGluY29tcGF0aWJpbGl0eSJ9LHsiY2F0YWxvZ3VlX2lkIjoi
+QVFBX0FMRVZFTF9QT0xfNzE1Ml9DT05URU5UIiwic3RhYmxlX2tleSI6InBwcC1wb2wtNzE1Mi1jb250ZW50OjIzN2E5ZWE3MGVi
+NDAxYzRiODZlIiwiZnJvbnQiOiJXaGF0IGNhbiB0aGUgVUsgU3VwcmVtZSBDb3VydCBkbyBpZiBhbiBBY3QgYnJlYWNoZXMgdGhl
+IEh1bWFuIFJpZ2h0cyBBY3QgMTk5OD8iLCJiYWNrIjoiSXNzdWUgYSBkZWNsYXJhdGlvbiBvZiBpbmNvbXBhdGliaWxpdHkifSx7
+ImNhdGFsb2d1ZV9pZCI6IkFRQV9BTEVWRUxfUE9MXzcxNTJfQ09OVEVOVCIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItY29u
+dGVudDpmOTQ1OTY0Y2E4MTU0MTFkMTkxNiIsImZyb250IjoiVW5kZXIgc2VjdGlvbiAzIG9mIHRoZSBIdW1hbiBSaWdodHMgQWN0
+IDE5OTgsIGhvdyBtdXN0IGNvdXJ0cyByZWFkIGxlZ2lzbGF0aW9uPyIsImJhY2siOiJDb21wYXRpYmx5IHdpdGggQ29udmVudGlv
+biByaWdodHMgd2hlcmV2ZXIgcG9zc2libGUifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9BTEVWRUxfUE9MXzcxNTJfRVhBTVBMRVMi
+LCJzdGFibGVfa2V5IjoicHBwLXBvbC03MTUyLWV4YW1wbGVzOjE5YzBiYmFjNDIzZDRhYTVhZmVhIiwiZnJvbnQiOiJXaHkgaXMg
+dGhlIHJlcGVhbCBvZiB0aGUgRml4ZWQtdGVybSBQYXJsaWFtZW50cyBBY3QgMjAxMSBldmlkZW5jZSB0aGF0IHRoZSBVSyBjb25z
+dGl0dXRpb24gaXMgZmxleGlibGU/IiwiYmFjayI6IkEgbWFqb3IgY29uc3RpdHV0aW9uYWwgY2hhbmdlIHdhcyB1bmRvbmUgYnkg
+YW4gb3JkaW5hcnkgQWN0IHdpdGhpbiAxMSB5ZWFycyJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xfNzE1Ml9FWEFN
+UExFUyIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItZXhhbXBsZXM6NTUzN2E3ZGFlZDhlY2M3OTllYWIiLCJmcm9udCI6Ildo
+aWNoIDIwMjIgQWN0IHJlcGVhbGVkIHRoZSBGaXhlZC10ZXJtIFBhcmxpYW1lbnRzIEFjdCAyMDExIGFuZCByZXN0b3JlZCB0aGUg
+UE0ncyBwb3dlciB0byBjYWxsIGVsZWN0aW9ucz8iLCJiYWNrIjoiVGhlIERpc3NvbHV0aW9uIGFuZCBDYWxsaW5nIG9mIFBhcmxp
+YW1lbnQgQWN0IDIwMjIifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9BTEVWRUxfUE9MXzcxNTJfRVhBTVBMRVMiLCJzdGFibGVfa2V5
+IjoicHBwLXBvbC03MTUyLWV4YW1wbGVzOjc0YzNhNmY3YTU5Y2EwNzgwMGZiIiwiZnJvbnQiOiJXaGljaCBVSyBjaGFuZ2UgaW4g
+MjAyMiBzaG93cyBob3cgZWFzaWx5IHRoZSBVSyBjb25zdGl0dXRpb24gY2FuIGJlIGFsdGVyZWQ/IiwiYmFjayI6IlJlcGVhbGlu
+ZyB0aGUgRml4ZWQtdGVybSBQYXJsaWFtZW50cyBBY3QgMjAxMSJ9LHsiY2F0YWxvZ3VlX2lkIjoiQVFBX0FMRVZFTF9QT0xfNzE1
+Ml9FWEFNUExFUyIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTcxNTItZXhhbXBsZXM6OTE4ZTAxZDQ3ZjI1YWNkNzBjZTUiLCJmcm9u
+dCI6IldoZW4gZGlkIHRoZSBIdW1hbiBSaWdodHMgQWN0IDE5OTggY29tZSBpbnRvIGZvcmNlPyIsImJhY2siOiJPY3RvYmVyIDIw
+MDAifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9BTEVWRUxfUE9MXzcxNTJfRVhBTVBMRVMiLCJzdGFibGVfa2V5IjoicHBwLXBvbC03
+MTUyLWV4YW1wbGVzOmJhYjhmOTkxNGY0ZmQ3YTYzNTI1IiwiZnJvbnQiOiJXaGljaCAyMDIyIGJpbGwsIGxhdGVyIGRyb3BwZWQs
+IHdvdWxkIGhhdmUgcmVwbGFjZWQgdGhlIEh1bWFuIFJpZ2h0cyBBY3QgMTk5OD8iLCJiYWNrIjoiVGhlIEJpbGwgb2YgUmlnaHRz
+IEJpbGwifSx7ImNhdGFsb2d1ZV9pZCI6IkFRQV9HQ1NFX0NTXzg1MjVfRVhBTSIsInN0YWJsZV9rZXkiOiJwcHAtYXFhX2djc2Vf
+Y3NfODUyNV9leGFtOjE3YWFiYzA3OWRkM2FjNWIyYTBiIiwiZnJvbnQiOiJXaGF0IGRvZXMgdGhlIERhdGEgUHJvdGVjdGlvbiBB
+Y3QgMjAxOCByZXF1aXJlPyIsImJhY2siOiJQZXJzb25hbCBkYXRhIG11c3QgYmUgdXNlZCBmYWlybHksIGxhd2Z1bGx5LCBrZXB0
+IHNlY3VyZSwgYWNjdXJhdGUsIG5vdCBrZXB0IGxvbmdlciB0aGFuIG5lZWRlZC4ifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVW
+RUxfUE9MXzlQTDBfQ09OVEVOVCIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTlwbDAtY29udGVudDoyNTI1MmY2ZTEyMTZkMzBiZGYz
+ZiIsImZyb250IjoiQ2FuIHRoZSBVSyBIdW1hbiBSaWdodHMgQWN0IDE5OTggYmUgcmVwZWFsZWQgYnkgYW4gb3JkaW5hcnkgQWN0
+PyIsImJhY2siOiJZZXMifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVWRUxfUE9MXzlQTDBfQ09OVEVOVCIsInN0YWJsZV9rZXki
+OiJwcHAtcG9sLTlwbDAtY29udGVudDo3YWY2MWRlOWUwZWZmZDkxYzRjNiIsImZyb250IjoiVW5kZXIgc2VjdGlvbiAzIG9mIHRo
+ZSBIdW1hbiBSaWdodHMgQWN0IDE5OTgsIGhvdyBtdXN0IGNvdXJ0cyByZWFkIGxlZ2lzbGF0aW9uPyIsImJhY2siOiJDb21wYXRp
+Ymx5IHdpdGggQ29udmVudGlvbiByaWdodHMgd2hlcmV2ZXIgcG9zc2libGUifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVWRUxf
+UE9MXzlQTDBfQ09OVEVOVCIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTlwbDAtY29udGVudDphODkxYjdlNTA0NmUwZDFlNmQxYyIs
+ImZyb250IjoiQ2FuIFVLIGNvdXJ0cyBzdHJpa2UgZG93biBBY3RzIG9mIFBhcmxpYW1lbnQgdW5kZXIgdGhlIEh1bWFuIFJpZ2h0
+cyBBY3QgMTk5OD8iLCJiYWNrIjoiTm8sIHRoZXkgY2FuIG9ubHkgaXNzdWUgYSBkZWNsYXJhdGlvbiBvZiBpbmNvbXBhdGliaWxp
+dHkuIn0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BPTF85UEwwX0NPTlRFTlQiLCJzdGFibGVfa2V5IjoicHBwLXBvbC05
+cGwwLWNvbnRlbnQ6YjBkM2NhNTRmNmJkMTlmYmMzZmYiLCJmcm9udCI6IlVuZGVyIHNlY3Rpb24gNCBvZiB0aGUgSHVtYW4gUmln
+aHRzIEFjdCAxOTk4LCB3aGF0IGNhbiBzZW5pb3IgY291cnRzIGlzc3VlIHdoZW4gYSBsYXcgYnJlYWNoZXMgdGhlIEVDSFI/Iiwi
+YmFjayI6IkEgZGVjbGFyYXRpb24gb2YgaW5jb21wYXRpYmlsaXR5In0seyJjYXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BPTF85
+UEwwX0NPTlRFTlQiLCJzdGFibGVfa2V5IjoicHBwLXBvbC05cGwwLWNvbnRlbnQ6YjY0YzY4ZTg1ZjMzMWFhZjRjNWYiLCJmcm9u
+dCI6IldoYXQgY2FuIHRoZSBVSyBTdXByZW1lIENvdXJ0IGRvIGlmIGFuIEFjdCBicmVhY2hlcyB0aGUgSHVtYW4gUmlnaHRzIEFj
+dCAxOTk4PyIsImJhY2siOiJJc3N1ZSBhIGRlY2xhcmF0aW9uIG9mIGluY29tcGF0aWJpbGl0eSJ9LHsiY2F0YWxvZ3VlX2lkIjoi
+RURYX0FMRVZFTF9QT0xfOVBMMF9FWEFNUExFUyIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTlwbDAtZXhhbXBsZXM6MzdlYTk2YTg5
+NmIxNDM5OTUyMzgiLCJmcm9udCI6IldoaWNoIDIwMjIgQWN0IHJlcGVhbGVkIHRoZSBGaXhlZC10ZXJtIFBhcmxpYW1lbnRzIEFj
+dCAyMDExIGFuZCByZXN0b3JlZCB0aGUgUE0ncyBwb3dlciB0byBjYWxsIGVsZWN0aW9ucz8iLCJiYWNrIjoiVGhlIERpc3NvbHV0
+aW9uIGFuZCBDYWxsaW5nIG9mIFBhcmxpYW1lbnQgQWN0IDIwMjIifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVWRUxfUE9MXzlQ
+TDBfRVhBTVBMRVMiLCJzdGFibGVfa2V5IjoicHBwLXBvbC05cGwwLWV4YW1wbGVzOjc1ZDg2YTk4YTkzYTZhODVjNDkwIiwiZnJv
+bnQiOiJXaGljaCAyMDIyIGJpbGwsIGxhdGVyIGRyb3BwZWQsIHdvdWxkIGhhdmUgcmVwbGFjZWQgdGhlIEh1bWFuIFJpZ2h0cyBB
+Y3QgMTk5OD8iLCJiYWNrIjoiVGhlIEJpbGwgb2YgUmlnaHRzIEJpbGwifSx7ImNhdGFsb2d1ZV9pZCI6IkVEWF9BTEVWRUxfUE9M
+XzlQTDBfRVhBTVBMRVMiLCJzdGFibGVfa2V5IjoicHBwLXBvbC05cGwwLWV4YW1wbGVzOjkwMWMwNDNjNTAzMDgzYzkxMGRiIiwi
+ZnJvbnQiOiJXaGljaCBVSyBjaGFuZ2UgaW4gMjAyMiBzaG93cyBob3cgZWFzaWx5IHRoZSBVSyBjb25zdGl0dXRpb24gY2FuIGJl
+IGFsdGVyZWQ/IiwiYmFjayI6IlJlcGVhbGluZyB0aGUgRml4ZWQtdGVybSBQYXJsaWFtZW50cyBBY3QgMjAxMSJ9LHsiY2F0YWxv
+Z3VlX2lkIjoiRURYX0FMRVZFTF9QT0xfOVBMMF9FWEFNUExFUyIsInN0YWJsZV9rZXkiOiJwcHAtcG9sLTlwbDAtZXhhbXBsZXM6
+YThhNDlmOWViNzU4OGJjM2EwYmYiLCJmcm9udCI6IldoeSBpcyB0aGUgcmVwZWFsIG9mIHRoZSBGaXhlZC10ZXJtIFBhcmxpYW1l
+bnRzIEFjdCAyMDExIGV2aWRlbmNlIHRoYXQgdGhlIFVLIGNvbnN0aXR1dGlvbiBpcyBmbGV4aWJsZT8iLCJiYWNrIjoiQSBtYWpv
+ciBjb25zdGl0dXRpb25hbCBjaGFuZ2Ugd2FzIHVuZG9uZSBieSBhbiBvcmRpbmFyeSBBY3Qgd2l0aGluIDExIHllYXJzIn0seyJj
+YXRhbG9ndWVfaWQiOiJFRFhfQUxFVkVMX1BPTF85UEwwX0VYQU1QTEVTIiwic3RhYmxlX2tleSI6InBwcC1wb2wtOXBsMC1leGFt
+cGxlczpjMGY0YTUwNjI5ODdhMzAzMzcwZiIsImZyb250IjoiV2hlbiBkaWQgdGhlIEh1bWFuIFJpZ2h0cyBBY3QgMTk5OCBjb21l
+IGludG8gZm9yY2U/IiwiYmFjayI6Ik9jdG9iZXIgMjAwMCJ9LHsiY2F0YWxvZ3VlX2lkIjoiT0NSX0FMRVZFTF9DU19INDQ2X0FU
+T01JQyIsInN0YWJsZV9rZXkiOiJwcHAtY3MtaDQ0Ni1hdG9taWM6MDI4OTMwMGJlNmUyYTJmNmM0MzUiLCJmcm9udCI6IkRhdGEg
+UHJvdGVjdGlvbiBBY3QgMjAxODogd2hhdCBpcyBhIGRhdGEgc3ViamVjdD8iLCJiYWNrIjoiVGhlIHBlcnNvbiB0aGUgZGF0YSBp
+cyBhYm91dC4ifSx7ImNhdGFsb2d1ZV9pZCI6Ik9DUl9BTEVWRUxfQ1NfSDQ0Nl9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWNz
+LWg0NDYtYXRvbWljOjI4Yjk5Y2E4ZWFjZjg0ZWFlYTQ0IiwiZnJvbnQiOiJEYXRhIFByb3RlY3Rpb24gQWN0IDIwMTggcHJpbmNp
+cGxlOiBob3cgbXVjaCBkYXRhIHNob3VsZCBiZSBjb2xsZWN0ZWQ/IiwiYmFjayI6Ik9ubHkgd2hhdCBpcyBhZGVxdWF0ZSBhbmQg
+cmVsZXZhbnQsIG5vdCBleGNlc3NpdmUsIGZvciB0aGUgcHVycG9zZS4ifSx7ImNhdGFsb2d1ZV9pZCI6Ik9DUl9BTEVWRUxfQ1Nf
+SDQ0Nl9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWNzLWg0NDYtYXRvbWljOjU1MjYxNjY1ZWY4NjZhNGY5NDc3IiwiZnJvbnQi
+OiJEYXRhIFByb3RlY3Rpb24gQWN0IDIwMTggcHJpbmNpcGxlOiB3aGVyZSBtdXN0IHBlcnNvbmFsIGRhdGEgbm90IGJlIHNlbnQ/
+IiwiYmFjayI6Ik91dHNpZGUgdGhlIEV1cm9wZWFuIEVjb25vbWljIEFyZWEgd2l0aG91dCBhZGVxdWF0ZSBwcm90ZWN0aW9uLiJ9
+LHsiY2F0YWxvZ3VlX2lkIjoiT0NSX0FMRVZFTF9DU19INDQ2X0FUT01JQyIsInN0YWJsZV9rZXkiOiJwcHAtY3MtaDQ0Ni1hdG9t
+aWM6NmU4N2VjNmUyN2NkNjI4NDJmMDYiLCJmcm9udCI6IkRhdGEgUHJvdGVjdGlvbiBBY3QgMjAxODogd2hhdCB0eXBlIG9mIGRh
+dGEgZG9lcyBpdCBwcm90ZWN0PyIsImJhY2siOiJQZXJzb25hbCBkYXRhIGFib3V0IGxpdmluZywgaWRlbnRpZmlhYmxlIHBlb3Bs
+ZS4ifSx7ImNhdGFsb2d1ZV9pZCI6Ik9DUl9BTEVWRUxfQ1NfSDQ0Nl9BVE9NSUMiLCJzdGFibGVfa2V5IjoicHBwLWNzLWg0NDYt
+YXRvbWljOmI4NGQwNTMwMzFkNjIyOWU2MmNkIiwiZnJvbnQiOiJEYXRhIFByb3RlY3Rpb24gQWN0IDIwMTg6IHdoYXQgcmlnaHQg
+ZG8gZGF0YSBzdWJqZWN0cyBoYXZlIGFib3V0IHRoZWlyIGRhdGE/IiwiYmFjayI6IlRvIHNlZSB0aGUgZGF0YSBoZWxkIGFib3V0
+IHRoZW0uIn0seyJjYXRhbG9ndWVfaWQiOiJPQ1JfQUxFVkVMX0NTX0g0NDZfQVRPTUlDIiwic3RhYmxlX2tleSI6InBwcC1jcy1o
+NDQ2LWF0b21pYzpjNDU4N2I3ZmVhNDZkYzVmNjBjYyIsImZyb250IjoiRGF0YSBQcm90ZWN0aW9uIEFjdCAyMDE4IHByaW5jaXBs
+ZTogaG93IGxvbmcgc2hvdWxkIGRhdGEgYmUga2VwdD8iLCJiYWNrIjoiTm8gbG9uZ2VyIHRoYW4gbmVjZXNzYXJ5LiJ9LHsiY2F0
+YWxvZ3VlX2lkIjoiT0NSX0FMRVZFTF9DU19INDQ2X0FUT01JQyIsInN0YWJsZV9rZXkiOiJwcHAtY3MtaDQ0Ni1hdG9taWM6Yzg4
+Y2M1N2UwZThlNzZiMjRhNTEiLCJmcm9udCI6IkRhdGEgUHJvdGVjdGlvbiBBY3QgMjAxOCBwcmluY2lwbGU6IHdoYXQgbXVzdCBw
+ZXJzb25hbCBkYXRhIGJlIGtlcHQ/IiwiYmFjayI6IkFjY3VyYXRlIGFuZCB1cCB0byBkYXRlLiJ9LHsiY2F0YWxvZ3VlX2lkIjoi
+T0NSX0FMRVZFTF9DU19INDQ2X0FUT01JQyIsInN0YWJsZV9rZXkiOiJwcHAtY3MtaDQ0Ni1hdG9taWM6ZjcxMmY2MGYwMWY0NjBh
+ZDY1YjIiLCJmcm9udCI6IkRhdGEgUHJvdGVjdGlvbiBBY3QgMjAxODogd2hhdCBpcyBhIGRhdGEgY29udHJvbGxlcj8iLCJiYWNr
+IjoiVGhlIHBlcnNvbiBvciBvcmdhbmlzYXRpb24gdGhhdCBkZWNpZGVzIGhvdyBhbmQgd2h5IHBlcnNvbmFsIGRhdGEgaXMgcHJv
+Y2Vzc2VkLiJ9LHsiY2F0YWxvZ3VlX2lkIjoiT0NSX0FMRVZFTF9DU19INDQ2X0FUT01JQyIsInN0YWJsZV9rZXkiOiJwcHAtY3Mt
+aDQ0Ni1hdG9taWM6ZmVkODRmNDcwZTg3NDU3YTAwZTMiLCJmcm9udCI6IkRhdGEgUHJvdGVjdGlvbiBBY3QgMjAxOCBwcmluY2lw
+bGU6IGhvdyBtdXN0IHBlcnNvbmFsIGRhdGEgYmUgcHJvdGVjdGVkPyIsImJhY2siOiJLZXB0IHNlY3VyZSBhZ2FpbnN0IGxvc3Mg
+b3IgdW5hdXRob3Jpc2VkIGFjY2Vzcy4ifSx7ImNhdGFsb2d1ZV9pZCI6Ik9DUl9MM19CVVNfQ1RFQ19FWEFNIiwic3RhYmxlX2tl
+eSI6InBwcC1jdGVjYnVzLWV4YW06M2NjYmM5YWJhYjQxNDliNmVlMDkiLCJmcm9udCI6Ik5hdGlvbmFsIE1pbmltdW0gV2FnZSBB
+Y3QgMTk5ODogd2hhdCBkb2VzIGl0IHNldD8iLCJiYWNrIjoiVGhlIGxvd2VzdCBob3VybHkgcGF5IGVtcGxveWVycyBjYW4gbGVn
+YWxseSBwYXksIGJ5IGFnZS4ifSx7ImNhdGFsb2d1ZV9pZCI6Ik9DUl9MM19CVVNfQ1RFQ19FWEFNIiwic3RhYmxlX2tleSI6InBw
+cC1jdGVjYnVzLWV4YW06NTM4ZTJjOTZkMTFlODc4MDY0MjQiLCJmcm9udCI6IkRhdGEgUHJvdGVjdGlvbiBBY3QgMjAxODogd2hh
+dCBtdXN0IGJ1c2luZXNzZXMgZG8gd2l0aCBwZXJzb25hbCBkYXRhPyIsImJhY2siOiJLZWVwIGl0IHNlY3VyZSwgYWNjdXJhdGUg
+YW5kIG9ubHkgdXNlIGl0IGZvciB0aGUgc3RhdGVkIHB1cnBvc2UuIn0seyJjYXRhbG9ndWVfaWQiOiJPQ1JfTDNfQlVTX0NURUNf
+RVhBTSIsInN0YWJsZV9rZXkiOiJwcHAtY3RlY2J1cy1leGFtOmFlNWFhNTA5MDI4NTBiMzI5M2FkIiwiZnJvbnQiOiJIZWFsdGgg
+YW5kIFNhZmV0eSBhdCBXb3JrIEFjdCAxOTc0OiB3aGF0IG11c3QgZW1wbG95ZWVzIGRvPyIsImJhY2siOiJUYWtlIHJlYXNvbmFi
+bGUgY2FyZSBvZiB0aGVtc2VsdmVzIGFuZCBvdGhlcnMgYW5kIGZvbGxvdyBzYWZldHkgcHJvY2VkdXJlcy4ifV0=', '[[:space:]]+', '', 'g'),
+        'base64'
+      ),
+      'utf8'
+    )::jsonb
+  ) as elem
+),
+target_versions as (
+  select c.id as catalogue_id, c.current_version as old_version_id, v.id as new_version_id
+  from public.flashcard_catalogue c
+  join public.flashcard_catalogue_versions v
+    on v.catalogue_id = c.id and v.version = '2026-12-12-audit'
+  where c.id in ('AQA_ALEVEL_CS_7517_ATOMIC', 'AQA_ALEVEL_POL_7152_ARGUE', 'AQA_ALEVEL_POL_7152_CONTENT', 'AQA_ALEVEL_POL_7152_EXAMPLES', 'AQA_ALEVEL_SOC_7192_ATOMIC', 'AQA_GCSE_CHEM_8462_EXAM', 'AQA_GCSE_COMBSCI_8464_EXAM', 'AQA_GCSE_COMBSCI_8465_EXAM', 'AQA_GCSE_CS_8525_EXAM', 'EDX_ALEVEL_FMATH_9FM0_ATOMIC', 'EDX_ALEVEL_PHYS_9PH0_ATOMIC', 'EDX_ALEVEL_POL_9PL0_CONTENT', 'EDX_ALEVEL_POL_9PL0_EXAMPLES', 'OCR_ALEVEL_CHEM_H432_ATOMIC', 'OCR_ALEVEL_CS_H446_ATOMIC', 'OCR_L3_BUS_CTEC_EXAM')
+    and v.published_at is null
+)
+insert into public.flashcard_catalogue_material (
+  version_id, catalogue_id, catalogue_card_id, front, back, note_type, variant, tags, suspended, subdeck_path
+)
+select
+  tv.new_version_id,
+  m.catalogue_id,
+  m.catalogue_card_id,
+  coalesce(p.front, m.front),
+  coalesce(p.back, m.back),
+  m.note_type,
+  m.variant,
+  m.tags,
+  m.suspended,
+  m.subdeck_path
+from target_versions tv
+join public.flashcard_catalogue_material m
+  on m.catalogue_id = tv.catalogue_id and m.version_id = tv.old_version_id
+join public.flashcard_catalogue_items i
+  on i.id = m.catalogue_card_id and i.catalogue_id = m.catalogue_id
+left join patches p
+  on p.catalogue_id = m.catalogue_id and p.stable_key = i.stable_key
+on conflict (version_id, catalogue_card_id) do nothing;
+
+select public.flashcard_publish_catalogue(
+  'AQA_ALEVEL_CS_7517_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_ALEVEL_CS_7517_ATOMIC' and version = '2026-12-12-audit'),
+  'AQA_ALEVEL_CS_7517',
+  'A-level 7517',
+  'atomic',
+  707
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_ALEVEL_CS_7517_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_ALEVEL_POL_7152_ARGUE',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_ALEVEL_POL_7152_ARGUE' and version = '2026-12-12-audit'),
+  'AQA_ALEVEL_POL_7152',
+  'A-level 7152',
+  'atomic',
+  346
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_ALEVEL_POL_7152_ARGUE'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_ALEVEL_POL_7152_CONTENT',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_ALEVEL_POL_7152_CONTENT' and version = '2026-12-12-audit'),
+  'AQA_ALEVEL_POL_7152',
+  'A-level 7152',
+  'atomic',
+  668
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_ALEVEL_POL_7152_CONTENT'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_ALEVEL_POL_7152_EXAMPLES',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_ALEVEL_POL_7152_EXAMPLES' and version = '2026-12-12-audit'),
+  'AQA_ALEVEL_POL_7152',
+  'A-level 7152',
+  'atomic',
+  507
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_ALEVEL_POL_7152_EXAMPLES'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_ALEVEL_SOC_7192_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_ALEVEL_SOC_7192_ATOMIC' and version = '2026-12-12-audit'),
+  'AQA_ALEVEL_SOC_7192',
+  'A-level 7192',
+  'atomic',
+  326
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_ALEVEL_SOC_7192_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_GCSE_CHEM_8462_EXAM',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_GCSE_CHEM_8462_EXAM' and version = '2026-12-12-audit'),
+  'AQA_GCSE_CHEM_8462',
+  'GCSE 8462',
+  'atomic',
+  464
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_GCSE_CHEM_8462_EXAM'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_GCSE_COMBSCI_8464_EXAM',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_GCSE_COMBSCI_8464_EXAM' and version = '2026-12-12-audit'),
+  'AQA_GCSE_COMBSCI_8464',
+  'GCSE 8464',
+  'atomic',
+  1085
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_GCSE_COMBSCI_8464_EXAM'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_GCSE_COMBSCI_8465_EXAM',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_GCSE_COMBSCI_8465_EXAM' and version = '2026-12-12-audit'),
+  'AQA_GCSE_COMBSCI_8465',
+  'GCSE 8465',
+  'atomic',
+  1079
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_GCSE_COMBSCI_8465_EXAM'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'AQA_GCSE_CS_8525_EXAM',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'AQA_GCSE_CS_8525_EXAM' and version = '2026-12-12-audit'),
+  'AQA_GCSE_CS_8525',
+  'GCSE 8525',
+  'atomic',
+  289
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'AQA_GCSE_CS_8525_EXAM'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'EDX_ALEVEL_FMATH_9FM0_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'EDX_ALEVEL_FMATH_9FM0_ATOMIC' and version = '2026-12-12-audit'),
+  'EDX_ALEVEL_FMATH_9FM0',
+  'A-level 9FM0',
+  'atomic',
+  1752
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'EDX_ALEVEL_FMATH_9FM0_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'EDX_ALEVEL_PHYS_9PH0_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'EDX_ALEVEL_PHYS_9PH0_ATOMIC' and version = '2026-12-12-audit'),
+  'EDX_ALEVEL_PHYS_9PH0',
+  'A-level 9PH0',
+  'atomic',
+  1523
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'EDX_ALEVEL_PHYS_9PH0_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'EDX_ALEVEL_POL_9PL0_CONTENT',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'EDX_ALEVEL_POL_9PL0_CONTENT' and version = '2026-12-12-audit'),
+  'EDX_ALEVEL_POL_9PL0',
+  'A-level 9PL0',
+  'atomic',
+  786
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'EDX_ALEVEL_POL_9PL0_CONTENT'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'EDX_ALEVEL_POL_9PL0_EXAMPLES',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'EDX_ALEVEL_POL_9PL0_EXAMPLES' and version = '2026-12-12-audit'),
+  'EDX_ALEVEL_POL_9PL0',
+  'A-level 9PL0',
+  'atomic',
+  565
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'EDX_ALEVEL_POL_9PL0_EXAMPLES'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'OCR_ALEVEL_CHEM_H432_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'OCR_ALEVEL_CHEM_H432_ATOMIC' and version = '2026-12-12-audit'),
+  'OCR_ALEVEL_CHEM_H432',
+  'A-level H432',
+  'atomic',
+  673
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'OCR_ALEVEL_CHEM_H432_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'OCR_ALEVEL_CS_H446_ATOMIC',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'OCR_ALEVEL_CS_H446_ATOMIC' and version = '2026-12-12-audit'),
+  'OCR_ALEVEL_CS_H446',
+  'A-level H446',
+  'atomic',
+  725
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'OCR_ALEVEL_CS_H446_ATOMIC'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+select public.flashcard_publish_catalogue(
+  'OCR_L3_BUS_CTEC_EXAM',
+  (select id from public.flashcard_catalogue_versions where catalogue_id = 'OCR_L3_BUS_CTEC_EXAM' and version = '2026-12-12-audit'),
+  'OCR_L3_BUS_CTEC',
+  'Level 3 Cambridge Technical',
+  'atomic',
+  372
+)
+where exists (
+  select 1 from public.flashcard_catalogue_versions
+  where catalogue_id = 'OCR_L3_BUS_CTEC_EXAM'
+    and version = '2026-12-12-audit'
+    and published_at is null
+);
+
+commit;
+
+select
+  c.id,
+  c.status,
+  c.card_count,
+  v.version,
+  v.published_at
+from public.flashcard_catalogue c
+join public.flashcard_catalogue_versions v on v.id = c.current_version
+where c.id in ('AQA_ALEVEL_CS_7517_ATOMIC', 'AQA_ALEVEL_POL_7152_ARGUE', 'AQA_ALEVEL_POL_7152_CONTENT', 'AQA_ALEVEL_POL_7152_EXAMPLES', 'AQA_ALEVEL_SOC_7192_ATOMIC', 'AQA_GCSE_CHEM_8462_EXAM', 'AQA_GCSE_COMBSCI_8464_EXAM', 'AQA_GCSE_COMBSCI_8465_EXAM', 'AQA_GCSE_CS_8525_EXAM', 'EDX_ALEVEL_FMATH_9FM0_ATOMIC', 'EDX_ALEVEL_PHYS_9PH0_ATOMIC', 'EDX_ALEVEL_POL_9PL0_CONTENT', 'EDX_ALEVEL_POL_9PL0_EXAMPLES', 'OCR_ALEVEL_CHEM_H432_ATOMIC', 'OCR_ALEVEL_CS_H446_ATOMIC', 'OCR_L3_BUS_CTEC_EXAM')
+order by c.id;
