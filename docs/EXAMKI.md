@@ -79,6 +79,14 @@ any kind. A large backlog of due reviews is therefore capped by the budget and o
 need, not age. Picks are penalised for repeating a point (× 0.2), topic (× 0.5) or subject
 (× 0.85), so a session interleaves. A point appears at most twice a day.
 
+The page rebuilds the plan after every answer and serves its first item, so these shares and
+limits are kept for the day, not for one plan (`todayWork`). Work served since local midnight
+is charged to its bucket: reviews to Reviews; a fresh question to Weak and fading if any point
+it is tagged with had evidence before it, otherwise to New. Each bucket then gets its share of
+the whole day less what it has used. Today's items also count towards the point, topic and
+subject penalties and the two-a-day limit (once per tagged point). The plan's first item may
+be longer than its allowance only when its bucket has time left.
+
 For a chosen point the question is picked: unseen before seen; then the difficulty that suits
 the pupil's mastery there (easy or medium below 45%, medium to hard up to 75%, hard above);
 then a question that fits the time left; then newer papers. A question attempted, reviewed or
@@ -86,7 +94,9 @@ shown with its scheme in the last 16 hours is never served (`minGapHours`).
 
 Coverage rules match Practice. If the pupil has ticked any covered topics for a subject, only
 questions whose required points are all covered are offered. Topics excluded on the 100% page
-are never offered. Tiers and module routes follow the pupil's saved choices.
+are never offered. Tiers and module routes follow the pupil's saved choices. Due reviews pass
+the same gate: every part must be in the subject's eligible questions and pass the covered and
+excluded rules. A gated card stays in the deck, is not served and is left out of the forecast.
 
 The plan is seeded by the account and the day, so it does not reshuffle on refresh. A new
 pupil with no history gets a spread of the most examined points at easy or medium difficulty,

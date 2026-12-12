@@ -5,7 +5,7 @@ import { linkGroups } from '../js/engine/linked-parts.js';
 import { selectExamkiQuestion } from '../js/examki/queue.js';
 import {
   MODEL, analyseSubject, buildPlan, collectEvidence, daysToExam, describeReason, dueForecast, examWeights,
-  lastSeenByQuestion, normaliseDailyMinutes, parseExamDate, retrievability, reviewCalibration, tagShares, workDone,
+  lastSeenByQuestion, normaliseDailyMinutes, parseExamDate, retrievability, reviewCalibration, tagShares, todayWork, workDone,
 } from '../js/examki/planner.js';
 
 const NOW = new Date('2026-12-12T10:00:00Z').getTime();
@@ -393,4 +393,95 @@ test('reviews with equal priority go longest-due first', () => {
   assert.deepEqual(reviews.slice(0, 2), ['P6-2020-0', 'P6-2019-0']);
   assert.match(describeReason(result.items.find((item) => item.kind === 'review').reason, { pointLabel: 'Vectors (3.1)' }),
     /^You dropped marks on this question before\. .*It was due \d+ days ago\.$/);
+});
+
+/** Serve a day the way the page does: rebuild the plan after every answer and take its first item. */
+function serveDay(context, { attempts = [], cards = [], subject, steps = 40, mark = (item) => item.selection.target.marks } = {}) {
+  const start = NOW;
+  let now = NOW;
+  let done = 0;
+  const reviews = [];
+  const served = [];
+  for (let step = 0; step < steps; step += 1) {
+    const result = plan(context, { attempts, reviews, cards, now, doneMinutes: done, since: start, subject });
+    const item = result.items[0];
+    if (!item) break;
+    served.push(item);
+    const at = new Date(now).toISOString();
+    if (item.kind === 'review') {
+      reviews.push({ question_id: item.question_id, marks: mark(item), max_marks: item.selection.target.marks, reviewed_at: at });
+      item.card.due_at = new Date(now + 4 * DAY).toISOString();
+      item.card.last_review = at;
+    } else {
+      attempts.push(attempt(item.question_id, mark(item), item.selection.target.marks, now, { origin: 'examki', group_attempt_id: `g${step}` }));
+    }
+    done += item.minutes;
+    now += item.minutes * 60_000;
+  }
+  return { served, done };
+}
+
+test('across a served day, reviews keep to their share and no point is served more than twice', () => {
+  const context = setup({ perPoint: { P1: 6, P2: 6, P3: 3, P4: 6, P5: 3, P6: 3 } });
+  const attempts = [];
+  const cards = [];
+  ['P1', 'P2', 'P4'].forEach((point) => context.units.filter((unit) => unit.primary_spec_points[0] === point).slice(0, 8).forEach((unit, n) => {
+    attempts.push(attempt(unit.question_id, 1, 3, NOW - (10 + n) * DAY));
+    cards.push({ question_id: unit.question_id, subject_id: SUBJECT, due_at: new Date(NOW - DAY).toISOString() });
+  }));
+  const { served, done } = serveDay(context, { attempts, cards });
+  const minutes = (kind) => served.filter((item) => item.bucket === kind).reduce((total, item) => total + item.minutes, 0);
+  const longest = Math.max(...served.map((item) => item.minutes));
+  assert.ok(done >= 25 && done <= 25 + longest);
+  assert.ok(minutes('review') <= MODEL.quotas.review * 25 + longest, `reviews ${minutes('review')} of ${done} minutes`);
+  assert.ok(minutes('weak') > 0 && minutes('new') > 0, 'fresh and new questions are served despite the backlog');
+  const perPoint = new Map();
+  for (const item of served) perPoint.set(item.point_id, (perPoint.get(item.point_id) || 0) + 1);
+  assert.ok([...perPoint.values()].every((count) => count <= MODEL.maxPerPoint), JSON.stringify([...perPoint]));
+});
+
+test('without reviews, a served day still reaches never-practised points', () => {
+  const context = setup();
+  const attempts = ['P1', 'P2', 'P4'].flatMap((point) => [0, 1].map((n) => attempt(`${point}-2019-${n}`, 2, 3, NOW - 10 * DAY)));
+  const { served } = serveDay(context, { attempts });
+  assert.ok(served.some((item) => item.kind === 'new'));
+  assert.ok(served.some((item) => item.kind === 'weak'));
+});
+
+test('today’s work is charged to the bucket it came from', () => {
+  const context = setup();
+  const sharesOf = (question) => tagShares(question, context.specIndex);
+  const attempts = [
+    attempt('P1-2019-0', 1, 3, NOW - 5 * DAY),
+    attempt('P1-2020-0', 3, 3, NOW - HOUR, { origin: 'examki', group_attempt_id: 'g1' }),
+    attempt('P6-2020-0', 3, 3, NOW - HOUR, { origin: 'examki', group_attempt_id: 'g2' }),
+    attempt('P5-2020-0', 3, 3, NOW - HOUR),
+  ];
+  const reviews = [{ question_id: 'P2-2019-0', marks: 3, max_marks: 3, reviewed_at: new Date(NOW - HOUR).toISOString() }];
+  const evidence = collectEvidence({ attempts, reviews, questionsById: context.questionsById, now: NOW });
+  const today = todayWork({ attempts, reviews, evidence, since: NOW - 3 * HOUR, questionsById: context.questionsById,
+    sharesOf, specIndex: context.specIndex, minutesFor: () => 4 });
+  assert.deepEqual(today.minutes, { review: 4, weak: 4, new: 4 });
+  assert.deepEqual(today.items.map((item) => [item.bucket, item.points.join()]), [['weak', 'P1'], ['new', 'P6'], ['review', 'P2']]);
+  assert.deepEqual(todayWork({ attempts, reviews, evidence, since: null, questionsById: context.questionsById, sharesOf, specIndex: context.specIndex }).items, []);
+});
+
+test('due reviews follow the covered, excluded and eligible-unit gate', () => {
+  const context = setup();
+  const due = (id) => ({ question_id: id, subject_id: SUBJECT, due_at: new Date(NOW - DAY).toISOString() });
+  const attempts = [attempt('P1-2019-0', 0, 3, NOW - 5 * DAY), attempt('P4-2019-0', 0, 3, NOW - 5 * DAY)];
+  const cards = [due('P1-2019-0'), due('P4-2019-0')];
+
+  const excluded = plan(context, { attempts, cards, subject: { excluded: ['T1'] } });
+  assert.ok(!excluded.items.some((item) => item.question_id === 'P1-2019-0'));
+  assert.ok(excluded.items.some((item) => item.question_id === 'P4-2019-0'));
+  assert.deepEqual([...excluded.gatedCards], ['P1-2019-0']);
+  assert.equal(excluded.readyReviews, 1);
+
+  const covered = plan(context, { attempts, cards, learned: new Set(['P4', 'P5']) });
+  assert.deepEqual([...covered.gatedCards], ['P1-2019-0']);
+
+  const offTier = plan(context, { attempts, cards, subject: { units: context.units.filter((unit) => unit.question_id !== 'P4-2019-0') } });
+  assert.deepEqual([...offTier.gatedCards], ['P4-2019-0']);
+  assert.ok(!offTier.items.some((item) => item.question_id === 'P4-2019-0'));
 });

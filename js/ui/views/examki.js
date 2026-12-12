@@ -19,7 +19,7 @@ import { savedTier } from '../../engine/tiers.js';
 import { resolveExamkiQuestion, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import {
   buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, workDone,
-} from '../../examki/planner.js?v=examki-2';
+} from '../../examki/planner.js?v=examki-3';
 import { columnChart } from '../charts.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
@@ -177,15 +177,17 @@ export async function mount(element, context) {
     const reviews = serverReviews ? queue.reviews : localReviews();
     const asOf = Date.parse(queue?.as_of);
     const now = Number.isFinite(asOf) ? asOf : Date.now();
-    const done = workDone({ attempts: progress.question_attempts, reviews, since: startOfDay(Date.now()), minutesFor });
+    const since = startOfDay(Date.now());
+    const done = workDone({ attempts: progress.question_attempts, reviews, since, minutesFor });
     const plan = buildPlan({
       subjects, attempts: progress.question_attempts, reviews, cards, questionsById, specIndex, learned, now,
       dailyMinutes: settings.dailyMinutes, extraMinutes: extraMinutes(), doneMinutes: done.minutes, seed: owner, seen: seenParts(),
+      since, minutesFor,
     });
     return {
       queue, cards, subjects, bundles, settings, plan, done, now, serverReviews,
       calibration: reviewCalibration(reviews, { now }),
-      forecast: dueForecast({ cards, lastSeen: plan.lastSeen, now }),
+      forecast: dueForecast({ cards: cards.filter((card) => !plan.gatedCards.has(card?.question_id)), lastSeen: plan.lastSeen, now }),
       learning: subjects.some(({ bundle }) => specIndex.subjectLeaves(bundle.subject.subject_id).some((leaf) => learned.has(leaf))),
     };
   }

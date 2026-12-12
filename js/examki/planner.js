@@ -365,16 +365,75 @@ function targetDifficulty(state) {
 }
 
 /**
+ * Examki work already served today, so the day's buckets and per-point limits hold across
+ * the many plans built in a day (the page rebuilds the plan after every answer).
+ *
+ * Reviews count towards the review bucket. A fresh question (its parts share a
+ * group_attempt_id) counts as weak when any point it is tagged with had evidence before it,
+ * otherwise as new. Each item counts once against every point and topic it is tagged with,
+ * and once against its subject.
+ */
+export function todayWork({ attempts = [], reviews = [], evidence = [], since, questionsById, sharesOf,
+  specIndex, minutesFor = () => 1 }) {
+  const start = instant(since);
+  const minutes = { review: 0, weak: 0, new: 0 };
+  const items = [];
+  if (!Number.isFinite(start)) return { minutes, items };
+  const firstSeen = new Map();
+  for (const item of evidence) {
+    const question = questionsById.get(item.question_id);
+    if (!question) continue;
+    for (const id of sharesOf(question).shares.keys()) if (!(firstSeen.get(id) <= item.at)) firstSeen.set(id, item.at);
+  }
+  const tagged = (questions) => {
+    const points = new Set();
+    for (const question of questions) for (const id of sharesOf(question).primary) points.add(id);
+    return { points: [...points], topics: [...new Set([...points].map((id) => topicOf(id, specIndex)))] };
+  };
+  const groups = new Map();
+  for (const attempt of Array.isArray(attempts) ? attempts : []) {
+    if (attempt?.origin !== 'examki' || !hasValidMark(attempt)) continue;
+    const time = instant(attempt.timestamp);
+    const question = questionsById.get(attempt.question_id);
+    if (!(time >= start) || !question) continue;
+    const key = attempt.group_attempt_id || attempt.attempt_id || `${attempt.question_id}|${attempt.timestamp}`;
+    const group = groups.get(key) || { at: time, questions: [], minutes: 0 };
+    group.at = Math.min(group.at, time);
+    group.questions.push(question);
+    group.minutes += minutesFor(attempt.question_id, { part: true });
+    groups.set(key, group);
+  }
+  for (const group of groups.values()) {
+    const { points, topics } = tagged(group.questions);
+    const bucket = points.some((id) => firstSeen.get(id) < group.at) ? 'weak' : 'new';
+    minutes[bucket] += group.minutes;
+    items.push({ bucket, subject_id: group.questions[0].subject_id, points, topics });
+  }
+  for (const review of Array.isArray(reviews) ? reviews : []) {
+    const question = questionsById.get(review?.question_id);
+    if (!question || !(instant(review.reviewed_at) >= start)) continue;
+    minutes.review += minutesFor(review.question_id, { part: false });
+    items.push({ bucket: 'review', subject_id: question.subject_id, ...tagged([question]) });
+  }
+  return { minutes, items };
+}
+
+/**
  * Today's plan across subjects.
  *
  * subjects: [{ subjectId, units, resolve(questionId, card?) → { parts, target } | null,
  *              examDate?, excluded?: string[] }]
  * cards: Examki queue cards ({ question_id, subject_id, due_at, last_review?, stability?, lapses? }).
  * doneMinutes: Examki work already done today (see workDone).
+ * since: start of the student's day. When given, today's served work (todayWork) is charged to
+ *   each bucket and to the per-point, topic and subject counts, so the shares and limits hold
+ *   for the day rather than for one plan.
+ * minutesFor(questionId, { part }): sizes today's work; defaults to the question's minutes.
  */
 export function buildPlan({
   subjects = [], attempts = [], reviews = [], cards = [], questionsById, specIndex, learned = new Set(),
   now = Date.now(), dailyMinutes, extraMinutes = 0, doneMinutes = 0, seed = 'examki', seen = new Map(),
+  since = null, minutesFor = null,
 }) {
   const at = instant(now);
   if (!Number.isFinite(at)) throw new TypeError('The Examki planner needs a valid time.');
@@ -412,13 +471,26 @@ export function buildPlan({
     const hasLearning = leaves.some((id) => learned.has(id)) || [...textbookIds].some((id) => learned.has(id));
     const allowed = (unit) => (!hasLearning || isUnlocked(unit, learned, specIndex))
       && !(excluded.size && needsExcluded(unit, excluded, specIndex));
+    const eligible = new Set(subject.units.map((unit) => unit.question_id));
     const weights = examWeights(subject.units, specIndex, sharesOf);
     const { points } = analyseSubject({ subjectId: subject.subjectId, evidence, questionsById, specIndex, weights,
       now: at, horizonDays, urgency, sharesOf });
-    analyses.set(subject.subjectId, { subject, weights, points, allowed, hasLearning, examDays, horizonDays, urgency });
+    analyses.set(subject.subjectId, { subject, weights, points, allowed, eligible, hasLearning, examDays, horizonDays, urgency });
     for (const state of points.values()) {
       if (state.servable && !(excluded.size && (excluded.has(state.id) || excluded.has(state.topic_id)))) pointStates.push(state);
     }
+  }
+
+  // A card follows the same gate as a fresh question: every part must be in the subject's
+  // eligible units (tier and module route) and pass the covered and excluded topic rules.
+  // Gated cards stay in the deck but are not served or forecast.
+  const gatedCards = new Set();
+  const passesGate = (analysis, questions) => questions.every((question) => question
+    && analysis.eligible.has(question.question_id) && analysis.allowed(question));
+  for (const card of cards) {
+    const analysis = analyses.get(card?.subject_id);
+    const target = questionsById.get(card?.question_id);
+    if (analysis && target && !passesGate(analysis, [target])) gatedCards.add(card.question_id);
   }
 
   // Due reviews: ready when due and not seen in the last few hours.
@@ -427,11 +499,15 @@ export function buildPlan({
   let waitingCards = 0;
   for (const card of cards) {
     const due = instant(card?.due_at);
-    if (!card?.question_id || !Number.isFinite(due) || due > at) continue;
+    if (!card?.question_id || !Number.isFinite(due) || due > at || gatedCards.has(card.question_id)) continue;
     const analysis = analyses.get(card.subject_id);
     const selection = analysis ? analysis.subject.resolve?.(card.question_id, card) : null;
     if (!selection) {
       unavailableCards.push(card.question_id);
+      continue;
+    }
+    if (!passesGate(analysis, selection.parts)) {
+      gatedCards.add(card.question_id);
       continue;
     }
     if (!rested(card.question_id)) {
@@ -460,8 +536,8 @@ export function buildPlan({
   const remaining = budget - done;
   const result = {
     version: PLANNER_VERSION, generatedAt: new Date(at).toISOString(), budget, done, remaining: Math.max(0, remaining),
-    items: [], points: pointStates, analyses, unavailableCards, waitingCards, lastSeen,
-    readyReviews: reviewCandidates.length,
+    items: [], points: pointStates, analyses, unavailableCards, waitingCards, lastSeen, gatedCards,
+    readyReviews: reviewCandidates.length, today: null,
   };
   if (remaining <= 0) return result;
 
@@ -481,6 +557,16 @@ export function buildPlan({
     if (!tieBreak.has(key)) tieBreak.set(key, random());
     return tieBreak.get(key);
   };
+  const today = since == null ? null : todayWork({
+    attempts, reviews, evidence, since, questionsById, sharesOf, specIndex,
+    minutesFor: minutesFor || ((id) => (questionsById.has(id) ? minutesOf(questionsById.get(id)) : 1)),
+  });
+  result.today = today;
+  for (const item of today?.items || []) {
+    for (const id of item.points) perPoint.set(id, (perPoint.get(id) || 0) + 1);
+    for (const id of item.topics) perTopic.set(id, (perTopic.get(id) || 0) + 1);
+    perSubject.set(item.subject_id, (perSubject.get(item.subject_id) || 0) + 1);
+  }
   const penalty = (pointId, topicId, subjectId) => MODEL.samePointPenalty ** (perPoint.get(pointId) || 0)
     * MODEL.sameTopicPenalty ** (perTopic.get(topicId) || 0)
     * MODEL.sameSubjectPenalty ** (perSubject.get(subjectId) || 0);
@@ -529,7 +615,8 @@ export function buildPlan({
     let spent = 0;
     while (chosen.length < MODEL.maxItems && spentTotal < remaining) {
       const left = allowance - spent;
-      const first = chosen.length === 0;
+      // The plan's first item may be longer than its allowance, but only from a bucket with time left.
+      const first = chosen.length === 0 && allowance > 0;
       if (left <= 0 && !first) break;
       const limit = first ? Infinity : left + Math.max(3, allowance * MODEL.fitTolerance);
       let best = null;
@@ -578,10 +665,14 @@ export function buildPlan({
     return spent;
   }
 
+  // With today's work known, each bucket gets its share of the whole day less what it has
+  // already used; otherwise its share of what is left.
   let carry = 0;
   for (const bucket of ['review', 'weak', 'new']) {
     if (spentTotal >= remaining || chosen.length >= MODEL.maxItems) break;
-    const allowance = MODEL.quotas[bucket] * remaining + carry;
+    const allowance = today
+      ? Math.max(0, MODEL.quotas[bucket] * budget + carry - today.minutes[bucket])
+      : MODEL.quotas[bucket] * remaining + carry;
     carry = Math.max(0, allowance - fill([bucket], allowance));
   }
   // Whatever time is left goes to the best remaining work of any kind; a point may now
