@@ -113,6 +113,8 @@ async function writeWithPen(container) {
 }
 
 const reviewedScienceFixtures = [
+  ['archive Biology corrected shared stem', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q02_8',
+    'The immune response produces antibodies.'],
   ['archive Biology repaired investigation', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_9',
     'Test several additional salt concentrations.'],
   ['archive Biology one-box', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_8',
