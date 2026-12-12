@@ -191,6 +191,13 @@ def restore_reviewed_biology_regions(paper_id, question_sha, units):
     by_label['01.9']['regions'] = [{'page': 5, 'bbox': [0.07008, 0.384338, 0.902977, 0.591363]}]
     by_label['01.9']['context_regions'].append({'page': 2, 'bbox': [0.07008, 0.416904, 0.902977, 0.680587]})
 
+    # The printed Q02 stem starts on page 6. The inherited page 5 crop contained Q01.9's options.
+    for unit in units:
+        if unit['parent'] == '02':
+            unit['context_regions'] = [region for region in unit['context_regions'] if region['page'] >= 6]
+    vaccine_stem, = [region for region in by_label['02.7']['context_regions'] if region['page'] == 9]
+    by_label['02.8']['context_regions'].append(vaccine_stem)
+
 
 def build_paper(paper, files, sid, slug, leaves, subject):
     qpath, mpath = files

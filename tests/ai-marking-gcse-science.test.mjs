@@ -133,3 +133,18 @@ test('repaired Biology options and investigation context require their newly pin
   bundle.assets[stem.name] = bundle.assets[staleStem];
   assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
 });
+
+test('a shared stem correction admits only individually verified Biology parts', async () => {
+  const paper = 'AQA_8461_2023_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const group = questions.filter(question => question.question_number === '2');
+  assert.equal(group.length, 9);
+  assert.ok(group.every(question => question.provenance.context_regions.every(region => region.page >= 6)));
+  const verified = group.filter(aiMarkingCandidate);
+  assert.deepEqual(verified.map(question => question.part_label), ['02.1', '02.7', '02.8']);
+  assert.equal(verified[1].context.stem_image_url, verified[2].context.stem_image_url);
+  const remaining = group.filter(question => !aiMarkingCandidate(question));
+  for (const question of remaining) {
+    assert.equal(resolvePackQuestion(question, questions, bankFor(paper), false), null);
+  }
+});
