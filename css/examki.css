@@ -78,37 +78,6 @@
 .examki-tabs a[aria-current='page'] { background: var(--ink); color: var(--surface); }
 .examki-tabs li[style] a[aria-current='page'] { background: color-mix(in srgb, var(--sc) 70%, var(--surface)); color: var(--ink); }
 .examki-tabs__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sc); border: 1px solid color-mix(in srgb, var(--sc) 60%, var(--ink)); }
-/* Study one subject */
-.examki-subjects { display: grid; gap: 10px; }
-.examki-subjects__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
-.examki-subjects__head > * { margin: 0; }
-.examki-subjects__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.examki-subject {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 4px;
-  padding: 0 16px 14px;
-  overflow: hidden;
-}
-.examki-subject::before {
-  content: '';
-  display: block;
-  height: 8px;
-  margin: 0 -16px 10px;
-  background: var(--sc, var(--surface-3));
-}
-.examki-subject > * { margin: 0; }
-.examki-subject__name { font-size: 1.1rem; line-height: 1.2; }
-.examki-subject__ready strong { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; }
-.examki-subject__go { justify-self: start; margin-top: 8px; min-height: 40px; }
-
 .examki__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 4px; }
 .examki__kind[data-kind='review'] { background: var(--accent-wash); border-color: transparent; }
 /* Study screen: progress, one question, an exit. */
@@ -158,11 +127,6 @@
 @media (max-width: 720px) {
   .examki-studybar { flex-wrap: wrap; }
   .examki-dots { max-width: none; order: 5; flex-basis: 100%; }
-  .examki-subjects__grid { gap: 10px; }
-  .examki-subject { grid-template-columns: 1fr auto; grid-template-rows: none; column-gap: 12px; }
-  .examki-subject::before { grid-column: 1 / -1; }
-  .examki-subject > :not(.examki-subject__go) { grid-column: 1; }
-  .examki-subject__go { grid-column: 2; grid-row: 2 / span 3; align-self: center; margin-top: 0; }
   .examki__part .qsplit__side { position: static; }
   .examki__settings input[type='range'] { min-height: 44px; }
 }
