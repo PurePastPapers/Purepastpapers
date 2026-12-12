@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reapply source-checked GCSE Chemistry scheme regions and dependency decisions."""
+"""Reapply reviewed GCSE Chemistry prompt crops, scheme regions and dependencies."""
 
 import argparse
 import base64
@@ -57,6 +57,50 @@ def render_asset(renderer, name, regions, directory):
 
 def asset_record(data):
     return {'sha256': hashlib.sha256(data).hexdigest(), 'base64': base64.b64encode(data).decode()}
+
+
+def apply_answer_space_crop(asset, review):
+    """Keep only the reviewed rows of the exact published prompt."""
+    data = base64.b64decode(asset['base64'], validate=True)
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != asset['sha256']:
+        raise ValueError('Question asset digest does not match its bytes')
+    if digest == review['result_sha256']:
+        return asset
+    if digest != review['original_sha256']:
+        raise ValueError('Published question image changed since the answer-space review')
+    with Image.open(io.BytesIO(data)) as source:
+        image = source.convert('RGB')
+    rows = review['rows']
+    end = 0
+    for top, bottom in rows:
+        if not 0 <= end <= top < bottom <= image.height:
+            raise ValueError('Invalid reviewed answer-space row bounds')
+        end = bottom
+    height = sum(bottom - top for top, bottom in rows)
+    if not 0 < height < image.height:
+        raise ValueError('Reviewed answer-space rows must shorten the prompt')
+    cropped = Image.new('RGB', (image.width, height))
+    y = 0
+    for top, bottom in rows:
+        cropped.paste(image.crop((0, top, image.width, bottom)), (0, y))
+        y += bottom - top
+    output = io.BytesIO()
+    cropped.save(output, format='WEBP', lossless=True)
+    result = asset_record(output.getvalue())
+    if result['sha256'] != review['result_sha256']:
+        raise ValueError('Rendered question image differs from the reviewed replacement')
+    return result
+
+
+def apply_answer_space(assets, units, review):
+    digest = review['question_source_sha256']
+    for name, crop in review['questions'].items():
+        unit = units[name]
+        if unit['provenance']['question_source_sha256'] != digest or unit['marks'] != crop['marks']:
+            raise ValueError(f"{unit['question_id']}: question source or tariff changed since review")
+        asset = Path(unit['content']['question_image_url']).name
+        assets[asset] = apply_answer_space_crop(assets[asset], crop)
 
 
 def trim_asset(renderer, asset, previous, regions):
@@ -124,6 +168,8 @@ def apply(root, sources, paper_ids=None):
     packs = root / 'data/packs/gcsechem'
     catalogues = root / 'data/gcsechem-assets'
     reviews = read(imports / 'display-reviews.json')
+    crop_reviews_path = imports / 'answer-space-reviews.json'
+    crop_reviews = read(crop_reviews_path) if crop_reviews_path.exists() else {}
     checked = {}
     selected = set(paper_ids) if paper_ids is not None else None
     count = Counter()
@@ -138,8 +184,9 @@ def apply(root, sources, paper_ids=None):
             catalogue_path = catalogues / path.name
             catalogue = read(catalogue_path)
             assets = catalogue['assets']
-            entry = reviews.get(pid)
-            if entry:
+            entry = reviews.get(pid, {})
+            crop_review = crop_reviews.get(pid)
+            if entry or crop_review:
                 units_by_id = {q['question_id']: q for q in pack['questions']}
                 units = {qid.removeprefix(pid + '_'): unit for qid, unit in units_by_id.items()}
                 for name, review in entry.get('questions', {}).items():
@@ -169,6 +216,11 @@ def apply(root, sources, paper_ids=None):
                         trimmed = trim_asset(renderer, assets.get(asset_name), previous, regions)
                         assets[asset_name] = trimmed or render_asset(renderer, asset_name, regions, Path(tmp))
                         count['scheme'] += 1
+
+                if crop_review:
+                    source(sources, pid, 'question_paper', crop_review['question_source_sha256'], checked)
+                    apply_answer_space(assets, units, crop_review)
+                    count['prompt_crop'] += len(crop_review['questions'])
 
                 referenced = set(re.findall(rf'assets/gcsechem/{pid}/([A-Za-z0-9_]+\.webp)',
                                             json.dumps(pack)))
