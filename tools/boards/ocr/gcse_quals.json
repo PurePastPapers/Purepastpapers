@@ -363,7 +363,56 @@
         ]
       ]
     },
-    "choice": true
+    "choice": true,
+    "overrides": {
+      "OCR_J282_SAMPLE_05": {
+        "4(c)": {
+          "answer_space_crop": {
+            "source_sha256": "e1f939eb2933cc164fde7911a531b9ae1db3af8eb489a9800fa54bd9957934fc",
+            "marks": 4,
+            "original_regions": [
+              {
+                "page": 7,
+                "bbox": [
+                  0.02517,
+                  0.62194,
+                  0.97483,
+                  0.92977
+                ]
+              }
+            ],
+            "regions": [
+              {
+                "page": 7,
+                "bbox": [
+                  0.02517,
+                  0.62194,
+                  0.97483,
+                  0.66
+                ]
+              },
+              {
+                "page": 7,
+                "bbox": [
+                  0.91,
+                  0.902,
+                  0.97483,
+                  0.927
+                ],
+                "align_right": true
+              }
+            ],
+            "official_resources": [
+              {
+                "kind": "question_paper",
+                "label": "Latin passage for question 4 (PDF)",
+                "url": "https://www.ocr.org.uk/Images/220794-unit-j282-05-latin-verse-literature-b-sample-assessment-material-.pdf#page=7"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "J199": {
     "sid": "OCR_GCSE_CLASSCIV_J199",
@@ -452,7 +501,106 @@
         ]
       ]
     },
-    "choice": true
+    "choice": true,
+    "overrides": {
+      "OCR_J199_2022_JUNE_11": {
+        "2(a)": {
+          "answer_space_crop": {
+            "source_sha256": "eaf84404f7fc0d548707d5cd1b46bfa8b6508d6390c10bf151c605be0bf262ab",
+            "marks": 2,
+            "original_regions": [
+              {
+                "page": 2,
+                "bbox": [
+                  0.0252,
+                  0.31928,
+                  0.9748,
+                  0.48389
+                ]
+              }
+            ],
+            "regions": [
+              {
+                "page": 2,
+                "bbox": [
+                  0.0252,
+                  0.31928,
+                  0.9748,
+                  0.358
+                ]
+              },
+              {
+                "page": 2,
+                "bbox": [
+                  0.892,
+                  0.456,
+                  0.9748,
+                  0.481
+                ],
+                "align_right": true
+              }
+            ],
+            "official_resources": [
+              {
+                "kind": "source_booklet",
+                "label": "Source A in the official insert (PDF)",
+                "url": "https://www.ocr.org.uk/Images/677837-question-paper-myth-and-religion-insert.pdf#page=2"
+              },
+              {
+                "kind": "question_paper",
+                "label": "Earlier part 1(b) in the official paper (PDF)",
+                "url": "https://www.ocr.org.uk/Images/677836-question-paper-myth-and-religion.pdf#page=2"
+              }
+            ]
+          }
+        },
+        "16(a)": {
+          "answer_space_crop": {
+            "source_sha256": "eaf84404f7fc0d548707d5cd1b46bfa8b6508d6390c10bf151c605be0bf262ab",
+            "marks": 3,
+            "original_regions": [
+              {
+                "page": 9,
+                "bbox": [
+                  0.0252,
+                  0.0722,
+                  0.9748,
+                  0.31402
+                ]
+              }
+            ],
+            "regions": [
+              {
+                "page": 9,
+                "bbox": [
+                  0.0252,
+                  0.0722,
+                  0.9748,
+                  0.127
+                ]
+              },
+              {
+                "page": 9,
+                "bbox": [
+                  0.892,
+                  0.286,
+                  0.9748,
+                  0.311
+                ],
+                "align_right": true
+              }
+            ],
+            "official_resources": [
+              {
+                "kind": "source_booklet",
+                "label": "Source I in the official insert (PDF)",
+                "url": "https://www.ocr.org.uk/Images/677837-question-paper-myth-and-religion-insert.pdf#page=6"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "J198": {
     "sid": "OCR_GCSE_ANCHIST_J198",

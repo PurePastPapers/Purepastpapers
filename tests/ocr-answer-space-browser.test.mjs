@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { startTestServer } from './helpers/server.mjs';
+
+let chromium;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* skipped below */ }
+
+const fixtures = [
+  {
+    subject: 'OCR_GCSE_CLASSCIV_J199',
+    file: 'ocrgcseclassciv/OCR_J199_2022_JUNE_11.json',
+    units: [
+      { part: 'Q02_P01', marks: 2, maxHeight: 100, source: 'Source A in the official insert (PDF)', page: 2 },
+      { part: 'Q16_P01', marks: 3, maxHeight: 120, source: 'Source I in the official insert (PDF)', page: 6 },
+    ],
+  },
+  {
+    subject: 'OCR_GCSE_LATIN_J282',
+    file: 'ocrgcselatin/OCR_J282_SAMPLE_05.json',
+    units: [
+      { part: 'Q04_P03', marks: 4, maxHeight: 100, source: 'Latin passage for question 4 (PDF)', page: 7, intro: 'Q04_intro.webp' },
+    ],
+  },
+];
+
+async function selectPublishedUnits(page, { subject, file, units }) {
+  const pack = JSON.parse(readFileSync(new URL('../data/packs/' + file, import.meta.url)));
+  const paper = pack.papers[0];
+  const ids = units.map(({ part }) => paper.paper_id + '_' + part);
+  pack.questions = pack.questions.filter(({ question_id }) => ids.includes(question_id));
+  paper.question_ids = paper.question_ids.filter(id => ids.includes(id));
+  await page.route('**/data/packs/index.json', route => route.fulfill({ json: { packs: [{ file, subject_id: subject }] } }));
+  await page.route('**/data/packs/' + file, route => route.fulfill({ json: pack }));
+  return ids;
+}
+
+async function checkCrop(panel, unit) {
+  const image = panel.locator('img[data-math-image$="/' + unit.part + '.webp"]').first();
+  await image.scrollIntoViewIfNeeded();
+  await panel.page().waitForFunction(element => element.src.startsWith('blob:'), await image.elementHandle());
+  const crop = await image.evaluate(async img => {
+    await img.decode();
+    const { printedAnswerSpace } = await import('/js/engine/pdf-answer-space.js');
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const left = Math.floor(canvas.width * 0.88);
+    const top = Math.floor(canvas.height * 0.70);
+    const tariff = ctx.getImageData(left, top, canvas.width - left, canvas.height - top).data;
+    return {
+      height: canvas.height,
+      lines: printedAnswerSpace(ctx.getImageData(0, 0, canvas.width, canvas.height)).lines,
+      tariffInk: tariff.some((value, index) => index % 4 === 0 && value < 120),
+    };
+  });
+  assert.ok(crop.height <= unit.maxHeight, 'the active learner crop has the smaller height');
+  assert.equal(crop.lines, 0);
+  assert.ok(crop.tariffInk, 'the original tariff image is present at the right edge');
+  assert.match(await panel.getByRole('link', { name: unit.source, exact: true }).getAttribute('href'), new RegExp('#page=' + unit.page + '$'));
+  if (unit.intro) {
+    const intro = panel.locator('img[data-math-image$="/' + unit.intro + '"]').first();
+    await intro.scrollIntoViewIfNeeded();
+    await panel.page().waitForFunction(element => element.src.startsWith('blob:'), await intro.elementHandle());
+    assert.ok(await intro.evaluate(async img => { await img.decode(); return img.naturalHeight; }));
+  }
+}
+
+for (const fixture of fixtures) {
+  test(fixture.subject + ' keeps the printed tariff and source access when answer lines are removed', {
+    skip: chromium ? false : 'Playwright is not installed', timeout: 70_000,
+  }, async (t) => {
+    const { server, base } = await startTestServer();
+    t.after(() => server.kill());
+    const browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    t.after(() => browser.close());
+
+    const practice = await browser.newPage();
+    const ids = await selectPublishedUnits(practice, fixture);
+    await practice.goto(base + '/#/practice?subject=' + fixture.subject + '&mode=individual');
+    for (const [index, id] of ids.entries()) {
+      const unit = fixture.units[index];
+      const card = practice.locator('[data-card="' + id + '"]');
+      await card.waitFor();
+      if (!(await card.locator('textarea[data-answer]').isVisible())) await card.locator('[data-open]').click();
+      await checkCrop(card, unit);
+      const answer = card.locator('textarea[data-answer]');
+      await answer.fill('My answer in Individual Questions');
+      await card.getByRole('button', { name: 'Show mark scheme', exact: true }).click();
+      assert.equal(await answer.inputValue(), 'My answer in Individual Questions');
+      assert.equal(await card.locator('[data-markpick]').getAttribute('data-max'), String(unit.marks));
+    }
+
+    const builder = await browser.newPage();
+    await selectPublishedUnits(builder, fixture);
+    await builder.goto(base + '/#/practice?subject=' + fixture.subject + '&mode=timed_test');
+    await builder.locator('[data-start-test]').click();
+    for (const [index, id] of ids.entries()) {
+      const field = builder.locator('textarea[data-answer="' + id + '"]');
+      await field.fill('My answer in Build a Test');
+      await checkCrop(builder.locator('[data-item]').filter({ has: field }), fixture.units[index]);
+    }
+    await builder.locator('[data-finish]').first().click();
+    await builder.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    for (const [index, id] of ids.entries()) {
+      const picker = builder.locator('[data-markbox="' + id + '"]');
+      assert.equal(await picker.locator('[data-markpick]').getAttribute('data-max'), String(fixture.units[index].marks));
+      await picker.locator('[data-pick="1"], [data-nudge="1"]').click();
+    }
+    await builder.locator('[data-save-results]').click();
+    await builder.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+    const savedReview = new URL(builder.url()).hash;
+    await builder.evaluate(() => { location.hash = '/'; });
+    await builder.waitForURL(url => url.hash !== savedReview);
+    await builder.evaluate(hash => { location.hash = hash; }, savedReview);
+    await builder.getByRole('heading', { name: 'Review', exact: true }).waitFor();
+    for (const unit of fixture.units) {
+      const row = builder.locator('.review-card details.fold--row').filter({
+        has: builder.locator('img[data-math-image$="/' + unit.part + '.webp"]'),
+      });
+      if (await row.getAttribute('open') === null) await row.locator(':scope > summary').click();
+      await checkCrop(row, unit);
+      assert.match(await row.textContent(), new RegExp('1/' + unit.marks));
+      assert.match(await row.textContent(), /My answer in Build a Test/);
+    }
+  });
+}

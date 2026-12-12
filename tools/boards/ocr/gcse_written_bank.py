@@ -410,12 +410,15 @@ def render(pdf_path, regions, scale=1.6):
     for r in regions:
         im = doc[r['page'] - 1].render(scale=scale).to_pil().convert('L')
         l, t, rr, b = r['bbox']
-        pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
-    canvas = Image.new('L', (max(p.width for p in pieces), sum(p.height for p in pieces) + 12 * (len(pieces) - 1)), 255)
+        piece = im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height)))
+        pieces.append((piece, r.get('align_right', False)))
+    width = max(piece.width for piece, _ in pieces)
+    height = sum(piece.height for piece, _ in pieces) + 12 * (len(pieces) - 1)
+    canvas = Image.new('L', (width, height), 255)
     y = 0
-    for p in pieces:
-        canvas.paste(p, (0, y))
-        y += p.height + 12
+    for piece, align_right in pieces:
+        canvas.paste(piece, (width - piece.width if align_right else 0, y))
+        y += piece.height + 12
     buf = io.BytesIO()
     canvas.save(buf, 'WEBP', lossless=True)
     return buf.getvalue()
@@ -459,6 +462,14 @@ def needs_audio(unit, cfg, over):
         return over['audio']
     sections = cfg.get('audio_sections')
     return sections is None or ((unit['section'] or {}).get('name') in sections)
+
+
+def reviewed_prompt_regions(review, source_sha, marks, regions):
+    if not review:
+        return regions
+    if (review['source_sha256'], review['marks'], review['original_regions']) != (source_sha, marks, regions):
+        raise ValueError('answer space review does not match source document, tariff or original crop')
+    return review['regions']
 
 
 def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
@@ -507,14 +518,22 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             else:
                 qtext[q] += ' ' + last
     overrides = cfg.get('overrides', {}).get(pid, {})
+    source_sha = sha(qp.read_bytes())
+    scheme_sha = sha(ms.read_bytes())
     for u in units:
         qn = f"Q{u['q']:02d}"
         counter[qn] = counter.get(qn, 0) + 1
         qid = f"{pid}_{qn}_P{counter[qn]:02d}"
         scope, sregions = schemes[u['label']]
         stem = qid[len(pid) + 1:]
+        over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
+        answer_space = over.get('answer_space_crop')
+        try:
+            question_regions = reviewed_prompt_regions(answer_space, source_sha, u['marks'], u['regions'])
+        except ValueError as e:
+            return None, f'{qid}: {e}'
         if write:
-            assets[f'{stem}.webp'] = render(qp, u['regions'])
+            assets[f'{stem}.webp'] = render(qp, question_regions)
             assets[f'{stem}_scheme.webp'] = render(ms, sregions)
             if u.get('intro'):
                 assets[f'{qn}_intro.webp'] = render(qp, u['intro'])
@@ -525,7 +544,6 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         tagged = dict(u, text=qtext[u['q']]) if cfg.get('question_topics') else u
         u_text = u['text']
         point = spec_point(tagged, cfg, points, paper.get('paper_code'))
-        over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
         if over.get('point'):
             point = points[over['point']]
         q = {
@@ -542,8 +560,8 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             'content': {'question_html': '', 'question_image_url': f'assets/{slug}/{pid}/{stem}.webp',
                         'mark_scheme_html': '', 'mark_scheme_image_url': f'assets/{slug}/{pid}/{stem}_scheme.webp'},
             'scheme_scope': scope,
-            'provenance': {'extractor': VERSION, 'question_paper_sha256': sha(qp.read_bytes()),
-                           'mark_scheme_sha256': sha(ms.read_bytes()), 'question_regions': u['regions'],
+            'provenance': {'extractor': VERSION, 'question_paper_sha256': source_sha,
+                           'mark_scheme_sha256': scheme_sha, 'question_regions': question_regions,
                            'scheme_regions': sregions},
         }
         if u['section']:
@@ -553,7 +571,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             context['stem_image_url'] = f'assets/{slug}/{pid}/{qn}_intro.webp'
         if u.get('figures'):
             context['figures'] = [{'label': 'Score printed with this question', 'image_url': f'assets/{slug}/{pid}/{qn}_score.webp', 'source': 'question_paper'}]
-        if paper.get('insert_pdf_url'):
+        if answer_space and answer_space.get('official_resources'):
+            context['official_resources'] = answer_space['official_resources']
+        elif paper.get('insert_pdf_url'):
             context['official_resources'] = [{'kind': 'source_booklet', 'label': 'Official insert (PDF)', 'url': paper['insert_pdf_url']}]
         if over.get('erratum'):
             context.setdefault('official_resources', []).append({'kind': 'erratum', 'label': over['erratum'][0], 'url': over['erratum'][1]})
