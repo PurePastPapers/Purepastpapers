@@ -268,7 +268,7 @@ export async function mount(element, context) {
         const name = subjectName(subject);
         return html`<li class="card examki-subject" style="${scStyle(subject)}">
           <h3 class="examki-subject__name">${name}</h3>
-          <p class="examki-subject__ready">${ready ? `${plural(ready, 'review')} ready` : 'No reviews due'}</p>
+          <p class="examki-subject__ready">${ready ? `${plural(ready, 'review')} due` : 'No reviews due'}</p>
           <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(id)}" aria-label="Study ${name}">Study</a>
         </li>`;
       })}</ul>
