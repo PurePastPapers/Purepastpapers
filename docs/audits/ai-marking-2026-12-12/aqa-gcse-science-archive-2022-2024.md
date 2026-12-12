@@ -46,7 +46,8 @@ python3 tools/ai-marking-review-synergy.py /path/to/official-pdfs \
   --shard biology-2022 --shard biology-2023 --shard biology-2024 \
   --shard chemistry-2022 --shard synergy-2022 --shard synergy-2023 --shard synergy-2024 \
   > /tmp/ai-marking-gcse-science-archive-review.js
-cmp /tmp/ai-marking-gcse-science-archive-review.js js/data/ai-marking-gcse-science-archive-review.js
+git show 13f96394d41a4e03bcbe57a3bc66717204c0170f:js/data/ai-marking-gcse-science-archive-review.js > /tmp/archive-original.js
+cmp /tmp/ai-marking-gcse-science-archive-review.js /tmp/archive-original.js
 node tools/ai-marking-catalogue.mjs --audit
 node --test tests/ai-marking-gcse-science.test.mjs tests/ai-marking-synergy.test.mjs
 ```
