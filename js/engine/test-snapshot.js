@@ -1,5 +1,5 @@
 import { sha256, toHex } from '../core/sha256.js';
-import { sourceImageChecksums } from '../data/source-images.js?v=20261211-pdflines';
+import { sourceImageBytes, sourceImageChecksums } from '../data/source-images.js?v=20261211-pdflines';
 import { expandLinkedIds, runnerItems } from './linked-parts.js';
 import { printedQuestionNumber } from './paper-identity.js';
 import { testSnapshotRevisions } from './test-snapshot-revisions.js';
@@ -221,23 +221,68 @@ export async function pinTestCrops(snapshot, questions, { checksums = sourceImag
   return freeze({ ...pinned, id: `pdf_${digest(pinned).slice(0, 32)}` });
 }
 
+const COMPACTION_SUBJECTS = new Set(['AQA_ALEVEL_HIST_7042', 'AQA_ALEVEL_PHIL_7172', 'OCR_ALEVEL_SOC_H580']);
+
+async function restoreCompactionCrops(snapshot, candidates, crops, verified, imageBytes, signal) {
+  const review = await import('./compaction-snapshot-crop-receipts.js').catch(() => null);
+  if (!review) return;
+  const approved = new Map();
+  for (const [part, current] of candidates) {
+    const { prompt, scheme } = crops.get(part.id);
+    const receipt = digest([snapshot.subjectId, part.id, part.fingerprint, part.maxMarks,
+      part.promptCrops, part.schemeCrops, prompt, scheme]);
+    if (review.compactionSnapshotCropReceipts.has(receipt)
+      && contentFingerprint(current.question, current.paper) === part.fingerprint) approved.set(part.id, current);
+  }
+  if (!approved.size) return;
+
+  // Catalogue claims alone cannot unlock a mismatch. Verify the bytes the view will display.
+  const checksums = async (paths) => new Map(await Promise.all(paths.map(async (path) => {
+    try {
+      const { data } = await imageBytes(path);
+      const subtle = globalThis.crypto?.subtle;
+      return [path, toHex(subtle ? new Uint8Array(await subtle.digest('SHA-256', data)) : sha256(data))];
+    } catch {
+      return [path, null];
+    }
+  })));
+  signal?.throwIfAborted();
+  const actual = await fingerprintCrops(approved, checksums, signal, 2);
+  signal?.throwIfAborted();
+  for (const [id, { prompt, scheme }] of actual) {
+    const expected = crops.get(id);
+    if (prompt === expected.prompt && scheme === expected.scheme) {
+      const entry = verified.get(id);
+      entry.promptRevised = false;
+      entry.schemeRevised = false;
+    }
+  }
+}
+
 /** Keep question and scheme availability independent when a saved crop was replaced. */
-export async function verifyTestCrops(snapshot, questions, { checksums = sourceImageChecksums, signal } = {}) {
+export async function verifyTestCrops(snapshot, questions, { checksums = sourceImageChecksums, imageBytes = sourceImageBytes, signal } = {}) {
   const version = snapshot.cropVersion;
   if (version !== 1 && version !== 2) return questions;
   const crops = await fingerprintCrops(questions, checksums, signal, version);
   const verified = new Map();
+  const candidates = [];
+  const canRestore = version === 2 && COMPACTION_SUBJECTS.has(snapshot.subjectId);
   for (const part of snapshot.groups.flatMap(group => group.parts)) {
     const current = questions.get(part.id);
     if (!current) continue;
     const { prompt, scheme } = crops.get(part.id);
-    verified.set(part.id, {
+    const item = {
       ...current,
       promptRevised: Boolean(current.promptRevised || (part.promptCrops !== prompt
         && !isApprovedCrop(current.compatibleCrops, part.promptCrops, prompt))),
       schemeRevised: part.schemeCrops !== scheme && !isApprovedCrop(current.compatibleSchemeCrops, part.schemeCrops, scheme),
-    });
+    };
+    verified.set(part.id, item);
+    if (canRestore && (item.promptRevised || item.schemeRevised) && !current.compatibleRevision
+      && !current.promptRevised && current.question.question_id === part.id
+      && current.question.subject_id === snapshot.subjectId) candidates.push([part, current]);
   }
+  if (candidates.length) await restoreCompactionCrops(snapshot, candidates, crops, verified, imageBytes, signal);
   return verified;
 }
 
