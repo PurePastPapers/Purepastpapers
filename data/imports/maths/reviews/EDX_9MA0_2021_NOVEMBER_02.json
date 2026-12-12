@@ -187,14 +187,49 @@
       "units": [
         {
           "parts": [
-            "(a)",
-            "(b)",
-            "(c)"
+            "(a)"
           ],
           "primary_spec_points": [
             "EDX_MATH_PURE_DIFF_7.2",
             "EDX_MATH_PURE_DIFF_7.3",
-            "EDX_MATH_PURE_COORD_3.1",
+            "EDX_MATH_PURE_COORD_3.1"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "medium",
+          "introduced_year": 12,
+          "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+          "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+          "summary": "Use differentiation to find the tangent equation.",
+          "context_basis": "shared_source_stem",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U02",
+          "depends_on_parts": []
+        },
+        {
+          "parts": [
+            "(b)"
+          ],
+          "primary_spec_points": [
+            "EDX_MATH_PURE_COORD_3.1"
+          ],
+          "crossover_spec_points": [],
+          "difficulty": "medium",
+          "introduced_year": 12,
+          "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+          "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
+          "summary": "Verify where the curve and tangent meet again.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U03",
+          "depends_on_parts": [
+            "(a)"
+          ]
+        },
+        {
+          "parts": [
+            "(c)"
+          ],
+          "primary_spec_points": [
             "EDX_MATH_PURE_INT_8.3"
           ],
           "crossover_spec_points": [],
@@ -202,9 +237,14 @@
           "introduced_year": 12,
           "year_basis": "AS/Year12 demand: Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
           "difficulty_basis": "Differentiate a cubic, construct its tangent, verify the second intersection and reuse these boundaries in exact polynomial integration.",
-          "summary": "Find a tangent and the polynomial area between it and a curve.",
-          "context_basis": "grouped_dependency",
-          "review_status": "model_reviewed"
+          "summary": "Find the exact area between the curve and tangent.",
+          "context_basis": "depends_on",
+          "review_status": "model_reviewed",
+          "published_unit_suffix": "U04",
+          "depends_on_parts": [
+            "(a)",
+            "(b)"
+          ]
         }
       ],
       "exceptions": []

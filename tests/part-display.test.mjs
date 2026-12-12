@@ -14,7 +14,7 @@ const SUBJECTS = ['biology', 'physics', 'maths', 'gcsemaths', 'gcsebio', 'gcsech
 const packsOf = slug => index.filter(p => p.file.startsWith(slug + '/')).map(p => read('data/packs/' + p.file));
 
 for (const slug of SUBJECTS) {
-  const units = packsOf(slug).flatMap(p => p.questions);
+  const units = packsOf(slug).flatMap(p => p.questions).filter(q => !q.historical_only);
   const byParent = Map.groupBy(units, q => q.parent_question_id);
 
   test(`${slug}: parts show their own crop and only the context they need`, () => {
