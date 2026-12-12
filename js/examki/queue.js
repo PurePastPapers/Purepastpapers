@@ -1,3 +1,4 @@
+import { isSafeUrl } from '../core/dom.js';
 import { testPool } from '../engine/practice-modes.js';
 
 function instant(value) {
@@ -75,4 +76,19 @@ export function resolveExamkiQuestion(questionId, { questionsById, papersById })
   if (parts.some(part => part?.source_type !== 'real_past_paper' || part.historical_only)
     || testPool(parts, papersById).length !== parts.length) return null;
   return { target, paper, parts };
+}
+
+/**
+ * What Examki can show for a question: its resolved parts when every part has a printable
+ * prompt and an exact official scheme, or null. `holds` lists parts held from marking.
+ * A card's `maxMarks` must still match the question's tariff.
+ */
+export function selectExamkiQuestion(questionId, bundle, { holds = new Set(), maxMarks = null } = {}) {
+  if (!bundle || bundle.subject?.has_written_exam === false) return null;
+  const selection = resolveExamkiQuestion(questionId, bundle);
+  if (!selection || (maxMarks != null && selection.target.marks !== maxMarks)) return null;
+  if (selection.parts.some(part => holds.has(part.question_id) || part.provenance?.scheme_fallback
+    || part.provenance?.scheme_document_kind || part.provenance?.part_scheme_tariff_discrepancy
+    || (!part.content?.question_html && !isSafeUrl(part.content?.question_image_url)))) return null;
+  return selection;
 }

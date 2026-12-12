@@ -154,10 +154,14 @@ for (const mobile of [false, true]) {
       // Switch to Questions and Breakdown tabs.
       await page.getByRole('link', { name: 'Questions', exact: true }).click();
       await page.waitForFunction(() => location.hash.includes('tab=questions'));
+      // A tab renders after the hub's Supabase reads finish, which can trail the hash change on a
+      // slow runner. The active tab marker is drawn with the tab's content, so wait for it.
+      await page.locator('a.seg__opt[aria-current="page"]', { hasText: 'Questions' }).waitFor();
       assert.ok((await page.locator('main').textContent()).includes('6/6') || (await page.locator('main').textContent()).includes('2/6'));
 
       await page.getByRole('link', { name: 'Breakdown', exact: true }).click();
       await page.waitForFunction(() => location.hash.includes('tab=topics'));
+      await page.locator('a.seg__opt[aria-current="page"]', { hasText: 'Breakdown' }).waitFor();
       const breakdownOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(breakdownOverflow <= 2, `no horizontal overflow on breakdown (${breakdownOverflow}px)`);
 

@@ -30,16 +30,16 @@ test('zero, partial and aided full marks become Again; only unaided full marks b
   assert.throws(() => gradeFromMarks({ marksAwarded: 0, maxMarks: 0, unaided: true }), RangeError);
 });
 
-test('misses give quick retries and a complete unaided answer graduates to adaptive intervals', () => {
+test('a miss returns the next day at the earliest and full unaided marks grow the interval', () => {
+  const atLeastADay = (result) => Date.parse(result.card.due) - Date.parse(result.log.review) >= day;
   const first = review({ marksAwarded: 0 });
-  assert.equal(first.card.state, 'Learning');
   assert.equal(first.log.rating, 'Again');
   assert.equal(first.log.scheduler_version, SCHEDULER_VERSION);
-  assert.ok(dueIn(first, minute));
+  assert.ok(dueIn(first, day), 'a first miss returns tomorrow, not after a minute');
 
   const partial = review({ state: first.card, marksAwarded: 3, reviewedAt: first.card.due });
-  assert.equal(partial.card.state, 'Learning');
-  assert.ok(dueIn(partial, minute));
+  assert.equal(partial.log.rating, 'Again', 'one mark off still counts as a miss');
+  assert.ok(atLeastADay(partial));
 
   const good = review({ state: partial.card, reviewedAt: partial.card.due });
   assert.equal(good.log.rating, 'Good');
@@ -47,19 +47,34 @@ test('misses give quick retries and a complete unaided answer graduates to adapt
   assert.ok(Number.isFinite(good.card.stability) && good.card.stability > 0);
   assert.ok(Number.isFinite(good.card.difficulty) && good.card.difficulty > 0);
   assert.ok(dueIn(good, good.card.scheduled_days * day));
-  assert.ok(good.card.scheduled_days > 0);
+  assert.ok(good.card.scheduled_days > 1);
 
   const lapse = review({ state: good.card, marksAwarded: 0, reviewedAt: good.card.due });
-  assert.equal(lapse.card.state, 'Relearning');
-  assert.equal(lapse.card.lapses, 1);
-  assert.ok(dueIn(lapse, 5 * minute));
+  assert.equal(lapse.card.lapses, good.card.lapses + 1);
+  assert.ok(atLeastADay(lapse), 'a lapse is not retried minutes later');
+  assert.ok(lapse.card.scheduled_days < good.card.scheduled_days);
   const aided = review({ state: lapse.card, unaided: false, reviewedAt: lapse.card.due });
-  assert.equal(aided.card.state, 'Relearning');
-  assert.ok(dueIn(aided, 5 * minute));
+  assert.equal(aided.log.rating, 'Again');
+  assert.ok(atLeastADay(aided));
   const recovered = review({ state: aided.card, reviewedAt: aided.card.due });
+  assert.equal(recovered.log.rating, 'Good');
   assert.equal(recovered.card.state, 'Review');
   assert.equal(recovered.card.reps, 6);
-  assert.equal(recovered.card.lapses, 1);
+  assert.equal(recovered.card.lapses, aided.card.lapses);
+});
+
+test('cards saved under the old minute steps still schedule in days', () => {
+  for (const state of ['Learning', 'Relearning']) {
+    const legacy = {
+      due: new Date(start + minute).toISOString(), stability: 0.21, difficulty: 6.4, elapsed_days: 0, scheduled_days: 0,
+      reps: 1, lapses: state === 'Relearning' ? 1 : 0, learning_steps: 0, state, last_review: new Date(start).toISOString(),
+    };
+    for (const marksAwarded of [0, 4]) {
+      const next = review({ state: legacy, marksAwarded, reviewedAt: start + 2 * minute });
+      assert.ok(Date.parse(next.card.due) - Date.parse(next.log.review) >= day, `${state} → ${next.log.rating}`);
+      assert.ok(['Learning', 'Review', 'Relearning'].includes(next.card.state));
+    }
+  }
 });
 
 test('the persisted preference is an integer 60–90 with a default of 75', () => {

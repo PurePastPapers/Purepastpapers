@@ -14,6 +14,8 @@ PPP stands for PurePastPapers.com. Shared branding lives in `js/config/app.confi
 
 **Teacher terminal (planned, not built):** [plan and owner decisions](docs/TEACHER-TERMINAL-PLAN.md). Read before any teacher, class or homework work.
 
+**Examki daily planner (pilot):** [how it decides what to revise](docs/EXAMKI.md).
+
 **Start here for future agents:** [Curriculum and question tagging](docs/curriculum-and-question-tagging.md), with links to the Phase 1 and import plans.
 
 See the [latest browser audit](docs/browser-audit-2026-11-14.md) for verified behavior, regression commands and remaining gaps.

@@ -875,7 +875,7 @@ export async function saveAnswerUnmarked(question, answer = '', { attemptId = nu
  * a waiting one is marked. With no attemptId, `reattempt` starts a new go; otherwise the latest
  * marked go is changed (kept for older callers).
  */
-export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, hasPaper = undefined, markedBy = 'self', aiFeedback = null } = {}) {
+export async function saveQuestionMark(question, marks, { reattempt = false, answer = null, attemptId = null, groupAttemptId = null, hasInk = undefined, hasPaper = undefined, markedBy = 'self', aiFeedback = null, origin = null } = {}) {
   if (!validMark(marks, question.marks)) throw new Error('Enter a whole number within the available marks.');
   const doc = requireProgress();
   const target = markedAttempt(doc, attemptId) || (!attemptId && !reattempt ? latestByQuestion(doc.question_attempts).get(question.question_id) : null);
@@ -903,6 +903,8 @@ export async function saveQuestionMark(question, marks, { reattempt = false, ans
   const attempt = { attempt_id: attemptId || uid('att'), question_id: question.question_id, subject_id: question.subject_id, source_type: question.source_type,
     difficulty: question.difficulty, marks_awarded: marks, max_marks: question.marks, timestamp: new Date().toISOString(), marked_by: provenance, inline: true };
   if (provenance === 'ai-suggested' && aiFeedback) attempt.ai_feedback = aiFeedback;
+  // Examki's daily plan counts its own practice towards today's goal (js/examki/planner.js).
+  if (origin === 'examki') attempt.origin = origin;
   if (hasText(answer)) attempt.answer = answer;
   if (groupAttemptId) attempt.group_attempt_id = groupAttemptId;
   if (hasInk !== undefined) attempt.has_ink = hasInk;
