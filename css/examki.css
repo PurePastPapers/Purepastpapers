@@ -109,6 +109,29 @@
   font-weight: 700;
 }
 
+/* Subject tabs on the home */
+.examki-tabs ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.examki-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.examki-tabs a:hover { background: var(--surface-2); }
+.examki-tabs a[aria-current='page'] { background: var(--ink); color: var(--surface); }
+.examki-tabs li[style] a[aria-current='page'] { background: color-mix(in srgb, var(--sc) 70%, var(--surface)); color: var(--ink); }
+.examki-tabs__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sc); border: 1px solid color-mix(in srgb, var(--sc) 60%, var(--ink)); }
+.examki-today__subject { color: var(--ink-2); }
+.examki-subject__actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.examki-subject__actions .examki-subject__go { margin-top: 0; }
+
 /* Study one subject */
 .examki-subjects { display: grid; gap: 10px; }
 .examki-subjects__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
@@ -246,8 +269,8 @@
   .examki-subjects__grid { gap: 10px; }
   .examki-subject { grid-template-columns: 1fr auto; grid-template-rows: none; column-gap: 12px; }
   .examki-subject::before { grid-column: 1 / -1; }
-  .examki-subject > :not(.examki-subject__go) { grid-column: 1; }
-  .examki-subject__go { grid-column: 2; grid-row: 2 / span 3; align-self: center; margin-top: 0; }
+  .examki-subject > :not(.examki-subject__actions) { grid-column: 1; }
+  .examki-subject > .examki-subject__actions { grid-column: 2; grid-row: 2 / span 3; align-self: center; margin-top: 0; flex-direction: column; gap: 4px; }
   .examki__part .qsplit__side { position: static; }
   .examki__settings input[type='range'] { min-height: 44px; }
 }

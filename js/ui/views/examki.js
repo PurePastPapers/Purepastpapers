@@ -6,8 +6,9 @@
 //
 // Two screens share this module: the Examki home (#/complete/examki) holds today's plan,
 // the forecast, priorities and settings; the study screen (#/complete/examki/study, focus
-// layout) shows only progress and one question at a time. The study screen takes an optional
-// ?subject= to study one subject: same daily budget, only that subject's reviews and questions.
+// layout) shows only progress and one question at a time. Both take an optional ?subject= to
+// split Examki by subject: the home shows that subject's plan, forecast and priorities, and the
+// study screen serves only its reviews and questions, inside the same daily budget.
 
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
@@ -24,7 +25,7 @@ import { savedTier } from '../../engine/tiers.js';
 import { resolveExamkiQuestion, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import {
   buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, studyStreak, workDone,
-} from '../../examki/planner.js?v=examki-5';
+} from '../../examki/planner.js?v=examki-7';
 import { columnChart } from '../charts.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
@@ -109,12 +110,12 @@ export async function mount(element, context) {
 
   const study = context.options?.mode === 'study';
   // A subject session, if the subject is one of the pupil's. Checked again once the model loads.
-  const askedSubject = study && typeof context.query?.subject === 'string' ? context.query.subject : null;
+  const askedSubject = typeof context.query?.subject === 'string' && context.query.subject ? context.query.subject : null;
   let focusId = null;
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-4', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-6', import.meta.url).href;
   document.head.append(stylesheet);
 
   const seenKey = `ppp:examki-seen:${owner}`;
@@ -206,8 +207,11 @@ export async function mount(element, context) {
     return {
       queue, cards, subjects, bundles, settings, plan, done, now, serverReviews,
       streak: studyStreak({ attempts: progress.question_attempts, reviews, now: Date.now() }),
-      calibration: reviewCalibration(reviews, { now }),
-      forecast: dueForecast({ cards: cards.filter((card) => !plan.gatedCards.has(card?.question_id)), lastSeen: plan.lastSeen, now }),
+      calibration: reviewCalibration(focusId ? reviews.filter((review) => questionsById.get(review?.question_id)?.subject_id === focusId) : reviews, { now }),
+      forecast: dueForecast({
+        cards: cards.filter((card) => !plan.gatedCards.has(card?.question_id) && (!focusId || card?.subject_id === focusId)),
+        lastSeen: plan.lastSeen, now,
+      }),
       learning: subjects.some(({ bundle }) => specIndex.subjectLeaves(bundle.subject.subject_id).some((leaf) => learned.has(leaf))),
     };
   }
@@ -280,7 +284,7 @@ export async function mount(element, context) {
       ${ring(done.minutes, plan.budget)}
       <div class="examki-today__body">
         <p class="examki-today__greet">${greeting()} · ${longDayFormat.format(new Date())}</p>
-        <h2 id="examki-today-title">Today’s plan</h2>
+        <h2 id="examki-today-title">Today’s plan${focusId && model.bundles.get(focusId)?.subject ? html`<span class="examki-today__subject"> · ${model.bundles.get(focusId).subject.subject}</span>` : ''}</h2>
         <p>${status}${plan.readyReviews ? ` ${plural(plan.readyReviews, 'review')} ready.` : ''}</p>
         <p class="small muted">${plural(done.items, 'question')} done · ${fmtMinutes(done.minutes)} of ${fmtMinutes(plan.budget)}</p>
         ${streakChip()}
@@ -293,22 +297,38 @@ export async function mount(element, context) {
     const { plan, done, forecast } = model;
     if (plan.remaining <= 0) {
       return html`<div class="examki-today__actions row row--wrap">
-        <a class="btn" href="${links.examkiStudy()}" data-extra>Do ${EXTRA_MINUTES} more minutes</a></div>`;
+        <a class="btn" href="${links.examkiStudy(focusId)}" data-extra>Do ${EXTRA_MINUTES} more minutes</a></div>`;
     }
     if (!plan.items.length) {
       const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
       return nextDay ? html`<p class="small muted">Next review on ${longDayFormat.format(nextDay.date)}.</p>` : '';
     }
     return html`<div class="examki-today__actions row row--wrap">
-      <a class="btn btn--primary" href="${links.examkiStudy()}" data-start>${done.items ? 'Continue today’s plan' : 'Start today’s plan'}</a></div>`;
+      <a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>${done.items ? 'Continue today’s plan' : 'Start today’s plan'}</a></div>`;
+  }
+
+  function sortedSubjects() {
+    return model.subjects.filter(({ bundle }) => bundle?.subject)
+      .sort((a, b) => subjectName(a.bundle.subject).localeCompare(subjectName(b.bundle.subject)));
+  }
+
+  // Splits the home by subject. Each tab is a link, so a subject view can be bookmarked.
+  function subjectTabs() {
+    if (!model) return '';
+    const entries = sortedSubjects();
+    if (entries.length < 2) return '';
+    return html`<nav class="examki-tabs" aria-label="Examki by subject"><ul>
+      <li><a href="${links.examki()}" aria-current="${focusId ? 'false' : 'page'}">All subjects</a></li>
+      ${entries.map(({ subjectId, bundle }) => html`<li style="${scStyle(bundle.subject)}"><a href="${links.examki(subjectId)}"
+        aria-current="${focusId === subjectId ? 'page' : 'false'}"><span class="examki-tabs__dot" aria-hidden="true"></span>${bundle.subject.subject}</a></li>`)}
+    </ul></nav>`;
   }
 
   // One card per subject with work in it. Counts only, never topic names, so nothing cues a question.
   function subjectCards() {
     if (!model) return '';
-    const entries = model.subjects.filter(({ bundle }) => bundle?.subject)
-      .sort((a, b) => subjectName(a.bundle.subject).localeCompare(subjectName(b.bundle.subject)));
-    if (entries.length < 2) return '';
+    const entries = sortedSubjects();
+    if (entries.length < 2 || focusId) return '';
     const finished = model.plan.remaining <= 0;
     return html`<section class="examki-subjects" aria-labelledby="examki-subjects-title">
       <div class="examki-subjects__head">
@@ -325,8 +345,11 @@ export async function mount(element, context) {
           <h3 class="examki-subject__name">${name}</h3>
           <p class="examki-subject__ready">${ready ? html`<strong>${ready}</strong> ${ready === 1 ? 'review' : 'reviews'} ready` : 'No reviews due'}</p>
           <p class="small muted">${points.length ? `${secure} of ${plural(points.length, 'topic')} secure${weak ? `, ${weak} weak` : ''}` : 'No questions to plan yet'}</p>
-          <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(subjectId)}" ${finished ? 'data-extra' : ''}
-            aria-label="${finished ? `Do ${EXTRA_MINUTES} more minutes of ${name}` : `Study ${name}`}">${finished ? `+${EXTRA_MINUTES} min` : 'Study'}</a>
+          <div class="examki-subject__actions">
+            <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(subjectId)}" ${finished ? 'data-extra' : ''}
+              aria-label="${finished ? `Do ${EXTRA_MINUTES} more minutes of ${name}` : `Study ${name}`}">${finished ? `+${EXTRA_MINUTES} min` : 'Study'}</a>
+            <a class="examki-subject__open small" href="${links.examki(subjectId)}" aria-label="Open ${name} in Examki">Open</a>
+          </div>
         </li>`;
       })}</ul>
     </section>`;
@@ -341,7 +364,7 @@ export async function mount(element, context) {
     const dots = session.length ? html`<ol class="examki-dots" aria-label="This session: ${session.filter((entry) => entry.full).length} of ${session.length} with full marks">
         ${session.slice(-12).map((entry) => html`<li data-full="${entry.full ? 'true' : 'false'}"></li>`)}</ol>` : '';
     return html`<header class="examki-studybar">
-      <a class="btn btn--sm btn--ghost" href="${links.examki()}" data-exit>Exit</a>
+      <a class="btn btn--sm btn--ghost" href="${links.examki(focusId)}" data-exit>Exit</a>
       ${focus ? html`<span class="examki-focus small" style="${scStyle(focus)}">${subjectName(focus)} only</span>` : ''}
       ${progress}
       ${dots}
@@ -479,7 +502,7 @@ export async function mount(element, context) {
         iconName: 'check', title: 'Done for today',
         text: html`You revised for ${fmtMinutes(model.done.minutes)} today. Tomorrow’s plan is ready from midnight.`,
         action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-extra>Do ${EXTRA_MINUTES} more minutes</button>
-          <a class="btn btn--ghost" href="${links.examki()}">Back to Examki</a></div>`,
+          <a class="btn btn--ghost" href="${links.examki(focusId)}">Back to Examki</a></div>`,
       })}</section>`;
     }
     const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
@@ -491,7 +514,7 @@ export async function mount(element, context) {
     return html`<section class="card examki__empty" tabindex="-1" data-empty>${sessionSummary()}${emptyState({
       iconName: 'clock', title: 'You’re caught up', text,
       action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-next>Check for reviews</button>
-        <a class="btn btn--ghost" href="${links.examki()}">Back to Examki</a></div>`,
+        <a class="btn btn--ghost" href="${links.examki(focusId)}">Back to Examki</a></div>`,
     })}</section>`;
   }
 
@@ -585,11 +608,16 @@ export async function mount(element, context) {
       if (focus) ($('#examki-step, [data-empty]', element) || $('[data-exit]', element))?.focus();
       return;
     }
+    const focusSubject = focusId ? model?.bundles.get(focusId)?.subject : null;
+    tintPage(focusSubject || null);
     setHtml(element, html`${pageHead({
-      title: 'Examki', sub: 'Your daily revision plan, built from the marks you drop.',
-      crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
+      title: focusSubject ? `Examki: ${focusSubject.subject}` : 'Examki',
+      sub: focusSubject ? `Your ${subjectName(focusSubject)} reviews and questions. Minutes count towards today’s plan.` : 'Your daily revision plan, built from the marks you drop.',
+      crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined },
+        ...(focusSubject ? [{ label: 'Examki', href: links.examki() }, { label: focusSubject.subject }] : [{ label: 'Examki' }])],
     })}
       <div class="examki stack">
+        ${settled ? subjectTabs() : ''}
         ${settled ? today() : ''}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
         ${content}
@@ -795,7 +823,7 @@ export async function mount(element, context) {
   await next(false);
   return () => {
     stopChart?.();
-    if (study) tintPage(null);
+    tintPage(null);
     stylesheet.remove();
     off.forEach((remove) => remove());
   };

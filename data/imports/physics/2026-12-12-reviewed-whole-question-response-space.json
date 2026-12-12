@@ -1,0 +1,357 @@
+{
+  "format": "reviewed-answer-space-assets-v1",
+  "packs": {
+    "data/packs/physics/EDX_9PH0_2017_JUNE_01.json": {
+      "question_source_sha256": "5e9e122afdfaf049774d38e05b83c83cdba0b41bc28484a07e7fed5b76f79979",
+      "scheme_source_sha256": "363886721a93c8c01984a5820ef1592abe774c14e370e76149277810f8fd76d2",
+      "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/9PH0_01_que_20170615.pdf",
+      "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/9PH0_01_msc_20170816.pdf",
+      "questions": {
+        "EDX_9PH0_2017_JUNE_01_Q18_U04": {
+          "original_sha256": "fb53fc55da081f62003d1a68c38c77bc5373d4a75101fc19b46ceeabc9f84423",
+          "result_sha256": "a390352ec9637146f3118f61a62039a8fe15c52c271d2412d42baa2ed31a8329",
+          "rows": [
+            [
+              0,
+              424
+            ],
+            [
+              726,
+              830
+            ]
+          ],
+          "marks": 4,
+          "original_source_regions": [
+            {
+              "page": 23,
+              "bbox": [
+                0.041997,
+                0.32687,
+                0.958003,
+                0.942793
+              ]
+            }
+          ],
+          "source_regions": [
+            {
+              "page": 23,
+              "bbox": [
+                0.04197271773347324,
+                0.3271513353115727,
+                0.9580272822665268,
+                0.6416913946587537
+              ]
+            },
+            {
+              "page": 23,
+              "bbox": [
+                0.04197271773347324,
+                0.865727002967359,
+                0.9580272822665268,
+                0.9428783382789317
+              ]
+            }
+          ],
+          "source_region_page_pixels": [
+            [
+              953,
+              1348
+            ],
+            [
+              953,
+              1348
+            ]
+          ],
+          "scheme_asset_sha256": "6fc74a09f5cb80cf46794187a9109ed678720720940649cc3aadefc8c2054cf2",
+          "scheme_regions": [
+            {
+              "page": 19,
+              "bbox": [
+                0.023755226149752947,
+                0.21024766512127943,
+                0.9762447738502471,
+                0.8172075522408117
+              ]
+            },
+            {
+              "page": 20,
+              "bbox": [
+                0.023755226149752947,
+                0.03359537727608681,
+                0.9762447738502471,
+                0.5416616273600753
+              ]
+            },
+            {
+              "page": 21,
+              "bbox": [
+                0.023755226149752947,
+                0.03359537727608681,
+                0.9762447738502471,
+                0.8886653900423301
+              ]
+            }
+          ],
+          "source_mask": [
+            {
+              "page": 23,
+              "source_band_rows": [
+                865,
+                1167
+              ],
+              "native_dot_lines": 8
+            }
+          ],
+          "original_dimensions": [
+            873,
+            830
+          ],
+          "result_dimensions": [
+            873,
+            540
+          ],
+          "reason": "Remove only native standalone dotted response rows"
+        }
+      },
+      "context_assets": {
+        "Q18_full.webp": {
+          "rows": [
+            [
+              0,
+              2386
+            ],
+            [
+              2688,
+              2792
+            ]
+          ],
+          "original_sha256": "d6e5d4e1eee847f347e6584452693fa4c6f0ef28de95e6d2a5f18b209716529c",
+          "result_sha256": "3140193469787cb80bf71e34c685dc0d545bfc5cc96e3f00ce136e46abded887",
+          "original_dimensions": [
+            873,
+            2792
+          ],
+          "result_dimensions": [
+            873,
+            2502
+          ],
+          "references": [
+            {
+              "question_id": "EDX_9PH0_2017_JUNE_01_Q18_U01",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2017_JUNE_01_Q18_U02",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2017_JUNE_01_Q18_U03",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2017_JUNE_01_Q18_U04",
+              "role": "full"
+            }
+          ],
+          "reason": "Remove only the source-anchored dotted response band; leave unresolved bands",
+          "source_mask": [
+            {
+              "source_question": "EDX_9PH0_2017_JUNE_01_Q18_U04",
+              "verified_old_context_rows": [
+                2386,
+                2688
+              ],
+              "exact_text_anchor_rows": 51,
+              "page": 23,
+              "source_band_rows": [
+                865,
+                1167
+              ],
+              "native_dot_lines": 8
+            }
+          ]
+        }
+      }
+    },
+    "data/packs/physics/EDX_9PH0_2022_JUNE_01.json": {
+      "question_source_sha256": "5d4ac385a159242c655a256f6c70c29c42073b5b45d38349f6f7a7fb59fbfdad",
+      "scheme_source_sha256": "a53197c2cd26898b3b79106ddb4fe3af4be6c21556dcacb2c4d342f3f8810812",
+      "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/9ph0-01-que-20220527.pdf",
+      "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/9ph0-01-rms-20220818.pdf",
+      "questions": {
+        "EDX_9PH0_2022_JUNE_01_Q17_U03": {
+          "original_sha256": "c03455196dd34c9810fbb4bc9cb482f1613a37af5a79b651f6fe323f4fd0ca3c",
+          "result_sha256": "e0cc50889ecbb52b178cabe8581a55affc02951181fb2333e62c4a4a0d331fae",
+          "rows": [
+            [
+              0,
+              114
+            ],
+            [
+              312,
+              369
+            ],
+            [
+              381,
+              413
+            ]
+          ],
+          "marks": 3,
+          "original_source_regions": [
+            {
+              "page": 18,
+              "bbox": [
+                0.041997,
+                0.593023,
+                0.958003,
+                0.866238
+              ]
+            },
+            {
+              "page": 19,
+              "bbox": [
+                0.041997,
+                0.045137,
+                0.958003,
+                0.069328
+              ]
+            }
+          ],
+          "source_regions": [
+            {
+              "page": 18,
+              "bbox": [
+                0.04197271773347324,
+                0.5927299703264095,
+                0.9580272822665268,
+                0.6772997032640949
+              ]
+            },
+            {
+              "page": 18,
+              "bbox": [
+                0.04197271773347324,
+                0.8241839762611276,
+                0.9580272822665268,
+                0.8664688427299704
+              ]
+            },
+            {
+              "page": 19,
+              "bbox": [
+                0.04197271773347324,
+                0.045252225519287835,
+                0.9580272822665268,
+                0.06899109792284866
+              ]
+            }
+          ],
+          "source_region_page_pixels": [
+            [
+              953,
+              1348
+            ],
+            [
+              953,
+              1348
+            ],
+            [
+              953,
+              1348
+            ]
+          ],
+          "scheme_asset_sha256": "3244de249b8def6ad6c5995aad3b0c4f159b6fad47c01900c668e6429d980b59",
+          "scheme_regions": [
+            {
+              "page": 15,
+              "bbox": [
+                0.023755226149752947,
+                0.16089014311630725,
+                0.9762447738502471,
+                0.9175166297117516
+              ]
+            }
+          ],
+          "source_mask": [
+            {
+              "page": 18,
+              "source_band_rows": [
+                913,
+                1111
+              ],
+              "native_dot_lines": 5
+            }
+          ],
+          "original_dimensions": [
+            873,
+            413
+          ],
+          "result_dimensions": [
+            873,
+            227
+          ],
+          "reason": "Remove only native standalone dotted response rows"
+        }
+      },
+      "context_assets": {
+        "Q17_full.webp": {
+          "rows": [
+            [
+              0,
+              852
+            ],
+            [
+              1050,
+              1809
+            ]
+          ],
+          "original_sha256": "8c06882d4d4e2c8400436056821cf08f1dc67055d8623856898c1b7ec8a3f18d",
+          "result_sha256": "c13bea014a4f5b762a06711a95997743565833b3841d21be26aa0aaf27b421dc",
+          "original_dimensions": [
+            873,
+            1809
+          ],
+          "result_dimensions": [
+            873,
+            1623
+          ],
+          "references": [
+            {
+              "question_id": "EDX_9PH0_2022_JUNE_01_Q17_U01",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2022_JUNE_01_Q17_U02",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2022_JUNE_01_Q17_U03",
+              "role": "full"
+            },
+            {
+              "question_id": "EDX_9PH0_2022_JUNE_01_Q17_U04",
+              "role": "full"
+            }
+          ],
+          "reason": "Remove only the source-anchored dotted response band; leave unresolved bands",
+          "source_mask": [
+            {
+              "source_question": "EDX_9PH0_2022_JUNE_01_Q17_U03",
+              "verified_old_context_rows": [
+                852,
+                1050
+              ],
+              "exact_text_anchor_rows": 17,
+              "page": 18,
+              "source_band_rows": [
+                913,
+                1111
+              ],
+              "native_dot_lines": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}
