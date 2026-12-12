@@ -904,7 +904,10 @@
         ],
         "difficulty_basis": "3 marks",
         "extraction_version": "eduqas-bank-v1"
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_A490QS_2025_SUMMER_2_Q02_P05"
+      ]
     },
     {
       "question_id": "EDUQAS_A490QS_2025_SUMMER_2_Q03_P12",
@@ -1264,7 +1267,10 @@
         ],
         "difficulty_basis": "1 mark",
         "extraction_version": "eduqas-bank-v1"
-      }
+      },
+      "depends_on_question_ids": [
+        "EDUQAS_A490QS_2025_SUMMER_2_Q03_P15"
+      ]
     },
     {
       "question_id": "EDUQAS_A490QS_2025_SUMMER_2_Q03_P17",
@@ -3172,9 +3178,18 @@
             "page": 28,
             "bbox": [
               0.060476,
-              0.111835,
+              0.1120178,
               0.920581,
-              0.571515
+              0.3672107
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.060476,
+              0.5459941,
+              0.920581,
+              0.5712166
             ]
           }
         ],

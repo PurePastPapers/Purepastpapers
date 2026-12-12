@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reapply source-checked GCSE Chemistry scheme regions and dependency decisions."""
+"""Reapply reviewed GCSE Chemistry prompt crops, scheme regions and dependencies."""
 
 import argparse
 import base64
@@ -18,7 +18,9 @@ from PIL import Image
 from render import SourceRenderer
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools' / 'assets'))
+from tools.boards.common.answer_space import apply_answer_space, asset_record
 from compact import colourful, compact, photo
 
 
@@ -53,10 +55,6 @@ def render_asset(renderer, name, regions, directory):
         if candidate and len(candidate) < len(data):
             data = candidate
     return asset_record(data)
-
-
-def asset_record(data):
-    return {'sha256': hashlib.sha256(data).hexdigest(), 'base64': base64.b64encode(data).decode()}
 
 
 def trim_asset(renderer, asset, previous, regions):
@@ -124,6 +122,8 @@ def apply(root, sources, paper_ids=None):
     packs = root / 'data/packs/gcsechem'
     catalogues = root / 'data/gcsechem-assets'
     reviews = read(imports / 'display-reviews.json')
+    crop_reviews_path = imports / 'answer-space-reviews.json'
+    crop_reviews = read(crop_reviews_path) if crop_reviews_path.exists() else {}
     checked = {}
     selected = set(paper_ids) if paper_ids is not None else None
     count = Counter()
@@ -138,8 +138,9 @@ def apply(root, sources, paper_ids=None):
             catalogue_path = catalogues / path.name
             catalogue = read(catalogue_path)
             assets = catalogue['assets']
-            entry = reviews.get(pid)
-            if entry:
+            entry = reviews.get(pid, {})
+            crop_review = crop_reviews.get(pid)
+            if entry or crop_review:
                 units_by_id = {q['question_id']: q for q in pack['questions']}
                 units = {qid.removeprefix(pid + '_'): unit for qid, unit in units_by_id.items()}
                 for name, review in entry.get('questions', {}).items():
@@ -169,6 +170,11 @@ def apply(root, sources, paper_ids=None):
                         trimmed = trim_asset(renderer, assets.get(asset_name), previous, regions)
                         assets[asset_name] = trimmed or render_asset(renderer, asset_name, regions, Path(tmp))
                         count['scheme'] += 1
+
+                if crop_review:
+                    source(sources, pid, 'question_paper', crop_review['question_source_sha256'], checked)
+                    apply_answer_space(assets, units, crop_review)
+                    count['prompt_crop'] += len(crop_review['questions'])
 
                 referenced = set(re.findall(rf'assets/gcsechem/{pid}/([A-Za-z0-9_]+\.webp)',
                                             json.dumps(pack)))

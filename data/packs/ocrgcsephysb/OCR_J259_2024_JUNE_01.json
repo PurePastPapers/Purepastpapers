@@ -1761,7 +1761,17 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "figures": [
+          {
+            "label": "Brake-disc temperature during a bike journey",
+            "source": "question_paper",
+            "image_url": "assets/ocrgcsephysb/OCR_J259_2024_JUNE_01/Q05_BrakeDisc.webp",
+            "official_url": "https://www.ocr.org.uk/Images/727779-question-paper-breadth-in-physics.pdf#page=16"
+          }
+        ]
+      }
     },
     {
       "question_id": "OCR_J259_2024_JUNE_01_Q05_P04",
@@ -1826,7 +1836,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "depends_on_question_ids": [
+        "OCR_J259_2024_JUNE_01_Q05_P03"
+      ]
     },
     {
       "question_id": "OCR_J259_2024_JUNE_01_Q05_P05",
@@ -1965,7 +1978,17 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "figures": [
+          {
+            "label": "Brake-disc temperature during a bike journey",
+            "source": "question_paper",
+            "image_url": "assets/ocrgcsephysb/OCR_J259_2024_JUNE_01/Q05_BrakeDisc.webp",
+            "official_url": "https://www.ocr.org.uk/Images/727779-question-paper-breadth-in-physics.pdf#page=16"
+          }
+        ]
+      }
     },
     {
       "question_id": "OCR_J259_2024_JUNE_01_Q06_P01",

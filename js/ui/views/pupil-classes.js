@@ -3,6 +3,7 @@
 // its homework, how the pupil is doing in the subject, and a closed Class settings fold (sharing, leave). Accounts outside the
 // partner school (and not administrators) who are in no class yet also get "Help us get in touch with your school".
 import * as api from '../../data/api.js';
+import { loadStudentHomework, homeworkUnavailable } from '../student-homework-list.js';
 import { html, setHtml, on } from '../../core/dom.js';
 import { pageHead, confirmDialog, toast } from '../ui.js';
 import { getSubject } from '../../data/content-repository.js';
@@ -30,13 +31,13 @@ const listOf = value => Array.isArray(value) ? value : [];
 
 // ── The shelf ──────────────────────────────────────────────────────────────
 
-function book(c, subject, homework, tilt) {
+function book(c, subject, homework, tilt, incomplete) {
   const todo = homework.filter(h => !h.submitted_at);
   const late = todo.filter(h => Date.parse(h.due_at) < Date.now()).length;
   return html`<a class="tb-book tilt-${tilt}" href="${classHref(c.id)}" style="${coverStyle(c)}">
     ${subject ? patternMark(subject) : ''}
     <span class="tb-label"><span class="tb-label__name">${c.name}</span><span class="tb-label__line">${subjectLine(subject)}</span>${subject ? html`<span class="tb-label__line">${specLine(subject)}</span>` : ''}${teacherLine(c) ? html`<span class="tb-label__with">${teacherLine(c)}</span>` : ''}</span>
-    <span class="tb-book__foot"><span>${todo.length ? `${todo.length} to do` : 'All done'}</span>${late ? html`<span class="tb-flag tb-flag--late">${late} overdue</span>` : ''}</span>
+    <span class="tb-book__foot"><span>${todo.length ? `${todo.length} to do${incomplete ? ' (so far)' : ''}` : incomplete ? 'Homework unavailable' : 'All done'}</span>${late ? html`<span class="tb-flag tb-flag--late">${late} overdue</span>` : ''}</span>
   </a>`;
 }
 
@@ -48,7 +49,7 @@ function joinForm(first) {
   </form>`;
 }
 
-function shelf(perClass) {
+function shelf(perClass, incomplete) {
   if (!perClass.length) {
     return html`<section class="card ruled cls-join cls-join--first"><i class="tape tape--c" aria-hidden="true"></i>
       <h2 class="card__title">You’re not in a class yet</h2>
@@ -57,7 +58,7 @@ function shelf(perClass) {
   }
   return html`<p class="hand tb-hand">pick up an exercise book</p>
     <div class="tb-shelf">
-      ${perClass.map(({ c, subject, homework }, i) => book(c, subject, homework, [1, 3, 2, 4][i % 4]))}
+      ${perClass.map(({ c, subject, homework }, i) => book(c, subject, homework, [1, 3, 2, 4][i % 4], incomplete))}
       <button type="button" class="tb-book tb-book--new" data-join-open aria-expanded="false" aria-controls="cls-join">
         <span class="tb-plus" aria-hidden="true">+</span><b>Join a class</b><span class="small">type your teacher’s code</span></button>
     </div>
@@ -143,11 +144,11 @@ function hwRow(row) {
 
 // "Your <subject> so far": homework hand-ins for this class, then the pupil's own practice in the
 // class's subject (answered, average, spec points to work on), all from data already on the device.
-async function subjectGlance(subject, homework) {
+async function subjectGlance(subject, homework, incomplete) {
   const handed = homework.filter(h => h.submitted_at);
   const late = handed.filter(h => Date.parse(h.submitted_at) > Date.parse(h.due_at)).length;
   const fact = (value, label) => html`<p><b>${value}</b> ${label}</p>`;
-  const homeworkFact = fact(`${handed.length}/${homework.length}`, `homework handed in${late ? ` (${late} late)` : ''}`);
+  const homeworkFact = incomplete ? '' : fact(`${handed.length}/${homework.length}`, `homework handed in${late ? ` (${late} late)` : ''}`);
   if (!subject) return html`<h2 class="card__title" id="cls-you">How you’re doing</h2><div class="tb-facts">${homeworkFact}</div>`;
   const attempts = (api.getProgress()?.question_attempts || []).filter(a => a.subject_id === subject.subject_id);
   const latest = latestByQuestion(attempts);
@@ -175,7 +176,7 @@ function pastByMonth(rows) {
   return html`${[...groups].map(([name, list]) => html`<section class="cls-past__group"><h4 class="cls-past__month">${name} <span class="muted">${list.length}</span></h4>${list.map(hwRow)}</section>`)}`;
 }
 
-function openBook(c, subject, homework, glance) {
+function openBook(c, subject, homework, glance, state) {
   const todo = homework.filter(h => !h.submitted_at).sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
   const done = homework.filter(h => h.submitted_at).sort((a, b) => Date.parse(b.submitted_at) - Date.parse(a.submitted_at));
   const many = (c.teachers || []).length > 1;
@@ -186,13 +187,14 @@ function openBook(c, subject, homework, glance) {
     <div class="tb-spread">
       <section class="tb-page ruled" aria-labelledby="cls-hw">
         <h2 class="card__title" id="cls-hw">Homework</h2>
+        ${state.incomplete ? homeworkUnavailable(state) : ''}
         <h3 class="tb-h">To do</h3>
-        ${todo.length ? todo.map(hwRow) : html`<p class="muted">${homework.length ? 'Nothing to do. Well done.' : 'No homework yet. When your teacher sets some, it appears here.'}</p>`}
+        ${todo.length ? todo.map(hwRow) : state.incomplete ? '' : html`<p class="muted">${homework.length ? 'Nothing to do. Well done.' : 'No homework yet. When your teacher sets some, it appears here.'}</p>`}
         <h3 class="tb-h">Past homework</h3>
         ${done.length ? html`${done.slice(0, 3).map(hwRow)}
           ${done.length > 3 ? html`<div class="cls-past" data-past hidden tabindex="0" aria-label="All past homework">${pastByMonth(done.slice(3))}</div>` : ''}
           <button type="button" class="btn btn--sm cls-past__all" data-show-past="${done.length}" aria-expanded="false" ${done.length > 3 ? '' : 'hidden'}>See all past homework (${done.length})</button>`
-          : html`<p class="small muted">Homework you hand in is kept here, with your answers and marks.</p>`}
+          : state.incomplete ? '' : html`<p class="small muted">Homework you hand in is kept here, with your answers and marks.</p>`}
       </section>
       <section class="tb-page tb-page--r" aria-labelledby="cls-you">
         ${glance}
@@ -216,27 +218,36 @@ export async function mount(element, context) {
   const [classes, info, school] = await Promise.all([api.myClasses().then(listOf), teacherInfo, classId ? false : showSchoolCard()]);
   const askSchool = school && !classes.length;
   for (const c of classes) Object.assign(c, info.get(c.id) || {});
-  const homework = classes.length ? listOf(await api.studentListHomework().catch(() => [])) : [];
-  const perClass = await Promise.all(classes.map(async c => ({ c, subject: c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null, homework: homework.filter(h => h.class_id === c.id) })));
-
-  let body;
-  if (classId) {
-    const entry = perClass.find(p => p.c.id === classId);
-    if (!entry) {
-      setHtml(element, html`<div class="tb">${pageHead({ title: 'Class not found', crumbs: [{ label: 'Classes', href: '#/classes' }, { label: 'Not found' }] })}
-        <p>You’re not in this class. You may have left it, or your teacher removed you.</p><p><a class="btn" href="#/classes">Back to Classes</a></p></div>`);
-      return;
-    }
-    context.setTitle(entry.c.name);
-    body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/classes">Classes</a><span aria-hidden="true">/</span><span>${entry.c.name}</span></nav>
-      <h1 class="sr-only" tabindex="-1">${entry.c.name}</h1><p role="alert" data-error></p>${openBook(entry.c, entry.subject, entry.homework, await subjectGlance(entry.subject, entry.homework))}`;
-  } else {
-    body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>${shelf(perClass)}${askSchool ? schoolCard() : ''}`;
+  const selected = classId ? classes.find(c => c.id === classId) : null;
+  if (classId && !selected) {
+    setHtml(element, html`<div class="tb">${pageHead({ title: 'Class not found', crumbs: [{ label: 'Classes', href: '#/classes' }, { label: 'Not found' }] })}
+      <p>You’re not in this class. You may have left it, or your teacher removed you.</p><p><a class="btn" href="#/classes">Back to Classes</a></p></div>`);
+    return;
   }
-  setHtml(element, html`<div class="tb ${classId ? 'tb--class' : 'tb--home'} cls-page">${body}</div>`);
+  const [initialHomework, classSubjects] = await Promise.all([
+    classes.length ? loadStudentHomework() : { rows: [], incomplete: false },
+    Promise.all(classes.map(async c => ({ c, subject: c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null }))),
+  ]);
+  let state = initialHomework;
+  if (selected) context.setTitle(selected.name);
 
-  const errorBox = element.querySelector('[data-error]');
-  const fail = error => { if (errorBox) errorBox.textContent = error?.message || 'Please try again.'; };
+  async function render() {
+    const perClass = classSubjects.map(entry => ({ ...entry, homework: state.rows.filter(h => h.class_id === entry.c.id) }));
+    let body;
+    if (selected) {
+      const { c, subject, homework } = perClass.find(entry => entry.c.id === classId);
+      const glance = await subjectGlance(subject, homework, state.incomplete);
+      body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/classes">Classes</a><span aria-hidden="true">/</span><span>${c.name}</span></nav>
+        <h1 class="sr-only" tabindex="-1">${c.name}</h1><p role="alert" data-error></p>${openBook(c, subject, homework, glance, state)}`;
+    } else {
+      body = html`${pageHead({ title: 'Classes' })}<p role="alert" data-error></p>
+        ${state.incomplete ? homeworkUnavailable(state) : ''}${shelf(perClass, state.incomplete)}${askSchool ? schoolCard() : ''}`;
+    }
+    setHtml(element, html`<div class="tb ${classId ? 'tb--class' : 'tb--home'} cls-page">${body}</div>`);
+  }
+
+  await render();
+  const fail = error => { element.querySelector('[data-error]').textContent = error?.message || 'Please try again.'; };
   wireSchoolCard(element);
   element.addEventListener('submit', event => {
     const form = event.target;
@@ -260,6 +271,16 @@ export async function mount(element, context) {
   element.addEventListener('click', event => {
     const el = event.target.closest('button');
     if (!el) return;
+    if (el.hasAttribute('data-retry-homework')) {
+      el.disabled = true;
+      loadStudentHomework(state).then(async (next) => {
+        if (!element.isConnected) return;
+        state = next;
+        await render();
+        (element.querySelector('[data-retry-homework]') || element.querySelector('h1'))?.focus();
+      });
+      return;
+    }
     if (el.hasAttribute('data-show-past')) {
       const past = element.querySelector('[data-past]');
       past.hidden = !past.hidden;

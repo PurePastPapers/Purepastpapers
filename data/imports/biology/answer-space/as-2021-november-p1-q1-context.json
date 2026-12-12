@@ -1,0 +1,47 @@
+{
+  "papers": {
+    "EDX_8BN0_2021_NOVEMBER_01": [
+      {
+        "asset": "Q01_full.webp",
+        "before": "376be7f69413a2687c01ad4c191a5f1c7cece091b999ec634766c1c295e93837",
+        "size": [
+          828,
+          737
+        ],
+        "source_sha256": "dd19297d13c7a22b5c38929409869ac4e9090d034ac06bde06ab8b23b44479c2",
+        "references": [
+          [
+            "EDX_8BN0_2021_NOVEMBER_01_Q01_U01",
+            "whole"
+          ],
+          [
+            "EDX_8BN0_2021_NOVEMBER_01_Q01_U02",
+            "whole"
+          ],
+          [
+            "EDX_8BN0_2021_NOVEMBER_01_Q01_U03",
+            "whole"
+          ]
+        ],
+        "bands": [
+          {
+            "remove_rows": [
+              653,
+              670
+            ],
+            "pdf_page": 2,
+            "pdf_raster_rows": [
+              948,
+              949
+            ],
+            "answer_rules": 1,
+            "source_mean_pixel_delta": 0.246,
+            "verification": "manual check of isolated response line between 1(a)(ii) and 1(b)"
+          }
+        ],
+        "after": "677fdc012c76081c160bbb59f98c49ea306ba0deac1c66fe26303b1e1bef4068"
+      }
+    ]
+  },
+  "snapshot_question_ids": []
+}

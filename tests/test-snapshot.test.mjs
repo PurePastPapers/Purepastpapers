@@ -269,3 +269,46 @@ test('real AQA Politics choice groups preserve their two allowed alternatives an
   assert.equal(snapshot.choices[0].options[1].maxMarks, 25);
   assert.equal(snapshot.totalMarks, 25);
 });
+
+for (const { subjectSlug, paperId, unit, label, marks } of [
+  { subjectSlug: 'edxigmaths', paperId: 'EDX_4MA1_2021_JUNE_2H', unit: 'Q22_U01', label: /Q22$/, marks: 4 },
+  { subjectSlug: 'edxigfpm', paperId: 'EDX_4PM1_2022_JANUARY_02', unit: 'Q10_U05', label: /Q10\(e\)\(i\)–\(ii\)$/, marks: 3 },
+]) {
+  test(`preserves the original and intermediate saved tests for ${paperId} ${unit}`, async () => {
+    const id = `${paperId}_${unit}`;
+    const read = (path) => JSON.parse(readFileSync(new URL(`../data/${path}.json`, import.meta.url)));
+    const pack = read(`packs/${subjectSlug}/${paperId}`);
+    const paper = pack.papers[0];
+    const catalogue = read(`papers/${paper.subject_id}`).find(entry => entry.paper_id === paperId);
+    const questionsById = new Map(pack.questions.map(question => [question.question_id, question]));
+    const papersById = new Map([[paperId, { ...catalogue, ...paper }]]);
+    linkGroups(questionsById, papersById);
+    const bundle = { subject: { subject_id: paper.subject_id }, questionsById, papersById };
+    const assets = read(`${subjectSlug}-assets/${paperId}`).assets;
+    const checksums = async paths => new Map(paths.map(path => [path, assets[path.split('/').at(-1)]?.sha256]));
+    const snapshot = makeSnapshot(bundle, [id], []);
+    const pinned = await pinTestCrops(snapshot, resolveTestSnapshot(snapshot, bundle), { checksums });
+    const [group] = pinned.groups;
+    const [part] = group.parts;
+    assert.equal(group.parts.length, 1);
+    assert.equal(part.maxMarks, marks);
+    assert.match(part.reference, label);
+
+    const revisions = sourceAuditSnapshotRevisions[id];
+    const [firstPublishedRepair] = revisions;
+    const precedingVersions = [
+      [firstPublishedRepair.before, firstPublishedRepair.compatibleCrops[0]],
+      [firstPublishedRepair.after, firstPublishedRepair.compatibleCrops[1]],
+    ];
+    for (const [fingerprint, promptCrops] of precedingVersions) {
+      const saved = { ...pinned, groups: [{ ...group, parts: [{ ...part, fingerprint, promptCrops }] }] };
+      const resolved = resolveTestSnapshot(saved, bundle, { sourceRevisions: sourceAuditSnapshotRevisions });
+      const verified = await verifyTestCrops(saved, resolved, { checksums });
+      assert.equal(verified.get(id)?.compatibleRevision, true);
+      assert.equal(verified.get(id).promptRevised, false);
+      assert.equal(verified.get(id).schemeRevised, false);
+      assert.equal(scoreTestSnapshot(saved, { mode: 'parts', marks: { [id]: marks } }, verified).awarded, marks);
+      assert.throws(() => scoreTestSnapshot(saved, { mode: 'parts', marks: { [id]: marks + 1 } }, verified), /Invalid mark/);
+    }
+  });
+}

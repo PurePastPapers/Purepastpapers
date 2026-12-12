@@ -64,21 +64,30 @@ test('Physics identities and original tariff occurrences remain complete', () =>
 });
 
 test('every referenced Physics crop is packaged losslessly with its recorded checksum', () => {
-  let assetsChecked = 0;
+  const primaryCatalogues = new Set();
+  const references = new Map();
   for (const pack of packs) {
     const pid = pack.papers[0].paper_id;
-    const catalogue = read('data/physics-assets/' + pid + '.json');
-    assert.equal(catalogue.paper_id, pid);
-    const references = new Set([...JSON.stringify(pack).matchAll(/assets\/physics\/[A-Z0-9_]+\/([A-Za-z0-9_]+\.webp)/g)].map(m => m[1]));
-    assert.deepEqual(Object.keys(catalogue.assets).sort(), [...references].sort());
+    primaryCatalogues.add(pid);
+    for (const [, catalogueId, filename] of JSON.stringify(pack).matchAll(/assets\/physics\/([A-Z0-9_]+)\/([A-Za-z0-9_]+\.webp)/g)) {
+      if (!references.has(catalogueId)) references.set(catalogueId, new Set());
+      references.get(catalogueId).add(filename);
+    }
+  }
+  let primaryAssetsChecked = 0;
+  for (const id of primaryCatalogues) assert.ok(references.has(id), id);
+  for (const [catalogueId, filenames] of references) {
+    const catalogue = read('data/physics-assets/' + catalogueId + '.json');
+    assert.equal(catalogue.paper_id, catalogueId);
+    assert.deepEqual(Object.keys(catalogue.assets).sort(), [...filenames].sort());
     for (const asset of Object.values(catalogue.assets)) {
       const bytes = Buffer.from(asset.base64, 'base64');
       assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
       assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);
-      assetsChecked++;
     }
+    if (primaryCatalogues.has(catalogueId)) primaryAssetsChecked += filenames.size;
   }
-  assert.equal(assetsChecked, coverage.totals.image_assets);
+  assert.equal(primaryAssetsChecked, coverage.totals.image_assets);
 });
 
 test('June 2019 Physics contexts retain the required givens without the unrelated scored prompts', () => {

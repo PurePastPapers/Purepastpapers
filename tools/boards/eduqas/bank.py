@@ -38,6 +38,7 @@ from boards_cache import fetch, path_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
+ANSWER_SPACE_REVIEWS = Path(__file__).with_name("reviewed-answer-space.json")
 QNUM = re.compile(r"^(\d{1,2})\.\s*(.*)$|^0 ?([1-9])(?:\s+|$)(.*)$|^([1-9]) ?(\d)(?:\s+|$)(.*)$")   # "1." or boxed "0 3"
 
 
@@ -393,12 +394,14 @@ class Renderer:
                 self.cache = {r["page"]: self.doc[r["page"] - 1].render(scale=SCALE).to_pil().convert("RGB")}
             im = self.cache[r["page"]]
             l, t, rr, b = r["bbox"]
-            pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
-        out = Image.new("RGB", (max(p.width for p in pieces), sum(p.height for p in pieces)), "white")
+            piece = im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height)))
+            # A reviewed response label can keep its source alignment while the dotted row is omitted.
+            pieces.append((piece, r.get("offset_x", 0)))
+        out = Image.new("RGB", (max(piece.width + x for piece, x in pieces), sum(piece.height for piece, _ in pieces)), "white")
         y = 0
-        for p in pieces:
-            out.paste(p, (0, y))
-            y += p.height
+        for piece, x in pieces:
+            out.paste(piece, (x, y))
+            y += piece.height
         buf = io.BytesIO()
         out.save(buf, "WEBP", lossless=True, method=6)
         return buf.getvalue()
@@ -407,6 +410,41 @@ class Renderer:
 def compulsory(cover):
     return bool(re.search(r"Answer all (?:the )?questions", cover, re.I)) and not re.search(
         r"\b(?:either|one question from|Answer (?:one|two|three) questions|choose|chosen)\b", cover, re.I)
+
+
+def apply_reviewed_official_links(paper, questions, selected_numbers=None):
+    """Use publisher links where the legacy inline scheme omits part of the rubric."""
+    pid = paper["paper_id"]
+    review = json.loads(Path(__file__).with_name("reviewed-official-links.json").read_text()).get(pid)
+    if not review or (selected_numbers and review["scheme_part"].split("(", 1)[0] not in selected_numbers):
+        return
+    qid = f"{pid}_{review['unit']}"
+    question = next((q for q in questions if q["question_id"] == qid), None)
+    if not question or (
+        question["marks"], question["part_label"],
+        question["provenance"]["scheme_source_sha256"],
+    ) != (review["marks"], review["scheme_part"], review["scheme_sha256"]):
+        raise ValueError(f"{qid}: reviewed scheme links no longer match the source part")
+
+    pages = review["pages"]
+    source = paper["full_mark_scheme_pdf_url"].split("#", 1)[0]
+    question["scheme_scope"] = "part"
+    question["scheme_question_number"] = review["scheme_part"]
+    question["scheme_pdf_pages"] = pages
+    question["provenance"]["scheme_source_url"] = f"{source}#page={pages['grid']}"
+    question["provenance"].pop("scheme_regions", None)
+    question["content"].pop("mark_scheme_image_url", None)
+    question["context"]["official_scheme_required"] = True
+    if resource := review.get("resource"):
+        if not any(item.get("url") == resource["url"].split("#", 1)[0]
+                   for item in paper.get("assessment_resources", [])):
+            raise ValueError(f"{qid}: reviewed Resource Folder does not match the paper archive")
+        question["context"].setdefault("official_resources", []).append(resource)
+    if spag := review.get("spag_page"):
+        question["context"]["mark_scheme_resources"] = [{
+            "label": f"Open the official spelling, punctuation and grammar criteria (PDF page {spag})",
+            "url": f"{source}#page={spag}",
+        }]
 
 
 def build_paper(paper, subject, slug, spec_point, questions=None):
@@ -442,9 +480,12 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         return None, str(error)
     pid = paper["paper_id"]
     qr, mr = Renderer(path_for(qp)), Renderer(path_for(ms))
+    selected_numbers = questions
     assets, questions = {}, []
     qsha = hashlib.sha256(path_for(qp).read_bytes()).hexdigest()
     msha = hashlib.sha256(path_for(ms).read_bytes()).hexdigest()
+    prompt_reviews = json.loads(ANSWER_SPACE_REVIEWS.read_text()).get(pid, {})
+    reviewed_units = set()
 
     def asset(name, data):
         assets[name] = {"sha256": hashlib.sha256(data).hexdigest(), "base64": base64.b64encode(data).decode()}
@@ -469,6 +510,12 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         stem = stem_urls.get(u["stem"]) if u["stem"] else None
         text = " ".join(r["text"] for r in u["rows"])
         marks = u["marks"]
+        prompt_regions = u["regions"]
+        if review := prompt_reviews.get(base):
+            if (review["source_sha256"], review["marks"], review["original_regions"]) != (qsha, marks, prompt_regions):
+                raise ValueError(f"{pid} {base}: answer-space review no longer matches the source crop")
+            prompt_regions = review["regions"]
+            reviewed_units.add(base)
         questions.append({
             "question_id": f"{pid}_{base}", "parent_question_id": f"{pid}_Q{int(u['q']):02d}",
             "source_type": "real_past_paper", "is_sample": False, "paper_id": pid, "subject_id": subject["subject_id"],
@@ -481,21 +528,24 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
             "primary_spec_points": [spec_point], "crossover_spec_points": [],
             "preview_text": re.sub(r"\s*\[\d{1,2}\]\s*$", "", re.sub(r"^(?:\d{1,2}\.\s*|\([a-h]\)\s*|\((?:i|ii|iii|iv|v|vi|vii|viii)\)\s*)+", "", text))[:160],
             "include_in_custom_pool": True, "extended_response": marks >= 10,
-            "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(u["regions"])),
+            "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(prompt_regions)),
                         "mark_scheme_html": "", "mark_scheme_image_url": scheme_url},
             "scheme_scope": scope, "scheme_question_number": u["label"] if scope == "part" else u["q"],
             "context": {**({"stem_image_url": stem} if stem else {}), **resources},
             "provenance": {"review_status": "automated_reconciled", "reviewer_type": "script",
                            "question_source_sha256": qsha, "scheme_source_sha256": msha,
-                           "source_regions": u["regions"], "scheme_regions": regions_ms,
+                           "source_regions": prompt_regions, "scheme_regions": regions_ms,
                            "difficulty_basis": f"{marks} mark{'s' if marks != 1 else ''}",
                            "extraction_version": "eduqas-bank-v1"},
         })
+    if prompt_reviews.keys() != reviewed_units:
+        raise ValueError(f"{pid}: answer-space review covers an unknown unit")
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
             "build_signature": hashlib.sha256(json.dumps(pack_paper["question_ids"]).encode() + qsha.encode() + msha.encode()).hexdigest()}
     catalogue = {"format": "lossless-webp-catalogue-v1", "paper_id": pid, "assets": assets}
+    apply_reviewed_official_links(paper, questions, selected_numbers)
     return (pack, catalogue), f"{len(questions)} units, {total} marks"
 
 

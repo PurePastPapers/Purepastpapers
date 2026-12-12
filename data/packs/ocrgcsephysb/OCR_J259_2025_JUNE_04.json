@@ -2325,7 +2325,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "context": {
+        "shared_stem_html": "<p>Given in the introduction to part (a), the trolley has a mass of 1.2 kg.</p>"
+      }
     },
     {
       "question_id": "OCR_J259_2025_JUNE_04_Q08_P03",
@@ -2408,7 +2411,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "depends_on_question_ids": [
+        "OCR_J259_2025_JUNE_04_Q08_P02"
+      ]
     },
     {
       "question_id": "OCR_J259_2025_JUNE_04_Q08_P04",

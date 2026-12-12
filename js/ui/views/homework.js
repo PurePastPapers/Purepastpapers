@@ -5,6 +5,7 @@ import { html, setHtml, on } from '../../core/dom.js';
 import { fmtClock, fmtMinutes, plural } from '../../core/utils.js';
 import { withExtraTime } from '../../engine/extra-time.js';
 import * as api from '../../data/api.js';
+import { loadStudentHomework, homeworkUnavailable } from '../student-homework-list.js';
 import * as accountDrafts from '../../data/account-drafts.js';
 import { getBundle, getSubjects } from '../../data/content-repository.js';
 import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
@@ -107,17 +108,31 @@ function homeworkCard(row, subjects) {
 export async function mountStudentHomework(element, context) {
   context.setTitle('Homework');
   try {
-    const [rows, subjects] = await Promise.all([api.studentListHomework().then(listOf), subjectMap()]);
-    const todo = rows.filter(row => !row.submitted_at), done = rows.filter(row => row.submitted_at).reverse();
-    const classes = [...new Set(rows.map(row => row.class_name).filter(Boolean))];
-    setHtml(element, html`<div class="stack stack--lg">
-      ${pageHead({ title: 'Homework', sub: classes.length ? html`<span class="hand">from ${classes.join(', ')}</span>` : '', actions: html`<a class="btn btn--sm" href="#/classes">My classes</a>` })}
-      ${rows.length ? html`
-        <section class="stack"><h2 class="hw-section">To do <span class="muted">${todo.length}</span></h2>
-          ${todo.length ? html`<div class="hw-cards">${todo.map(row => homeworkCard(row, subjects))}</div>` : html`<p class="muted">Nothing to do. Well done.</p>`}</section>
-        ${done.length ? html`<section class="stack"><h2 class="hw-section">Handed in <span class="muted">${done.length}</span></h2><div class="hw-cards">${done.map(row => homeworkCard(row, subjects))}</div></section>` : ''}`
-        : html`<p class="muted">No homework yet. When your teacher sets some, it appears here.</p>`}
-    </div>`);
+    const [initialHomework, subjects] = await Promise.all([loadStudentHomework(), subjectMap()]);
+    let state = initialHomework;
+    function render() {
+      const { rows, incomplete } = state;
+      const todo = rows.filter(row => !row.submitted_at), done = rows.filter(row => row.submitted_at).reverse();
+      const classes = [...new Set(rows.map(row => row.class_name).filter(Boolean))];
+      setHtml(element, html`<div class="stack stack--lg">
+        ${pageHead({ title: 'Homework', sub: classes.length ? html`<span class="hand">from ${classes.join(', ')}</span>` : '', actions: html`<a class="btn btn--sm" href="#/classes">My classes</a>` })}
+        ${incomplete ? homeworkUnavailable(state) : ''}
+        ${rows.length ? html`
+          <section class="stack"><h2 class="hw-section">To do <span class="muted">${todo.length}</span></h2>
+            ${todo.length ? html`<div class="hw-cards">${todo.map(row => homeworkCard(row, subjects))}</div>` : incomplete ? '' : html`<p class="muted">Nothing to do. Well done.</p>`}</section>
+          ${done.length ? html`<section class="stack"><h2 class="hw-section">Handed in <span class="muted">${done.length}</span></h2><div class="hw-cards">${done.map(row => homeworkCard(row, subjects))}</div></section>` : ''}`
+          : incomplete ? '' : html`<p class="muted">No homework yet. When your teacher sets some, it appears here.</p>`}
+      </div>`);
+    }
+    render();
+    on(element, 'click', '[data-retry-homework]', async (_, button) => {
+      button.disabled = true;
+      const next = await loadStudentHomework(state);
+      if (!element.isConnected) return;
+      state = next;
+      render();
+      (element.querySelector('[data-retry-homework]') || element.querySelector('h1'))?.focus();
+    });
   } catch (e) { setHtml(element, html`<p role="alert">${errorText(e)}</p>`); }
 }
 
