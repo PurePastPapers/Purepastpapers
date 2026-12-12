@@ -12,7 +12,7 @@ const registry = read('data/imports/maths/identities.json').units;
 
 test('all public current-spec Maths sources are active, with samples separate from exam years', () => {
   assert.equal(packs.length, 60);
-  assert.equal(units.length, 1112);
+  assert.equal(units.length, 1114);
   assert.equal(new Set(units.map(q => q.parent_question_id)).size, 602);
   assert.equal(new Set(records.map(q => q.question_id)).size, records.length);
   assert.equal(units.reduce((sum, q) => sum + q.marks, 0), 4240);
