@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
 import { startTestServer } from './helpers/server.mjs';
-import { recallAt } from '../js/examki/memory.js';
+import { anchored, recallAt, recallSince, replayHistory } from '../js/examki/memory.js';
 import { rateExamkiCard } from '../js/examki/scheduler.js';
 
 let playwright;
@@ -137,7 +137,7 @@ async function fixture(context, base, { reviewed = true } = {}) {
   // Real scheduler states: each card is reviewed on the listed days ago with the listed results.
   const history = [
     ['card-q', subject, 2, [[40, 2], [30, 2], [12, 2]]],
-    ['a1-q1', subject, 2, [[20, 1], [19, 2], [9, 2]]],
+    ['a1-q1', subject, 2, [[20, 1], [19, 2], [9, 2], [4, 0]]],
     ['b1-q1', subject, 3, [[6, 3]]],
     ['b1-q2', subject, 2, [[3, 0]]],
     ['bio-1', other, 3, [[25, 3], [15, 3]]],
@@ -166,7 +166,18 @@ async function fixture(context, base, { reviewed = true } = {}) {
 }
 
 const shots = process.env.PPP_MEMORY_SHOTS;
-const meanRecall = (cards, now) => Math.round(cards.reduce((total, card) => total + recallAt(card, now), 0) / cards.length * 100);
+// Each card's predicted recall: the stored state, except that a card whose last review was a miss
+// uses its replayed line (a miss never counts as freshly learned). Full-marks cards are the stored state.
+// Cards never answered with full marks have no line and are left out.
+const meanRecall = (cards, reviews, now) => {
+  const values = cards.map((card) => {
+    const replay = replayHistory(card, reviews);
+    const last = replay.steps.at(-1);
+    if (replay.complete && !anchored(last)) return null;
+    return replay.complete && last.rating === 'Again' ? recallSince(last, now) : recallAt(card, now);
+  }).filter((value) => value != null);
+  return Math.round(values.reduce((total, value) => total + value, 0) / values.length * 100);
+};
 
 test('Examki memory follows the subject tabs, matches the scheduler, and starts as an empty graph', {
   skip: !playwright && 'Playwright is not installed', timeout: 90_000,
@@ -209,7 +220,7 @@ test('Examki memory follows the subject tabs, matches the scheduler, and starts 
       const now = Date.now();
       const reviewedCards = state.cards.filter((card) => card.stability);
       const big = async () => Number((await page.locator('[data-memory] .examki-memory__big').textContent()).replace('%', ''));
-      assert.ok(Math.abs(await big() - meanRecall(reviewedCards, now)) <= 1, 'the headline is the mean predicted recall of every reviewed card');
+      assert.ok(Math.abs(await big() - meanRecall(reviewedCards, state.reviews, now)) <= 1, 'the headline is the mean predicted recall of every reviewed card');
       assert.equal(await section.locator('.examki-memory__stat dd').first().textContent(), '6', 'every card, reviewed or not');
       assert.ok(await section.locator('[data-memory-curve] svg path').count() > 0, 'the memory sawtooth is drawn');
       assert.ok(await section.locator('[data-memory-weekly] svg').isVisible(), 'the weekly reviews chart is drawn');
@@ -221,10 +232,10 @@ test('Examki memory follows the subject tabs, matches the scheduler, and starts 
       await page.goto(`${base}/#/complete/examki?subject=${subject}`);
       await page.locator('[data-memory]').getByText('Memory Maths ·', { exact: false }).waitFor();
       const maths = reviewedCards.filter((card) => card.subject_id === subject);
-      assert.ok(Math.abs(await big() - meanRecall(maths, Date.now())) <= 1);
+      assert.ok(Math.abs(await big() - meanRecall(maths, state.reviews, Date.now())) <= 1);
       assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').first().textContent(), '5');
       assert.equal(await page.locator('[data-memory] .examki-memory__band-count').first().textContent(), '1', 'one card not reviewed yet');
-      assert.equal(await page.locator('[data-memory-question] option').first().textContent(), 'Average of 4 reviewed questions');
+      assert.equal(await page.locator('[data-memory-question] option').first().textContent(), 'Average of 3 questions');
       const mathsReviews = state.reviews.filter((review) => maths.some((card) => card.question_id === review.question_id)
         && Date.parse(review.reviewed_at) > Date.now() - 49 * 86_400_000);
       const passed = mathsReviews.filter((review) => review.rating === 'Good').length;
@@ -236,7 +247,11 @@ test('Examki memory follows the subject tabs, matches the scheduler, and starts 
       const chart = page.locator('[data-memory-curve]');
       assert.equal(await chart.getByText('First review').count(), 1, 'the first review is marked');
       assert.ok(await chart.getByText('Without that review').isVisible(), 'grey no-review lines are in the legend');
-      assert.equal(await page.locator('[data-memory-question]').inputValue(), 'card-q', 'the most reviewed question is listed first');
+      assert.equal(await page.locator('[data-memory-question]').inputValue(), 'a1-q1', 'the most reviewed question is listed first');
+      assert.ok(await chart.locator('path[fill="var(--surface)"]').count() >= 1, 'the miss has a hollow marker');
+      if (shots) await page.locator('[data-memory]').screenshot({ path: `${shots}/memory-question-miss-${viewport.width}.png` });
+      await page.locator('[data-memory-question]').selectOption('card-q');
+      await page.locator('[data-memory]').getByText('One question.', { exact: false }).waitFor();
       if (shots) await page.locator('[data-memory]').screenshot({ path: `${shots}/memory-question-${viewport.width}.png` });
 
       // The Biology tab.

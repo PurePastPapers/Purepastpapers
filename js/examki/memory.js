@@ -63,10 +63,20 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
   const deck = latestCards(cards).filter((card) => subjectId == null || card.subject_id === subjectId);
   const reviewed = deck.filter((card) => modelled(card, at));
 
+  // Review history, replayed per card (used by the headline, the projection and the sawtooth).
+  const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
+  // A fully replayed card uses its last step, so a miss does not count as 100% today; otherwise
+  // the stored state alone. For a card whose last review was full marks the two are identical.
+  // Questions with a line: got fully right at least once (a stored-only card counts as is).
+  const tracked = histories.filter(({ history: entry }) => !entry.complete || anchored(entry.steps[entry.steps.length - 1]));
+  const recallOf = ({ card, history: entry }, day) => {
+    const last = entry.complete ? entry.steps[entry.steps.length - 1] : null;
+    return last ? recallSince(last, at + day * DAY_MS) : recallAt(card, at, day);
+  };
   const curve = reviewed.length ? Array.from({ length: days + 1 }, (_, day) => ({
     day,
-    recall: reviewed.reduce((total, card) => total + recallAt(card, at, day), 0) / reviewed.length,
-  })) : [];
+    recall: tracked.reduce((total, entry) => total + recallOf(entry, day), 0) / tracked.length,
+  })).filter(() => tracked.length) : [];
 
   const bands = STABILITY_BANDS.map((band) => ({ ...band, count: 0 }));
   for (const card of deck) {
@@ -93,9 +103,19 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
     end.setDate(end.getDate() + 7);
     return end.getTime();
   });
-  for (const review of Array.isArray(reviews) ? reviews : []) {
-    const time = instant(review?.reviewed_at);
-    if (!inSubject.has(review?.question_id) || !Number.isFinite(time) || time > at || time < start.getTime()) continue;
+  // Only the first try at a question on each local day counts, the daily goal's rule: the 1 and
+  // 5 minute retries after reading the scheme are not counted again.
+  const counted = new Set();
+  const inOrder = (Array.isArray(reviews) ? reviews : []).filter((review) => Number.isFinite(instant(review?.reviewed_at)))
+    .sort((a, b) => instant(a.reviewed_at) - instant(b.reviewed_at));
+  for (const review of inOrder) {
+    const time = instant(review.reviewed_at);
+    if (!inSubject.has(review.question_id) || time > at || time < start.getTime()) continue;
+    const day = new Date(time);
+    day.setHours(0, 0, 0, 0);
+    const key = `${review.question_id}|${day.getTime()}`;
+    if (counted.has(key)) continue;
+    counted.add(key);
     const week = weekly[ends.findIndex((end) => time < end)];
     if (!week) continue;
     if (review.rating === 'Good') week.good += 1;
@@ -103,14 +123,13 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
   }
 
   // Review history for the sawtooth: from the first review in view (at most `historyDays` back) to `days` ahead.
-  const histories = reviewed.map((card) => ({ card, history: replayHistory(card, reviews) }));
-  const earliest = Math.min(...histories.flatMap(({ history }) => history.steps.map((step) => step.at)));
+  const earliest = Math.min(...tracked.flatMap(({ history }) => history.steps.map((step) => step.at)));
   const from = Number.isFinite(earliest) ? Math.max(earliest - 0.5 * DAY_MS, at - historyDays * DAY_MS) : at;
   const span = { from: Math.min(from, at - DAY_MS), to: at + days * DAY_MS, now: at };
-  const history = histories.length ? {
+  const history = tracked.length ? {
     ...span,
-    average: subjectSawtooth(histories.map(({ history: entry }) => entry), span),
-    questions: histories.map(({ card, history: entry }) => ({
+    average: subjectSawtooth(tracked.map(({ history: entry }) => entry), span),
+    questions: tracked.map(({ card, history: entry }) => ({
       questionId: card.question_id,
       reviews: entry.complete ? entry.steps.length : null,
       sawtooth: questionSawtooth(entry, span),
@@ -122,6 +141,7 @@ export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.
     history,
     cards: deck.length,
     reviewedCards: reviewed.length,
+    trackedCards: tracked.length,
     recallNow: curve.length ? curve[0].recall : null,
     curve,
     bands,
@@ -161,7 +181,8 @@ function replayWith(own, switchIndex) {
     const at = new Date(instant(review.reviewed_at));
     const grade = gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
     card = (index < switchIndex ? legacy : current).next(card ?? createEmptyCard(at), at, grade).card;
-    steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability });
+    // `prev` lets a miss cap the line at the curve it interrupted (see recallSince).
+    steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability, prev: steps[steps.length - 1] ?? null });
   });
   return steps;
 }
@@ -209,7 +230,24 @@ function byDay(reviews) {
   return [...days.values()];
 }
 
-const recallSince = (step, time) => forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability);
+/** True once this step or an earlier one was full marks (or the step is the stored state alone). */
+export function anchored(step) {
+  for (let current = step; current; current = current.prev) if (current.rating !== 'Again') return true;
+  return false;
+}
+
+/**
+ * Predicted recall at `time` from a replayed step. FSRS puts R at 1 just after any review, a miss
+ * included, because the pupil has just read the scheme. Drawn as is, a miss would lift the line,
+ * which reads as "wrong answers help". Before the first full marks there is no line at all (null):
+ * a card's line starts the first time the pupil gets it fully right. After a later miss the line is the lower of the new curve and
+ * the curve the miss interrupted: it never rises at a miss, and only full marks lift it.
+ */
+export function recallSince(step, time) {
+  if (!anchored(step)) return null;
+  const raw = forgetting_curve(FSRS_WEIGHTS, Math.max(0, (time - step.at) / DAY_MS), step.stability);
+  return step.rating === 'Again' && step.prev ? Math.min(raw, recallSince(step.prev, time)) : raw;
+}
 
 /**
  * One question's sawtooth, from `from` to `to` (ms), sampled every `sampleHours`.
@@ -232,10 +270,13 @@ export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHo
   steps.forEach((step, index) => {
     const next = steps[index + 1];
     const end = next ? next.at : now;
+    if (!anchored(step)) return; // no line before the first full marks
     if (end > from) solid.push(sample(step, Math.max(step.at, from), end));
     // Retries a few minutes apart are drawn at day scale: no grey line for a curve that lasted under 12 hours.
     if (next) {
-      jumps.push({ t: next.at, from: recallSince(step, next.at), to: 1, rating: next.rating });
+      const before = recallSince(step, next.at);
+      const after = recallSince(next, next.at);
+      if (after > before) jumps.push({ t: next.at, from: before, to: after, rating: next.rating });
       // Where the old curve would have gone with no review: until it falls below the floor.
       const stop = Math.min(to, next.at + 400 * DAY_MS);
       const ghost = [];
@@ -255,7 +296,7 @@ export function questionSawtooth(history, { from, to, now, floor = 0.5, sampleHo
     solid,
     ghosts,
     jumps,
-    projection: sample(last, now, to),
+    projection: anchored(last) ? sample(last, now, to) : [],
   };
 }
 
@@ -275,7 +316,9 @@ export function subjectSawtooth(histories, { from, to, now, sampleHours = 6 }) {
       let current = null;
       for (const step of steps) if (before ? step.at < t : step.at <= t) current = step;
       if (!current) continue;
-      total += recallSince(current, t);
+      const value = recallSince(current, t);
+      if (value == null) continue;
+      total += value;
       count += 1;
     }
     return count ? { value: total / count, count } : null;
@@ -297,7 +340,7 @@ export function subjectSawtooth(histories, { from, to, now, sampleHours = 6 }) {
       const after = valueAt(at);
       push(at, before);
       if (run.length) { solid.push(run); run = []; }
-      if (before && after) jumps.push({ t: at, from: before.value, to: after.value });
+      if (before && after && after.value !== before.value) jumps.push({ t: at, from: before.value, to: after.value });
       push(at, after);
       eventIndex += 1;
     }

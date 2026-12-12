@@ -70,7 +70,8 @@ stored on the server per pupil.
   the Edge Function refuses a mismatch.
 - **Steps:** a new miss retries after 1 minute (learning step `1m`). A lapse on an established
   card retries after 5 minutes (relearning step `5m`). Measured with this code: Good after a
-  learning retry schedules about 1 day; Good after a relearning retry about 38 days.
+  learning retry schedules about 1 day. Good after a relearning retry depends on the card's
+  history: 4, 11, 23 or 39 days after 1, 2, 3 or 4 earlier passes.
 - **Intervals grow fast.** Measured at 75%: a first Good gives 13 days, then 156, then 1,294.
   No maximum interval is set.
 
@@ -79,6 +80,11 @@ stored on the server per pupil.
 - **Home:** the subject tabs, today's goal (for example "3 of 5 questions"), the due reviews
   count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal and review
   settings, and "How it works".
+- **How well you remember it** (home, below the due reviews): follows the subject tabs. Before
+  any review it is an empty graph that says the curve starts after the first review. After that:
+  the predicted chance of full marks today, a memory-over-time chart per subject or question
+  (misses never lift the line), how long questions stick, and first tries passed per week.
+  Feedback only; details in `docs/ALGORITHM.md` 6a.
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Good or Again and

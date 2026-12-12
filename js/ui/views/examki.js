@@ -12,7 +12,7 @@ import { partRange } from '../../engine/linked-parts.js';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryPicker, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-4';
+import { bindMemoryPicker, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';

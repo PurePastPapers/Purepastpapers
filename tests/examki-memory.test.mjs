@@ -73,7 +73,7 @@ test('cards fall into stability bands at their boundaries, and only the latest r
   assert.deepEqual(memory.bands.map((band) => band.id), STABILITY_BANDS.map((band) => band.id));
 });
 
-test('weekly results are real reviews, matched to the subject through their card, in Monday weeks', () => {
+test('weekly results are real first tries per question per day, matched to the subject through their card, in Monday weeks', () => {
   const at = new Date(NOW - DAY).toISOString();
   const cards = [
     { question_id: 'A', subject_id: 'S', revision: 1, stability: 3, last_review: at },
@@ -86,7 +86,11 @@ test('weekly results are real reviews, matched to the subject through their card
   monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
   const reviews = [
     review('A', 'Good', monday.getTime() + 3_600_000),
+    // A retry later the same day is not counted again (the daily goal's rule)...
     review('A', 'Again', monday.getTime() + 3_600_000 * 5),
+    // ...but the first try on the next day is.
+    review('A', 'Again', monday.getTime() + DAY + 3_600_000),
+    review('A', 'Good', monday.getTime() + DAY + 3_600_000 + 5 * 60_000),
     review('A', 'Good', monday.getTime() - 3_600_000),
     review('B', 'Good', monday.getTime() + 3_600_000),
     review('A', 'Good', NOW + DAY),
@@ -204,5 +208,47 @@ test('cards reviewed before the learning-step change still replay exactly, and s
   assert.equal(saw.reviews.length, 3, 'four reviews on three days');
   assert.deepEqual(saw.reviews.map((review) => review.count), [1, 1, 2]);
   assert.equal(saw.reviews[2].rating, 'Good', 'a day shows its last result');
-  assert.equal(saw.ghosts.length, 2, 'no grey line for the five-minute curve');
+  assert.equal(saw.ghosts.length, 1, 'no grey line for the five-minute curve, nor before the first full marks');
+});
+
+test('a miss never lifts the memory line; only full marks do, and a just-missed card is not counted as 100%', () => {
+  // Full marks 20 days ago, a miss 3 days ago with no retry yet.
+  const { card, reviews } = history('M', 'S', [[20, 3], [3, 0]]);
+  const replay = replayHistory(card, reviews);
+  assert.equal(replay.complete, true);
+  const saw = questionSawtooth(replay, { from: NOW - 21 * DAY, to: NOW + 30 * DAY, now: NOW });
+  const missAt = NOW - 3 * DAY;
+  const line = [...saw.solid.flat(), ...saw.projection].sort((a, b) => a.t - b.t);
+  for (let index = 1; index < line.length; index += 1) {
+    if (line[index].t > NOW - 20 * DAY) assert.ok(line[index].value <= line[index - 1].value + 1e-9, `no rise at ${new Date(line[index].t).toISOString()}`);
+  }
+  assert.equal(saw.jumps.filter((jump) => jump.t === missAt).length, 0, 'no step up at the miss');
+  const memory = subjectMemory({ cards: [card], reviews, subjectId: 'S', now: NOW });
+  assert.ok(memory.recallNow < 0.99, 'the headline does not treat the missed card as freshly learned');
+  assert.ok(Math.abs(memory.history.average.projection[0].value - memory.recallNow) < 1e-6, 'headline and chart agree');
+
+  // A full-marks retry after the miss does lift it.
+  const fixed = history('N', 'S', [[20, 3], [3, 0], [2.99, 3]]);
+  const lifted = questionSawtooth(replayHistory(fixed.card, fixed.reviews), { from: NOW - 21 * DAY, to: NOW + 30 * DAY, now: NOW });
+  assert.equal(lifted.jumps.length, 1);
+  assert.equal(lifted.jumps[0].rating, 'Good');
+});
+
+test('there is no line before the first full marks, and a question never answered fully is left out of the average', () => {
+  const missedOnly = history('X', 'S', [[5, 0], [4, 1]]);
+  const passedLater = history('Y', 'S', [[10, 0], [8, 3]]);
+  const cards = [missedOnly.card, passedLater.card];
+  const reviews = [...missedOnly.reviews, ...passedLater.reviews];
+  const memory = subjectMemory({ cards, reviews, subjectId: 'S', now: NOW });
+  assert.equal(memory.reviewedCards, 2);
+  assert.equal(memory.trackedCards, 1);
+  assert.deepEqual(memory.history.questions.map((question) => question.questionId), ['Y']);
+  const saw = memory.history.questions[0].sawtooth;
+  assert.ok(saw.solid.flat().every((point) => point.t >= NOW - 8 * DAY), 'the line starts at the first full marks');
+  assert.ok(Math.abs(memory.recallNow - recallAt(passedLater.card, NOW)) < 1e-9, 'the headline is the passed card alone');
+
+  const none = subjectMemory({ cards: [missedOnly.card], reviews: missedOnly.reviews, subjectId: 'S', now: NOW });
+  assert.equal(none.trackedCards, 0);
+  assert.equal(none.recallNow, null);
+  assert.equal(none.history, null);
 });

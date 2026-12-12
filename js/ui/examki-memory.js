@@ -4,8 +4,8 @@
 
 import { $, html } from '../core/dom.js';
 import { plural } from '../core/utils.js';
-import { daysUntilBelow, subjectMemory } from '../examki/memory.js';
-import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-4';
+import { daysUntilBelow, subjectMemory } from '../examki/memory.js?v=memory-5';
+import { sawtoothChart, stackedColumnChart } from './charts.js?v=memory-5';
 import { scStyle } from './subject-colours.js';
 import { subjectName } from './ui.js';
 
@@ -27,10 +27,10 @@ function sawNote(memory, view, retention, below) {
   const entry = view ? memory.history.questions.find((question) => question.questionId === view) : null;
   if (entry) {
     const partial = entry.sawtooth?.complete ? '' : ' Its earlier reviews are outside the last 120 days, so only the latest one is drawn.';
-    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and resets to 100% just after each one, because you have just seen the mark scheme. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing. Retries on the same day share one marker.${partial}`;
+    return `One question. The blue line is the scheduler’s predicted chance of full marks without help. It decays between reviews and goes back up to 100% after full marks without help. A miss never lifts it: the line keeps falling until you get the question right. Grey lines show where it would have gone without that review. The dotted part ahead is a prediction if you stop reviewing. Retries on the same day share one marker.${partial}`;
   }
   const partial = memory.history.average?.complete ? '' : ' Some questions’ earlier reviews are outside the last 120 days, so they start at their latest review.';
-  return `The average of your ${plural(memory.reviewedCards, 'reviewed question')} ${memory.subjectId ? 'in this subject' : 'across your subjects'}, each counted from its first review. Every review lifts the line. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;
+  return `The average of the ${plural(memory.trackedCards, 'question')} you have got fully right at least once ${memory.subjectId ? 'in this subject' : 'across your subjects'}, each counted from the first time you did. Full marks lift the line; a miss never does. It is the scheduler’s prediction, not a measurement, and the dotted part ahead assumes no more reviews. ${ahead}${partial} Pick one question to see its own curve.`;
 }
 
 function stat(value, label) {
@@ -39,21 +39,23 @@ function stat(value, label) {
 
 // Before any review there is nothing to measure: empty axes and a prompt, no zeros.
 function emptyBody(memory, name) {
-  const waiting = memory.cards
+  const waiting = memory.reviewedCards
+    ? `None of your ${plural(memory.reviewedCards, 'reviewed question')}${name ? ` in ${name}` : ''} has had full marks without help yet. The curve starts the first time you get one fully right.`
+    : memory.cards
     ? `${plural(memory.cards, 'question')} ${memory.cards === 1 ? 'is' : 'are'} waiting for a first review${name ? ` in ${name}` : ''}.`
     : `Drop marks on a past-paper question${name ? ` in ${name}` : ''} and it joins your reviews.`;
   return html`
     <div class="examki-memory__block examki-memory__block--first">
       <h3 class="examki-memory__title">Your memory over time</h3>
       <div class="examki-memory__chart examki-memory__chart--saw" data-memory-curve data-empty-chart></div>
-      <p class="small muted">${waiting} After each review this shows how likely you are to still get full marks, day by day.</p>
+      <p class="small muted">${waiting}${memory.reviewedCards ? '' : ' After each review this shows how likely you are to still get full marks, day by day.'}</p>
     </div>`;
 }
 
 function body(entry, retention, view = null, labelOf = (id) => id) {
   const { memory, subject } = entry;
   const name = subject ? subjectName(subject) : '';
-  if (!memory.reviewedCards) return emptyBody(memory, name);
+  if (!memory.trackedCards) return emptyBody(memory, name);
   const passed = memory.weekly.reduce((total, week) => total + week.good, 0);
   const done = passed + memory.weekly.reduce((total, week) => total + week.again, 0);
   const target = retention / 100;
@@ -64,12 +66,12 @@ function body(entry, retention, view = null, labelOf = (id) => id) {
   return html`
     <div class="examki-memory__headline">
       <p class="examki-memory__big">${pct(memory.recallNow)}</p>
-      <p class="small">Predicted chance of full marks today, on average, across your ${plural(memory.reviewedCards, 'reviewed question')}${name ? ` in ${name}` : ''}.</p>
+      <p class="small">Predicted chance of full marks today, on average, across the ${plural(memory.trackedCards, 'question')}${name ? ` in ${name}` : ''} you have got fully right at least once.</p>
     </div>
     <dl class="examki-memory__stats">
       ${stat(String(memory.cards), memory.cards === 1 ? 'Question in your reviews' : 'Questions in your reviews')}
       ${stat(String(strong), 'Sticking for a week or more')}
-      ${stat(done ? `${passed} of ${done}` : '0', 'Reviews passed, last 8 weeks')}
+      ${stat(done ? `${passed} of ${done}` : '0', 'First tries passed, last 8 weeks')}
     </dl>
 
     <div class="examki-memory__block">
@@ -77,7 +79,7 @@ function body(entry, retention, view = null, labelOf = (id) => id) {
         <h3 class="examki-memory__title">Your memory over time</h3>
         ${memory.history.questions.length > 1 ? html`<label class="examki-memory__pick small"><span class="sr-only">Show</span>
           <select class="select" data-memory-question>
-            <option value="" ${view ? '' : 'selected'}>Average of ${plural(memory.history.questions.length, 'reviewed question')}</option>
+            <option value="" ${view ? '' : 'selected'}>Average of ${plural(memory.history.questions.length, 'question')}</option>
             ${memory.history.questions.map((entry) => html`<option value="${entry.questionId}" ${view === entry.questionId ? 'selected' : ''}>${labelOf(entry.questionId)}${entry.reviews ? ` (${plural(entry.reviews, 'review')})` : ''}</option>`)}
           </select></label>` : ''}
       </div>
@@ -98,7 +100,7 @@ function body(entry, retention, view = null, labelOf = (id) => id) {
     <div class="examki-memory__block">
       <h3 class="examki-memory__title">Your reviews each week</h3>
       ${done ? html`<div class="examki-memory__chart" data-memory-weekly></div>
-        <p class="small muted">Real results from your reviews${name ? ` in ${name}` : ''}. Full marks without help count as passed.</p>`
+        <p class="small muted">Real results from your reviews${name ? ` in ${name}` : ''}. Only your first try at a question each day counts; full marks without help count as passed.</p>`
         : html`<p class="small muted">No reviews in the last 8 weeks yet.</p>`}
     </div>`;
 }
@@ -128,7 +130,7 @@ export function drawMemoryCharts(root, entries, selected, retention, view = null
     stops.push(sawtoothChart(curve, {
       from: now - 14 * 86_400_000, to: now + 30 * 86_400_000, now,
       reference: { value: retention, label: `Your target ${retention}%` },
-      label: 'Predicted recall over time', emptyText: 'Your memory curve starts after your first review',
+      label: 'Predicted recall over time', emptyText: entry.memory.reviewedCards ? 'Your memory curve starts after your first full marks' : 'Your memory curve starts after your first review',
     }));
   }
   const chosen = view ? history?.questions.find((question) => question.questionId === view)?.sawtooth : history?.average;
