@@ -166,6 +166,8 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Save review' }).click();
     await page.getByRole('heading', { name: 'Good' }).waitFor();
+    assert.equal(await page.locator('.examki-dots li[data-full="true"]').count(), 1, 'the session shows one full-marks answer');
+    assert.equal(await page.locator('.examki__question-head[data-tone="good"]').count(), 1);
     assert.ok(await page.locator('.examki__why').getByText('Algebra skills (A1)', { exact: false }).isVisible(),
       'the reason names the spec point once the answer is marked');
 
@@ -214,6 +216,15 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByText('Plan saved').waitFor();
     await expectEventually(() => state.row.progress.preferences?.examki?.dailyMinutes === 30, 'the daily minutes are saved');
     assert.equal(state.row.progress.preferences.examki.examDates[subject], '2027-06-01');
+    assert.equal(await page.getByRole('heading', { name: 'Study one subject' }).count(), 0, 'one subject needs no subject cards');
+
+    await page.goto(`${base}/#/complete/examki/study?subject=${subject}`);
+    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.ok(await page.getByText('A-Level Planner Maths only', { exact: true }).isVisible(), 'the subject session is labelled');
+    assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-tint')), 'the page takes the subject colour');
+    await page.goto(`${base}/#/complete/examki/study?subject=NOT_MINE`);
+    await page.getByText('That subject is not in your plan', { exact: false }).waitFor();
+    assert.equal(await page.locator('.examki-focus').count(), 0);
     assert.deepEqual(errors, []);
 
     const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

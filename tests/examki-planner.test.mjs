@@ -5,7 +5,7 @@ import { linkGroups } from '../js/engine/linked-parts.js';
 import { selectExamkiQuestion } from '../js/examki/queue.js';
 import {
   MODEL, analyseSubject, buildPlan, collectEvidence, daysToExam, describeReason, dueForecast, examWeights,
-  lastSeenByQuestion, normaliseDailyMinutes, parseExamDate, retrievability, reviewCalibration, tagShares, workDone,
+  lastSeenByQuestion, normaliseDailyMinutes, parseExamDate, retrievability, reviewCalibration, studyStreak, tagShares, workDone,
 } from '../js/examki/planner.js';
 
 const NOW = new Date('2026-12-12T10:00:00Z').getTime();
@@ -393,4 +393,59 @@ test('reviews with equal priority go longest-due first', () => {
   assert.deepEqual(reviews.slice(0, 2), ['P6-2020-0', 'P6-2019-0']);
   assert.match(describeReason(result.items.find((item) => item.kind === 'review').reason, { pointLabel: 'Vectors (3.1)' }),
     /^You dropped marks on this question before\. .*It was due \d+ days ago\.$/);
+});
+
+test('a subject session plans only that subject, reviews included, and counts ready reviews per subject', () => {
+  const context = setup();
+  const OTHER = 'SYN_OTHER';
+  context.specIndex.add({ subject_id: OTHER, sections: [{ id: 'OS', title: 'Other', topics: [
+    { id: 'OT', title: 'Other topic', points: [{ id: 'O1', code: '9.1', title: 'Other one' }, { id: 'O2', code: '9.2', title: 'Other two' }] },
+  ] }] });
+  const otherUnits = ['O1', 'O2'].flatMap((point) => [2021, 2022, 2023].map((year) => ({
+    question_id: `${point}-${year}`, subject_id: OTHER, paper_id: `other-${year}`, year, series: 'June',
+    source_type: 'real_past_paper', marks: 3, difficulty: 'medium', primary_spec_points: [point],
+    content: { question_html: '<p>Q</p>', mark_scheme_html: '<p>MS</p>' },
+  })));
+  for (const unit of otherUnits) context.questionsById.set(unit.question_id, unit);
+  const resolve = (id) => (context.questionsById.has(id) ? { target: context.questionsById.get(id), parts: [context.questionsById.get(id)] } : null);
+  const due = new Date(NOW - DAY).toISOString();
+  const cards = [
+    { question_id: 'P1-2019-0', subject_id: SUBJECT, due_at: due },
+    { question_id: 'P4-2020-0', subject_id: SUBJECT, due_at: due },
+    { question_id: 'O1-2021', subject_id: OTHER, due_at: due },
+  ];
+  const attempts = cards.map((card) => attempt(card.question_id, 1, 3, NOW - 3 * DAY, { subject_id: card.subject_id }));
+  const subjects = [
+    { subjectId: SUBJECT, units: context.units, resolve },
+    { subjectId: OTHER, units: otherUnits, resolve },
+  ];
+  const base = { subjects, attempts, cards, questionsById: context.questionsById, specIndex: context.specIndex, now: NOW, dailyMinutes: 25 };
+
+  const all = buildPlan(base);
+  assert.equal(all.readyBySubject.get(SUBJECT), 2);
+  assert.equal(all.readyBySubject.get(OTHER), 1);
+  assert.ok(all.items.some((item) => item.subject_id === OTHER));
+
+  const focused = buildPlan({ ...base, onlySubject: OTHER });
+  assert.equal(focused.onlySubject, OTHER);
+  assert.ok(focused.items.length > 0);
+  assert.ok(focused.items.every((item) => item.subject_id === OTHER), 'nothing from another subject is planned');
+  assert.deepEqual(focused.items.filter((item) => item.kind === 'review').map((item) => item.question_id), ['O1-2021']);
+  assert.equal(focused.readyReviews, 1);
+  assert.deepEqual(focused.unavailableCards, [], 'other subjects\' cards are left out, not reported as broken');
+  assert.ok(focused.points.every((state) => state.subject_id === OTHER));
+  assert.equal(focused.budget, all.budget, 'a subject session shares the daily budget');
+});
+
+test('the streak counts consecutive days of Examki work, ending today or yesterday', () => {
+  const local = new Date(NOW);
+  local.setHours(12, 0, 0, 0);
+  const at = (days) => new Date(local.getTime() - days * DAY).toISOString();
+  const examki = (days) => attempt('P1-2019-0', 1, 3, at(days), { origin: 'examki' });
+  const review = (days) => ({ question_id: 'P1-2019-0', reviewed_at: at(days) });
+  assert.deepEqual(studyStreak({ attempts: [examki(0), examki(1)], reviews: [review(2)], now: local.getTime() }), { days: 3, today: true });
+  assert.deepEqual(studyStreak({ reviews: [review(1), review(2)], now: local.getTime() }), { days: 2, today: false });
+  assert.deepEqual(studyStreak({ reviews: [review(2), review(3)], now: local.getTime() }), { days: 0, today: false }, 'a missed day breaks it');
+  assert.equal(studyStreak({ attempts: [attempt('P1-2019-0', 1, 3, at(0))], now: local.getTime() }).days, 0, 'ordinary practice is not Examki work');
+  assert.equal(studyStreak({ reviews: [review(-1)], now: local.getTime() }).days, 0, 'future times are ignored');
 });

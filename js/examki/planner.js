@@ -371,10 +371,12 @@ function targetDifficulty(state) {
  *              examDate?, excluded?: string[] }]
  * cards: Examki queue cards ({ question_id, subject_id, due_at, last_review?, stability?, lapses? }).
  * doneMinutes: Examki work already done today (see workDone).
+ * onlySubject: plan from one subject only (a subject session). Its reviews and fresh questions
+ *              share the same daily budget; other subjects' cards are left out, not unavailable.
  */
 export function buildPlan({
   subjects = [], attempts = [], reviews = [], cards = [], questionsById, specIndex, learned = new Set(),
-  now = Date.now(), dailyMinutes, extraMinutes = 0, doneMinutes = 0, seed = 'examki', seen = new Map(),
+  now = Date.now(), dailyMinutes, extraMinutes = 0, doneMinutes = 0, seed = 'examki', seen = new Map(), onlySubject = null,
 }) {
   const at = instant(now);
   if (!Number.isFinite(at)) throw new TypeError('The Examki planner needs a valid time.');
@@ -402,6 +404,7 @@ export function buildPlan({
   const pointStates = [];
   for (const subject of subjects) {
     if (!subject?.subjectId || !Array.isArray(subject.units)) continue;
+    if (onlySubject && subject.subjectId !== onlySubject) continue;
     const examDays = daysToExam(subject.examDate, at);
     const horizonDays = examDays == null ? MODEL.horizonDays : clamp(examDays, 1, MODEL.maxHorizonDays);
     const urgency = examDays == null ? 1
@@ -425,9 +428,11 @@ export function buildPlan({
   const reviewCandidates = [];
   const unavailableCards = [];
   let waitingCards = 0;
+  const readyBySubject = new Map();
   for (const card of cards) {
     const due = instant(card?.due_at);
     if (!card?.question_id || !Number.isFinite(due) || due > at) continue;
+    if (onlySubject && card.subject_id !== onlySubject) continue;
     const analysis = analyses.get(card.subject_id);
     const selection = analysis ? analysis.subject.resolve?.(card.question_id, card) : null;
     if (!selection) {
@@ -446,6 +451,7 @@ export function buildPlan({
     const cardRetention = stability > 0 && Number.isFinite(lastReview)
       ? retrievability((at - lastReview) / DAY_MS, stability) : null;
     const overdueDays = (at - due) / DAY_MS;
+    readyBySubject.set(card.subject_id, (readyBySubject.get(card.subject_id) || 0) + 1);
     // The point's need already measures forgetting; overdueness only breaks ties between cards.
     const overdue = 1 + MODEL.overdueWeight * (cardRetention == null ? Math.min(overdueDays / 14, 1) : 1 - cardRetention);
     const base = lead ? lead.score : MODEL.importanceMin * analysis.urgency;
@@ -461,7 +467,7 @@ export function buildPlan({
   const result = {
     version: PLANNER_VERSION, generatedAt: new Date(at).toISOString(), budget, done, remaining: Math.max(0, remaining),
     items: [], points: pointStates, analyses, unavailableCards, waitingCards, lastSeen,
-    readyReviews: reviewCandidates.length,
+    readyReviews: reviewCandidates.length, readyBySubject, onlySubject: onlySubject || null,
   };
   if (remaining <= 0) return result;
 
@@ -619,6 +625,38 @@ export function workDone({ attempts = [], reviews = [], since, minutesFor = () =
     items += 1;
   }
   return { minutes: Math.round(minutes * 10) / 10, items };
+}
+
+/**
+ * Consecutive local days with any Examki work (a review, or a practice attempt saved from a
+ * plan), ending today or, if nothing is done yet today, yesterday. Feedback only: the planner
+ * never reads it. Returns { days, today } where today says whether today already counts.
+ */
+export function studyStreak({ attempts = [], reviews = [], now = Date.now() }) {
+  const dayKey = (time) => {
+    const date = new Date(time);
+    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+  };
+  const active = new Set();
+  const at = instant(now);
+  for (const attempt of Array.isArray(attempts) ? attempts : []) {
+    const time = instant(attempt?.timestamp);
+    if (attempt?.origin === 'examki' && hasValidMark(attempt) && Number.isFinite(time) && time <= at) active.add(dayKey(time));
+  }
+  for (const review of Array.isArray(reviews) ? reviews : []) {
+    const time = instant(review?.reviewed_at);
+    if (review?.question_id && Number.isFinite(time) && time <= at) active.add(dayKey(time));
+  }
+  const cursor = new Date(at);
+  cursor.setHours(12, 0, 0, 0);
+  const today = active.has(dayKey(cursor));
+  if (!today) cursor.setDate(cursor.getDate() - 1);
+  let days = 0;
+  while (active.has(dayKey(cursor))) {
+    days += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return { days, today };
 }
 
 /**

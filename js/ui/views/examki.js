@@ -6,7 +6,8 @@
 //
 // Two screens share this module: the Examki home (#/complete/examki) holds today's plan,
 // the forecast, priorities and settings; the study screen (#/complete/examki/study, focus
-// layout) shows only progress and one question at a time.
+// layout) shows only progress and one question at a time. The study screen takes an optional
+// ?subject= to study one subject: same daily budget, only that subject's reviews and questions.
 
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
@@ -22,13 +23,15 @@ import { minutesOf } from '../../engine/test-builder.js';
 import { savedTier } from '../../engine/tiers.js';
 import { resolveExamkiQuestion, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import {
-  buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, workDone,
-} from '../../examki/planner.js?v=examki-2';
+  buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, studyStreak, workDone,
+} from '../../examki/planner.js?v=examki-3';
 import { columnChart } from '../charts.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { loadStudent, questionAvailability } from '../student.js';
+import { scStyle, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, pageHead, subjectName } from '../ui.js';
+import { icon } from '../icons.js';
 import { zoomButton } from '../zoom.js';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -41,6 +44,10 @@ const LOCAL_REVIEW_TTL_MS = 3 * 86_400_000;
 const KIND_LABEL = { review: 'Review', new: 'New topic', weak: 'Weak spot', fading: 'Fading', solid: 'Keep fresh' };
 const STATUS_LABEL = { weak: 'Weak spot', fading: 'Fading', new: 'Not practised yet', solid: 'Secure' };
 
+const greeting = (time = new Date()) => {
+  const hour = time.getHours();
+  return hour < 5 ? 'Late one' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+};
 const kindLabel = (item) => (item.kind === 'weak' ? KIND_LABEL[item.reason?.kind] || KIND_LABEL.weak : KIND_LABEL[item.kind]);
 const localDay = (time = Date.now()) => new Date(startOfDay(time)).toDateString();
 
@@ -101,10 +108,13 @@ export async function mount(element, context) {
   if (!current()) return;
 
   const study = context.options?.mode === 'study';
+  // A subject session, if the subject is one of the pupil's. Checked again once the model loads.
+  const askedSubject = study && typeof context.query?.subject === 'string' ? context.query.subject : null;
+  let focusId = null;
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-3', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-4', import.meta.url).href;
   document.head.append(stylesheet);
 
   const seenKey = `ppp:examki-seen:${owner}`;
@@ -120,6 +130,8 @@ export async function mount(element, context) {
   let settingBusy = false;
   let notice = '';
   let stopChart = null;
+  // This visit's answers on the study screen, for the progress dots and the closing summary.
+  const session = [];
 
   // Question parts shown with their scheme on this device, so a prerequisite seen inside a
   // review is not served again as a fresh question a minute later.
@@ -183,12 +195,15 @@ export async function mount(element, context) {
     const asOf = Date.parse(queue?.as_of);
     const now = Number.isFinite(asOf) ? asOf : Date.now();
     const done = workDone({ attempts: progress.question_attempts, reviews, since: startOfDay(Date.now()), minutesFor });
+    focusId = askedSubject && subjects.some((entry) => entry.subjectId === askedSubject && entry.bundle?.subject) ? askedSubject : null;
     const plan = buildPlan({
+      onlySubject: focusId,
       subjects, attempts: progress.question_attempts, reviews, cards, questionsById, specIndex, learned, now,
       dailyMinutes: settings.dailyMinutes, extraMinutes: extraMinutes(), doneMinutes: done.minutes, seed: owner, seen: seenParts(),
     });
     return {
       queue, cards, subjects, bundles, settings, plan, done, now, serverReviews,
+      streak: studyStreak({ attempts: progress.question_attempts, reviews, now: Date.now() }),
       calibration: reviewCalibration(reviews, { now }),
       forecast: dueForecast({ cards, lastSeen: plan.lastSeen, now }),
       learning: subjects.some(({ bundle }) => specIndex.subjectLeaves(bundle.subject.subject_id).some((leaf) => learned.has(leaf))),
@@ -230,21 +245,45 @@ export async function mount(element, context) {
     </details>`;
   }
 
+  // Minutes done of today's budget, as a ring. The text beside it carries the same numbers.
+  function ring(done, budget) {
+    const share = budget > 0 ? Math.min(done / budget, 1) : 0;
+    const radius = 42;
+    const length = 2 * Math.PI * radius;
+    return html`<div class="examki-ring" data-full="${share >= 1 ? 'true' : 'false'}">
+      <svg viewBox="0 0 100 100" role="img" aria-label="${fmtMinutes(Math.round(done))} of ${fmtMinutes(budget)} revised today">
+        <circle class="examki-ring__track" cx="50" cy="50" r="${radius}" />
+        <circle class="examki-ring__fill" cx="50" cy="50" r="${radius}" stroke-dasharray="${length.toFixed(2)}"
+          stroke-dashoffset="${(length * (1 - share)).toFixed(2)}" />
+      </svg>
+      <span class="examki-ring__label" aria-hidden="true">${share >= 1 ? icon('check', { size: 30 }) : html`<strong>${Math.round(done)}</strong><span>of ${budget} min</span>`}</span>
+    </div>`;
+  }
+
+  function streakChip() {
+    const { days, today: counted } = model.streak;
+    if (days < 2) return '';
+    const text = counted ? `${days} days in a row` : `${days} days in a row. Keep it going today`;
+    return html`<p class="examki-streak small">${icon('bolt', { size: 15 })}<span>${text}</span></p>`;
+  }
+
   function today() {
     if (!model) return '';
     const { plan, done } = model;
     const left = plan.items.reduce((total, entry) => total + entry.minutes, 0);
     const status = plan.remaining <= 0
-      ? 'Done for today.'
+      ? 'Done for today. Nice work.'
       : plan.items.length ? `${plural(plan.items.length, 'question')} left, about ${fmtMinutes(left)}.` : 'Nothing else is ready yet.';
     return html`<section class="card examki-today" aria-labelledby="examki-today-title">
-      <div class="examki-today__head">
+      ${ring(done.minutes, plan.budget)}
+      <div class="examki-today__body">
+        <p class="examki-today__greet">${greeting()} · ${longDayFormat.format(new Date())}</p>
         <h2 id="examki-today-title">Today’s plan</h2>
+        <p>${status}${plan.readyReviews ? ` ${plural(plan.readyReviews, 'review')} ready.` : ''}</p>
         <p class="small muted">${plural(done.items, 'question')} done · ${fmtMinutes(done.minutes)} of ${fmtMinutes(plan.budget)}</p>
+        ${streakChip()}
+        ${todayAction()}
       </div>
-      <progress class="examki-today__bar" max="${plan.budget}" value="${Math.min(done.minutes, plan.budget)}" aria-label="Minutes revised today"></progress>
-      <p class="small">${status}${plan.readyReviews ? ` ${plural(plan.readyReviews, 'review')} ready.` : ''}</p>
-      ${todayAction()}
     </section>`;
   }
 
@@ -262,14 +301,48 @@ export async function mount(element, context) {
       <a class="btn btn--primary" href="${links.examkiStudy()}" data-start>${done.items ? 'Continue today’s plan' : 'Start today’s plan'}</a></div>`;
   }
 
+  // One card per subject with work in it. Counts only, never topic names, so nothing cues a question.
+  function subjectCards() {
+    if (!model) return '';
+    const entries = model.subjects.filter(({ bundle }) => bundle?.subject)
+      .sort((a, b) => subjectName(a.bundle.subject).localeCompare(subjectName(b.bundle.subject)));
+    if (entries.length < 2) return '';
+    const finished = model.plan.remaining <= 0;
+    return html`<section class="examki-subjects" aria-labelledby="examki-subjects-title">
+      <div class="examki-subjects__head">
+        <h2 id="examki-subjects-title" class="card__title">Study one subject</h2>
+        <p class="small muted">Only that subject’s reviews and questions. It counts towards today’s minutes.</p>
+      </div>
+      <ul class="examki-subjects__grid">${entries.map(({ subjectId, bundle }) => {
+        const ready = model.plan.readyBySubject?.get(subjectId) || 0;
+        const points = model.plan.points.filter((state) => state.subject_id === subjectId);
+        const secure = points.filter((state) => state.status === 'solid').length;
+        const weak = points.filter((state) => state.status === 'weak').length;
+        const name = subjectName(bundle.subject);
+        return html`<li class="card examki-subject" style="${scStyle(bundle.subject)}">
+          <h3 class="examki-subject__name">${name}</h3>
+          <p class="examki-subject__ready">${ready ? html`<strong>${ready}</strong> ${ready === 1 ? 'review' : 'reviews'} ready` : 'No reviews due'}</p>
+          <p class="small muted">${points.length ? `${secure} of ${plural(points.length, 'topic')} secure${weak ? `, ${weak} weak` : ''}` : 'No questions to plan yet'}</p>
+          <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(subjectId)}" ${finished ? 'data-extra' : ''}
+            aria-label="${finished ? `Do ${EXTRA_MINUTES} more minutes of ${name}` : `Study ${name}`}">${finished ? `+${EXTRA_MINUTES} min` : 'Study'}</a>
+        </li>`;
+      })}</ul>
+    </section>`;
+  }
+
   function studyBar() {
+    const focus = focusId ? model?.bundles.get(focusId)?.subject : null;
     const progress = model ? html`<div class="examki-studybar__progress">
         <span class="small">${plural(model.done.items, 'question')} done · ${fmtMinutes(model.done.minutes)} of ${fmtMinutes(model.plan.budget)}</span>
         <progress class="examki-today__bar" max="${model.plan.budget}" value="${Math.min(model.done.minutes, model.plan.budget)}" aria-label="Minutes revised today"></progress>
-      </div>` : '';
+      </div>` : html`<div class="examki-studybar__progress"></div>`;
+    const dots = session.length ? html`<ol class="examki-dots" aria-label="This session: ${session.filter((entry) => entry.full).length} of ${session.length} with full marks">
+        ${session.slice(-12).map((entry) => html`<li data-full="${entry.full ? 'true' : 'false'}"></li>`)}</ol>` : '';
     return html`<header class="examki-studybar">
       <a class="btn btn--sm btn--ghost" href="${links.examki()}" data-exit>Exit</a>
+      ${focus ? html`<span class="examki-focus small" style="${scStyle(focus)}">${subjectName(focus)} only</span>` : ''}
       ${progress}
+      ${dots}
     </header>`;
   }
 
@@ -304,6 +377,22 @@ export async function mount(element, context) {
     return submission?.marks.every((mark, index) => mark === question.parts[index].marks) ? 'Full marks' : 'Marks dropped';
   }
 
+  // One short, honest line under the result. It never claims more than the marks show.
+  function resultNote() {
+    const full = submission?.marks.every((mark, index) => mark === question.parts[index].marks);
+    if (question.item.kind === 'review') {
+      return result?.rating === 'Again'
+        ? 'Better to find the gap now than in the exam. It comes back soon.'
+        : 'You remembered it. It comes back later, further apart.';
+    }
+    return full ? 'Every mark. That one is in good shape.' : 'Now you know where the marks go. It will come back for another go.';
+  }
+
+  function resultTone() {
+    if (question.item.kind === 'review') return result?.rating === 'Again' ? 'again' : 'good';
+    return submission?.marks.every((mark, index) => mark === question.parts[index].marks) ? 'good' : 'again';
+  }
+
   function resultAside() {
     if (question.item.kind === 'review') {
       return html`<div class="examki__next-due" role="status"><strong>Next review</strong>${dueMessage(result?.due_at)}</div>`;
@@ -318,11 +407,12 @@ export async function mount(element, context) {
     const subject = question.bundle?.subject;
     const why = stage === 'result' ? describeReason(question.item.reason, { pointLabel: pointLabel(question.item.point_id) }) : '';
     return html`<section class="card examki__review" aria-labelledby="examki-step">
-      <header class="examki__question-head">
+      <header class="examki__question-head" ${stage === 'result' ? html`data-tone="${resultTone()}"` : ''}>
         <div>
           <p class="examki__meta small"><span class="badge examki__kind" data-kind="${question.item.kind}">${kindLabel(question.item)}</span>
             <span class="muted">${subject ? subjectName(subject) : ''} · ${question.reference}</span></p>
           <h2 id="examki-step" tabindex="-1">${stage === 'result' ? resultTitle() : stage === 'mark' ? 'Mark your answer' : 'Answer the question'}</h2>
+          ${stage === 'result' ? html`<p class="examki__note">${resultNote()}</p>` : ''}
         </div>
         ${stage === 'result' ? resultAside() : marksPill(question.parts.reduce((total, part) => total + part.marks, 0))}
       </header>
@@ -365,10 +455,25 @@ export async function mount(element, context) {
     </section>`;
   }
 
+  function sessionSummary() {
+    if (!session.length) return '';
+    const full = session.filter((entry) => entry.full).length;
+    const minutes = session.reduce((total, entry) => total + entry.minutes, 0);
+    return html`<div class="examki-summary" role="status">
+      <p class="examki-summary__title">This session</p>
+      <dl class="examki-summary__stats">
+        <div><dt>Questions</dt><dd>${session.length}</dd></div>
+        <div><dt>Full marks</dt><dd>${full}</dd></div>
+        <div><dt>About</dt><dd>${fmtMinutes(Math.round(minutes))}</dd></div>
+      </dl>
+    </div>`;
+  }
+
   function emptyContent() {
     const { plan, forecast } = model;
+    const focus = focusId ? model.bundles.get(focusId)?.subject : null;
     if (plan.remaining <= 0) {
-      return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
+      return html`<section class="card examki__empty" tabindex="-1" data-empty>${sessionSummary()}${emptyState({
         iconName: 'check', title: 'Done for today',
         text: html`You revised for ${fmtMinutes(model.done.minutes)} today. Tomorrow’s plan is ready from midnight.`,
         action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-extra>Do ${EXTRA_MINUTES} more minutes</button>
@@ -378,9 +483,10 @@ export async function mount(element, context) {
     const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
     const text = plan.unavailableCards.length && !plan.readyReviews
       ? 'Some questions could not be opened and are still in your deck.'
-      : nextDay ? html`Next review on ${longDayFormat.format(nextDay.date)}.`
-        : 'Questions appear here after you drop marks in an eligible past-paper attempt, or as soon as your subjects have questions to practise.';
-    return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
+      : focus ? html`Nothing else in ${subjectName(focus)} is ready right now. <a href="${links.examkiStudy()}">Study all subjects</a>`
+        : nextDay ? html`Next review on ${longDayFormat.format(nextDay.date)}.`
+          : 'Questions appear here after you drop marks in an eligible past-paper attempt, or as soon as your subjects have questions to practise.';
+    return html`<section class="card examki__empty" tabindex="-1" data-empty>${sessionSummary()}${emptyState({
       iconName: 'clock', title: 'You’re caught up', text,
       action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-next>Check for reviews</button>
         <a class="btn btn--ghost" href="${links.examki()}">Back to Examki</a></div>`,
@@ -467,6 +573,8 @@ export async function mount(element, context) {
       : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
         : study ? (question ? questionCard() : emptyContent()) : '';
     if (study) {
+      const focus = focusId ? model?.bundles.get(focusId)?.subject : null;
+      tintPage(focus || null);
       setHtml(element, html`<div class="examki examki--study stack">
         ${studyBar()}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
@@ -483,7 +591,7 @@ export async function mount(element, context) {
         ${settled ? today() : ''}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
         ${content}
-        ${settled ? html`${upNext()}${forecastCard()}${priorities()}${planSettingsForm()}` : ''}
+        ${settled ? html`${subjectCards()}${upNext()}${forecastCard()}${priorities()}${planSettingsForm()}` : ''}
         ${retention()}
       </div>`);
     const chart = $('[data-forecast-chart]', element);
@@ -515,7 +623,8 @@ export async function mount(element, context) {
       item = study ? model.plan.items[0] || null : null;
       question = item ? presentItem(item) : null;
       stage = study ? (question ? 'answer' : 'empty') : 'home';
-      if (model.plan.unavailableCards.length && (question || !study)) {
+      if (askedSubject && !focusId) notice = 'That subject is not in your plan, so this is the plan for all your subjects.';
+      else if (model.plan.unavailableCards.length && (question || !study)) {
         notice = `${plural(model.plan.unavailableCards.length, 'question')} could not be opened and ${model.plan.unavailableCards.length === 1 ? 'is' : 'are'} still in your deck.`;
       }
     } catch (error) {
@@ -668,6 +777,8 @@ export async function mount(element, context) {
           button.textContent = label;
           return;
         }
+        session.push({ full: marks.every((mark, index) => mark === question.parts[index].marks)
+          && (!review || saved?.rating === 'Good'), minutes: question.item.minutes || 0 });
         stage = 'result';
         draw(true);
       } catch {
@@ -682,6 +793,7 @@ export async function mount(element, context) {
   await next(false);
   return () => {
     stopChart?.();
+    if (study) tintPage(null);
     stylesheet.remove();
     off.forEach((remove) => remove());
   };
