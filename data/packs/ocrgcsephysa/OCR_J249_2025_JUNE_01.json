@@ -2828,7 +2828,10 @@
         ]
       },
       "section": "Section B",
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "shared_stem_html": "<p>Given in part (a), the lift travels 12 m vertically and the maximum passenger weight is 4500 N.</p>"
+      }
     },
     {
       "question_id": "OCR_J249_2025_JUNE_01_Q21_P03",
@@ -2894,7 +2897,10 @@
         ]
       },
       "section": "Section B",
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "depends_on_question_ids": [
+        "OCR_J249_2025_JUNE_01_Q21_P02"
+      ]
     },
     {
       "question_id": "OCR_J249_2025_JUNE_01_Q21_P04",

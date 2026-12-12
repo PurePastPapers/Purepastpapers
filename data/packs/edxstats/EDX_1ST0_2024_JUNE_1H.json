@@ -636,7 +636,8 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2017/Exam-materials/1st0-1h-que-20240606.pdf#page=4",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2017/Exam-materials/1st0-1h-rms-20240822.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "shared_stem_html": "<p>Part (b)(i) used the grouped frequency table to estimate the mean length of the fjords.</p>"
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -737,7 +738,8 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2017/Exam-materials/1st0-1h-que-20240606.pdf#page=4",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Statistics/2017/Exam-materials/1st0-1h-rms-20240822.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "shared_stem_html": "<p>Part (b)(i) used the grouped frequency table to estimate the mean length of the fjords.</p>"
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",
@@ -2276,7 +2278,10 @@
     "tag_basis": "keyword rules",
     "tag_confidence": 0.5
    },
-   "tier": "Higher"
+   "tier": "Higher",
+   "depends_on_question_ids": [
+    "EDX_1ST0_2024_JUNE_1H_Q06_P21"
+   ]
   },
   {
    "question_id": "EDX_1ST0_2024_JUNE_1H_Q06_P23",
