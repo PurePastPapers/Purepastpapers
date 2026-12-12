@@ -13,7 +13,8 @@ import { hasSetTexts } from '../engine/set-texts.js';
 import { saveTextChoice } from './set-text-scope.js';
 import { scopeBundle, tierLearningCounts } from './student.js';
 import { saveSubjectSettings } from './subject-colours.js';
-import { familyName, subjectDialog } from './subject-dialog.js';
+import { familyKey } from '../engine/subject-catalogue.js';
+import { subjectDialog } from './subject-dialog.js';
 import { getSubjects } from '../data/content-repository.js';
 import { allowedSpecs, boardAllowed, schoolBoards } from '../data/school-boards.js';
 import { toast } from './ui.js';
@@ -39,7 +40,8 @@ export async function schoolBoardRefusal(subject) {
 export async function boardChoices(subject, { keep = null } = {}) {
   const [all, rules] = await Promise.all([getSubjects(), schoolBoards()]);
   const enrolled = new Set(api.getProgress().enrolled_subjects);
-  const choices = all.filter((other) => other.level === subject.level && familyName(other) === familyName(subject)
+  const family = familyKey(subject);
+  const choices = all.filter((other) => familyKey(other) === family
     && (other.subject_id === keep || (!enrolled.has(other.subject_id) && boardAllowed(rules, other))));
   return choices.length ? choices : [subject];
 }
@@ -101,10 +103,13 @@ async function saveNewBoard(info, choice) {
  * tier and target grade. "I've covered everything" ticks only the chosen tier's points.
  * When the subject is offered by several boards the window asks for the board first;
  * `board: false` leaves it unchosen (catalogue card), otherwise `subject`'s board is preselected.
+ * `subjectIds` narrows the available boards to the catalogue's filtered specifications.
  * @returns {Promise<object|false>} the subject added (on the board picked), or false
  */
-export async function addSubject(subject, { initialTier = null, board = true } = {}) {
-  const boards = await boardChoices(subject);
+export async function addSubject(subject, { initialTier = null, board = true, subjectIds = null } = {}) {
+  const available = await boardChoices(subject);
+  const boards = subjectIds ? available.filter((choice) => subjectIds.has(choice.subject_id)) : available;
+  if (!boards.length) return false;
   const preselect = board || boards.length === 1 ? (boards.find((s) => s.subject_id === subject.subject_id) || (boards.length === 1 ? boards[0] : null)) : null;
   if (boards.length === 1) {
     const refusal = await schoolBoardRefusal(boards[0]);
@@ -116,7 +121,7 @@ export async function addSubject(subject, { initialTier = null, board = true } =
     return infos.get(s.subject_id);
   };
   const first = preselect ? await load(preselect, initialTier) : { subject: null };
-  const choice = await subjectDialog({ mode: 'add', boards, loadBoard: (s) => load(s), ...first });
+  const choice = await subjectDialog({ mode: 'add', boards, loadBoard: (s) => load(s, s.subject_id === subject.subject_id ? initialTier : null), ...first });
   if (!choice) return false;
   const info = await load(boards.find((s) => s.subject_id === choice.subjectId));
   await saveNewBoard(info, choice);

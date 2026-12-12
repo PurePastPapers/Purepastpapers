@@ -24,10 +24,14 @@ test('the GCSE chooser opens OCR Psychology’s official papers and practice que
 
   await page.goto(`${base}/#/subjects?level=gcse&browse=1`);
   await page.getByRole('searchbox', { name: 'Search subjects' }).fill('Psychology');
-  const cards = page.locator('.catalogue-card');
-  await cards.filter({ hasText: 'AQA · 8182' }).getByRole('link', { name: 'Find questions' }).waitFor();
-  const ocr = cards.filter({ hasText: 'OCR · J203' });
-  await ocr.getByRole('link', { name: 'Find questions' }).waitFor();
+  const psychology = page.locator('.catalogue-card').filter({ has: page.getByRole('heading', { name: 'Psychology', exact: true }) });
+  await psychology.getByRole('link', { name: 'AQA 8182 · Find questions', exact: true }).waitFor();
+  await psychology.getByRole('link', { name: 'OCR J203 · Find questions', exact: true }).waitFor();
+  assert.equal(await psychology.count(), 1);
+  await psychology.getByRole('button', { name: 'Find questions' }).click();
+  const chooser = page.getByRole('dialog', { name: 'Choose an exam board for Psychology' });
+  await chooser.getByRole('link', { name: /^OCR J203 · Find questions/ }).click();
+  await page.waitForURL(`**/#/practice?subject=${subjectId}`);
   await page.goto(`${base}/#/papers?subject=${subjectId}`);
   const resourceCards = page.locator('.paper-card').getByRole('link', { name: /^(Sit paper|View|Practise questions)$/ });
   await resourceCards.last().waitFor();
