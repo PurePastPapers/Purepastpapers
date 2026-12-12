@@ -358,7 +358,7 @@ test('Examki opens the walkthrough once per pilot account and supports replay fr
   const help = page.getByRole('dialog', { name: 'How Examki works' });
   await help.waitFor();
   assert.ok(await help.getByText('If you drop marks', { exact: false }).isVisible());
-  assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Got it');
+  await help.locator('.modal__foot button:focus').waitFor();
   await page.keyboard.press('Escape');
   await help.waitFor({ state: 'detached' });
   await page.getByText('Mark your first eligible past-paper question', { exact: false }).waitFor();

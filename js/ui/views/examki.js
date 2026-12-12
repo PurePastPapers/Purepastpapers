@@ -143,7 +143,7 @@ export async function mount(element, context) {
   async function showHelp() {
     if (!current() || helpDialog) return;
     const trigger = document.activeElement;
-    await openModal({
+    const closed = openModal({
       title: 'How Examki works',
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
@@ -156,6 +156,14 @@ export async function mount(element, context) {
         $('.modal__foot button', dialog)?.setAttribute('autofocus', '');
       },
     });
+    const dialog = helpDialog;
+    $('.modal__foot button', dialog)?.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (dialog.open && !dialog.contains(document.activeElement)) {
+        $('.modal__foot button', dialog)?.focus({ preventScroll: true });
+      }
+    });
+    await closed;
     helpDialog = null;
     if (!current()) return;
     if (trigger && trigger !== document.body && element.contains(trigger)) trigger.focus();
@@ -505,7 +513,10 @@ export async function mount(element, context) {
     }),
   ];
   await next(false);
-  if (current() && model && !seenHelp()) void showHelp();
+  // Let the router apply its initial heading focus before opening the first-visit dialog.
+  setTimeout(() => {
+    if (current() && model && !seenHelp()) void showHelp();
+  }, 0);
   return () => {
     viewActive = false;
     helpDialog?.close();
