@@ -533,8 +533,10 @@ test('reviewed AQA Chemistry parts accept a suggested mark and booklet-dependent
     await card.getByText(/Saved 1 out of 1/).waitFor();
     const manual = page.locator('article.qcard').filter({ has: page.locator(`textarea[data-answer="${requiresBooklet}"]`) });
     await manual.getByRole('button', { name: /Show mark scheme/ }).waitFor();
-    await manual.getByText('AI marking needs more of the official source material for this question.').waitFor();
-    assert.equal(await manual.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
+    const unavailable = manual.locator(`[data-ai-practice$=":${requiresBooklet}"]`);
+    await unavailable.waitFor();
+    assert.equal(await unavailable.textContent(), 'AI marking needs more of the official source material for this question.');
+    assert.equal(await unavailable.getByRole('button', { name: 'Mark with AI', exact: true }).count(), 0);
     assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score').map(call => call.questionId)), [supported]);
   } finally {
     await browser?.close();
