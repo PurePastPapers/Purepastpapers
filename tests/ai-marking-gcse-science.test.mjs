@@ -86,7 +86,6 @@ test('archive parts with cropped prompts, adjacent response areas, or practical 
     ['AQA_8465_2022_JUNE_3F', '01_1'],
     ['AQA_8465_2023_JUNE_1F', '07_3'],
     ['AQA_8461_2023_JUNE_1F', '03_2'],
-    ['AQA_8461_2023_JUNE_1F', '01_9'],
     ['AQA_8461_2023_JUNE_2F', '05_3'],
     ['AQA_8461_2023_JUNE_1H', '03_4'],
     ['AQA_8462_2022_JUNE_1F', '07_3'],
@@ -113,4 +112,24 @@ test('an archive one-box part resolves with its exact one-mark scheme and full q
   const images = await loadOfficialImages(official, async () => Response.json(bundle));
   assert.equal(images?.length, 3);
   assert.equal(official.references.find(ref => ref.role === 'Official marking scheme').name, 'Q01_8_scheme.webp');
+});
+
+test('repaired Biology options and investigation context require their newly pinned image bytes', async () => {
+  const paper = 'AQA_8461_2023_JUNE_1F';
+  const { questions } = await read(packPath(paper));
+  const bundle = await read(bundlePath(paper));
+  for (const suffix of ['01_1', '01_9']) {
+    const id = paper + '_Q' + suffix;
+    const question = questions.find(item => item.question_id === id);
+    const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, 1);
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+  }
+  const question = questions.find(item => item.question_id === paper + '_Q01_9');
+  const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+  const stem = official.references.find(ref => ref.name.startsWith('CTX_'));
+  const staleStem = questions.find(item => item.question_id === paper + '_Q01_1').context.stem_image_url.split('/').at(-1);
+  assert.notEqual(stem.name, staleStem);
+  bundle.assets[stem.name] = bundle.assets[staleStem];
+  assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
 });

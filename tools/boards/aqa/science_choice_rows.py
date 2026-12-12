@@ -45,7 +45,7 @@ def _accepted_answer(scheme):
     return _standard_text(' '.join(line for line in lines if line and not SCHEME_REFERENCE.fullmatch(line)))
 
 
-def complete_single_choice(unit, scheme, doc, positions, page_lines):
+def complete_single_choice(unit, scheme, doc, positions, page_lines, reviewed_end=None):
     """Return true only when all printed options and the matching answer fit the pinned crop."""
     label = unit['label']
     if unit['marks'] != 1 or len(unit['regions']) != 1 or label not in positions:
@@ -55,6 +55,10 @@ def complete_single_choice(unit, scheme, doc, positions, page_lines):
     if region['page'] != page_number:
         return False
     later = [top for page, top in positions.values() if page == page_number and top > y + 5]
+    if reviewed_end is not None:
+        if reviewed_end <= y + 5 or reviewed_end >= doc[page_number - 1].rect.height:
+            return False
+        later.append(reviewed_end)
     if not later:
         return False
     end = min(later)

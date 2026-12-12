@@ -113,6 +113,8 @@ async function writeWithPen(container) {
 }
 
 const reviewedScienceFixtures = [
+  ['archive Biology repaired investigation', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_9',
+    'Test several additional salt concentrations.'],
   ['archive Biology one-box', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2023_JUNE_1F', '_Q01_8',
     'The membrane lets some particles cross it.'],
   ['archive Biology', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2022_JUNE_1F', '_Q07_9',

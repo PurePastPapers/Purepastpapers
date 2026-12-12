@@ -174,17 +174,36 @@ def extend_regions(doc, units, floor=.905):
             unit["regions"] = unit["regions"][:-1] + [{**last, "bbox": [x0, y0, x1, round(bottom, 6)]}]
 
 
+# Reviewed against the official PDF covering this exact component and series.
+BIOLOGY_2023_1F = 'AQA_8461_2023_JUNE_1F'
+BIOLOGY_2023_1F_SHA = 'f19cdeec78a6ccfc126ae8d0ddb29ee812a9ba91debd3cd7c0c5770b1aafe356'
+REVIEWED_CHOICE_ENDS = {
+    BIOLOGY_2023_1F + '_Q01_1': 351.0,  # Before the new investigation stem on page 2.
+    BIOLOGY_2023_1F + '_Q01_9': 525.0,  # Before the printed end-of-question notice on page 5.
+}
+
+
+def restore_reviewed_biology_regions(paper_id, question_sha, units):
+    if paper_id != BIOLOGY_2023_1F or question_sha != BIOLOGY_2023_1F_SHA:
+        return
+    by_label = {unit['label']: unit for unit in units}
+    by_label['01.1']['regions'] = [{'page': 2, 'bbox': [0.07008, 0.167975, 0.902977, 0.370724]}]
+    by_label['01.9']['regions'] = [{'page': 5, 'bbox': [0.07008, 0.384338, 0.902977, 0.591363]}]
+    by_label['01.9']['context_regions'].append({'page': 2, 'bbox': [0.07008, 0.416904, 0.902977, 0.680587]})
+
+
 def build_paper(paper, files, sid, slug, leaves, subject):
     qpath, mpath = files
     extracted = layout.extract(qpath)
     units = extracted["units"]
+    pid = paper["paper_id"]
+    sha_q, sha_m = sha256(qpath.read_bytes()).hexdigest(), sha256(mpath.read_bytes()).hexdigest()
     with fitz.open(qpath) as doc:
         extend_regions(doc, units)
+    restore_reviewed_biology_regions(pid, sha_q, units)
     rows, errors = schemes.extract(mpath, units)
-    pid = paper["paper_id"]
     tier = paper.get("tier")
     records, assets, holds = [], {}, {}
-    sha_q, sha_m = sha256(qpath.read_bytes()).hexdigest(), sha256(mpath.read_bytes()).hexdigest()
     bad_parents = {u["parent"] for u in units if u["removed"]}
     with fitz.open(qpath) as qdoc, fitz.open(mpath) as sdoc:
         for unit in units:
