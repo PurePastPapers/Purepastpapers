@@ -26,8 +26,8 @@
         "AQA_7582_SAMPLE_01_Q02",
         "AQA_7582_SAMPLE_01_Q03_1",
         "AQA_7582_SAMPLE_01_Q03_2",
-        "AQA_7582_SAMPLE_01_Q04_1",
-        "AQA_7582_SAMPLE_01_Q04_2",
+        "AQA_7582_SAMPLE_01_Q04_1_LINKED",
+        "AQA_7582_SAMPLE_01_Q04_2_LINKED",
         "AQA_7582_SAMPLE_01_Q05",
         "AQA_7582_SAMPLE_01_Q06",
         "AQA_7582_SAMPLE_01_Q07",
@@ -429,7 +429,7 @@
       "parent_question_id": "AQA_7582_SAMPLE_01_Q03"
     },
     {
-      "question_id": "AQA_7582_SAMPLE_01_Q04_1",
+      "question_id": "AQA_7582_SAMPLE_01_Q04_1_LINKED",
       "subject_id": "AQA_ALEVEL_PE_7582",
       "subject": "Physical Education (PE)",
       "board": "AQA",
@@ -469,11 +469,13 @@
         ],
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf",
-        "official_scheme_required": true
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_source_shared.webp",
+        "full_question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_source_full.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_1.webp",
+        "question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_1_source_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_1_scheme.webp"
       },
@@ -496,14 +498,24 @@
           {
             "page": 4,
             "bbox": [
-              0.097931,
-              0.091094,
-              0.914718,
-              0.180434
+              0.21669,
+              0.136593,
+              0.935631,
+              0.188854
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.21837,
+              0.091458,
+              0.932272,
+              0.134217
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 5,
@@ -523,7 +535,7 @@
       "parent_question_id": "AQA_7582_SAMPLE_01_Q04"
     },
     {
-      "question_id": "AQA_7582_SAMPLE_01_Q04_2",
+      "question_id": "AQA_7582_SAMPLE_01_Q04_2_LINKED",
       "subject_id": "AQA_ALEVEL_PE_7582",
       "subject": "Physical Education (PE)",
       "board": "AQA",
@@ -564,7 +576,9 @@
         ],
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf",
-        "official_scheme_required": true
+        "official_scheme_required": true,
+        "stem_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_source_shared.webp",
+        "full_question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_source_full.webp"
       },
       "content": {
         "question_html": "",
@@ -598,7 +612,17 @@
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.21837,
+              0.091458,
+              0.932272,
+              0.134217
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 6,
@@ -615,7 +639,10 @@
         "tag_confidence": 0.7
       },
       "part_label": "04.2",
-      "parent_question_id": "AQA_7582_SAMPLE_01_Q04"
+      "parent_question_id": "AQA_7582_SAMPLE_01_Q04",
+      "depends_on_question_ids": [
+        "AQA_7582_SAMPLE_01_Q04_1_LINKED"
+      ]
     },
     {
       "question_id": "AQA_7582_SAMPLE_01_Q05",
@@ -2164,6 +2191,197 @@
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
       }
+    },
+    {
+      "question_id": "AQA_7582_SAMPLE_01_Q04_1",
+      "subject_id": "AQA_ALEVEL_PE_7582",
+      "subject": "Physical Education (PE)",
+      "board": "AQA",
+      "level": "A-Level",
+      "spec_code": "7582",
+      "qualification_code": "7582",
+      "year": null,
+      "series": "Sample",
+      "is_as": false,
+      "is_official_sample": true,
+      "paper_id": "AQA_7582_SAMPLE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM / Mixed",
+      "component": "1",
+      "question_number": "4",
+      "scheme_question_number": "04.1",
+      "section": "Section A",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "AQA_7582_APP_A1"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Fast twitch glycolytic muscle fibres (type IIx) are used to produce powerful contractions. Identify two characteristics of fast twitch glycolytic muscle fibres ",
+      "include_in_custom_pool": false,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4"
+          }
+        ],
+        "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
+        "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_1.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_1_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf#page=5",
+        "question_source_sha256": "82a5d11dde3de0eafdd9a421e50e87fb4b2dce3746328de012ae606451604d5c",
+        "scheme_source_sha256": "9984763a81e7f599dac9802f2a7cfb56f6bfa6b308099d512916a07ff1987e21",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "04.1"
+        ],
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097931,
+              0.091094,
+              0.914718,
+              0.180434
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.060472,
+              0.389872,
+              0.946247,
+              0.726885
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "part_label": "04.1",
+      "parent_question_id": "AQA_7582_SAMPLE_01_Q04",
+      "historical_only": true
+    },
+    {
+      "question_id": "AQA_7582_SAMPLE_01_Q04_2",
+      "subject_id": "AQA_ALEVEL_PE_7582",
+      "subject": "Physical Education (PE)",
+      "board": "AQA",
+      "level": "A-Level",
+      "spec_code": "7582",
+      "qualification_code": "7582",
+      "year": null,
+      "series": "Sample",
+      "is_as": false,
+      "is_official_sample": true,
+      "paper_id": "AQA_7582_SAMPLE_01",
+      "source_type": "real_past_paper",
+      "is_sample": false,
+      "subject_category": "STEM / Mixed",
+      "component": "1",
+      "question_number": "4",
+      "scheme_question_number": "04.2",
+      "section": "Section A",
+      "marks": 2,
+      "estimated_minutes": 2,
+      "difficulty": "easy",
+      "extended_response": false,
+      "scheme_scope": "part",
+      "primary_spec_points": [
+        "AQA_7582_APP_A1",
+        "AQA_7582_APP_A3"
+      ],
+      "crossover_spec_points": [],
+      "preview_text": "Explain how the characteristics of fast twitch glycolytic muscle fibres (type IIx) you identified in question 04.1 are suited to producing ATP anaerobically dur",
+      "include_in_custom_pool": false,
+      "context": {
+        "official_resources": [
+          {
+            "kind": "question_pdf",
+            "label": "Official full question (PDF)",
+            "url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4"
+          }
+        ],
+        "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
+        "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf",
+        "official_scheme_required": true
+      },
+      "content": {
+        "question_html": "",
+        "question_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_2.webp",
+        "mark_scheme_html": "",
+        "mark_scheme_image_url": "assets/aqaalpe/AQA_7582_SAMPLE_01/Q04_2_scheme.webp"
+      },
+      "provenance": {
+        "review_status": "source_verified",
+        "reviewer_type": "model",
+        "tag_review": "model_inferred",
+        "difficulty_basis": "Printed tariff estimate",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/f4428f31ff06deb03987d786139716db4f7fd968.pdf#page=4",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/55aed9552487d70e849bb08348f9f3b1e2571e95.pdf#page=6",
+        "question_source_sha256": "82a5d11dde3de0eafdd9a421e50e87fb4b2dce3746328de012ae606451604d5c",
+        "scheme_source_sha256": "9984763a81e7f599dac9802f2a7cfb56f6bfa6b308099d512916a07ff1987e21",
+        "printed_tariffs": [
+          2
+        ],
+        "original_parts": [
+          "04.2"
+        ],
+        "source_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.097931,
+              0.337246,
+              0.914718,
+              0.410195
+            ]
+          }
+        ],
+        "context_regions": [],
+        "scheme_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.060472,
+              0.114502,
+              0.946247,
+              0.442692
+            ]
+          }
+        ],
+        "part_scheme_check": "printed_label_or_wording_in_order",
+        "tag_basis": "keyword rules",
+        "tag_confidence": 0.7
+      },
+      "part_label": "04.2",
+      "parent_question_id": "AQA_7582_SAMPLE_01_Q04",
+      "historical_only": true
     }
   ]
 }
