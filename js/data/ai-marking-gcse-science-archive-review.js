@@ -1122,6 +1122,57 @@ export default {
     "questionSource": "8a0d19734e0e6b83d78da504dffd1ad9c234e9974def2715f6deafc696e3c353",
     "schemeSource": "944b808f64f21375f32a57a962139a67d104d167486fc1cf1ad98462f5159209"
   },
+  "AQA_8465_2024_JUNE_1F": {
+    "parts": {
+      "AQA_8465_2024_JUNE_1F_Q05_2": {
+        "assets": {
+          "CTX_67e6cd0c68e42dc6.webp": "37f49f4f1e263fa1d10b98d408295e36892f2050ea8afb716085122b01766d29",
+          "Q05_2.webp": "0c9e128e71ba9867f0b93b45f42dc7e14ad709f60b7c4ddd2c54ca57cb3f6fc4",
+          "Q05_2_scheme.webp": "21ecc87621d5e345accd76d55321882b31828068c6039de6ecd23f40a4ef34fb"
+        },
+        "label": "05.2",
+        "marks": 1
+      },
+      "AQA_8465_2024_JUNE_1F_Q05_6": {
+        "assets": {
+          "CTX_67e6cd0c68e42dc6.webp": "37f49f4f1e263fa1d10b98d408295e36892f2050ea8afb716085122b01766d29",
+          "Q05_6.webp": "60404f0c70c82d6ddb47f7a2d997327d57e689db0338fab9af00ca717b262c74",
+          "Q05_6_scheme.webp": "0ea17d31a120b22d8425105543e6f7e1340ba365dc01e9efaf0687fa987f92e4"
+        },
+        "label": "05.6",
+        "marks": 2
+      },
+      "AQA_8465_2024_JUNE_1F_Q05_7": {
+        "assets": {
+          "CTX_67e6cd0c68e42dc6.webp": "37f49f4f1e263fa1d10b98d408295e36892f2050ea8afb716085122b01766d29",
+          "Q05_7.webp": "90589426a4313ca26d0582858bf6356de89f16e8077132ac43e734d72ab5463e",
+          "Q05_7_scheme.webp": "ae4ab9c6b30c17462b2309820a40e634165e141cfdcc7c3121f88ee1235f4cab"
+        },
+        "label": "05.7",
+        "marks": 1
+      },
+      "AQA_8465_2024_JUNE_1F_Q08_1": {
+        "assets": {
+          "CTX_74770c648f9bd333.webp": "a98205ded8335f8ed6f74c06ccec8728206429b9d9efc93155b401e3a19cfa20",
+          "Q08_1.webp": "6efa4135d7fe3b2226ffaa59e1176c4b8e535a533583b5e8f5f6a743ba2cf4e1",
+          "Q08_1_scheme.webp": "375b2edd4c0501c587800ada34fd9d0070014a250ec033df80e9af456fe5778d"
+        },
+        "label": "08.1",
+        "marks": 1
+      },
+      "AQA_8465_2024_JUNE_1F_Q08_2": {
+        "assets": {
+          "CTX_74770c648f9bd333.webp": "a98205ded8335f8ed6f74c06ccec8728206429b9d9efc93155b401e3a19cfa20",
+          "Q08_2.webp": "79a281368104d6ea17b74e2addff2c9dd1ea2f466964ba048e8fb0cf873c717d",
+          "Q08_2_scheme.webp": "71f13c06ecd0e1a858fa68433cbd0bd9183a49222c60831415130b44c927846a"
+        },
+        "label": "08.2",
+        "marks": 1
+      }
+    },
+    "questionSource": "4d92d721695ea66900a48127f25c069ae28ca6321af5f6a5c9af5508046fd7e2",
+    "schemeSource": "83c6f39da03d0cb663212bb7adaeba14e8595e937ec632e2eb5e002604a0b5d8"
+  },
   "AQA_8465_2024_JUNE_1H": {
     "parts": {
       "AQA_8465_2024_JUNE_1H_Q06_3": {
