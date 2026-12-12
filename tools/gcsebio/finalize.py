@@ -7,9 +7,12 @@ A booklet is active only when its candidate, model review and built pack reconci
 every other public booklet is listed in coverage.json's queue with its reason, so a
 partial checkpoint can never read as complete. Published identities are immutable.
 """
-import argparse, base64, hashlib, json, re
+import argparse, base64, hashlib, json, re, sys
 from collections import Counter, defaultdict, deque
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.boards.common.answer_space import apply_answer_space
 
 
 def read(path):
@@ -41,7 +44,9 @@ def package(repo, pack_path, paper):
     # build file: re-finalizing after refine.py put the build's "everything before this
     # part" contexts back (audit 2026-11-19, docs/QUESTION-BANK-PITFALLS.md).
     refined = set()
-    for unit in json.loads(text).get('questions', []):
+    pack = json.loads(text)
+    questions = pack.get('questions', [])
+    for unit in questions:
         provenance = unit.get('provenance') or {}
         if provenance.get('part_display'):
             urls = [(unit.get('content') or {}).get('question_image_url'), (unit.get('content') or {}).get('mark_scheme_image_url')]
@@ -57,7 +62,13 @@ def package(repo, pack_path, paper):
             continue
         data = local.read_bytes()
         assets[name] = {'sha256': hashlib.sha256(data).hexdigest(), 'base64': base64.b64encode(data).decode()}
-    write(repo / 'data/gcsebio-assets' / f'{paper}.json', {'format': 'lossless-webp-catalogue-v1', 'paper_id': paper, 'assets': assets}, compact=True)
+    review_path = repo / 'data/imports/gcsebio/answer-space-reviews.json'
+    review = read(review_path).get(paper) if review_path.is_file() else None
+    if review:
+        units = {unit['question_id'].removeprefix(paper + '_'): unit for unit in questions}
+        apply_answer_space(assets, units, review)
+        write(pack_path, pack)
+    write(cat_path, {'format': 'lossless-webp-catalogue-v1', 'paper_id': paper, 'assets': assets}, compact=True)
     return len(assets)
 
 
