@@ -12,15 +12,23 @@ const fixtures = [
     subject: 'OCR_GCSE_CLASSCIV_J199',
     file: 'ocrgcseclassciv/OCR_J199_2022_JUNE_11.json',
     units: [
-      { part: 'Q02_P01', marks: 2, maxHeight: 100, source: 'Source A in the official insert (PDF)', page: 2 },
-      { part: 'Q16_P01', marks: 3, maxHeight: 120, source: 'Source I in the official insert (PDF)', page: 6 },
+      { part: 'Q02_P01', marks: 2, maxHeight: 100, insert: ['A', 2], earlier: ['1(b)', 2] },
+      { part: 'Q04_P02', marks: 2, maxHeight: 80, insert: ['B', 2], earlier: ['4(a)', 3] },
+      { part: 'Q07_P01', marks: 2, maxHeight: 102, insert: ['C', 3] },
+      { part: 'Q10_P02', marks: 2, maxHeight: 80, insert: ['D', 3], earlier: ['10(a)', 5] },
+      { part: 'Q12_P02', marks: 2, maxHeight: 102, insert: ['G', 5] },
+      { part: 'Q13_P01', marks: 2, maxHeight: 101, insert: ['G', 5], earlier: ['12(a)', 7] },
+      { part: 'Q16_P01', marks: 3, maxHeight: 120, insert: ['I', 6] },
+      { part: 'Q18_P01', marks: 2, maxHeight: 80, insert: ['J', 6] },
     ],
   },
   {
     subject: 'OCR_GCSE_LATIN_J282',
     file: 'ocrgcselatin/OCR_J282_SAMPLE_05.json',
     units: [
-      { part: 'Q04_P03', marks: 4, maxHeight: 100, source: 'Latin passage for question 4 (PDF)', page: 7, intro: 'Q04_intro.webp' },
+      { part: 'Q03_P01', marks: 2, maxHeight: 355, passage: [3, 6] },
+      { part: 'Q04_P03', marks: 4, maxHeight: 100, passage: [4, 7], intro: 'Q04_intro.webp' },
+      { part: 'Q07_P01', marks: 4, maxHeight: 522, passage: [7, 10] },
     ],
   },
 ];
@@ -60,7 +68,14 @@ async function checkCrop(panel, unit) {
   assert.ok(crop.height <= unit.maxHeight, 'the active learner crop has the smaller height');
   assert.equal(crop.lines, 0);
   assert.ok(crop.tariffInk, 'the original tariff image is present at the right edge');
-  assert.match(await panel.getByRole('link', { name: unit.source, exact: true }).getAttribute('href'), new RegExp('#page=' + unit.page + '$'));
+  const references = [];
+  if (unit.insert) references.push(['Source ' + unit.insert[0] + ' in the official insert (PDF)', unit.insert[1]]);
+  if (unit.earlier) references.push(['Earlier part ' + unit.earlier[0] + ' in the official paper (PDF)', unit.earlier[1]]);
+  if (unit.passage) references.push(['Latin passage for question ' + unit.passage[0] + ' (PDF)', unit.passage[1]]);
+  for (const [name, page] of references) {
+    const href = await panel.getByRole('link', { name, exact: true }).getAttribute('href');
+    assert.equal(new URL(href).hash, '#page=' + page);
+  }
   if (unit.intro) {
     const intro = panel.locator('img[data-math-image$="/' + unit.intro + '"]').first();
     await intro.scrollIntoViewIfNeeded();
