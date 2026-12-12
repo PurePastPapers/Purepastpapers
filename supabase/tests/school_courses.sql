@@ -15,11 +15,14 @@ insert into ppp_teacher_private.staff(user_id, school_id, role) values
  ('15000000-0000-4000-8000-000000000004','oak','slt');
 insert into ppp_teacher_private.school_pupils(user_id, school_id, joined_via) values ('15000000-0000-4000-8000-000000000005','reach','class');
 
--- The course map has every subject; English Literature A and B are one course with Edexcel's.
+-- The course map has every subject; English Literature A and B are one course with the other
+-- boards'. Same sets as tests/school-courses.test.mjs, which checks the map against subjects.json.
 do $$ begin
  assert (select course from ppp_teacher_private.course_subjects where subject_id = 'AQA_ALEVEL_PHYS_7408') = 'a-level-physics';
- assert (select count(*) from ppp_teacher_private.course_subjects where course = 'a-level-physics') = 3;
- assert (select count(*) from ppp_teacher_private.course_subjects where course = 'a-level-english-literature') = 3;
+ assert (select array_agg(subject_id order by subject_id collate "C") from ppp_teacher_private.course_subjects where course = 'a-level-physics')
+   = array['AQA_ALEVEL_PHYS_7408','EDX_ALEVEL_PHYS_9PH0','OCR_ALEVEL_PHYS_H556','OCR_ALEVEL_PHYS_H557'];
+ assert (select array_agg(subject_id order by subject_id collate "C") from ppp_teacher_private.course_subjects where course = 'a-level-english-literature')
+   = array['AQA_ALEVEL_ENGLIT_7712','AQA_ALEVEL_ENGLIT_7717','EDUQAS_ALEVEL_ENGLIT_A720QS','EDX_ALEVEL_ENGLIT_9ET0','OCR_ALEVEL_ENGLIT_H472'];
 end $$;
 
 create function pg_temp.claim(id text) returns text language sql as $$ select set_config('request.jwt.claim.sub',id,true) $$;
