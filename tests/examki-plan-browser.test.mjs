@@ -161,43 +161,34 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '/#/');
   await page.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link', { name: /Examki/ }).click();
-  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
-  const tabs = page.getByRole('navigation', { name: 'Examki by subject' });
-  const all = tabs.getByRole('link', { name: 'All subjects' });
-  const maths = tabs.getByRole('link', { name: 'A-Level Planner Maths' });
-  const other = tabs.getByRole('link', { name: 'A-Level Other subject' });
-  const start = page.getByRole('link', { name: 'Start reviews' });
-  assert.equal(await all.getAttribute('aria-current'), 'page');
-  assert.equal(await page.getByRole('heading', { name: 'Study one subject' }).count(), 0);
-  assert.equal(await page.locator('.examki-subjects, .examki-subject__go').count(), 0);
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
+  const start = page.locator('[data-start]');
   assert.ok(await page.getByText('Review settings', { exact: true }).isVisible());
   assert.ok(await page.getByRole('button', { name: 'How it works' }).isVisible());
-  assert.ok(await page.getByText('No reviews due.').isVisible());
-  assert.equal(await page.locator('[data-start], progress').count(), 0);
-  assert.doesNotMatch(await page.locator('.examki').innerText(), /minutes|fresh questions|untouched topics/i);
-
-  await maths.click();
-  await page.getByRole('heading', { name: 'Examki · A-Level Planner Maths' }).waitFor();
-  assert.ok(await page.getByText('No reviews due.').isVisible());
   assert.equal(await start.count(), 0);
+  assert.doesNotMatch(await page.locator('.ek').innerText(), /minutes|fresh questions|untouched topics/i);
 
-  // A newly enrolled miss is ready immediately on the subject's tab.
+  // A newly enrolled miss appears on the base screen and on its dedicated subject page.
   initialCards[0].due_at = new Date(state.now).toISOString();
   state.cards.push(...initialCards);
-  await all.click();
-  await page.getByText('1 review ready.', { exact: true }).waitFor();
-  await maths.click();
-  await page.getByRole('heading', { name: 'Examki · A-Level Planner Maths' }).waitFor();
-  await page.getByText('1 review ready.', { exact: true }).waitFor();
-  assert.equal(await maths.getAttribute('aria-current'), 'page');
+  await page.goto(base + '/#/complete/examki?subject=' + subject);
+  await page.getByRole('heading', { name: 'A-Level Planner Maths', level: 1 }).waitFor();
   assert.equal(await start.getAttribute('href'), '#/complete/examki/study?subject=' + subject);
+
+  // Turning off the card's spec point pauses it; turning it back on restores it.
+  await page.getByText('Choose spec points', { exact: true }).click();
+  const pointBox = page.locator('[data-point-toggle="A1"]');
+  await pointBox.uncheck();
+  await page.getByRole('button', { name: 'All paused' }).waitFor();
+  await pointBox.check();
+  await start.waitFor();
+
   await start.click();
-  await page.getByText('A-Level Planner Maths only', { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
   assert.ok(await page.getByText('A question you missed before.').isVisible());
   assert.equal(await page.getByText('Algebra skills').count(), 0);
   assert.equal(await page.getByText('Fresh algebra question.').count(), 0);
-  assert.doesNotMatch(await page.locator('.examki').innerText(), /minutes|fresh questions|untouched topics/i);
+  assert.doesNotMatch(await page.locator('.ek-study').innerText(), /minutes|fresh questions|untouched topics/i);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
   const begin = () => page.getByRole('button', { name: 'Show mark scheme' }).click();
@@ -243,7 +234,6 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   state.now = Date.parse(state.cards[0].due_at);
   await page.goto(base + '/#/complete/examki/study?subject=' + otherSubject);
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
-  assert.ok(await page.getByText('A-Level Other subject only').isVisible());
   await page.getByRole('link', { name: 'Study all subjects' }).click();
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
   assert.ok(await page.getByText('A question you missed before.').isVisible());
@@ -261,32 +251,28 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   state.now += 1_000;
   await page.getByRole('button', { name: 'Check for reviews' }).click();
   await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-  await page.getByRole('link', { name: 'Exit' }).click();
-  await other.click();
-  await page.getByRole('heading', { name: 'Examki · A-Level Other subject' }).waitFor();
-  assert.ok(await page.getByText('No reviews due.').isVisible());
+  await page.getByRole('link', { name: /Exit/ }).click();
+  await page.goto(base + '/#/complete/examki?subject=' + otherSubject);
+  await page.getByRole('heading', { name: 'A-Level Other subject', level: 1 }).waitFor();
   assert.equal(await start.count(), 0);
 
-  // An older Maths miss would be served first if the Other subject chip failed to scope study.
+  // An older Maths miss would be served first if the Other subject link failed to scope study.
   state.cards.push({ question_id: otherQuestion.question_id, subject_id: otherSubject, max_marks: 1,
     revision: 0, due_at: new Date(state.now).toISOString() });
   state.cards[0].due_at = new Date(state.now - 1000).toISOString();
-  await all.click();
-  await page.getByText('2 reviews ready.', { exact: true }).waitFor();
+  await page.goto(base + '/#/complete/examki');
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   assert.equal(await start.getAttribute('href'), '#/complete/examki/study');
-  await other.click();
-  await page.getByText('1 review ready.', { exact: true }).waitFor();
-  assert.equal(await other.getAttribute('aria-current'), 'page');
+  await page.goto(base + '/#/complete/examki?subject=' + otherSubject);
+  await start.waitFor();
   await start.click();
   await page.getByText('A missed question in the other subject.').waitFor();
-  assert.ok(await page.getByText('A-Level Other subject only', { exact: true }).isVisible());
   assert.equal(await page.getByText('A question you missed before.').count(), 0);
-  await page.getByRole('link', { name: 'Exit' }).click();
-  await all.click();
-  await page.getByText('2 reviews ready.', { exact: true }).waitFor();
+  await page.getByRole('link', { name: /Exit/ }).click();
+  await page.getByRole('link', { name: '← All subjects' }).click();
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   await start.click();
   await page.getByText('A question you missed before.').waitFor();
-  assert.equal(await page.locator('.examki-focus').count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   assert.deepEqual(errors, []);
 });
@@ -312,15 +298,14 @@ test('Examki keeps a daily goal in questions, lets a pupil do more and saves the
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + '/#/complete/examki');
-  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   assert.ok(await page.getByText('5 of 5 questions', { exact: false }).isVisible(), 'retries count once');
   assert.ok(await page.getByText('Daily goal done. 5 more reviews are due', { exact: false }).isVisible());
   assert.equal(await page.locator('[data-start]').count(), 0);
 
   await page.getByRole('button', { name: 'Do 5 more' }).click();
-  await page.getByRole('link', { name: 'Start reviews' }).waitFor();
+  await page.locator('[data-start]').waitFor();
   assert.ok(await page.getByText('5 of 10 questions', { exact: false }).isVisible());
-  assert.ok(await page.getByText('5 reviews ready.').isVisible());
 
   await page.locator('[data-goal-settings] summary').click();
   await page.getByLabel('Questions a day').selectOption('8');
