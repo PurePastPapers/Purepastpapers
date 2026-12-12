@@ -56,7 +56,10 @@ function illustration() {
 function numbers(totals) {
   const labels = { questions: 'questions & parts', subjects: 'subjects', papers: 'past papers', spec_points: 'spec points' };
   return html`<dl class="card lp-numbers">${Object.entries(labels).map(([key, label]) => html`
-    <div><dt>${label}</dt><dd>${totals[key].toLocaleString('en-GB')}</dd></div>`)}</dl>`;
+    <div><dt>${label}</dt><dd>${totals[key].toLocaleString('en-GB')}${key === 'questions' ? html`
+      <svg aria-hidden="true" class="lp-ring" viewBox="0 0 340 104" preserveAspectRatio="none">
+        <path pathLength="1" d="M259 10C177 -3 13 7 6 56S226 107 303 82C380 57 300 -6 145 8" />
+      </svg>` : ''}</dd></div>`)}</dl>`;
 }
 
 function catalogue(subjects, availability) {
@@ -116,6 +119,7 @@ function paperMotion(element) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reduce.addEventListener) return () => {};
   const art = element.querySelector('.lp-art');
+  const totals = element.querySelector('[data-totals]');
   const steps = element.querySelector('.lp-steps');
   const review = element.querySelector('.lp-review');
   let frame;
@@ -123,11 +127,12 @@ function paperMotion(element) {
   function draw() {
     frame = 0;
     const turn = Math.min(1, Math.max(0, (100 - art.getBoundingClientRect().top) / art.offsetHeight));
+    const circle = Math.min(1, progress(totals) * 1.7);
     const align = Math.max(0, 1 - progress(steps) * 1.45);
     const fan = progress(review);
-    // Keep out-of-view content in its readable resting layout, including print.
     const visible = steps.getBoundingClientRect().top < innerHeight;
     art.style.setProperty('--turn', turn);
+    totals.style.setProperty('--circle', circle);
     steps.style.setProperty('--spread', visible ? align : 0);
     review.style.setProperty('--fan', fan);
   }
@@ -138,6 +143,7 @@ function paperMotion(element) {
     cancelAnimationFrame(frame);
     frame = 0;
     art.style.removeProperty('--turn');
+    totals.style.removeProperty('--circle');
     steps.style.removeProperty('--spread');
     review.style.removeProperty('--fan');
     queue();
@@ -161,7 +167,7 @@ export function mount(element, context) {
   element.classList.add('view--landing');
   setHtml(element, html`<section class="lp-hero" aria-labelledby="lp-title">
       <div>
-        <p class="lp-eyebrow">GCSE · International GCSE · A-Level · Level 3</p>
+        <p class="lp-eyebrow">GCSE · International GCSE · A-Level · Level&nbsp;3</p>
         <h1 id="lp-title" tabindex="-1">Past paper questions, by <span>spec point.</span></h1>
         <p class="lp-lede">Choose your exam board and the topics you’ve covered. Get straight to the questions that match.</p>
         <div class="lp-actions">${browse()}

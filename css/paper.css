@@ -1187,6 +1187,7 @@ input[type='radio'] {
   text-transform: uppercase;
   font-weight: 800;
 }
+.lp-hero .lp-eyebrow, .lp-free { text-wrap: balance; }
 .lp-hero h1 {
   font-size: clamp(44px, 5.5vw, 78px);
   line-height: 1.06;
@@ -1281,7 +1282,22 @@ input[type='radio'] {
 .lp-numbers > div:first-child { background: var(--lp-mark); }
 .lp-numbers > div + div { border-left: 1.5px dashed var(--line-strong); }
 .lp-numbers dd { margin: 0; font: 400 clamp(38px, 4.4vw, 62px)/1.08 var(--font-display); letter-spacing: -.04em; }
-.lp-numbers > div:first-child dd { font-size: clamp(52px, 6.4vw, 88px); }
+.lp-numbers > div:first-child dd { position: relative; font-size: clamp(52px, 6.4vw, 88px); }
+.lp-ring {
+  position: absolute;
+  left: -11%;
+  top: -9%;
+  width: 122%;
+  height: 117%;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--circle, 1));
+  pointer-events: none;
+}
+.lp-numbers > div:first-child dt { margin-top: 8px; }
 .lp-numbers dt { font-size: 17px; font-weight: 800; }
 .lp-section { padding-top: clamp(62px, 7vw, 96px); text-align: center; scroll-margin-top: 8px; }
 .lp-section h2:not(.board-waitlist__title), .lp-review h3 { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.12; letter-spacing: -.025em; }
