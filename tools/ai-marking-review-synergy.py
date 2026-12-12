@@ -42,6 +42,7 @@ ARCHIVE_SHARDS = {
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
+    *archive.REVIEWED_CHOICE_ENDS,
     'AQA_8461_2022_JUNE_1F_Q01_3',
     'AQA_8461_2022_JUNE_1F_Q01_5',
     'AQA_8461_2022_JUNE_1F_Q05_5',
@@ -296,7 +297,9 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
         if IMPLICIT_REFERENCE.search(' '.join((question_text, context_text, scheme_text))):
             return 'additional or preceding evidence not verified'
         if re.search(r'\b(?:tick|choose|select|match)\b', question_text, re.I) and (
-                not allow_choice or not complete_single_choice(unit, scheme, qdoc, positions, archive.layout.lines)):
+                not allow_choice or not complete_single_choice(
+                    unit, scheme, qdoc, positions, archive.layout.lines,
+                    archive.REVIEWED_CHOICE_ENDS.get(q['question_id']))):
             return 'option-based crop awaits boundary and option-completeness review'
     images = [
         (q['content']['question_image_url'], qdoc, unit['regions']),
@@ -380,6 +383,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
+    archive.restore_reviewed_biology_regions(pid, source_hashes[0], units)
     positions = label_positions(qdoc)
     schemes, _ = archive.schemes.extract(spath, units)
     by_label = {unit['label']: unit for unit in units}
