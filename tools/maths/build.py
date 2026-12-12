@@ -31,7 +31,43 @@ def clip(regions, start, end):
     return output
 
 
-def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, *, runtime_paper=None):
+def retained_reviewed_units(checked, raw_parts, parent, published, question_sha, scheme_sha):
+    units = checked['units']
+    if not any(unit.get('published_unit_suffix') for unit in units):
+        return None
+    by_label = defaultdict(deque)
+    for index, part in enumerate(raw_parts):
+        by_label[part['part_label']].append((index, part))
+    retained = []
+    for unit in units:
+        suffix = unit.get('published_unit_suffix', '')
+        if not re.fullmatch(r'U[0-9]{2,}', suffix):
+            raise ValueError(f'{parent}: incomplete published unit identity')
+        ident = f'{parent}_{suffix}'
+        record = published.get(ident)
+        source = record.get('provenance', {}) if record else {}
+        assigned = [by_label[label].popleft() for label in unit['parts']]
+        if (not record or record.get('historical_only') or ident in {q['question_id'] for q in retained}
+                or record['parent_question_id'] != parent
+                or source.get('question_source_sha256') != question_sha
+                or source.get('scheme_source_sha256') != scheme_sha
+                or source.get('original_parts') != unit['parts']
+                or source.get('original_tariff_indices') != [index for index, _ in assigned]
+                or record['marks'] != sum(part['marks'] for _, part in assigned)
+                or record['primary_spec_points'] != unit['primary_spec_points']
+                or record['crossover_spec_points'] != unit.get('crossover_spec_points', [])):
+            raise ValueError(f'{ident}: reviewed published display needs reconciliation with the source')
+        retained.append(record)
+    by_part = {label: record['question_id'] for unit, record in zip(units, retained)
+               for label in unit['parts']}
+    for unit, record in zip(units, retained):
+        if record.get('depends_on_question_ids', []) != [by_part[label] for label in unit.get('depends_on_parts', [])]:
+            raise ValueError(f"{record['question_id']}: reviewed dependency mismatch")
+    return retained
+
+
+def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, *, runtime_paper=None,
+                published_questions=()):
     if review.get('reviewer_type') != 'model' or review.get('source_sha256') != candidate['source_sha256']:
         raise ValueError('Review identity/checksum mismatch')
     by_number = {str(q['number']): q for q in review['questions']}
@@ -57,6 +93,7 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, *
     with pdfplumber.open(qp) as doc:
         sizes = [(p.width, p.height) for p in doc.pages]
     records = []
+    published = {q['question_id']: q for q in published_questions}
     for question in candidate['questions']:
         checked = by_number[question['number']]
         raw_parts = question['parts']
@@ -64,6 +101,11 @@ def build_paper(paper, candidate, review, sources, asset_dir, repo, valid_ids, *
         actual = Counter(label for unit in checked['units'] for label in unit['parts'])
         if expected != actual:
             raise ValueError(f"Q{question['number']}: reviewed part coverage mismatch")
+        parent = f"{paper['paper_id']}_Q{int(question['number']):02}"
+        retained = retained_reviewed_units(checked, raw_parts, parent, published, candidate['source_sha256'], ms_sha)
+        if retained is not None:
+            records.extend(retained)
+            continue
         original = defaultdict(deque)
         for part in raw_parts: original[part['part_label']].append(part)
         # Shared source stem precedes the first marked part. Source equations are
@@ -217,11 +259,19 @@ def build_job(job):
     target = repo/'data/packs/maths'/f'{paper_id}.json'
     signature = hashlib.sha256(b'crop-build-v3-mediabox' + candidate.read_bytes() + review.read_bytes()).hexdigest()
     try:
-        if target.exists():
-            existing = json.loads(target.read_text())
-            if existing.get('build_signature') == signature:
-                return {'paper_id': paper_id, 'status': 'built', 'units': len(existing['questions']), 'marks': sum(q['marks'] for q in existing['questions']), 'resumed': True}
-        pack = build_paper(paper, json.loads(candidate.read_text()), json.loads(review.read_text()), sources, repo/'assets/maths', repo, valid)
+        existing = json.loads(target.read_text()) if target.exists() else {}
+        prior = existing.get('questions', [])
+        if existing.get('build_signature') == signature:
+            active = [q for q in prior if not q.get('historical_only')]
+            return {'paper_id': paper_id, 'status': 'built', 'units': len(active), 'marks': sum(q['marks'] for q in active), 'resumed': True}
+        pack = build_paper(paper, json.loads(candidate.read_text()), json.loads(review.read_text()),
+                           sources, repo/'assets/maths', repo, valid, published_questions=prior)
+        active = pack['questions'][:]
+        active_ids = {q['question_id'] for q in active}
+        historical = [q for q in prior if q.get('historical_only')]
+        if active_ids.intersection(q['question_id'] for q in historical):
+            raise ValueError('A rebuilt record reused an archived question ID')
+        pack['questions'].extend(historical)
         registry_path = repo/'data/imports/maths/identities.json'
         if registry_path.exists():
             registry = json.loads(registry_path.read_text())['units']
@@ -234,7 +284,7 @@ def build_job(job):
                     raise ValueError('Published assessment identity changed; assign a new ID: '+unit['question_id'])
         pack['build_signature'] = signature
         write_json(target, pack)
-        return {'paper_id': paper_id, 'status': 'built', 'units': len(pack['questions']), 'marks': sum(q['marks'] for q in pack['questions'])}
+        return {'paper_id': paper_id, 'status': 'built', 'units': len(active), 'marks': sum(q['marks'] for q in active)}
     except Exception as e:
         return {'paper_id': paper_id, 'status': 'needs_review', 'error': str(e)}
 

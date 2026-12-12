@@ -59,13 +59,24 @@ def main():
             pack = read(path)
             assert review['source_sha256'] == candidate['source_sha256']
             assert review['review_status'] == 'model_reviewed'
-            assert sum(q['marks'] for q in pack['questions']) == paper['max_marks'] == candidate['total_marks']
+            active = [q for q in pack['questions'] if not q.get('historical_only')]
+            assert sum(q['marks'] for q in active) == paper['max_marks'] == candidate['total_marks']
+            for unit in pack['questions']:
+                if not unit.get('historical_only'):
+                    continue
+                qid = unit['question_id']
+                identity = {'parent_question_id': unit['parent_question_id'],
+                            'source_sha256': unit['provenance']['question_source_sha256'],
+                            'original_tariff_indices': unit['provenance']['original_tariff_indices'],
+                            'marks': unit['marks']}
+                assert qid not in identities and previous.get(qid) == identity, f'Archived identity changed: {qid}'
+                identities[qid] = identity
             group = groups[('AS' if is_as else 'A-Level') + (' samples' if sample else ' exams')]
             group.update(booklets=1, source_questions=len(candidate['questions']),
-                         scored_units=len(pack['questions']), marks=paper['max_marks'])
+                         scored_units=len(active), marks=paper['max_marks'])
             source_questions = {q['number']: q for q in candidate['questions']}
             by_parent = defaultdict(list)
-            for unit in pack['questions']:
+            for unit in active:
                 by_parent[unit['question_number']].append(unit)
             assert set(by_parent) == set(source_questions), pid
             for number, source in source_questions.items():
