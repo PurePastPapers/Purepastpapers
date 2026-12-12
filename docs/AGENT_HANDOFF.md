@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (Europe/London)
 
+## App startup (12 December 2026)
+
+The root HTML shows a small loading screen until the app shell is ready, including on direct hash routes. The public HTML catalogue remains available with JavaScript disabled, when the entry module fails, or if startup takes more than 12 seconds. Check both `index.html` and `js/main.js` when changing this handoff, and give the entry script a new version query when it changes. The public pages generator still owns the fallback markup and the canonical metadata. Run `node --test tests/app-startup-browser.test.mjs tests/public-pages.test.mjs` to check startup and the public pages.
+
 ## Question banks and scored parts (1 December 2026)
 
 [PR #155](https://github.com/PurePastPapers/Purepastpapers/pull/155) covers the Question Picker, Build a Test and full-paper runner. The reference cases are Edexcel 9MA0/01 October 2020 Q11(a) and Q11(b), which have separate examiner commentary, and 9FM0/02 June 2023 Q7(b), whose two-mark tariff agrees with the question paper. OCR GCSE PE uses 290 printed parts in place of 101 grouped entries across 18 papers. Existing saved tests can still resolve both published shapes of the 101 original records.
@@ -107,6 +111,10 @@ Never put passwords, SMTP credentials, Supabase secret keys, access tokens, or o
 - Guest exported tests and paper results are retained in the current browser tab. Practice handwriting is stored in owner-scoped IndexedDB. A signed-in account syncs each bounded answer separately through the handwriting RPCs. Conflicting edits remain available until the student chooses a version.
 - Migration `20261122120000_ink_responses.sql` was applied to the production Supabase project. The rollback-only test in `supabase/tests/ink_responses_isolation.sql` passed in local PostgreSQL with synthetic auth identities. Production metadata confirms RLS and an owner read policy on each handwriting table.
 - User deletion cascades handwriting records in Supabase. The Account backup includes handwriting, and deleting an individual attempt removes its associated handwriting. Verification on physical Apple Pencil hardware remains separate from browser pointer tests.
+
+## Learner subject cards (12 December 2026)
+
+Home and My Subjects cards and the subject editor preview omit the segmented topic-score strip. Learned counts, average scores, grades, card actions and Data Hub topic analytics keep using their existing data.
 
 ## Handwriting in papers and tests; PDF layout (2026-11-27)
 
