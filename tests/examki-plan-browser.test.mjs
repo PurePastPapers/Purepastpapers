@@ -318,7 +318,7 @@ test('Examki keeps a daily goal in questions, lets a pupil do more and saves the
   assert.equal(await page.locator('[data-start]').count(), 0);
 
   await page.getByRole('button', { name: 'Do 5 more' }).click();
-  await page.getByRole('link', { name: 'Continue reviews' }).waitFor();
+  await page.getByRole('link', { name: 'Start reviews' }).waitFor();
   assert.ok(await page.getByText('5 of 10 questions', { exact: false }).isVisible());
   assert.ok(await page.getByText('5 reviews ready.').isVisible());
 

@@ -76,9 +76,9 @@ stored on the server per pupil.
 
 ## What the page shows
 
-- **Home:** today's goal (for example "3 of 5 questions"), due reviews count, Start or Continue
-  reviews (or "Daily goal done" with "Do 5 more"), a card per subject with its due count, Daily
-  goal and review settings, and "How it works".
+- **Home:** the subject tabs, today's goal (for example "3 of 5 questions"), the due reviews
+  count and Start reviews (or "Daily goal done" with "Do 5 more"), Daily goal and review
+  settings, and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Good or Again and

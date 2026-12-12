@@ -258,7 +258,7 @@ export async function mount(element, context) {
         <h2 id="examki-today-title">Due reviews</h2>
         ${model.due.length || model.quota.done ? goalLine() : ''}
         ${met ? goalMet() : html`<p>${model.items.length ? `${plural(model.items.length, 'review')} ready.` : 'No reviews due.'}</p>
-        ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>${model.quota.done ? 'Continue reviews' : 'Start reviews'}</a>` : noReviews()}`}
+        ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>Start reviews</a>` : noReviews()}`}
       </div>
     </section>`;
   }
