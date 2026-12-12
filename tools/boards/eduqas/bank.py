@@ -38,6 +38,7 @@ from boards_cache import fetch, path_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data"
+ANSWER_SPACE_REVIEWS = Path(__file__).with_name("reviewed-answer-space.json")
 QNUM = re.compile(r"^(\d{1,2})\.\s*(.*)$|^0 ?([1-9])(?:\s+|$)(.*)$|^([1-9]) ?(\d)(?:\s+|$)(.*)$")   # "1." or boxed "0 3"
 
 
@@ -445,6 +446,8 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     assets, questions = {}, []
     qsha = hashlib.sha256(path_for(qp).read_bytes()).hexdigest()
     msha = hashlib.sha256(path_for(ms).read_bytes()).hexdigest()
+    prompt_reviews = json.loads(ANSWER_SPACE_REVIEWS.read_text()).get(pid, {})
+    reviewed_units = set()
 
     def asset(name, data):
         assets[name] = {"sha256": hashlib.sha256(data).hexdigest(), "base64": base64.b64encode(data).decode()}
@@ -469,6 +472,12 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         stem = stem_urls.get(u["stem"]) if u["stem"] else None
         text = " ".join(r["text"] for r in u["rows"])
         marks = u["marks"]
+        prompt_regions = u["regions"]
+        if review := prompt_reviews.get(base):
+            if (review["source_sha256"], review["marks"], review["original_regions"]) != (qsha, marks, prompt_regions):
+                raise ValueError(f"{pid} {base}: answer-space review no longer matches the source crop")
+            prompt_regions = review["regions"]
+            reviewed_units.add(base)
         questions.append({
             "question_id": f"{pid}_{base}", "parent_question_id": f"{pid}_Q{int(u['q']):02d}",
             "source_type": "real_past_paper", "is_sample": False, "paper_id": pid, "subject_id": subject["subject_id"],
@@ -481,16 +490,18 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
             "primary_spec_points": [spec_point], "crossover_spec_points": [],
             "preview_text": re.sub(r"\s*\[\d{1,2}\]\s*$", "", re.sub(r"^(?:\d{1,2}\.\s*|\([a-h]\)\s*|\((?:i|ii|iii|iv|v|vi|vii|viii)\)\s*)+", "", text))[:160],
             "include_in_custom_pool": True, "extended_response": marks >= 10,
-            "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(u["regions"])),
+            "content": {"question_html": "", "question_image_url": asset(f"{base}.webp", qr.crop(prompt_regions)),
                         "mark_scheme_html": "", "mark_scheme_image_url": scheme_url},
             "scheme_scope": scope, "scheme_question_number": u["label"] if scope == "part" else u["q"],
             "context": {**({"stem_image_url": stem} if stem else {}), **resources},
             "provenance": {"review_status": "automated_reconciled", "reviewer_type": "script",
                            "question_source_sha256": qsha, "scheme_source_sha256": msha,
-                           "source_regions": u["regions"], "scheme_regions": regions_ms,
+                           "source_regions": prompt_regions, "scheme_regions": regions_ms,
                            "difficulty_basis": f"{marks} mark{'s' if marks != 1 else ''}",
                            "extraction_version": "eduqas-bank-v1"},
         })
+    if prompt_reviews.keys() != reviewed_units:
+        raise ValueError(f"{pid}: answer-space review covers an unknown unit")
     pack_paper = {k: v for k, v in paper.items() if k not in ("resources_only", "catalogue_verified")}
     pack_paper["question_ids"] = [q["question_id"] for q in questions]
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
