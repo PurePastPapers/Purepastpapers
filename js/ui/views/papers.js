@@ -9,6 +9,7 @@ import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js
 import * as api from '../../data/api.js';
 import { getSubjects } from '../../data/content-repository.js';
 import { isCompletePaper, paperSummaries, ragFor } from '../../engine/analytics.js';
+import { catalogueLevel, familyName } from '../../engine/subject-catalogue.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
@@ -27,11 +28,10 @@ const INTRO = {
   predicted_paper: 'predicted papers for the next exam series, built from past paper trends',
 };
 
-const PAPER_LEVELS = ['GCSE', 'A-Level', 'Level 3'];
-const subjectFamily = subject => subject.subject_family || subject.subject.replace(/\s*\(.*\)$/, '');
+const PAPER_LEVELS = ['GCSE', 'International GCSE', 'A-Level', 'Level 3'];
 
 function guestCatalogueHref(subject) {
-  const query = new URLSearchParams({ level: subject.level, family: subjectFamily(subject) });
+  const query = new URLSearchParams({ level: catalogueLevel(subject), family: familyName(subject) });
   return `#/papers?${query}`;
 }
 
@@ -57,9 +57,9 @@ async function mountGuestCatalogue(element, context, head) {
   const level = $('#guest-papers-level', element);
   const family = $('#guest-papers-subject', element);
   const specs = $('[data-paper-specs]', element);
-  const forLevel = () => subjects.filter(subject => subject.level === level.value);
+  const forLevel = () => subjects.filter(subject => catalogueLevel(subject) === level.value);
   function drawSpecs() {
-    const matches = forLevel().filter(subject => subjectFamily(subject) === family.value)
+    const matches = forLevel().filter(subject => familyName(subject) === family.value)
       .sort((a, b) => a.board.localeCompare(b.board, 'en-GB') || naturalCompare(a.spec_code, b.spec_code));
     setHtml(specs, matches.length ? html`<section class="stack" aria-labelledby="paper-spec-heading">
       <h2 id="paper-spec-heading" class="h3">Exam board and specification</h2>
@@ -73,7 +73,7 @@ async function mountGuestCatalogue(element, context, head) {
     </section>` : '');
   }
   function drawFamilies(selected = '') {
-    const names = [...new Set(forLevel().map(subjectFamily))].sort((a, b) => a.localeCompare(b, 'en-GB'));
+    const names = [...new Set(forLevel().map(familyName))].sort((a, b) => a.localeCompare(b, 'en-GB'));
     setHtml(family, html`<option value="">Choose a subject</option>${names.map(name => html`<option ${name === selected ? 'selected' : ''}>${name}</option>`)}`);
     drawSpecs();
   }

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { getSubjects, getBundle, invalidateContent } from '../../js/data/content-repository.js';
 import { PPP_PATH, PPP_VIEWBOX } from '../../js/core/brand-mark.js';
 import { esc } from '../../js/core/dom.js';
+import { catalogueLevel, familyName, subjectFamilies } from '../../js/engine/subject-catalogue.js';
 const ROOT = new URL('../../', import.meta.url);
 const ORIGIN = 'https://purepastpapers.com';
 const check = process.argv.includes('--check');
@@ -45,12 +46,33 @@ function page(path, title, description, body, noindex = false) {
     <link rel="stylesheet" href="/css/base.css" /><link rel="stylesheet" href="/css/public-pages.css?v=public-1" /></head>
 <body><a class="skip-link" href="#content">Skip to content</a>${nav}<main id="content" class="public-content">${body}</main>${footer}</body></html>\n`;
 }
+function specCoverage({ subject, questions, indexed, papers }) {
+  const query = encodeURIComponent(subject.subject_id);
+  const availability = subject.has_written_exam === false ? 'No written exam question bank'
+    : questions ? `${questions.toLocaleString('en-GB')} question units from ${indexed} indexed papers and official samples`
+    : 'Question bank in preparation';
+  const actions = questions
+    ? `<a href="/#/papers?subject=${query}">Browse papers</a><a href="/#/practice?subject=${query}">Practise questions</a>`
+    : '';
+  return `<p>${esc(subject.spec_notes || '')}</p><p><strong>${availability}</strong></p><p class="public-muted">${papers} catalogue entries. Catalogue entries can include resources or papers awaiting extraction.</p><div class="public-actions"><a href="/#/subject/${query}">Subject details</a>${actions}</div>`;
+}
+
 function catalogue() {
-  return ['GCSE', 'A-Level', 'Level 3'].map(level => `<section><h2>${level}</h2><div class="public-grid">${rows.filter(r=>r.subject.level === level).map(({subject:s,questions,indexed,papers})=>{
-    const query = encodeURIComponent(s.subject_id);
-    const availability = s.has_written_exam === false ? 'No written exam question bank' : questions ? `${questions.toLocaleString('en-GB')} question units from ${indexed} indexed papers and official samples` : 'Question bank in preparation';
-    return `<article class="public-card"><p class="public-eyebrow">${esc(s.board)} · ${esc(s.spec_code)}</p><h3>${esc(s.subject)}</h3><p>${esc(s.spec_notes || '')}</p><p><strong>${availability}</strong></p><p class="public-muted">${papers} catalogue entries. Catalogue entries can include resources or papers awaiting extraction.</p><div class="public-actions"><a href="/#/subject/${query}">Subject details</a>${questions ? `<a href="/#/papers?subject=${query}">Browse papers</a><a href="/#/practice?subject=${query}">Practise questions</a>` : ''}</div></article>`;
-  }).join('')}</div></section>`).join('');
+  const coverage = new Map(rows.map(row => [row.subject.subject_id, row]));
+  const specLabel = subject => esc(`${subject.board} · ${subject.spec_code}`);
+  return ['GCSE', 'International GCSE', 'A-Level', 'Level 3'].map(level => {
+    const families = subjectFamilies(subjects.filter(subject => catalogueLevel(subject) === level));
+    const cards = [...families.values()].map(members => {
+      const name = familyName(members[0]);
+      const specs = members.length === 1
+        ? `<p class="public-eyebrow">${specLabel(members[0])}</p>${specCoverage(coverage.get(members[0].subject_id))}`
+        : members.map(subject => `<details><summary>${specLabel(subject)}</summary>${subject.subject === name ? '' : `<p>${esc(subject.subject)}</p>`}${specCoverage(coverage.get(subject.subject_id))}</details>`).join('');
+      return `<article class="public-card"><h3>${esc(name)}</h3>${specs}</article>`;
+    });
+    return `<section><h2>${level}</h2><div class="public-grid">
+${cards.join('\n')}
+</div></section>`;
+  }).join('');
 }
 const homeBody = `<p class="public-eyebrow">GCSE · A-Level · Level 3</p><h1>Past papers. Your topics. Your pace.</h1><p class="public-lead">Browse official exam materials, practise questions by specification point and mark your work with the scheme. Start as a guest; an account lets you save progress across your devices.</p><div class="public-actions"><a href="/papers/">Browse past papers</a><a href="/subjects/">Explore subjects</a><a href="/#/practice">Open practice</a></div><section><h2>Choose how you revise</h2><div class="public-grid"><article class="public-card"><h3>Official papers</h3><p>Find papers for your exam board and specification, with mark schemes where available. Check each subject’s coverage before you start.</p></article><article class="public-card"><h3>Questions by topic</h3><p>Select the specification points you have learned, then practise individual questions or build a test.</p></article><article class="public-card"><h3>Track your progress</h3><p>Sign in to save marks, review mistakes and use your Data Hub. Interactive practice needs JavaScript.</p></article></div></section><section><h2>Find your subject</h2><p>Browse GCSE, A-Level and Level 3 subjects with clear availability. A listed specification does not always have an extracted question bank.</p><a href="/subjects/">View subjects and availability</a></section>`;
 const outputs = new Map();
@@ -62,8 +84,8 @@ nextIndex = nextIndex.replace(/    <link rel="icon" href="data:image[^\n]+\n/, '
 nextIndex = nextIndex.replace(/    <div id="app">[\s\S]*?\n    <noscript>/, `    ${fallback}\n    <noscript>`).replace('This site needs JavaScript to run.', 'Interactive practice and accounts need JavaScript. You can browse subjects and paper availability using the links above.');
 if (!nextIndex.includes('/css/public-pages.css')) nextIndex = nextIndex.replace('    <link rel="stylesheet" href="css/public.css?v=public-1" />','    <link rel="stylesheet" href="css/public.css?v=public-1" />\n    <link rel="stylesheet" href="/css/public-pages.css?v=public-1" />');
 outputs.set('index.html', nextIndex);
-outputs.set('papers/index.html', page('/papers/', 'Browse past papers', 'Browse official paper coverage by subject and exam board for GCSE, A-Level and Level 3.', `<h1>Past papers</h1><p class="public-lead">Choose your specification to open available papers and mark schemes. Coverage varies by subject.</p><p>Counts below come from the same published content as the app. “Catalogue entries” includes unextracted entries; question units can be grouped parts. Indexed papers include official specimens where available.</p>${catalogue()}`));
-outputs.set('subjects/index.html', page('/subjects/', 'Subjects and exam boards', 'Find GCSE, A-Level and Level 3 specifications and see which have practice questions available.', `<h1>Subjects and exam boards</h1><p class="public-lead">Find your level, exam board and specification. Each card shows whether a question bank is available.</p><p>For school option choices or set texts, check the qualification details before practising.</p>${catalogue()}`));
+outputs.set('papers/index.html', page('/papers/', 'Browse past papers', 'Browse official paper coverage by subject and exam board for GCSE, International GCSE, A-Level and Level 3.', `<h1>Past papers</h1><p class="public-lead">Choose your specification to open available papers and mark schemes. Coverage varies by subject.</p><p>Counts below come from the same published content as the app. “Catalogue entries” includes unextracted entries; question units can be grouped parts. Indexed papers include official specimens where available.</p>${catalogue()}`));
+outputs.set('subjects/index.html', page('/subjects/', 'Subjects and exam boards', 'Find GCSE, International GCSE, A-Level and Level 3 specifications and see which have practice questions available.', `<h1>Subjects and exam boards</h1><p class="public-lead">Choose a subject and specification to see whether a question bank is available.</p><p>For school option choices or set texts, check the qualification details before practising.</p>${catalogue()}`));
 outputs.set('404.html', page('/404.html', 'Page not found', 'This page could not be found. Return to Pure Past Papers or browse subjects.', `<p class="public-eyebrow">404</p><h1>That page could not be found</h1><p>The address may be mistyped or the page may have moved.</p><div class="public-actions"><a href="/">Home</a><a href="/papers/">Past papers</a><a href="/#/practice">Practice</a></div>`, true));
 outputs.set('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /study-summary/\nDisallow: /auth-callback\nSitemap: https://purepastpapers.com/sitemap.xml\n');
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/papers/','/subjects/','/privacy/'].map(p=>`  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
