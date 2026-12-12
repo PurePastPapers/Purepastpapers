@@ -116,7 +116,10 @@ button, up next, the forecast, calibration, priorities and both settings panels.
 screen** (`#/complete/examki/study`) uses the focus layout (no site navigation) and shows only an
 Exit link, today's progress, this visit's answers as dots and one question at a time, ending
 in "Done for today" or "You're caught up" with a short session summary and a link back home.
-The study screen takes `?subject=<id>` for a **subject session**: only that subject's reviews
+The home takes `?subject=<id>` too: **subject tabs** (All subjects, then one per subject, shown
+with two or more subjects) turn the whole home into that subject's view: today's plan, up next,
+forecast, calibration and priorities from that subject only, with its colour on the page. Its
+Start button opens a subject session. The study screen takes `?subject=<id>` for a **subject session**: only that subject's reviews
 and fresh questions, inside the same daily minutes, with the subject's colour on the page
 (see ALGORITHM.md 4.1a).
 

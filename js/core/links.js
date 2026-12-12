@@ -28,7 +28,7 @@ export const links = {
   hub: (params) => `#/hub${query(params)}`,
   /** The 100% page: progress towards every past paper question. */
   complete: (params) => `#/complete${query(params)}`,
-  examki: () => '#/complete/examki',
+  examki: (subjectId) => (subjectId ? `#/complete/examki?subject=${encodeURIComponent(subjectId)}` : '#/complete/examki'),
   examkiStudy: (subjectId) => (subjectId ? `#/complete/examki/study?subject=${encodeURIComponent(subjectId)}` : '#/complete/examki/study'),
   aiPapers: () => '#/ai-papers',
   predicted: () => '#/predicted',
