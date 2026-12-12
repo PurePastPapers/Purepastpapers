@@ -151,13 +151,12 @@ for (const mobile of [false, true]) {
       const overviewOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overviewOverflow <= 2, `no horizontal overflow on overview (${overviewOverflow}px)`);
 
-      // Switch to Questions and Breakdown tabs.
+      // Switch to Questions and Breakdown tabs (wait for async mount to finish rendering).
       await page.getByRole('link', { name: 'Questions', exact: true }).click();
-      await page.waitForFunction(() => location.hash.includes('tab=questions'));
-      assert.ok((await page.locator('main').textContent()).includes('6/6') || (await page.locator('main').textContent()).includes('2/6'));
+      await page.waitForFunction(() => location.hash.includes('tab=questions') && /6\/6|2\/6/.test(document.querySelector('main')?.textContent || ''));
 
       await page.getByRole('link', { name: 'Breakdown', exact: true }).click();
-      await page.waitForFunction(() => location.hash.includes('tab=topics'));
+      await page.waitForFunction(() => location.hash.includes('tab=topics') && Boolean(document.querySelector('main h1')));
       const breakdownOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(breakdownOverflow <= 2, `no horizontal overflow on breakdown (${breakdownOverflow}px)`);
 
