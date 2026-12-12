@@ -241,3 +241,154 @@ export function lineChart(container, { series, height = 230 }) {
     hit.addEventListener('pointerleave', hide);
   });
 }
+
+/**
+ * One percentage curve over whole-day offsets, with an optional dashed reference line.
+ * Used for model predictions, so the caption beside it must say so.
+ * @param {HTMLElement} container
+ * @param {{ points: {day: number, value: number, detail?: string}[], reference?: {value: number, label: string},
+ *   label: string, height?: number, slot?: number }} options
+ */
+export function curveChart(container, { points, reference, label, height = 200, slot = 1 }) {
+  container.classList.add('chart');
+  const lastDay = Math.max(1, ...points.map((p) => p.day));
+  const dayText = (day) => (day === 0 ? 'Today' : `+${day} ${day === 1 ? 'day' : 'days'}`);
+  return responsive(container, (width) => {
+    const plotW = width - MARGIN.left - MARGIN.right - 8;
+    const plotH = height - MARGIN.top - MARGIN.bottom;
+    const x = (day) => MARGIN.left + (day / lastDay) * plotW;
+    const y = (value) => MARGIN.top + plotH - (Math.min(100, Math.max(0, value)) / 100) * plotH;
+    const colour = `var(--series-${slot})`;
+
+    const grid = [0, 25, 50, 75, 100]
+      .map(
+        (tick) =>
+          `<line x1="${MARGIN.left}" x2="${width - MARGIN.right}" y1="${y(tick)}" y2="${y(tick)}" stroke="${tick === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>` +
+          (tick % 50 === 0 ? `<text class="tick-num" x="${MARGIN.left - 8}" y="${y(tick) + 4}" text-anchor="end">${tick}${tick === 100 ? '%' : ''}</text>` : ''),
+      )
+      .join('');
+    const middle = Math.round(lastDay / 2);
+    const axis =
+      `<text x="${x(0)}" y="${height - 8}" text-anchor="start">Today</text>` +
+      `<text x="${x(middle)}" y="${height - 8}" text-anchor="middle">${esc(dayText(middle))}</text>` +
+      `<text x="${x(lastDay)}" y="${height - 8}" text-anchor="end">${esc(dayText(lastDay))}</text>`;
+    const ref = reference
+      ? `<line x1="${MARGIN.left}" x2="${width - MARGIN.right}" y1="${y(reference.value)}" y2="${y(reference.value)}" stroke="var(--ink-3, var(--axis))" stroke-width="1.5" stroke-dasharray="5 4"/>` +
+        `<text class="direct-label" x="${width - MARGIN.right}" y="${y(reference.value) - 6}" text-anchor="end">${esc(reference.label)}</text>`
+      : '';
+    const coords = points.map((p) => [x(p.day), y(p.value)]);
+    const path = coords.length > 1
+      ? `<path d="M${coords.map((c) => c.map((n) => n.toFixed(1)).join(',')).join('L')}" fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+      : '';
+    const start = coords.length
+      ? `<circle cx="${coords[0][0]}" cy="${coords[0][1]}" r="5" fill="${colour}" stroke="var(--surface)" stroke-width="2"/>` +
+        `<text class="direct-label" x="${coords[0][0] + 8}" y="${coords[0][1] - 9}" text-anchor="start">${Math.round(points[0].value)}%</text>`
+      : '';
+
+    container.innerHTML =
+      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">` +
+      `${grid}${axis}${ref}<line class="chart__cross" y1="${MARGIN.top}" y2="${MARGIN.top + plotH}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>${path}${start}` +
+      `<circle class="chart__focus" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>` +
+      `<rect class="chart__hit" x="${MARGIN.left}" y="${MARGIN.top}" width="${plotW}" height="${plotH}"/></svg>` +
+      tableTwin([{ label: 'Day' }, { label: label, num: true }], points.map((p) => [p.detail || dayText(p.day), `${Math.round(p.value)}%`]));
+
+    const tip = tooltipFor(container);
+    const cross = container.querySelector('.chart__cross');
+    const focus = container.querySelector('.chart__focus');
+    const hit = container.querySelector('.chart__hit');
+    hit.addEventListener('pointermove', (event) => {
+      const bounds = container.querySelector('svg').getBoundingClientRect();
+      const day = Math.round(((event.clientX - bounds.left - MARGIN.left) / plotW) * lastDay);
+      const point = points.find((p) => p.day === Math.min(lastDay, Math.max(0, day)));
+      if (!point) return;
+      const cx = x(point.day);
+      const cy = y(point.value);
+      cross.setAttribute('x1', cx);
+      cross.setAttribute('x2', cx);
+      cross.setAttribute('visibility', 'visible');
+      focus.setAttribute('cx', cx);
+      focus.setAttribute('cy', cy);
+      focus.setAttribute('visibility', 'visible');
+      tip.show(cx, cy, `<strong>${Math.round(point.value)}%</strong><br>${esc(point.detail || dayText(point.day))}`);
+    });
+    hit.addEventListener('pointerleave', () => {
+      tip.hide();
+      cross.setAttribute('visibility', 'hidden');
+      focus.setAttribute('visibility', 'hidden');
+    });
+  });
+}
+
+/**
+ * Stacked column chart of counts: one column per period, one segment per series, bottom first.
+ * @param {HTMLElement} container
+ * @param {{ data: {label: string, detail?: string, values: number[]}[], series: {name: string, slot: number}[],
+ *   unit: string, height?: number, tableLabel?: string }} options
+ */
+export function stackedColumnChart(container, { data, series, unit, height = 190, tableLabel = 'Period' }) {
+  container.classList.add('chart');
+  const total = (d) => d.values.reduce((sum, value) => sum + value, 0);
+  return responsive(container, (width) => {
+    const plotW = width - MARGIN.left - MARGIN.right;
+    const plotH = height - MARGIN.top - MARGIN.bottom;
+    const { top, ticks } = niceScale(Math.max(...data.map(total), 0));
+    const y = (value) => MARGIN.top + plotH - (value / top) * plotH;
+    const band = plotW / data.length;
+    const barW = Math.min(24, band * 0.6);
+    const labelEvery = band < 44 ? 2 : 1;
+    const baseline = MARGIN.top + plotH;
+    const lastIndex = data.length - 1;
+
+    const grid = ticks
+      .map(
+        (tick) =>
+          `<line x1="${MARGIN.left}" x2="${width - MARGIN.right}" y1="${y(tick)}" y2="${y(tick)}" stroke="${tick === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>` +
+          `<text class="tick-num" x="${MARGIN.left - 8}" y="${y(tick) + 4}" text-anchor="end">${tick}</text>`,
+      )
+      .join('');
+
+    const columns = data
+      .map((d, i) => {
+        const x = MARGIN.left + band * i + (band - barW) / 2;
+        let floor = 0;
+        const shown = d.values.map((value, s) => ({ value, s })).filter(({ value }) => value > 0);
+        const segments = shown
+          .map(({ value, s }, k) => {
+            const bottom = y(floor);
+            floor += value;
+            // A 2px surface gap between stacked segments; only the top segment is rounded.
+            const segTop = y(floor) + (k < shown.length - 1 ? 1 : 0);
+            const segBottom = bottom - (k > 0 ? 1 : 0);
+            const r = k === shown.length - 1 ? Math.min(4, (segBottom - segTop) / 2) : 0;
+            return `<path fill="var(--series-${series[s].slot})" style="pointer-events:none" d="M${x},${segBottom}V${segTop + r}Q${x},${segTop} ${x + r},${segTop}H${x + barW - r}Q${x + barW},${segTop} ${x + barW},${segTop + r}V${segBottom}Z"/>`;
+          })
+          .join('');
+        const label = (lastIndex - i) % labelEvery === 0
+          ? `<text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle">${esc(d.label)}</text>` : '';
+        const summary = series.map((s, k) => `${d.values[k]} ${s.name.toLowerCase()}`).join(', ');
+        return `<rect class="chart__hit" data-i="${i}" x="${MARGIN.left + band * i}" y="${MARGIN.top}" width="${band}" height="${plotH}" tabindex="0" role="img" aria-label="${esc(`${d.detail || d.label}: ${summary}`)}"/>` +
+          segments + label;
+      })
+      .join('');
+
+    const legend = `<div class="legend">${series.map((s) => `<span class="legend__item"><span class="legend__key" style="background:var(--series-${s.slot})"></span>${esc(s.name)}</span>`).join('')}</div>`;
+    container.innerHTML =
+      `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="${esc(`${unit} by ${tableLabel.toLowerCase()}`)}">${grid}${columns}</svg>` +
+      legend +
+      tableTwin([{ label: tableLabel }, ...series.map((s) => ({ label: s.name, num: true }))], data.map((d) => [d.detail || d.label, ...d.values]));
+
+    const tip = tooltipFor(container);
+    for (const hit of container.querySelectorAll('.chart__hit')) {
+      const d = data[Number(hit.dataset.i)];
+      const show = () => {
+        const x = Number(hit.getAttribute('x')) + band / 2;
+        const rows = series.map((s, k) => `<span class="chart-tip__key" style="background:var(--series-${s.slot})"></span>${d.values[k]} ${esc(s.name.toLowerCase())}`).join('<br>');
+        tip.show(x, y(total(d)), `<strong>${total(d)}</strong> ${esc(unit)}<br>${rows}<br>${esc(d.detail || d.label)}`);
+      };
+      hit.addEventListener('pointerenter', show);
+      hit.addEventListener('focus', show);
+      hit.addEventListener('pointerleave', tip.hide);
+      hit.addEventListener('blur', tip.hide);
+    }
+  });
+}

@@ -26,6 +26,7 @@ import {
   buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, studyStreak, workDone,
 } from '../../examki/planner.js?v=examki-3';
 import { columnChart } from '../charts.js';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { loadStudent, questionAvailability } from '../student.js';
@@ -114,7 +115,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-4', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-5', import.meta.url).href;
   document.head.append(stylesheet);
 
   const seenKey = `ppp:examki-seen:${owner}`;
@@ -130,6 +131,9 @@ export async function mount(element, context) {
   let settingBusy = false;
   let notice = '';
   let stopChart = null;
+  let stopMemory = null;
+  // The subject shown in "How well you remember it" on the home screen.
+  let memorySubject = null;
   // This visit's answers on the study screen, for the progress dots and the closing summary.
   const session = [];
 
@@ -568,6 +572,8 @@ export async function mount(element, context) {
     if (!current()) return;
     stopChart?.();
     stopChart = null;
+    stopMemory?.();
+    stopMemory = null;
     const settled = stage !== 'loading' && stage !== 'error';
     const content = stage === 'loading' ? loadingBlock('Planning your revision…')
       : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
@@ -591,7 +597,7 @@ export async function mount(element, context) {
         ${settled ? today() : ''}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
         ${content}
-        ${settled ? html`${subjectCards()}${upNext()}${forecastCard()}${priorities()}${planSettingsForm()}` : ''}
+        ${settled ? html`${subjectCards()}${memoryCard()}${upNext()}${forecastCard()}${priorities()}${planSettingsForm()}` : ''}
         ${retention()}
       </div>`);
     const chart = $('[data-forecast-chart]', element);
@@ -603,7 +609,35 @@ export async function mount(element, context) {
         })),
       });
     }
+    if (model) drawMemory();
     if (focus) $('h1', element)?.focus();
+  }
+
+  function memoryCard() {
+    if (!model) return '';
+    model.memory ??= memoryModel({
+      subjects: model.subjects, cards: model.cards, reviews: model.serverReviews ? model.queue.reviews : localReviews(), now: model.now,
+    });
+    // A page already about one subject (focusId) shows only that subject, with no picker.
+    memorySubject = defaultMemorySubject(model.memory, focusId || memorySubject);
+    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId) });
+  }
+
+  // Charts and subject buttons for the memory section. Switching subject redraws only that section.
+  function drawMemory() {
+    const section = $('[data-memory]', element);
+    if (!section) return;
+    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, model.now);
+    bindMemoryTabs(section, (subjectId) => {
+      memorySubject = subjectId;
+      stopMemory?.();
+      const holder = document.createElement('div');
+      holder.innerHTML = String(memoryCard());
+      const replacement = holder.firstElementChild;
+      section.replaceWith(replacement);
+      drawMemory();
+      $(`[data-memory-subject="${CSS.escape(subjectId)}"]`, replacement)?.focus();
+    });
   }
 
   async function next(focus = true) {
@@ -793,6 +827,7 @@ export async function mount(element, context) {
   await next(false);
   return () => {
     stopChart?.();
+    stopMemory?.();
     if (study) tintPage(null);
     stylesheet.remove();
     off.forEach((remove) => remove());

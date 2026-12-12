@@ -180,6 +180,25 @@ Tests: "zero, partial and aided full marks become Again; only unaided full marks
 | Session dots and summary | This visit's answers on the study screen: full marks (for reviews, a Good rating) or not, and planned minutes. Not stored |
 | Priorities | Top 10 points by score. Rendered only when opened, so no topic name sits beside an unanswered question |
 
+### 6a. Memory charts (`js/examki/memory.js`, "How well you remember it")
+
+Home screen only, one subject at a time (subject chips; a page about one subject shows only that subject). Feedback only: the planner never reads any of it. Every number is either the server's stored FSRS state or a real review result.
+
+| Output | Exactly what it is |
+| --- | --- |
+| Deck | The subject's cards from `examki_queue().cards`, latest `revision` of each. Cards exist only for questions the pupil dropped marks on, so nothing here describes the whole subject |
+| Reviewed card | A card with numeric `stability` > 0 and a valid `last_review`. Cards never reviewed have no FSRS state and are counted only as "Not reviewed yet" |
+| Predicted recall today | Mean over reviewed cards of R = ts-fsrs `forgetting_curve(default_w, elapsed days, stability)`: the same FSRS-6 curve and default weights `scheduler.js` used to set each due date. Elapsed days are continuous (ts-fsrs schedules in whole days), so a card's R on its due date is within about 3 points of the target retention (test pins this at 60, 75 and 90%) |
+| Predicted recall, next 30 days | The same mean at today + 0 to 30 days, assuming no reviews. Labelled on the page as a prediction, not a measurement, with the day it first falls below the pupil's target retention |
+| How long your memory lasts | Deck by FSRS stability (days until predicted recall falls to 90%): not reviewed; under 7; 7 to under 28; 28 to under 90; 90 or more. "Memory lasts a week or more" counts the last three bands |
+| Reviews each week | Real `examki_queue().reviews`, matched to the subject through their card (reviews carry no subject), in 8 local Monday-start weeks: `rating` Good = passed, Again = not yet. Future-dated reviews are ignored |
+
+Not shown on purpose: the planner's per-point "stability" and retention (section 3), because they come from an unfitted heuristic, not FSRS; and any curve for questions never reviewed.
+
+Known limits: the FSRS weights are the library defaults, not fitted to this pupil or to whole exam questions, so the predicted recall is only as good as those defaults. Comparing the weekly pass rate with the prediction is the honest check.
+
+Tests: `tests/examki-memory.test.mjs` (curve matches the scheduler, averaging, bands, weekly matching) and `tests/examki-memory-browser.test.mjs` (home section numbers match the model, subject switching, no sideways scroll on a phone).
+
 ## 7. How to verify
 
 ```bash

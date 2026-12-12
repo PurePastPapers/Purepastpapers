@@ -153,6 +153,59 @@
 .examki-forecast__chart { min-height: 170px; }
 .examki-forecast p { margin: 8px 0 0; }
 
+/* How well you remember it: one subject at a time, coloured by that subject. */
+.examki-memory { padding: 0 var(--examki-pad) var(--examki-pad); overflow: hidden; display: grid; gap: 14px; }
+.examki-memory::before {
+  content: '';
+  display: block;
+  height: 8px;
+  margin: 0 calc(-1 * var(--examki-pad));
+  background: var(--sc, var(--surface-3));
+}
+.examki-memory__head > * { margin: 0; }
+.examki-memory__head h2 { margin-bottom: 2px; }
+.examki-memory__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.examki-memory__tab {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.examki-memory__tab::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--sc, var(--surface-3));
+  vertical-align: 0;
+}
+.examki-memory__tab[aria-pressed='true'] { background: var(--surface-2); border-color: var(--ink); font-weight: 600; }
+.examki-memory__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.examki-memory__stat { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.examki-memory__stat dt { font-size: 0.85rem; color: var(--ink-2); }
+.examki-memory__stat dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; }
+.examki-memory__block { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--grid); }
+.examki-memory__block > p { margin: 0; }
+.examki-memory__title { margin: 0; font-size: 1rem; }
+.examki-memory__chart { min-height: 190px; }
+.examki-memory__bands { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.examki-memory__bands li { display: grid; grid-template-columns: minmax(120px, 9rem) 1fr 2.5rem; align-items: center; gap: 10px; }
+.examki-memory__band-track { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.examki-memory__band-fill { display: block; height: 100%; border-radius: 6px; background: var(--series-1); }
+.examki-memory__band-fill[data-band='unreviewed'] { background: var(--line-strong); }
+.examki-memory__band-count { text-align: right; font-variant-numeric: tabular-nums; }
+
 .examki-priorities { padding: 0 var(--examki-pad); }
 .examki-priorities > summary {
   display: flex;
