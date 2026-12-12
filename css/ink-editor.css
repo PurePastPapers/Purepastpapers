@@ -223,12 +223,18 @@
 
 @media (any-pointer: coarse) {
   /* Keep the tablet answer column stable when Safari's toolbar changes height. */
-  .qsplit:has([data-ink-toggle]) {
+  .qsplit:has([data-ink-toggle]),
+  :root[data-right-questions] .qsplit:has([data-ink-toggle]) {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .qsplit:has([data-ink-toggle]) > .qsplit__side {
     position: static;
+  }
+
+  :root[data-right-questions] .qsplit:has([data-ink-toggle]) > .qsplit__main,
+  :root[data-right-questions] .qsplit:has([data-ink-toggle]) > .qsplit__side {
+    order: 0;
   }
 
   .qsplit__answer[data-answer] {

@@ -37,9 +37,14 @@ systemDark.addEventListener('change', () => {
 });
 
 // ── other display settings (per device, like the theme) ──
-// 'flat'  → cards sit straight instead of tilted
-// 'large' → larger text for questions and mark schemes
-const DISPLAY_KEYS = { flat: `${APP.storageNamespace}:flat`, large: `${APP.storageNamespace}:large` };
+// 'flat'            → cards sit straight instead of tilted
+// 'large'           → larger text for questions and mark schemes
+// 'right-questions' → question on the right, answer box on the left (left-handed stylus)
+const DISPLAY_KEYS = {
+  flat: `${APP.storageNamespace}:flat`,
+  large: `${APP.storageNamespace}:large`,
+  'right-questions': `${APP.storageNamespace}:right-questions`,
+};
 
 export function getDisplayPref(name) {
   try {

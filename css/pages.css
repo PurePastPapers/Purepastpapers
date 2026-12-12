@@ -2479,6 +2479,48 @@ input[type='checkbox']:not([role='switch']):disabled {
   min-height: 160px;
 }
 
+/* ── right-sided questions: answer box on the left, question on the right (left-handed stylus) ── */
+@media (min-width: 821px) {
+  :root[data-right-questions] .qsplit:not([data-qlayout='below']) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  :root[data-right-questions] .qsplit:not([data-qlayout='below']) > .qsplit__main {
+    order: 2;
+  }
+  :root[data-right-questions] .qsplit:not([data-qlayout='below']) > .qsplit__side {
+    order: 1;
+  }
+}
+@media (min-width: 901px) {
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  }
+  :root[data-right-questions] .runner--exam .runner__grid:not([data-qlayout='below']) {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  :root[data-right-questions] .runner--practice .runner__grid:not([data-qlayout='below']) {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  :root[data-right-questions] .runner--practice .runner__grid--compare:not([data-qlayout='below']) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  :root[data-right-questions] .runner--scroll .runner__grid:not([data-qlayout='below']) {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+  :root[data-right-questions] .runner .runner__grid[data-qlayout='beside'],
+  :root[data-right-questions] .runner .runner__grid[data-qlayout='long'],
+  :root[data-right-questions] .qsplit[data-qlayout='beside'],
+  :root[data-right-questions] .qsplit[data-qlayout='long'] {
+    grid-template-columns: minmax(360px, 1fr) minmax(0, max-content);
+  }
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) > .qview {
+    order: 2;
+  }
+  :root[data-right-questions] .runner__grid:not([data-qlayout='below']) > .runner__side {
+    order: 1;
+  }
+}
+
 /* ── attempts: which go is open, and the "done this before?" chooser ── */
 .goline {
   display: grid;
