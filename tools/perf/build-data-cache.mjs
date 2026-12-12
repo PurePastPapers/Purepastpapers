@@ -22,6 +22,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { publishedFilter } from './assets-ignore.mjs';
+import { landingTotals } from './landing-totals.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const DATA = join(ROOT, 'data');
@@ -111,12 +112,19 @@ globalThis.fetch = async (input, init) => {
 const repository = await import(pathToFileURL(join(ROOT, 'js/data/content-repository.js')).href);
 const student = await import(pathToFileURL(join(ROOT, 'js/ui/student.js')).href);
 
+const totals = landingTotals(published);
 const availability = {};
 let failed = 0;
 for (const subject of subjects) {
   try {
     const bundle = await repository.getBundle(subject.subject_id);
-    const { state, modes } = student.questionAvailability(student.scopeBundle(bundle, { preferences: null }));
+    const guest = student.scopeBundle(bundle, { preferences: null });
+    const result = student.questionAvailability(guest);
+    const { state, modes } = result;
+    const paths = ['specs', 'papers', 'questions'].map(dir => `${dir}/${subject.subject_id}.json`);
+    if (paths.every(published) && (bySubject.get(subject.subject_id) || []).every(entry => published(`packs/${entry.file}`))) {
+      totals.add(guest, student.bundleLeaves(guest), result);
+    }
     availability[subject.subject_id] = { state, modes };
   } catch (error) {
     failed += 1; // the site checks this subject live, as before
@@ -125,7 +133,8 @@ for (const subject of subjects) {
   repository.invalidateContent(); // keep memory flat across 200+ subjects
 }
 
-writeFileSync(MANIFEST, JSON.stringify({ version: 1, built_at: new Date().toISOString(), files, packs, availability }));
+writeFileSync(MANIFEST, JSON.stringify({ version: 1, built_at: new Date().toISOString(), files, packs, availability, totals: failed ? undefined : totals.read() }));
 
+if (!failed) console.log('Public catalogue:', totals.read());
 console.log(`data cache: ${written.size} files, ${Object.keys(packs).length} subject pack files, `
   + `${Object.keys(availability).length} availability entries (${failed} skipped) in ${((Date.now() - started) / 1000).toFixed(1)} s`);
