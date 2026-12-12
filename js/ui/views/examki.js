@@ -12,7 +12,7 @@ import { partRange } from '../../engine/linked-parts.js';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-3';
+import { bindMemoryPicker, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-4';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -52,7 +52,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-quota-2-memory-1', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-quota-2-memory-2', import.meta.url).href;
   document.head.append(stylesheet);
 
   let model;
@@ -68,8 +68,7 @@ export async function mount(element, context) {
   let stopAi;
   let helpDialog;
   let stopMemory = null;
-  // The subject shown in "How well you remember it", and a question id for its own curve (null: subject average).
-  let memorySubject = null;
+  // A question id for its own memory curve, or null for the average. The subject tab chooses the subject.
   let memoryView = null;
   const reviewsKey = 'ppp:examki-reviews:' + owner;
   const moreKey = 'ppp:examki-more:' + owner;
@@ -277,9 +276,7 @@ export async function mount(element, context) {
       reviews: Array.isArray(model.queue?.reviews) ? model.queue.reviews : [],
       now: model.now,
     });
-    // A subject tab shows only that subject, with no picker of its own.
-    memorySubject = defaultMemorySubject(model.memory, focusId || memorySubject);
-    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId), view: memoryView, labelOf: memoryLabel });
+    return memorySection(model.memory, focusId, model.queue.retention, { view: memoryView, labelOf: memoryLabel });
   }
 
   // A question's paper reference, never its topic, so the picker cues nothing.
@@ -291,11 +288,11 @@ export async function mount(element, context) {
     return 'A question';
   }
 
-  // Charts and pickers for the memory section. Switching redraws only that section.
+  // Charts and the question picker for the memory section. Switching redraws only that section.
   function drawMemory() {
     const section = $('[data-memory]', element);
     if (!section) return;
-    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, memoryView);
+    stopMemory = drawMemoryCharts(section, model.memory, focusId, model.queue.retention, memoryView);
     const redraw = (selector) => {
       stopMemory?.();
       const holder = document.createElement('div');
@@ -305,11 +302,7 @@ export async function mount(element, context) {
       drawMemory();
       $(selector, replacement)?.focus();
     };
-    bindMemoryTabs(section, (subjectId) => {
-      memorySubject = subjectId;
-      memoryView = null;
-      redraw(`[data-memory-subject="${CSS.escape(subjectId)}"]`);
-    }, (questionId) => {
+    bindMemoryPicker(section, (questionId) => {
       memoryView = questionId;
       redraw('[data-memory-question]');
     });

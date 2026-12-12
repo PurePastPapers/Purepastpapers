@@ -59,7 +59,8 @@ export function recallAt(card, now, days = 0) {
 export function subjectMemory({ cards = [], reviews = [], subjectId, now = Date.now(), days = 30, weeks = 8, historyDays = 56 }) {
   const at = instant(now);
   if (!Number.isFinite(at)) throw new TypeError('Examki memory requires a valid timestamp.');
-  const deck = latestCards(cards).filter((card) => card.subject_id === subjectId);
+  // A null subject means every subject: the All subjects tab.
+  const deck = latestCards(cards).filter((card) => subjectId == null || card.subject_id === subjectId);
   const reviewed = deck.filter((card) => modelled(card, at));
 
   const curve = reviewed.length ? Array.from({ length: days + 1 }, (_, day) => ({

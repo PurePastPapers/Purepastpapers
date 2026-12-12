@@ -144,28 +144,6 @@
 }
 .examki-memory__head > * { margin: 0; }
 .examki-memory__head h2 { margin-bottom: 2px; }
-.examki-memory__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.examki-memory__tab {
-  min-height: 40px;
-  padding: 6px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-.examki-memory__tab::before {
-  content: '';
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--sc, var(--surface-3));
-  vertical-align: 0;
-}
-.examki-memory__tab[aria-pressed='true'] { background: var(--surface-2); border-color: var(--ink); font-weight: 600; }
 .examki-memory__stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -189,3 +167,20 @@
 .examki-memory__band-fill { display: block; height: 100%; border-radius: 6px; background: var(--series-1); }
 .examki-memory__band-fill[data-band='unreviewed'] { background: var(--line-strong); }
 .examki-memory__band-count { text-align: right; font-variant-numeric: tabular-nums; }
+.examki-memory__block--first { padding-top: 0; border-top: 0; }
+.examki-memory__headline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.examki-memory__headline > * { margin: 0; }
+.examki-memory__big { font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; }
+.examki-memory__headline .small { max-width: 34rem; }
+.examki-memory .chart { position: relative; }
+.chart__empty {
+  position: absolute;
+  margin: 0;
+  max-width: 80%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  text-align: center;
+}

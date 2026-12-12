@@ -326,9 +326,11 @@ export function stackedColumnChart(container, { data, series, unit, height = 190
  *   reviews?: {t: number, rating: string|null, first?: boolean}[], reference?: {value: number, label: string},
  *   label: string, height?: number }} options
  */
-export function sawtoothChart(container, { from, to, now, solid, projection, ghosts = [], jumps = [], reviews = [], reference, label, height = 260 }) {
+export function sawtoothChart(container, { from, to, now, solid = [], projection = [], ghosts = [], jumps = [], reviews = [], reference, label, height = 260, emptyText = '' }) {
   container.classList.add('chart');
-  const values = [...solid.flat(), ...projection].map((p) => p.value);
+  // With nothing to plot, draw the empty axes from 60% to 100% and a prompt in the middle.
+  const empty = !solid.flat().length && !projection.length;
+  const values = empty ? [0.62] : [...solid.flat(), ...projection].map((p) => p.value);
   if (reference) values.push(reference.value / 100);
   const low = Math.min(...values);
   const yMin = Math.max(0, Math.min(0.6, Math.floor((low - 0.02) * 10) / 10));
@@ -374,7 +376,7 @@ export function sawtoothChart(container, { from, to, now, solid, projection, gho
     const ghostPaths = ghosts.map((points) => `<path d="${line(points)}" fill="none" stroke="var(--line-strong)" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>`).join('');
     const jumpPaths = jumps.map((jump) => `<line x1="${x(jump.t)}" x2="${x(jump.t)}" y1="${y(jump.from)}" y2="${y(jump.to)}" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="3 3"/>`).join('');
     const solidPaths = solid.map((points) => `<path d="${line(points)}" fill="none" stroke="var(--series-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
-    const projectionPath = `<path d="${line(projection)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+    const projectionPath = empty ? '' : `<path d="${line(projection)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`;
     // Review markers above the plot: filled for full marks, hollow for a miss. Only a few are labelled.
     const shown = reviews.filter((review) => review.t >= from && review.t <= to);
     const labelled = shown.length <= 6;
@@ -396,6 +398,12 @@ export function sawtoothChart(container, { from, to, now, solid, projection, gho
     }).join('');
 
     const all = [...solid.flat(), ...projection].sort((a, b) => a.t - b.t);
+    if (empty) {
+      container.innerHTML =
+        `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}: nothing to show yet">${grid}${dateTicks}${ref}${nowLine}</svg>` +
+        (emptyText ? `<p class="chart__empty" style="top:${margin.top + plotH / 2}px;left:${margin.left + plotW / 2}px">${esc(emptyText)}</p>` : '');
+      return;
+    }
     container.innerHTML =
       `<svg class="chart__svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">` +
       `<defs><clipPath id="${clipId}"><rect x="${margin.left}" y="${margin.top - 1}" width="${plotW + 2}" height="${plotH + 2}"/></clipPath></defs>` +

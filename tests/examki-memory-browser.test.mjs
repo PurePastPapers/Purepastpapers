@@ -67,7 +67,7 @@ function session() {
   };
 }
 
-async function fixture(context, base) {
+async function fixture(context, base, { reviewed = true } = {}) {
   const auth = session();
   const now = Date.now();
   const day = 86_400_000;
@@ -142,7 +142,7 @@ async function fixture(context, base) {
     ['b1-q2', subject, 2, [[3, 0]]],
     ['bio-1', other, 3, [[25, 3], [15, 3]]],
   ];
-  for (const [questionId, subjectId, maxMarks, steps] of history) {
+  for (const [questionId, subjectId, maxMarks, steps] of reviewed ? history : []) {
     let card = null;
     for (const [ago, marks] of steps) {
       const reviewedAt = new Date(now - ago * day);
@@ -154,19 +154,48 @@ async function fixture(context, base) {
       enrolled_at: new Date(now - 50 * day).toISOString(), phase: card.state, stability: card.stability, reps: card.reps,
       lapses: card.lapses, last_review: card.last_review });
   }
+  if (!reviewed) {
+    for (const [questionId, subjectId, maxMarks] of history) {
+      state.cards.push({ question_id: questionId, subject_id: subjectId, max_marks: maxMarks, revision: 0, due_at: new Date(now - day).toISOString(),
+        enrolled_at: new Date(now - 2 * day).toISOString(), phase: null, stability: null, reps: null, lapses: null, last_review: null });
+    }
+  }
   state.cards.push({ question_id: 'a2-q1', subject_id: subject, max_marks: 1, revision: 0, due_at: new Date(now + day).toISOString(),
     enrolled_at: new Date(now - day).toISOString(), phase: null, stability: null, reps: null, lapses: null, last_review: null });
   return state;
 }
 
-test('Examki home shows per-subject memory from the scheduler’s real state, switchable by subject', {
-  skip: !playwright && 'Playwright is not installed', timeout: 60_000,
+const shots = process.env.PPP_MEMORY_SHOTS;
+const meanRecall = (cards, now) => Math.round(cards.reduce((total, card) => total + recallAt(card, now), 0) / cards.length * 100);
+
+test('Examki memory follows the subject tabs, matches the scheduler, and starts as an empty graph', {
+  skip: !playwright && 'Playwright is not installed', timeout: 90_000,
 }, async () => {
   const { server, base } = await startTestServer();
   let browser;
   try {
     browser = await playwright.chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PPP_CHROMIUM_EXECUTABLE } : {});
     for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+      const tag = viewport.width > 500 ? 'desktop' : 'mobile';
+
+      // Before any review: empty axes and a prompt, no zeros.
+      const fresh = await browser.newContext({ viewport });
+      await fixture(fresh, base, { reviewed: false });
+      const blank = await fresh.newPage();
+      const blankErrors = [];
+      blank.on('pageerror', (error) => blankErrors.push(error.message));
+      await blank.goto(`${base}/#/complete/examki`);
+      const empty = blank.locator('[data-memory]');
+      await empty.getByText('Your memory curve starts after your first review').waitFor();
+      assert.ok(await empty.locator('[data-memory-curve] svg').isVisible(), 'the empty axes are drawn');
+      assert.equal(await empty.locator('[data-memory-curve] svg path').count(), 0, 'no line before any review');
+      assert.equal(await empty.locator('.examki-memory__stat, .examki-memory__bands').count(), 0, 'no tiles or rows of zeros');
+      assert.ok(await empty.getByText('6 questions are waiting for a first review.', { exact: false }).isVisible());
+      if (shots) await empty.screenshot({ path: `${shots}/memory-empty-${tag}.png` });
+      assert.deepEqual(blankErrors, []);
+      await fresh.close();
+
+      // With reviews: All subjects first.
       const context = await browser.newContext({ viewport });
       const state = await fixture(context, base);
       const page = await context.newPage();
@@ -175,25 +204,31 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       await page.goto(`${base}/#/complete/examki`);
       const section = page.locator('[data-memory]');
       await section.getByRole('heading', { name: 'How well you remember it' }).waitFor();
-
-      // Maths has the most reviewed cards, so it is shown first.
-      assert.equal(await section.getByRole('button', { name: 'Memory Maths' }).getAttribute('aria-pressed'), 'true');
+      assert.equal(await section.locator('[data-memory-subject], .examki-memory__tab').count(), 0, 'the page tabs are the only subject picker');
+      assert.ok(await section.getByText('All subjects', { exact: false }).isVisible());
       const now = Date.now();
-      const maths = state.cards.filter((card) => card.subject_id === subject && card.stability);
-      const expected = Math.round(maths.reduce((total, card) => total + recallAt(card, now), 0) / maths.length * 100);
-      const shown = Number((await section.locator('.examki-memory__stat dd').first().textContent()).replace('%', ''));
-      assert.ok(Math.abs(shown - expected) <= 1, `recall today ${shown}% matches the model's ${expected}%`);
-      assert.equal(await section.locator('.examki-memory__stat dd').nth(1).textContent(), '5', 'every Maths card, reviewed or not');
-      assert.equal(await section.locator('.examki-memory__band-count').first().textContent(), '1', 'one card not reviewed yet');
-      assert.ok(await section.getByText('It is the scheduler’s prediction, not a measurement', { exact: false }).isVisible());
-      assert.ok(await section.locator('[data-memory-curve] svg').isVisible(), 'the memory sawtooth is drawn');
-      assert.equal(await section.locator('[data-memory-question] option').first().textContent(), 'Average of 4 reviewed questions');
+      const reviewedCards = state.cards.filter((card) => card.stability);
+      const big = async () => Number((await page.locator('[data-memory] .examki-memory__big').textContent()).replace('%', ''));
+      assert.ok(Math.abs(await big() - meanRecall(reviewedCards, now)) <= 1, 'the headline is the mean predicted recall of every reviewed card');
+      assert.equal(await section.locator('.examki-memory__stat dd').first().textContent(), '6', 'every card, reviewed or not');
+      assert.ok(await section.locator('[data-memory-curve] svg path').count() > 0, 'the memory sawtooth is drawn');
       assert.ok(await section.locator('[data-memory-weekly] svg').isVisible(), 'the weekly reviews chart is drawn');
+      assert.ok(await section.getByText('It is the scheduler’s prediction, not a measurement', { exact: false }).isVisible());
+      assert.equal(await section.getByText('FSRS', { exact: false }).count(), 0, 'plain words, no jargon');
+      if (shots) await section.screenshot({ path: `${shots}/memory-filled-${tag}.png` });
+
+      // The Maths tab: only Maths cards, with the per-question picker.
+      await page.goto(`${base}/#/complete/examki?subject=${subject}`);
+      await page.locator('[data-memory]').getByText('Memory Maths ·', { exact: false }).waitFor();
+      const maths = reviewedCards.filter((card) => card.subject_id === subject);
+      assert.ok(Math.abs(await big() - meanRecall(maths, Date.now())) <= 1);
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').first().textContent(), '5');
+      assert.equal(await page.locator('[data-memory] .examki-memory__band-count').first().textContent(), '1', 'one card not reviewed yet');
+      assert.equal(await page.locator('[data-memory-question] option').first().textContent(), 'Average of 4 reviewed questions');
       const mathsReviews = state.reviews.filter((review) => maths.some((card) => card.question_id === review.question_id)
-        && Date.parse(review.reviewed_at) > now - 49 * 86_400_000);
+        && Date.parse(review.reviewed_at) > Date.now() - 49 * 86_400_000);
       const passed = mathsReviews.filter((review) => review.rating === 'Good').length;
-      assert.equal(await section.locator('.examki-memory__stat dd').nth(3).textContent(), `${passed} of ${mathsReviews.length}`);
-      if (viewport.width > 500) await page.screenshot({ path: process.env.PPP_MEMORY_SHOTS ? `${process.env.PPP_MEMORY_SHOTS}/memory-desktop.png` : undefined, fullPage: true });
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(2).textContent(), `${passed} of ${mathsReviews.length}`);
 
       // One question: its own curve with a reset at each review and grey no-review lines.
       await page.locator('[data-memory-question]').selectOption({ index: 1 });
@@ -202,24 +237,16 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       assert.equal(await chart.getByText('First review').count(), 1, 'the first review is marked');
       assert.ok(await chart.getByText('Without that review').isVisible(), 'grey no-review lines are in the legend');
       assert.equal(await page.locator('[data-memory-question]').inputValue(), 'card-q', 'the most reviewed question is listed first');
-      if (process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-question-${viewport.width}.png` });
-      await page.locator('[data-memory-question]').selectOption({ index: 0 });
-      await page.locator('[data-memory]').getByText('The average of your', { exact: false }).waitFor();
+      if (shots) await page.locator('[data-memory]').screenshot({ path: `${shots}/memory-question-${viewport.width}.png` });
 
-      // Switching subject redraws only the section, with that subject's cards.
-      await section.getByRole('button', { name: 'Memory Biology' }).click();
-      await page.locator('[data-memory] [aria-pressed="true"]', { hasText: 'Memory Biology' }).waitFor();
-      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
-      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(3).textContent(), '2 of 2');
+      // The Biology tab.
+      await page.goto(`${base}/#/complete/examki?subject=${other}`);
+      await page.locator('[data-memory]').getByText('Memory Biology ·', { exact: false }).waitFor();
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').first().textContent(), '1');
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(2).textContent(), '2 of 2');
       assert.ok(await page.getByRole('heading', { name: 'Due reviews' }).isVisible(), 'the rest of the page stays');
-      if (viewport.width < 500 && process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-mobile.png` });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, `no sideways scroll at ${viewport.width}px`);
-      // A subject page (the home's subject tab) shows only that subject, with no picker of its own.
-      await page.goto(`${base}/#/complete/examki?subject=${other}`);
-      await page.locator('[data-memory]').waitFor();
-      assert.equal(await page.locator('[data-memory-subject]').count(), 0, 'no subject picker on a subject page');
-      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
       assert.deepEqual(errors, []);
       await context.close();
     }
