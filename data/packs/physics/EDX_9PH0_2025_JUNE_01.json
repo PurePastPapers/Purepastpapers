@@ -649,7 +649,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "7",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2025_JUNE_01/Q07_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -695,7 +697,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.3853688
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The printed circuit shows the supply remains connected and locates the ammeter referred to by Q7."
+        ]
       },
       "question_type": "multiple_choice"
     },
@@ -922,7 +938,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2025_JUNE_01/Q10_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -968,7 +986,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 7,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.22806
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The printed trajectory and negligible-drag condition establish the setup for the velocity graph in Q10."
+        ]
       },
       "question_type": "multiple_choice"
     },
