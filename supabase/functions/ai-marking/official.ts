@@ -37,7 +37,7 @@ type Question = {
     figures?: { image_url?: string }[];
     article?: { page_image_urls?: string[] };
   };
-  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string; scheme_levels_regions?: unknown[] };
+  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string; question_paper_sha256?: string; mark_scheme_sha256?: string; scheme_levels_regions?: unknown[] };
 };
 
 export type OfficialQuestion = {
@@ -188,10 +188,13 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     }
   }
   // Geography's 6-mark evidence and fieldwork tasks use level descriptors too.
+  const revision = subject === 'AQA_GCSE_FMATH_8365'
+    ? `${q.provenance.question_paper_sha256}:${q.provenance.mark_scheme_sha256}`
+    : `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`;
   const hasLevels = q.extended_response || q.provenance.scheme_levels_regions?.length || (slug === 'geography' && q.marks >= 6);
   return {
     questionId: id, partId: q.part_label || id, maxMarks: q.marks,
-    revision: `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`,
+    revision,
     requiresAnswerImage: false,
     stem: [String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' '), questionText].join(' ').trim().slice(0, 3500),
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,
