@@ -133,7 +133,7 @@ test('tablet Practice switches an answer to ink on the first Pencil stroke and k
   } finally { await page.close(); }
 });
 
-test('Practice opens on Build a test where the subject offers it; ?mode= still wins', { skip }, async () => {
+test('generic Practice opens Individual Questions and explicit Build a Test survives reload', { skip }, async () => {
   const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -145,9 +145,11 @@ test('Practice opens on Build a test where the subject offers it; ?mode= still w
     await page.waitForSelector('[data-mode][aria-selected="true"]');
     return (await page.locator('[data-mode][aria-selected="true"]').textContent()).trim();
   };
-  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Build a test');
-  assert.equal(await selected(`#/practice?subject=${SUBJECT}&mode=individual`), 'Individual questions');
-  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Build a test', 'the choice is not remembered over the default');
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Individual questions');
+  await page.getByRole('tab', { name: 'Build a test' }).click();
+  await page.waitForURL('**&mode=timed_test');
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}&mode=timed_test`), 'Build a test');
+  assert.equal(await selected(`#/practice?subject=${SUBJECT}`), 'Individual questions', 'the choice is not remembered over the default');
   assert.deepEqual(errors, []);
   await page.close();
 });
