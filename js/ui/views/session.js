@@ -9,6 +9,7 @@ import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { backLabel, links, routeOf } from '../../core/links.js';
 import { clamp, debounce, fmtClock, fmtDate, fmtDuration, fmtMinutes, percent, plural, sum } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { batteryEnergyQuestionId, batteryPrerequisite } from '../../data/ai-marking-follow-through.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
@@ -190,6 +191,9 @@ export async function mount(element, context) {
   let aiApplyingMark = null;
   const aiPart = (question) => question.question_id;
   const aiAttempt = (question) => session.attempt_ids?.[question.question_id] || `${session.session_id}:${question.question_id}`;
+  const sessionPrerequisite = (question) => session.question_ids?.includes(batteryEnergyQuestionId)
+    ? batteryPrerequisite(question, session.answers[batteryEnergyQuestionId])
+    : null;
   const aiEligible = (question) => {
     if (!api.cloudAccountId()) return false;
     return aiMarkingCandidate(question);
@@ -425,6 +429,7 @@ export async function mount(element, context) {
   async function aiStateIsCurrent(question, state, capture) {
     if (!sameAiState(question.question_id, state) || state.token !== capture.token || state.source !== capture.source || session.session_id !== capture.sessionId
       || api.cloudAccountId() !== capture.accountId || aiAttempt(question) !== capture.attemptId) return false;
+    if ((sessionPrerequisite(question)?.joules ?? null) !== (capture.prerequisite?.joules ?? null)) return false;
     if (capture.source === 'typed') {
       const answer = session.answers[question.question_id] || '';
       return answer === capture.answerText && await hashRevision(answer) === capture.revision;
@@ -461,10 +466,12 @@ export async function mount(element, context) {
         const attemptId = aiAttempt(question);
         const revision = await hashRevision(answerText);
         if (!sameAiState(questionId, state) || state.token !== token || api.cloudAccountId() !== accountId) return;
-        const capture = { token, source, accountId, sessionId, attemptId, revision, answerText };
+        const prerequisite = sessionPrerequisite(question);
+        const capture = { token, source, accountId, sessionId, attemptId, revision, answerText, prerequisite };
         const result = await requestAiMarking({
           action: 'score', questionId: aiPart(question), attemptId, revision: `${session.started_at}:${revision}`, answerText,
-        });
+          ...(prerequisite ? { prerequisite } : {}),
+        }, prerequisite ? { owner: accountId } : undefined);
         const current = await aiStateIsCurrent(question, state, capture);
         if (!sameAiState(questionId, state)) return;
         if (!current) return invalidateAi(questionId, 'Your answer or account changed. Request a new suggestion.');
@@ -513,7 +520,10 @@ export async function mount(element, context) {
     const state = question && aiState(question);
     if (!question || !state || state.phase !== 'confirm-image' || !state.snapshot || state.pending) return;
     const snapshot = state.snapshot;
-    const capture = { token: state.token, source: state.source === 'paper' ? 'paper' : 'ink', accountId: state.accountId, sessionId: session.session_id, attemptId: snapshot.attemptId, snapshot };
+    const capture = {
+      token: state.token, source: state.source === 'paper' ? 'paper' : 'ink', accountId: state.accountId,
+      sessionId: session.session_id, attemptId: snapshot.attemptId, snapshot, prerequisite: sessionPrerequisite(question),
+    };
     const isActive = () => sameAiState(questionId, state) && state.token === capture.token;
     state.pending = true;
     state.phase = 'scoring';
@@ -525,7 +535,8 @@ export async function mount(element, context) {
       const result = await requestAiMarking({
         action: 'score', questionId: aiPart(question), attemptId: capture.attemptId,
         revision: `${session.started_at}:${capture.source === 'paper' ? `paper-${snapshot.revision}` : snapshot.revision}`, image: snapshot.image,
-      });
+        ...(capture.prerequisite ? { prerequisite: capture.prerequisite } : {}),
+      }, capture.prerequisite ? { owner: capture.accountId } : undefined);
       const current = await aiStateIsCurrent(question, state, capture);
       if (!isActive()) return;
       if (!current) return invalidateAi(questionId, 'Your handwriting or account changed. Request a new suggestion.');

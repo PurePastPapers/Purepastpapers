@@ -18,7 +18,7 @@ const asPaper = 'EDX_8MA0_2021_NOVEMBER_21';
 const asQuestion = asPaper + '_Q03_U03';
 
 async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'maths', {
-  failFirstCatalogue = false, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
+  failFirstCatalogue = false, failFirstQuestionId = null, initialProgress = { enrolled_subjects: [subjectId] }, otherPacks = [],
 } = {}) {
   const pack = JSON.parse(readFileSync(new URL(`../data/packs/${slug}/${paperId}.json`, import.meta.url)));
   const questionMarks = Object.fromEntries(pack.questions.map(question => [question.question_id, question.marks]));
@@ -37,6 +37,7 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
       let stamp = '2026-11-30T10:00:00Z';
       let paying = false;
       let failNextCatalogue = ${failFirstCatalogue};
+      let failedFirstQuestion = false;
       export function createClient() {
         return {
           auth: {
@@ -77,6 +78,10 @@ async function mockAccount(page, paperId = paper, subjectId = subject, slug = 'm
                 qualifications: ${JSON.stringify([...new Set(pack.questions.map(question => question.qualification_code))])},
                 questions: [{ id: '${vector}', requiresAnswerImage: false }],
               } };
+              if (!failedFirstQuestion && body.questionId === ${JSON.stringify(failFirstQuestionId)}) {
+                failedFirstQuestion = true;
+                return { data: { status: 'failed' } };
+              }
               if (paying) throw Error('AI requests overlapped');
               paying = true;
               await new Promise(resolve => setTimeout(resolve, 150));
@@ -655,3 +660,57 @@ test('Data Hub AI feedback tab lists saved feedback and survives a reload', {
   }
 });
 
+
+test('linked Physics retry and test review use only the earlier energy from the selected attempt', {
+  skip: !chromium,
+  timeout: 90000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    const subjectId = 'EDX_ALEVEL_PHYS_9PH0';
+    const paperId = 'EDX_8PH0_2016_JUNE_01';
+    const energy = paperId + '_Q14_U01';
+    const charge = paperId + '_Q14_U02';
+    const pack = JSON.parse(readFileSync(new URL(`../data/packs/physics/${paperId}.json`, import.meta.url)));
+    browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+    const page = await browser.newPage();
+    await mockAccount(page, paperId, subjectId, 'physics', { failFirstQuestionId: charge });
+    await page.route('**/data/packs/physics/' + paperId + '.json', route => route.fulfill({
+      json: { ...pack, questions: pack.questions.filter(q => [energy, charge].includes(q.question_id)) },
+    }));
+    await page.goto(base + '/#/practice?subject=' + subjectId + '&mode=individual');
+    const part = id => page.locator('.qgroup__part', { has: page.locator(`textarea[data-answer="${id}"]`) });
+    const energyPanel = part(energy);
+    const chargePanel = part(charge);
+    await energyPanel.locator('textarea').fill('My calculation gives 20 kJ');
+    await energyPanel.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await energyPanel.getByRole('button', { name: 'Use 1/1', exact: true }).click();
+    await energyPanel.getByText('Saved 1 out of 1').waitFor();
+    await chargePanel.locator('textarea').fill('Q = 20000 / 3.82 = 5236 C');
+    await chargePanel.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await chargePanel.getByText(/Could not create a suggestion/).waitFor();
+    await chargePanel.getByRole('button', { name: 'Retry AI marking', exact: true }).click();
+    await chargePanel.getByText('Suggested mark: 2 out of 2').waitFor();
+
+    await page.getByRole('tab', { name: 'Build a test', exact: true }).click();
+    await page.locator('[data-minutes-input]').fill('8');
+    await page.locator('[data-minutes-input]').press('Tab');
+    await page.getByRole('button', { name: 'Start test', exact: true }).click();
+    await page.locator(`textarea[data-answer="${energy}"]`).fill('25 kJ');
+    await page.locator(`textarea[data-answer="${charge}"]`).fill('6545 C');
+    await page.locator('.runner__bar [data-finish]').click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+    const panel = page.locator(`[data-ai-panel="${charge}"]`);
+    await panel.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+    await panel.getByText('Suggested mark: 2 out of 2').waitFor();
+    const calls = await page.evaluate(id => window.aiFixtureCalls.filter(item => item.action === 'score' && item.questionId === id), charge);
+    assert.deepEqual(calls.map(item => item.prerequisite), [20000, 20000, 25000].map(joules => ({ questionId: energy, joules })));
+    assert.ok(calls.every(call => !JSON.stringify(call).includes('My calculation gives')));
+    assert.equal(calls[0].attemptId, calls[1].attemptId);
+    assert.notEqual(calls[0].attemptId, calls[2].attemptId);
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});

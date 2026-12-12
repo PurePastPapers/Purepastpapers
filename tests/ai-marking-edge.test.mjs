@@ -5,7 +5,8 @@ import { aiMarkingCandidate } from '../js/data/ai-marking.js';
 import { createMarkingHandler } from '../supabase/functions/ai-marking/handler.ts';
 import { resolveEvidence } from '../supabase/functions/ai-marking/evidence.ts';
 import { validateMark } from '../supabase/functions/ai-marking/openai.ts';
-import { answerImage } from '../supabase/functions/ai-marking/security.ts';
+import { answerImage, cacheCrypto } from '../supabase/functions/ai-marking/security.ts';
+import { batteryChargeQuestionId, batteryEnergyQuestionId, motorResistanceQuestionId } from '../js/data/ai-marking-follow-through.js';
 
 const userId = '34000000-0000-4000-8000-000000000001';
 const sessionId = '34000000-0000-4000-8000-000000000002';
@@ -33,6 +34,7 @@ function mockedEdge(options = {}) {
   const pending = new Set();
   const providerResponses = [...(options.providerResponses || [])];
   let assetFailures = options.assetFailures || 0;
+  let legacyAbstention = options.legacyAbstention;
   const access = options.access ?? true;
   const handler = createMarkingHandler(name => Object.hasOwn(options.config ?? {}, name) ? options.config[name] : config[name], async (url, request) => {
     const parsed = new URL(url);
@@ -82,6 +84,11 @@ function mockedEdge(options = {}) {
     if (endpoint === 'ai_marking_reserve') {
       assert.equal(body.p_session_id, sessionId);
       if (options.reservation) return Response.json({ status: options.reservation });
+      if (legacyAbstention) {
+        legacyAbstention = false;
+        const crypt = await cacheCrypto(config.PPP_AI_MARKING_OPENAI_API_KEY);
+        cache.set(body.p_key, await crypt.encrypt(body.p_key, { status: 'abstained' }));
+      }
       if (cache.has(body.p_key)) return Response.json({ status: 'cached', payload: cache.get(body.p_key) });
       if (pending.has(body.p_key)) return Response.json({ status: 'busy' });
       pending.add(body.p_key);
@@ -101,11 +108,11 @@ function mockedEdge(options = {}) {
     assert.equal(JSON.stringify(body).includes('synthetic@reachfree.co.uk'), false);
     if (options.official && body.text.format.name === 'practice_mark') {
       const content = body.input[0].content;
-      const { label, maxMarks } = options.official;
+      const { label, maxMarks, imageCount = 3 } = options.official;
       assert.equal(JSON.parse(content[0].text).label, label);
       assert.equal(JSON.parse(content[0].text).maxMarks, maxMarks);
       assert.ok(content.some(item => item.text === 'Official marking scheme'));
-      assert.ok(content.filter(item => item.type === 'input_image').length >= 3);
+      assert.ok(content.filter(item => item.type === 'input_image').length >= imageCount);
     }
     if (options.waitForModel) await options.waitForModel;
     const next = providerResponses.shift();
@@ -634,4 +641,75 @@ test('the H567 question requiring a shared table rejects missing and substituted
   const result = await tampered.send({...snapshot,action:'score',questionId,answerText:'Synthetic table analysis'});
   assert.equal(result.status,'failed');
   assert.ok(tampered.calls.every(call => call.endpoint !== 'responses'));
+});
+
+test('AS Physics battery accepts benchmark, partial credit and only the relevant typed follow-through', async () => {
+  const mock = mockedEdge({ official: { label: 'Question 14, part (a)(ii)', maxMarks: 2 } });
+  const input = { ...snapshot, questionId: batteryChargeQuestionId, action: 'score' };
+  const draftEnergy = { questionId: batteryEnergyQuestionId, joules: 20000 };
+  for (const [answerText, prerequisite, expected] of [
+    ['6.51 × 10^3 C', undefined, 2],
+    ['6545 C', undefined, 2],
+    ['Q = W/V = 6512 V', undefined, 1],
+    ['Q = 20000/3.82 = 5236 C', draftEnergy, 2],
+    ['Q = 20000/3.82 = 5236 C', undefined, 1],
+    ['Q = 20000/3.82 = 5236 C', { ...draftEnergy, questionId: motorResistanceQuestionId }, 1],
+  ]) {
+    const actual = await mock.send({ ...input, answerText, prerequisite });
+    assert.equal(actual.status, 'marked', answerText);
+    assert.deepEqual([actual.marks, actual.maxMarks], [expected, 2], answerText);
+  }
+  assert.equal(mock.calls.some(call => call.endpoint === 'responses'), false);
+  const denied = await mockedEdge({ access: false }).send({ ...input, answerText: '6512 C', prerequisite: draftEnergy });
+  assert.deepEqual(denied, { code: 403, status: 'unavailable' });
+});
+
+test('independent motor resistance gives two, one or zero marks with the exact official cap', async () => {
+  const mock = mockedEdge({ official: { label: 'Question 11, part (b)', maxMarks: 2, imageCount: 2 } });
+  const input = { ...snapshot, questionId: motorResistanceQuestionId, action: 'score' };
+  for (const [answerText, expected] of [
+    ['R = 55 / 24² = 0.095 Ω', 2],
+    ['95.5 mΩ', 2],
+    ['R = P / I² = 0.095 V', 1],
+    ['4 Ω', 0],
+  ]) {
+    const actual = await mock.send({ ...input, answerText });
+    assert.equal(actual.status, 'marked', answerText);
+    assert.deepEqual([actual.marks, actual.maxMarks], [expected, 2], answerText);
+  }
+  assert.equal(mock.calls.some(call => call.endpoint === 'responses'), false);
+});
+
+test('invalid provider response is retryable; valid wrong work earns zero and a genuine review remains visible', async () => {
+  const mock = mockedEdge({
+    official: { label: 'Question 11, part (b)', maxMarks: 2, imageCount: 2 },
+    providerResponses: [
+      mark(point('1', 1, 'Made-up quote'), point('2', 0)),
+      mark(point('2', 0), point('1', 0)),
+      { status: 'abstained', points: [] },
+    ],
+  });
+  const input = { ...snapshot, action: 'score', questionId: motorResistanceQuestionId, answerText: 'I tried applying the gravitational potential energy formula.' };
+  assert.equal((await mock.send(input)).status, 'failed');
+  assert.equal(mock.cache.size, 0);
+  const retry = await mock.send(input);
+  assert.equal(retry.status, 'marked');
+  assert.equal(retry.marks, 0);
+  assert.deepEqual(retry.points.map(p => p.id), ['1', '2']);
+  assert.deepEqual(await mock.send(input), retry);
+  assert.equal((await mock.send({ ...input, revision: 'unreadable' })).status, 'abstained');
+  assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 3);
+});
+
+test('an explicit retry bypasses a legacy cached abstention while preserving a checked verdict', async () => {
+  const mock = mockedEdge({
+    official: { label: 'Question 11, part (b)', maxMarks: 2, imageCount: 2 },
+    legacyAbstention: true,
+    providerResponses: [mark(point('1', 0), point('2', 0))],
+  });
+  const input = { ...snapshot, action: 'score', questionId: motorResistanceQuestionId, answerText: 'I tried using gravitational potential energy.' };
+  const result = await mock.send(input);
+  assert.deepEqual([result.status, result.marks], ['marked', 0]);
+  assert.deepEqual(await mock.send(input), result);
+  assert.equal(mock.calls.filter(call => call.endpoint === 'responses').length, 1);
 });
