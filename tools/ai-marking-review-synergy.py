@@ -19,6 +19,7 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools.boards.aqa import gcse_stem_bank as archive  # noqa: E402
+from tools.boards.aqa.science_choice_rows import complete_single_choice  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 
 SHARDS = {
@@ -39,6 +40,26 @@ ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
     'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
 }
+# Each exact choice also has to pass the official source, crop and tariff checks.
+APPROVED_ARCHIVE_CHOICES = frozenset({
+    *archive.REVIEWED_CHOICE_ENDS,
+    'AQA_8461_2022_JUNE_1F_Q01_3',
+    'AQA_8461_2022_JUNE_1F_Q01_5',
+    'AQA_8461_2022_JUNE_1F_Q05_5',
+    'AQA_8461_2022_JUNE_1F_Q07_4',
+    'AQA_8461_2022_JUNE_1H_Q01_4',
+    'AQA_8461_2023_JUNE_1F_Q01_8',
+    'AQA_8461_2023_JUNE_1F_Q04_3',
+    'AQA_8461_2023_JUNE_1F_Q02_1',
+    'AQA_8461_2023_JUNE_1F_Q02_7',
+    'AQA_8461_2023_JUNE_1F_Q02_8',
+    'AQA_8461_2023_JUNE_1F_Q05_2',
+    'AQA_8461_2023_JUNE_2F_Q01_1',
+    'AQA_8461_2023_JUNE_2F_Q01_5',
+    'AQA_8461_2023_JUNE_2F_Q01_7',
+    'AQA_8461_2024_JUNE_2F_Q01_3',
+    'AQA_8461_2024_JUNE_2F_Q02_1',
+})
 ARCHIVE_VISUAL_HOLDS = {
     'AQA_8465_2022_JUNE_3F_Q01_1': 'question crop omits the sentence to complete',
     'AQA_8465_2023_JUNE_1F_Q07_3': 'stem includes an adjacent answer field',
@@ -229,7 +250,7 @@ def archive_boundary_hold(question, questions):
     return None
 
 
-def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review):
+def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review, allow_choice=False):
     label, marks, pid = q.get('part_label', ''), q['marks'], paper['paper_id']
     p, context = q['provenance'], q.get('context', {})
     if (not PART.fullmatch(label) or q['question_id'] != archive.part_id(pid, label)
@@ -278,7 +299,10 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
         scheme_text = ' '.join(region_text(sdoc, region) for region in scheme['regions'])
         if IMPLICIT_REFERENCE.search(' '.join((question_text, context_text, scheme_text))):
             return 'additional or preceding evidence not verified'
-        if re.search(r'\b(?:tick|choose|select|match)\b', question_text, re.I):
+        if re.search(r'\b(?:tick|choose|select|match)\b', question_text, re.I) and (
+                not allow_choice or not complete_single_choice(
+                    unit, scheme, qdoc, positions, archive.layout.lines,
+                    archive.REVIEWED_CHOICE_ENDS.get(q['question_id']))):
             return 'option-based crop awaits boundary and option-completeness review'
     images = [
         (q['content']['question_image_url'], qdoc, unit['regions']),
@@ -314,7 +338,7 @@ def published_bundle(bank, pid):
     return json.loads(raw)['assets']
 
 
-def audit(cache, fetch, bundles, shard, allow_published, selection):
+def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False):
     subject, bank, qualification, year, component = SHARDS[shard]
     paper_pattern = re.compile(rf'AQA_{qualification}_{year}_JUNE_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
@@ -343,7 +367,7 @@ def audit(cache, fetch, bundles, shard, allow_published, selection):
                     raise ValueError(f'{pid}: local bundle missing or outside the marker limit')
                 with fitz.open(qpath) as qdoc, fitz.open(spath) as sdoc:
                     selected, held = audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc,
-                                                 subject, bank, qualification, year, shard)
+                                                 subject, bank, qualification, year, shard, verified_choices)
             except (OSError, ValueError) as error:
                 counts[pid] = {'eligible': 0, 'unverified': len(pack['questions']), 'reason': str(error)}
                 continue
@@ -354,7 +378,7 @@ def audit(cache, fetch, bundles, shard, allow_published, selection):
     return results
 
 
-def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard):
+def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard, verified_choices=False):
     pid = paper['paper_id']
     if (not covers_document(qdoc, qualification, year, paper['paper_code'], False)
             or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
@@ -362,6 +386,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
+    archive.restore_reviewed_biology_regions(pid, source_hashes[0], units)
     positions = label_positions(qdoc)
     schemes, _ = archive.schemes.extract(spath, units)
     by_label = {unit['label']: unit for unit in units}
@@ -382,7 +407,8 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
                 held[reason] += 1
                 continue
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
-                             positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025')
+                             positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
+                             verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES)
         if isinstance(outcome, str):
             held[outcome] += 1
         else:
@@ -399,12 +425,13 @@ if __name__ == '__main__':
     parser.add_argument('--bundles', type=Path, help='Directory of the canonical published image bundles.')
     parser.add_argument('--published-bundles', action='store_true',
                         help='Use the official site bundles when local copies are missing and discard fetched PDFs per paper.')
+    parser.add_argument('--verified-choices', action='store_true', help='Include the individually reviewed archive choices.')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     result = {}
     for shard in args.shard or ['synergy-2025']:
         bundles = args.bundles or ROOT / 'data' / f'{SHARDS[shard][1]}-assets'
-        result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper)))
+        result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper), args.verified_choices))
     # Executable module for the statically served browser and Supabase bundle.
     print('// Generated by tools/ai-marking-review-synergy.py.')
     print('export default ' + json.dumps(result, indent=2, sort_keys=True) + ';')
