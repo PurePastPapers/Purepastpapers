@@ -1,6 +1,6 @@
 // Explicit, authenticated requests to the server-side AI marking function.
 // Only capability checks run without a student's explicit marking action.
-import { aiMarkingCandidate, aiMarkingEvidenceGap } from './ai-marking-evidence.js?v=combined-question-1';
+import { aiMarkingCandidate, aiMarkingEvidenceGap } from './ai-marking-evidence.js?v=synergy-review-1';
 export { aiMarkingCandidate };
 import { getClient } from './adapters/supabase-adapter.js';
 
@@ -35,10 +35,16 @@ function validateRequest(payload) {
   return payload;
 }
 
-export async function requestAiMarking(payload) {
+export async function requestAiMarking(payload, { owner = null } = {}) {
   const body = validateRequest(payload);
   const client = await getClient();
-  const { data, error } = await client.functions.invoke(FUNCTION_NAME, { body });
+  let headers;
+  if (owner) {
+    const { data } = await client.auth.getSession();
+    if (data?.session?.user?.id !== owner) throw new Error('Your account changed.');
+    headers = { Authorization: 'Bearer ' + data.session.access_token };
+  }
+  const { data, error } = await client.functions.invoke(FUNCTION_NAME, { body, headers });
   // The server returns logical states as JSON, even when the HTTP status is an error.
   if (data && typeof data === 'object' && typeof data.status === 'string') return data;
   if (body.action === 'catalogue' && error?.context?.status >= 500) {
@@ -52,8 +58,8 @@ export async function requestAiMarking(payload) {
   throw new Error('AI marking is unavailable right now.');
 }
 
-export async function requestAiMarkingCatalogue() {
-  const result = await requestAiMarking({ action: 'catalogue' });
+export async function requestAiMarkingCatalogue(options) {
+  const result = await requestAiMarking({ action: 'catalogue' }, options);
   if (result.status === 'failed') throw new Error('Could not check AI marking availability.');
   return {
     entitled: result.status === 'available',

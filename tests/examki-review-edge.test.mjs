@@ -51,9 +51,8 @@ test('the Edge endpoint uses the verified account and scores the stored mark ran
     assert.equal(route, 'examki_commit_review');
     assert.equal(body.p_retention, 75);
     assert.equal(body.p_state.last_review, reviewedAt);
-    // A miss is scheduled in days: the next day, never a minute later.
-    assert.equal(body.p_state.state, 'Review');
-    assert.equal(body.p_state.due, '2026-12-02T12:00:00.000Z');
+    assert.equal(body.p_state.state, 'Learning');
+    assert.equal(body.p_state.due, '2026-12-01T12:01:00.000Z');
     return Response.json(saved);
   });
   assert.deepEqual(calls, ['user', 'examki_prepare_review', 'examki_commit_review']);

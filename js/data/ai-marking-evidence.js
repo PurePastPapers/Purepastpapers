@@ -1,5 +1,16 @@
 import reviewedContext from './ai-marking-reviewed-context.js';
 import chemistryReview from './ai-marking-chemistry-review.js';
+import synergyReview from './ai-marking-synergy-review.js';
+import gcseScienceReview from './ai-marking-gcse-science-review.js';
+import gcseScienceArchiveReview from './ai-marking-gcse-science-archive-review.js';
+
+const reviewedSciencePapers = { ...gcseScienceArchiveReview, ...gcseScienceReview, ...synergyReview };
+const reviewedScienceBanks = {
+  AQA_GCSE_COMBSCI_8465: { bank: 'aqasynergy', code: '8465' },
+  AQA_GCSE_COMBSCI_8464: { bank: 'aqatrilogy', code: '8464' },
+  AQA_GCSE_CHEM_8462: { bank: 'aqagcsechem', code: '8462' },
+  AQA_GCSE_BIOL_8461: { bank: 'aqagcsebio', code: '8461' },
+};
 
 export const evidenceHolds = new Set([
   'AQA_7405_2019_JUNE_02_Q02_3', 'AQA_7405_2020_NOVEMBER_02_Q02_3',
@@ -57,8 +68,44 @@ function verifiedContext(q) {
   return record;
 }
 
+function scienceReview(q) {
+  if (!Object.hasOwn(reviewedScienceBanks, q?.subject_id)) return null;
+  const { bank, code } = reviewedScienceBanks[q.subject_id];
+  if (typeof q.paper_id !== 'string' || !q.paper_id.startsWith(`AQA_${code}_`) ||
+      !Object.hasOwn(reviewedSciencePapers, q.paper_id)) return null;
+  const paper = reviewedSciencePapers[q.paper_id];
+  if (!Object.hasOwn(paper.parts, q.question_id)) return null;
+  return { bank, code, paper, part: paper.parts[q.question_id] };
+}
+
+function verifiedScienceCrops(q, review = scienceReview(q)) {
+  if (!review) return null;
+  const { bank, code, paper, part } = review;
+  if (q.level !== 'GCSE' || q.qualification_code !== code || q.source_type !== 'real_past_paper' ||
+      q.marks !== part.marks || q.scheme_scope !== 'part' || q.part_label !== part.label ||
+      q.scheme_question_number !== part.label || q.question_number !== String(Number(part.label.split('.')[0])) ||
+      q.depends_on_question_ids?.length || q.response_type ||
+      q.provenance?.printed_tariffs?.length !== 1 || q.provenance.printed_tariffs[0] !== part.marks ||
+      q.provenance.question_source_sha256 !== paper.questionSource ||
+      q.provenance.scheme_source_sha256 !== paper.schemeSource) return null;
+  const context = q.context || {};
+  if (Object.keys(context).some(field => !['full_question_pdf_url', 'full_scheme_pdf_url',
+    'official_scheme_required', 'stem_image_url'].includes(field))) return null;
+  const base = `assets/${bank}/${q.paper_id}/`;
+  const name = `Q${part.label.replace('.', '_')}`;
+  const question = `${name}.webp`;
+  const scheme = `${name}_scheme.webp`;
+  if (q.content?.question_image_url !== base + question || q.content?.mark_scheme_image_url !== base + scheme) return null;
+  const stem = context.stem_image_url;
+  if (stem != null && (typeof stem !== 'string' || !stem.startsWith(base) ||
+      !/^CTX_[a-f0-9]+\.webp$/.test(stem.slice(base.length)))) return null;
+  const names = stem ? [question, scheme, stem.slice(base.length)] : [question, scheme];
+  return Object.keys(part.assets).length === names.length && names.every(asset => Object.hasOwn(part.assets, asset))
+    ? part.assets : null;
+}
+
 export function reviewedOfficialCrops(q) {
-  return verifiedContext(q)?.assets || reviewedChemistryCrops(q);
+  return verifiedContext(q)?.assets || reviewedChemistryCrops(q) || verifiedScienceCrops(q);
 }
 
 // Some papers deliberately keep every part as one scoring unit. Its display
@@ -88,7 +135,9 @@ export function aiMarkingEvidenceGap(q) {
       (q.part_label || !['question', 'whole_question', 'full_question'].includes(q.scheme_scope))) {
     return 'scheme scope does not establish the selected part';
   }
-  if (!hasReviewedSource(q) || q.provenance.scheme_fallback ||
+  const sourceReview = scienceReview(q);
+  if (sourceReview && !verifiedScienceCrops(q, sourceReview)) return 'reviewed shared evidence missing or changed';
+  if ((!sourceReview && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
       !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {

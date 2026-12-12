@@ -11,7 +11,7 @@ import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import * as accountDrafts from '../../data/account-drafts.js';
-import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=combined-question-1';
+import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
 import { countByNode, filterQuestionCards, filterQuestions } from '../../engine/filter-engine.js';

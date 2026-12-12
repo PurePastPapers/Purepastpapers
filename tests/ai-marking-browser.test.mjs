@@ -112,6 +112,74 @@ async function writeWithPen(container) {
   });
 }
 
+const reviewedScienceFixtures = [
+  ['archive Biology', 'aqagcsebio', 'AQA_GCSE_BIOL_8461', 'AQA_8461_2022_JUNE_1F', '_Q07_9',
+    'Water moves out of the potato cells by osmosis because the solution outside the cells is more concentrated.'],
+  ['archive Chemistry', 'aqagcsechem', 'AQA_GCSE_CHEM_8462', 'AQA_8462_2022_JUNE_2F', '_Q10_2',
+    'Mass equals density times volume, so the carton has a mass of 0.40 times 40, or 16 g.'],
+  ['archive Synergy', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2023_JUNE_4F', '_Q03_6',
+    'Power equals voltage times current. 3.0 × 0.25 = 0.75 W.'],
+  ['Synergy', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2025_JUNE_3F', '_Q09_2',
+    'Carbon is oxidised because it gains oxygen.'],
+  ['Chemistry', 'aqagcsechem', 'AQA_GCSE_CHEM_8462', 'AQA_8462_2024_JUNE_1F', '_Q03_6',
+    '25 cm³ is 0.025 dm³, so 6.75 g divided by 0.025 dm³ is 270 g/dm³.'],
+  ['Trilogy', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2024_JUNE_B1F', '_Q06_2',
+    "Heat the drink with Benedict’s solution. A brick-red colour is a positive result."],
+];
+
+for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewedScienceFixtures) {
+  test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
+    skip: chromium ? false : 'Playwright is not installed',
+    timeout: 60_000,
+  }, async () => {
+    const { server, base } = await startTestServer();
+    let browser;
+    try {
+      const questionId = paperId + suffix;
+      const pack = JSON.parse(readFileSync(new URL(
+        '../data/packs/' + bank + '/' + paperId + '.json', import.meta.url)));
+      const question = pack.questions.find(item => item.question_id === questionId);
+      const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=individual';
+      const max = question.marks;
+      browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
+      const page = await browser.newPage();
+      await mockAccount(page, paperId, subjectId, bank, {
+        initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: 'Foundation' } } },
+      });
+      await page.route('**/data/packs/' + bank + '/' + paperId + '.json', route => route.fulfill({
+        json: { ...pack, questions: [question] },
+      }));
+      await page.goto(pageUrl);
+      const card = page.locator('[data-card="' + questionId + '"]');
+      await card.waitFor();
+      const answer = card.locator('textarea[data-answer]');
+      if (!(await answer.isVisible())) await card.locator('[data-open]').click();
+      await answer.fill(syntheticAnswer);
+      await card.getByRole('button', { name: 'Mark with AI', exact: true }).click();
+      await card.getByText(`Suggested mark: ${max} out of ${max}`).waitFor();
+      await card.getByRole('button', { name: `Use ${max}/${max}`, exact: true }).click();
+      await card.getByText(`Saved ${max} out of ${max}`).waitFor();
+
+      await page.getByRole('tab', { name: 'Build a test', exact: true }).click();
+      await page.getByRole('button', { name: 'Start test', exact: true }).click();
+      await page.locator('textarea[data-answer="' + questionId + '"]').fill(syntheticAnswer);
+      await page.locator('.runner__bar [data-finish]').click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click();
+      const batch = page.getByRole('region', { name: 'AI marking for this attempt' });
+      await batch.getByRole('button', { name: 'Mark typed answers with AI' }).click();
+      await batch.getByText(`Suggested total: ${max} out of ${max}`).waitFor();
+      await batch.getByRole('button', { name: 'Use these marks' }).click();
+      await page.getByRole('button', { name: 'Save results' }).click();
+      await page.getByRole('heading', { name: `${max} / ${max}`, exact: true }).waitFor();
+      assert.deepEqual(await page.evaluate(() => window.aiFixtureCalls.filter(call => call.action === 'score')
+        .map(call => call.questionId)), [questionId, questionId]);
+    } finally {
+      await browser?.close();
+      server.kill();
+    }
+  });
+}
+
 test('AI marking is available before the scheme in Practice and reviews test answers in order', {
   skip: chromium ? false : 'Playwright is not installed',
   timeout: 90_000,

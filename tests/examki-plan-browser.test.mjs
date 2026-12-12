@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PRIVACY_POLICY_VERSION } from '../js/config/privacy.config.js';
+import { rateExamkiCard } from '../js/examki/scheduler.js';
 import { startTestServer } from './helpers/server.mjs';
 
 let playwright;
 try { playwright = createRequire(import.meta.url)('playwright'); } catch {}
 
 const subject = 'EXAMKI_PLAN';
+const otherSubject = 'EXAMKI_OTHER';
 const paper = 'EXAMKI_PLAN_PAPER';
 const question = (id, point, marks, text) => ({
   question_id: id, subject_id: subject, paper_id: paper, question_number: id, source_type: 'real_past_paper',
@@ -22,7 +24,8 @@ const questions = [
   question('b1-q2', 'B1', 2, 'Another geometry question.'),
 ];
 const data = new Map([
-  ['/data/subjects.json', [{ subject_id: subject, subject: 'Planner Maths', level: 'A-Level' }]],
+  ['/data/subjects.json', [{ subject_id: subject, subject: 'Planner Maths', level: 'A-Level' },
+    { subject_id: otherSubject, subject: 'Other subject', level: 'A-Level' }]],
   ['/data/packs/index.json', { packs: [] }],
   [`/data/questions/${subject}.json`, questions],
   [`/data/papers/${subject}.json`, [{ paper_id: paper, subject_id: subject, paper_type: 'real_past_paper', year: 2024,
@@ -58,17 +61,17 @@ async function fixture(context, base) {
   const now = Date.now();
   const day = 86_400_000;
   const state = {
-    retention: 75,
+    now, retention: 75,
     reviews: [],
     cards: [{ question_id: 'card-q', subject_id: subject, max_marks: 2, revision: 0, due_at: new Date(now - day).toISOString(),
       enrolled_at: new Date(now - 2 * day).toISOString(), phase: null, stability: null, reps: null, lapses: null, last_review: null }],
     row: {
       user_id: authId, updated_at: new Date(now - day).toISOString(),
       progress: {
-        enrolled_subjects: [subject],
-        preferences: { examki: { dailyMinutes: 5 } },
+        enrolled_subjects: [subject, otherSubject],
+        preferences: { examki: { dailyMinutes: 5 }, examkiWalkthroughSeen: true },
         question_attempts: [{ attempt_id: 'history', question_id: 'card-q', subject_id: subject, source_type: 'real_past_paper',
-          marks_awarded: 1, max_marks: 2, timestamp: new Date(now - 2 * day).toISOString() }],
+          marks_awarded: 1, max_marks: 2, timestamp: new Date(now).toISOString() }],
       },
     },
   };
@@ -83,6 +86,7 @@ async function fixture(context, base) {
     if (url.origin === base) {
       if (path === '/data/cache-manifest.json') return reply(null, 404);
       if (data.has(path)) return reply(data.get(path));
+      if (path.includes(otherSubject)) return reply(path.includes('/specs/') ? { sections: [] } : []);
       return route.continue();
     }
     if (url.hostname !== `${project}.supabase.co`) return route.abort();
@@ -98,22 +102,24 @@ async function fixture(context, base) {
     }
     if (path.endsWith('/examki_status')) return reply({ enabled: true, retention: state.retention });
     if (path.endsWith('/examki_queue')) {
-      return reply({ retention: state.retention, as_of: new Date().toISOString(), cards: state.cards, reviews: state.reviews });
+      return reply({ retention: state.retention, as_of: new Date(state.now).toISOString(), cards: state.cards, reviews: state.reviews });
     }
     if (path.endsWith('/examki_set_retention')) return reply({ retention: state.retention });
     if (path.endsWith('/examki-review')) {
       const body = req.postDataJSON();
       const card = state.cards.find(({ question_id }) => question_id === body.questionId);
-      const good = body.marks === card.max_marks && body.unaided;
-      const reviewedAt = new Date().toISOString();
+      const { card: scheduled, log } = rateExamkiCard({
+        state: card.state, marksAwarded: body.marks, maxMarks: card.max_marks, unaided: body.unaided,
+        reviewedAt: state.now, retention: state.retention,
+      });
+      assert.equal(body.revision, card.revision);
+      assert.ok(Date.parse(card.due_at) <= state.now);
       card.revision += 1;
-      card.due_at = new Date(Date.now() + (good ? 3 : 1) * day).toISOString();
-      card.last_review = reviewedAt;
-      card.stability = good ? 2.3 : 0.2;
-      card.phase = 'Review';
+      card.state = scheduled;
+      card.due_at = scheduled.due;
       state.reviews.push({ question_id: card.question_id, marks: body.marks, max_marks: card.max_marks,
-        rating: good ? 'Good' : 'Again', unaided: body.unaided, reviewed_at: reviewedAt });
-      return reply({ status: 'saved', rating: good ? 'Good' : 'Again', due_at: card.due_at, revision: card.revision,
+        rating: log.rating, unaided: body.unaided, reviewed_at: log.review });
+      return reply({ status: 'saved', rating: log.rating, due_at: card.due_at, revision: card.revision,
         marks: body.marks, max_marks: card.max_marks });
     }
     if (path.endsWith('/teacher_status')) return reply({ is_teacher: false });
@@ -124,136 +130,110 @@ async function fixture(context, base) {
   return state;
 }
 
-test('Examki plans a day: due review first, fresh questions saved to progress, a finish line and settings', {
+test('Examki shows only due mistakes and keeps the original scheduling and progress', {
   skip: !playwright && 'Playwright is not installed', timeout: 60_000,
-}, async () => {
+}, async t => {
   const { server, base } = await startTestServer();
-  let browser;
-  try {
-    browser = await playwright.chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PPP_CHROMIUM_EXECUTABLE } : {});
-    const desktop = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-    const state = await fixture(desktop, base);
-    const page = await desktop.newPage();
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`${base}/#/complete/examki`);
+  t.after(() => server.kill());
+  const engine = process.env.PPP_EXAMKI_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+  const executablePath = process.env.PPP_EXAMKI_EXECUTABLE
+    || (engine === 'chromium' ? process.env.PPP_CHROMIUM_EXECUTABLE : undefined);
+  const browser = await playwright[engine].launch(executablePath ? { executablePath } : {});
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true });
+  const state = await fixture(context, base);
+  const initialCards = state.cards.splice(0);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base + '/#/complete/examki');
+  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  assert.ok(await page.getByText('No reviews due.').isVisible());
+  assert.equal(await page.locator('[data-start], progress').count(), 0);
+  assert.doesNotMatch(await page.locator('.examki').innerText(), /minutes|fresh questions|untouched topics/i);
 
-    // Home: the plan and settings, no question.
-    await page.getByRole('heading', { name: 'Today’s plan' }).waitFor();
-    assert.ok(await page.getByText('0 questions done', { exact: false }).isVisible());
-    assert.ok(await page.getByRole('heading', { name: 'Up next' }).isVisible());
-    assert.equal(await page.locator('.examki__review').count(), 0, 'the home screen holds no question');
-    assert.equal(await page.getByText('Algebra skills').count(), 0, 'closed priorities name no topic');
-    await page.getByRole('link', { name: 'Start today’s plan' }).click();
+  await page.getByRole('link', { name: 'Study A-Level Planner Maths' }).click();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  assert.ok(await page.getByText('A-Level Planner Maths only').isVisible());
+  assert.equal(await page.locator('.examki__review').count(), 0);
 
-    // Study: progress, the question and an exit only.
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-    assert.match(page.url(), /#\/complete\/examki\/study$/);
-    assert.ok(await page.getByRole('link', { name: 'Exit' }).isVisible());
-    assert.ok(await page.getByText('0 questions done', { exact: false }).isVisible());
-    for (const away of ['Today’s plan', 'Up next', 'Reviews due in the coming fortnight']) {
-      assert.equal(await page.getByRole('heading', { name: away }).count(), 0, `${away} stays on the home screen`);
-    }
-    assert.equal(await page.getByText('Plan settings', { exact: true }).count(), 0);
-    assert.equal(await page.locator('nav .sidebar, .sidebar:visible').count(), 0, 'the site navigation is hidden while studying');
-    assert.equal(await page.locator('.examki__review .examki__kind').textContent(), 'Review', 'the due review comes first');
-    assert.ok(await page.getByText('A question you missed before.').isVisible());
-    assert.equal(await page.getByText('Algebra skills').count(), 0, 'no topic name sits beside an unanswered question');
+  // The existing database enrolment flow has produced one actually missed card. The other
+  // subject and fresh questions remain in the catalogue and have no due card.
+  initialCards[0].due_at = new Date(state.now).toISOString();
+  state.cards.push(...initialCards);
+  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+  assert.ok(await page.getByText('A question you missed before.').isVisible());
+  assert.equal(await page.getByText('Algebra skills').count(), 0);
+  assert.equal(await page.getByText('Fresh algebra question.').count(), 0);
+  assert.doesNotMatch(await page.locator('.examki').innerText(), /minutes|fresh questions|untouched topics/i);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
-    await page.getByRole('button', { name: 'Show mark scheme' }).click();
-    await page.getByRole('button', { name: 'One mark more' }).click();
-    await page.getByRole('button', { name: 'One mark more' }).click();
-    await page.getByRole('checkbox').check();
-    await page.getByRole('button', { name: 'Save review' }).click();
-    await page.getByRole('heading', { name: 'Good' }).waitFor();
-    assert.equal(await page.locator('.examki-dots li[data-full="true"]').count(), 1, 'the session shows one full-marks answer');
-    assert.equal(await page.locator('.examki__question-head[data-tone="good"]').count(), 1);
-    assert.ok(await page.locator('.examki__why').getByText('Algebra skills (A1)', { exact: false }).isVisible(),
-      'the reason names the spec point once the answer is marked');
+  const begin = () => page.getByRole('button', { name: 'Show mark scheme' }).click();
+  const next = () => page.getByRole('button', { name: 'Next question' }).click();
+  const save = () => page.getByRole('button', { name: 'Save review' }).click();
+  const more = () => page.getByRole('button', { name: 'One mark more' }).click();
+  await begin();
+  await more();
+  await page.getByRole('checkbox').check();
+  await save();
+  await page.getByRole('heading', { name: 'Again' }).waitFor();
+  assert.equal(state.reviews[0].marks, 1);
+  assert.equal(Date.parse(state.cards[0].due_at) - state.now, 60_000);
+  assert.equal(await page.locator('.examki__next-due time').getAttribute('datetime'), state.cards[0].due_at);
+  await next();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
 
-    await page.getByRole('button', { name: 'Next question' }).click();
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-    assert.ok(await page.getByText('1 question done', { exact: false }).isVisible(), 'the review counts towards today');
-    const kind = await page.locator('.examki__review .examki__kind').textContent();
-    assert.ok(['New topic', 'Weak spot', 'Fading', 'Keep fresh'].includes(kind), kind);
-    const fresh = await page.locator('.examki__part').first().innerText();
-    assert.ok(!fresh.includes('A question you missed before.'), 'a just-reviewed question is not served again');
-    await page.getByRole('textbox').first().fill('My fresh working');
-    await page.getByRole('button', { name: 'Show mark scheme' }).click();
-    assert.equal(await page.getByRole('checkbox').count(), 0, 'fresh practice has no Examki grading attestation');
-    for (const picker of await page.locator('[data-markpick]').all()) {
-      // One-mark parts use radio buttons; larger tariffs use a slider with nudge buttons.
-      if (await picker.getByRole('radio').count()) await picker.getByRole('radio', { name: /^0 out of/ }).click();
-      else await picker.getByRole('button', { name: 'One mark fewer' }).click();
-    }
-    await page.getByRole('button', { name: 'Save marks' }).click();
-    await page.getByRole('heading', { name: 'Marks dropped' }).waitFor();
-    assert.ok(await page.getByText('It joins your Examki reviews from tomorrow.').isVisible());
-    await expectEventually(() => state.row.progress.question_attempts.some((attempt) => attempt.origin === 'examki'),
-      'fresh marks are saved to progress with the Examki origin');
-    const saved = state.row.progress.question_attempts.filter((attempt) => attempt.origin === 'examki');
-    assert.ok(saved.every((attempt) => attempt.marks_awarded === 0 && attempt.group_attempt_id));
-    assert.equal(saved[0].answer, 'My fresh working');
+  // The authoritative due timestamp makes the same missed card reviewable on this visit.
+  state.now += 59_000;
+  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  state.now += 1_000;
+  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+  assert.ok(await page.getByText('A question you missed before.').isVisible());
+  await begin();
+  await more();
+  await more();
+  await page.getByRole('checkbox').check();
+  await save();
+  await page.getByRole('heading', { name: 'Good' }).waitFor();
+  assert.equal(state.reviews.length, 2);
+  assert.equal(state.cards.length, 1);
+  assert.equal(state.cards[0].revision, 2);
+  assert.ok(Date.parse(state.cards[0].due_at) > state.now + 60_000);
+  assert.equal(state.row.progress.question_attempts.length, 1);
+  assert.equal(state.row.progress.preferences.examki.dailyMinutes, 5, 'legacy preference does not drive or mutate the session');
+  await next();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  assert.equal(await page.getByText('Another geometry question.').count(), 0);
 
-    await page.getByRole('button', { name: 'Next question' }).click();
-    await page.getByRole('heading', { name: 'Done for today' }).waitFor();
-    await page.getByRole('button', { name: 'Do 10 more minutes' }).click();
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-
-    await page.getByRole('link', { name: 'Exit' }).click();
-    await page.getByRole('heading', { name: 'Today’s plan' }).waitFor();
-    assert.match(page.url(), /#\/complete\/examki$/);
-    assert.ok(await page.getByRole('link', { name: 'Continue today’s plan' }).isVisible());
-    await page.getByText('Your revision priorities').click();
-    await page.locator('.examki-priorities__list li').first().waitFor();
-    assert.ok(await page.locator('.examki-priorities__list').getByText('Algebra skills (A1)').isVisible());
-    assert.ok(await page.locator('.examki-forecast svg').count() > 0, 'the review now scheduled shows in the forecast');
-
-    await page.getByText('Plan settings', { exact: true }).click();
-    await page.getByRole('combobox', { name: 'Minutes a day' }).selectOption('30');
-    await page.getByLabel('A-Level Planner Maths').fill('2027-06-01');
-    await page.getByRole('button', { name: 'Save plan settings' }).click();
-    await page.getByText('Plan saved').waitFor();
-    await expectEventually(() => state.row.progress.preferences?.examki?.dailyMinutes === 30, 'the daily minutes are saved');
-    assert.equal(state.row.progress.preferences.examki.examDates[subject], '2027-06-01');
-    assert.equal(await page.getByRole('heading', { name: 'Study one subject' }).count(), 0, 'one subject needs no subject cards');
-
-    await page.goto(`${base}/#/complete/examki/study?subject=${subject}`);
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-    assert.ok(await page.getByText('A-Level Planner Maths only', { exact: true }).isVisible(), 'the subject session is labelled');
-    assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-tint')), 'the page takes the subject colour');
-    await page.goto(`${base}/#/complete/examki?subject=${subject}`);
-    await page.getByRole('heading', { name: 'Examki: Planner Maths' }).waitFor();
-    assert.match(await page.locator('[data-start], [data-extra]').first().getAttribute('href'), new RegExp(`study\\?subject=${subject}$`),
-      'a subject home starts a subject session');
-    await page.goto(`${base}/#/complete/examki/study?subject=NOT_MINE`);
-    await page.getByText('That subject is not in your plan', { exact: false }).waitFor();
-    assert.equal(await page.locator('.examki-focus').count(), 0);
-    assert.deepEqual(errors, []);
-
-    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await fixture(phone, base);
-    const small = await phone.newPage();
-    await small.goto(`${base}/#/complete/examki`);
-    await small.getByRole('heading', { name: 'Today’s plan' }).waitFor();
-    await small.getByText('Your revision priorities').click();
-    await small.getByText('Plan settings', { exact: true }).click();
-    await small.locator('.examki-priorities__list li').first().waitFor();
-    assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll on the phone home screen');
-    await small.getByRole('link', { name: 'Start today’s plan' }).click();
-    await small.getByRole('heading', { name: 'Answer the question' }).waitFor();
-    assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll on the phone study screen');
-  } finally {
-    await browser?.close();
-    server.kill();
-  }
+  // A different enrolled subject must not borrow this card even when it becomes due again.
+  state.now = Date.parse(state.cards[0].due_at);
+  await page.goto(base + '/#/complete/examki/study?subject=' + otherSubject);
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  assert.ok(await page.getByText('A-Level Other subject only').isVisible());
+  await page.getByRole('link', { name: 'Study all subjects' }).click();
+  await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+  assert.ok(await page.getByText('A question you missed before.').isVisible());
+  const lapseAt = state.now;
+  await begin();
+  await more();
+  await save();
+  await page.getByRole('heading', { name: 'Again' }).waitFor();
+  assert.equal(Date.parse(state.cards[0].due_at) - lapseAt, 300_000);
+  await next();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  state.now += 299_000;
+  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
+  state.now += 1_000;
+  await page.getByRole('button', { name: 'Check for reviews' }).click();
+  await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+  await page.getByRole('link', { name: 'Exit' }).click();
+  const tabs = page.getByRole('navigation', { name: 'Examki by subject' });
+  await tabs.getByRole('link', { name: 'A-Level Other subject' }).click();
+  await page.getByRole('heading', { name: 'Examki · A-Level Other subject' }).waitFor();
+  assert.equal(await page.locator('[data-start]').count(), 0);
+  assert.deepEqual(errors, []);
 });
-
-async function expectEventually(check, message, timeout = 5000) {
-  const until = Date.now() + timeout;
-  while (Date.now() < until) {
-    if (check()) return;
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-  assert.fail(message);
-}

@@ -42,6 +42,8 @@ def package_catalogue(repo, pack_path, slug, paper, *, minimum_local_bytes=0):
     # keeps the processed pack and may leave stale renders on disk under those same names.
     reviewed = set()
     for unit in json.loads(text)['questions']:
+        if unit.get('historical_only'):
+            reviewed.update(name for name in name_pattern.findall(json.dumps(unit)) if name in previous)
         for url in reviewed_urls(unit):
             if url and (match := name_pattern.fullmatch(url)):
                 reviewed.add(match[1])

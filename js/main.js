@@ -8,7 +8,7 @@ import { APP } from './config/app.config.js';
 import { isEnabled } from './config/phases.js?v=ai-marking-pilot-1';
 import { $, html, setHtml } from './core/dom.js';
 import * as api from './data/api.js';
-import * as shell from './ui/shell.js?v=examki-1';
+import * as shell from './ui/shell.js?v=examki-nav-2';
 import { tintPage } from './ui/subject-colours.js';
 import { revealOnScroll } from './ui/motion.js';
 import { installZoom } from './ui/zoom.js';
@@ -54,7 +54,7 @@ function flashcardsView() {
  * layout: 'focus'  → hides the navigation (used while sitting a paper or test)
  */
 const ROUTES = [
-  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=ai-marking-pilot-1') : import('./ui/views/landing.js?v=paper-story-1')) },
+  { path: '/', load: () => (api.isSignedIn() ? import('./ui/views/dashboard.js?v=examki-nav-2') : import('./ui/views/landing.js?v=paper-story-1')) },
   { path: '/login', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'login' } },
   { path: '/signup', load: () => import('./ui/views/auth.js?v=audit-fixes-1'), guestOnly: true, options: { mode: 'signup' } },
   { path: '/forgot-password', load: () => import('./ui/views/recovery.js'), guestOnly: true, options: { mode: 'forgot' } },
@@ -72,9 +72,9 @@ const ROUTES = [
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
-  { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-1'), auth: true },
-  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-7'), auth: true },
-  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-7'), auth: true, layout: 'focus', options: { mode: 'study' } },
+  { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-nav-2'), auth: true },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-reviews'), auth: true },
+  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-reviews'), auth: true, layout: 'focus', options: { mode: 'study' } },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
