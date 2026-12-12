@@ -1784,13 +1784,27 @@
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqgeoga/EDUQAS_C111QS_2025_SUMMER_3/Q03_P23.webp",
-        "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqgeoga/EDUQAS_C111QS_2025_SUMMER_3/Q03_P23_scheme.webp"
+        "mark_scheme_html": ""
       },
       "scheme_scope": "part",
       "scheme_question_number": "3(g)",
       "context": {
-        "stem_image_url": "assets/eqgeoga/EDUQAS_C111QS_2025_SUMMER_3/Q03_stem.webp"
+        "stem_image_url": "assets/eqgeoga/EDUQAS_C111QS_2025_SUMMER_3/Q03_stem.webp",
+        "official_scheme_required": true,
+        "official_resources": [
+          {
+            "label": "Open the Resource Folder on page 2 (PDF)",
+            "kind": "insert",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C111U30-1A.pdf#page=2",
+            "source_sha256": "42a08bd32fb12de18a37463c88796b6640c87843f42daad1a276ff1ad79d3a95"
+          }
+        ],
+        "mark_scheme_resources": [
+          {
+            "label": "Open the official spelling, punctuation and grammar criteria (PDF page 14)",
+            "url": "https://pastpapers.download.wjec.co.uk/S25/S25-C111U30-1-ms.pdf#page=14"
+          }
+        ]
       },
       "provenance": {
         "review_status": "automated_reconciled",
@@ -1817,22 +1831,17 @@
             ]
           }
         ],
-        "scheme_regions": [
-          {
-            "page": 13,
-            "bbox": [
-              0.060472,
-              0.085469,
-              0.920513,
-              0.140558
-            ]
-          }
-        ],
         "difficulty_basis": "12 marks",
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C111U30-1-ms.pdf#page=13"
+      },
+      "scheme_pdf_pages": {
+        "grid": 13,
+        "indicative": 13,
+        "end": 14
       }
     },
     {

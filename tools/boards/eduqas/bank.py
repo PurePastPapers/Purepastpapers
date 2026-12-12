@@ -409,6 +409,41 @@ def compulsory(cover):
         r"\b(?:either|one question from|Answer (?:one|two|three) questions|choose|chosen)\b", cover, re.I)
 
 
+def apply_reviewed_official_links(paper, questions, selected_numbers=None):
+    """Use publisher links where the legacy inline scheme omits part of the rubric."""
+    pid = paper["paper_id"]
+    review = json.loads(Path(__file__).with_name("reviewed-official-links.json").read_text()).get(pid)
+    if not review or (selected_numbers and review["scheme_part"].split("(", 1)[0] not in selected_numbers):
+        return
+    qid = f"{pid}_{review['unit']}"
+    question = next((q for q in questions if q["question_id"] == qid), None)
+    if not question or (
+        question["marks"], question["part_label"],
+        question["provenance"]["scheme_source_sha256"],
+    ) != (review["marks"], review["scheme_part"], review["scheme_sha256"]):
+        raise ValueError(f"{qid}: reviewed scheme links no longer match the source part")
+
+    pages = review["pages"]
+    source = paper["full_mark_scheme_pdf_url"].split("#", 1)[0]
+    question["scheme_scope"] = "part"
+    question["scheme_question_number"] = review["scheme_part"]
+    question["scheme_pdf_pages"] = pages
+    question["provenance"]["scheme_source_url"] = f"{source}#page={pages['grid']}"
+    question["provenance"].pop("scheme_regions", None)
+    question["content"].pop("mark_scheme_image_url", None)
+    question["context"]["official_scheme_required"] = True
+    if resource := review.get("resource"):
+        if not any(item.get("url") == resource["url"].split("#", 1)[0]
+                   for item in paper.get("assessment_resources", [])):
+            raise ValueError(f"{qid}: reviewed Resource Folder does not match the paper archive")
+        question["context"].setdefault("official_resources", []).append(resource)
+    if spag := review.get("spag_page"):
+        question["context"]["mark_scheme_resources"] = [{
+            "label": f"Open the official spelling, punctuation and grammar criteria (PDF page {spag})",
+            "url": f"{source}#page={spag}",
+        }]
+
+
 def build_paper(paper, subject, slug, spec_point, questions=None):
     qp, ms = paper["full_paper_pdf_url"], paper.get("full_mark_scheme_pdf_url")
     if not ms or fetch(qp) is None or fetch(ms) is None:
@@ -442,6 +477,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
         return None, str(error)
     pid = paper["paper_id"]
     qr, mr = Renderer(path_for(qp)), Renderer(path_for(ms))
+    selected_numbers = questions
     assets, questions = {}, []
     qsha = hashlib.sha256(path_for(qp).read_bytes()).hexdigest()
     msha = hashlib.sha256(path_for(ms).read_bytes()).hexdigest()
@@ -496,6 +532,7 @@ def build_paper(paper, subject, slug, spec_point, questions=None):
     pack = {"pack_id": pid.lower(), "papers": [pack_paper], "questions": questions,
             "build_signature": hashlib.sha256(json.dumps(pack_paper["question_ids"]).encode() + qsha.encode() + msha.encode()).hexdigest()}
     catalogue = {"format": "lossless-webp-catalogue-v1", "paper_id": pid, "assets": assets}
+    apply_reviewed_official_links(paper, questions, selected_numbers)
     return (pack, catalogue), f"{len(questions)} units, {total} marks"
 
 
