@@ -11,6 +11,7 @@ import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-revie
 import { partRange } from '../../engine/linked-parts.js';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-3';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -50,7 +51,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-reviews', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-memory-1', import.meta.url).href;
   document.head.append(stylesheet);
 
   let model;
@@ -65,6 +66,10 @@ export async function mount(element, context) {
   let ink;
   let stopAi;
   let helpDialog;
+  let stopMemory = null;
+  // The subject shown in "How well you remember it", and a question id for its own curve (null: subject average).
+  let memorySubject = null;
+  let memoryView = null;
 
   async function loadModel() {
     const queue = await examki.getQueue(owner);
@@ -213,7 +218,54 @@ export async function mount(element, context) {
           <a class="btn btn--sm examki-subject__go" href="${links.examkiStudy(id)}" aria-label="Study ${name}">Study</a>
         </li>`;
       })}</ul>
-    </section>` : ''}`;
+    </section>` : ''}
+    ${memoryCard()}`;
+  }
+
+  function memoryCard() {
+    if (!model) return '';
+    model.memory ??= memoryModel({
+      subjects: model.subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
+      cards: Array.isArray(model.queue?.cards) ? model.queue.cards : [],
+      reviews: Array.isArray(model.queue?.reviews) ? model.queue.reviews : [],
+      now: model.now,
+    });
+    // A subject tab shows only that subject, with no picker of its own.
+    memorySubject = defaultMemorySubject(model.memory, focusId || memorySubject);
+    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId), view: memoryView, labelOf: memoryLabel });
+  }
+
+  // A question's paper reference, never its topic, so the picker cues nothing.
+  function memoryLabel(questionId) {
+    for (const bundle of model.bundles.values()) {
+      const entry = bundle.questionsById.get(questionId);
+      if (entry) return questionRef(entry, bundle.papersById);
+    }
+    return 'A question';
+  }
+
+  // Charts and pickers for the memory section. Switching redraws only that section.
+  function drawMemory() {
+    const section = $('[data-memory]', element);
+    if (!section) return;
+    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, memoryView);
+    const redraw = (selector) => {
+      stopMemory?.();
+      const holder = document.createElement('div');
+      holder.innerHTML = String(memoryCard());
+      const replacement = holder.firstElementChild;
+      section.replaceWith(replacement);
+      drawMemory();
+      $(selector, replacement)?.focus();
+    };
+    bindMemoryTabs(section, (subjectId) => {
+      memorySubject = subjectId;
+      memoryView = null;
+      redraw(`[data-memory-subject="${CSS.escape(subjectId)}"]`);
+    }, (questionId) => {
+      memoryView = questionId;
+      redraw('[data-memory-question]');
+    });
   }
 
   function studyBar() {
@@ -242,6 +294,8 @@ export async function mount(element, context) {
 
   function draw(focus = false) {
     if (!current()) return;
+    stopMemory?.();
+    stopMemory = null;
     ink?.beforeRender();
     const content = stage === 'loading' ? loadingBlock('Loading reviews…')
       : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
@@ -267,6 +321,7 @@ export async function mount(element, context) {
         crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
       })}<div class="examki stack">${notice}${content}${retention()}
         <p><button type="button" class="linkbtn" data-examki-help>How it works</button></p></div>`);
+      if (stage === 'home') drawMemory();
       if (focus) $('h1', element)?.focus();
     }
   }
@@ -519,6 +574,7 @@ export async function mount(element, context) {
   }, 0);
   return () => {
     viewActive = false;
+    stopMemory?.();
     helpDialog?.close();
     stopAi?.();
     ink?.destroy();
