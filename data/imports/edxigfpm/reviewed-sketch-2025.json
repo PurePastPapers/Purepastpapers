@@ -1,0 +1,303 @@
+{
+  "review_baseline": "78a64fa128ebc0eeae91662a41c0a3c86d61111d",
+  "packs": {
+    "data/packs/edxigfpm/EDX_4PM1_2025_NOVEMBER_02.json": {
+      "question_source_sha256": "26aa78e77ce4dad46740d377c814a101b7e319ea35a47defdbb75e47c42f62b4",
+      "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Further-Pure-Mathematics/2017/Exam-materials/4pm1-02-que-20251115.pdf",
+      "scheme_source_sha256": "616e1d02bd3a65f7d97ef44c564221b109cc0999345b3c6c6b7d7051c3994bb2",
+      "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/International-GCSE/Further-Pure-Mathematics/2017/Exam-materials/4pm1-02-rms-20260122.pdf",
+      "questions": {
+        "EDX_4PM1_2025_NOVEMBER_02_Q03_U03": {
+          "marks": 3,
+          "original_sha256": "545f5b1a553b6392db91322b7060d32aad46ae6abdf926e168b6a76fe0abae8d",
+          "result_sha256": "94e315438cf07bb79dea599eb7fdbbd4538e91cfce2c281ee082b9d1f661069d",
+          "rows": [
+            [
+              0,
+              82
+            ],
+            [
+              94,
+              866
+            ],
+            [
+              1245,
+              1295
+            ]
+          ],
+          "original_source_regions": [
+            {
+              "page": 6,
+              "bbox": [
+                0.041997,
+                0.292953,
+                0.958003,
+                0.35384
+              ]
+            },
+            {
+              "page": 7,
+              "bbox": [
+                0.041997,
+                0.045137,
+                0.958003,
+                0.936128
+              ]
+            }
+          ],
+          "source_regions": [
+            {
+              "page": 6,
+              "bbox": [
+                0.041972718,
+                0.293026706,
+                0.958027282,
+                0.353857567
+              ]
+            },
+            {
+              "page": 7,
+              "bbox": [
+                0.041972718,
+                0.045252226,
+                0.958027282,
+                0.617952522
+              ]
+            },
+            {
+              "page": 7,
+              "bbox": [
+                0.041972718,
+                0.899109792,
+                0.958027282,
+                0.93620178
+              ]
+            }
+          ],
+          "source_region_page_pixels": [
+            [
+              953,
+              1348
+            ],
+            [
+              953,
+              1348
+            ],
+            [
+              953,
+              1348
+            ]
+          ],
+          "source_printed_tariffs": [
+            3
+          ],
+          "removed_rows": [
+            [
+              866,
+              1245
+            ]
+          ],
+          "before_size": [
+            873,
+            1295
+          ],
+          "after_size": [
+            873,
+            928
+          ],
+          "axis_pixel_proofs": [
+            {
+              "original_bbox": [
+                80,
+                160,
+                790,
+                845
+              ],
+              "output_bbox": [
+                80,
+                160,
+                790,
+                845
+              ],
+              "pixel_equal": true
+            }
+          ],
+          "scheme_regions": [
+            {
+              "page": 11,
+              "bbox": [
+                0.03359537727608681,
+                0.11142626377803105,
+                0.9664046227239131,
+                0.7951016723679211
+              ]
+            },
+            {
+              "page": 12,
+              "bbox": [
+                0.03359537727608681,
+                0.023755226149752947,
+                0.9664046227239131,
+                0.727684340554922
+              ]
+            }
+          ],
+          "scheme_asset_sha256": "681ea612f7b5d96942b612dd610cf4acf7246d4b17a4704706a06715af9ea2f2"
+        }
+      }
+    }
+  },
+  "context": {
+    "EDX_4PM1_2025_NOVEMBER_02_Q03_U03": {
+      "asset": "Q03_U03_context.webp",
+      "original_sha256": "c5ad393fb9b005f10e86420f1be2be14fe714a4a8d0a58bad687e2c6ce21a697",
+      "result_sha256": "429f5a2e61fc5dbf4e05d9a63ba7a722dadb1756181bff072a747acfb1022459",
+      "original_provenance_context_regions": [],
+      "removed_context_rows": [
+        [
+          888,
+          1267
+        ]
+      ],
+      "original_gap_proofs": [
+        {
+          "rows": [
+            104,
+            116
+          ],
+          "all_white": true,
+          "rgb_sha256": "2b515f5d7b1350b8cc8f20d108245909580796da9ae17d8b468fd03c42217d11"
+        }
+      ],
+      "original_context_alignment": "Visually and geometrically registered with per-channel raster differences; no exact monotonic palette map was proven. Old RGB pixel checksums are the exact authoritative record.",
+      "source_fragments": [
+        {
+          "source_page": 6,
+          "old_context_rows": [
+            0,
+            104
+          ],
+          "old_context_rgb_pixel_sha256": "875f7daf601293bd81bc12e818ccb8c4301fc81bec8ac578817e42a0e03fdda9",
+          "source_page_pixels": [
+            953,
+            1348
+          ],
+          "source_pixel_box": [
+            40,
+            61,
+            913,
+            165
+          ],
+          "source_bbox": [
+            0.041972718,
+            0.045252226,
+            0.958027282,
+            0.122403561
+          ],
+          "source_raster_rgb_pixel_sha256": "dfda0c625f601bad3738640db1cd586f5726e677919cda5be6da8b1ac66445bf",
+          "channel_mae": 0.385339,
+          "max_channel_difference": 23,
+          "single_valued_source_to_context_map": false,
+          "strict_palette_monotonicity_proven": false
+        },
+        {
+          "source_page": 7,
+          "old_context_rows": [
+            116,
+            888
+          ],
+          "old_context_rgb_pixel_sha256": "766fff3362c7f126c4df6e38033dc8e3baa46e752e5074ee17606c40c7cb52f8",
+          "source_page_pixels": [
+            953,
+            1348
+          ],
+          "source_pixel_box": [
+            40,
+            61,
+            913,
+            833
+          ],
+          "source_bbox": [
+            0.041972718,
+            0.045252226,
+            0.958027282,
+            0.617952522
+          ],
+          "source_raster_rgb_pixel_sha256": "eaa2e088eeaf5c15ea251a30d9f49f3659cb229e1ac284765a84e17fcbddeb2c",
+          "channel_mae": 0.194019,
+          "max_channel_difference": 23,
+          "single_valued_source_to_context_map": false,
+          "strict_palette_monotonicity_proven": false
+        },
+        {
+          "source_page": 7,
+          "old_context_rows": [
+            1267,
+            1317
+          ],
+          "old_context_rgb_pixel_sha256": "d3adeac73bcdbf3cf8e81ce33a304bc430ef6b49cd57d47542a052f4b2a215b4",
+          "source_page_pixels": [
+            953,
+            1348
+          ],
+          "source_pixel_box": [
+            40,
+            1212,
+            913,
+            1262
+          ],
+          "source_bbox": [
+            0.041972718,
+            0.899109792,
+            0.958027282,
+            0.93620178
+          ],
+          "source_raster_rgb_pixel_sha256": "cabf67dc68954e52adb562d9544c015393bd7efad89acbbd74860be272644878",
+          "channel_mae": 1.003925,
+          "max_channel_difference": 23,
+          "single_valued_source_to_context_map": false,
+          "strict_palette_monotonicity_proven": false
+        }
+      ],
+      "source_mask_checks": [
+        {
+          "question_id": "EDX_4PM1_2025_NOVEMBER_02_Q03_U03",
+          "page": 7,
+          "old_context_rows": [
+            888,
+            1267
+          ],
+          "native_dot_count": 9,
+          "source_dark_outside_native_mask": 0,
+          "context_dark_outside_native_mask_at_245": 0,
+          "context_dark_outside_native_mask_at_222": 0,
+          "note": "Threshold 245 is strict; dots and decorative frame masked using existing source gate."
+        }
+      ],
+      "axis_boxes": [
+        {
+          "old_bbox": [
+            80,
+            182,
+            790,
+            867
+          ],
+          "new_bbox": [
+            80,
+            182,
+            790,
+            867
+          ]
+        }
+      ],
+      "before_size": [
+        873,
+        1317
+      ],
+      "after_size": [
+        873,
+        950
+      ]
+    }
+  }
+}
