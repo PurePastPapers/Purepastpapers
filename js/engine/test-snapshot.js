@@ -155,6 +155,14 @@ export function resolveTestSnapshot(snapshot, bundle, { sourceRevisions = {} } =
       if (current === part.fingerprint || matchesPreviousBiologyBTopicBasis(question, paper, part.fingerprint)) {
         return { question, paper };
       }
+      // J560 exports made before parts were linked retain the exact printed selection.
+      // Accept the former fingerprint only if clearing the new links accounts for all changes.
+      if (question.subject_id === 'OCR_GCSE_MATHS_J560' && question.depends_on_question_ids?.length) {
+        const frozenQuestion = { ...question, depends_on_question_ids: [] };
+        if (contentFingerprint(frozenQuestion, paper) === part.fingerprint) {
+          return { question: frozenQuestion, paper };
+        }
+      }
       const reviews = [testSnapshotRevisions[question.question_id], ...(sourceRevisions[question.question_id] || [])];
       const review = reviews.find((entry) => entry && entry.before === part.fingerprint && entry.after === current);
       if (!review) return null;
