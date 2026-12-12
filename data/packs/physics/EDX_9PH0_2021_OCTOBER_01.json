@@ -472,7 +472,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "5",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2021_OCTOBER_01/Q05_shared_parallel_resistors_context.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -517,7 +519,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9289816,
+              0.2491176
+            ]
+          }
+        ],
+        "context_reasons": [
+          "Questions 4 and 5 use the printed circuit with two labeled parallel resistors. Q5 does not use the learner’s Q4 answer."
+        ]
       },
       "question_type": "multiple_choice"
     },
