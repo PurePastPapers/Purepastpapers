@@ -1169,7 +1169,10 @@
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
     "tag_confidence": 0.7
-   }
+   },
+   "depends_on_question_ids": [
+    "EDX_1AS0_2020_NOVEMBER_01_Q02_P10"
+   ]
   },
   {
    "question_id": "EDX_1AS0_2020_NOVEMBER_01_Q02_P12",
@@ -3241,7 +3244,15 @@
     ],
     "full_question_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_01_que_20201104.pdf#page=30",
     "full_scheme_pdf_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_01_msc_20210211.pdf",
-    "official_scheme_required": true
+    "official_scheme_required": true,
+    "figures": [
+     {
+      "label": "Figure 12. Eclipse ray diagram",
+      "source": "question_paper",
+      "image_url": "assets/edxastro/EDX_1AS0_2020_NOVEMBER_01/Q10_Figure12.webp",
+      "official_url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Astronomy/2017/Exam-materials/1AS0_01_que_20201104.pdf#page=30"
+     }
+    ]
    },
    "provenance": {
     "extractor": "edexcel-gcse-chop-v1",

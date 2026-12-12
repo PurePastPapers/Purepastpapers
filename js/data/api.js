@@ -1234,8 +1234,9 @@ export async function teacherListHomework(params) {
   const [fixed, personalised] = await Promise.all([terminalRpc('teacher_list_homework', params), teacherListPersonalisedHomework(params)]);
   return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
 }
+export const studentListFixedHomework = () => terminalRpc('student_list_homework');
 export async function studentListHomework() {
-  const [fixed, personalised] = await Promise.all([terminalRpc('student_list_homework'), studentListPersonalisedHomework()]);
+  const [fixed, personalised] = await Promise.all([studentListFixedHomework(), studentListPersonalisedHomework()]);
   return [...fixed, ...personalised].sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at));
 }
 export const studentStartHomework = params => terminalRpc('student_start_homework', params);

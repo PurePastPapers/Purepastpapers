@@ -394,7 +394,11 @@
         "tag_confidence": 0.6
       },
       "part_label": "(c)",
-      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q01"
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q01",
+      "depends_on_question_ids": [
+        "OCR_J560_2024_NOVEMBER_01_Q01_U01",
+        "OCR_J560_2024_NOVEMBER_01_Q01_U02"
+      ]
     },
     {
       "question_id": "OCR_J560_2024_NOVEMBER_01_Q01_U04",
@@ -3642,7 +3646,10 @@
         "tag_confidence": 0.6
       },
       "part_label": "(d)(i)",
-      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q19"
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q19",
+      "depends_on_question_ids": [
+        "OCR_J560_2024_NOVEMBER_01_Q19_U01"
+      ]
     },
     {
       "question_id": "OCR_J560_2024_NOVEMBER_01_Q19_U05",
@@ -3749,7 +3756,10 @@
         "tag_confidence": 0.55
       },
       "part_label": "(d)(ii)",
-      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q19"
+      "parent_question_id": "OCR_J560_2024_NOVEMBER_01_Q19",
+      "depends_on_question_ids": [
+        "OCR_J560_2024_NOVEMBER_01_Q19_U04"
+      ]
     },
     {
       "question_id": "OCR_J560_2024_NOVEMBER_01_Q19_U06",

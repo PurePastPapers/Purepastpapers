@@ -1924,7 +1924,10 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "context": {
+        "shared_stem_html": "<p>The original sample contains 0.20 kg of water.</p>"
+      }
     },
     {
       "question_id": "OCR_J249_2021_NOVEMBER_03_Q18_P03",
@@ -1989,7 +1992,11 @@
           }
         ]
       },
-      "tier": "Higher"
+      "tier": "Higher",
+      "depends_on_question_ids": [
+        "OCR_J249_2021_NOVEMBER_03_Q18_P01",
+        "OCR_J249_2021_NOVEMBER_03_Q18_P02"
+      ]
     },
     {
       "question_id": "OCR_J249_2021_NOVEMBER_03_Q18_P04",

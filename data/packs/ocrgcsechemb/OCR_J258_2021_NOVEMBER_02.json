@@ -2064,7 +2064,13 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "depends_on_question_ids": [
+        "OCR_J258_2021_NOVEMBER_02_Q04_P06"
+      ],
+      "context": {
+        "shared_stem_html": "<p>The table gives mean volumes of dilute hydrochloric acid per tablet of 10.5 cm<sup>3</sup> for EasyCalm, 15.8 cm<sup>3</sup> for FeelRight and 5.0 cm<sup>3</sup> for RumbleTum.</p>"
+      }
     },
     {
       "question_id": "OCR_J258_2021_NOVEMBER_02_Q04_P08",

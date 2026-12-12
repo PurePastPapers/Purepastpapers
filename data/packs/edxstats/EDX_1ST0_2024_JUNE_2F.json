@@ -4818,7 +4818,10 @@
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
     "tag_confidence": 0.2
    },
-   "tier": "Foundation"
+   "tier": "Foundation",
+   "depends_on_question_ids": [
+    "EDX_1ST0_2024_JUNE_2F_Q12_P38"
+   ]
   },
   {
    "question_id": "EDX_1ST0_2024_JUNE_2F_Q13_P40",

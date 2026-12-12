@@ -17,7 +17,7 @@ const visibleOwner = { id: '44444444-4444-4444-8444-444444444444', staff: true, 
 const maths = 'EDX_ALEVEL_MATH_9MA0';
 const paper = 'EDX_9MA0_2025_JUNE_01';
 
-async function accountPage(browser, base, account, mobile = false) {
+async function accountPage(browser, base, account, mobile = false, rpcFixture) {
   const page = await browser.newPage(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
     : { viewport: { width: 1280, height: 800 } });
   const requests = [];
@@ -71,12 +71,22 @@ async function accountPage(browser, base, account, mobile = false) {
   ]);
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
-    if (url.origin === base) return route.continue();
+    if (url.origin === base) {
+      return ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort();
+    }
     // Block all nonfixture requests, including any unexpected Supabase writes.
     if (url.origin !== supabase.origin) return route.abort();
     const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS' };
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
     requests.push(url.pathname);
+    if (rpcFixture && url.pathname.startsWith('/rest/v1/rpc/')) {
+      const name = url.pathname.split('/').pop();
+      const fixture = rpcFixture(name, route.request().postDataJSON() || {});
+      if (fixture) {
+        const { status = 200, body } = fixture;
+        return route.fulfill({ status, headers, contentType: 'application/json', body: JSON.stringify(body) });
+      }
+    }
     if (!responses.has(url.pathname)) return route.abort();
     return route.fulfill({ headers, contentType: 'application/json', body: JSON.stringify(responses.get(url.pathname)) });
   });
@@ -197,3 +207,150 @@ test('the personal teacher visibility preference hides teacher actions on learne
     server.kill();
   }
 });
+
+async function withSchoolBrowser(run) {
+  const site = process.env.PPP_SCHOOL_TEST_ORIGIN;
+  const { server, base } = site ? { base: site } : await startTestServer();
+  let browser;
+  try {
+    const config = { args: ['--disable-dev-shm-usage'] };
+    if (process.env.PPP_CHROMIUM_EXECUTABLE) config.executablePath = process.env.PPP_CHROMIUM_EXECUTABLE;
+    if (site && process.env.HTTPS_PROXY) config.proxy = { server: process.env.HTTPS_PROXY };
+    if (site && process.env.PPP_TEST_PROXY_SPKI) config.args.push('--ignore-certificate-errors-spki-list=' + process.env.PPP_TEST_PROXY_SPKI);
+    browser = await chromium.launch(config);
+    await run(browser, base);
+  } finally {
+    await browser?.close();
+    server?.kill();
+  }
+}
+
+const unavailable = { status: 503, body: { message: 'Fixture service unavailable' } };
+const classFixture = { id: 'fixture-class', name: 'Fixture Maths', join_code: 'ABCDEF1234', sharing: false };
+const task = (id, title, kind, daysAgo) => ({
+  homework_id: id, class_id: classFixture.id, class_name: classFixture.name, title, kind,
+  due_at: new Date(Date.now() - daysAgo * 86400000).toISOString(),
+});
+
+test('homework recovery preserves available assignments and hides false empty states', {
+  skip: !chromium && 'Playwright is not installed', timeout: 60000,
+}, async () => withSchoolBrowser(async (browser, base) => {
+  let fixedFails = false;
+  let personalisedFails = true;
+  const fixed = task('fixed', 'Overdue worksheet', 'questions', 2);
+  const personalised = task('personal', 'Personalised practice', 'topic', 1);
+  const { page, requests } = await accountPage(browser, base, pupil, false, name => {
+    if (name === 'teacher_my_classes') return { body: [classFixture] };
+    if (name === 'student_list_homework') return fixedFails ? unavailable : { body: [fixed] };
+    if (name === 'student_list_personalised_homework') return personalisedFails ? unavailable : { body: [personalised] };
+  });
+  const countFixed = () => requests.filter(path => path.endsWith('/student_list_homework')).length;
+  const retry = page.getByRole('button', { name: 'Retry homework' });
+  const main = page.locator('main');
+  const classBook = page.getByRole('link', { name: /Fixture Maths/ });
+
+  await page.getByLabel('Account menu for Fixture account').click();
+  await page.locator('.menu__tabs [data-classes-tab]').click();
+  await retry.waitFor();
+  assert.match(await classBook.innerText(), /1 to do.*1 overdue/s);
+  assert.doesNotMatch(await main.innerText(), /All done/);
+  await classBook.click();
+  await retry.waitFor();
+  await page.getByText(fixed.title, { exact: true }).waitFor();
+  assert.match(await main.innerText(), /Overdue/);
+  assert.doesNotMatch(await main.innerText(), /Nothing to do|No homework yet|homework handed in/);
+
+  const initialFixedLoads = countFixed();
+  const personalisedLoads = () => requests.filter(path => path.endsWith('/student_list_personalised_homework')).length;
+  const initialPersonalisedLoads = personalisedLoads();
+  await retry.click();
+  await page.waitForFunction(() => !document.querySelector('[data-retry-homework]')?.disabled);
+  assert.equal(personalisedLoads(), initialPersonalisedLoads + 1);
+  assert.equal(countFixed(), initialFixedLoads);
+  await page.getByText(fixed.title, { exact: true }).waitFor();
+
+  personalisedFails = false;
+  await retry.click();
+  await page.getByText(personalised.title, { exact: true }).waitFor();
+  assert.equal(await retry.count(), 0);
+  assert.equal(countFixed(), initialFixedLoads);
+  assert.match(await main.innerText(), /0\/2 homework handed in/);
+
+  fixedFails = true;
+  personalisedFails = true;
+  await page.goto(base + '/#/homework');
+  await retry.waitFor();
+  assert.match(await main.innerText(), /Homework is temporarily unavailable/);
+  assert.doesNotMatch(await main.innerText(), /No homework yet|Nothing to do/);
+  personalisedFails = false;
+  await retry.click();
+  await page.getByText(personalised.title, { exact: true }).waitFor();
+  assert.match(await main.innerText(), /Standard homework is temporarily unavailable/);
+  fixedFails = false;
+  await retry.click();
+  await page.getByText(fixed.title, { exact: true }).waitFor();
+  assert.equal(await retry.count(), 0);
+}));
+
+test('mark book recovery keeps available marks and withholds incomplete averages', {
+  skip: !chromium && 'Playwright is not installed', timeout: 60000,
+}, async () => withSchoolBrowser(async (browser, base) => {
+  let gradesFail = true;
+  let resultsFail = true;
+  const klass = { ...classFixture, members: [{ student_id: pupil.id, display_name: 'Fixture Pupil' }] };
+  const ok = task('known', 'Available assignment', 'questions', 3);
+  const reviewed = task('reviewed', 'Reviewed assignment', 'questions', 2);
+  const notLoaded = task('result', 'Missing results', 'questions', 1);
+  const homework = [ok, reviewed, notLoaded];
+  const snapshot = { groups: [{ parts: [{ id: 'q1', maxMarks: 5 }] }] };
+  const counts = new Map();
+  const { page } = await accountPage(browser, base, teacher, false, (name, params) => {
+    const id = params.p_homework_id;
+    const key = name + '/' + id;
+    counts.set(key, (counts.get(key) || 0) + 1);
+    if (name === 'teacher_classes') return { body: [klass] };
+    if (name === 'teacher_class') return { body: klass };
+    if (name === 'teacher_class_overview') return { body: { homework } };
+    if (name === 'teacher_homework_overview') return { body: [] };
+    if (name === 'teacher_class_hub_summary') return { body: null };
+    if (name === 'teacher_homework_results') {
+      if (id === 'result' && resultsFail) return unavailable;
+      return { body: { snapshot, students: [
+        { student_id: pupil.id, submitted_at: new Date(Date.now() - 4 * 86400000).toISOString(), answers: [{ question_id: 'q1', mark: id === 'reviewed' ? 2 : 3 }] },
+      ] } };
+    }
+    if (name === 'teacher_homework_review_grades') {
+      if (id === 'reviewed' && gradesFail) return unavailable;
+      return { body: id === 'reviewed' ? [{ student_id: pupil.id, question_id: 'q1', mark: 4 }] : [] };
+    }
+  });
+  await page.getByLabel('Account menu for Fixture account').click();
+  await page.locator('.menu__tabs [data-staff-tab]').click();
+  await page.getByRole('link', { name: /Fixture Maths/ }).click();
+  const retry = page.getByRole('button', { name: 'Retry marks' });
+  await retry.waitFor();
+  const row = page.getByRole('row', { name: /Fixture Pupil/ });
+  const cells = row.getByRole('cell');
+  const average = page.locator('[data-class-average]');
+  assert.deepEqual((await cells.allTextContents()).slice(0, 4), ['3/5', 'Unavailable', 'Unavailable', '–Unavailable']);
+  assert.equal(await average.innerText(), 'Unavailable');
+  assert.equal(await page.getByText('Marks unavailable', { exact: true }).count(), 2);
+
+  gradesFail = false;
+  await retry.click();
+  await row.getByRole('cell', { name: '4/5', exact: true }).waitFor();
+  assert.deepEqual((await cells.allTextContents()).slice(0, 4), ['3/5', '4/5', 'Unavailable', '–Unavailable']);
+  assert.equal(await average.innerText(), 'Unavailable');
+
+  resultsFail = false;
+  await retry.click();
+  await page.waitForFunction(() => document.querySelector('[data-class-average]')?.textContent === '67%');
+  assert.deepEqual((await cells.allTextContents()).slice(0, 4), ['3/5', '4/5', '3/5', '67%']);
+  assert.equal(await retry.count(), 0);
+  assert.equal(counts.get('teacher_homework_results/known'), 1);
+  assert.equal(counts.get('teacher_homework_review_grades/known'), 1);
+  assert.equal(counts.get('teacher_homework_results/reviewed'), 1);
+  assert.equal(counts.get('teacher_homework_review_grades/reviewed'), 2);
+  assert.equal(counts.get('teacher_homework_results/result'), 3);
+  assert.equal(counts.get('teacher_homework_review_grades/result'), 1);
+}));

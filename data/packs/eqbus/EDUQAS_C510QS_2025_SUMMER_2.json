@@ -1213,12 +1213,13 @@
       "content": {
         "question_html": "",
         "question_image_url": "assets/eqbus/EDUQAS_C510QS_2025_SUMMER_2/Q02_P15.webp",
-        "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/eqbus/EDUQAS_C510QS_2025_SUMMER_2/Q02_P15_scheme.webp"
+        "mark_scheme_html": ""
       },
       "scheme_scope": "part",
       "scheme_question_number": "2(f)",
-      "context": {},
+      "context": {
+        "official_scheme_required": true
+      },
       "provenance": {
         "review_status": "automated_reconciled",
         "reviewer_type": "script",
@@ -1229,29 +1230,9 @@
             "page": 10,
             "bbox": [
               0.060476,
-              0.111835,
+              0.3301187,
               0.920581,
-              0.440821
-            ]
-          }
-        ],
-        "scheme_regions": [
-          {
-            "page": 17,
-            "bbox": [
-              0.060472,
-              0.108013,
-              0.920513,
-              0.860818
-            ]
-          },
-          {
-            "page": 18,
-            "bbox": [
-              0.060472,
-              0.085469,
-              0.920513,
-              0.114571
+              0.4176558
             ]
           }
         ],
@@ -1259,7 +1240,13 @@
         "extraction_version": "eduqas-bank-v1",
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "scheme_source_url": "https://pastpapers.download.wjec.co.uk/S25/S25-C510U20-1-ms.pdf#page=17"
+      },
+      "scheme_pdf_pages": {
+        "grid": 17,
+        "indicative": 18,
+        "end": 18
       }
     }
   ],

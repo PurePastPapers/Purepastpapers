@@ -5,7 +5,7 @@ import { pageHead, confirmDialog, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { getSubject, getSubjects } from '../../data/content-repository.js';
 import { teacherCanSee } from './join-class.js?v=join-1';
-import { classHomework, classSubject, initMarkbook, openBook, shelf } from './terminal-book.js';
+import { classHomework, classSubject, openBook, shelf } from './terminal-book.js?v=marks-retry-1';
 import { boardAllowed, schoolBoards } from '../../data/school-boards.js';
 
 const classUrl = id => '#/teacher/class/' + encodeURIComponent(id);
@@ -204,7 +204,7 @@ export async function mount(element, context) {
   const subject = detail?.subject_id ? subjects.find(s => s.subject_id === detail.subject_id) : null;
   const title = settings ? 'Classroom settings' : detail?.name || (pupil ? 'My classes' : 'Teacher terminal');
   context.setTitle(settings ? `${detail.name} settings` : title);
-  let content;
+  let content, wireMarkbook;
   if (pupil) {
     const classes = await Promise.all((await api.myClasses()).map(withTeachers));
     const subjectsById = new Map(await Promise.all(classes.map(async c => [c.id, c.subject_id ? await getSubject(c.subject_id).catch(() => null) : null])));
@@ -217,7 +217,7 @@ export async function mount(element, context) {
     // Scheduled dates and extensions come from the homework management overview.
     const extra = new Map((overview || []).map(o => [o.homework_id, o]));
     hw.homework = hw.homework.map(h => ({ ...h, visible_at: extra.get(h.homework_id)?.visible_at ?? h.visible_at, extensions: extra.get(h.homework_id)?.extensions ?? h.extensions }));
-    content = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub);
+    ({ content, wireMarkbook } = await openBook(detail, classSubject(detail, subjects, hw.homework), hw, hub));
   } else {
     const [all, invites, school] = await Promise.all([api.teacherClasses().then(cs => Promise.all(cs.map(withTeachers))), typeof api.teacherInvites === 'function' ? api.teacherInvites().catch(() => []) : [],
       typeof api.mySchool === 'function' ? api.mySchool().catch(() => null) : null]);
@@ -232,7 +232,7 @@ export async function mount(element, context) {
     ${book ? html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/teacher">Teacher terminal</a><span aria-hidden="true">/</span><span>${title}</span></nav><h1 class="sr-only" tabindex="-1">${title}</h1>`
       : pageHead({ title, crumbs, sub })}
     <p role="alert" data-error></p>${content}</div>`);
-  initMarkbook(element);
+  const cleanupMarkbook = wireMarkbook?.(element);
 
   const errorBox = element.querySelector('[data-error]');
   let busy = false;
@@ -347,4 +347,5 @@ export async function mount(element, context) {
       message: 'Every pupil is removed and all homework and marks for this class are deleted. This cannot be undone.' })
       .then(ok => ok && act(el, async () => { await api.teacherDeleteClass(classId); context.navigate('/teacher'); }, { refresh:false }));
   });
+  return cleanupMarkbook;
 }
