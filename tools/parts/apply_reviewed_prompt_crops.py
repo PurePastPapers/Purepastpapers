@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay a reviewed prompt-only crop ledger against packaged assets.
+"""Replay a reviewed prompt and context crop ledger against packaged assets.
 
 Run from the repository root with
 python -m tools.parts.apply_reviewed_prompt_crops LEDGER [--check].
@@ -8,13 +8,46 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path
 
-from tools.boards.common.answer_space import apply_answer_space
+from tools.boards.common.answer_space import apply_answer_space, apply_answer_space_crop
 
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def context_references(units, path):
+    for unit in units.values():
+        context = unit.get('context') or {}
+        if context.get('full_question_image_url') == path:
+            yield unit, 'full'
+        embedded = re.findall(r'data-math-image=["\']([^"\']+)["\']', context.get('shared_stem_html') or '')
+        if path == context.get('stem_image_url') or path in embedded:
+            yield unit, 'stem'
+
+
+def apply_context_assets(assets, units, review, slug, paper_id):
+    for name, crop in review.get('context_assets', {}).items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]+\.webp', name):
+            raise ValueError(f'Invalid context asset name {name}')
+        path = f'assets/{slug}/{paper_id}/{name}'
+        references = list(context_references(units, path))
+        actual = sorted((unit['question_id'], role) for unit, role in references)
+        expected = sorted((entry['question_id'], entry['role']) for entry in crop['references'])
+        if not actual or actual != expected:
+            raise ValueError(f'{path}: reviewed context references changed')
+        if any(unit['provenance']['question_source_sha256'] != review['question_source_sha256']
+               for unit, _ in references):
+            raise ValueError(f'{path}: official question source changed')
+        if any(path in (unit.get('content') or {}).values() for unit in units.values()):
+            raise ValueError(f'{path}: context-only recipe targets a scored or scheme asset')
+        assets[name] = apply_answer_space_crop(assets[name], crop)
+        for unit, role in references:
+            if role == 'stem':
+                # Saved tests pin stems, while the optional whole-question view is supplemental.
+                unit['provenance'].setdefault('reviewed_context_crops', {})[name] = crop['result_sha256']
 
 
 def prepare(pack_path, review):
@@ -44,6 +77,7 @@ def prepare(pack_path, review):
         ):
             raise ValueError(f'{identifier}: scheme bytes or exact source regions changed')
     apply_answer_space(assets, units, review)
+    apply_context_assets(assets, units, review, slug, paper['paper_id'])
     return (
         (pack_path, json.dumps(pack, indent=2, ensure_ascii=False) + '\n'),
         (catalogue_path, json.dumps(catalogue, separators=(',', ':')) + '\n'),
@@ -73,7 +107,7 @@ def main():
         if args.check:
             raise ValueError(f'{path}: reviewed crop has not been applied')
         path.write_text(content)
-    print(f"Verified {sum(len(r['questions']) for r in reviews.values())} crops across {len(reviews)} papers")
+    print(f"Verified {sum(len(r['questions']) + len(r.get('context_assets', {})) for r in reviews.values())} crops across {len(reviews)} papers")
 
 
 if __name__ == '__main__':

@@ -5217,7 +5217,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_context_crops": {
+          "Q13_U02_context.webp": "9d79ddd5db7c9df6d01314dfd99eeec58730e5168841a4bf9c89d9c59e50fc39"
+        }
       },
       "part_label": "(b)"
     },
@@ -5353,7 +5356,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_context_crops": {
+          "Q13_U03_context.webp": "04adce2d92f7fe04a055caec94a61ec297aa0ddca40406744b7d908c6f2595de"
+        }
       },
       "part_label": "(c)(i)"
     },
@@ -5498,7 +5504,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_context_crops": {
+          "Q13_U04_context.webp": "35230b148266953a6c8e0c31ce8fb8d2779ad75cdd5ce834a6d1ff87675c29d0"
+        }
       },
       "part_label": "(c)(ii)"
     },
@@ -5634,7 +5643,10 @@
             ]
           }
         ],
-        "part_scheme_check": "verified"
+        "part_scheme_check": "verified",
+        "reviewed_context_crops": {
+          "Q13_U05_context.webp": "5d212b5442e615c1698ebb9f8a7dfc1c2e46e126cbc5fa43690431075695b135"
+        }
       },
       "part_label": "(d)(i)"
     },
@@ -5724,19 +5736,28 @@
           {
             "page": 28,
             "bbox": [
-              0.041997,
-              0.3318535665136062,
-              0.958003,
-              0.574568
+              0.04197271773347324,
+              0.33160237388724034,
+              0.9580272822665268,
+              0.3857566765578635
+            ]
+          },
+          {
+            "page": 28,
+            "bbox": [
+              0.04197271773347324,
+              0.5385756676557863,
+              0.9580272822665268,
+              0.5749258160237388
             ]
           },
           {
             "page": 29,
             "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.06932822767456144
+              0.04197271773347324,
+              0.045252225519287835,
+              0.9580272822665268,
+              0.06899109792284866
             ]
           }
         ],
@@ -5754,7 +5775,24 @@
         "prerequisite_statements": [],
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
-        "part_display": "scheme_only"
+        "part_display": "scheme_only",
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ]
+        ],
+        "reviewed_context_crops": {
+          "Q13_U06_context.webp": "6fed6c31d1f687b0f54667a707bd20974ca816e67d53ea8ba68c0e4011ada6ec"
+        }
       },
       "part_label": "(d)(ii)"
     },
@@ -5844,19 +5882,19 @@
           {
             "page": 29,
             "bbox": [
-              0.041997,
-              0.06932822767456144,
-              0.958003,
-              0.6651525722975014
+              0.04197271773347324,
+              0.06899109792284866,
+              0.9580272822665268,
+              0.7181008902077152
             ]
           },
           {
             "page": 29,
             "bbox": [
-              0.041997,
-              0.06932822767456144,
-              0.958003,
-              0.942723
+              0.04197271773347324,
+              0.8664688427299704,
+              0.9580272822665268,
+              0.9428783382789317
             ]
           }
         ],
@@ -5877,7 +5915,20 @@
         "context_basis": "shared_stem",
         "qualification_code": "9PH0",
         "part_display": "scheme_only",
-        "booklet_pages_trimmed": true
+        "booklet_pages_trimmed": true,
+        "source_region_page_pixels": [
+          [
+            953,
+            1348
+          ],
+          [
+            953,
+            1348
+          ]
+        ],
+        "reviewed_context_crops": {
+          "Q13_U07_context.webp": "58f1441a3e99b5affc01c771cfdfbe965cee3216b20f9116e83690fa4c797b9e"
+        }
       },
       "part_label": "(d)(iii) + (d)(iii)"
     }

@@ -14,12 +14,18 @@ const image = sourceImage;
 export function questionBody(question, { contextOpen = false } = {}) {
   const { question_html: markup, question_image_url: url } = question.content || {};
   const context = question.context || {};
-  return html`<div class="stack">
-    ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
+  // A standalone Physics part can have several pages of prerequisite material.
+  // Keep the scored prompt visible first and keep its resources open immediately below it.
+  const promptFirst = question.subject_id === 'EDX_ALEVEL_PHYS_9PH0' && question.part_label;
+  const selectedPart = html`<div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>`;
+  const prerequisites = html`
     ${context.shared_stem_html ? html`<div class="qcontent question-stem">${sanitizeHtml(context.shared_stem_html)}</div>` : ''}
     ${resources(question)}
     ${question.provenance?.source_lead_in_regions && !leadInStems(question).includes(context.stem_image_url) ? partLeadIn(question) : ''}
-    <div class="qcontent question-selected-part">${sanitizeHtml(markup)}${image(url, `${question.preview_text || 'Source-rendered question'}. Question ${question.question_number}${question.part_label ? `, part ${question.part_label}` : ''}`)}</div>
+  `;
+  return html`<div class="stack">
+    ${question.part_label ? html`<p class="small muted">Part ${question.part_label} only · ${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}</p>` : ''}
+    ${promptFirst ? [selectedPart, prerequisites] : [prerequisites, selectedPart]}
     ${fullQuestionContext(question, { contextOpen })}
     ${articleResource(question)}
   </div>`;
