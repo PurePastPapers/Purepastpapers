@@ -1237,7 +1237,10 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "context": {
+        "shared_stem_html": "<p>The experiment heated 200 g of water from 18 °C to 25 °C.</p>"
+      }
     },
     {
       "question_id": "OCR_J260_2025_JUNE_02_Q04_P05",
@@ -1320,7 +1323,13 @@
           }
         ]
       },
-      "tier": "Foundation"
+      "tier": "Foundation",
+      "depends_on_question_ids": [
+        "OCR_J260_2025_JUNE_02_Q04_P04"
+      ],
+      "context": {
+        "shared_stem_html": "<p>The measured mass of fuel burned in the original experiment was 4.6 g.</p>"
+      }
     },
     {
       "question_id": "OCR_J260_2025_JUNE_02_Q05_P01",
