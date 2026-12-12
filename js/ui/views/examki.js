@@ -1,19 +1,50 @@
-// Examki reviews are private to the signed-in pupil and use the official question renderers.
+// Examki: a daily revision plan built from the pupil's own marks (js/examki/planner.js).
+// Due reviews, fresh questions on weak or fading specification points and never-practised
+// points share the pupil's daily minutes. Reviews are private to the signed-in pupil and use
+// the official question renderers. The topic stays hidden until the answer is marked, so it
+// cannot cue the answer; the reason for each question is shown with its result.
+
 import { isEnabled } from '../../config/phases.js';
-import { $, $$, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
+import { $, $$, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
-import { cloudAccountId, previewFeature } from '../../data/api.js';
-import { getBundle, getSubject, specIndex } from '../../data/content-repository.js';
+import { fmtMinutes, plural, startOfDay, uid } from '../../core/utils.js';
+import * as api from '../../data/api.js';
+import { specIndex } from '../../data/content-repository.js';
 import * as examki from '../../data/examki.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js';
-import { orderExamkiQueue, resolveExamkiQuestion } from '../../examki/queue.js';
+import { completionUnits } from '../../engine/completion.js';
 import { partRange } from '../../engine/linked-parts.js';
+import { minutesOf } from '../../engine/test-builder.js';
+import { savedTier } from '../../engine/tiers.js';
+import { resolveExamkiQuestion, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
+import {
+  buildPlan, describeReason, dueForecast, normaliseDailyMinutes, parseExamDate, reviewCalibration, workDone,
+} from '../../examki/planner.js?v=examki-2';
+import { columnChart } from '../charts.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
-import { banner, emptyState, loadingBlock, pageHead } from '../ui.js';
+import { loadStudent, questionAvailability } from '../student.js';
+import { banner, emptyState, loadingBlock, pageHead, subjectName } from '../ui.js';
 import { zoomButton } from '../zoom.js';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const dayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
+const longDayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const MINUTE_CHOICES = [10, 15, 20, 25, 30, 45, 60, 90, 120];
+const EXTRA_MINUTES = 10;
+const SEEN_TTL_MS = 48 * 3_600_000;
+const LOCAL_REVIEW_TTL_MS = 3 * 86_400_000;
+const KIND_LABEL = { review: 'Review', new: 'New topic', weak: 'Weak spot', fading: 'Fading', solid: 'Keep fresh' };
+const STATUS_LABEL = { weak: 'Weak spot', fading: 'Fading', new: 'Not practised yet', solid: 'Secure' };
+
+const kindLabel = (item) => (item.kind === 'weak' ? KIND_LABEL[item.reason?.kind] || KIND_LABEL.weak : KIND_LABEL[item.kind]);
+const localDay = (time = Date.now()) => new Date(startOfDay(time)).toDateString();
+
+function pointLabel(id) {
+  const node = id ? specIndex.get(id) : null;
+  if (!node) return 'this topic';
+  return node.code ? `${node.title} (${node.code})` : node.title;
+}
 
 function dueMessage(value) {
   if (!value) return '';
@@ -24,33 +55,37 @@ function dueMessage(value) {
   return html`<time datetime="${when.toISOString()}">${label}</time>`;
 }
 
-async function loadQuestion(card) {
-  if (!await getSubject(card.subject_id)) return null;
-  const bundle = await getBundle(card.subject_id);
-  const selection = resolveExamkiQuestion(card.question_id, bundle);
-  if (!selection || selection.target.marks !== card.max_marks || bundle.subject.has_written_exam === false) return null;
-  const { target, parts } = selection;
-  if (parts.some(part => evidenceHolds.has(part.question_id) || part.provenance?.scheme_fallback
-    || part.provenance?.scheme_document_kind || part.provenance?.part_scheme_tariff_discrepancy
-    || (!part.content?.question_html && !isSafeUrl(part.content?.question_image_url)))) return null;
-  const linked = parts.length > 1
-    ? { ...target, parts, part_label: partRange(parts, false), linked_group: { contiguous: false } }
-    : null;
-  return {
-    card, target, parts, linked,
-    reference: linked ? linkedRef(linked, bundle.papersById) : questionRef(target, bundle.papersById),
-    tags: [...new Set([...(target.primary_spec_points || []), ...(target.crossover_spec_points || [])])]
-      .map((id) => specIndex.get(id)).filter(Boolean)
-      .map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
-  };
+// Small per-device records. Each read and write tolerates blocked or full storage.
+function readStore(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage is optional: the plan still works without it.
+  }
+}
+
+function planSettings(progress) {
+  const saved = progress?.preferences?.examki || {};
+  const examDates = {};
+  for (const [id, value] of Object.entries(saved.examDates || {})) if (parseExamDate(value)) examDates[id] = value;
+  return { dailyMinutes: normaliseDailyMinutes(saved.dailyMinutes), examDates };
 }
 
 export async function mount(element, context) {
-  const owner = cloudAccountId();
-  const current = () => element.isConnected && Boolean(owner) && cloudAccountId() === owner;
+  const owner = api.cloudAccountId();
+  const current = () => element.isConnected && Boolean(owner) && api.cloudAccountId() === owner;
   const [allowed, completionAllowed] = await Promise.all([
     examki.examkiAccess(),
-    isEnabled('completion') || previewFeature('completion'),
+    isEnabled('completion') || api.previewFeature('completion'),
   ]);
   if (!allowed) {
     if (!element.isConnected) return;
@@ -64,23 +99,118 @@ export async function mount(element, context) {
   context.setTitle('Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-1', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-2', import.meta.url).href;
   document.head.append(stylesheet);
+
+  const seenKey = `ppp:examki-seen:${owner}`;
+  const reviewsKey = `ppp:examki-reviews:${owner}`;
+  const extraKey = `ppp:examki-extra:${owner}`;
   const answers = new Map();
-  const skipped = new Set();
-  let queue;
+  let model = null;
+  let item = null;
   let question;
   let result;
   let submission;
   let stage = 'loading';
   let settingBusy = false;
-  let wakeTimer;
-  let nextDue;
   let notice = '';
+  let stopChart = null;
+
+  // Question parts shown with their scheme on this device, so a prerequisite seen inside a
+  // review is not served again as a fresh question a minute later.
+  function seenParts() {
+    const now = Date.now();
+    const entries = Object.entries(readStore(seenKey, {})).filter(([, time]) => Number(time) > now - SEEN_TTL_MS);
+    return new Map(entries.map(([id, time]) => [id, Number(time)]));
+  }
+  function noteSeen(ids) {
+    const seen = seenParts();
+    for (const id of ids) seen.set(id, Date.now());
+    writeStore(seenKey, Object.fromEntries(seen));
+  }
+  // Used only when the server does not yet return review history (before its migration).
+  function localReviews() {
+    const since = Date.now() - LOCAL_REVIEW_TTL_MS;
+    const list = readStore(reviewsKey, []);
+    return Array.isArray(list) ? list.filter((review) => Date.parse(review?.reviewed_at) > since) : [];
+  }
+  function noteReview(review) {
+    writeStore(reviewsKey, [...localReviews(), review]);
+  }
+  function extraMinutes() {
+    const saved = readStore(extraKey, null);
+    return saved?.day === localDay() && Number.isInteger(saved.minutes) ? saved.minutes : 0;
+  }
+
+  async function loadModel() {
+    const queue = await examki.getQueue(owner);
+    if (!current()) return null;
+    const progress = api.getProgress();
+    const cards = Array.isArray(queue?.cards) ? queue.cards : [];
+    const subjectIds = [...new Set([...(progress.enrolled_subjects || []), ...cards.map((card) => card?.subject_id).filter(Boolean)])];
+    const { bundles, learned } = await loadStudent(subjectIds);
+    const settings = planSettings(progress);
+    const excludedBySubject = progress.preferences?.completion?.excluded || {};
+    const questionsById = new Map();
+    const bundleOf = new Map();
+    const subjects = [];
+    for (const [id, bundle] of bundles) {
+      for (const [questionId, entry] of bundle.questionsById) {
+        questionsById.set(questionId, entry);
+        bundleOf.set(questionId, bundle);
+      }
+      const availability = questionAvailability(bundle, savedTier(bundle.subject, progress));
+      subjects.push({
+        subjectId: id, bundle, examDate: settings.examDates[id] || null, excluded: excludedBySubject[id] || [],
+        units: availability.state === 'populated' ? completionUnits(availability.entries) : [],
+        resolve: (questionId, card) => selectExamkiQuestion(questionId, bundle, { holds: evidenceHolds, maxMarks: card ? card.max_marks : null }),
+      });
+    }
+    const minutesFor = (questionId, { part } = {}) => {
+      const entry = questionsById.get(questionId);
+      if (!entry) return 1;
+      if (part) return minutesOf(entry);
+      const selection = resolveExamkiQuestion(questionId, bundleOf.get(questionId));
+      return selection ? selection.parts.reduce((total, unit) => total + minutesOf(unit), 0) : minutesOf(entry);
+    };
+    const serverReviews = Array.isArray(queue?.reviews);
+    const reviews = serverReviews ? queue.reviews : localReviews();
+    const asOf = Date.parse(queue?.as_of);
+    const now = Number.isFinite(asOf) ? asOf : Date.now();
+    const done = workDone({ attempts: progress.question_attempts, reviews, since: startOfDay(Date.now()), minutesFor });
+    const plan = buildPlan({
+      subjects, attempts: progress.question_attempts, reviews, cards, questionsById, specIndex, learned, now,
+      dailyMinutes: settings.dailyMinutes, extraMinutes: extraMinutes(), doneMinutes: done.minutes, seed: owner, seen: seenParts(),
+    });
+    return {
+      queue, cards, subjects, bundles, settings, plan, done, now, serverReviews,
+      calibration: reviewCalibration(reviews, { now }),
+      forecast: dueForecast({ cards, lastSeen: plan.lastSeen, now }),
+      learning: subjects.some(({ bundle }) => specIndex.subjectLeaves(bundle.subject.subject_id).some((leaf) => learned.has(leaf))),
+    };
+  }
+
+  function presentItem(next) {
+    const { selection } = next;
+    const bundle = model.bundles.get(next.subject_id);
+    const { target, parts } = selection;
+    const linked = parts.length > 1
+      ? { ...target, parts, part_label: partRange(parts, false), linked_group: { contiguous: false } }
+      : null;
+    return {
+      item: next, target, parts, linked, bundle,
+      reference: linked ? linkedRef(linked, bundle.papersById) : questionRef(target, bundle.papersById),
+      tags: [...new Set([...(target.primary_spec_points || []), ...(target.crossover_spec_points || [])])]
+        .map((id) => specIndex.get(id)).filter(Boolean)
+        .map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
+    };
+  }
+
+  // ─────────────────────────────── rendering ───────────────────────────────
 
   function retention() {
-    if (!queue) return '';
-    const percent = queue.retention;
+    if (!model) return '';
+    const percent = model.queue.retention;
     return html`<details class="examki__settings card">
       <summary><strong>Review settings</strong><span class="muted" data-retention-label>${percent}% target retention</span></summary>
       <form data-retention-form class="stack stack--sm">
@@ -93,6 +223,23 @@ export async function mount(element, context) {
         <div class="row"><button type="submit" class="btn btn--sm" disabled>Save setting</button><span class="small" role="status" data-retention-status></span></div>
       </form>
     </details>`;
+  }
+
+  function today() {
+    if (!model) return '';
+    const { plan, done } = model;
+    const left = plan.items.reduce((total, entry) => total + entry.minutes, 0);
+    const status = plan.remaining <= 0
+      ? 'Done for today.'
+      : plan.items.length ? `${plural(plan.items.length, 'question')} left, about ${fmtMinutes(left)}.` : 'Nothing else is ready yet.';
+    return html`<section class="card examki-today" aria-labelledby="examki-today-title">
+      <div class="examki-today__head">
+        <h2 id="examki-today-title">Today’s plan</h2>
+        <p class="small muted">${plural(done.items, 'question')} done · ${fmtMinutes(done.minutes)} of ${fmtMinutes(plan.budget)}</p>
+      </div>
+      <progress class="examki-today__bar" max="${plan.budget}" value="${Math.min(done.minutes, plan.budget)}" aria-label="Minutes revised today"></progress>
+      <p class="small">${status}${plan.readyReviews ? ` ${plural(plan.readyReviews, 'review')} ready.` : ''}</p>
+    </section>`;
   }
 
   function partBlock(part, index) {
@@ -121,107 +268,268 @@ export async function mount(element, context) {
     </section>`;
   }
 
-  function questionBodyForStage() {
-    const due = dueMessage(result?.due_at);
-    const again = result?.rating === 'Again';
+  function resultTitle() {
+    if (question.item.kind === 'review') return result?.rating === 'Again' ? 'Again' : 'Good';
+    return submission?.marks.every((mark, index) => mark === question.parts[index].marks) ? 'Full marks' : 'Marks dropped';
+  }
+
+  function resultAside() {
+    if (question.item.kind === 'review') {
+      return html`<div class="examki__next-due" role="status"><strong>Next review</strong>${dueMessage(result?.due_at)}</div>`;
+    }
+    const dropped = submission.marks.some((mark, index) => mark < question.parts[index].marks);
+    return html`<div class="examki__next-due" role="status"><strong>Saved to your progress</strong>
+      <span>${dropped ? 'It joins your Examki reviews from tomorrow.' : 'Nothing to review here.'}</span></div>`;
+  }
+
+  function questionCard() {
+    const review = question.item.kind === 'review';
+    const subject = question.bundle?.subject;
+    const why = stage === 'result' ? describeReason(question.item.reason, { pointLabel: pointLabel(question.item.point_id) }) : '';
     return html`<section class="card examki__review" aria-labelledby="examki-step">
       <header class="examki__question-head">
-        <div><p class="small muted">${question.reference}</p>
-          <h2 id="examki-step" tabindex="-1">${{ answer: 'Answer the question', mark: 'Mark your answer', result: again ? 'Again' : 'Good' }[stage]}</h2>
+        <div>
+          <p class="examki__meta small"><span class="badge examki__kind" data-kind="${question.item.kind}">${kindLabel(question.item)}</span>
+            <span class="muted">${subject ? subjectName(subject) : ''} · ${question.reference}</span></p>
+          <h2 id="examki-step" tabindex="-1">${stage === 'result' ? resultTitle() : stage === 'mark' ? 'Mark your answer' : 'Answer the question'}</h2>
         </div>
-        ${stage === 'result'
-          ? html`<div class="examki__next-due" role="status"><strong>Next review</strong>${due}</div>`
-          : marksPill(question.parts.reduce((total, part) => total + part.marks, 0))}
+        ${stage === 'result' ? resultAside() : marksPill(question.parts.reduce((total, part) => total + part.marks, 0))}
       </header>
       <form data-review-form class="examki__review-main stack">
         ${stage === 'answer' ? html`<p class="muted">Work through each step, even if the question looks familiar. Finish before opening the mark scheme.</p>` : ''}
-        ${stage === 'mark' ? html`<p class="muted">Use the official scheme to award each mark. Full marks earned without help count as Good. Anything else counts as Again.</p>` : ''}
+        ${stage === 'mark' ? html`<p class="muted">${review
+          ? 'Use the official scheme to award each mark. Full marks earned without help count as Good. Anything else counts as Again.'
+          : 'Use the official scheme to award each mark. Your marks are saved to your progress like any practice question.'}</p>` : ''}
         ${question.linked ? html`<div class="stack stack--sm"><p class="small muted">Answer the linked parts in order. Later parts use your earlier work.</p>${linkedIntro(question.linked)}</div>` : ''}
         ${question.parts.map(partBlock)}
+        ${why ? html`<p class="examki__why">${why}</p>` : ''}
         ${stage === 'result' && question.tags.length ? html`<details class="question-context">
           <summary>Specification points</summary><ul>${question.tags.map((tag) => html`<li>${tag}</li>`)}</ul>
         </details>` : ''}
-        ${stage === 'mark' ? html`<label class="examki__check">
+        ${stage === 'mark' && review ? html`<label class="examki__check">
           <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
           <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
         </label>` : ''}
         <div role="alert" data-mark-error></div>
         <div class="examki__actions row row--wrap">
           ${stage === 'result' ? html`<button type="button" class="btn btn--primary" data-next>Next question</button>`
-            : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? 'Show mark scheme' : 'Save review'}</button>`}
+            : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? 'Show mark scheme' : review ? 'Save review' : 'Save marks'}</button>`}
         </div>
       </form>
     </section>`;
   }
 
+  function upNext() {
+    if (!model || !question || stage === 'result') return '';
+    const rest = model.plan.items.filter((entry) => entry !== question.item).slice(0, 4);
+    if (!rest.length) return '';
+    return html`<section class="card examki-upnext" aria-labelledby="examki-upnext-title">
+      <h2 id="examki-upnext-title" class="card__title">Up next</h2>
+      <ol class="examki-upnext__list">${rest.map((entry) => {
+        const subject = model.bundles.get(entry.subject_id)?.subject;
+        return html`<li><span class="badge examki__kind" data-kind="${entry.kind}">${kindLabel(entry)}</span>
+          <span>${subject ? subjectName(subject) : ''}</span><span class="muted small">${fmtMinutes(entry.minutes)}</span></li>`;
+      })}</ol>
+    </section>`;
+  }
+
+  function emptyContent() {
+    const { plan, forecast } = model;
+    if (plan.remaining <= 0) {
+      return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
+        iconName: 'check', title: 'Done for today',
+        text: html`You revised for ${fmtMinutes(model.done.minutes)} today. Tomorrow’s plan is ready from midnight.`,
+        action: html`<button type="button" class="btn" data-extra>Do ${EXTRA_MINUTES} more minutes</button>`,
+      })}</section>`;
+    }
+    const nextDay = forecast.days.find((day, index) => index > 0 && day.count > 0);
+    const text = plan.unavailableCards.length && !plan.readyReviews
+      ? 'Some questions could not be opened and are still in your deck.'
+      : nextDay ? html`Next review on ${longDayFormat.format(nextDay.date)}.`
+        : 'Questions appear here after you drop marks in an eligible past-paper attempt, or as soon as your subjects have questions to practise.';
+    return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
+      iconName: 'clock', title: 'You’re caught up', text,
+      action: html`<button type="button" class="btn" data-next>Check for reviews</button>`,
+    })}</section>`;
+  }
+
+  function forecastCard() {
+    if (!model) return '';
+    const { forecast, calibration, queue } = model;
+    const scheduled = forecast.days.some((day) => day.count) || forecast.later;
+    let check = '';
+    if (calibration.reviews >= 10) {
+      const rate = Math.round(calibration.rate * 100);
+      const target = queue.retention;
+      const advice = rate < target - 10 ? 'You are forgetting more than your target, so raising the target would bring questions back sooner.'
+        : rate > target + 10 ? 'You are remembering more than your target, so lowering it would space questions further apart.'
+          : 'That is close to your target.';
+      check = html`<p class="small">In the last 30 days you got full marks without help on ${rate}% of ${calibration.reviews} reviews. Your target is ${target}%. ${advice}</p>`;
+    }
+    return html`<section class="card examki-forecast" aria-labelledby="examki-forecast-title">
+      <h2 id="examki-forecast-title" class="card__title">Reviews due in the coming fortnight</h2>
+      ${scheduled ? html`<div class="examki-forecast__chart" data-forecast-chart></div>
+        <p class="small muted">Scheduled reviews only, from today. Each day’s plan also adds fresh questions, and later dates move as you answer.${forecast.later ? ` ${plural(forecast.later, 'more review is', 'more reviews are')} scheduled after that.` : ''}</p>`
+        : html`<p class="small muted">No reviews are scheduled yet. Questions you drop marks on are added here.</p>`}
+      ${check}
+    </section>`;
+  }
+
+  function priorities() {
+    if (!model) return '';
+    return html`<details class="card examki-priorities" data-priorities>
+      <summary><strong>Your revision priorities</strong><span class="muted small">What the plan is working on, and why</span></summary>
+      <div data-priorities-body></div>
+    </details>`;
+  }
+
+  // Rendered only when opened, so topic names never sit beside an unanswered question.
+  function prioritiesBody() {
+    const ranked = [...model.plan.points].sort((a, b) => b.score - a.score).slice(0, 10);
+    if (!ranked.length) return html`<p class="small muted">Add subjects with practice questions to see your priorities.</p>`;
+    const percent = (value) => `${Math.round(value * 100)}%`;
+    return html`<ol class="examki-priorities__list">${ranked.map((state) => {
+      const subject = model.bundles.get(state.subject_id)?.subject;
+      const detail = state.attempts
+        ? `${percent(state.mastery)} of marks · drops marks on ${percent(state.lossRate)} of attempts · last practised ${state.daysSince < 1 ? 'today' : `${Math.floor(state.daysSince)} ${Math.floor(state.daysSince) === 1 ? 'day' : 'days'} ago`}`
+        : 'Not practised yet';
+      return html`<li>
+        <div class="examki-priorities__head"><strong>${pointLabel(state.id)}</strong>
+          <span class="badge" data-status="${state.status}">${STATUS_LABEL[state.status]}</span></div>
+        <span class="small muted">${subject ? subjectName(subject) : ''}${state.seriesTotal ? ` · in ${state.appearances} of ${state.seriesTotal} exam series` : ''}</span>
+        <span class="small">${detail}</span>
+      </li>`;
+    })}</ol>
+    ${model.learning ? '' : html`<p class="small muted">Tick the topics you have been taught in <a href="${links.subjects()}">My subjects</a> and new topics will only come from those.</p>`}`;
+  }
+
+  function planSettingsForm() {
+    if (!model) return '';
+    const { dailyMinutes, examDates } = model.settings;
+    const choices = [...new Set([...MINUTE_CHOICES, dailyMinutes])].sort((a, b) => a - b);
+    const subjects = model.subjects.filter(({ bundle }) => bundle?.subject).sort((a, b) => subjectName(a.bundle.subject).localeCompare(subjectName(b.bundle.subject)));
+    return html`<details class="examki__settings card" data-plan-settings>
+      <summary><strong>Plan settings</strong><span class="muted">${fmtMinutes(dailyMinutes)} a day</span></summary>
+      <form data-plan-form class="stack stack--sm">
+        <label class="field"><span class="field__label">Minutes a day</span>
+          <select class="select" name="minutes">${choices.map((value) => html`<option value="${value}" ${value === dailyMinutes ? 'selected' : ''}>${fmtMinutes(value)}</option>`)}</select>
+        </label>
+        ${subjects.length ? html`<fieldset class="examki__exams stack stack--sm"><legend class="field__label">First exam date</legend>
+          ${subjects.map(({ subjectId, bundle }) => html`<label class="field"><span class="small">${subjectName(bundle.subject)}</span>
+            <input class="input" type="date" name="exam:${subjectId}" value="${examDates[subjectId] || ''}" /></label>`)}
+          <p class="small muted">As an exam gets closer, the plan leans harder on that subject.</p>
+        </fieldset>` : ''}
+        <div class="row"><button type="submit" class="btn btn--sm">Save plan settings</button><span class="small" role="status" data-plan-status></span></div>
+      </form>
+    </details>`;
+  }
+
   function draw(focus = false) {
     if (!current()) return;
-    const due = dueMessage(nextDue);
-    const content = stage === 'loading' ? loadingBlock('Loading your reviews…')
+    stopChart?.();
+    stopChart = null;
+    const content = stage === 'loading' ? loadingBlock('Planning your revision…')
       : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
-      : question ? questionBodyForStage()
-      : html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
-        iconName: 'clock',
-        title: skipped.size ? 'No more questions available right now' : 'You’re caught up',
-        text: skipped.size ? 'Some questions could not be opened and are still in your deck.'
-          : due ? html`Next review ${due}.` : 'Questions appear here after you drop marks in an eligible past-paper attempt.',
-        action: html`<button type="button" class="btn" data-next>Check for reviews</button>`,
-      })}</section>`;
+        : question ? questionCard() : emptyContent();
     setHtml(element, html`${pageHead({
-      title: 'Examki', sub: 'Rework past-paper questions where you dropped marks.',
+      title: 'Examki', sub: 'Your daily revision plan, built from the marks you drop.',
       crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
     })}
       <div class="examki stack">
         ${retention()}
+        ${stage === 'loading' || stage === 'error' ? '' : today()}
         ${notice ? banner(notice, { type: 'warn' }) : ''}
         ${content}
+        ${upNext()}
+        ${stage === 'loading' || stage === 'error' ? '' : html`${forecastCard()}${priorities()}${planSettingsForm()}`}
       </div>`);
+    const chart = $('[data-forecast-chart]', element);
+    if (chart && model) {
+      stopChart = columnChart(chart, {
+        unit: 'reviews', tableLabel: 'Day', height: 170,
+        data: model.forecast.days.map((day, index) => ({
+          label: index === 0 ? 'Today' : dayFormat.format(day.date), value: day.count, detail: longDayFormat.format(day.date),
+        })),
+      });
+    }
     if (focus) ($('#examki-step, [data-empty]', element) || $('h1', element))?.focus();
   }
 
   async function next(focus = true) {
     if (!current()) return;
     if (settingBusy) {
-      wakeTimer = setTimeout(() => next(focus), 250);
+      setTimeout(() => next(focus), 250);
       return;
     }
-    clearTimeout(wakeTimer);
-    question = result = submission = nextDue = null;
+    question = result = submission = item = null;
     notice = '';
     answers.clear();
     stage = 'loading';
     draw();
     try {
-      queue = await examki.getQueue(owner);
-      if (!current()) return;
-      const cards = orderExamkiQueue(queue.cards, { now: queue.as_of });
-      for (const card of cards) {
-        if (skipped.has(card.question_id)) continue;
-        question = await loadQuestion(card).catch(() => null);
-        if (!current()) return;
-        if (question) break;
-        skipped.add(card.question_id);
-      }
+      model = await loadModel();
+      if (!model || !current()) return;
+      item = model.plan.items[0] || null;
+      question = item ? presentItem(item) : null;
       stage = question ? 'answer' : 'empty';
-      if (question && skipped.size) notice = 'Some questions could not be opened and are still in your deck.';
-      nextDue = queue.cards.find((card) => Date.parse(card.due_at) > Date.parse(queue.as_of))?.due_at;
-      if (!question && nextDue) {
-        const wait = Date.parse(nextDue) - Date.parse(queue.as_of);
-        if (wait > 0 && wait <= 5 * 60_000) wakeTimer = setTimeout(() => next(false), wait + 250);
+      if (model.plan.unavailableCards.length && question) {
+        notice = `${plural(model.plan.unavailableCards.length, 'question')} could not be opened and ${model.plan.unavailableCards.length === 1 ? 'is' : 'are'} still in your deck.`;
       }
-    } catch {
+    } catch (error) {
+      console.warn(error);
       stage = 'error';
     }
     draw(focus);
   }
 
+  async function saveFresh(form, marks) {
+    if (!submission || submission.marks.some((mark, index) => mark !== marks[index])) {
+      // Attempt IDs survive a changed mark, so a retry updates rather than duplicates.
+      submission = { marks, unaided: false, attemptIds: submission?.attemptIds || question.parts.map(() => uid('att')),
+        group: submission?.group || uid('examki') };
+    }
+    for (const [index, part] of question.parts.entries()) {
+      await api.saveQuestionMark(part, marks[index], {
+        attemptId: submission.attemptIds[index], groupAttemptId: submission.group,
+        answer: answers.get(index)?.trim() ? answers.get(index) : null, origin: 'examki',
+      });
+    }
+    result = { status: 'saved', fresh: true };
+  }
+
+  async function saveReview(form, marks) {
+    const targetIndex = question.parts.indexOf(question.target);
+    const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
+    if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
+      submission = { marks, unaided, requestId: crypto.randomUUID() };
+    }
+    const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
+    if (['conflict', 'not_due'].includes(saved?.status)) return saved;
+    if (saved?.status !== 'saved') throw new Error('Review did not save.');
+    result = saved;
+    if (!model.serverReviews) {
+      noteReview({ question_id: question.item.question_id, marks: marks[targetIndex], max_marks: question.target.marks,
+        rating: saved.rating, reviewed_at: new Date().toISOString() });
+    }
+    return saved;
+  }
+
   const off = [
     bindMarkPickers(element),
-    on(element, 'click', '[data-next]', () => { if (stage !== 'result') skipped.clear(); next(); }),
+    on(element, 'click', '[data-next]', () => next()),
+    on(element, 'click', '[data-extra]', () => {
+      writeStore(extraKey, { day: localDay(), minutes: extraMinutes() + EXTRA_MINUTES });
+      next();
+    }),
+    // toggle does not bubble: listen in the capture phase.
+    on(element, 'toggle', '[data-priorities]', (_, details) => {
+      const body = $('[data-priorities-body]', details);
+      if (details.open && model && body && !body.childElementCount) setHtml(body, prioritiesBody());
+    }, true),
     on(element, 'input', '[data-answer]', (_, input) => answers.set(Number(input.dataset.answer), input.value)),
     on(element, 'input', '[data-retention]', (_, input) => {
       $('[data-retention-output]', element).textContent = `${input.value}%`;
-      $('[data-retention-form] button', element).disabled = Number(input.value) === queue.retention;
+      $('[data-retention-form] button', element).disabled = Number(input.value) === model.queue.retention;
     }),
     on(element, 'submit', '[data-retention-form]', async (event, form) => {
       event.preventDefault();
@@ -234,7 +542,7 @@ export async function mount(element, context) {
       try {
         await examki.setRetention(percent, owner);
         if (!current()) return;
-        queue.retention = percent;
+        model.queue.retention = percent;
         $('[data-retention-label]', element).textContent = `${percent}% target retention`;
         if (form.isConnected) {
           $('[data-retention-status]', form).textContent = 'Saved';
@@ -249,10 +557,43 @@ export async function mount(element, context) {
         settingBusy = input.disabled = false;
       }
     }),
+    on(element, 'submit', '[data-plan-form]', async (event, form) => {
+      event.preventDefault();
+      if (settingBusy || !current() || !model) return;
+      const status = $('[data-plan-status]', form);
+      const data = new FormData(form);
+      const examDates = {};
+      for (const [key, value] of data) {
+        if (!key.startsWith('exam:') || !value) continue;
+        if (!parseExamDate(value)) {
+          status.textContent = 'Check the exam dates.';
+          return;
+        }
+        examDates[key.slice(5)] = value;
+      }
+      const previous = api.getProgress().preferences?.examki || {};
+      settingBusy = true;
+      try {
+        await api.setPreference('examki', { ...previous, dailyMinutes: normaliseDailyMinutes(Number(data.get('minutes'))), examDates });
+        if (!current()) return;
+        settingBusy = false;
+        await next(false);
+        const reopened = $('[data-plan-settings]', element);
+        if (reopened) {
+          reopened.open = true;
+          $('[data-plan-status]', reopened).textContent = 'Plan saved';
+        }
+      } catch {
+        if (current() && form.isConnected) status.textContent = 'Could not save. Try again.';
+      } finally {
+        settingBusy = false;
+      }
+    }),
     on(element, 'submit', '[data-review-form]', async (event, form) => {
       event.preventDefault();
       if (!question || !current() || stage === 'result') return;
       if (stage === 'answer') {
+        noteSeen(question.parts.map((part) => part.question_id));
         stage = 'mark';
         draw(true);
         return;
@@ -268,38 +609,35 @@ export async function mount(element, context) {
         return;
       }
       const marks = picks.map((input) => Number(input.value));
-      const targetIndex = question.parts.indexOf(question.target);
-      const unaided = $('[data-unaided]', form).checked && question.parts.every((part, index) => marks[index] === part.marks);
-      if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-        submission = { marks, unaided, requestId: crypto.randomUUID() };
-      }
+      const review = question.item.kind === 'review';
+      const label = review ? 'Save review' : 'Save marks';
       error.textContent = '';
       button.disabled = true;
       button.textContent = 'Saving…';
       try {
-        result = await examki.review(question.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
+        const saved = review ? await saveReview(form, marks) : await saveFresh(form, marks);
         if (!current()) return;
-        if (['conflict', 'not_due'].includes(result?.status)) {
+        if (review && ['conflict', 'not_due'].includes(saved?.status)) {
           setHtml(error, html`This question’s schedule changed. <button type="button" class="btn btn--sm" data-next>Reload reviews</button>`);
           $('[data-next]', error)?.focus();
-          button.textContent = 'Save review';
+          button.disabled = false;
+          button.textContent = label;
           return;
         }
-        if (result?.status !== 'saved') throw new Error('Review did not save.');
         stage = 'result';
         draw(true);
       } catch {
         if (!current()) return;
-        error.textContent = 'Could not save this review. Try again.';
+        error.textContent = review ? 'Could not save this review. Try again.' : 'Could not save your marks. Try again.';
         button.disabled = false;
-        button.textContent = 'Save review';
+        button.textContent = label;
         button.focus({ preventScroll: true });
       }
     }),
   ];
   await next(false);
   return () => {
-    clearTimeout(wakeTimer);
+    stopChart?.();
     stylesheet.remove();
     off.forEach((remove) => remove());
   };

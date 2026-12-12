@@ -55,6 +55,62 @@
 .examki__review [data-mark-error] { color: var(--crit-ink, var(--ink)); }
 .examki__actions .btn { min-height: 44px; }
 
+/* Today's plan */
+.examki-today { display: grid; gap: 10px; padding: var(--examki-pad); }
+.examki-today__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.examki-today__head h2, .examki-today__head p, .examki-today > p { margin: 0; }
+.examki-today__bar {
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--surface-3);
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+.examki-today__bar::-webkit-progress-bar { background: var(--surface-3); border-radius: 5px; }
+.examki-today__bar::-webkit-progress-value { background: var(--accent); border-radius: 5px; }
+.examki-today__bar::-moz-progress-bar { background: var(--accent); border-radius: 5px; }
+
+.examki__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 4px; }
+.examki__kind[data-kind='review'] { background: var(--accent-wash); border-color: transparent; }
+.examki__kind[data-kind='new'] { background: transparent; border-style: dashed; border-color: var(--line-strong); }
+.examki__kind[data-kind='weak'] { background: var(--warn-wash); border-color: transparent; }
+.examki__why { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: var(--radius-sm); }
+
+.examki-upnext, .examki-forecast { padding: var(--examki-pad); }
+.examki-upnext h2, .examki-forecast h2 { margin: 0 0 10px; }
+.examki-upnext__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.examki-upnext__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.examki-forecast__chart { min-height: 170px; }
+.examki-forecast p { margin: 8px 0 0; }
+
+.examki-priorities { padding: 0 var(--examki-pad); }
+.examki-priorities > summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.examki-priorities > summary::-webkit-details-marker { display: none; }
+.examki-priorities > summary strong::before { content: '▸'; margin-right: 8px; }
+.examki-priorities[open] > summary strong::before { content: '▾'; }
+.examki-priorities [data-priorities-body] { padding: 4px 0 16px; }
+.examki-priorities__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: priority; }
+.examki-priorities__list li { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px dashed var(--line-strong); overflow-wrap: anywhere; }
+.examki-priorities__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.examki-priorities__head strong::before { counter-increment: priority; content: counter(priority) '. '; }
+.examki-priorities .badge[data-status='weak'] { background: var(--warn-wash); border-color: transparent; }
+.examki-priorities .badge[data-status='fading'] { background: var(--accent-wash); border-color: transparent; }
+.examki-priorities .badge[data-status='solid'] { background: var(--good-wash); border-color: transparent; color: var(--good-ink); }
+.examki__exams { margin: 0; padding: 0; border: 0; min-width: 0; }
+.examki__exams .field { display: grid; gap: 2px; }
+.examki__exams input[type='date'] { max-width: 220px; }
+
 @media (max-width: 720px) {
   .examki__part .qsplit__side { position: static; }
   .examki__settings input[type='range'] { min-height: 44px; }
