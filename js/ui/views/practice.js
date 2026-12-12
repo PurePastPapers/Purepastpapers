@@ -11,6 +11,7 @@ import { $, html, on, setHtml } from '../../core/dom.js';
 import { debounce, fmtMinutes, fmtRelative, plural, sum, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import * as accountDrafts from '../../data/account-drafts.js';
+import { batteryChargeQuestionId, batteryEnergyQuestionId, batteryPrerequisite } from '../../data/ai-marking-follow-through.js';
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getCurriculum, specIndex } from '../../data/content-repository.js';
 import { createSession } from '../../data/sessions.js';
@@ -1155,9 +1156,18 @@ export async function mount(element, context) {
     busy: 'A request is already running. Try again in a moment.',
     failed: 'Could not create a suggestion. Your saved mark is unchanged. You can retry or self-mark.',
   })[status] || 'AI marking is unavailable right now. Your saved mark is unchanged. You can retry or self-mark.';
+  function practicePrerequisite(question, cardId) {
+    if (question?.question_id !== batteryChargeQuestionId) return null;
+    const go = currentGo(cardId);
+    const earlier = go?.parts.get(batteryEnergyQuestionId);
+    if (!earlier?.group_attempt_id || earlier.group_attempt_id !== go.key) return null;
+    return batteryPrerequisite(question, earlier.answer);
+  }
   async function practiceAiCurrent(value, capture) {
     if (value.token !== capture.token || value.source !== capture.source || api.cloudAccountId() !== capture.accountId
       || value.cardId !== capture.cardId || value.partId !== capture.partId || aiAttemptId(capture.cardId, capture.partId) !== capture.attemptId) return false;
+    if ((practicePrerequisite(bundle.questionsById.get(value.questionId), capture.cardId)?.joules ?? null)
+        !== (capture.prerequisite?.joules ?? null)) return false;
     if (capture.source === 'typed') return answerOf(capture.cardId, capture.partId) === capture.answerText && await aiTextRevision(capture.answerText) === capture.revision;
     if (capture.source === 'paper') return Boolean(capture.snapshot) && paperRecords.get(capture.snapshot.key)?.revision === capture.snapshot.revision;
     return Boolean(capture.snapshot) && await practiceInkSnapshot.isCurrent(capture.snapshot);
@@ -1196,8 +1206,12 @@ export async function mount(element, context) {
         const attemptId = aiAttemptId(value.cardId, value.partId);
         const revision = await aiTextRevision(answerText);
         if (!element.isConnected || value.token !== token || api.cloudAccountId() !== accountId) return;
-        const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision };
-        const result = await requestAiMarking({ action: 'score', questionId: question.question_id, attemptId, revision, answerText });
+        const prerequisite = practicePrerequisite(question, value.cardId);
+        const capture = { token, source, accountId, cardId: value.cardId, partId: value.partId, attemptId, answerText, revision, prerequisite };
+        const result = await requestAiMarking({
+          action: 'score', questionId: question.question_id, attemptId, revision, answerText,
+          ...(prerequisite ? { prerequisite } : {}),
+        }, prerequisite ? { owner: accountId } : undefined);
         if (!await practiceAiCurrent(value, capture)) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');
         applyPracticeAiResult(value, question, result, capture);
       } else if (source === 'paper') {
@@ -1246,7 +1260,7 @@ export async function mount(element, context) {
     const snapshot = value.snapshot;
     const capture = {
       token: value.token, source: snapshot.answerSource === 'paper' ? 'paper' : 'ink', accountId: value.accountId, cardId: value.cardId,
-      partId: value.partId, attemptId: snapshot.attemptId, snapshot,
+      partId: value.partId, attemptId: snapshot.attemptId, snapshot, prerequisite: practicePrerequisite(question, value.cardId),
     };
     const isActive = () => element.isConnected && practiceAi.get(key) === value && value.token === capture.token;
     value.pending = true;
@@ -1259,7 +1273,8 @@ export async function mount(element, context) {
       const result = await requestAiMarking({
         action: 'score', questionId: question.question_id, attemptId: capture.attemptId,
         revision: snapshot.answerSource === 'paper' ? `paper-${snapshot.revision}` : String(snapshot.revision), image: snapshot.image,
-      });
+        ...(capture.prerequisite ? { prerequisite: capture.prerequisite } : {}),
+      }, capture.prerequisite ? { owner: capture.accountId } : undefined);
       const current = await practiceAiCurrent(value, capture);
       if (!isActive()) return;
       if (!current) return invalidatePracticeAi(value.partId, 'Your answer, attempt or account changed. Request a new suggestion.');

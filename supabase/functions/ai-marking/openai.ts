@@ -1,3 +1,5 @@
+import { batteryChargeQuestionId, motorResistanceQuestionId } from '../../../js/data/ai-marking-follow-through.js';
+import { batteryChargeRules, motorResistanceRules } from './physics-calculations.ts';
 import type { Evidence } from './evidence.ts';
 import type { OfficialQuestion } from './official.ts';
 
@@ -138,18 +140,32 @@ export function validateMark(value: unknown, evidence: Evidence, answer: string,
   return { status: 'marked', marks, maxMarks: evidence.maxMarks, points };
 }
 
-// The board's printed rubric determines which marks are available. Require one
-// binary award per available mark and concrete evidence for every award.
+function mathNotation(value: string) {
+  return comparable(value)
+    .replace(/\b(?:ohms?)\b/g, 'ω')
+    .replace(/(?<=\d)\s*[×·x]\s*(?=\d)/g, '×')
+    .replace(/\s*([=×÷/^+−-])\s*/g, '$1')
+    .replace(/(\d)\s+(?=(?:c|kc|mc|μc|ω|kω|mω|j|kj|v|w|a)(?=\s|[.,;)\]]|$))/g, '$1');
+}
+
+function quotedOfficialAnswer(answer: string, support: string) {
+  return quotedInAnswer(answer, support)
+    || (/\d/.test(support) && quotedInAnswer(mathNotation(answer), mathNotation(support)));
+}
+
+// Require every binary award exactly once with evidence from the answer.
 export function validateOfficialMark(value: unknown, maxMarks: number, answer: string, withImage: boolean): Mark | typeof abstained {
   if (!isObject(value) || value.status !== 'marked' || !Array.isArray(value.points) || value.points.length !== maxMarks) return abstained;
-  const points: Point[] = [];
-  for (const [index, point] of value.points.entries()) {
-    if (!isObject(point) || point.id !== String(index + 1) || (point.awarded !== 0 && point.awarded !== 1) ||
-        !shortText(point.feedback, 320)) return abstained;
+  const checked = new Map<number, Point>();
+  for (const point of value.points) {
+    if (!isObject(point) || typeof point.id !== 'string' || !/^[1-9][0-9]?$/.test(point.id) ||
+        Number(point.id) > maxMarks || checked.has(Number(point.id)) ||
+        (point.awarded !== 0 && point.awarded !== 1) || !shortText(point.feedback, 320)) return abstained;
     if (point.awarded === 1 && (!shortText(point.support, 300) ||
-        (!withImage && !quotedInAnswer(answer, point.support)))) return abstained;
-    points.push({ id: point.id, awarded: point.awarded, feedback: point.feedback.trim() });
+        (!withImage && !quotedOfficialAnswer(answer, point.support)))) return abstained;
+    checked.set(Number(point.id), { id: point.id, awarded: point.awarded, feedback: point.feedback.trim() });
   }
+  const points = [...checked.entries()].sort(([a], [b]) => a - b).map(([, point]) => point);
   return { status: 'marked', marks: points.reduce((sum, point) => sum + point.awarded, 0), maxMarks, points };
 }
 
@@ -205,7 +221,7 @@ const officialInstructions = [
   'Assess any source code as written against the rubric. Never run it or assume a successful execution.',
   'Match the printed question number and part to the selected crop. Other parts and the context images provide background only.',
   'Apply method, accuracy, follow-through, dependencies and valid alternatives from the official scheme. For a levels-based scheme first decide the official level and then its exact mark.',
-  'Return one entry per available mark with sequential string ids starting at 1, and awarded 0 or 1.',
+  'Return one entry per available mark with sequential string ids starting at 1, and awarded 0 or 1. Incorrect answers, calculations, and units are gradeable and can earn zero.',
   'For each awarded mark quote an exact short excerpt from the student answer or describe visible evidence from the student answer image, if supplied. Identify the official criterion in concise feedback.',
   'Never use official question or scheme images as evidence of a student answer. For missing answer diagrams, unreadable crops, ambiguous rubric alignment, or unsafe content, abstain with no points.',
 ].join(' ');
@@ -242,6 +258,7 @@ export async function askLuna(options: {
   evidence: Evidence | OfficialQuestion;
   officialImages?: { role: string; dataUrl: string }[];
   answer: string;
+  earlierEnergy?: number | null;
   image?: string;
   fetcher?: typeof fetch;
 }): Promise<{ result: Result | null; usage: Usage }> {
@@ -251,14 +268,20 @@ export async function askLuna(options: {
   const extendedBudget = isLongEssay(evidence);
   // This includes both hidden reasoning and the structured scoring response.
   const outputLimit = extendedBudget ? LONG_ESSAY_OUTPUT_TOKENS : humanities || image ? 2000 : 1800;
-  const markingPrompt = humanities ? humanitiesInstructions : official ? officialInstructions : markingInstructions;
+  const battery = official?.questionId === batteryChargeQuestionId;
+  const focusedRules = battery ? batteryChargeRules
+    : official?.questionId === motorResistanceQuestionId ? motorResistanceRules : '';
+  const markingPrompt = humanities ? humanitiesInstructions
+    : official ? [officialInstructions, focusedRules].filter(Boolean).join(' ') : markingInstructions;
   const instructions = image ? `${markingPrompt} ${handwritingInstructions}` : markingPrompt;
   const schema = humanities ? humanitiesSchema : scoreSchema;
   const content: ({ type: 'input_text'; text: string } | { type: 'input_image'; image_url: string; detail: 'high' })[] = [];
   if (official) {
     if (!options.officialImages?.length) return { result: abstained, usage: { inputTokens: 0, outputTokens: 0 } };
     const { label, scope, stem, maxMarks } = official;
-    content.push({ type: 'input_text', text: JSON.stringify({ label, scope, stem, maxMarks, ...(image ? {} : { studentAnswer: answer }) }) });
+    content.push({ type: 'input_text', text: JSON.stringify({ label, scope, stem, maxMarks,
+      ...(battery ? { earlierEnergyJoules: options.earlierEnergy ?? null } : {}),
+      ...(image ? {} : { studentAnswer: answer }) }) });
     for (const reference of options.officialImages) {
       content.push({ type: 'input_text', text: reference.role });
       content.push({ type: 'input_image', image_url: reference.dataUrl, detail: 'high' });
@@ -303,7 +326,10 @@ export async function askLuna(options: {
         } },
       }),
     });
-    if (!response.ok) return { result: null, usage: emptyUsage };
+    if (!response.ok) {
+      console.warn(`ai-marking service: provider HTTP ${response.status} (${evidence.questionId})`);
+      return { result: null, usage: emptyUsage };
+    }
     const data = await response.json();
     const usage = {
       inputTokens: safeUsage(data?.usage?.input_tokens, 12000),
@@ -311,21 +337,31 @@ export async function askLuna(options: {
     };
     if (data.status === 'incomplete') {
       const reason = data.incomplete_details?.reason;
-      logAbstain(evidence, `incomplete ${String(reason || '')}`);
+      logAbstain(evidence, reason === 'max_output_tokens' ? 'incomplete output limit' : 'incomplete provider response');
       // The provider ran out of capacity to finish, so there is no student verdict to cache.
       return { result: reason === 'max_output_tokens' ? null : abstained, usage };
     }
-    if (data.status !== 'completed' || !Array.isArray(data.output)) return { result: null, usage };
+    if (data.status !== 'completed' || !Array.isArray(data.output)) {
+      console.warn(`ai-marking service: provider result incomplete (${evidence.questionId})`);
+      return { result: null, usage };
+    }
     const parts = data.output.flatMap((item: { type?: string; role?: string; content?: unknown[] }) => item?.type === 'message' && item.role === 'assistant' && Array.isArray(item.content)
       ? item.content : []);
-    if (parts.some((part: unknown) => isObject(part) && part.type === 'refusal')) return { result: abstained, usage };
+    if (parts.some((part: unknown) => isObject(part) && part.type === 'refusal')) {
+      logAbstain(evidence, 'provider refusal');
+      return { result: abstained, usage };
+    }
     const outputs = parts.filter((part: unknown): part is Record<string, unknown> => isObject(part) && part.type === 'output_text');
-    if (outputs.length !== 1 || !shortText(outputs[0].text, 18000)) return { result: abstained, usage };
+    if (outputs.length !== 1 || !shortText(outputs[0].text, 18000)) {
+      console.warn(`ai-marking service: structured output missing (${evidence.questionId})`);
+      return { result: null, usage };
+    }
     let output: unknown;
     try {
       output = JSON.parse(outputs[0].text);
     } catch {
-      return { result: abstained, usage };
+      console.warn(`ai-marking service: structured output decode failed (${evidence.questionId})`);
+      return { result: null, usage };
     }
     const result = 'points' in evidence
       ? validateMark(output, evidence, answer, Boolean(image))
@@ -333,10 +369,20 @@ export async function askLuna(options: {
         ? validateHumanitiesMark(output, evidence, answer, Boolean(image))
         : validateOfficialMark(output, evidence.maxMarks, answer, Boolean(image));
     if (result.status === 'abstained') {
-      logAbstain(evidence, isObject(output) && output.status === 'abstained' ? 'model abstained' : 'failed checks');
+      if (isObject(output) && output.status === 'abstained') {
+        logAbstain(evidence, 'model abstained');
+      } else if (humanities || !official) {
+        logAbstain(evidence, 'failed checks');
+      } else {
+        console.warn(`ai-marking service: result validation failed (${evidence.questionId})`);
+        return { result: null, usage };
+      }
     }
     return { result, usage };
-  } catch {
+  } catch (error) {
+    const kind = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')
+      ? 'provider timeout' : 'provider response failed';
+    console.warn(`ai-marking service: ${kind} (${evidence.questionId})`);
     return { result: null, usage: emptyUsage };
   }
 }

@@ -1,3 +1,5 @@
+import { batteryChargeQuestionId, motorResistanceQuestionId } from '../../../js/data/ai-marking-follow-through.js';
+import { physicsCalculationRevision, checkedBatteryEnergy, reviewedPhysicsCalculation } from './physics-calculations.ts';
 import { loadOfficialImages, officialQualifications, officialRoutes, resolveOfficialQuestion } from './official.ts';
 import { evidenceFixtures, resolveEvidence } from './evidence.ts';
 import { ANSWER_LIMIT, HUMANITIES_ANSWER_LIMIT, askLuna, isLongEssay, LONG_ESSAY_OUTPUT_TOKENS, MODEL, PROMPT_VERSION, scoreReasoningEffort, type Result } from './openai.ts';
@@ -125,6 +127,9 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       if (input.image !== undefined && !image) return reply({ status: 'abstained' }, 400);
       const answer = typeof input.answerText === 'string' ? input.answerText.trim() : '';
       const official = 'references' in evidence ? evidence : null;
+      const battery = official?.questionId === batteryChargeQuestionId;
+      const physicsCalculation = battery || official?.questionId === motorResistanceQuestionId;
+      const earlierEnergy = battery ? checkedBatteryEnergy(input.prerequisite) : null;
       const answerLimit = official?.humanitiesRubric ? HUMANITIES_ANSWER_LIMIT : ANSWER_LIMIT;
       if (image ? Boolean(answer) : !answer || answer.length > answerLimit || evidence.requiresAnswerImage) {
         return reply({ status: 'abstained' });
@@ -138,16 +143,26 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       const snapshot = [user.id, email, evidence.questionId, evidence.partId, rubricRevision, attemptId, revision, MODEL, official ? PROMPT_VERSION : '1'];
       // Version the new image-based scoring separately so cached typed marks can still be reused.
       const scoreKey = image ? [...snapshot, 'score-image-v2', image.dataUrl] : [...snapshot, 'score', answer, ''];
+      if (physicsCalculation) scoreKey.push(physicsCalculationRevision, earlierEnergy);
       const effort = scoreReasoningEffort(evidence, Boolean(image));
       if (effort !== 'low') scoreKey.push(effort);
       const extendedBudget = isLongEssay(evidence);
       if (extendedBudget) scoreKey.push('output-limit', LONG_ESSAY_OUTPUT_TOKENS);
-      const key = await crypt.key(scoreKey);
-      const reservation = await rpc<Reservation>('ai_marking_reserve', {
-        ...identity, p_key: key, ...(extendedBudget ? { p_output_token_limit: LONG_ESSAY_OUTPUT_TOKENS } : {}),
+      let key = await crypt.key(scoreKey);
+      const reserve = (scoreId: string) => rpc<Reservation>('ai_marking_reserve', {
+        ...identity, p_key: scoreId, ...(extendedBudget ? { p_output_token_limit: LONG_ESSAY_OUTPUT_TOKENS } : {}),
       });
+      let reservation = await reserve(key);
       if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
-        return reply(await crypt.decrypt<Result>(key, reservation.payload));
+        const cached = await crypt.decrypt<Result>(key, reservation.payload);
+        if (cached.status === 'marked') return reply(cached);
+        // Older versions retained abstentions. Use a separate stable key for
+        // an explicit retry while continuing to reuse previously earned marks.
+        key = await crypt.key([...scoreKey, 'retry-without-cached-abstention']);
+        reservation = await reserve(key);
+        if (reservation.status === 'cached' && typeof reservation.payload === 'string') {
+          return reply(await crypt.decrypt<Result>(key, reservation.payload));
+        }
       }
       if (['busy', 'quota', 'unavailable'].includes(reservation.status)) return reply({ status: reservation.status });
       if (reservation.status !== 'ready' || !reservation.claim || !uuid.test(reservation.claim)) return reply(unavailable, 503);
@@ -156,9 +171,13 @@ export function createMarkingHandler(env: Env, fetcher: typeof fetch = fetch) {
       const officialImages = official ? await loadOfficialImages(official, fetcher).catch(() => null) : undefined;
       // Unavailable evidence is an operational failure. Do not cache it as a
       // judgment about the answer or send a scoring request with an incomplete rubric.
-      const { result, usage } = officialImages === null
-        ? { result: null, usage: { inputTokens: 0, outputTokens: 0 } }
-        : await askLuna({ apiKey, evidence, answer, image: image?.dataUrl, fetcher, officialImages });
+      if (officialImages === null) console.warn(`ai-marking service: official evidence unavailable (${questionId})`);
+      const localMark = physicsCalculation && !image && officialImages !== null
+        ? reviewedPhysicsCalculation(questionId, answer, earlierEnergy)
+        : null;
+      const { result, usage } = officialImages === null || localMark
+        ? { result: localMark, usage: { inputTokens: 0, outputTokens: 0 } }
+        : await askLuna({ apiKey, evidence, answer, image: image?.dataUrl, fetcher, officialImages, earlierEnergy });
       const elapsedMs = Math.round(performance.now() - start);
       const recorded = await rpc<boolean>('ai_marking_complete', {
         p_user_id: user.id,

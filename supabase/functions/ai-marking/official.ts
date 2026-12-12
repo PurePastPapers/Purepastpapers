@@ -1,6 +1,7 @@
 import { publishedJson } from './official-cache.ts';
 import catalogue from './catalogue.json' with { type: 'json' };
 import { aiMarkingCandidate, isCombinedWholeQuestion, reviewedOfficialCrops, reviewedFoodPrompt } from '../../../js/data/ai-marking-evidence.js';
+import { batteryChargeQuestionId, batteryEnergyQuestionId, motorResistanceQuestionId } from '../../../js/data/ai-marking-follow-through.js';
 const papers = new Map(catalogue.flatMap(bank => bank.papers.map(paper => [paper, bank] as const)));
 export const officialQualifications = [...new Set(catalogue.map(bank => bank.code))];
 export const officialRoutes = [...new Set(catalogue.map(({subject, level, code}) => JSON.stringify([subject, level, code])))];
@@ -50,6 +51,29 @@ export type OfficialQuestion = {
   scope: string;
   references: Reference[];
   humanitiesRubric?: 'levels' | 'scheme';
+};
+
+const physicsCalculationReview: Record<string, { label: string; question: string; scheme: string; assets: Record<string, string> }> = {
+  [batteryChargeQuestionId]: {
+    label: '(a)(ii)',
+    question: '51638563032d4b642c597ac30d9b54c6846f3174baa25f345c4d558042ba7d06',
+    scheme: '8c8545e2261c754416108e50e7969081586442abd487ced947bcbbe61f3eac94',
+    assets: {
+      'Q14_U01.webp': '93fe0e13262fec757fc06e701d937e8bff16f7640cd62278efad2a428db6ec2c',
+      'Q14_U02_context.webp': '52c522fba9a105cded02aabc14dbe9d7a26e943893585843cdf222569d462529',
+      'Q14_U02.webp': 'e97e20230a73d9163646dd261c84857bae30ed291a0ba803a41cf333f0fefb3b',
+      'Q14_U02_scheme.webp': 'bf4f6abda14e98ba2fc204e3940c666066f20871c22a6f96d6bed05faf6c4a89',
+    },
+  },
+  [motorResistanceQuestionId]: {
+    label: '(b)',
+    question: '5d4ac385a159242c655a256f6c70c29c42073b5b45d38349f6f7a7fb59fbfdad',
+    scheme: 'a53197c2cd26898b3b79106ddb4fe3af4be6c21556dcacb2c4d342f3f8810812',
+    assets: {
+      'Q11_U02.webp': 'c30bddd33b07fa7a1b5446d5ea43514bbcff78b07da75e1d0701b4eccd83704e',
+      'Q11_U02_scheme.webp': '25a3dcec1326632ba1883062952b8c5974d8eeb6c895d3eb3fdfa899829437b7',
+    },
+  },
 };
 
 const site = 'https://purepastpapers.com';
@@ -119,6 +143,12 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   }
   if (!collect(q)) return null;
   const context = q.context;
+  const battery = id === batteryChargeQuestionId;
+  const calculationReview = physicsCalculationReview[id];
+  if (calculationReview && (q.marks !== 2 || q.part_label !== calculationReview.label || q.scheme_scope !== 'part' ||
+      q.provenance.question_source_sha256 !== calculationReview.question || q.provenance.scheme_source_sha256 !== calculationReview.scheme)) return null;
+  if (battery && (needed.size !== 1 || !needed.has(batteryEnergyQuestionId) || !context?.stem_image_url)) return null;
+  if (id === motorResistanceQuestionId && needed.size) return null;
   const contextPathsOf = (context: Question['context']) => [
     context?.full_question_image_url,
     context?.stem_image_url,
@@ -129,7 +159,10 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     ...(context?.figures || []).map(item => item.image_url),
     ...(context?.article?.page_image_urls || []),
   ].filter(Boolean);
-  const contextPaths = [
+  const contextPaths = battery ? [
+    ordered.find(item => item.question_id === batteryEnergyQuestionId)!.content!.question_image_url,
+    context!.stem_image_url,
+  ] : calculationReview ? [] : [
     ...ordered.filter(item => needed.has(item.question_id))
       .flatMap(item => [item.content?.question_image_url, ...contextPathsOf(item.context)]),
     ...contextPathsOf(context),
@@ -144,7 +177,7 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   }
   if (questionAsset) references.push({ role: 'Selected question crop (only this unit is scored)', ...questionAsset });
   references.push({ role: 'Official marking scheme', ...schemeAsset });
-  const reviewedCrops = reviewedOfficialCrops(q);
+  const reviewedCrops = calculationReview?.assets || reviewedOfficialCrops(q);
   if (reviewedCrops) {
     if (Object.keys(reviewedCrops).length !== references.length) return null;
     for (const reference of references) {
