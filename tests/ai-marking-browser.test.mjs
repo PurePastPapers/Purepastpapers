@@ -112,7 +112,9 @@ async function writeWithPen(container) {
   });
 }
 
-const reviewedScienceFixtures = [
+const reviewedEvidenceFixtures = [
+  ['AQA Further Maths vector', 'aqaalfmath', 'AQA_ALEVEL_FMATH_7367', 'AQA_7367_2024_JUNE_02', '_Q08_U01',
+    'Use anti-commutativity and distribute to get the column vector (16, 8, −18).'],
   ['archive Synergy Paper 1F repaired stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_1F', '_Q05_7',
     '450 milliseconds divided by 1000 is 0.45 seconds.'],
   ['archive Synergy repaired collision stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_3F', '_Q03_3',
@@ -137,7 +139,7 @@ const reviewedScienceFixtures = [
     "Heat the drink with Benedict’s solution. A brick-red colour is a positive result."],
 ];
 
-for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewedScienceFixtures) {
+for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewedEvidenceFixtures) {
   test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
     skip: chromium ? false : 'Playwright is not installed',
     timeout: 60_000,

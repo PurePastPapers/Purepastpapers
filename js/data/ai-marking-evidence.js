@@ -3,6 +3,7 @@ import chemistryReview from './ai-marking-chemistry-review.js';
 import synergyReview from './ai-marking-synergy-review.js';
 import gcseScienceReview from './ai-marking-gcse-science-review.js';
 import gcseScienceArchiveReview from './ai-marking-gcse-science-archive-review.js';
+import aqaFurtherMathsReview from './ai-marking-aqa-further-maths-review.js';
 
 const reviewedSciencePapers = { ...gcseScienceArchiveReview, ...gcseScienceReview, ...synergyReview };
 const reviewedScienceBanks = {
@@ -130,7 +131,38 @@ function verifiedScienceCrops(q, review = scienceReview(q)) {
     ? part.assets : null;
 }
 
+function reviewedAqaFurtherMathsCrops(q) {
+  if (q.level !== 'A-Level' || q.qualification_code !== '7367' ||
+      q.scheme_scope !== 'full_question' || q.part_label || q.scheme_part || q.parent_question_id || q.is_official_sample ||
+      q.depends_on_question_ids?.length || q.response_type ||
+      !/^AQA_7367_202[2-5]_JUNE_0[12]$/.test(q.paper_id) ||
+      !/^[1-9][0-9]?$/.test(q.question_number) || q.scheme_question_number !== q.question_number) return null;
+  const paper = aqaFurtherMathsReview[q.paper_id];
+  const part = paper?.parts[q.question_id];
+  if (!part || q.marks !== part.marks || q.provenance?.printed_tariffs?.length !== 1 ||
+      q.provenance.printed_tariffs[0] !== part.marks ||
+      q.provenance.question_source_sha256 !== paper.questionSource ||
+      q.provenance.scheme_source_sha256 !== paper.schemeSource ||
+      q.provenance.question_source_url !== paper.questionUrl ||
+      q.provenance.scheme_source_url !== paper.schemeUrl) return null;
+
+  const context = q.context || {};
+  const resources = context.official_resources;
+  if (Object.keys(context).some(field => !['official_resources', 'full_scheme_pdf_url', 'official_scheme_required'].includes(field)) ||
+      resources?.length !== 1 || resources[0].kind !== 'question_pdf' ||
+      resources[0].url !== q.provenance.question_source_url ||
+      context.full_scheme_pdf_url !== q.provenance.scheme_source_url) return null;
+
+  const base = `Q${q.question_number.padStart(2, '0')}_U01`;
+  const path = `assets/aqaalfmath/${q.paper_id}/${base}`;
+  if (q.question_id !== `${q.paper_id}_${base}` ||
+      q.content?.question_image_url !== path + '.webp' ||
+      q.content?.mark_scheme_image_url !== path + '_scheme.webp') return null;
+  return part.assets;
+}
+
 export function reviewedOfficialCrops(q) {
+  if (q?.subject_id === 'AQA_ALEVEL_FMATH_7367') return reviewedAqaFurtherMathsCrops(q);
   return verifiedContext(q)?.assets || reviewedChemistryCrops(q) || verifiedScienceCrops(q);
 }
 
@@ -168,7 +200,14 @@ export function aiMarkingEvidenceGap(q) {
   }
   const sourceReview = scienceReview(q);
   if (sourceReview && !verifiedScienceCrops(q, sourceReview)) return 'reviewed shared evidence missing or changed';
-  if ((!sourceReview && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
+  const furtherMaths = q.subject_id === 'AQA_ALEVEL_FMATH_7367';
+  const reviewedMaths = furtherMaths && reviewedAqaFurtherMathsCrops(q);
+  if (furtherMaths && !reviewedMaths) {
+    return q.depends_on_question_ids?.length
+      ? 'learner prerequisite answer unavailable for reviewed follow-through'
+      : 'Further Mathematics question evidence has not passed source replay';
+  }
+  if ((!sourceReview && !reviewedMaths && !hasReviewedSource(q)) || q.provenance.scheme_fallback ||
       q.provenance.scheme_document_kind || q.provenance.part_scheme_tariff_discrepancy ||
       !['question_source_sha256', 'scheme_source_sha256'].every(key => /^[a-f0-9]{64}$/i.test(q.provenance[key])) ||
       !Number.isSafeInteger(q.marks) || q.marks < 1 || q.marks > 60) {
