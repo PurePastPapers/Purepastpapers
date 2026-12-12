@@ -498,6 +498,9 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
         stem = qid[len(pid) + 1:]
         over = {**overrides.get(f"Q{u['q']}", {}), **overrides.get(u['label'], {})}
         answer_space = over.get('answer_space_crop')
+        scheme_review = over.get('official_scheme_pdf')
+        if scheme_review and scheme_review['source_sha256'] != scheme_sha:
+            return None, f'{qid}: reviewed official scheme does not match the source PDF'
         try:
             question_regions = reviewed_prompt_regions(answer_space, source_sha, u['marks'], u['regions'])
         except ValueError as e:
@@ -541,6 +544,16 @@ def build_paper(paper, sources, cfg, points, subject, write, do_fetch):
             context['stem_image_url'] = f'assets/{slug}/{pid}/{qn}_intro.webp'
         if u.get('figures'):
             context['figures'] = [{'label': 'Score printed with this question', 'image_url': f'assets/{slug}/{pid}/{qn}_score.webp', 'source': 'question_paper'}]
+        if scheme_review:
+            document = msurl.split('#', 1)[0]
+            links = [
+                {'label': entry['label'], 'url': f"{document}#page={entry['page']}"}
+                for entry in scheme_review['pages']
+            ]
+            q['provenance']['scheme_source_url'] = links[0]['url']
+            q['provenance']['superseded_scheme_image_url'] = q['content'].pop('mark_scheme_image_url')
+            q['provenance'].pop('scheme_regions', None)
+            context.update({'official_scheme_required': True, 'mark_scheme_resources': links})
         if answer_space and answer_space.get('official_resources'):
             context['official_resources'] = answer_space['official_resources']
         elif paper.get('insert_pdf_url'):
