@@ -2,6 +2,12 @@
 // Identities, marks and official documents match. Updated crops require both exact
 // pin hashes. Historic editable snapshots can have more than one reviewed version.
 export const sourceAuditSnapshotRevisions = {
+  // Reviewed crop compatibility from release PR #437.
+  EDX_9BN0_2019_JUNE_03_Q08_U01: [{"before":"f97f5b3fe95b5de3f9e21d997ff425dd13cf5b6a25912ee9769f57923dfc1a63","after":"641f497cab499026e919f50f352b97ceb46480ece8b4b516b8f6e044f50da706","compatibleCrops":["567c420c4d96b6c6272a2cbb0429470bfd9728fa66ddcd32b96368de333169c7","8869a9ef8a564d414bfa8d5a9a828c41035af5fc8f1c1a047404ab07883ae54a"]}],
+  EDX_9BN0_2019_JUNE_03_Q08_U02: [{"before":"0e412060826838c8ce913ffbf206a8aa4c109a7b7f9f64f8e50b2abada2e0d92","after":"bb0f0584e291bf8cced20dd23998abdba7302d4b33c7be8b10b7210006376e03","compatibleCrops":["17ae9c04cd0d4545d1e8eb6aee7a462dd9b46aeaa0aee90929c65f158b8ab303","a1e0cbc118efd844b30b88f3b7133c08348ed4a999c6539ab132152306a7ea03"]}],
+  EDX_9BN0_2019_JUNE_03_Q08_U04: [{"before":"e8da7b8e26c502d37f460eee159f2fdafa911d8d0dace7d1dedde8c589cd5b13","after":"c120a76e41d5368f2288f080a6225693228d07feb2f98571f2aadae57ea38aa4","compatibleCrops":["6eb654dc2513885eb55504a02f8b39184dc4e40c19a91c48f07ef7d7b6decdfb","358703e56420f72c20f5fa3c0e4ecdac2c972ce59bae7d9e608cf65fba2d2f6d"]}],
+  EDX_9BN0_2019_JUNE_03_Q08_U06: [{"before":"1e1c920eb7864c06b5abb15fdfb8197d2311a7cbb72829c88907c614f2243b59","after":"710e2825705e77d7133f5cffbd41419eeaca2f5e46ec22010acb2f14f755067b","compatibleCrops":["4e16fb418c41f1aad9844ef54879908b6dcece38b2391f9a34edad9d44929472","cfb661fe19cd62b6734cefa57cfda285fa9abed720d582d33ebf8f26334368f9"]}],
+  EDX_9BN0_2019_JUNE_03_Q08_U09: [{"before":"650714a1c9c44a29f2d7f9bd089f3196c86e293699a6e26349ee0a77856a0236","after":"3e6f0baa86f83a30501c670c453e57d29472dcbe162f65e99be8d4d1011062ec","compatibleCrops":["10d98100da0281640d8e17c82c9264e2e8da73a43d7fafef7791ce2e92fe5d34","5797a9f1861a27a4f2784b5ae09b218093d9f09b5e98c54988ad691d1b43bb6a"]}],
   // Source-reviewed prerequisite and stimulus additions across non-STEM banks.
   AQA_7127_2024_JUNE_02_Q14_3: [{"before":"0ced3bf5b0f8c15c60d6ec92e106af3ffb4df2d00ad2d1b50ba0f3b5641c9ccd","after":"00220e1ccdfbd48a19eff276db3bda4dd825f97a8928d834bb377d343ea79bed"}],
   AQA_7127_2024_JUNE_02_Q15_3: [{"before":"37a98ce4479cd7bdf87f4cbfae593ed77cf982d5ed1b003604fddaed6ae798a4","after":"71858e4ab236b4c77cd9416290281dcf5d3247ca366c33c6a15e186a2af01154"}],
