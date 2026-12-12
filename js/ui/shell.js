@@ -72,10 +72,11 @@ function rememberCompletion(allowed) {
     else localStorage.removeItem(completionKey());
   } catch { /* the tab then appears once the check returns */ }
 }
-const completionTab = (className, examkiOnly = false) =>
-  html`<a class="${className}" href="${examkiOnly ? links.examki() : links.complete()}"
-    data-nav="${examkiOnly ? '/complete/examki' : '/complete'}" data-completion-tab
-    aria-label="${examkiOnly ? '100%: Examki' : '100%: every past paper question'}">100%</a>`;
+const completionTab = (className) =>
+  html`<a class="${className}" href="${links.complete()}" data-nav="/complete" data-completion-tab
+    aria-label="100%: every past paper question">100%</a>`;
+
+const EXAMKI_TAB = { path: '/complete/examki', label: 'Examki' };
 
 const homeworkTab = (className) =>
   html`<a class="${className}" href="#/homework" data-nav="/homework" data-homework-tab>Homework</a>`;
@@ -212,22 +213,30 @@ export function render() {
   const accountId = api.cloudAccountId();
   const drawn = rememberedStaff(), drawnMember = rememberedMember(), drawnCompletion = rememberedCompletion();
   if (!isEnabled('completion')) {
-    // The existing 100% check resolves before the Examki-only fallback is needed.
-    Promise.resolve(api.previewFeature?.('completion') ?? false).then(async (allowed) => {
-      const examkiAllowed = !allowed && await examkiAccess();
+    Promise.resolve(api.previewFeature?.('completion') ?? false).then((allowed) => {
       if (!root.isConnected || api.cloudAccountId() !== accountId) return;
       rememberCompletion(allowed);
-      if (allowed === drawnCompletion && (allowed || !examkiAllowed)) return;
+      if (allowed === drawnCompletion) return;
       for (const tab of $$('[data-completion-tab]', root)) tab.remove();
-      if (allowed || examkiAllowed) {
+      if (allowed) {
         for (const selector of ['.topnav__tabs', '.menu__tabs']) {
           const hub = $(selector, root)?.querySelector('[data-nav="/hub"]');
-          hub?.insertAdjacentHTML('afterend', String(completionTab(selector === '.topnav__tabs' ? 'topnav__tab' : 'menu__item', !allowed)));
+          hub?.insertAdjacentHTML('afterend', String(completionTab(selector === '.topnav__tabs' ? 'topnav__tab' : 'menu__item')));
         }
         setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
       }
     }).catch(() => {}); // An early-access lookup must never interrupt the shell.
   }
+  examkiAccess().then(allowed => {
+    if (!allowed || !root.isConnected || api.cloudAccountId() !== accountId) return;
+    for (const [selector, className] of [['.topnav__tabs', 'topnav__tab'], ['.menu__tabs', 'menu__item']]) {
+      const anchor = $(selector + ' [data-nav="/flashcards"]', root);
+      if (anchor && !anchor.nextElementSibling?.matches('[data-nav="/complete/examki"]')) {
+        anchor.insertAdjacentHTML('afterend', String(navLink(EXAMKI_TAB, className)));
+      }
+    }
+    setActive(location.hash.replace(/^#/, '').split('?')[0] || '/');
+  }).catch(() => {});
   // Redraws only the pupil tabs (Classes, Homework) once the class and staff checks are in.
   const redrawPupilTabs = () => {
     if (!root.isConnected || api.cloudAccountId() !== accountId) return;
@@ -290,7 +299,8 @@ function setActive(path) {
   for (const link of $$('[data-nav]', root)) {
     const target = link.dataset.nav;
     const prefixes = [target, ...(link.dataset.match?.split(' ').filter(Boolean) ?? [])];
-    const active = target === '/' ? path === '/' : prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+    const belongsToExamki = path === EXAMKI_TAB.path || path.startsWith(EXAMKI_TAB.path + '/');
+    const active = target === '/complete' && belongsToExamki ? false : target === '/' ? path === '/' : prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
