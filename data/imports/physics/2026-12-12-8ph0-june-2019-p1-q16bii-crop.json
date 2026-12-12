@@ -1,0 +1,131 @@
+{
+  "baseline": "595328412e7ad39ddf7a80db64068f03b48d4895",
+  "format": "reviewed-answer-space-assets-v1",
+  "packs": {
+    "data/packs/physics/EDX_8PH0_2019_JUNE_01.json": {
+      "question_source_sha256": "e2de6107efeac417317919562a92a8f0dcc7bc93079c76e76c08811062fd6dbe",
+      "scheme_source_sha256": "9096dbf57529ec7e1bb4d59dc6ff6824202c4ed77fcb92967ab3f9573626e29c",
+      "question_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/8PH0_01_que_20190515.pdf",
+      "scheme_source_url": "https://qualifications.pearson.com/content/dam/pdf/A-Level/Physics/2015/Exam-materials/8PH0_01_rms_20190815.pdf",
+      "questions": {
+        "EDX_8PH0_2019_JUNE_01_Q16_U04": {
+          "original_sha256": "efcb53190d9d5d969c2d1d599b8377116da09c4aae061b88c5c26648e8a7e6de",
+          "result_sha256": "d1dc054ce1806cacb10851668d385b2a8f16509cfe6a97ebc3862e4b1d352ff6",
+          "rows": [
+            [
+              0,
+              166
+            ]
+          ],
+          "marks": 4,
+          "original_source_regions": [
+            {
+              "page": 26,
+              "bbox": [
+                0.041994,
+                0.49667424474181654,
+                0.958006,
+                0.939614
+              ]
+            }
+          ],
+          "source_regions": [
+            {
+              "page": 26,
+              "bbox": [
+                0.04197271773347324,
+                0.4970326409495549,
+                0.9580272822665268,
+                0.6201780415430267
+              ]
+            }
+          ],
+          "source_region_page_pixels": [
+            [
+              953,
+              1348
+            ]
+          ],
+          "scheme_asset_sha256": "07d48731aa8b70acfff6c399cb726f617f682c042dba328ea16d0b45daad4a64",
+          "scheme_regions": [
+            {
+              "page": 17,
+              "bbox": [
+                0.023755226149752947,
+                0.11127568366592776,
+                0.9762447738502471,
+                0.7064009944231674
+              ]
+            },
+            {
+              "page": 18,
+              "bbox": [
+                0.023755226149752947,
+                0.03359537727608681,
+                0.9762447738502471,
+                0.8884644224954646
+              ]
+            }
+          ],
+          "original_dimensions": [
+            873,
+            598
+          ],
+          "result_dimensions": [
+            873,
+            166
+          ],
+          "reason": "Remove standalone dotted writing lines and trailing question, section and paper totals from the scored part crop.",
+          "tariff_proof": {
+            "page": 26,
+            "printed_part": "(b)(ii)",
+            "printed_marks": 4,
+            "prompt_relative_tariff_bounds": [
+              745,
+              130,
+              788,
+              155
+            ],
+            "response_rule_asset_rows": [
+              [
+                191,
+                192
+              ],
+              [
+                236,
+                237
+              ],
+              [
+                282
+              ],
+              [
+                327
+              ],
+              [
+                372,
+                373
+              ],
+              [
+                417,
+                418
+              ],
+              [
+                462,
+                463
+              ]
+            ],
+            "registered_original_source_bounds": [
+              40,
+              670,
+              913,
+              1268
+            ],
+            "section_total_stays_in_original_paper": true,
+            "whole_question_asset_unchanged": true
+          }
+        }
+      },
+      "context_assets": {}
+    }
+  }
+}
