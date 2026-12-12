@@ -1513,7 +1513,10 @@
         "tag_confidence": 0.7
       },
       "part_label": "14.3",
-      "parent_question_id": "AQA_7127_2024_JUNE_02_Q14"
+      "parent_question_id": "AQA_7127_2024_JUNE_02_Q14",
+      "depends_on_question_ids": [
+        "AQA_7127_2024_JUNE_02_Q14_1"
+      ]
     },
     {
       "question_id": "AQA_7127_2024_JUNE_02_Q15_1",
@@ -1837,7 +1840,11 @@
         "tag_confidence": 0.7
       },
       "part_label": "15.3",
-      "parent_question_id": "AQA_7127_2024_JUNE_02_Q15"
+      "parent_question_id": "AQA_7127_2024_JUNE_02_Q15",
+      "depends_on_question_ids": [
+        "AQA_7127_2024_JUNE_02_Q15_1",
+        "AQA_7127_2024_JUNE_02_Q15_2"
+      ]
     },
     {
       "question_id": "AQA_7127_2024_JUNE_02_Q16",
