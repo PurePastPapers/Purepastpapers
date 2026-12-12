@@ -1,5 +1,8 @@
 {
   "pack_id": "edx_9ph0_2017_june_03",
+  "archived_image_urls": [
+    "assets/physics/EDX_9PH0_2017_JUNE_03/Q08_U03_context.webp"
+  ],
   "papers": [
     {
       "paper_id": "EDX_9PH0_2017_JUNE_03",
@@ -2346,7 +2349,7 @@
       "scheme_question_number": "8(b)(ii)",
       "context": {
         "full_question_image_url": "assets/physics/EDX_9PH0_2017_JUNE_03/Q08_full.webp",
-        "stem_image_url": "assets/physics/EDX_9PH0_2017_JUNE_03/Q08_U03_context.webp",
+        "stem_image_url": "assets/physics/EDX_9PH0_2017_JUNE_03/Q08_U03_required_iv_graph.webp",
         "full_scheme_image_url": "assets/physics/EDX_9PH0_2017_JUNE_03/Q08_scheme.webp"
       },
       "provenance": {
@@ -2426,8 +2429,9 @@
             ]
           }
         ],
-        "context_includes_stem_image": "Q08_stem.webp",
-        "context_reasons": [],
+        "context_reasons": [
+          "The I–V graph supplies the diode potential difference at the current specified in (b)(ii). The initial measuring circuit stays in the optional full question."
+        ],
         "part_scheme_regions": [
           {
             "page": 13,
@@ -2463,18 +2467,9 @@
             "page": 12,
             "bbox": [
               0.041997,
-              0.531749,
+              0.5315515961395694,
               0.958003,
-              0.898087
-            ]
-          },
-          {
-            "page": 13,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.069328
+              0.8982925018559762
             ]
           }
         ],

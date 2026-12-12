@@ -490,7 +490,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "5",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2022_JUNE_01/Q05_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -535,7 +537,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.3029004
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The original fluorescent-screen and Maltese-cross diagram shows the observer position required by Q5."
+        ]
       },
       "question_type": "multiple_choice"
     },
@@ -938,7 +954,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "10",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2022_JUNE_01/Q10_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -983,7 +1001,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.1451746
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The preceding printed introduction specifies the alpha-particle scattering investigations meant by Q10."
+        ]
       },
       "question_type": "multiple_choice"
     },

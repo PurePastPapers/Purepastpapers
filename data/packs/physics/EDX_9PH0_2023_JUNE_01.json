@@ -1,5 +1,8 @@
 {
   "pack_id": "edx_9ph0_2023_june_01",
+  "archived_image_urls": [
+    "assets/physics/EDX_9PH0_2023_JUNE_01/Q12_U02.webp"
+  ],
   "papers": [
     {
       "paper_id": "EDX_9PH0_2023_JUNE_01",
@@ -841,7 +844,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "9",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_9PH0_2023_JUNE_01/Q09_official_shared_setup.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -886,7 +891,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "9PH0"
+        "qualification_code": "9PH0",
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.3838148
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The original alpha-particle path shows the deflection referred to by Q9."
+        ]
       },
       "question_type": "multiple_choice"
     },
@@ -1379,7 +1398,7 @@
       "include_in_custom_pool": true,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/physics/EDX_9PH0_2023_JUNE_01/Q12_U02.webp",
+        "question_image_url": "assets/physics/EDX_9PH0_2023_JUNE_01/Q12_without_next_page_U02.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/physics/EDX_9PH0_2023_JUNE_01/Q12_U02_scheme.webp"
       },
@@ -1418,15 +1437,6 @@
               0.400808,
               0.958003,
               0.47354
-            ]
-          },
-          {
-            "page": 9,
-            "bbox": [
-              0.041997,
-              0.045137,
-              0.958003,
-              0.083491
             ]
           }
         ],

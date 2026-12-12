@@ -284,7 +284,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "3",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_8PH0_2021_OCTOBER_02/Q03_official_context.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -329,7 +331,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "8PH0"
+        "qualification_code": "8PH0",
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.3293792
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The shared wave diagram and given critical angle provide the optical setup for Q3."
+        ]
       },
       "question_type": "multiple_choice"
     },
@@ -467,7 +483,9 @@
       },
       "scheme_scope": "full_question",
       "scheme_question_number": "5",
-      "context": {},
+      "context": {
+        "stem_image_url": "assets/physics/EDX_8PH0_2021_OCTOBER_02/Q05_official_context.webp"
+      },
       "provenance": {
         "review_status": "model_reviewed",
         "reviewer_type": "model",
@@ -513,7 +531,21 @@
         ],
         "prerequisite_statements": [],
         "context_basis": "independent",
-        "qualification_code": "8PH0"
+        "qualification_code": "8PH0",
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0671958,
+              0.0627362,
+              0.9328042,
+              0.211606
+            ]
+          }
+        ],
+        "context_reasons": [
+          "The printed wave-speed equation gives the relationship between tension and mass per unit length used by Q5."
+        ]
       },
       "question_type": "multiple_choice"
     },
