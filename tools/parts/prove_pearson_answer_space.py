@@ -36,6 +36,7 @@ WORKSHEET = re.compile(
 SCALE = 1.6
 REGISTRATION_TOLERANCE = 2
 MIN_GLYPH_MATCH = .94
+SOURCE_REGION_GAP = 12
 
 
 class Hold(ValueError):
@@ -143,16 +144,19 @@ def trim_rows(original, removed):
         start = bottom
     if start < original.height:
         retained.append([start, original.height])
-    fragments = [np.asarray(original)[top:bottom] for top, bottom in retained]
-    if not fragments:
+    if not retained:
         raise Hold('proposed result contains no question pixels')
-    pixels = np.concatenate(fragments, axis=0)
-    result = Image.fromarray(pixels)
+    height = sum(last - first for first, last in retained) + SOURCE_REGION_GAP * (len(retained) - 1)
+    result = Image.new('RGB', (original.width, height), 'white')
+    y = 0
+    for first, last in retained:
+        result.paste(original.crop((0, first, original.width, last)), (0, y))
+        y += last - first + SOURCE_REGION_GAP
     output = io.BytesIO()
     result.save(output, format='WEBP', lossless=True)
     data = output.getvalue()
     with Image.open(io.BytesIO(data)) as decoded:
-        if not np.array_equal(np.asarray(decoded), pixels):
+        if not np.array_equal(np.asarray(decoded), np.asarray(result)):
             raise Hold('lossless WebP did not retain the exact question pixels')
     return retained, data, result
 
@@ -228,9 +232,20 @@ def check_crop(question, asset, detected, page, raster):
         if not any(a - 2 <= band['top'] and band['bottom'] <= b + 2 for a, b in removed):
             raise Hold('the detected raster band falls outside the verified cuts')
     slices, replacement, preview = trim_rows(original, removed)
+    left, top = x0 - dx, y0 - dy
+    w, h = raster.size
+    if left < 0 or left + original.width > w or top < 0 or top + original.height > h:
+        raise Hold('registered image bounds exceed the source page')
+    regions = [
+        {'page': region['page'], 'bbox': [round(left / w, 8), round((top + a) / h, 8),
+                                        round((left + original.width) / w, 8), round((top + b) / h, 8)]}
+        for a, b in slices
+    ]
     return {
         'marks': question['marks'], 'original_sha256': digest,
         'result_sha256': sha256(replacement), 'rows': slices,
+        'original_source_regions': [region], 'source_regions': regions,
+        'source_region_page_pixels': [[w, h] for _ in slices],
         'source_page': region['page'], 'detected_lines': len(rules),
         'original_height': original.height, 'result_height': preview.height,
         'tariff_pixel_bounds': [mark_cols[0], mark_rows[0], mark_cols[1], mark_rows[1]],

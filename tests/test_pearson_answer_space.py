@@ -42,8 +42,16 @@ class PearsonWritingSpaceTest(unittest.TestCase):
         original, result, preview = self.check_fixture()
         self.assertEqual(result['detected_lines'], 3)
         self.assertLess(preview.height, original.height)
-        preserved = np.concatenate([np.asarray(original)[start:end] for start, end in result['rows']])
-        self.assertTrue(np.array_equal(np.asarray(preview), preserved))
+        y = 0
+        pixels = np.asarray(preview)
+        for index, (start, end) in enumerate(result['rows']):
+            height = end - start
+            self.assertTrue(np.array_equal(pixels[y:y + height], np.asarray(original)[start:end]))
+            y += height
+            if index < len(result['rows']) - 1:
+                self.assertTrue((pixels[y:y + 12] == 255).all())
+                y += 12
+        self.assertEqual(preview.height, y)
         self.assertLessEqual(result['tariff_pixel_bounds'][3], result['rows'][0][1])
 
     def test_holds_a_worksheet_instruction(self):

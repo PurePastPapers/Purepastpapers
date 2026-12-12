@@ -63,7 +63,8 @@ async function checkAsset(panel, part, review, unmodifiedHash) {
   });
   assert.equal(asset.hash, review?.result_sha256 ?? unmodifiedHash);
   if (review) {
-    assert.equal(asset.height, review.rows.reduce((sum, [top, bottom]) => sum + bottom - top, 0));
+    const retainedHeight = review.rows.reduce((sum, [top, bottom]) => sum + bottom - top, 0);
+    assert.equal(asset.height, retainedHeight + 12 * (review.source_regions.length - 1));
     assert.equal(asset.lines, 0);
   }
 }

@@ -44,7 +44,8 @@ def package(repo, pack_path, paper):
     # build file: re-finalizing after refine.py put the build's "everything before this
     # part" contexts back (audit 2026-11-19, docs/QUESTION-BANK-PITFALLS.md).
     refined = set()
-    questions = json.loads(text).get('questions', [])
+    pack = json.loads(text)
+    questions = pack.get('questions', [])
     for unit in questions:
         provenance = unit.get('provenance') or {}
         if provenance.get('part_display'):
@@ -66,6 +67,7 @@ def package(repo, pack_path, paper):
     if review:
         units = {unit['question_id'].removeprefix(paper + '_'): unit for unit in questions}
         apply_answer_space(assets, units, review)
+        write(pack_path, pack)
     write(cat_path, {'format': 'lossless-webp-catalogue-v1', 'paper_id': paper, 'assets': assets}, compact=True)
     return len(assets)
 
