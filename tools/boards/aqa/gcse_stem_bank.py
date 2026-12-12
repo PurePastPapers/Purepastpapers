@@ -177,7 +177,20 @@ def extend_regions(doc, units, floor=.905):
 # Reviewed against the official PDF covering this exact component and series.
 BIOLOGY_2023_1F = 'AQA_8461_2023_JUNE_1F'
 BIOLOGY_2023_1F_SHA = 'f19cdeec78a6ccfc126ae8d0ddb29ee812a9ba91debd3cd7c0c5770b1aafe356'
+SYNERGY_2024_3F = 'AQA_8465_2024_JUNE_3F'
+SYNERGY_2024_3F_SHA = '07a4e544185cd9eac5163200f46224c74fafbfb5b199bbe1619ae38d47fa497a'
+SYNERGY_COLLISION_STEM = [
+    {'page': 10, 'bbox': [0.058802, 0.080966, 0.907597, 0.194]},
+    {'page': 10, 'bbox': [0.058802, 0.6176, 0.907597, 0.648801]},
+    {'page': 11, 'bbox': [0.058802, 0.073654, 0.907597, 0.116665]},
+]
+SYNERGY_HILL_STEM = [{'page': 14, 'bbox': [0.058802, 0.073445, 0.907597, 0.108076]}]
+SYNERGY_REVIEWED_STEMS = {
+    **dict.fromkeys(('03.1', '03.2', '03.3', '03.4'), SYNERGY_COLLISION_STEM),
+    **dict.fromkeys(('03.5', '03.6'), SYNERGY_HILL_STEM),
+}
 REVIEWED_CHOICE_ENDS = {
+    SYNERGY_2024_3F + '_Q03_2': 620.0,  # Before the printed continuation notice on page 11.
     BIOLOGY_2023_1F + '_Q01_1': 351.0,  # Before the new investigation stem on page 2.
     BIOLOGY_2023_1F + '_Q01_9': 525.0,  # Before the printed end-of-question notice on page 5.
 }
@@ -199,6 +212,20 @@ def restore_reviewed_biology_regions(paper_id, question_sha, units):
     by_label['02.8']['context_regions'].append(vaccine_stem)
 
 
+def synergy_reviewed_stem(paper_id, question_sha, label):
+    if paper_id == SYNERGY_2024_3F and question_sha == SYNERGY_2024_3F_SHA:
+        return SYNERGY_REVIEWED_STEMS.get(label)
+    return None
+
+
+def restore_reviewed_source_regions(paper_id, question_sha, units):
+    restore_reviewed_biology_regions(paper_id, question_sha, units)
+    for unit in units:
+        regions = synergy_reviewed_stem(paper_id, question_sha, unit['label'])
+        if regions:
+            unit['context_regions'] = regions
+
+
 def build_paper(paper, files, sid, slug, leaves, subject):
     qpath, mpath = files
     extracted = layout.extract(qpath)
@@ -207,7 +234,7 @@ def build_paper(paper, files, sid, slug, leaves, subject):
     sha_q, sha_m = sha256(qpath.read_bytes()).hexdigest(), sha256(mpath.read_bytes()).hexdigest()
     with fitz.open(qpath) as doc:
         extend_regions(doc, units)
-    restore_reviewed_biology_regions(pid, sha_q, units)
+    restore_reviewed_source_regions(pid, sha_q, units)
     rows, errors = schemes.extract(mpath, units)
     tier = paper.get("tier")
     records, assets, holds = [], {}, {}

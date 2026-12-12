@@ -148,3 +148,23 @@ test('a shared stem correction admits only individually verified Biology parts',
     assert.equal(resolvePackQuestion(question, questions, bankFor(paper), false), null);
   }
 });
+
+test('Synergy Q03 uses only the exact repaired written context and retains each printed cap', async () => {
+  const paper = 'AQA_8465_2024_JUNE_3F';
+  const { questions } = await read(packPath(paper));
+  const group = questions.filter(question => question.question_number === '3');
+  const bundle = await read(bundlePath(paper));
+  assert.deepEqual(group.map(question => question.part_label), ['03.1', '03.2', '03.3', '03.4', '03.5', '03.6']);
+  assert.ok(group.slice(0, 4).every(question => question.context.stem_image_url === group[0].context.stem_image_url));
+  assert.equal(group[4].context.stem_image_url, group[5].context.stem_image_url);
+  assert.notEqual(group[0].context.stem_image_url, group[4].context.stem_image_url);
+  const expected = [1, 1, 2, 2, 2, 2];
+  for (const [index, question] of group.entries()) {
+    const official = resolvePackQuestion(question, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, expected[index]);
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+  }
+  const held = questions.filter(q => ['09.1', '09.2', '09.4'].includes(q.part_label));
+  assert.equal(held.length, 3);
+  assert.ok(held.every(q => !aiMarkingCandidate(q) && resolvePackQuestion(q, questions, bankFor(paper), false) === null));
+});

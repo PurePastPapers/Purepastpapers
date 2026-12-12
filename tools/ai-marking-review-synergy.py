@@ -43,6 +43,7 @@ ARCHIVE_SHARDS = {
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
     *archive.REVIEWED_CHOICE_ENDS,
+    archive.SYNERGY_2024_3F + '_Q03_1',
     'AQA_8461_2022_JUNE_1F_Q01_3',
     'AQA_8461_2022_JUNE_1F_Q01_5',
     'AQA_8461_2022_JUNE_1F_Q05_5',
@@ -287,7 +288,20 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
     if re.findall(r'\[(\d{1,2})\s+marks?\]', question_text, re.I) != [str(marks)]:
         return 'printed tariff missing from the question crop'
     context_text = ' '.join(region_text(qdoc, region) for region in unit['context_regions'])
-    if (archive.layout.REMOVED.search(question_text + context_text) or UNSUPPORTED.search(context_text)
+    reviewed_stem = archive.synergy_reviewed_stem(pid, source_hashes[0], label)
+    if reviewed_stem:
+        # These exact printed sentences refer to a figure but contain all facts
+        # required by the rubric themselves. Their crops exclude the photographs.
+        for region in reviewed_stem:
+            page = qdoc[region['page'] - 1]
+            left, top, right, bottom = region['bbox']
+            width, height = page.rect.width, page.rect.height
+            bounds = fitz.Rect(left * width, top * height, right * width, bottom * height)
+            if any(bounds.intersects(fitz.Rect(image['bbox'])) for image in page.get_image_info()):
+                return 'reviewed written context overlaps an image'
+    unsupported_context = any(not reviewed_stem or match.group().casefold() != 'figure'
+                              for match in UNSUPPORTED.finditer(context_text))
+    if (archive.layout.REMOVED.search(question_text + context_text) or unsupported_context
             or re.search(r'\[(?:\d{1,2})\s+marks?\]', context_text, re.I)):
         return 'shared context includes unsupported or scored material'
     if unrelated_leading_text(qdoc, unit['context_regions'], positions.get(unit['parent'])):
@@ -338,7 +352,7 @@ def published_bundle(bank, pid):
     return json.loads(raw)['assets']
 
 
-def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False):
+def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False, ledger=None):
     subject, bank, qualification, year, component = SHARDS[shard]
     paper_pattern = re.compile(rf'AQA_{qualification}_{year}_JUNE_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
@@ -353,6 +367,7 @@ def audit(cache, fetch, bundles, shard, allow_published, selection, verified_cho
         qsrc, ssrc = (paper[key] for key in ('full_paper_pdf_url', 'full_mark_scheme_pdf_url'))
         source_hashes = [pack['questions'][0]['provenance'][key]
                          for key in ('question_source_sha256', 'scheme_source_sha256')]
+        dispositions = {} if ledger is not None else None
         with TemporaryDirectory(dir=cache, prefix='paper-') as directory:
             source_dir = Path(directory) if allow_published else cache
             try:
@@ -367,10 +382,16 @@ def audit(cache, fetch, bundles, shard, allow_published, selection, verified_cho
                     raise ValueError(f'{pid}: local bundle missing or outside the marker limit')
                 with fitz.open(qpath) as qdoc, fitz.open(spath) as sdoc:
                     selected, held = audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc,
-                                                 subject, bank, qualification, year, shard, verified_choices)
+                                                 subject, bank, qualification, year, shard, verified_choices, dispositions)
             except (OSError, ValueError) as error:
                 counts[pid] = {'eligible': 0, 'unverified': len(pack['questions']), 'reason': str(error)}
+                if ledger is not None:
+                    ledger[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1],
+                                   'units': {q['question_id']: ledger_row(q, 'source_unverified', str(error))
+                                             for q in pack['questions']}}
                 continue
+        if ledger is not None:
+            ledger[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'units': dispositions}
         if selected:
             results[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'parts': selected}
         counts[pid] = {'eligible': len(selected), 'held': dict(sorted(held.items()))}
@@ -378,7 +399,14 @@ def audit(cache, fetch, bundles, shard, allow_published, selection, verified_cho
     return results
 
 
-def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard, verified_choices=False):
+def ledger_row(q, status, reason=None):
+    row = {'stem': q.get('question_number'), 'part': q.get('part_label'), 'marks': q.get('marks'), 'status': status}
+    if reason:
+        row['reason'] = reason
+    return row
+
+
+def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard, verified_choices=False, dispositions=None):
     pid = paper['paper_id']
     if (not covers_document(qdoc, qualification, year, paper['paper_code'], False)
             or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
@@ -386,7 +414,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
-    archive.restore_reviewed_biology_regions(pid, source_hashes[0], units)
+    archive.restore_reviewed_source_regions(pid, source_hashes[0], units)
     positions = label_positions(qdoc)
     schemes, _ = archive.schemes.extract(spath, units)
     by_label = {unit['label']: unit for unit in units}
@@ -405,14 +433,20 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
                 reason = 'stem crop shows ruled response space from before the parent question'
             if reason:
                 held[reason] += 1
+                if dispositions is not None:
+                    dispositions[q['question_id']] = ledger_row(q, 'held', reason)
                 continue
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
                              verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES)
         if isinstance(outcome, str):
             held[outcome] += 1
+            if dispositions is not None:
+                dispositions[q['question_id']] = ledger_row(q, 'held', outcome)
         else:
             selected[q['question_id']] = outcome
+            if dispositions is not None:
+                dispositions[q['question_id']] = ledger_row(q, 'verified')
     return selected, held
 
 
@@ -426,12 +460,17 @@ if __name__ == '__main__':
     parser.add_argument('--published-bundles', action='store_true',
                         help='Use the official site bundles when local copies are missing and discard fetched PDFs per paper.')
     parser.add_argument('--verified-choices', action='store_true', help='Include the individually reviewed archive choices.')
+    parser.add_argument('--ledger', type=Path, help='Write exact part dispositions by paper and printed stem as JSON.')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     result = {}
+    ledger = {} if args.ledger else None
     for shard in args.shard or ['synergy-2025']:
         bundles = args.bundles or ROOT / 'data' / f'{SHARDS[shard][1]}-assets'
-        result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper), args.verified_choices))
+        result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper),
+                            args.verified_choices, ledger))
+    if args.ledger:
+        args.ledger.write_text(json.dumps(ledger, indent=2, sort_keys=True) + '\n')
     # Executable module for the statically served browser and Supabase bundle.
     print('// Generated by tools/ai-marking-review-synergy.py.')
     print('export default ' + json.dumps(result, indent=2, sort_keys=True) + ';')
