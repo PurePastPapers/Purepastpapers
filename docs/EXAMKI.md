@@ -6,7 +6,9 @@ which test pins each claim.
 Examki is a mistakes-only review queue. When a pupil drops marks on an eligible official
 past-paper question in Practice, Build a Test or a paper, that question becomes an Examki card.
 Cards come back on a spaced-repetition schedule; full marks with no help push a card further
-out, anything less brings it back within minutes. There is no daily plan, no fresh-question picking and no topic model.
+out, anything less brings it back within minutes. A daily goal in questions (default 5) limits
+how many different questions are started each day. There is no fresh-question picking and no
+topic model.
 
 It is an allowlisted pilot (`ppp_examki_private.member`, checked by `examki_status`). The
 Examki tab, dashboard link and page appear only for accounts the server allows; everyone else
@@ -17,6 +19,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Question scheduler (FSRS, one card per missed question) | `js/examki/scheduler.js`, `tests/examki-domain.test.mjs` |
 | Queue order and which questions can be shown | `js/examki/queue.js` (`orderExamkiQueue`, `selectExamkiQuestion`) |
 | Page | `js/ui/views/examki.js`, `css/examki.css`, `tests/examki-browser.test.mjs`, `tests/examki-plan-browser.test.mjs` |
+| Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
 | Review endpoint | `supabase/functions/examki-review/index.ts`, `tests/examki-review-edge.test.mjs` |
 | Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `supabase/tests/examki*.sql` |
@@ -42,6 +45,21 @@ today's tariff. Anything else is counted as "could not be opened" and stays in t
 **Subject tabs:** with two or more subjects there is an "All subjects" tab and one per subject
 (`?subject=`). A subject view and study session use only that subject's cards.
 
+## The daily goal
+
+The pupil picks 5 to 10 questions a day under Daily goal (default 5), saved as
+`preferences.examki.dailyQuestions`. Progress is the number of **different** questions reviewed
+since local midnight, across all subjects, so the 1-minute and 5-minute retries of a missed
+question never use up the goal.
+
+- Until the goal is met, every due review is offered, in queue order.
+- Once it is met, only retries of questions already reviewed today are offered, so a miss can be
+  finished. New reviews wait for tomorrow. "Do 5 more" raises today's goal by 5 on this device.
+- Today's reviews come from `examki_queue().reviews` when the server returns them
+  (`20261212140000_examki_planner_queue.sql`); otherwise from a per-device log of today's reviews.
+- The goal line and the Daily goal setting appear on the home screen only, and the goal line
+  only when something is due or done today.
+
 ## The scheduler
 
 ts-fsrs 5.2.3 (FSRS-6 preset weights), fuzz off, target retention 60 to 90%, default 75%,
@@ -58,22 +76,25 @@ stored on the server per pupil.
 
 ## What the page shows
 
-- **Home:** due reviews count, Start reviews, a card per subject with its ready count, review
-  settings (target retention) and "How it works".
+- **Home:** today's goal (for example "3 of 5 questions"), due reviews count, Start or Continue
+  reviews (or "Daily goal done" with "Do 5 more"), a card per subject with its due count, Daily
+  goal and review settings, and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
   report, award marks per part, tick "without help", save. The result shows Good or Again and
   the next due time. Spec points appear only after marking.
 - **AI marking:** where the pupil is entitled and the part is covered, a suggested mark can fill
   the picker. It never saves a review on its own.
-- When nothing is due, the page shows the next due time and checks again then.
+- When nothing is due, the page shows the next due time and checks again then. When the goal is
+  met and reviews are still due, the study screen says "Done for today" with "Do 5 more".
 
 ## Release
 
 Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-review` Edge
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
-times. `20261212140000_examki_planner_queue.sql` also returns review history and card state; the
-mistakes-only page does not use those fields, and it works with or without that migration.
+times. `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
+goal uses to count today's questions on every device. Without it, the goal counts this device's
+reviews only.
 
 Checks: `npm test`; the SQL tests against a disposable database
 (`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql`).

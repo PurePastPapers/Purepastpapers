@@ -58,6 +58,8 @@
 .examki-today { padding: var(--examki-pad); }
 .examki-today__body { display: grid; justify-items: start; gap: 8px; }
 .examki-today__body > * { margin: 0; }
+.examki-goal { display: grid; gap: 4px; width: min(100%, 320px); }
+.examki-goal__bar { width: 100%; height: 8px; accent-color: var(--accent, currentColor); }
 
 /* Subject tabs on the home */
 .examki-tabs ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

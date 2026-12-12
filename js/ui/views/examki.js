@@ -2,7 +2,7 @@
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
-import { plural, uid } from '../../core/utils.js';
+import { plural, startOfDay, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { specIndex } from '../../data/content-repository.js';
 import * as examki from '../../data/examki.js';
@@ -10,6 +10,7 @@ import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
+import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
@@ -50,7 +51,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-reviews', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-quota-1', import.meta.url).href;
   document.head.append(stylesheet);
 
   let model;
@@ -65,6 +66,26 @@ export async function mount(element, context) {
   let ink;
   let stopAi;
   let helpDialog;
+  const reviewsKey = 'ppp:examki-reviews:' + owner;
+  const moreKey = 'ppp:examki-more:' + owner;
+  const today = () => new Date(startOfDay(Date.now())).toDateString();
+
+  // Today's reviews from this device, used only when the server sends no review history.
+  function localReviews() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(reviewsKey));
+      return saved?.day === today() && Array.isArray(saved.reviews) ? saved.reviews : [];
+    } catch { return []; }
+  }
+  function noteReview(review) {
+    try { localStorage.setItem(reviewsKey, JSON.stringify({ day: today(), reviews: [...localReviews(), review] })); } catch {}
+  }
+  function moreToday() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(moreKey));
+      return saved?.day === today() && Number.isInteger(saved.more) ? saved.more : 0;
+    } catch { return 0; }
+  }
 
   async function loadModel() {
     const queue = await examki.getQueue(owner);
@@ -83,20 +104,26 @@ export async function mount(element, context) {
         latest.set(card.question_id, card);
       }
     }
-    const items = [];
+    const due = [];
     const unavailableCards = [];
     for (const card of orderExamkiQueue([...latest.values()], { now })) {
       const selection = selectExamkiQuestion(card.question_id, bundles.get(card.subject_id), { holds: evidenceHolds, maxMarks: card.max_marks });
-      if (selection) items.push({ ...card, card, selection });
+      if (selection) due.push({ ...card, card, selection });
       else unavailableCards.push(card);
     }
+    // The daily goal counts every subject, so a subject session spends the same goal.
+    const serverReviews = Array.isArray(queue?.reviews);
+    const dailyQuestions = normaliseDailyQuestions(progress.preferences?.examki?.dailyQuestions);
+    const quota = quotaState({ reviews: serverReviews ? queue.reviews : localReviews(), since: startOfDay(Date.now()),
+      now: Date.now(), dailyQuestions, more: moreToday() });
+    const items = withinQuota(due, quota);
     const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
       .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
     const nextDue = [...latest.values()].map(card => Date.parse(card.due_at))
       .filter(due => due > now).sort((a, b) => a - b)[0];
     const hasMarked = progress.question_attempts.some(attempt => !focusId || attempt.subject_id === focusId)
       || progress.paper_attempts.some(attempt => !focusId || attempt.subject_id === focusId);
-    return { queue, bundles, subjects, items, unavailableCards, nextDue, now, hasMarked };
+    return { queue, bundles, subjects, items, due, quota, dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked };
   }
 
   function presentItem(next) {
@@ -113,6 +140,21 @@ export async function mount(element, context) {
         .map((id) => specIndex.get(id)).filter(Boolean)
         .map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
     };
+  }
+
+  function dailyGoal() {
+    if (!model) return '';
+    const choices = [...new Set([...QUOTA_CHOICES, model.dailyQuestions])].sort((a, b) => a - b);
+    return html`<details class="examki__settings card" data-goal-settings>
+      <summary><strong>Daily goal</strong><span class="muted">${plural(model.dailyQuestions, 'question')} a day</span></summary>
+      <form data-goal-form class="stack stack--sm">
+        <label class="field"><span class="field__label">Questions a day</span>
+          <select class="select" name="questions">${choices.map(value => html`<option value="${value}" ${value === model.dailyQuestions ? 'selected' : ''}>${value}</option>`)}</select>
+        </label>
+        <p class="small muted">Each question counts once a day, however many times you retry it.</p>
+        <div class="row"><button type="submit" class="btn btn--sm">Save goal</button><span class="small" role="status" data-goal-status></span></div>
+      </form>
+    </details>`;
   }
 
   function retention() {
@@ -149,6 +191,7 @@ export async function mount(element, context) {
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
         <li>Retry missed answers when they return in a few minutes. Once you earn full marks unaided, review the question again on its next due date.</li>
+        <li>Each day, work through your goal of questions. A retried question counts once. Change the goal under Daily goal.</li>
       </ol>`,
       actions: [{ label: 'Got it', value: true, variant: 'primary' }],
       onOpen(dialog) {
@@ -194,18 +237,34 @@ export async function mount(element, context) {
     </ul></nav>`;
   }
 
+  function goalLine() {
+    const { goal, done } = model.quota;
+    return html`<div class="examki-goal">
+      <p class="small"><strong>${Math.min(done, goal)} of ${plural(goal, 'question')}</strong> today</p>
+      <progress class="examki-goal__bar" max="${goal}" value="${Math.min(done, goal)}" aria-label="Questions reviewed today"></progress>
+    </div>`;
+  }
+
+  function goalMet() {
+    const waiting = model.due.length - model.items.length;
+    return html`<p>Daily goal done.${waiting ? ` ${plural(waiting, 'more review is', 'more reviews are')} due, and will wait for tomorrow.` : ''}</p>
+      ${waiting ? html`<p><button type="button" class="btn btn--sm" data-more>Do ${QUOTA.more} more</button></p>` : ''}`;
+  }
+
   function home() {
+    const met = model.quota.met && !model.items.length;
     return html`${subjectTabs()}<section class="card examki-today" aria-labelledby="examki-today-title">
       <div class="examki-today__body">
         <h2 id="examki-today-title">Due reviews</h2>
-        <p>${model.items.length ? `${plural(model.items.length, 'review')} ready.` : 'No reviews due.'}</p>
-        ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>Start reviews</a>` : noReviews()}
+        ${model.due.length || model.quota.done ? goalLine() : ''}
+        ${met ? goalMet() : html`<p>${model.items.length ? `${plural(model.items.length, 'review')} ready.` : 'No reviews due.'}</p>
+        ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>${model.quota.done ? 'Continue reviews' : 'Start reviews'}</a>` : noReviews()}`}
       </div>
     </section>
     ${model.subjects.length && !focusId ? html`<section class="examki-subjects" aria-labelledby="examki-subjects-title">
       <div class="examki-subjects__head"><h2 id="examki-subjects-title" class="card__title">Study one subject</h2></div>
       <ul class="examki-subjects__grid">${model.subjects.map(([id, { subject }]) => {
-        const ready = model.items.filter(item => item.subject_id === id).length;
+        const ready = model.due.filter(item => item.subject_id === id).length;
         const name = subjectName(subject);
         return html`<li class="card examki-subject" style="${scStyle(subject)}">
           <h3 class="examki-subject__name">${name}</h3>
@@ -230,10 +289,11 @@ export async function mount(element, context) {
 
   function emptyContent() {
     const focus = focusId ? model.bundles.get(focusId)?.subject : null;
+    const met = model.quota.met && model.due.length > 0;
     return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
-      iconName: 'check', title: 'No reviews due',
+      iconName: 'check', title: met ? 'Done for today' : 'No reviews due',
       text: html`${session.length ? html`<p>${session.filter(Boolean).length} of ${plural(session.length, 'review')} earned full marks unaided.</p>` : ''}
-        ${noReviews()}
+        ${met ? goalMet() : noReviews()}
         ${focus ? html`<p><a href="${links.examkiStudy()}">Study all subjects</a></p>` : ''}`,
       action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-next>Check for reviews</button>
         <a class="btn btn--ghost" href="${links.examki(focusId)}">Back to Examki</a></div>`,
@@ -265,7 +325,7 @@ export async function mount(element, context) {
         title: subject ? 'Examki · ' + subjectName(subject) : 'Examki',
         sub: 'Review past-paper questions where you dropped marks.',
         crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
-      })}<div class="examki stack">${notice}${content}${retention()}
+      })}<div class="examki stack">${notice}${content}${stage === 'home' ? dailyGoal() : ''}${retention()}
         <p><button type="button" class="linkbtn" data-examki-help>How it works</button></p></div>`);
       if (focus) $('h1', element)?.focus();
     }
@@ -412,6 +472,7 @@ export async function mount(element, context) {
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
+    if (!model.serverReviews) noteReview({ question_id: question.item.question_id, reviewed_at: new Date().toISOString() });
     return saved;
   }
 
@@ -419,6 +480,32 @@ export async function mount(element, context) {
     bindMarkPickers(element),
     on(element, 'click', '[data-next]', () => next()),
     on(element, 'click', '[data-examki-help]', showHelp),
+    on(element, 'click', '[data-more]', () => {
+      try { localStorage.setItem(moreKey, JSON.stringify({ day: today(), more: moreToday() + QUOTA.more })); } catch {}
+      next();
+    }),
+    on(element, 'submit', '[data-goal-form]', async (event, form) => {
+      event.preventDefault();
+      if (settingBusy || !current() || !model) return;
+      const status = $('[data-goal-status]', form);
+      const dailyQuestions = normaliseDailyQuestions(Number(new FormData(form).get('questions')));
+      settingBusy = true;
+      try {
+        await api.setPreference('examki', { ...(api.getProgress().preferences?.examki || {}), dailyQuestions });
+        if (!current()) return;
+        settingBusy = false;
+        await next(false);
+        const reopened = $('[data-goal-settings]', element);
+        if (reopened) {
+          reopened.open = true;
+          $('[data-goal-status]', reopened).textContent = 'Saved';
+        }
+      } catch {
+        if (current() && form.isConnected) status.textContent = 'Could not save. Try again.';
+      } finally {
+        settingBusy = false;
+      }
+    }),
     on(element, 'input', '[data-answer]', (_, input) => {
       if (!draft || !current() || stage !== 'answer') return;
       draft.answers[input.dataset.answer] = input.value;

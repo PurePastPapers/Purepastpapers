@@ -5,13 +5,13 @@ and constant, and which test pins each claim. If anything here disagrees with th
 wins: report the mismatch. The product overview and release steps are in [EXAMKI.md](EXAMKI.md).
 
 Examki is mistakes-only: it schedules each missed official past-paper question as its own FSRS
-card and shows due cards in order. There is no planner, priority model or daily budget (the
-planner in `js/examki/planner.js` was removed in #517).
+card and shows due cards in order, up to a daily goal in questions. There is no planner or
+priority model (the planner in `js/examki/planner.js` was removed in #517).
 
 Code: `js/examki/scheduler.js` (per-question FSRS), `js/examki/queue.js` (order and which
-questions can be shown), `js/ui/views/examki.js` (page wiring), `js/ui/examki-ai.js` (optional AI
+questions can be shown), `js/examki/quota.js` (daily goal), `js/ui/views/examki.js` (page wiring), `js/ui/examki-ai.js` (optional AI
 marking), `supabase/functions/examki-review/index.ts` (saves a review). Tests:
-`tests/examki-domain.test.mjs`, `tests/examki-review-edge.test.mjs`, `tests/examki-browser.test.mjs`,
+`tests/examki-quota.test.mjs`, `tests/examki-domain.test.mjs`, `tests/examki-review-edge.test.mjs`, `tests/examki-browser.test.mjs`,
 `tests/examki-plan-browser.test.mjs`, `supabase/tests/examki*.sql`.
 
 ## 1. What is assessed (inputs)
@@ -24,6 +24,8 @@ marking), `supabase/functions/examki-review/index.ts` (saves a review). Tests:
 | Review marks | the pupil's mark for the target part and the "without help" box | the rating |
 | Question bank | subject bundles from `loadStudent` | resolving and showing a card |
 | Subject filter | `?subject=` | limiting the queue to one subject |
+| Daily goal | `preferences.examki.dailyQuestions` (5 to 10, default 5); extra "Do more" questions in this device's storage for today | the daily goal (3a) |
+| Today's reviews | `examki_queue().reviews`, else this device's log of today's reviews | counting the daily goal |
 
 **Card creation** (`capture_progress`, `20261210230023_examki.sql`). A card is added when a newly
 saved graded attempt is official, has a subject, scored below full marks and was changed after the
@@ -38,7 +40,8 @@ pupil's pilot activation. It is due at once. `on conflict do nothing`: one card 
 - **Prerequisite parts of a review.** Only the target part's mark reaches the server.
 - **Time taken, answer text and handwriting.** They are kept as a local draft and can be sent for
   an AI suggestion, but never affect the schedule.
-- **Review history.** `examki_queue().reviews` is returned by the server but not used by the page.
+- **Review history beyond today.** Only today's reviews are read, to count the daily goal.
+- **Minutes.** There is no time budget; the goal counts questions.
 
 ## 3. Queue (`orderExamkiQueue`)
 
@@ -49,6 +52,20 @@ pupil's pilot activation. It is due at once. `on conflict do nothing`: one card 
   the one before where possible.
 
 Tests: "the due queue protects oldest-first order, interleaves siblings among ties and skips future cards" and "the newest persisted revision wins after refresh and good reviews become due again".
+
+## 3a. Daily goal (`quota.js`)
+
+- Goal = `normaliseDailyQuestions(dailyQuestions)` + today's extra (each "Do more" adds 5).
+- Done = distinct `question_id`s with `reviewed_at` from local midnight to now (+5 minutes clock
+  skew). A question retried several times counts once.
+- Met = done ≥ goal. Before that, every due item is offered. After it, only due items whose
+  question was reviewed today (`withinQuota`).
+- The goal spans all subjects; a subject session spends the same goal.
+
+Tests: "the daily goal is a whole number of questions from 5 to 10, default 5", "a question counts
+once a day however often it is retried; other days and bad times do not count", "until the goal is
+met every due review is offered; after it, only retries of today’s questions", and the browser
+test "Examki keeps a daily goal in questions, lets a pupil do more and saves the goal".
 
 ## 4. Which questions can appear (`selectExamkiQuestion`)
 
@@ -81,7 +98,8 @@ mark range and that a result is not committed twice.
 
 | Output | Rule |
 | --- | --- |
-| Due count | Cards due now that can be opened, for all subjects or the chosen one |
+| Daily goal | "N of goal questions" today; "Daily goal done" with "Do 5 more" once met while reviews are due |
+| Due count | Cards due now that can be opened and are within the goal, for all subjects or the chosen one |
 | Next review | Earliest future due time; the page reloads itself then |
 | Session dots | One per review this session, filled for Good |
 | Spec points | Shown only after marking |
@@ -90,7 +108,7 @@ mark range and that a result is not committed twice.
 ## 7. How to verify
 
 ```bash
-node --test tests/examki-domain.test.mjs tests/examki-review-edge.test.mjs
+node --test tests/examki-quota.test.mjs tests/examki-domain.test.mjs tests/examki-review-edge.test.mjs
 node --test tests/examki-browser.test.mjs tests/examki-plan-browser.test.mjs   # needs Playwright
 npm test && npm run validate
 # SQL, against a disposable local PostgreSQL only (never a hosted project):
@@ -103,6 +121,8 @@ PGHOST=<socket dir> PGPORT=<port> PGUSER=postgres node tools/flashcards/sql-test
   scheme, not the skill.
 - **Near misses are Again.** One mark short resets the card like a blank answer.
 - **Unbounded intervals.** Two or three Goods push a question years out, past any exam.
+- **Goal of 5 to 10 questions.** The range and the default of 5 are judgement calls, not tested
+  against outcomes. A backlog larger than the goal clears over several days, oldest first.
 - **Self-marks are trusted.** They are taken at face value.
 - **No topic filters.** Excluded or untaught topics still appear if the pupil missed a question on
   them.

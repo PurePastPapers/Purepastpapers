@@ -237,3 +237,45 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   assert.equal(await page.locator('[data-start]').count(), 0);
   assert.deepEqual(errors, []);
 });
+
+test('Examki keeps a daily goal in questions, lets a pupil do more and saves the goal', {
+  skip: !playwright && 'Playwright is not installed', timeout: 60_000,
+}, async t => {
+  const { server, base } = await startTestServer();
+  t.after(() => server.kill());
+  const browser = await playwright.chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PPP_CHROMIUM_EXECUTABLE } : {});
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1180, height: 820 } });
+  const state = await fixture(context, base);
+  const day = 86_400_000;
+  state.cards = questions.map(({ question_id, marks }) => ({ question_id, subject_id: subject, max_marks: marks, revision: 0,
+    due_at: new Date(state.now - day).toISOString(), enrolled_at: new Date(state.now - 2 * day).toISOString(),
+    phase: null, stability: null, reps: null, lapses: null, last_review: null }));
+  // Five different questions already reviewed today, two of them twice: the default goal of 5 is met.
+  const earlier = Date.now() - 1_000;
+  state.reviews = ['x1', 'x2', 'x3', 'x4', 'x5', 'x1', 'x2'].map((question_id, n) => ({ question_id, marks: 0, max_marks: 2,
+    rating: 'Again', unaided: false, reviewed_at: new Date(earlier - n).toISOString() }));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base + '/#/complete/examki');
+  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  assert.ok(await page.getByText('5 of 5 questions', { exact: false }).isVisible(), 'retries count once');
+  assert.ok(await page.getByText('Daily goal done. 5 more reviews are due', { exact: false }).isVisible());
+  assert.equal(await page.locator('[data-start]').count(), 0);
+
+  await page.getByRole('button', { name: 'Do 5 more' }).click();
+  await page.getByRole('link', { name: 'Continue reviews' }).waitFor();
+  assert.ok(await page.getByText('5 of 10 questions', { exact: false }).isVisible());
+  assert.ok(await page.getByText('5 reviews ready.').isVisible());
+
+  await page.locator('[data-goal-settings] summary').click();
+  await page.getByLabel('Questions a day').selectOption('8');
+  await page.getByRole('button', { name: 'Save goal' }).click();
+  await page.locator('[data-goal-status]', { hasText: 'Saved' }).waitFor();
+  assert.equal(examkiPreferences(state).dailyQuestions, 8);
+  assert.ok(await page.getByText('5 of 13 questions', { exact: false }).isVisible(), 'the saved goal plus today’s extra 5');
+  assert.deepEqual(errors, []);
+});
+
+const examkiPreferences = (state) => state.row.progress.preferences.examki;
