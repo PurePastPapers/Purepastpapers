@@ -133,9 +133,8 @@ function verifiedScienceCrops(q, review = scienceReview(q)) {
 }
 
 function reviewedAqaFurtherMathsCrops(q) {
-  if (q.level !== 'A-Level' || q.qualification_code !== '7367' ||
-      q.scheme_scope !== 'full_question' || q.part_label || q.scheme_part || q.parent_question_id || q.is_official_sample ||
-      q.depends_on_question_ids?.length || q.response_type ||
+  if (q.board !== 'AQA' || q.level !== 'A-Level' || q.qualification_code !== '7367' ||
+      q.is_official_sample || q.depends_on_question_ids?.length || q.response_type ||
       !/^AQA_7367_202[2-5]_JUNE_0[12]$/.test(q.paper_id) ||
       !/^[1-9][0-9]?$/.test(q.question_number) || q.scheme_question_number !== q.question_number) return null;
   const paper = aqaFurtherMathsReview[q.paper_id];
@@ -147,18 +146,26 @@ function reviewedAqaFurtherMathsCrops(q) {
       q.provenance.question_source_url !== paper.questionUrl ||
       q.provenance.scheme_source_url !== paper.schemeUrl) return null;
 
+  const number = `Q${q.question_number.padStart(2, '0')}`;
+  const parent = `${q.paper_id}_${number}`;
+  const base = number + '_U01';
+  const path = `assets/aqaalfmath/${q.paper_id}/`;
+  if (q.question_id !== parent + '_U01' ||
+      q.scheme_scope !== (part.partLabel ? 'part' : 'full_question') ||
+      q.part_label !== part.partLabel || q.scheme_part !== part.partLabel ||
+      q.parent_question_id !== (part.partLabel ? parent : undefined) ||
+      q.content?.question_image_url !== path + base + '.webp' ||
+      q.content?.mark_scheme_image_url !== path + base + '_scheme.webp') return null;
+
   const context = q.context || {};
   const resources = context.official_resources;
-  if (Object.keys(context).some(field => !['official_resources', 'full_scheme_pdf_url', 'official_scheme_required'].includes(field)) ||
+  if (Object.keys(context).some(field => !['official_resources', 'full_scheme_pdf_url',
+    'official_scheme_required', 'full_question_image_url', 'stem_image_url'].includes(field)) ||
       resources?.length !== 1 || resources[0].kind !== 'question_pdf' ||
-      resources[0].url !== q.provenance.question_source_url ||
-      context.full_scheme_pdf_url !== q.provenance.scheme_source_url) return null;
-
-  const base = `Q${q.question_number.padStart(2, '0')}_U01`;
-  const path = `assets/aqaalfmath/${q.paper_id}/${base}`;
-  if (q.question_id !== `${q.paper_id}_${base}` ||
-      q.content?.question_image_url !== path + '.webp' ||
-      q.content?.mark_scheme_image_url !== path + '_scheme.webp') return null;
+      resources[0].url !== paper.questionUrl || context.full_scheme_pdf_url !== paper.schemeUrl ||
+      context.official_scheme_required !== true ||
+      context.stem_image_url !== (part.stem ? path + part.stem : undefined) ||
+      context.full_question_image_url !== (part.partLabel ? path + number + '_full.webp' : undefined)) return null;
   return part.assets;
 }
 

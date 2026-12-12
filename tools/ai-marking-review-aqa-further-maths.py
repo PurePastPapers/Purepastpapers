@@ -37,6 +37,12 @@ NEEDS_EVIDENCE = re.compile(
     r'continued (?:on|from)|(?:see|refer to) (?:the )?(?:appendix|separate|insert))\b', re.I)
 
 
+DRAWN_RESPONSE = re.compile(r'\b(?:sketch|draw|plot|shade|annotate)\b', re.I)
+CROSS_PART = re.compile(
+    r'\b(?:part\s*\([a-z]+\)|(?:earlier|previous) (?:part|question|answer|working)|'
+    r'(?:ecf|error carried forward|follow[- ]?through)|from question\s+\d+)(?=\W|$)', re.I)
+
+
 def digest(content):
     return hashlib.sha256(content).hexdigest()
 
@@ -90,12 +96,18 @@ def scheme_regions(doc, units, sha):
         return extract_archived_schemes(doc, units, source_sha256=sha)
 
 
-def check_unit(q, unit, all_units, qdoc, sdoc, official_schemes, anchors, paper, hashes, bundle):
+def check_unit(q, unit, all_units, stems, qdoc, sdoc, official_schemes, anchors, paper, hashes, bundle):
     if q.get('depends_on_question_ids'):
         return 'learner prerequisite answer required'
-    if q.get('part_label') or q.get('scheme_scope') != 'full_question':
-        return 'multipart prompt and scoring review pending'
     number = q['question_number']
+    part = q.get('part_label') or ''
+    count = sum(u.number == number for u in all_units)
+    if part and not q['question_id'].endswith('_U01'):
+        return 'later-part context and scoring review pending'
+    if (q.get('scheme_scope') != ('part' if part else 'full_question') or
+        q.get('scheme_part') != (part or None) or
+        q.get('parent_question_id') != (f'{paper["paper_id"]}_Q{int(number):02}' if part else None)):
+        return 'part scope differs from the printed question'
     base = f'Q{int(number):02}_U01'
     identity = (q['question_id'], q['subject_id'], q['qualification_code'], q['level'],
                 q['source_type'], q['paper_id'], q['scheme_question_number'])
@@ -103,7 +115,8 @@ def check_unit(q, unit, all_units, qdoc, sdoc, official_schemes, anchors, paper,
                     'real_past_paper', paper['paper_id'], number):
         return 'part identity or qualification mismatch'
     prov = q['provenance']
-    if (not unit or unit.part or sum(u.number == number for u in all_units) != 1 or
+    if (not unit or unit.part != part or (count > 1) != bool(part) or
+        next(u for u in all_units if u.number == number) != unit or
         q['marks'] != unit.marks or prov.get('printed_tariffs') != [unit.marks] or
         prov.get('original_parts') != [unit.label] or q.get('response_type') or
         prov.get('scheme_fallback') or prov.get('scheme_document_kind') or
@@ -115,12 +128,24 @@ def check_unit(q, unit, all_units, qdoc, sdoc, official_schemes, anchors, paper,
         return 'source pairing differs'
     context = q.get('context') or {}
     resources = context.get('official_resources', [])
-    if (set(context) != {'official_resources', 'full_scheme_pdf_url', 'official_scheme_required'}
+    unscored = [region for lead in stems if lead.number == number and part.startswith(lead.part)
+                for region in lead.regions] if part else []
+    path = f'assets/{BANK}/{paper["paper_id"]}/'
+    stem_name = f'{base}_context.webp' if unscored else None
+    display_full = f'Q{int(number):02}_full.webp' if part else None
+    allowed_context = {'official_resources', 'full_scheme_pdf_url', 'official_scheme_required'}
+    if stem_name:
+        allowed_context.add('stem_image_url')
+    if display_full:
+        allowed_context.add('full_question_image_url')
+    if (set(context) != allowed_context or context.get('official_scheme_required') is not True
         or context['full_scheme_pdf_url'] != paper['full_mark_scheme_pdf_url']
         or len(resources) != 1 or resources[0].get('kind') != 'question_pdf'
         or resources[0].get('url') != paper['full_paper_pdf_url']
-        or prov.get('context_regions')):
-        return 'additional prompt context or stimulus'
+        or context.get('stem_image_url') != (path + stem_name if stem_name else None)
+        or context.get('full_question_image_url') != (path + display_full if display_full else None)
+        or (prov.get('context_regions') or []) != unscored):
+        return 'additional or differing prompt context'
     qregions, sregions = prov.get('source_regions'), prov.get('scheme_regions')
     question_regions = unit.regions
     correction = EXPANDED_VECTOR_CROP.get(q['question_id'])
@@ -130,11 +155,16 @@ def check_unit(q, unit, all_units, qdoc, sdoc, official_schemes, anchors, paper,
         or not qregions or not sregions):
         return 'published crop boundaries differ from official replay'
     prompt, scheme = region_text(qdoc, qregions), region_text(sdoc, sregions)
-    if not prompt.strip() or not scheme.strip() or LOST.search(prompt + ' ' + scheme):
+    setup = region_text(qdoc, unscored)
+    if not prompt.strip() or not scheme.strip() or LOST.search(' '.join([setup, prompt, scheme])):
         return 'required source material absent'
-    if NEEDS_EVIDENCE.search(prompt) or NEEDS_EVIDENCE.search(scheme):
+    if any(NEEDS_EVIDENCE.search(text) for text in (setup, prompt, scheme)):
         return 'separate resource or marking dependency'
-    if uses_raster(qdoc, qregions) or uses_raster(sdoc, sregions):
+    if part and (TARIFF.search(setup) or any(CROSS_PART.search(text) for text in (setup, prompt, scheme))):
+        return 'setup or rubric refers to scoring another part'
+    if part and DRAWN_RESPONSE.search(prompt):
+        return 'drawn response needs exact workspace and image-required scoring review'
+    if uses_raster(qdoc, qregions + unscored) or uses_raster(sdoc, sregions):
         return 'raster stimulus requires separate source and rights review'
     tariffs = [int(match) for match in TARIFF.findall(prompt)]
     if tariffs != [unit.marks]:
@@ -143,20 +173,26 @@ def check_unit(q, unit, all_units, qdoc, sdoc, official_schemes, anchors, paper,
                   if page == band['page'] - 1 and box_for(sdoc, band)[1].contains(fitz.Rect(line.box))}
     if row_labels != {unit.label}:
         return 'scheme crop row anchors incomplete or overlapping'
+    content = q['content']
+    if (content.get('question_html') or content.get('mark_scheme_html') or
+        content.get('question_image_url') != path + f'{base}.webp' or
+        content.get('mark_scheme_image_url') != path + f'{base}_scheme.webp'):
+        return 'canonical published crop missing'
+    crops = [(f'{base}.webp', qdoc, qregions), (f'{base}_scheme.webp', sdoc, sregions)]
+    if stem_name:
+        crops.append((stem_name, qdoc, unscored))
     assets = {}
-    directory = f'assets/{BANK}/{paper["paper_id"]}/'
-    for field, name, doc, regions in (
-        ('question_image_url', f'{base}.webp', qdoc, qregions),
-        ('mark_scheme_image_url', f'{base}_scheme.webp', sdoc, sregions),
-    ):
-        raw = bundle.get(name, {}).get('base64')
-        if not raw or q['content'].get(field) != directory + name:
-            return 'canonical published crop missing'
-        sha = crop_hash(doc, regions, raw)
-        if not sha:
+    for name, doc, regions in crops:
+        asset = bundle.get(name, {})
+        raw = asset.get('base64')
+        sha = crop_hash(doc, regions, raw) if raw else None
+        if not sha or sha != asset.get('sha256'):
             return 'official replay pixels differ from published crop'
         assets[name] = sha
-    return {'marks': unit.marks, 'assets': assets}
+    review = {'marks': unit.marks, 'assets': assets}
+    if part:
+        review.update(partLabel=part, stem=stem_name)
+    return review
 
 
 def review_paper(root, cache, paper_id):
@@ -174,6 +210,7 @@ def review_paper(root, cache, paper_id):
             raise ValueError(f'{paper_id} official session, document type or component differs')
         segments, maximum = extract_questions(qdoc)
         units = [unit for unit in segments if unit.marks is not None]
+        stems = [segment for segment in segments if segment.marks is None]
         if maximum != paper['total_marks'] or len(units) != len(entry['questions']):
             raise ValueError(f'{paper_id} published paper scoring denominator differs')
         by_label = {unit.label: unit for unit in units}
@@ -183,7 +220,7 @@ def review_paper(root, cache, paper_id):
         for q in entry['questions']:
             qid = q['question_id']
             label = q['question_number'] + (q.get('part_label') or '')
-            result = check_unit(q, by_label.get(label), units, qdoc, sdoc, schemes, anchors, paper, hashes, bundle)
+            result = check_unit(q, by_label.get(label), units, stems, qdoc, sdoc, schemes, anchors, paper, hashes, bundle)
             row = {'part': label, 'marks': q['marks']}
             if isinstance(result, str):
                 row.update(status='held', reason=result)
