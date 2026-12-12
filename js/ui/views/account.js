@@ -107,6 +107,7 @@ export async function mount(element, context) {
             </div>
             ${toggle('flat', 'Straight cards', 'Turn on to keep every card straight instead of tilted.')}
             ${toggle('large', 'Larger text', 'Makes questions and mark schemes easier to read.')}
+            ${toggle('right-questions', 'Right-sided questions', 'Puts questions on the right for left-handed writing.')}
             <div class="setting">
               <div><p>Subject colours and target grades</p><p class="small muted">Set these for each subject in My subjects.</p></div>
               <a class="btn btn--sm" href="${links.subjects()}">Open My subjects</a>
