@@ -394,12 +394,14 @@ class Renderer:
                 self.cache = {r["page"]: self.doc[r["page"] - 1].render(scale=SCALE).to_pil().convert("RGB")}
             im = self.cache[r["page"]]
             l, t, rr, b = r["bbox"]
-            pieces.append(im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height))))
-        out = Image.new("RGB", (max(p.width for p in pieces), sum(p.height for p in pieces)), "white")
+            piece = im.crop((round(l * im.width), round(t * im.height), round(rr * im.width), round(b * im.height)))
+            # A reviewed response label can keep its source alignment while the dotted row is omitted.
+            pieces.append((piece, r.get("offset_x", 0)))
+        out = Image.new("RGB", (max(piece.width + x for piece, x in pieces), sum(piece.height for piece, _ in pieces)), "white")
         y = 0
-        for p in pieces:
-            out.paste(p, (0, y))
-            y += p.height
+        for piece, x in pieces:
+            out.paste(piece, (x, y))
+            y += piece.height
         buf = io.BytesIO()
         out.save(buf, "WEBP", lossless=True, method=6)
         return buf.getvalue()
