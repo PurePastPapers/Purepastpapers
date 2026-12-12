@@ -31,7 +31,6 @@ const preview = (subject, hex, target, leaves, learningUnit, coveredCount, tier,
       <div class="subject-card__body">
         <p class="subject-card__meta">${subject.level} · ${pending ? 'Exam board not chosen' : `${subject.board} ${subject.spec_code}`}${!pending && Array.isArray(subject.tiers) ? html` · <span data-preview-tier>${tier ? `${tier} tier` : 'Tier not chosen'}</span>` : ''}</p>
         <div class="target"><span class="target__grade" data-preview-grade>${target || '–'}</span><span><span class="target__label">Target grade</span>Last paper: <b>none yet</b></span></div>
-        <span class="segbar" aria-hidden="true">${Array.from({ length: 8 }, () => html`<i></i>`)}</span>
         ${!pending && subject.has_written_exam && leaves ? html`<p class="subject-card__meta"><span data-preview-covered>${coveredCount}</span>/<span data-preview-leaves>${leaves}</span> ${learningUnit} learned</p>` : ''}
       </div>
     </div>`;

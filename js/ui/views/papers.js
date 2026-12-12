@@ -7,7 +7,9 @@ import { PAPER_TYPES } from '../../config/app.config.js';
 import { $, html, isSafeUrl, on, setHtml } from '../../core/dom.js';
 import { fmtMinutes, groupBy, naturalCompare, plural } from '../../core/utils.js';
 import * as api from '../../data/api.js';
+import { getSubjects } from '../../data/content-repository.js';
 import { isCompletePaper, paperSummaries, ragFor } from '../../engine/analytics.js';
+import { catalogueLevel, familyName } from '../../engine/subject-catalogue.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { icon } from '../icons.js';
 import { loadStudent, subjectPills } from '../student.js';
@@ -26,12 +28,73 @@ const INTRO = {
   predicted_paper: 'predicted papers for the next exam series, built from past paper trends',
 };
 
+const PAPER_LEVELS = ['GCSE', 'International GCSE', 'A-Level', 'Level 3'];
+
+function guestCatalogueHref(subject) {
+  const query = new URLSearchParams({ level: catalogueLevel(subject), family: familyName(subject) });
+  return `#/papers?${query}`;
+}
+
+async function mountGuestCatalogue(element, context, head) {
+  const subjects = (await getSubjects()).filter(subject => subject.has_written_exam && subject.has_catalogue);
+  const initialLevel = PAPER_LEVELS.includes(context.query.level) ? context.query.level : PAPER_LEVELS[0];
+  setHtml(element, html`${head()}
+    <div class="stack">
+      <section class="card ruled stack" aria-label="Browse past papers">
+        <p class="muted">Choose your qualification, subject and exam board. You can sit supported papers as a guest. Your answers and marks stay in this tab until you refresh or close it.</p>
+        <div class="row">
+          <div class="field"><label class="field__label" for="guest-papers-level">Qualification level</label>
+            <select class="select" id="guest-papers-level">${PAPER_LEVELS.map(level => html`<option ${level === initialLevel ? 'selected' : ''}>${level}</option>`)}</select>
+          </div>
+          <div class="field"><label class="field__label" for="guest-papers-subject">Subject</label>
+            <select class="select" id="guest-papers-subject"></select>
+          </div>
+        </div>
+      </section>
+      <div data-paper-specs></div>
+    </div>`);
+
+  const level = $('#guest-papers-level', element);
+  const family = $('#guest-papers-subject', element);
+  const specs = $('[data-paper-specs]', element);
+  const forLevel = () => subjects.filter(subject => catalogueLevel(subject) === level.value);
+  function drawSpecs() {
+    const matches = forLevel().filter(subject => familyName(subject) === family.value)
+      .sort((a, b) => a.board.localeCompare(b.board, 'en-GB') || naturalCompare(a.spec_code, b.spec_code));
+    setHtml(specs, matches.length ? html`<section class="stack" aria-labelledby="paper-spec-heading">
+      <h2 id="paper-spec-heading" class="h3">Exam board and specification</h2>
+      <div class="catalogue">
+        ${matches.map(subject => html`<article class="card ruled catalogue-card">
+          <h3>${subject.board} ${subject.spec_code}</h3>
+          <p class="small muted">${subject.subject}${subject.spec_notes ? ` · ${subject.spec_notes}` : ''}</p>
+          <a class="btn btn--primary btn--sm" href="${links.papers(subject.subject_id)}">View ${subject.board} ${subject.spec_code} papers</a>
+        </article>`)}
+      </div>
+    </section>` : '');
+  }
+  function drawFamilies(selected = '') {
+    const names = [...new Set(forLevel().map(familyName))].sort((a, b) => a.localeCompare(b, 'en-GB'));
+    setHtml(family, html`<option value="">Choose a subject</option>${names.map(name => html`<option ${name === selected ? 'selected' : ''}>${name}</option>`)}`);
+    drawSpecs();
+  }
+  drawFamilies(context.query.family);
+  level.addEventListener('change', () => drawFamilies());
+  family.addEventListener('change', drawSpecs);
+}
+
 export async function mount(element, context) {
   const paperType = context.options.paperType || 'real_past_paper';
   const typeInfo = PAPER_TYPES[paperType];
   context.setTitle(paperType === 'real_past_paper' ? 'Past papers' : typeInfo.plural);
 
   const requested = context.query.subject;
+  const browsingAsGuest = paperType === 'real_past_paper' && !api.isSignedIn();
+  const pageTitle = paperType === 'real_past_paper' ? 'Past papers' : typeInfo.plural;
+  const head = (crumb) =>
+    pageHead({ title: pageTitle, sub: browsingAsGuest ? 'Find exam papers and official resources' : INTRO[paperType], crumbs: [{ label: 'Home', href: links.home() }, { label: pageTitle, href: `#${context.path}` }, ...(crumb ? [{ label: crumb }] : [])] });
+
+  if (browsingAsGuest && !requested) return mountGuestCatalogue(element, context, head);
+
   const student = await loadStudent(requested ? [...api.getProgress().enrolled_subjects, requested] : null);
   const { progress, bundles } = student;
   const enrolled = progress.enrolled_subjects.map((id) => bundles.get(id)).filter((bundle) => bundle?.subject.has_written_exam);
@@ -39,11 +102,8 @@ export async function mount(element, context) {
   const bundle = requestedBundle
     ? requestedBundle
     : enrolled.find((candidate) => candidate.subject.subject_id === progress.preferences.lastSubject) || enrolled[0];
-  const pageTitle = paperType === 'real_past_paper' ? 'Past papers' : typeInfo.plural;
-  const head = (crumb) =>
-    pageHead({ title: pageTitle, sub: INTRO[paperType], crumbs: [{ label: 'Home', href: links.home() }, { label: pageTitle, href: `#${context.path}` }, ...(crumb ? [{ label: crumb }] : [])] });
-
   if (!bundle) {
+    if (browsingAsGuest) return mountGuestCatalogue(element, context, head);
     setHtml(
       element,
       html`${head()}${emptyState({
@@ -252,7 +312,7 @@ export async function mount(element, context) {
         </div>
         <span class="small muted tier-switch__note">${chosenTier
           ? filters.tier === chosenTier ? `Showing your saved tier. Switch to see ${tiers.filter((tier) => tier !== chosenTier).join(' or ')} papers.` : `Your saved tier is ${chosenTier}.`
-          : isEnrolled ? 'Choose a tier in your subject settings to start on it.' : 'Add the subject to save your preferred tier.'}</span>
+          : browsingAsGuest ? '' : isEnrolled ? 'Choose a tier in your subject settings to start on it.' : 'Add the subject to save your preferred tier.'}</span>
       </div>`
     : '');
   const tierPrompt = () => html`<section class="card ruled tier-prompt" data-tier-prompt>
@@ -266,7 +326,9 @@ export async function mount(element, context) {
     element,
     html`${head(subject.subject)}
       <div class="stack stack--lg" style="${scStyle(subject)}">
-        ${subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null))}
+        ${browsingAsGuest
+          ? html`<div><a class="btn btn--sm" href="${guestCatalogueHref(subject)}">Choose another subject or board</a></div>`
+          : subjectPills(visibleSubjects, subject.subject_id, (id) => links.papers(id, paperType, id === subject.subject_id ? requestedTier : null))}
         ${subject.catalogue_note ? banner(subject.catalogue_note) : ''}
         ${moduleScopeBanner(bundle)}
         <div class="with-side">
