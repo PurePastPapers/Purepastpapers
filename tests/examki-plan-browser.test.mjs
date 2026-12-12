@@ -138,13 +138,27 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${base}/#/complete/examki`);
 
-    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
-    assert.ok(await page.getByRole('heading', { name: 'Today’s plan' }).isVisible());
+    // Home: the plan and settings, no question.
+    await page.getByRole('heading', { name: 'Today’s plan' }).waitFor();
     assert.ok(await page.getByText('0 questions done', { exact: false }).isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'Up next' }).isVisible());
+    assert.equal(await page.locator('.examki__review').count(), 0, 'the home screen holds no question');
+    assert.equal(await page.getByText('Algebra skills').count(), 0, 'closed priorities name no topic');
+    await page.getByRole('link', { name: 'Start today’s plan' }).click();
+
+    // Study: progress, the question and an exit only.
+    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.match(page.url(), /#\/complete\/examki\/study$/);
+    assert.ok(await page.getByRole('link', { name: 'Exit' }).isVisible());
+    assert.ok(await page.getByText('0 questions done', { exact: false }).isVisible());
+    for (const away of ['Today’s plan', 'Up next', 'Reviews due in the coming fortnight']) {
+      assert.equal(await page.getByRole('heading', { name: away }).count(), 0, `${away} stays on the home screen`);
+    }
+    assert.equal(await page.getByText('Plan settings', { exact: true }).count(), 0);
+    assert.equal(await page.locator('nav .sidebar, .sidebar:visible').count(), 0, 'the site navigation is hidden while studying');
     assert.equal(await page.locator('.examki__review .examki__kind').textContent(), 'Review', 'the due review comes first');
     assert.ok(await page.getByText('A question you missed before.').isVisible());
     assert.equal(await page.getByText('Algebra skills').count(), 0, 'no topic name sits beside an unanswered question');
-    assert.ok(await page.getByRole('heading', { name: 'Up next' }).isVisible());
 
     await page.getByRole('button', { name: 'Show mark scheme' }).click();
     await page.getByRole('button', { name: 'One mark more' }).click();
@@ -152,6 +166,8 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Save review' }).click();
     await page.getByRole('heading', { name: 'Good' }).waitFor();
+    assert.equal(await page.locator('.examki-dots li[data-full="true"]').count(), 1, 'the session shows one full-marks answer');
+    assert.equal(await page.locator('.examki__question-head[data-tone="good"]').count(), 1);
     assert.ok(await page.locator('.examki__why').getByText('Algebra skills (A1)', { exact: false }).isVisible(),
       'the reason names the spec point once the answer is marked');
 
@@ -184,6 +200,10 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByRole('button', { name: 'Do 10 more minutes' }).click();
     await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
 
+    await page.getByRole('link', { name: 'Exit' }).click();
+    await page.getByRole('heading', { name: 'Today’s plan' }).waitFor();
+    assert.match(page.url(), /#\/complete\/examki$/);
+    assert.ok(await page.getByRole('link', { name: 'Continue today’s plan' }).isVisible());
     await page.getByText('Your revision priorities').click();
     await page.locator('.examki-priorities__list li').first().waitFor();
     assert.ok(await page.locator('.examki-priorities__list').getByText('Algebra skills (A1)').isVisible());
@@ -196,17 +216,29 @@ test('Examki plans a day: due review first, fresh questions saved to progress, a
     await page.getByText('Plan saved').waitFor();
     await expectEventually(() => state.row.progress.preferences?.examki?.dailyMinutes === 30, 'the daily minutes are saved');
     assert.equal(state.row.progress.preferences.examki.examDates[subject], '2027-06-01');
+    assert.equal(await page.getByRole('heading', { name: 'Study one subject' }).count(), 0, 'one subject needs no subject cards');
+
+    await page.goto(`${base}/#/complete/examki/study?subject=${subject}`);
+    await page.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.ok(await page.getByText('A-Level Planner Maths only', { exact: true }).isVisible(), 'the subject session is labelled');
+    assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-tint')), 'the page takes the subject colour');
+    await page.goto(`${base}/#/complete/examki/study?subject=NOT_MINE`);
+    await page.getByText('That subject is not in your plan', { exact: false }).waitFor();
+    assert.equal(await page.locator('.examki-focus').count(), 0);
     assert.deepEqual(errors, []);
 
     const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await fixture(phone, base);
     const small = await phone.newPage();
     await small.goto(`${base}/#/complete/examki`);
-    await small.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    await small.getByRole('heading', { name: 'Today’s plan' }).waitFor();
     await small.getByText('Your revision priorities').click();
     await small.getByText('Plan settings', { exact: true }).click();
     await small.locator('.examki-priorities__list li').first().waitFor();
-    assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll on a phone');
+    assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll on the phone home screen');
+    await small.getByRole('link', { name: 'Start today’s plan' }).click();
+    await small.getByRole('heading', { name: 'Answer the question' }).waitFor();
+    assert.ok(await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll on the phone study screen');
   } finally {
     await browser?.close();
     server.kill();

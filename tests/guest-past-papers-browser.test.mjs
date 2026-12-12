@@ -111,6 +111,17 @@ for (const mobile of [false, true]) {
   }, async t => {
     const { page, authRequests, errors } = await openSite(t, { mobile });
     await page.getByRole('heading', { name: 'Past papers', exact: true }).waitFor();
+    const qualification = page.getByLabel('Qualification level', { exact: true });
+    const subject = page.getByRole('combobox', { name: 'Subject', exact: true });
+    await qualification.selectOption('International GCSE');
+    await subject.selectOption('English Literature');
+    await page.getByRole('link', { name: 'View Edexcel 4ET1 papers', exact: true }).waitFor();
+    await page.getByRole('link', { name: 'View Edexcel 4XET1 papers', exact: true }).waitFor();
+    assert.equal(await page.getByRole('link', { name: 'View Edexcel 1ET0 papers', exact: true }).count(), 0);
+    await qualification.selectOption('GCSE');
+    await subject.selectOption('English Literature');
+    await page.getByRole('link', { name: 'View Edexcel 1ET0 papers', exact: true }).waitFor();
+    assert.equal(await page.getByRole('link', { name: 'View Edexcel 4ET1 papers', exact: true }).count(), 0);
     await choosePaperList(page, 'A-Level', 'Mathematics', 'Edexcel 9MA0');
     await page.getByRole('link', { name: 'Choose another subject or board' }).click();
     const family = page.getByRole('combobox', { name: 'Subject', exact: true });
