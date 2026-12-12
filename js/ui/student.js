@@ -7,13 +7,12 @@ import { plural } from '../core/utils.js';
 import * as api from '../data/api.js';
 import { getBundles, specIndex } from '../data/content-repository.js';
 import { createSession } from '../data/sessions.js';
-import { TARGET_BANDS, latestByQuestion, masteryByNode, paperHistory, ragFor, targetBand, totals } from '../engine/analytics.js';
+import { TARGET_BANDS, latestByQuestion, paperHistory, ragFor, targetBand, totals } from '../engine/analytics.js';
 import { filterQuestions } from '../engine/filter-engine.js';
 import { runnerItems } from '../engine/linked-parts.js';
 import { paperInScope, questionInScope, scopeLeaves, scopeOf, scopeSpec } from '../engine/module-routes.js';
 import { hasSetTexts, hiddenTextPoints, normaliseTexts, questionForTexts, textScopeSpec } from '../engine/set-texts.js';
 import { practiceAvailability, testEntries, testPool } from '../engine/practice-modes.js';
-import { textbookMasteryByNode } from '../engine/textbook-index.js';
 import { isTiered, questionsForTier, savedTier, tierLeaves, tierRequired } from '../engine/tiers.js';
 import { icon } from './icons.js';
 import { patternMark } from './patterns.js';
@@ -157,13 +156,6 @@ export function subjectSummary(bundle, { progress, latest, learned }) {
   const { matches } = filterQuestions(pool, {learnedNamespace:textbookMode ? 'textbook' : 'official'}, { specIndex, learned, latestAttempts: latest });
   const answered = [...latest.values()].filter((attempt) => attemptInSubject(attempt, bundle));
   const score = totals(answered);
-  // One segment per topic (up to 8): its RAG from the latest attempts, or empty with no evidence yet.
-  const mastery = textbookMode ? textbookMasteryByNode(latest,bundle.questionsById,bundle.textbooks) : masteryByNode(latest, bundle.questionsById, specIndex);
-  const topics = textbookMode ? bundle.textbooks.tree.sections : (bundle.spec?.sections || []).flatMap((section) => section.topics);
-  const segments = topics.slice(0, 8).map((topic) => {
-    const entry = mastery.get(topic.id);
-    return { title: topic.title, rag: entry && entry.max > 0 ? entry.rag || ragFor(entry.percentage) : 'none' };
-  });
   return {
     leaves: leaves.length,
     learningUnit: textbookMode ? 'textbook sections' : 'spec points',
@@ -173,13 +165,12 @@ export function subjectSummary(bundle, { progress, latest, learned }) {
     answered: answered.length,
     percentage: score.percentage,
     rag: ragFor(score.percentage),
-    segments,
     papers: progress.paper_attempts.filter((attempt) => attempt.subject_id === bundle.subject.subject_id).length,
     tier,
   };
 }
 
-/** A subject's card: a band in the student's colour (the dot changes it), learned count, topic segments and average. */
+/** A subject's card: a band in the student's colour (the dot changes it), learned count and average. */
 export function subjectCard(bundle, summary, { actions = true, tilt = 0, progress = null } = {}) {
   const { subject } = bundle;
   const id = subject.subject_id;
@@ -193,10 +184,7 @@ export function subjectCard(bundle, summary, { actions = true, tilt = 0, progres
       <p class="subject-card__meta">${subject.level} · ${subject.board} ${subject.spec_code}${tierLabel(subject)}${subject.has_written_exam ? ` · ${summary.learned}/${summary.leaves} learned` : ''}</p>
       ${progress ? targetLine(subject, progress) : ''}
       ${subject.has_written_exam
-        ? html`${summary.segments.length
-              ? html`<span class="segbar" role="img" aria-label="Topic scores">${summary.segments.map((segment) => html`<i data-rag="${segment.rag}" title="${segment.title}"></i>`)}</span>`
-              : ''}
-            <p class="subject-card__score"><span>${summary.answered ? 'average' : 'no answers yet'}</span><b>${summary.answered ? fmtPercent(summary.percentage) : ''}</b></p>
+        ? html`<p class="subject-card__score"><span>${summary.answered ? 'average' : 'no answers yet'}</span><b>${summary.answered ? fmtPercent(summary.percentage) : ''}</b></p>
             ${actions
               ? html`<footer class="row row--tight">
                   <a class="btn btn--sm" href="${links.papers(id)}">Papers</a>
@@ -235,7 +223,7 @@ export function targetLine(subject, progress) {
   </div>`;
 }
 
-/** The card used on My subjects: colour band, target grade, topic segments and manage buttons. */
+/** The card used on My subjects: colour band, target grade, learned count and manage buttons. */
 export function manageCard(bundle, summary, progress, { tilt = 0 } = {}) {
   const { subject } = bundle;
   const id = subject.subject_id;
@@ -250,8 +238,7 @@ export function manageCard(bundle, summary, progress, { tilt = 0 } = {}) {
       ${tierStatus(subject, progress).missing ? html`<p class="small tier-missing"><button type="button" class="linkbtn" data-edit="${id}">Choose Foundation or Higher</button> to see this subject’s topics, questions and papers.</p>` : ''}
       ${targetLine(subject, progress)}
       ${subject.has_written_exam
-        ? html`<span class="segbar" role="img" aria-label="Topic scores">${summary.segments.map((segment) => html`<i data-rag="${segment.rag}" title="${segment.title}"></i>`)}</span>
-            <p class="subject-card__meta">${summary.learned}/${summary.leaves} ${summary.learningUnit} learned</p>`
+        ? html`<p class="subject-card__meta">${summary.learned}/${summary.leaves} ${summary.learningUnit} learned</p>`
         : html`<p class="small muted">${subject.no_written_exam}</p>`}
       <footer class="row row--tight">
         ${subject.has_written_exam ? html`<a class="btn btn--sm btn--primary" href="${links.subject(id)}">Topics learned</a>` : ''}
