@@ -483,11 +483,12 @@ test('Marks: a coloured slider for questions over 1 mark', { skip }, async () =>
   await page.close();
 });
 
-test('Practice saves ink locally during a slow account write and reopens it on another device', { skip }, async () => {
+test('Practice autosaves handwriting, can retry account sync, and reopens it on another device', { skip }, async () => {
   const subject = 'AQA_ALEVEL_PSYCH_7182';
   let progress = { enrolled_subjects: [subject] };
   let stamp = '2026-11-25T00:00:00.000Z';
   let ink;
+  let failProgressOnce = true;
   let finishProgress;
   const uploadGate = new Promise(resolve => { finishProgress = resolve; });
   const first = await browser.newPage({ viewport: { width: 1194, height: 834 }, hasTouch: true });
@@ -501,6 +502,11 @@ test('Practice saves ink locally during a slow account write and reopens it on a
         if (action === 'loadProgress') data = { progress, updated_at: stamp };
         if (action === 'saveProgress') {
           await uploadGate;
+          if (failProgressOnce && args.progress.saved_answers?.some(answer => answer.has_ink)) {
+            failProgressOnce = false;
+            await route.fulfill({ json: { data: null, error: { message: 'Temporary connection error' } } });
+            return;
+          }
           ({ progress, updated_at: stamp } = args);
           data = [{ user_id: 'ink-sync-test' }];
         }
@@ -558,6 +564,18 @@ test('Practice saves ink locally during a slow account write and reopens it on a
     const answer = first.locator('.ink-answer').first();
     await answer.getByRole('button', { name: 'Write with Pencil' }).click();
     const surface = answer.locator('.ink-editor__canvas');
+    await surface.waitFor();
+    await first.evaluate(() => {
+      const open = indexedDB.open.bind(indexedDB);
+      indexedDB.open = (name, ...args) => {
+        if (window.failNextInkOpen && name === 'purepastpapers-ink') {
+          window.failNextInkOpen = false;
+          throw new Error('Local storage temporarily unavailable');
+        }
+        return open(name, ...args);
+      };
+      window.failNextInkOpen = true;
+    });
     await surface.evaluate(area => {
       const { left, top } = area.getBoundingClientRect();
       for (const [type, offset] of [['pointerdown', 0], ['pointermove', 30], ['pointerup', 60]]) {
@@ -566,22 +584,57 @@ test('Practice saves ink locally during a slow account write and reopens it on a
         }));
       }
     });
-    await answer.getByRole('button', { name: 'Save handwritten answer' }).click();
-    await answer.getByRole('button', { name: 'Answer saved' }).waitFor();
-    assert.equal(await answer.getByRole('button', { name: 'Answer saved' }).isEnabled(), true);
+    assert.equal(await answer.getByRole('button', { name: 'Save handwritten answer' }).count(), 0);
+    assert.equal(await answer.getByRole('button', { name: 'Add writing space' }).isVisible(), true);
+    const retry = answer.getByRole('button', { name: 'Retry handwriting save' });
+    await answer.getByRole('status').getByText('Could not save handwriting on this device').waitFor();
+    await answer.getByRole('button', { name: 'Use keyboard' }).click();
+    await answer.getByRole('button', { name: 'Write with Pencil' }).click();
+    await retry.click();
     await answer.getByRole('status').getByText('Saved on this device · Syncing…').waitFor();
+    assert.equal(await surface.isEnabled(), true);
     finishProgress();
+    await retry.waitFor();
+    await answer.getByRole('status').getByText('Saved on this device · Sync pending').waitFor();
+    await retry.click();
     await answer.getByRole('status').getByText('Saved and synced').waitFor();
+    assert.equal(await retry.count(), 0);
+    assert.equal(progress.saved_answers[0].attempt_id, ink.responseId);
+    assert.equal(progress.saved_answers[0].has_ink, true);
+    progress.saved_answers[0].has_paper = true;
+
+    const finalStrokeUploaded = first.waitForResponse(response => {
+      if (!response.url().endsWith('/__practice_ink_qa')) return false;
+      const { action, args } = response.request().postDataJSON();
+      return action === 'saveInk' && args.p_record.sections[0].strokes.length === 2;
+    });
+    await surface.evaluate(area => {
+      const { left, top } = area.getBoundingClientRect();
+      for (const [type, offset] of [['pointerdown', 0], ['pointermove', 40]]) {
+        area.dispatchEvent(new PointerEvent(type, {
+          pointerId: 6, pointerType: 'pen', button: 0, clientX: left + 20 + offset, clientY: top + 50 + offset,
+        }));
+      }
+      area.closest('article').querySelector('[data-next]').click();
+    });
+    await finalStrokeUploaded;
 
     await second.goto(url);
     const reopened = second.locator('.ink-answer').first();
     await reopened.getByRole('button', { name: 'Write with Pencil' }).click();
-    await reopened.getByRole('button', { name: 'Saved answer' }).waitFor();
+    await reopened.locator('.ink-editor__canvas').waitFor();
     const restored = await second.evaluate(async ({ responseId, partId }) => {
       const { createInkRepository } = await import('/js/data/ink.js');
       return createInkRepository('ink-sync-test').load(responseId, partId);
     }, { responseId: ink.responseId, partId: ink.partId });
     assert.deepEqual(restored.sections, ink.sections);
+    const clear = reopened.getByRole('button', { name: 'Clear answer', exact: true });
+    await clear.click();
+    await reopened.getByRole('button', { name: 'Tap again to clear', exact: true }).click();
+    await reopened.getByRole('status').getByText('Cleared and synced').waitFor();
+    assert.ok(ink.sections.every(section => !section.strokes.length));
+    assert.equal(progress.saved_answers[0].has_ink, false);
+    assert.equal(progress.saved_answers[0].has_paper, true);
   } finally {
     finishProgress();
     await Promise.all([first.close(), second.close()]);

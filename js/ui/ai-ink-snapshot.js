@@ -13,7 +13,7 @@ function sameSelection(first, second) {
     (first.goIdentity || null) === (second.goIdentity || null));
 }
 
-/** Practice adapter for the active, explicitly saved handwritten answer. */
+/** Practice adapter for the active, autosaved handwritten answer. */
 export function createPracticeInkSnapshot({ getCurrent, flush }) {
   if (typeof getCurrent !== 'function' || typeof flush !== 'function') throw new TypeError('Practice ink snapshot needs current-selection and flush callbacks.');
 
@@ -23,11 +23,11 @@ export function createPracticeInkSnapshot({ getCurrent, flush }) {
     const selection = getCurrent(selector);
     if (!selection?.cardId || !selection.partId || !selection.responseId) throw new Error('Select a question part first.');
     if (selection.cardId !== cardId || selection.partId !== partId) throw new Error('The selected question changed. Select it again.');
-    if (selection.saved !== true) throw new Error('Save this handwritten answer before asking for a suggested mark.');
+    if (selection.saved !== true) throw new Error('Write an answer and let it autosave before asking for a suggested mark.');
     const ownerId = api.inkRepository().ownerId;
     const answerFingerprint = await fingerprintText(selection.answerText);
     selection.editor?.finishStroke();
-    if (await flush(selection) !== true) throw new Error('Handwriting could not be saved. Your original writing is still available; try saving again.');
+    if (await flush(selection) !== true) throw new Error('Handwriting could not be saved. Your writing is still here. Check its save status and retry.');
     if (ownerId !== api.inkRepository().ownerId || !sameSelection(selection, getCurrent(selector))) throw new Error('The account, question or attempt changed. Select the answer again.');
 
     const state = await api.loadInkState(selection.responseId, selection.partId, { waitForCloudMs: 1200 });
