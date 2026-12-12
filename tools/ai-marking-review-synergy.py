@@ -1,4 +1,4 @@
-"""Reproduce the scoped 8465 June 2025 marking evidence from official sources."""
+"""Reproduce exact AQA GCSE science marking evidence from official sources."""
 
 import argparse
 import base64
@@ -9,8 +9,9 @@ import json
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import fitz
 from PIL import Image, ImageChops
@@ -20,18 +21,25 @@ sys.path.insert(0, str(ROOT))
 from tools.boards.aqa import gcse_stem_bank as archive  # noqa: E402
 from tools.boards.aqa.science_render import render  # noqa: E402
 
-SUBJECT = 'AQA_GCSE_COMBSCI_8465'
-BANK = 'aqasynergy'
-PAPER = re.compile(r'AQA_8465_2025_JUNE_[1-4][FH]')
+SHARDS = {
+    'synergy-2025': ('AQA_GCSE_COMBSCI_8465', 'aqasynergy', '8465', 2025, r'[1-4][FH]'),
+    'chemistry-2023': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2023, r'[12][FH]'),
+    'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
+    'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
+    'trilogy-2024': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2024, r'(?:B[12][FH]|C1[FH]|C2F)'),
+}
 PART = re.compile(r'\d{2}\.\d{1,2}')
 UNSUPPORTED = re.compile(
     r'\b(?:draw|plot|sketch|shade|label|circle|underline|highlight|join|annotate)\s+(?!one\b)'
     r'|\bdraw\b|\bplot\b|\bsketch\b|\b(?:insert|equation sheet|data (?:sheet|booklet)|'
     r'photograph|diagram|graph|figure|table|chart|another question|question \d|previous (?:part|question))\b',
     re.I)
+IMPLICIT_REFERENCE = re.compile(
+    r'\b(?:periodic table|equations? sheet|opposite page|previous page|answer booklet|answer sheet|shown (?:above|below)|'
+    r'(?:ecf|carry forward|credit) from (?:part|question)|(?:earlier|following) (?:part|question))\b', re.I)
 MAX_PDF_BYTES = 8_000_000
 # Exact findings from comparing the published crops with the original pages.
-VISUAL_HOLDS = {
+SYNERGY_VISUAL_HOLDS = {
     ('1F', '06.3'): 'context contains the preceding part’s choices',
     ('1H', '05.3'): 'context contains the preceding calculation’s answer label',
     ('1H', '05.4'): 'selected crop omits the correct answer choice',
@@ -46,12 +54,17 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def open_public(url, timeout):
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    return build_opener(NoRedirect).open(request, timeout=timeout)
+
+
 def get_pdf(url, digest, path, fetch):
     parts = urlsplit(url)
     if (parts.scheme, parts.netloc) != ('https', 'www.aqa.org.uk') or not parts.path.startswith('/files/'):
         raise ValueError('Source must be a direct public AQA PDF')
     if not path.exists() and fetch:
-        with build_opener(NoRedirect).open(url, timeout=35) as response:
+        with open_public(url, timeout=35) as response:
             raw = response.read(MAX_PDF_BYTES + 1)
         if len(raw) > MAX_PDF_BYTES or sha256(raw).hexdigest() != digest or not raw.startswith(b'%PDF-'):
             raise ValueError(f'Official PDF bytes do not match the pack: {path.name}')
@@ -65,10 +78,11 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def covers_document(doc, component, is_scheme):
+def covers_document(doc, qualification, year, component, is_scheme):
     cover = ' '.join(doc[0].get_text().split())
-    session = r'\bJune 2025\b' if is_scheme else r'\b(?:May|June) 2025\b'
-    return (re.search(rf'\b8465\s*/\s*{component}\b', cover) and re.search(session, cover, re.I)
+    session = rf'\bJune {year}\b' if is_scheme else rf'\b(?:May|June) {year}\b'
+    component = r'\s*/?\s*'.join((component[0], component[1:])) if component[0].isalpha() else component
+    return (re.search(rf'\b{qualification}\s*/\s*{component}\b', cover) and re.search(session, cover, re.I)
             and bool(re.search(r'\bmark scheme\b', cover, re.I)) == is_scheme)
 
 
@@ -92,7 +106,7 @@ def scheme_labels(doc, regions):
     return labels
 
 
-def parent_positions(doc):
+def label_positions(doc):
     positions = {}
     for page in list(doc)[1:]:
         rail = archive.layout.page_edges(page, archive.layout.table_rectangles(page))
@@ -100,9 +114,16 @@ def parent_positions(doc):
                        key=lambda row: (round(row.box.y0, 1), row.box.x0))
         for row in archive.layout.assemble_question_labels(lines, rail):
             label = archive.layout.question_label(row, rail)
-            if label and label.isdecimal():
+            if label:
                 positions.setdefault(label, (page.number + 1, row.box.y0))
     return positions
+
+
+def labels_in_regions(doc, regions, positions):
+    return [label for label, (page, top) in positions.items() if PART.fullmatch(label)
+            and any(region['page'] == page and
+                    region['bbox'][1] * doc[page - 1].rect.height <= top + 1 <
+                    region['bbox'][3] * doc[page - 1].rect.height for region in regions)]
 
 
 def unrelated_leading_text(doc, regions, parent):
@@ -144,14 +165,14 @@ def crop_pin(doc, regions, asset):
     return digest, len(encoded)
 
 
-def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, parents):
+def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds):
     label, marks, pid = q.get('part_label', ''), q['marks'], paper['paper_id']
     p, context = q['provenance'], q.get('context', {})
     if (not PART.fullmatch(label) or q['question_id'] != archive.part_id(pid, label)
             or q['question_number'] != str(int(label.partition('.')[0]))
             or q['scheme_question_number'] != label or q['scheme_scope'] != 'part'
-            or q['source_type'] != 'real_past_paper' or q['subject_id'] != SUBJECT
-            or q['level'] != 'GCSE' or q['qualification_code'] != '8465'
+            or q['source_type'] != 'real_past_paper' or q['subject_id'] != subject
+            or q['level'] != 'GCSE' or q['qualification_code'] != qual
             or p['review_status'] != 'auto_reconciled' or p['extraction_version'] != archive.VERSION):
         return 'scope or record type'
     if (not 1 <= marks <= 3 or not unit or not scheme or p['printed_tariffs'] != [marks]
@@ -163,7 +184,7 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, parent
             or p.get('scheme_fallback') or p.get('scheme_document_kind') or p.get('part_scheme_tariff_discrepancy')
             or UNSUPPORTED.search(unit['text']) or archive.layout.DEPENDENCY.search(unit['text'])):
         return 'response format, dependency or unavailable evidence'
-    if reason := VISUAL_HOLDS.get((paper['paper_code'], label)):
+    if reason := visual_holds.get((paper['paper_code'], label)):
         return reason
     if re.match(r'Complete the sentences?\.\s+Choose', unit['text'], re.I):
         return 'selected evidence omits part of the prompt'
@@ -184,8 +205,17 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, parent
     if (archive.layout.REMOVED.search(question_text + context_text) or UNSUPPORTED.search(context_text)
             or re.search(r'\[(?:\d{1,2})\s+marks?\]', context_text, re.I)):
         return 'shared context includes unsupported or scored material'
-    if unrelated_leading_text(qdoc, unit['context_regions'], parents.get(unit['parent'])):
+    if unrelated_leading_text(qdoc, unit['context_regions'], positions.get(unit['parent'])):
         return 'shared context includes text before the official parent heading'
+    if qual != '8465':
+        if labels_in_regions(qdoc, unit['regions'], positions) != [label] or labels_in_regions(
+                qdoc, unit['context_regions'], positions):
+            return 'question or context crop crosses a scored-unit boundary'
+        scheme_text = ' '.join(region_text(sdoc, region) for region in scheme['regions'])
+        if IMPLICIT_REFERENCE.search(' '.join((question_text, context_text, scheme_text))):
+            return 'additional or preceding evidence not verified'
+        if re.search(r'\b(?:tick|choose|select|match)\b', question_text, re.I):
+            return 'option-based crop awaits boundary and option-completeness review'
     images = [
         (q['content']['question_image_url'], qdoc, unit['regions']),
         (q['content']['mark_scheme_image_url'], sdoc, scheme['regions']),
@@ -197,7 +227,7 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, parent
     assets, total = {}, 0
     try:
         for path, doc, regions in images:
-            route = re.fullmatch(rf'assets/{BANK}/{pid}/([\w-]+\.webp)', path)
+            route = re.fullmatch(rf'assets/{bank}/{pid}/([\w-]+\.webp)', path)
             if not route:
                 return 'image route differs from the selected paper'
             name = route[1]
@@ -211,59 +241,95 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, parent
     return {'label': label, 'marks': marks, 'assets': assets}
 
 
-def audit(cache, fetch, bundles):
+def published_bundle(bank, pid):
+    url = f'https://purepastpapers.com/data/{bank}-assets/{pid}.json'
+    with open_public(url, timeout=30) as response:
+        raw = response.read(12_000_001)
+    if len(raw) > 12_000_000:
+        raise ValueError(f'{pid}: published bundle exceeds marker limit')
+    return json.loads(raw)['assets']
+
+
+def audit(cache, fetch, bundles, shard, allow_published, selection):
+    subject, bank, qualification, year, component = SHARDS[shard]
+    paper_pattern = re.compile(rf'AQA_{qualification}_{year}_JUNE_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
     results, counts = {}, {}
     for entry in index:
         pid = Path(entry['file']).stem
-        if (entry['subject_id'] != SUBJECT or entry.get('enabled') is False or not PAPER.fullmatch(pid)):
+        if (entry['subject_id'] != subject or entry.get('enabled') is False or not paper_pattern.fullmatch(pid)
+                or (selection and pid not in selection)):
             continue
         pack = read(ROOT / 'data/packs' / entry['file'])
         paper, = pack['papers']
         qsrc, ssrc = (paper[key] for key in ('full_paper_pdf_url', 'full_mark_scheme_pdf_url'))
         source_hashes = [pack['questions'][0]['provenance'][key]
                          for key in ('question_source_sha256', 'scheme_source_sha256')]
-        qpath = get_pdf(qsrc, source_hashes[0], cache / f'{pid}-question.pdf', fetch)
-        spath = get_pdf(ssrc, source_hashes[1], cache / f'{pid}-scheme.pdf', fetch)
-        bundle_path = bundles / f'{pid}.json'
-        if bundle_path.stat().st_size > 12_000_000:
-            raise ValueError(f'{pid}: bundle exceeds marker limit')
-        bundle = read(bundle_path)['assets']
-        with fitz.open(qpath) as qdoc, fitz.open(spath) as sdoc:
-            if not covers_document(qdoc, paper['paper_code'], False) or not covers_document(sdoc, paper['paper_code'], True):
-                raise ValueError(f'{pid}: official cover does not match paper identity')
-            units = archive.layout.extract(qpath)['units']
-            archive.extend_regions(qdoc, units)
-            parents = parent_positions(qdoc)
-            schemes, _ = archive.schemes.extract(spath, units)
-            by_label = {unit['label']: unit for unit in units}
-            if len(by_label) != len(units):
-                raise ValueError(f'{pid}: official question labels collide')
-            selected, held = {}, Counter()
-            for q in pack['questions']:
-                label = q.get('part_label')
-                outcome = check_unit(q, by_label.get(label), schemes.get(label), qdoc, sdoc,
-                                     paper, bundle, source_hashes, parents)
-                if isinstance(outcome, str):
-                    held[outcome] += 1
+        with TemporaryDirectory(dir=cache, prefix='paper-') as directory:
+            source_dir = Path(directory) if allow_published else cache
+            try:
+                qpath = get_pdf(qsrc, source_hashes[0], source_dir / f'{pid}-question.pdf', fetch)
+                spath = get_pdf(ssrc, source_hashes[1], source_dir / f'{pid}-scheme.pdf', fetch)
+                bundle_path = bundles / f'{pid}.json'
+                if bundle_path.is_file() and bundle_path.stat().st_size <= 12_000_000:
+                    bundle = read(bundle_path)['assets']
+                elif allow_published:
+                    bundle = published_bundle(bank, pid)
                 else:
-                    selected[q['question_id']] = outcome
-            if selected:
-                results[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'parts': selected}
-            counts[pid] = {'eligible': len(selected), 'held': dict(sorted(held.items()))}
+                    raise ValueError(f'{pid}: local bundle missing or outside the marker limit')
+                with fitz.open(qpath) as qdoc, fitz.open(spath) as sdoc:
+                    selected, held = audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc,
+                                                 subject, bank, qualification, year, shard)
+            except (OSError, ValueError) as error:
+                counts[pid] = {'eligible': 0, 'unverified': len(pack['questions']), 'reason': str(error)}
+                continue
+        if selected:
+            results[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'parts': selected}
+        counts[pid] = {'eligible': len(selected), 'held': dict(sorted(held.items()))}
     print(json.dumps(counts, indent=2), file=sys.stderr)
     return results
+
+
+def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard):
+    pid = paper['paper_id']
+    if (not covers_document(qdoc, qualification, year, paper['paper_code'], False)
+            or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
+        raise ValueError(f'{pid}: official cover does not match paper identity')
+    visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
+    units = archive.layout.extract(qpath)['units']
+    archive.extend_regions(qdoc, units)
+    positions = label_positions(qdoc)
+    schemes, _ = archive.schemes.extract(spath, units)
+    by_label = {unit['label']: unit for unit in units}
+    if len(by_label) != len(units):
+        raise ValueError(f'{pid}: official question labels collide')
+    selected, held = {}, Counter()
+    for q in pack['questions']:
+        label = q.get('part_label')
+        outcome = check_unit(q, by_label.get(label), schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
+                             positions, subject, bank, qualification, visual_holds)
+        if isinstance(outcome, str):
+            held[outcome] += 1
+        else:
+            selected[q['question_id']] = outcome
+    return selected, held
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cache', type=Path)
+    parser.add_argument('--shard', action='append', choices=SHARDS, help='Audit one or more named shards.')
+    parser.add_argument('--paper', action='append', default=[], help='Limit checks to an exact canonical paper ID.')
     parser.add_argument('--fetch', action='store_true', help='Download missing official AQA PDFs into the cache.')
-    parser.add_argument('--bundles', type=Path, default=ROOT / 'data' / f'{BANK}-assets',
-                        help='Directory of the canonical published image bundles.')
+    parser.add_argument('--bundles', type=Path, help='Directory of the canonical published image bundles.')
+    parser.add_argument('--published-bundles', action='store_true',
+                        help='Use the official site bundles when local copies are missing and discard fetched PDFs per paper.')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    result = audit(args.cache, args.fetch, args.bundles)
+    result = {}
+    for shard in args.shard or ['synergy-2025']:
+        bundles = args.bundles or ROOT / 'data' / f'{SHARDS[shard][1]}-assets'
+        result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper)))
     # Executable module for the statically served browser and Supabase bundle.
     print('// Generated by tools/ai-marking-review-synergy.py.')
     print('export default ' + json.dumps(result, indent=2, sort_keys=True) + ';')
