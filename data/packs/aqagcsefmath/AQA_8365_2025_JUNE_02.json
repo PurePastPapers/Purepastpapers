@@ -1259,7 +1259,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P15.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P15_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P15_scheme.webp"
       },
@@ -1280,10 +1280,10 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.08225,
-              0.9748,
-              0.12475
+              0.065511,
+              0.0772045,
+              0.9087549,
+              0.1769764
             ]
           }
         ],
@@ -1334,7 +1334,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P16.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P16_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q12_P16_scheme.webp"
       },
@@ -1355,10 +1355,10 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.12868,
-              0.9748,
-              0.47937
+              0.065511,
+              0.2197358,
+              0.9087549,
+              0.492921
             ]
           }
         ],
@@ -1427,7 +1427,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q13_P17.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q13_P17_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q13_P17_scheme.webp"
       },
@@ -1446,21 +1446,12 @@
         "mark_scheme_sha256": "fb62eeb537ae2f9b9ba5458d44513b0f683db73d1201a57049cfd9b6b8bf8be2",
         "question_regions": [
           {
-            "page": 12,
-            "bbox": [
-              0.0252,
-              0.87446,
-              0.9748,
-              0.89945
-            ]
-          },
-          {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.07214,
-              0.9748,
-              0.13729
+              0.065511,
+              0.0700779,
+              0.9087549,
+              0.1377803
             ]
           }
         ],
@@ -1793,6 +1784,16 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/d047b72c7ea25682f2e6616694f164752294ad91.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original curve and derivative",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q15_P21_context_1.webp"
+          },
+          {
+            "label": "Turning point stated in the paper",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q15_P21_context_2.webp"
+          }
         ]
       },
       "provenance": {
@@ -1832,7 +1833,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.1612578,
+              0.0760167,
+              0.6047168,
+              0.1532212
+            ]
+          },
+          {
+            "page": 16,
+            "bbox": [
+              0.3796278,
+              0.1769764,
+              0.6231942,
+              0.2042949
+            ]
+          }
+        ]
       }
     },
     {
@@ -2053,7 +2074,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q18_P24.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q18_P24_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2025_JUNE_02/Q18_P24_scheme.webp"
       },
@@ -2072,21 +2093,12 @@
         "mark_scheme_sha256": "fb62eeb537ae2f9b9ba5458d44513b0f683db73d1201a57049cfd9b6b8bf8be2",
         "question_regions": [
           {
-            "page": 18,
-            "bbox": [
-              0.0252,
-              0.86731,
-              0.9748,
-              0.89344
-            ]
-          },
-          {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.08341,
-              0.9748,
-              0.43932
+              0.065511,
+              0.0772045,
+              0.9087549,
+              0.443035
             ]
           }
         ],
