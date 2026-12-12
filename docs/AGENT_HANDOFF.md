@@ -112,6 +112,10 @@ Never put passwords, SMTP credentials, Supabase secret keys, access tokens, or o
 - Migration `20261122120000_ink_responses.sql` was applied to the production Supabase project. The rollback-only test in `supabase/tests/ink_responses_isolation.sql` passed in local PostgreSQL with synthetic auth identities. Production metadata confirms RLS and an owner read policy on each handwriting table.
 - User deletion cascades handwriting records in Supabase. The Account backup includes handwriting, and deleting an individual attempt removes its associated handwriting. Verification on physical Apple Pencil hardware remains separate from browser pointer tests.
 
+## Learner subject cards (12 December 2026)
+
+Home and My Subjects cards and the subject editor preview omit the segmented topic-score strip. Learned counts, average scores, grades, card actions and Data Hub topic analytics keep using their existing data.
+
 ## Handwriting in papers and tests; PDF layout (2026-11-27)
 
 - The session runner (past papers, built tests, question sets) has a "Write with Pencil" switch on each answer box (`js/ui/session-ink.js`). A Pencil touching a typed box switches it to writing and keeps the stroke. Ink is stored with the Practice handwriting repository under the attempt id the result is logged with (`session.attempt_ids[id]` or `${session_id}:${question_id}`), so marking, results and the Data Hub show it.
