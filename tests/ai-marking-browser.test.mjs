@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['Statistics restored three-method conditional probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2025_JUNE_2H', '_Q15_P44',
+    'P(A ∩ B) = (2/5) P(B) = (1/4) P(A), so P(A) = (8/5) P(B).', 'picker', 'Higher'],
+  ['Statistics repaired specimen ratio with printed table', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q02_P05',
+    'There are 20 cakes. Rocco missed the five vanilla cakes when calculating the total.', 'picker'],
   ['Statistics isolated two-series comparison scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2020_NOVEMBER_2H', '_Q07_P22',
     '360 − 208 − 86 = 66 degrees. 312 × 66 ÷ 208 = 99 teapots, so William made more than 95 in 2019.', 'picker', 'Higher'],
   ['Statistics isolated specimen probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q12_P44',

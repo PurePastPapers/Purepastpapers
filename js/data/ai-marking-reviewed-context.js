@@ -114,5 +114,209 @@ export default {
     "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q12_P44_official_scheme.webp",
     "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
     "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_2025_JUNE_2H_Q15_P44": {
+    "assets": {
+      "Q15_P44.webp": "bf878414d254fe0d05b4fe53246b1ce9f89617eeb76b93a8619a3c02e32fee70",
+      "Q15_P44_official_scheme.webp": "eda60eb750e83ee986b0e0bcb8621e7f93276bde8de4f8cde8d8ffc639548aa3"
+    },
+    "introPaths": [],
+    "marks": 4,
+    "paper": "AQA_8382_2025_JUNE_2H",
+    "partLabel": "15",
+    "questionPath": "assets/aqagcsestats/AQA_8382_2025_JUNE_2H/Q15_P44.webp",
+    "questionSource": "64537f4ad46017d22f918dcd65a60a654fe69762164a5005414b78a3e58401c2",
+    "schemePath": "assets/aqagcsestats/AQA_8382_2025_JUNE_2H/Q15_P44_official_scheme.webp",
+    "schemeSource": "e8d664eaaca85016f5e3b69a63a8320590b411ff18d11191aa71d165f19eac4c",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q02_P05": {
+    "assets": {
+      "Q02_P05.webp": "4e21342339d123bd93b15c375e9bfdb660e708aaa30b01e628caada1aadc7723",
+      "Q02_P05_official_scheme.webp": "2191b9d171e91dac40dc6bed8877b9fe68087d81b37c84f69fc0bcc060f9c7c0",
+      "q02_cake_sales_table.webp": "037c5a159635a9e36af9a4628b297046aeef5434d10d8ccfbb1511a435743aa2"
+    },
+    "introPaths": [
+      "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q02_cake_sales_table.webp"
+    ],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "2(b)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P05.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P05_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q03_P06": {
+    "assets": {
+      "Q03_P06.webp": "6daa5b3b5201e539de0aa223e050d9866595a4a3953c83c3cffd6e98a300cac4",
+      "Q03_P06_official_scheme.webp": "c70ac50ef51d0ed49551d399825fc0bb8e0f495363f611cfa0a07ce92ae03d4c"
+    },
+    "introPaths": [],
+    "marks": 2,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "3(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P06.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P06_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q03_P09": {
+    "assets": {
+      "Q03_P09_official_scheme.webp": "f92cb6804a7d5e88339e67080ced28fc0ffd5c562ce83a180602f0a71ce7041e",
+      "Q03_P09_reviewed_prompt.webp": "c699be1c7d711eaaabaa8f2b5974841f5bbf996aed62c65c542e1232f8ac990c"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "3(d)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P09_reviewed_prompt.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P09_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q04_P11": {
+    "assets": {
+      "Q04_P11.webp": "2b3b13dc7ad921db526396659be2bae43ca85f24e8ea1636dd98157e74d2446a",
+      "Q04_P11_official_scheme.webp": "b94b13c9496b01643ad1672f061b35ff6bc922b1c9a1d14c4fc05f4191f47b8d"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "4(b)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P11.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P11_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q04_P12": {
+    "assets": {
+      "Q04_P12_official_scheme.webp": "548ea9b0aee5ed12addf5fad78250873287cf8687210a536c38eff535849ab5b",
+      "Q04_P12_reviewed_prompt.webp": "a7594b12075a50b3403bcc80e67f5e1621c169f63b5e3d0178d7a9e4c7a56d12"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "4(c)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P12_reviewed_prompt.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P12_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q05_P14": {
+    "assets": {
+      "Q05_P14.webp": "32c2c0d3c39184879fb8c2848d4eeab5623223648f779d7d2be85c7173ed53ff",
+      "Q05_P14_official_scheme.webp": "2fd154658552934563214e5f57057fd89279ec17fa14ef6267c1065862a09888"
+    },
+    "introPaths": [],
+    "marks": 2,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "5(b)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q05_P14.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q05_P14_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q08_P25": {
+    "assets": {
+      "Q08_P25.webp": "c9c74e340363c6d016d366ca428be1caa83ff603164faefa80673d4fcc9a7276",
+      "Q08_P25_official_scheme.webp": "42ad2e507e24c027f4dcaa3b84fc1f63ba4f3e302f5a259b459eb01e618b3296"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "8(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P25.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q08_P25_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q09_P35": {
+    "assets": {
+      "Q09_P35.webp": "fd0d1ca5047fceba3e5551ad6aeac4c387efc6561a454548c0abc69254ac195f",
+      "Q09_P35_official_scheme.webp": "5f79b494f29c22f3b2a3723e6543cd7d375533966fbf2dbdac64315e160699e8"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "9(c)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P35.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P35_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q10_P36": {
+    "assets": {
+      "Q10_P36.webp": "f3cdc0c16d06063f2813e55049a3852dfed918bb93ecf06bcb55f6fd3eefbc04",
+      "Q10_P36_official_scheme.webp": "1f2a22e3c9cfb80ae747c5c72cf2afed93bb8e33b480cf00e9b38c1c8c5c57b1"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "10(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P36.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P36_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q10_P39": {
+    "assets": {
+      "Q10_P39_official_scheme.webp": "9aee77da30cb4eb69399b8c9a508d66f769faae3afeebe2df2229a2cd030ac61",
+      "Q10_P39_reviewed_prompt.webp": "3a0466cc9d9460f56d8f73dc26f2298304bebc0ab8bb21c4d9d4c17f527db3a2",
+      "q10_imran_travel_and_weather.webp": "e45894fa965e2921a4ab4091d3e3c10614f4249d8e39a9ca19a20e206a0b50a8"
+    },
+    "introPaths": [
+      "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q10_imran_travel_and_weather.webp"
+    ],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "10(d)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P39_reviewed_prompt.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P39_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q13_P45": {
+    "assets": {
+      "Q13_P45.webp": "6e540a758a99948c604f816ce1f43b1628da2ef294656e7045258709e3212e34",
+      "Q13_P45_official_scheme.webp": "0d70ec78cce50c437d5cb834f48c601887d05dba1ee1495037cfe484af9539cb"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "13(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q13_P45.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q13_P45_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q13_P46": {
+    "assets": {
+      "Q13_P46.webp": "76552baec67e4a87e70f9585bde7ad453c9834131c7ea9a75877057e183e3525",
+      "Q13_P46_official_scheme.webp": "ea97c7e736e5946b023c4bcf4e042a70ff24845ea753bef15d7e363fc6285133",
+      "q13_original_town_population_claim.webp": "84fbe12d26a3d5314e7bbfa8123e72216358dfb8346329b43b2480921bd12fbf"
+    },
+    "introPaths": [
+      "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q13_original_town_population_claim.webp"
+    ],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "13(b)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q13_P46.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q13_P46_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
   }
 };
