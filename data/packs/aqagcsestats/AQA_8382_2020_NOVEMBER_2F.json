@@ -114,7 +114,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q01_P01_scheme.webp"
       },
@@ -128,10 +128,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.13154,
-              0.9748,
-              0.2263
+              0.0705621,
+              0.128266,
+              0.9021875,
+              0.260095
             ]
           }
         ],
@@ -182,7 +182,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q02_P02_scheme.webp"
       },
@@ -196,10 +196,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.2491922,
-              0.9748,
-              0.75173
+              0.0705621,
+              0.3099762,
+              0.9021875,
+              0.7850356
             ]
           }
         ],
@@ -250,7 +250,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q03_P03_scheme.webp"
       },
@@ -264,10 +264,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.07575,
-              0.9748,
-              0.22997
+              0.0705621,
+              0.0748219,
+              0.9021875,
+              0.263658
             ]
           }
         ],
@@ -318,7 +318,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q04_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q04_P04_scheme.webp"
       },
@@ -332,10 +332,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.2528422,
-              0.9748,
-              0.39433
+              0.0705621,
+              0.3147268,
+              0.9021875,
+              0.4275534
             ]
           }
         ],
@@ -527,7 +527,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q05_P07_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original javelin training distances",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q05_javelin.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -556,7 +563,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.1596049,
+              0.0760095,
+              0.7862639,
+              0.2612827
+            ]
+          }
+        ]
       }
     },
     {
@@ -658,7 +676,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q06_P09.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q06_P09_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q06_P09_scheme.webp"
       },
@@ -670,21 +688,12 @@
         "mark_scheme_sha256": "22c0eceb4a6a7585566b283af798a013f746a2ce44d418262b812f46bf6f2267",
         "question_regions": [
           {
-            "page": 5,
-            "bbox": [
-              0.0252,
-              0.28667,
-              0.9748,
-              0.54579
-            ]
-          },
-          {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.07575,
-              0.9748,
-              0.50823
+              0.0705621,
+              0.0748219,
+              0.9021875,
+              0.5035629
             ]
           }
         ],
@@ -740,7 +749,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q06_P10_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original smoking trends graph and source",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q06_smoking_graph.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -769,7 +785,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.162965,
+              0.0760095,
+              0.9005074,
+              0.4311164
+            ]
+          }
+        ]
       }
     },
     {
@@ -1144,7 +1171,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q08_P16.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q08_P16_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q08_P16_scheme.webp"
       },
@@ -1158,10 +1185,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.32159,
-              0.9748,
-              0.60618
+              0.0705621,
+              0.3206651,
+              0.9021875,
+              0.9061758
             ]
           }
         ],
@@ -1498,7 +1525,22 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q08_P21_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original correlation claim and variables",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q08_restaurant_claim.webp"
+          },
+          {
+            "label": "Original two tables of tweets and star ratings",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q08_restaurant_data.webp"
+          },
+          {
+            "label": "Original partly plotted scatter graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q08_restaurant_plot.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -1527,7 +1569,36 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.162965,
+              0.0760095,
+              0.8585061,
+              0.1971496
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.164645,
+              0.3218527,
+              0.8887471,
+              0.5225653
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.2486476,
+              0.5985748,
+              0.722422,
+              0.9061758
+            ]
+          }
+        ]
       }
     },
     {
@@ -1634,7 +1705,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P23_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original happiness scores table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q09_happiness_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -1663,7 +1741,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0907228,
+              0.1817102,
+              0.9021875,
+              0.6187648
+            ]
+          }
+        ]
       }
     },
     {
@@ -1697,12 +1786,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P24.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P24_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P24_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original happiness scores table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q09_happiness_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -1711,10 +1807,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.07575,
-              0.9748,
-              0.18619
+              0.0705621,
+              0.0748219,
+              0.9021875,
+              0.2185273
             ]
           }
         ],
@@ -1731,7 +1827,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0907228,
+              0.1817102,
+              0.9021875,
+              0.6187648
+            ]
+          }
+        ]
       }
     },
     {
@@ -1765,12 +1872,23 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P25.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P25_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q09_P25_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original happiness scores table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q09_happiness_table.webp"
+          },
+          {
+            "label": "Original instruction to use the first and last rows",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q09_first_last.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -1779,10 +1897,10 @@
           {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.25531,
-              0.9748,
-              0.3344
+              0.0705621,
+              0.2553444,
+              0.9021875,
+              0.368171
             ]
           }
         ],
@@ -1799,7 +1917,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0907228,
+              0.1817102,
+              0.9021875,
+              0.6187648
+            ]
+          },
+          {
+            "page": 11,
+            "bbox": [
+              0.164645,
+              0.0760095,
+              0.8148248,
+              0.0997625
+            ]
+          }
+        ]
       }
     },
     {
@@ -2110,7 +2248,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q10_P30_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original hot-day sales and assumption",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q10_sales_comparison.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2139,7 +2284,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.1612849,
+              0.0760095,
+              0.8433857,
+              0.2517815
+            ]
+          }
+        ]
       }
     },
     {
@@ -2246,7 +2402,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q11_P32_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original school-day weather frequencies",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q11_weather_bars.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2275,7 +2438,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.1612849,
+              0.0760095,
+              0.8669064,
+              0.3752969
+            ]
+          }
+        ]
       }
     },
     {
@@ -2309,12 +2483,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q11_P33.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q11_P33_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q11_P33_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original school-day weather frequencies",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q11_weather_bars.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2323,10 +2504,10 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.26387,
-              0.9748,
-              0.50187
+              0.0705621,
+              0.263658,
+              0.9021875,
+              0.8847981
             ]
           }
         ],
@@ -2343,7 +2524,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.1612849,
+              0.0760095,
+              0.8669064,
+              0.3752969
+            ]
+          }
+        ]
       }
     },
     {
@@ -2587,7 +2779,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P37_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original reading-time introduction and first-book graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q12_first_book.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2616,7 +2815,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.164645,
+              0.0760095,
+              0.8568261,
+              0.4418052
+            ]
+          }
+        ]
       }
     },
     {
@@ -2655,7 +2865,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P38_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original reading-time introduction and first-book graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q12_first_book.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2684,7 +2901,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.164645,
+              0.0760095,
+              0.8568261,
+              0.4418052
+            ]
+          }
+        ]
       }
     },
     {
@@ -2718,7 +2946,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P39.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P39_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P39_scheme.webp"
       },
@@ -2732,10 +2960,10 @@
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.07575,
-              0.9748,
-              0.36934
+              0.0705621,
+              0.0748219,
+              0.9021875,
+              0.6508314
             ]
           }
         ],
@@ -2786,12 +3014,23 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P40.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P40_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q12_P40_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original reading-time introduction and first-book graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q12_first_book.webp"
+          },
+          {
+            "label": "Original second-book reading-time data",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q12_second_book.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2800,10 +3039,10 @@
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.38046,
-              0.9748,
-              0.70356
+              0.0705621,
+              0.6579572,
+              0.9021875,
+              0.7007126
             ]
           }
         ],
@@ -2820,7 +3059,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.164645,
+              0.0760095,
+              0.8568261,
+              0.4418052
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.164645,
+              0.0760095,
+              0.8131448,
+              0.3147268
+            ]
+          }
+        ]
       }
     },
     {
@@ -2854,7 +3113,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P41.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P41_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P41_scheme.webp"
       },
@@ -2868,10 +3127,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.07575,
-              0.9748,
-              0.4818
+              0.0705621,
+              0.0760095,
+              0.9021875,
+              0.5154394
             ]
           }
         ],
@@ -2922,12 +3181,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P42.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P42_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q13_P42_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original town map and age-group legend",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q13_town_map.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -2936,10 +3202,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.48822,
-              0.9748,
-              0.74603
+              0.0705621,
+              0.5344418,
+              0.9021875,
+              0.7458432
             ]
           }
         ],
@@ -2956,7 +3222,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.31
+        "tag_confidence": 0.31,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.1663251,
+              0.0760095,
+              0.8837069,
+              0.4382423
+            ]
+          }
+        ]
       }
     },
     {
@@ -3132,7 +3409,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q14_P45_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original England portions by age",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q14_england_portions.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -3161,7 +3445,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0739223,
+              0.0760095,
+              0.9021875,
+              0.4465558
+            ]
+          }
+        ]
       }
     },
     {
@@ -3472,7 +3767,18 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q14_P50_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original England portions by age",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q14_england_portions.webp"
+          },
+          {
+            "label": "Original school sample and bar line graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q14_student_portions.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -3501,7 +3807,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0739223,
+              0.0760095,
+              0.9021875,
+              0.4465558
+            ]
+          },
+          {
+            "page": 24,
+            "bbox": [
+              0.1394442,
+              0.0760095,
+              0.8954673,
+              0.567696
+            ]
+          }
+        ]
       }
     },
     {
@@ -3540,7 +3866,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/Q14_P51_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original school sample and bar line graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2F/q14_student_portions.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "d000122c059e866ecb0d6b6666544b1723f3adde9171379f5e3bb4393fefaef4",
@@ -3569,7 +3902,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.1394442,
+              0.0760095,
+              0.8954673,
+              0.567696
+            ]
+          }
+        ]
       }
     }
   ],
