@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2021 Trilogy Chemistry restored nitrogen-dioxide table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_C2F', '_Q02_4',
+    '(35 + 37 + 37 + 34 + 37) ÷ 5 = 36 arbitrary units.', 'picker'],
+  ['2021 Trilogy Chemistry isolated catalyst prompt', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_C2H', '_Q06_2',
+    'A catalyst provides an alternative reaction pathway with a lower activation energy.', 'picker', 'Higher'],
   ['2020 Trilogy restored leaf-results table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B1F', '_Q03_4',
     '0.15 ÷ 24 = 0.00625 g per hour.', 'picker'],
   ['2020 Trilogy restored reaction-time comparison', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B2H', '_Q02_5',

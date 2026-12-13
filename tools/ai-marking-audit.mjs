@@ -48,6 +48,8 @@ function stimulusReason(question) {
 
 // Inspection only. The review probe below never enters the generated routing
 // table. A catalogue URL or a successful probe is not a source or rights review.
+export const matchedSourceReviewReason = 'review flag only; source pair declared and matched';
+
 export function auditEvidenceReason(question, paper, gap, probeRoute) {
   if (gap === 'required stimulus unavailable') return stimulusReason(question);
   if (gap === 'non-written evidence or automatic credit') {
@@ -81,6 +83,6 @@ export function auditEvidenceReason(question, paper, gap, probeRoute) {
   if (furtherGap) return furtherGap;
   if (!probeRoute(probe)) return 'pack route, crop path or prerequisite incomplete';
   return pair === 'matched'
-    ? 'review flag only; source pair declared and matched'
+    ? matchedSourceReviewReason
     : 'review flag missing; source pair unconfirmed';
 }

@@ -376,9 +376,60 @@ def restore_trilogy_2020_context(paper_id, question_sha, units):
             unit['versioned_prompt_suffix'] = '_official_prompt'
 
 
+# Exact November 2021 Chemistry source regions. Reuse the full printed
+# ammonia equation and isolate the two Foundation comparison tables.
+TRILOGY_2021_CHEMISTRY = {
+    'AQA_8464_2021_NOVEMBER_C2F': '75933f01cfa16895a7beb3336b5267622676158441f689e4486784023e704647',
+    'AQA_8464_2021_NOVEMBER_C2H': '342319a96da74b0d640d1fe33e569c14b9c63cca31560e6282a03a96b8c290be',
+}
+TRILOGY_2021_CHEMISTRY_PROMPTS = {
+    ('C2F', '03.1'): {'page': 13, 'bbox': [0.07008, 0.134836, 0.903079, 0.373]},
+    ('C2H', '02.5'): {'page': 9, 'bbox': [0.07008, 0.31186, 0.903079, 0.578]},
+    ('C2H', '06.2'): {'page': 21, 'bbox': [0.07008, 0.53991, 0.903079, 0.779]},
+}
+TRILOGY_2021_CHEMISTRY_AIR = {'page': 8, 'bbox': [0.07008, 0.07312, 0.903079, 0.481]}
+TRILOGY_2021_CHEMISTRY_MARS = {'page': 18, 'bbox': [0.07008, 0.072911, 0.903079, 0.344]}
+TRILOGY_2021_CHEMISTRY_AMMONIA = {'page': 21, 'bbox': [0.07008, 0.07312, 0.903079, 0.194311]}
+TRILOGY_2021_CHEMISTRY_AMMONIA_EXACT = {'page': 21, 'bbox': [0.07008, 0.07312, 0.903079, 0.174]}
+TRILOGY_2021_CHEMISTRY_EMISSIONS = {'page': 7, 'bbox': [0.07008, 0.074, 0.903079, 0.102728]}
+TRILOGY_2021_CHEMISTRY_RESOURCES = {'page': 20, 'bbox': [0.07008, 0.074, 0.903079, 0.102728]}
+
+
+def restore_trilogy_2021_chemistry(paper_id, question_sha, units):
+    component = paper_id.removeprefix('AQA_8464_2021_NOVEMBER_')
+    if question_sha != TRILOGY_2021_CHEMISTRY.get(paper_id):
+        return
+    for unit in units:
+        label = unit['label']
+        if prompt := TRILOGY_2021_CHEMISTRY_PROMPTS.get((component, label)):
+            unit['regions'] = [prompt]
+            unit['versioned_prompt_suffix'] = '_official_prompt'
+        if component == 'C2H' and unit['parent'] == '06':
+            unit['context_regions'] = [TRILOGY_2021_CHEMISTRY_AMMONIA]
+            if label == '06.3':
+                unit['context_regions'] = [TRILOGY_2021_CHEMISTRY_AMMONIA_EXACT]
+        if component != 'C2F':
+            continue
+        if unit['parent'] == '02':
+            first = [TRILOGY_2021_CHEMISTRY_EMISSIONS]
+            if label in {'02.2', '02.3', '02.4'}:
+                first.append(TRILOGY_2021_CHEMISTRY_AIR)
+            if label == '02.5':
+                first.extend(region for region in unit['context_regions'] if region['page'] == 10)
+            unit['context_regions'] = first
+        if label == '04.5':
+            unit['context_regions'] = [*unit['context_regions'], TRILOGY_2021_CHEMISTRY_MARS]
+        if unit['parent'] == '05':
+            unit['context_regions'] = [
+                TRILOGY_2021_CHEMISTRY_RESOURCES,
+                *(region for region in unit['context_regions'] if region['page'] > 20),
+            ]
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
     restore_trilogy_2020_context(paper_id, question_sha, units)
     restore_trilogy_2021_context(paper_id, question_sha, units)
+    restore_trilogy_2021_chemistry(paper_id, question_sha, units)
     restore_trilogy_2022_context(paper_id, question_sha, units)
     restore_trilogy_2022_illustrated_context(paper_id, question_sha, units)
     restore_reviewed_biology_regions(paper_id, question_sha, units)

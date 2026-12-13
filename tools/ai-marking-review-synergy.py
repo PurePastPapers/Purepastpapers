@@ -35,6 +35,7 @@ SHARDS = {
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
     'trilogy-2020-biology': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2020, r'B[12][FH]'),
     'trilogy-2021-biology': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2021, r'B[12][FH]'),
+    'trilogy-2021-chemistry': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2021, r'C[12][FH]'),
     'trilogy-2022': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2022, r'[BC][12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
     'trilogy-2023-illustrated': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
@@ -43,7 +44,8 @@ SHARDS = {
 ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
     'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
-    'trilogy-2020-biology', 'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated',
+    'trilogy-2020-biology', 'trilogy-2021-biology', 'trilogy-2021-chemistry', 'trilogy-2022',
+    'trilogy-2023-illustrated',
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
@@ -107,9 +109,35 @@ TRILOGY_2021_BIOLOGY_HOLDS = {
        for form, labels in (('B1F', ('05.3', '05.4', '05.5')), ('B1H', ('01.3', '01.4', '01.5')))
        for label in labels},
 }
+TRILOGY_2021_CHEMISTRY_REVIEW = {
+    'C1F': '02.6 04.3 04.4 07.3 07.4',
+    'C1H': '02.3 02.4 04.2 04.3 05.1 05.2 07.1',
+    'C2F': '02.3 02.4 03.1 03.4 04.1 04.5 05.2 05.3 05.4 07.5',
+    'C2H': '02.4 02.5 03.1 03.2 03.3 03.5 05.1 05.2 05.4 05.5 05.6 06.1 06.2 06.3 06.4 06.6',
+}
+TRILOGY_2021_CHEMISTRY_PRINTED_STIMULUS = {
+    ('C2F', '02.3'), ('C2F', '02.4'), ('C2F', '04.5'), ('C2H', '05.2'),
+}
+TRILOGY_2021_CHEMISTRY_HOLDS = {
+    ('C1F', '05.1'): 'applying the rubric requires checking the apparatus shown with the method',
+    ('C1F', '06.2'): 'the four atomic-model diagrams are required to select the correct option',
+    ('C1F', '06.3'): 'the earlier atomic-model diagrams are required to identify the Chadwick model',
+    ('C1H', '01.2'): 'the four atomic-model diagrams are required to select the correct option',
+    ('C1H', '01.3'): 'the earlier atomic-model diagrams are required to identify the Chadwick model',
+    ('C1H', '03.2'): 'applying the rubric requires checking the apparatus shown with the method',
+    ('C1H', '06.2'): 'the original crucible and lid apparatus is required to assess the comparison',
+    ('C2F', '02.1'): 'this part requires drawing a bar on the supplied axes',
+    ('C2F', '04.3'): 'this part is marked on connecting lines between two printed option columns',
+    ('C2H', '04.3'): 'the earlier copper-production graph is required to interpret the trend',
+}
+TRILOGY_INSPECTED_HOLDS = {
+    'trilogy-2020-biology': TRILOGY_2020_BIOLOGY_HOLDS,
+    'trilogy-2021-chemistry': TRILOGY_2021_CHEMISTRY_HOLDS,
+}
 TRILOGY_NOVEMBER_REVIEWS = {
     'trilogy-2020-biology': TRILOGY_2020_BIOLOGY_REVIEW,
     'trilogy-2021-biology': TRILOGY_2021_BIOLOGY_REVIEW,
+    'trilogy-2021-chemistry': TRILOGY_2021_CHEMISTRY_REVIEW,
 }
 TRILOGY_2022_WRITTEN_REVIEW = {
     'B1F': '03.2 03.3 04.3 04.4 04.7 05.3 05.6 06.1 06.3 06.4',
@@ -529,12 +557,13 @@ def published_bundle(bank, pid):
     return json.loads(raw)['assets']
 
 
-def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False, ledger=None):
+def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False, ledger=None, screen=False):
     subject, bank, qualification, year, component = SHARDS[shard]
     series = 'NOVEMBER' if shard in TRILOGY_NOVEMBER_REVIEWS else 'JUNE'
     paper_pattern = re.compile(rf'AQA_{qualification}_{year}_{series}_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
     results, counts = {}, {}
+    count_label = 'sourceChecksPassed' if screen else 'eligible'
     for entry in index:
         pid = Path(entry['file']).stem
         if (entry['subject_id'] != subject or entry.get('enabled') is False or not paper_pattern.fullmatch(pid)
@@ -560,9 +589,9 @@ def audit(cache, fetch, bundles, shard, allow_published, selection, verified_cho
                     raise ValueError(f'{pid}: local bundle missing or outside the marker limit')
                 with fitz.open(qpath) as qdoc, fitz.open(spath) as sdoc:
                     selected, held = audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc,
-                                                 subject, bank, qualification, year, shard, verified_choices, dispositions)
+                                                 subject, bank, qualification, year, shard, verified_choices, dispositions, screen)
             except (OSError, ValueError) as error:
-                counts[pid] = {'eligible': 0, 'unverified': len(pack['questions']), 'reason': str(error)}
+                counts[pid] = {count_label: 0, 'unverified': len(pack['questions']), 'reason': str(error)}
                 if ledger is not None:
                     ledger[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1],
                                    'units': {q['question_id']: ledger_row(q, 'source_unverified', str(error))
@@ -570,9 +599,9 @@ def audit(cache, fetch, bundles, shard, allow_published, selection, verified_cho
                 continue
         if ledger is not None:
             ledger[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'units': dispositions}
-        if selected:
+        if selected and not screen:
             results[pid] = {'questionSource': source_hashes[0], 'schemeSource': source_hashes[1], 'parts': selected}
-        counts[pid] = {'eligible': len(selected), 'held': dict(sorted(held.items()))}
+        counts[pid] = {count_label: len(selected), 'held': dict(sorted(held.items()))}
     print(json.dumps(counts, indent=2), file=sys.stderr)
     return results
 
@@ -584,7 +613,8 @@ def ledger_row(q, status, reason=None):
     return row
 
 
-def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard, verified_choices=False, dispositions=None):
+def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, subject, bank, qualification, year, shard,
+                verified_choices=False, dispositions=None, screen=False):
     pid = paper['paper_id']
     if (not covers_document(qdoc, qualification, year, paper['paper_code'], False)
             or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
@@ -592,7 +622,9 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
     november_review = TRILOGY_NOVEMBER_REVIEWS.get(shard)
     older_trilogy = shard == 'trilogy-2020-biology'
-    if november_review:
+    inspected_holds = TRILOGY_INSPECTED_HOLDS.get(shard, {})
+    pending_status = 'awaiting_review' if screen or shard in TRILOGY_INSPECTED_HOLDS else 'held'
+    if november_review is not None:
         # AQA's public November catalogue uses the June-version booklets.
         # Require the matching November link format as well as both covers.
         code = f"{qualification}{paper['paper_code']}"
@@ -603,7 +635,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
                 or prefix + 'QP' + suffix not in paper['full_paper_pdf_url']
                 or prefix + scheme_kind + suffix not in paper['full_mark_scheme_pdf_url']):
             raise ValueError(f'{pid}: publisher November catalogue links do not match')
-        if not older_trilogy:
+        if shard == 'trilogy-2021-biology':
             visual_holds = TRILOGY_2021_BIOLOGY_HOLDS
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
@@ -621,13 +653,14 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         unit = by_label.get(label)
         illustrated = label in illustrated_labels and shard in {'trilogy-2022', 'trilogy-2023-illustrated'}
         key = paper['paper_code'], label
-        if older_trilogy and (reason := TRILOGY_2020_BIOLOGY_HOLDS.get(key)):
+        if reason := inspected_holds.get(key):
             held[reason] += 1
             if dispositions is not None:
                 dispositions[q['question_id']] = ledger_row(q, 'inspected_hold', reason)
             continue
         table_review = (older_trilogy and key in TRILOGY_2020_PRINTED_STIMULUS
-                        or shard == 'trilogy-2021-biology' and key in {('B2H', '05.3'), ('B2H', '05.4')})
+                        or shard == 'trilogy-2021-biology' and key in {('B2H', '05.3'), ('B2H', '05.4')}
+                        or shard == 'trilogy-2021-chemistry' and key in TRILOGY_2021_CHEMISTRY_PRINTED_STIMULUS)
         if table_review:
             illustrated = bool(unit and not contains_raster(qdoc, [*unit['regions'], *unit['context_regions']]))
         if shard == 'trilogy-2023-illustrated' and not illustrated:
@@ -646,17 +679,17 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
             if reason:
                 held[reason] += 1
                 if dispositions is not None:
-                    dispositions[q['question_id']] = ledger_row(q, 'awaiting_review' if older_trilogy else 'held', reason)
+                    dispositions[q['question_id']] = ledger_row(q, pending_status, reason)
                 continue
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
                              verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES,
-                             baseline_review=bool(november_review or shard in {'trilogy-2022', 'trilogy-2023-illustrated'}),
+                             baseline_review=november_review is not None or shard in {'trilogy-2022', 'trilogy-2023-illustrated'},
                              illustrated=illustrated)
-        if (shard == 'trilogy-2022' and not illustrated and isinstance(outcome, dict)
+        if (not screen and shard == 'trilogy-2022' and not illustrated and isinstance(outcome, dict)
                 and label not in TRILOGY_2022_WRITTEN_REVIEW.get(paper['paper_code'], '').split()):
             outcome = TRILOGY_2022_CONTEXT_HOLDS.get((paper['paper_code'], label), 'part awaits individual context review')
-        if (november_review and isinstance(outcome, dict)
+        if (not screen and november_review is not None and isinstance(outcome, dict)
                 and label not in november_review.get(paper['paper_code'], '').split()):
             if dispositions is not None:
                 dispositions[q['question_id']] = ledger_row(q, 'awaiting_review', 'individual source review pending')
@@ -665,11 +698,11 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         if isinstance(outcome, str):
             held[outcome] += 1
             if dispositions is not None:
-                dispositions[q['question_id']] = ledger_row(q, 'awaiting_review' if older_trilogy else 'held', outcome)
+                dispositions[q['question_id']] = ledger_row(q, pending_status, outcome)
         else:
             selected[q['question_id']] = outcome
             if dispositions is not None:
-                dispositions[q['question_id']] = ledger_row(q, 'verified')
+                dispositions[q['question_id']] = ledger_row(q, 'source_checks_passed' if screen else 'verified')
     return selected, held
 
 
@@ -684,16 +717,27 @@ if __name__ == '__main__':
                         help='Use the official site bundles when local copies are missing and discard fetched PDFs per paper.')
     parser.add_argument('--verified-choices', action='store_true', help='Include the individually reviewed archive choices.')
     parser.add_argument('--ledger', type=Path, help='Write exact part dispositions by paper and printed stem as JSON.')
+    parser.add_argument('--screen', action='store_true', help='Print JSON review priorities. This mode never emits a runtime manifest.')
     args = parser.parse_args()
+    if args.screen and (not args.shard or any(shard not in ARCHIVE_SHARDS for shard in args.shard)):
+        parser.error('--screen requires explicit archive shards')
     args.cache.mkdir(parents=True, exist_ok=True)
     result = {}
-    ledger = {} if args.ledger else None
+    ledger = {} if args.ledger or args.screen else None
     for shard in args.shard or ['synergy-2025']:
         bundles = args.bundles or ROOT / 'data' / f'{SHARDS[shard][1]}-assets'
         result.update(audit(args.cache, args.fetch, bundles, shard, args.published_bundles, set(args.paper),
-                            args.verified_choices, ledger))
+                            args.verified_choices, ledger, args.screen))
     if args.ledger:
         args.ledger.write_text(json.dumps(ledger, indent=2, sort_keys=True) + '\n')
+    if args.screen:
+        ranked = [
+            {'paper': paper, 'sourceChecksPassed': sum(row['status'] == 'source_checks_passed' for row in record['units'].values())}
+            for paper, record in ledger.items()
+        ]
+        ranked.sort(key=lambda item: (-item['sourceChecksPassed'], item['paper']))
+        print(json.dumps({'mode': 'preselection_only', 'reviewOrder': ranked, 'papers': ledger}, indent=2, sort_keys=True))
+        sys.exit(0)
     # Executable module for the statically served browser and Supabase bundle.
     print('// Generated by tools/ai-marking-review-synergy.py.')
     print('export default ' + json.dumps(result, indent=2, sort_keys=True) + ';')
