@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { aiMarkingEvidenceGap } from '../js/data/ai-marking-evidence.js';
 import { mergePaperQuestions, resolvePackQuestion } from '../supabase/functions/ai-marking/official.ts';
-import { auditEvidenceReason } from './ai-marking-audit.mjs';
+import { auditEvidenceReason, matchedSourceReviewReason } from './ai-marking-audit.mjs';
 
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
-const audit = process.argv.includes('--audit');
+const rankMatchedSources = process.argv.includes('--rank-matched-sources');
+const audit = rankMatchedSources || process.argv.includes('--audit');
+const reviewQueue = new Map();
 const auditRows = [];
 const portfolio = read('data/subjects.json');
 const index = read('data/packs/index.json').packs.filter(entry => entry.enabled !== false);
@@ -53,6 +55,13 @@ for (const subject of portfolio) {
               q.depends_on_question_ids?.length ? questions.map(item => item === q ? probe : item) : questions,
               slug, humanities));
           detail.reasons[reason] = (detail.reasons[reason] || 0) + 1;
+          if (rankMatchedSources && reason === matchedSourceReviewReason) {
+            const paperId = q.paper_id;
+            if (!reviewQueue.has(paperId)) reviewQueue.set(paperId, {
+              paperId, subject: subject.subject_id, board: subject.board, qualification: JSON.parse(key), questionIds: [],
+            });
+            reviewQueue.get(paperId).questionIds.push(q.question_id);
+          }
         } else {
           detail.scoringUnits++;
           detail.eligible++;
@@ -121,11 +130,18 @@ if (audit) {
       }
     }
   }
+  const matchedSourcePapers = [...reviewQueue.values()]
+    .sort((a, b) => b.questionIds.length - a.questionIds.length || a.paperId.localeCompare(b.paperId));
+  if (rankMatchedSources && matchedSourcePapers.reduce((sum, paper) => sum + paper.questionIds.length, 0)
+      !== (totals.reasons[matchedSourceReviewReason] || 0)) {
+    throw Error('Matched-source paper queue does not reconcile with the audit');
+  }
   console.log(JSON.stringify({
     commit: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
     totals,
     boards: Object.fromEntries([...boards].sort(([a], [b]) => a.localeCompare(b))),
     rows: auditRows,
+    ...(rankMatchedSources && { matchedSourcePapers }),
   }, null, 2));
 } else {
   console.log(JSON.stringify(rows, null, 2));

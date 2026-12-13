@@ -122,6 +122,28 @@ test('2020 Trilogy uses the restored leaf table and exact replacement prompt', a
   }
 });
 
+test('2021 Trilogy Chemistry requires the restored official data and exact part rubric', async () => {
+  const prefix = 'AQA_8464_2021_NOVEMBER_';
+  const cases = [
+    ['C2F', '02_4', 'CTX_17f97e08ca70de99.webp', '02_1'],
+    ['C2H', '06_2', 'Q06_2_official_prompt.webp', '04_3'],
+  ];
+  for (const [form, label, asset, held] of cases) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const find = suffix => questions.find(q => q.question_id === paper + '_Q' + suffix);
+    const q = find(label);
+    const official = resolvePackQuestion(q, questions, 'aqatrilogy', false);
+    assert.equal(official?.maxMarks, 2);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    bundle.assets[asset] = bundle.assets[`Q${label}_scheme.webp`];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    assert.equal(resolvePackQuestion(find(held), questions, 'aqatrilogy', false), null);
+  }
+});
+
 test('the 2023 Trilogy calculation requiring a separately issued equations sheet stays held', async () => {
   const paper = 'AQA_8464_2023_JUNE_P1F';
   const { questions } = await read(packPath(paper));
