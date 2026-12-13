@@ -242,7 +242,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q03_P03.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q03_P03_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q03_P03_scheme.webp"
    },
@@ -256,10 +256,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.36121,
-       0.9748,
-       0.49362
+       0.0739098,
+       0.443035,
+       0.9053954,
+       0.547558
       ]
      }
     ],
@@ -310,7 +310,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q04_P04.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q04_P04_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q04_P04_scheme.webp"
    },
@@ -324,10 +324,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.48413,
-       0.9748,
-       0.69987
+       0.0739098,
+       0.5546845,
+       0.9053954,
+       0.7661061
       ]
      }
     ],
@@ -1553,7 +1553,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q08_P21_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Three weeks of follower counts",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q08_three_week_follower_counts.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
@@ -1582,7 +1589,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 8,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.3693938
+      ]
+     }
+    ]
    }
   },
   {
@@ -1907,12 +1925,19 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q10_P26.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q10_P26_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q10_P26_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Histogram of the gaming vlog lengths",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q10_gaming_vlog_histogram.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
@@ -1921,10 +1946,10 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.63943,
-       0.9748,
-       0.73122
+       0.0739098,
+       0.681775,
+       0.9053954,
+       0.8825067
       ]
      }
     ],
@@ -1941,7 +1966,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 12,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.5356804
+      ]
+     }
+    ]
    }
   },
   {
@@ -2338,7 +2374,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q12_P32_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original call-time cumulative frequencies and worksheet",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q12_call_cumulative_frequency.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
@@ -2376,7 +2419,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.57
+    "tag_confidence": 0.57,
+    "context_regions": [
+     {
+      "page": 15,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.338512
+      ]
+     }
+    ]
    }
   },
   {
@@ -2410,12 +2464,19 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q12_P33.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q12_P33_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q12_P33_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original call-time cumulative frequencies and worksheet",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q12_call_cumulative_frequency.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
@@ -2424,10 +2485,10 @@
      {
       "page": 16,
       "bbox": [
-       0.0252,
-       0.07767,
-       0.9748,
-       0.52355
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.7886735
       ]
      }
     ],
@@ -2453,7 +2514,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 15,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.338512
+      ]
+     }
+    ]
    }
   },
   {
@@ -2990,7 +3062,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P41.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P41_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P41_scheme.webp"
    },
@@ -3004,10 +3076,10 @@
      {
       "page": 22,
       "bbox": [
-       0.0252,
-       0.07767,
-       0.9748,
-       0.54764
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.8005511
       ]
      }
     ],
@@ -3067,33 +3139,35 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P42.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P42_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P42_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Study of Year 7 and Year 11 homework at Tom’s school",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q14_homework_study.webp"
+     },
+     {
+      "label": "Internet chart on 15-year-olds’ homework",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q14_internet_homework_chart.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
     "mark_scheme_sha256": "d9f83e8a34177fed0db1f790f8cf2159f11222d9a554a62abd15136240d9ea9e",
     "question_regions": [
      {
-      "page": 22,
-      "bbox": [
-       0.0252,
-       0.56859,
-       0.9748,
-       0.68523
-      ]
-     },
-     {
       "page": 23,
       "bbox": [
-       0.0252,
-       0.05775,
-       0.9748,
-       0.12033
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.2078582
       ]
      }
     ],
@@ -3110,7 +3184,27 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.1223394
+      ]
+     },
+     {
+      "page": 22,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.4810433
+      ]
+     }
+    ]
    }
   },
   {
@@ -3149,7 +3243,22 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/Q14_P43_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Study of Year 7 and Year 11 homework at Tom’s school",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q14_homework_study.webp"
+     },
+     {
+      "label": "Tom’s printed school averages",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q14_printed_homework_averages.webp"
+     },
+     {
+      "label": "Internet chart on 15-year-olds’ homework",
+      "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_1F/q14_internet_homework_chart.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "4be2e03bf2316ece594d10c9a9be9fdb11e9c87d754a49f8ca1023a51a6ebbbd",
@@ -3178,7 +3287,36 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.1223394
+      ]
+     },
+     {
+      "page": 20,
+      "bbox": [
+       0.0739098,
+       0.3301977,
+       0.9053954,
+       0.4002756
+      ]
+     },
+     {
+      "page": 22,
+      "bbox": [
+       0.0739098,
+       0.0724534,
+       0.9053954,
+       0.4810433
+      ]
+     }
+    ]
    }
   }
  ],
