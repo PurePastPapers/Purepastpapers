@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['Environmental Science isolated conservation table', 'aqaalenvsci', 'AQA_ALEVEL_ENVSCI_7447', 'AQA_7447_2025_JUNE_02', '_Q04_1',
+    'D is critically endangered and most at risk of extinction. Fragmentation isolates its populations and restricts gene flow. It is endemic, so loss in this area would mean global extinction.', 'picker'],
+  ['AQA Level 2 Further Maths complete coordinate scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_01', '_Q10_P13',
+    'The gradient of QR is −2, so the gradient of PQ is 1/2. (12 − a)/3 = 1/2, hence a = 10.5.', 'picker'],
   ['AQA Level 2 Further Maths isolated expansion', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q19_P22',
     '(3x + 4)(2x − 3) = 6x² − x − 12, so the product is 30x³ − 17x² − 58x + 24.', 'picker'],
   ['AQA Level 2 Further Maths complete elimination scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q17_P20',

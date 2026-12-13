@@ -18,7 +18,7 @@ const bundlePath = paper => `/data/${bank}-assets/${paper}.json`;
 const read = async path => JSON.parse(await readFile(new URL('..' + path, import.meta.url), 'utf8'));
 
 test('AQA 8365 admits exactly the source-replayed parts with matching caps, sources and crop bytes', async () => {
-  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [9, 14, 11, 7, 16, 11, 9, 11]);
+  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [9, 14, 13, 7, 16, 11, 14, 11]);
   const { packs } = await read('/data/packs/index.json');
   const scope = packs.filter(entry => entry.subject_id === subject && entry.enabled !== false);
   assert.equal(scope.length, 12);
@@ -161,4 +161,21 @@ test('complete factor-theorem schemes retain their separate scores and earlier-w
   assert.equal(b.marks, 4);
   assert.equal(b.context.intros.length, 1);
   assert.equal(resolvePackQuestion(b, questions, bank, false), null);
+});
+
+test('exact scheme repairs preserve earlier-work and specimen eligibility decisions', async () => {
+  for (const [paper, suffix, max, pages] of [
+    ['AQA_8365_2025_JUNE_01', 'Q04_P07', 2, [10]],
+    ['AQA_8365_2025_JUNE_01', 'Q18_P22', 4, [24]],
+    ['AQA_8365_SAMPLE_02', 'Q12_P18', 3, [9]],
+    ['AQA_8365_SAMPLE_02', 'Q13_P19', 2, [9]],
+  ]) {
+    const { questions } = await read(packPath(paper));
+    const q = questions.find(item => item.question_id === paper + '_' + suffix);
+    assert.equal(q.marks, max);
+    assert.deepEqual(q.provenance.scheme_regions.map(region => region.page), pages);
+    assert.ok(q.content.mark_scheme_image_url.endsWith(suffix + '_official_scheme.webp'));
+    assert.equal(resolvePackQuestion(q, questions, bank, false), null);
+    assert.equal(aiMarkingCandidate(q), false);
+  }
 });

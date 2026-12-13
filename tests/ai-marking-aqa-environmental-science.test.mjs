@@ -119,3 +119,31 @@ test('figure repairs use the correct independent prompt or exact reduced shared 
     }
   }
 });
+
+test('inherited-stem fixes pin only the correct question context and keep the old archive asset', async () => {
+  for (const [paper, rows] of [
+    ['AQA_7447_2023_JUNE_01', [['Q05_2', 5, 12, 'CTX_bbb54591a9ad.webp'], ['Q05_3', 1, 12, 'CTX_bbb54591a9ad.webp']]],
+    ['AQA_7447_2025_JUNE_02', [
+      ['Q04_1', 3, 8, 'CTX_7b7091236466.webp'], ['Q04_2', 1, 8, 'CTX_7b7091236466.webp'],
+      ['Q04_3', 1, 8, 'CTX_7b7091236466.webp'], ['Q10_1', 3, 29, 'CTX_fe23ea02c78d.webp'],
+    ]],
+  ]) {
+    const { questions } = await read(packPath(paper));
+    const bundle = await read(bundlePath(paper));
+    for (const [suffix, marks, page, archived] of rows) {
+      const q = questions.find(item => item.question_id === paper + '_' + suffix);
+      assert.deepEqual(q.provenance.context_regions.map(region => region.page), [page]);
+      const official = resolvePackQuestion(q, questions, bank, false);
+      assert.equal(official?.maxMarks, marks);
+      const [stem, prompt, scheme] = official.references.map(ref => ref.name);
+      assert.notEqual(stem, archived);
+      assert.equal(prompt, suffix + '.webp');
+      assert.equal(scheme, suffix + '_scheme.webp');
+      assert.ok(bundle.assets[archived]);
+      const wrongStem = { ...q, context: { ...q.context, stem_image_url: 'assets/' + bank + '/' + paper + '/' + archived } };
+      assert.equal(resolvePackQuestion(wrongStem, questions, bank, false), null);
+      const substitute = { assets: { ...bundle.assets, [stem]: bundle.assets[archived] } };
+      assert.equal(await loadOfficialImages(official, async () => Response.json(substitute)), null);
+    }
+  }
+});
