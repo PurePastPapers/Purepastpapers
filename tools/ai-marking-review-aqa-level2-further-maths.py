@@ -26,8 +26,24 @@ from tools.boards.aqa.written_bank import render  # noqa: E402
 BANK = 'aqagcsefmath'
 MANIFEST = ROOT / 'js/data/ai-marking-aqa-level2-further-maths-review.js'
 Q9 = 'AQA_8365_2023_JUNE_02_Q09_P11'
+CHECKED_DIAGRAMS = {
+    Q9: 8,
+    'AQA_8365_2025_JUNE_01_Q10_P13': 8,
+    'AQA_8365_2025_JUNE_01_Q12_P15': 10,
+}
 COORDINATED_PROMPT = 'AQA_8365_2022_JUNE_02_Q19_P22'
+SCOPED_PROMPTS = {
+    COORDINATED_PROMPT: ('19', 3, ((17, (42, 331, 539, 374)),)),
+    'AQA_8365_2025_JUNE_01_Q14_P17': ('14', 4, ((12, (42, 58, 539, 121)),)),
+}
 FACTOR_CONTEXT = 'AQA_8365_2022_JUNE_02_Q20_P24'
+HELD_RUBRIC_AWARDS = {
+    FACTOR_CONTEXT: 'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1',
+    'AQA_8365_2025_JUNE_01_Q04_P07': 'M1 A1 | M1 A1',
+    'AQA_8365_2025_JUNE_01_Q18_P22': 'M1 M1dep A1ft A1 | M1 M1dep A1ft A1 | M1 M1dep A1ft A1',
+    'AQA_8365_SAMPLE_02_Q12_P18': 'M1 M1dep A1',
+    'AQA_8365_SAMPLE_02_Q13_P19': 'M1 A1',
+}
 SCOPED_REPAIRS = {
     'AQA_8365_2022_JUNE_01_Q07_P09': ('7', 3, ((11, 136, 544),)),
     'AQA_8365_2022_JUNE_02_Q17_P20': ('17', 5, ((29, 589, 729), (30, 73, 525), (31, 84, 701))),
@@ -38,6 +54,17 @@ SCOPED_REPAIRS = {
     'AQA_8365_2024_JUNE_01_Q17_P20': ('17', 3, ((18, 107, 724),)),
     'AQA_8365_2024_JUNE_01_Q18_P21': ('18', 4, ((19, 107, 745),)),
     'AQA_8365_2024_JUNE_01_Q19_P22': ('19', 5, ((20, 107, 786),)),
+    'AQA_8365_2023_JUNE_01_Q08_P11': ('8', 6, ((13, 105, 766), (14, 84, 546))),
+    'AQA_8365_2023_JUNE_01_Q18_P22': ('18', 5, ((24, 105, 776), (25, 84, 786), (26, 84, 462))),
+    'AQA_8365_2025_JUNE_01_Q04_P07': ('4(b)', 2, ((10, 115, 489),)),
+    'AQA_8365_2025_JUNE_01_Q10_P13': ('10', 4, ((15, 119, 773), (16, 74, 291))),
+    'AQA_8365_2025_JUNE_01_Q12_P15': ('12', 4, ((18, 109, 746), (19, 87, 550))),
+    'AQA_8365_2025_JUNE_01_Q14_P17': ('14', 4, ((20, 112, 622), (21, 91, 696))),
+    'AQA_8365_2025_JUNE_01_Q18_P22': ('18(b)', 4, ((24, 74, 784),)),
+    'AQA_8365_2025_JUNE_01_Q19_P23': ('19(a)', 3, ((25, 112, 699), (26, 87, 305))),
+    'AQA_8365_2025_JUNE_01_Q22_P27': ('22', 6, ((29, 110, 507), (30, 87, 683))),
+    'AQA_8365_SAMPLE_02_Q12_P18': ('12(c)', 3, ((9, 129, 277),)),
+    'AQA_8365_SAMPLE_02_Q13_P19': ('13(a)', 2, ((9, 287, 418),)),
 }
 # Exact two-strip prompts published by the coordinated question context audit.
 AUDITED_PROMPTS = {
@@ -91,6 +118,8 @@ REVIEWED = {
         '1(a)': 'M1 A1', '2': 'B2', '3(a)': 'B1', '3(b)': 'M1 A1', '4(a)': 'M1 A1',
         '5': 'M1 M1dep A1', '6': 'M1 M1dep M1 A1', '10': 'M1 M1dep M1dep A1',
         '12(a)': 'B1', '12(b)': 'M1 M1dep A1', '15': 'M1 M1dep M1 A1',
+        '8': 'B1 M1 M1 M1dep A1 A1 | B1 M1 M1 M1dep A1 A1',
+        '18': 'M1 M1dep M1dep A1 A1 | M1 M1dep M1dep A1 A1 | M1 M1dep M1dep A1 A1 | M1 M1dep M1dep A1 A1',
     },
     (2024, 1): {
         '1': 'M1 A1', '2': 'B1', '4': 'M1 A1 | M1 A1', '5': 'M1 A1 A1',
@@ -105,10 +134,15 @@ REVIEWED = {
         '1(a)': 'B1', '1(b)': 'B2', '1(c)': 'M1 A1 | M1 A1', '3': 'M1 M1dep A1',
         '4(a)': 'M1 A1', '9': 'M1 M1dep A1 | M1 M1dep A1', '11': 'M1 M1 A1 A1 | M1 M1 A1 A1',
         '17': 'M1 M1dep A1', '19(b)': 'M1 A1',
+        '10': 'M1 M1 M1dep A1 | M1 M1 M1dep A1',
+        '12': 'M1 M1dep A1 B1 | M1 M1dep A1 B1 | M1 M1dep A1 B1 | M1 M1dep A1 B1',
+        '14': 'M1 M1 M1dep A1 | M1 M1 M1dep A1 | M1 M1 M1dep A1',
+        '19(a)': 'M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1',
+        '22': 'B1 B1 M1 A1 M1dep A1 | B1 B1 M1 A1 M1dep A1',
     },
 }
 
-CODE = re.compile(r'[MAB][1-9](?:dep)?')
+CODE = re.compile(r'[MAB][1-9](?:dep|ft)?')
 LABEL = re.compile(r'[1-9][0-9]?(?:\([a-z]\))?')
 EXTERNAL = re.compile(
     r'\b(?:insert|separate (?:sheet|booklet)|answer booklet|'
@@ -240,10 +274,12 @@ def verify_method_awards(doc, regions, columns, pattern, marks, qid):
     for page, clip in rectangles(doc, regions):
         centre = columns.get(page.number)
         words = page.get_text('words', clip=clip)
-        text = source_text(page, clip)
-        for number in re.findall(r'Alternative method\s*(\d+)', text):
-            for heading in page.search_for(f'Alternative method {number}', clip=clip):
-                events.append((page.number, heading.y0, 'method', int(number)))
+        for block in page.get_text('dict', clip=clip)['blocks']:
+            for line in block.get('lines', []):
+                text = ''.join(span['text'] for span in line['spans']).strip()
+                heading = re.match(r'^Alternative method\s*(\d+)\b', text, re.I)
+                if heading:
+                    events.append((page.number, line['bbox'][1], 'method', int(heading[1])))
         if centre is not None:
             events.extend((page.number, y, 'award', word)
                           for x, y, right, _, word, *_ in words
@@ -299,10 +335,11 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets, columns=None)
     match = re.match(r'(\d+)\(([a-z])\)', label)
     printed_label = rf'{match[1]}\s*\({match[2]}\)' if match else label
     require(re.search(r'(?<!\w)' + printed_label + r'(?!\w)', prompt), qid, 'printed question label absent')
-    # Q9(a) contains AQA’s labelled cuboid drawing for this exact question.
-    # It is included in the complete prompt crop and does not use an insert.
-    raster_allowed = qid == Q9 and len(qpage.get_image_info()) == 1 and qrect.contains(
-        fitz.Rect(qpage.get_image_info()[0]['bbox']))
+    # These exact AQA prompts have a fully checked diagram. The published
+    # crop must contain the complete original raster from its source page.
+    raster_allowed = (CHECKED_DIAGRAMS.get(qid) == qpage.number + 1
+                      and len(qpage.get_image_info()) == 1
+                      and qrect.contains(fitz.Rect(qpage.get_image_info()[0]['bbox'])))
     require(not EXTERNAL.search(prompt) and (raster_allowed or not any(
         raster_in_crop(page, rect) for page, rect in prompt_regions)),
             qid, 'stimulus requires separate review')
@@ -412,17 +449,20 @@ def repair_scopes(source_dir, write):
         with fitz.open(question_path) as qdoc, fitz.open(scheme_path) as sdoc:
             for q in pack['questions']:
                 qid = q['question_id']
-                if qid not in SCOPED_REPAIRS and qid != COORDINATED_PROMPT:
+                if qid not in SCOPED_REPAIRS and qid not in SCOPED_PROMPTS:
                     continue
                 sources = q['provenance']
                 require((sources['question_paper_sha256'], sources['mark_scheme_sha256']) == hashes,
                         qid, 'incorrect official source pair')
                 suffix = qid.removeprefix(paper + '_')
-                if qid == COORDINATED_PROMPT:
-                    require(q['part_label'] == '19' and q['marks'] == 3, qid, 'part identity changed')
-                    regions = normalized_regions(qdoc, ((17, (42, 331, 539, 374)),))
+                if qid in SCOPED_PROMPTS:
+                    prompt_label, prompt_marks, prompt_boxes = SCOPED_PROMPTS[qid]
+                    require((q['part_label'], q['marks']) == (prompt_label, prompt_marks),
+                            qid, 'part identity changed')
+                    regions = normalized_regions(qdoc, prompt_boxes)
                     check_asset(question_path, q, 'question_image_url', suffix + '_isolated_prompt.webp',
                                 regions, 'question_regions')
+                if qid not in SCOPED_REPAIRS:
                     continue
                 label, cap, ranges = SCOPED_REPAIRS[qid]
                 require((q['part_label'], q['marks'], q['scheme_scope']) == (label, cap, 'part'),
@@ -430,9 +470,13 @@ def repair_scopes(source_dir, write):
                 regions = normalized_regions(sdoc, ((p, (15, top, 580.3, bottom)) for p, top, bottom in ranges))
                 check_asset(scheme_path, q, 'mark_scheme_image_url', suffix + '_official_scheme.webp',
                             regions, 'scheme_regions')
+                if qid in HELD_RUBRIC_AWARDS:
+                    for page, clip in rectangles(sdoc, regions):
+                        labels = {word for x, y, _, _, word, *_ in page.get_text('words', clip=clip)
+                                  if x < 88 and y > 78 and LABEL.fullmatch(word)}
+                        require(labels <= {label}, qid, 'held scheme includes another part')
+                    verify_method_awards(sdoc, regions, mark_columns(sdoc), HELD_RUBRIC_AWARDS[qid], cap, qid)
                 if qid == FACTOR_CONTEXT:
-                    verify_method_awards(sdoc, regions, mark_columns(sdoc),
-                                         'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1', cap, qid)
                     context_regions = normalized_regions(qdoc, ((18, (42, 68, 478, 121)),))
                     name = 'q20_original_polynomial_and_printed_factor.webp'
                     raw = render_scoped(question_path, regions=context_regions)
