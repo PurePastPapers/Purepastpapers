@@ -527,9 +527,6 @@ export async function mount(element, context) {
           </section>`
         : html`<div class="ek-stage-head">
             <h2 id="examki-step" tabindex="-1">${heading}</h2>
-            <p class="small muted">${stage === 'answer'
-              ? 'Work through each step, even if the question looks familiar. Finish before opening the mark scheme.'
-              : 'Use the official scheme to award each mark. Full marks earned without help count as Good. Anything else counts as Again.'}</p>
           </div>`}
 
       ${question.linked ? html`<div class="card ruled stack stack--sm ek-linked-intro">
