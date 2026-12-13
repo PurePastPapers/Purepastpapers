@@ -173,11 +173,16 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(`${base}/#/complete/examki`);
+      await page.getByRole('heading', { name: 'Today' }).waitFor();
+      // Base screen stays clean with no memory graph; predicted recall appears on each subject tile.
+      assert.equal(await page.locator('[data-memory]').count(), 0, 'base screen has no memory graph');
+
+      // Open Memory Maths subject page to inspect its full FSRS memory charts.
+      await page.locator(`a[href="#/complete/examki?subject=${subject}"]`).first().click();
       const section = page.locator('[data-memory]');
       await section.getByRole('heading', { name: 'How well you remember it' }).waitFor();
+      assert.equal(await page.locator('[data-memory-subject]').count(), 0, 'no redundant subject picker on a subject page');
 
-      // Maths has the most reviewed cards, so it is shown first.
-      assert.equal(await section.getByRole('button', { name: 'Memory Maths' }).getAttribute('aria-pressed'), 'true');
       const now = Date.now();
       const maths = state.cards.filter((card) => card.subject_id === subject && card.stability);
       const expected = Math.round(maths.reduce((total, card) => total + recallAt(card, now), 0) / maths.length * 100);
@@ -206,20 +211,17 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       await page.locator('[data-memory-question]').selectOption({ index: 0 });
       await page.locator('[data-memory]').getByText('The average of your', { exact: false }).waitFor();
 
-      // Switching subject redraws only the section, with that subject's cards.
-      await section.getByRole('button', { name: 'Memory Biology' }).click();
-      await page.locator('[data-memory] [aria-pressed="true"]', { hasText: 'Memory Biology' }).waitFor();
-      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
-      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(3).textContent(), '2 of 2');
-      assert.ok(await page.getByRole('heading', { name: 'Due reviews' }).isVisible(), 'the rest of the page stays');
-      if (viewport.width < 500 && process.env.PPP_MEMORY_SHOTS) await page.locator('[data-memory]').screenshot({ path: `${process.env.PPP_MEMORY_SHOTS}/memory-mobile.png` });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, `no sideways scroll at ${viewport.width}px`);
-      // A subject page (the home's subject tab) shows only that subject, with no picker of its own.
-      await page.goto(`${base}/#/complete/examki?subject=${other}`);
+
+      // Navigate back to All subjects and open Memory Biology's own page.
+      await page.getByRole('link', { name: '← All subjects' }).click();
+      await page.getByRole('heading', { name: 'Today' }).waitFor();
+      await page.locator(`a[href="#/complete/examki?subject=${other}"]`).first().click();
       await page.locator('[data-memory]').waitFor();
       assert.equal(await page.locator('[data-memory-subject]').count(), 0, 'no subject picker on a subject page');
       assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(1).textContent(), '1');
+      assert.equal(await page.locator('[data-memory] .examki-memory__stat dd').nth(3).textContent(), '2 of 2');
       assert.deepEqual(errors, []);
       await context.close();
     }

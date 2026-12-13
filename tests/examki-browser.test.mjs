@@ -171,7 +171,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
       blocked.goto(`${base}/#/complete/examki`),
     ]);
     await road.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Examki', exact: true }).press('Enter');
-    await road.getByRole('heading', { name: 'Due reviews' }).waitFor();
+    await road.getByRole('heading', { name: 'Today' }).waitFor();
     assert.equal(await road.getByRole('heading', { name: 'Answer the question' }).count(), 0, 'the home screen holds no question');
     await road.getByRole('link', { name: 'Start reviews' }).press('Enter');
     await road.getByRole('heading', { name: 'Answer the question' }).waitFor();
@@ -179,7 +179,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await road.getByText('Review settings', { exact: true }).count(), 0, 'settings stay on the home screen');
     await blocked.getByRole('heading', { name: 'Page not found' }).waitFor();
     assert.equal(denied.queueCalls, 0, 'a 100% member outside the pilot never loads Examki data');
-    await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+    await page.getByRole('heading', { name: 'Today' }).waitFor();
     assert.match(page.url(), /#\/complete\/examki$/);
     assert.equal(await page.locator('[data-completion-tab][href="#/complete"]').count(), 0);
     await page.locator('[data-menu] > summary').click();
@@ -205,6 +205,12 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await page.getByText('Hidden topic clue').count(), 0);
     assert.equal(await page.getByText('Official grading').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+
+    // Focus mode hides site chrome and exits on Escape.
+    await page.getByRole('button', { name: 'Focus mode' }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ek-focus')), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ek-focus')), false);
 
 
     await page.getByRole('textbox').first().fill('My workings');
@@ -366,7 +372,7 @@ test('Examki opens the walkthrough once per pilot account and supports replay fr
   await expectEventually(() => state.progress.preferences.examkiWalkthroughSeen === true);
   assert.equal(state.progress.preferences.examkiWalkthroughSeen, true);
   await page.reload();
-  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   assert.equal(await help.count(), 0);
   await page.getByRole('button', { name: 'How it works' }).click();
   await help.getByRole('button', { name: 'Got it' }).click();
