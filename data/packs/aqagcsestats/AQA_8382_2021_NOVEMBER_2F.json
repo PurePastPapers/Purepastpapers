@@ -117,7 +117,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q01_P01_scheme.webp"
       },
@@ -131,10 +131,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05547,
-              0.9748,
-              0.18637
+              0.0722301,
+              0.1152128,
+              0.9053954,
+              0.2779362
             ]
           }
         ],
@@ -185,7 +185,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q02_P02_scheme.webp"
       },
@@ -199,10 +199,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.20718,
-              0.9748,
-              0.37743
+              0.0722301,
+              0.3064424,
+              0.9053954,
+              0.4275941
             ]
           }
         ],
@@ -253,7 +253,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q03_P03_scheme.webp"
       },
@@ -267,10 +267,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.37177,
-              0.9748,
-              0.53137
+              0.0722301,
+              0.4596636,
+              0.9053954,
+              0.5820031
             ]
           }
         ],
@@ -321,7 +321,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q04_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q04_P04_scheme.webp"
       },
@@ -335,10 +335,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.55538,
-              0.9748,
-              0.71466
+              0.0722301,
+              0.6128848,
+              0.9053954,
+              0.7649183
             ]
           }
         ],
@@ -462,7 +462,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q05_P06_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original ONS UK population graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q05_uk_population_graph.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -491,7 +498,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4917332
+            ]
+          }
+        ]
       }
     },
     {
@@ -530,7 +548,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q05_P07_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original ONS UK population graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q05_uk_population_graph.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -568,7 +593,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4917332
+            ]
+          }
+        ]
       }
     },
     {
@@ -676,7 +712,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q06_P09_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original raffle ticket count and prize quantities",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q06_charity_raffle.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -705,7 +748,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.2482421
+            ]
+          }
+        ]
       }
     },
     {
@@ -807,12 +861,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P11.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P11_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P11_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original railway tally for the five train counts",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q07_railway_frequency_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -821,10 +882,10 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.44438,
-              0.9748,
-              0.50963
+              0.0722301,
+              0.4370962,
+              0.9053954,
+              0.9026986
             ]
           }
         ],
@@ -841,7 +902,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.63
+        "tag_confidence": 0.63,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.313569
+            ]
+          }
+        ]
       }
     },
     {
@@ -880,7 +952,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P12_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original railway tally for the five train counts",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q07_railway_frequency_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -918,7 +997,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.76
+        "tag_confidence": 0.76,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.313569
+            ]
+          }
+        ]
       }
     },
     {
@@ -957,7 +1047,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P13_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original railway tally for the five train counts",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q07_railway_frequency_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -986,7 +1083,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.313569
+            ]
+          }
+        ]
       }
     },
     {
@@ -1025,7 +1133,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q07_P14_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original railway tally for the five train counts",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q07_railway_frequency_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -1054,7 +1169,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.72
+        "tag_confidence": 0.72,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.313569
+            ]
+          }
+        ]
       }
     },
     {
@@ -1437,7 +1563,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P20.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P20_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P20_scheme.webp"
       },
@@ -1451,10 +1577,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.28935
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.338512
             ]
           }
         ],
@@ -1505,7 +1631,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P21.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P21_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q09_P21_scheme.webp"
       },
@@ -1519,10 +1645,10 @@
           {
             "page": 10,
             "bbox": [
-              0.0252,
-              0.31329,
-              0.9748,
-              0.63827
+              0.0722301,
+              0.3717693,
+              0.9053954,
+              0.6889016
             ]
           }
         ],
@@ -1573,7 +1699,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P22.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P22_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P22_scheme.webp"
       },
@@ -1585,21 +1711,12 @@
         "mark_scheme_sha256": "63a01fde074f6490eeaa64184609e2b5532c0182a498ccf401034bc0bc9a833b",
         "question_regions": [
           {
-            "page": 10,
-            "bbox": [
-              0.0252,
-              0.66221,
-              0.9748,
-              0.68713
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.33724
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.388398
             ]
           }
         ],
@@ -1723,7 +1840,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P24_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original GCSE-grade and lesson-count study",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q10_gcse_and_lessons_hypothesis.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -1752,7 +1876,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.2553687
+            ]
+          }
+        ]
       }
     },
     {
@@ -1927,7 +2062,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P27_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original college spreadsheet sample",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q10_college_spreadsheet.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -1965,7 +2107,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.2910015,
+              0.9053954,
+              0.5487457
+            ]
+          }
+        ]
       }
     },
     {
@@ -2004,7 +2157,18 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q10_P28_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original GCSE-grade and lesson-count study",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q10_gcse_and_lessons_hypothesis.webp"
+          },
+          {
+            "label": "Original college spreadsheet sample",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q10_college_spreadsheet.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -2033,7 +2197,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.2553687
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.2910015,
+              0.9053954,
+              0.5487457
+            ]
+          }
+        ]
       }
     },
     {
@@ -2067,7 +2251,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q11_P29.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q11_P29_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q11_P29_scheme.webp"
       },
@@ -2081,10 +2265,10 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.37786
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.7542284
             ]
           }
         ],
@@ -2421,7 +2605,18 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q11_P34_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original front-camera collection period and setting",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q11_front_camera_sample.webp"
+          },
+          {
+            "label": "Original next-day back-camera data and sampling setting",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q11_back_camera_sample.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -2450,7 +2645,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.154409
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.0722301,
+              0.4133409,
+              0.9053954,
+              0.5095496
+            ]
+          }
+        ]
       }
     },
     {
@@ -2621,12 +2836,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P37.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P37_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P37_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original holiday survey selection method",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q12_holiday_survey_sample.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -2635,10 +2857,10 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.50794,
-              0.9748,
-              0.55068
+              0.0722301,
+              0.502423,
+              0.9053954,
+              0.7340365
             ]
           }
         ],
@@ -2664,7 +2886,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0722301,
+              0.3100057,
+              0.9053954,
+              0.3860224
+            ]
+          }
+        ]
       }
     },
     {
@@ -2772,7 +3005,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P39_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original holiday survey selection method",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q12_holiday_survey_sample.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -2801,7 +3041,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0722301,
+              0.3100057,
+              0.9053954,
+              0.3860224
+            ]
+          }
+        ]
       }
     },
     {
@@ -2985,7 +3236,18 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P42_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original Visit England trips, nights and spend table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q12_visit_england_expenses.webp"
+          },
+          {
+            "label": "Given January average-spend statement",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q12_january_spend_statement.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3014,7 +3276,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4596636
+            ]
+          },
+          {
+            "page": 17,
+            "bbox": [
+              0.0722301,
+              0.4703535,
+              0.9053954,
+              0.5143007
+            ]
+          }
+        ]
       }
     },
     {
@@ -3053,7 +3335,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q12_P43_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original Visit England trips, nights and spend table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q12_visit_england_expenses.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3082,7 +3371,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4596636
+            ]
+          }
+        ]
       }
     },
     {
@@ -3334,7 +3634,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q13_P47_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Given 2013 theft-risk percentage",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q13_theft_risk_2013.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3363,7 +3670,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.0722301,
+              0.3503896,
+              0.9053954,
+              0.4038389
+            ]
+          }
+        ]
       }
     },
     {
@@ -3397,7 +3715,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P48.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P48_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P48_scheme.webp"
       },
@@ -3411,10 +3729,10 @@
           {
             "page": 20,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.50058
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.6473299
             ]
           }
         ],
@@ -3479,7 +3797,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P49_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original conceptions graph for England and Wales",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q14_conceptions_graph.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3508,7 +3833,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.34
+        "tag_confidence": 0.34,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4561004
+            ]
+          }
+        ]
       }
     },
     {
@@ -3542,12 +3878,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P50.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P50_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q14_P50_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original conceptions graph for England and Wales",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q14_conceptions_graph.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3556,10 +3899,10 @@
           {
             "page": 21,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.12088
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.467978
             ]
           }
         ],
@@ -3576,7 +3919,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.34
+        "tag_confidence": 0.34,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4561004
+            ]
+          }
+        ]
       }
     },
     {
@@ -3610,7 +3964,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q15_P51.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q15_P51_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q15_P51_scheme.webp"
       },
@@ -3622,21 +3976,12 @@
         "mark_scheme_sha256": "63a01fde074f6490eeaa64184609e2b5532c0182a498ccf401034bc0bc9a833b",
         "question_regions": [
           {
-            "page": 21,
-            "bbox": [
-              0.0252,
-              0.26811,
-              0.9748,
-              0.43068
-            ]
-          },
-          {
             "page": 22,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.53849
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.5380559
             ]
           }
         ],
@@ -3692,7 +4037,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q15_P52_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original gym attendance tree and stated probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q15_gym_probability_tree.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3730,7 +4082,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4881699
+            ]
+          }
+        ]
       }
     },
     {
@@ -3769,7 +4132,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/Q15_P53_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original gym attendance tree and stated probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_2021_NOVEMBER_2F/q15_gym_probability_tree.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "46225b1988fdcb4342669936ea427689fab7d98a08510ef33dc278fbeace5619",
@@ -3798,7 +4168,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.4881699
+            ]
+          }
+        ]
       }
     },
     {
