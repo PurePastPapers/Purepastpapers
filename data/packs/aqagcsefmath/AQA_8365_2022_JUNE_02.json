@@ -1602,7 +1602,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q17_P20_reviewed_prompt.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q17_P20_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q17_P20_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -1632,21 +1632,30 @@
         ],
         "scheme_regions": [
           {
-            "page": 31,
+            "page": 29,
             "bbox": [
-              0.0252,
-              0.10084,
-              0.9748,
-              0.83025
+              0.0251965,
+              0.6995914,
+              0.9747699,
+              0.865878
             ]
           },
           {
-            "page": 32,
+            "page": 30,
             "bbox": [
-              0.0252,
-              0.10636,
-              0.9748,
-              0.13365
+              0.0251965,
+              0.0867066,
+              0.9747699,
+              0.6235747
+            ]
+          },
+          {
+            "page": 31,
+            "bbox": [
+              0.0251965,
+              0.099772,
+              0.9747699,
+              0.8326207
             ]
           }
         ],
@@ -1773,7 +1782,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q19_P22.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q19_P22_isolated_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q19_P22_scheme.webp"
       },
@@ -1787,10 +1796,10 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.05689,
-              0.9748,
-              0.44328
+              0.0705503,
+              0.393149,
+              0.9053954,
+              0.4442227
             ]
           }
         ],
@@ -1861,7 +1870,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P23.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P23_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P23_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -1884,46 +1893,19 @@
           {
             "page": 36,
             "bbox": [
-              0.0252,
-              0.13398,
-              0.9748,
-              0.52032
+              0.0251965,
+              0.1318415,
+              0.9747699,
+              0.4549126
             ]
           },
           {
             "page": 37,
             "bbox": [
-              0.0252,
-              0.11812,
-              0.9748,
-              0.80495
-            ]
-          },
-          {
-            "page": 38,
-            "bbox": [
-              0.0252,
-              0.1214,
-              0.9748,
-              0.91601
-            ]
-          },
-          {
-            "page": 39,
-            "bbox": [
-              0.0252,
-              0.11812,
-              0.9748,
-              0.65287
-            ]
-          },
-          {
-            "page": 40,
-            "bbox": [
-              0.0252,
-              0.1214,
-              0.9748,
-              0.66591
+              0.0251965,
+              0.1140251,
+              0.9747699,
+              0.8076777
             ]
           }
         ],
@@ -1966,10 +1948,17 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P24.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P24_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/Q20_P24_official_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original polynomial and factor given in part (a)",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2022_JUNE_02/q20_original_polynomial_and_printed_factor.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "76d4b492d6d23b6c5ef66433ed6429ac504a29519b0a6a110e86b27e7230761c",
@@ -1987,36 +1976,65 @@
         ],
         "scheme_regions": [
           {
+            "page": 38,
+            "bbox": [
+              0.0251965,
+              0.1472824,
+              0.9747699,
+              0.8670658
+            ]
+          },
+          {
+            "page": 39,
+            "bbox": [
+              0.0251965,
+              0.1140251,
+              0.9747699,
+              0.5499335
+            ]
+          },
+          {
+            "page": 40,
+            "bbox": [
+              0.0251965,
+              0.1175884,
+              0.9747699,
+              0.5701254
+            ]
+          },
+          {
             "page": 41,
             "bbox": [
-              0.0252,
-              0.11588,
-              0.9748,
-              0.91786
+              0.0251965,
+              0.1140251,
+              0.9747699,
+              0.8670658
             ]
           },
           {
             "page": 42,
             "bbox": [
-              0.0252,
-              0.1214,
-              0.9748,
-              0.53172
-            ]
-          },
-          {
-            "page": 43,
-            "bbox": [
-              0.0252,
-              0.11812,
-              0.9748,
-              0.14541
+              0.0251965,
+              0.1175884,
+              0.9747699,
+              0.5344926
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0705503,
+              0.0807678,
+              0.8029295,
+              0.1437191
+            ]
+          }
+        ]
       }
     },
     {

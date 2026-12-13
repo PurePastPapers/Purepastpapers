@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['AQA Level 2 Further Maths isolated expansion', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q19_P22',
+    '(3x + 4)(2x − 3) = 6x² − x − 12, so the product is 30x³ − 17x² − 58x + 24.', 'picker'],
+  ['AQA Level 2 Further Maths complete elimination scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q17_P20',
+    'Eliminate a to get 15b − 13c = 21 and 5b − 7c = −1. Subtract the first equation from three times the second to get c = 3. Then b = 4 and a = −2.', 'picker'],
   ['Statistics restored three-method conditional probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2025_JUNE_2H', '_Q15_P44',
     'P(A ∩ B) = (2/5) P(B) = (1/4) P(A), so P(A) = (8/5) P(B).', 'picker', 'Higher'],
   ['Statistics repaired specimen ratio with printed table', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q02_P05',

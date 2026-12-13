@@ -18,7 +18,7 @@ const bundlePath = paper => `/data/${bank}-assets/${paper}.json`;
 const read = async path => JSON.parse(await readFile(new URL('..' + path, import.meta.url), 'utf8'));
 
 test('AQA 8365 admits exactly the source-replayed parts with matching caps, sources and crop bytes', async () => {
-  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [8, 12, 11, 7, 13, 11, 9, 11]);
+  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [9, 14, 11, 7, 16, 11, 9, 11]);
   const { packs } = await read('/data/packs/index.json');
   const scope = packs.filter(entry => entry.subject_id === subject && entry.enabled !== false);
   assert.equal(scope.length, 12);
@@ -129,4 +129,36 @@ test('exact prompt and rubric repairs preserve saved assessments and caps', asyn
     assert.equal(scoreTestSnapshot(saved, { mode: 'parts', marks: { [qid]: maxMarks } }, resolved).awarded, maxMarks);
     assert.throws(() => scoreTestSnapshot(saved, { mode: 'parts', marks: { [qid]: maxMarks + 1 } }, resolved), /Invalid mark/);
   }
+});
+
+test('the 2022 expansion rotates its exact prompt pin and keeps the same official three-mark rubric', async () => {
+  const paper = 'AQA_8365_2022_JUNE_02';
+  const id = paper + '_Q19_P22';
+  const pack = await read(packPath(paper));
+  const q = pack.questions.find(item => item.question_id === id);
+  const old = { ...q, content: { ...q.content,
+    question_image_url: 'assets/aqagcsefmath/' + paper + '/Q19_P22.webp',
+  } };
+  const resolved = resolvePackQuestion(q, pack.questions, bank, false);
+  assert.equal(resolved.maxMarks, 3);
+  assert.deepEqual(resolved.references.map(ref => ref.name), ['Q19_P22_isolated_prompt.webp', 'Q19_P22_scheme.webp']);
+  assert.equal(resolvePackQuestion(old, pack.questions, bank, false), null);
+  const bundle = await read(bundlePath(paper));
+  assert.ok(bundle.assets['Q19_P22.webp']);
+  assert.notEqual(bundle.assets['Q19_P22.webp'].sha256, bundle.assets['Q19_P22_isolated_prompt.webp'].sha256);
+  bundle.assets['Q19_P22_isolated_prompt.webp'] = bundle.assets['Q19_P22.webp'];
+  assert.equal(await loadOfficialImages(resolved, async () => Response.json(bundle)), null);
+});
+
+test('complete factor-theorem schemes retain their separate scores and earlier-work hold', async () => {
+  const paper = 'AQA_8365_2022_JUNE_02';
+  const { questions } = await read(packPath(paper));
+  const a = questions.find(q => q.question_id === paper + '_Q20_P23');
+  const b = questions.find(q => q.question_id === paper + '_Q20_P24');
+  assert.deepEqual(a.provenance.scheme_regions.map(region => region.page), [36, 37]);
+  assert.deepEqual(b.provenance.scheme_regions.map(region => region.page), [38, 39, 40, 41, 42]);
+  assert.equal(resolvePackQuestion(a, questions, bank, false).maxMarks, 2);
+  assert.equal(b.marks, 4);
+  assert.equal(b.context.intros.length, 1);
+  assert.equal(resolvePackQuestion(b, questions, bank, false), null);
 });
