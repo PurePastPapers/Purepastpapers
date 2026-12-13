@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['Statistics isolated two-series comparison scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2020_NOVEMBER_2H', '_Q07_P22',
+    '360 − 208 − 86 = 66 degrees. 312 × 66 ÷ 208 = 99 teapots, so William made more than 95 in 2019.', 'picker', 'Higher'],
+  ['Statistics isolated specimen probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q12_P44',
+    '1/36', 'picker'],
   ['2022 Trilogy repaired bean results', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_B2F', '_Q02_9',
     'Bean plants were shorter in the acid soil.', 'picker'],
   ['2023 Trilogy printed bar chart', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2023_JUNE_B1F', '_Q06_6',
@@ -158,7 +162,7 @@ const reviewedEvidenceFixtures = [
     "Heat the drink with Benedict’s solution. A brick-red colour is a positive result."],
 ];
 
-for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMode = 'individual'] of reviewedEvidenceFixtures) {
+for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMode = 'individual', tier = 'Foundation'] of reviewedEvidenceFixtures) {
   test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
     skip: chromium ? false : 'Playwright is not installed',
     timeout: 60_000,
@@ -175,7 +179,7 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMo
       browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
       const page = await browser.newPage();
       await mockAccount(page, paperId, subjectId, bank, {
-        initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: 'Foundation' } } },
+        initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: tier } } },
       });
       await page.route('**/data/packs/' + bank + '/' + paperId + '.json', route => route.fulfill({
         json: { ...pack, questions: [question] },

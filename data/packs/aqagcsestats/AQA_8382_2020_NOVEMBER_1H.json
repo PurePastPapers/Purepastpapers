@@ -313,7 +313,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q04_P04_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q04_P04_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -336,26 +336,26 @@
           {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.43321,
-              0.9748,
-              0.46732
-            ]
-          },
-          {
-            "page": 5,
-            "bbox": [
-              0.0252,
-              0.10355,
-              0.9748,
-              0.31478
+              0.025197,
+              0.432345,
+              0.975946,
+              0.473917
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "question_source_sha256": "fa81ab7d72605756ff37335fd7315a753afdd54611558982381a3eb1f18ea094",
+        "scheme_source_sha256": "1b8b8a6365a0b6aca719d607d3d4184d41902c6c247ef1d5b3fde06719ccb3de",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/1b5cd5b656a159497ef5811ec6c1cffbcdb1acc7.pdf#page=3",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a8883fffcabebe84b350d85120639157e28bbf74.pdf#page=4",
+        "review_status": "model_reviewed",
+        "printed_tariffs": [
+          1
+        ]
+      },
+      "scheme_question_number": "4"
     },
     {
       "question_id": "AQA_8382_2020_NOVEMBER_1H_Q05_P05",
@@ -391,7 +391,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q05_P05.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q05_P05_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q05_P05_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -414,26 +414,35 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.31463,
-              0.9748,
-              0.89872
+              0.025197,
+              0.099772,
+              0.975946,
+              0.928829
             ]
           },
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.10355,
-              0.9748,
-              0.2545
+              0.025197,
+              0.099772,
+              0.975946,
+              0.256556
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "question_source_sha256": "fa81ab7d72605756ff37335fd7315a753afdd54611558982381a3eb1f18ea094",
+        "scheme_source_sha256": "1b8b8a6365a0b6aca719d607d3d4184d41902c6c247ef1d5b3fde06719ccb3de",
+        "question_source_url": "https://cdn.sanity.io/files/p28bar15/green/1b5cd5b656a159497ef5811ec6c1cffbcdb1acc7.pdf#page=4",
+        "scheme_source_url": "https://cdn.sanity.io/files/p28bar15/green/a8883fffcabebe84b350d85120639157e28bbf74.pdf#page=5",
+        "review_status": "model_reviewed",
+        "printed_tariffs": [
+          3
+        ]
+      },
+      "scheme_question_number": "5(a)"
     },
     {
       "question_id": "AQA_8382_2020_NOVEMBER_1H_Q05_P06",

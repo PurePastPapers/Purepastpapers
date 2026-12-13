@@ -36,5 +36,83 @@ export default {
       "STEM_Q01.webp": "3854a6b3a52d57aa47f6353bb983dfb4f483abdecfe53ec2a8184f3cbe5c0ac2"
     },
     "requiredFigure": "assets/ocrpsychology/OCR_H567_2024_JUNE_02/STEM_Q01.webp"
+  },
+  "AQA_8382_2020_NOVEMBER_1H_Q04_P04": {
+    "assets": {
+      "Q04_P04_official_scheme.webp": "e30e2dceb00b7015b9ac00bc09bd73c4e9cddb736e7f0be3477ab2d4b79f2391",
+      "Q04_P04_reviewed_prompt.webp": "87a2c74c6682d6642e15209897de68adf1653296cd1c850b01c616fef3cac7e4"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_2020_NOVEMBER_1H",
+    "partLabel": "4",
+    "questionPath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q04_P04_reviewed_prompt.webp",
+    "questionSource": "fa81ab7d72605756ff37335fd7315a753afdd54611558982381a3eb1f18ea094",
+    "schemePath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q04_P04_official_scheme.webp",
+    "schemeSource": "1b8b8a6365a0b6aca719d607d3d4184d41902c6c247ef1d5b3fde06719ccb3de",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_2020_NOVEMBER_1H_Q05_P05": {
+    "assets": {
+      "Q05_P05.webp": "7f341ff81835bd457c2d0659dc7f2c94e6fccc1ff4671275028e8de1b422b753",
+      "Q05_P05_official_scheme.webp": "92f33675d4929e063c40a0bf189c8ad22ca762018511c427fad8dd2c56b0ea3c"
+    },
+    "introPaths": [],
+    "marks": 3,
+    "paper": "AQA_8382_2020_NOVEMBER_1H",
+    "partLabel": "5(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q05_P05.webp",
+    "questionSource": "fa81ab7d72605756ff37335fd7315a753afdd54611558982381a3eb1f18ea094",
+    "schemePath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_1H/Q05_P05_official_scheme.webp",
+    "schemeSource": "1b8b8a6365a0b6aca719d607d3d4184d41902c6c247ef1d5b3fde06719ccb3de",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_2020_NOVEMBER_2H_Q07_P22": {
+    "assets": {
+      "Q07_P22.webp": "39df6540daba52dd353f63eb0e1ec1e852d260d3a3b1979e5f289add2bf4b42f",
+      "Q07_P22_official_scheme.webp": "de91a98c69bc392ae32858edead191594306dcf08359176652ce991e31e08908",
+      "q07_2018_pottery_counts.webp": "43ac9475862f6f71954ca0b239d1b76f1cc50eeea1403c6aac28a85e9d0f33ad"
+    },
+    "introPaths": [
+      "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2H/q07_2018_pottery_counts.webp"
+    ],
+    "marks": 3,
+    "paper": "AQA_8382_2020_NOVEMBER_2H",
+    "partLabel": "7(b)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2H/Q07_P22.webp",
+    "questionSource": "e4af04ada558d5280dcaf5615061331a2ff57c2e916745d4609ee635455936c7",
+    "schemePath": "assets/aqagcsestats/AQA_8382_2020_NOVEMBER_2H/Q07_P22_official_scheme.webp",
+    "schemeSource": "709260aa8866eb4006fa80d4ab53ef87d84b9c33b14f87d7d0eeaa7859c52d52",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q09_P33": {
+    "assets": {
+      "Q09_P33.webp": "4d026e6142e7558fe324572f77c41b80b2ca5723452fc42fe8e6fad06dd9c39c",
+      "Q09_P33_official_scheme.webp": "a968a5433689934c1e7bb8e3488f871bd0a07a2d704c1083fcdb249def973001"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "9(a)",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P33.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q09_P33_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
+  },
+  "AQA_8382_SAMPLE_1F_Q12_P44": {
+    "assets": {
+      "Q12_P44_official_scheme.webp": "556377f738cfacfeabebf4f3effc2e27cdc25869b59791bedc19ddd3b6804fe6",
+      "Q12_P44_reviewed_prompt.webp": "daececa598b1cbe797506ce2ff9a107fd65728d61cb3d685cee6c83853aef066"
+    },
+    "introPaths": [],
+    "marks": 1,
+    "paper": "AQA_8382_SAMPLE_1F",
+    "partLabel": "12",
+    "questionPath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q12_P44_reviewed_prompt.webp",
+    "questionSource": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
+    "schemePath": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q12_P44_official_scheme.webp",
+    "schemeSource": "f39184cbdeb3d66748b20eba4ecb0c64a79de5a80b09c0fc0dce11a006eacef3",
+    "subject": "AQA_GCSE_STATS_8382"
   }
 };

@@ -89,6 +89,11 @@ function verifiedContext(q) {
   if (!record || record.subject !== q.subject_id || q.marks !== record.marks ||
       record.questionSource !== q.provenance?.question_source_sha256 ||
       record.schemeSource !== q.provenance?.scheme_source_sha256) return null;
+  if (record.partLabel && (q.paper_id !== record.paper || q.part_label !== record.partLabel ||
+      q.scheme_question_number !== record.partLabel || q.scheme_scope !== 'part' ||
+      q.content?.question_image_url !== record.questionPath || q.content?.mark_scheme_image_url !== record.schemePath ||
+      q.depends_on_question_ids?.length ||
+      JSON.stringify((q.context?.intros || []).map(item => item.image_url)) !== JSON.stringify(record.introPaths))) return null;
   if (record.requiredFigure && !(q.context?.figures || []).some(figure =>
     figure.image_url === record.requiredFigure && figure.source === 'question_paper')) return null;
   const links = q.context?.mark_scheme_resources || [];
@@ -309,7 +314,7 @@ export function aiMarkingEvidenceGap(q) {
     return 'source review, provenance or tariff incomplete';
   }
   const contextReview = Object.hasOwn(reviewedContext, q.question_id) ? verifiedContext(q) : null;
-  if (Object.hasOwn(reviewedContext, q.question_id) && !contextReview) return 'reviewed shared evidence missing or changed';
+  if ((q.subject_id === 'AQA_GCSE_STATS_8382' || Object.hasOwn(reviewedContext, q.question_id)) && !contextReview) return 'reviewed shared evidence missing or changed';
   if ((q.context?.mark_scheme_resources?.length && !contextReview?.additionalSchemeLink) ||
       ((q.context?.official_resources || []).some(resource => resource.kind !== 'question_pdf') && !reviewedLevel2 && !reviewedChemistryCrops(q))) {
     return 'additional source or scheme resource needed';
