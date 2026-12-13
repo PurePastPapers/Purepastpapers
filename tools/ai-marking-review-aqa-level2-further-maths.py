@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Replay the individually checked AQA 8365/2 June 2023–25 marking cohort.
+"""Replay the individually checked AQA 8365 June 2022–25 marking cohort.
 
-Pass a directory containing the six official PDFs, named PAPER-question.pdf
+Pass a directory containing the official PDFs, named PAPER-question.pdf
 and PAPER-scheme.pdf. The replay verifies source bytes, printed labels and
 tariffs, the marking column, complete score regions and the published pixels.
 Use --write to regenerate the runtime manifest from the reviewed cohort.
@@ -28,7 +28,7 @@ Q9 = 'AQA_8365_2023_JUNE_02_Q09_P11'
 
 # Printed marking-column codes in order. A trailing B1 on a B2 rubric
 # records the explicitly reduced award for partially correct work.
-REVIEWED = {
+REVIEWED_CALCULATOR = {
     2023: {
         '2(a)': 'B2', '2(b)': 'B2', '5': 'M1 M1dep A1', '9(a)': 'M1 A1',
         '11': 'M1 M1dep M1 A1', '20': 'M1 M1 A1', '22': 'B3',
@@ -43,6 +43,47 @@ REVIEWED = {
         '8': 'M1 M1dep A1', '10': 'B2',
         '11(a)': 'M1 A1', '11(b)': 'B2 B1', '11(c)': 'B2 B1',
         '19': 'M1 M1 M1dep A1', '21(b)': 'B3',
+    },
+}
+
+# Alternatives are separated at their printed headings. Each complete method
+# must independently have the published tariff.
+REVIEWED = {
+    (2022, 1): {
+        '1': 'M1 M1dep A1 | M1 M1dep A1',
+        '8': 'M1 M1dep A1', '9(b)': 'M1 M1 A1',
+        '10': 'M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1',
+        '11': 'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1',
+        '12(a)': 'M1 A1',
+        '16': ('M1 M1dep M1dep A1 A1 A1 | M1 M1dep M1dep A1 A1 A1 | M1 M1dep M1 M1dep A1 A1 | '
+               'M1 M1dep M1dep A1 A1 A1 | M1 M1dep M1dep A1 A1 A1 | M1 M1dep M1 M1dep A1 A1'),
+        '19': 'M1 M1dep A1 | M1 M1dep A1',
+    },
+    (2022, 2): {
+        '1': 'B2', '4': 'M1 M1 M1dep A1 | M1 M1 M1dep A1', '5': 'B3',
+        '6': 'M1 M1dep A1 | M1 M1dep A1', '7': 'B2', '8(a)': 'M1 A1', '9(a)': 'B1',
+        '12': 'M1 M1dep M1 M1dep A1', '13': 'B3 | M1 M1dep A1',
+        '19': 'M1 M1 A1 | M1 M1 A1 | M1 M1 A1',
+        '21': 'M1 M1 A2 | M1 M1 A2 | M1 M1 A2',
+        '22': 'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1',
+    },
+    (2023, 1): {
+        '1(a)': 'M1 A1', '2': 'B2', '3(a)': 'B1', '3(b)': 'M1 A1', '4(a)': 'M1 A1',
+        '5': 'M1 M1dep A1', '6': 'M1 M1dep M1 A1', '10': 'M1 M1dep M1dep A1',
+        '12(a)': 'B1', '12(b)': 'M1 M1dep A1', '15': 'M1 M1dep M1 A1',
+    },
+    (2024, 1): {
+        '1': 'M1 A1', '2': 'B1', '4': 'M1 A1 | M1 A1', '5': 'M1 A1 A1',
+        '6': 'B3', '7': 'M1 M1dep A1', '8': 'M1 M1dep A1',
+        '11(a)': 'M1 A1 A1 | M1 A1 A1 | M1 A1 A1',
+        '11(b)': 'M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1',
+        '14(a)': 'M1 M1dep A1 | M1 M1dep A1', '14(b)': 'B1',
+        '21': 'M1 M1 M1dep M1dep A1', '23': 'B5',
+    },
+    (2025, 1): {
+        '1(a)': 'B1', '1(b)': 'B2', '1(c)': 'M1 A1 | M1 A1', '3': 'M1 M1dep A1',
+        '4(a)': 'M1 A1', '9': 'M1 M1dep A1 | M1 M1dep A1', '11': 'M1 M1 A1 A1 | M1 M1 A1 A1',
+        '17': 'M1 M1dep A1', '19(b)': 'M1 A1',
     },
 }
 
@@ -119,7 +160,71 @@ def same_pixels(official, actual, filename):
             filename, 'published crop differs from official pixels')
 
 
-def check_part(question, codes, qdoc, sdoc, paths, hashes, assets):
+def mark_columns(doc):
+    # Some papers move the mark column between pages. A header must be on
+    # the same line as both Answer and Comments. Continuations inherit it.
+    columns = {}
+    centre = None
+    for page in list(doc)[4:]:
+        words = page.get_text('words')
+        anchors = [
+            (x + right) / 2 for x, y, right, _, word, *_ in words
+            if word == 'Mark' and 70 <= y <= 125 and 270 <= x <= 345
+            and any(w == 'Answer' and left < x - 20 and abs(top - y) < 5
+                    for left, top, _, _, w, *_ in words)
+            and any(w == 'Comments' and left > right + 20 and abs(top - y) < 5
+                    for left, top, _, _, w, *_ in words)
+        ]
+        if anchors:
+            centre = anchors[0] if max(anchors) - min(anchors) < 2 else None
+        columns[page.number] = centre
+    return columns
+
+
+def verify_method_awards(doc, regions, columns, pattern, marks, qid):
+    events = []
+    for page, clip in rectangles(doc, regions):
+        centre = columns.get(page.number)
+        words = page.get_text('words', clip=clip)
+        text = source_text(page, clip)
+        for number in re.findall(r'Alternative method\s*(\d+)', text):
+            for heading in page.search_for(f'Alternative method {number}', clip=clip):
+                events.append((page.number, heading.y0, 'method', int(number)))
+        if centre is not None:
+            events.extend((page.number, y, 'award', word)
+                          for x, y, right, _, word, *_ in words
+                          if abs((x + right) / 2 - centre) <= 3 and CODE.fullmatch(word))
+    groups = [[]]
+    headings = []
+    for _, _, kind, token in sorted(events):
+        if kind == 'method':
+            if headings or groups[0]:
+                groups.append([])
+            headings.append(token)
+        else:
+            groups[-1].append(token)
+    expected = [method.split() for method in pattern.split('|')]
+    require(headings == (list(range(1, len(expected) + 1)) if len(expected) > 1 else []),
+            qid, 'alternative method boundaries differ')
+    require(groups == expected, qid, f'printed scheme awards differ: {groups}')
+    require(all(sum(int(code[1]) for code in method) == marks for method in groups),
+            qid, 'scheme method tariff differs')
+
+
+def complete_text_lines(page, clip):
+    # Exclude outer page furniture. A meaningful line that materially spans
+    # a crop edge needs a source repair before the item can be admitted.
+    for block in page.get_text('dict')['blocks']:
+        for line in block.get('lines', []):
+            x, top, _, bottom = line['bbox']
+            if 45 <= x <= 540 and top >= 58 and any(span['text'].strip() for span in line['spans']):
+                if (top < clip.y0 - 3 and bottom > clip.y0 + 2
+                        or top < clip.y1 - 2 and bottom > clip.y1 + 3):
+                    return False
+    return True
+
+
+def check_part(question, codes, qdoc, sdoc, paths, hashes, assets, columns=None):
     qid, label, marks = (question[key] for key in ('question_id', 'part_label', 'marks'))
     provenance = question['provenance']
     qregions, sregions = provenance['question_regions'], provenance['scheme_regions']
@@ -129,6 +234,8 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets):
             and not question.get('depends_on_question_ids') and not question.get('response_type')
             and len(qregions) == 1, qid, 'part uses a different format or dependencies')
     qpage, qrect = next(rectangles(qdoc, qregions))
+    if columns is not None:
+        require(complete_text_lines(qpage, qrect), qid, 'question crop clips printed text')
     prompt = source_text(qpage, qrect)
     require(re.findall(r'\[(\d+) marks?\]', prompt) == [str(marks)], qid, 'printed tariff differs')
     match = re.match(r'(\d+)\(([a-z])\)', label)
@@ -144,6 +251,8 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets):
     score_codes = []
     label_pages = set()
     for page, clip in rectangles(sdoc, sregions):
+        if columns is not None:
+            require(complete_text_lines(page, clip), qid, 'scheme crop clips printed text')
         words = page.get_text('words', clip=clip)
         labels = {word for x, y, _, _, word, *_ in words if x < 88 and y > 78 and LABEL.fullmatch(word)}
         require(labels <= {label}, qid, 'rubric contains a different part')
@@ -157,10 +266,13 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets):
         word == label and x < 88 and 78 < y < p.rect.height - 55
         for x, y, _, _, word, *_ in p.get_text('words'))}
     require(label_pages == source_label_pages and label_pages, qid, 'scheme row or continuation absent')
-    expected = codes.split()
-    require(score_codes == expected, qid, f'printed scheme awards differ: {score_codes}')
-    maximum = int(expected[0][1]) if expected[0].startswith('B') else sum(int(token[1]) for token in expected)
-    require(marks == maximum, qid, 'scheme tariff differs')
+    if columns is not None:
+        verify_method_awards(sdoc, sregions, columns, codes, marks, qid)
+    else:
+        expected = codes.split()
+        require(score_codes == expected, qid, f'printed scheme awards differ: {score_codes}')
+        maximum = int(expected[0][1]) if expected[0].startswith('B') else sum(int(token[1]) for token in expected)
+        require(marks == maximum, qid, 'scheme tariff differs')
     crop_names = [Path(question['content'][key]).name for key in ('question_image_url', 'mark_scheme_image_url')]
     return {
         'marks': marks,
@@ -174,8 +286,9 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets):
 
 def replay(source_dir):
     manifest = {}
-    for year, cohort in REVIEWED.items():
-        paper = f'AQA_8365_{year}_JUNE_02'
+    legacy = {(year, 2): cohort for year, cohort in REVIEWED_CALCULATOR.items()}
+    for (year, component), cohort in sorted((legacy | REVIEWED).items()):
+        paper = f'AQA_8365_{year}_JUNE_{component:02d}'
         pack = read(ROOT / f'data/packs/{BANK}/{paper}.json')
         assets = read(ROOT / f'data/{BANK}-assets/{paper}.json')['assets']
         paths = [source_dir / f'{paper}-{role}.pdf' for role in ('question', 'scheme')]
@@ -183,14 +296,15 @@ def replay(source_dir):
         with fitz.open(paths[0]) as qdoc, fitz.open(paths[1]) as sdoc:
             question_cover = source_text(qdoc[0]).lower()
             scheme_cover = source_text(sdoc[0]).lower()
-            require(f'jun{year % 100}' in question_cover and '8365/2' in question_cover
+            require(f'jun{year % 100}' in question_cover and f'8365/{component}' in question_cover
                     and 'further mathematics' in question_cover and 'mark scheme' not in question_cover,
                     paper, 'wrong question cover')
-            require(f'june {year}' in scheme_cover and '8365/2' in scheme_cover
+            require(f'june {year}' in scheme_cover and f'8365/{component}' in scheme_cover
                     and 'further mathematics' in scheme_cover and 'mark scheme' in scheme_cover,
                     paper, 'wrong scheme cover')
+            columns = mark_columns(sdoc) if (year, component) in REVIEWED else None
             parts = {
-                q['question_id']: check_part(q, cohort[q['part_label']], qdoc, sdoc, paths, hashes, assets)
+                q['question_id']: check_part(q, cohort[q['part_label']], qdoc, sdoc, paths, hashes, assets, columns)
                 for q in pack['questions'] if q['part_label'] in cohort
             }
         require(len(parts) == len(cohort), paper, 'reviewed part missing')
