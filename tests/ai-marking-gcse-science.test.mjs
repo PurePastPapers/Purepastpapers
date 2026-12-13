@@ -101,6 +101,27 @@ test('2021 Trilogy holds missing apparatus and uses the exact repaired allele ke
   }
 });
 
+test('2020 Trilogy uses the restored leaf table and exact replacement prompt', async () => {
+  const prefix = 'AQA_8464_2020_NOVEMBER_';
+  const cases = [
+    ['B1F', '03_4', 'CTX_d95936604e552fe5.webp', 2, '01_6'],
+    ['B2H', '06_1', 'Q06_1_official_prompt.webp', 1, '06_3'],
+  ];
+  for (const [form, label, asset, marks, held] of cases) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const question = suffix => questions.find(item => item.question_id === paper + '_Q' + suffix);
+    const official = resolvePackQuestion(question(label), questions, 'aqatrilogy', false);
+    assert.equal(official?.maxMarks, marks);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    bundle.assets[asset] = bundle.assets[`Q${label}_scheme.webp`];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    assert.equal(resolvePackQuestion(question(held), questions, 'aqatrilogy', false), null);
+  }
+});
+
 test('the 2023 Trilogy calculation requiring a separately issued equations sheet stays held', async () => {
   const paper = 'AQA_8464_2023_JUNE_P1F';
   const { questions } = await read(packPath(paper));

@@ -324,7 +324,60 @@ def restore_trilogy_2021_context(paper_id, question_sha, units):
             ] + [region]
 
 
+# Exact November 2020 Trilogy regions restored from the published booklets.
+# The printed tables and statements explain the selected parts without
+# bringing adjacent questions, answer spaces or raster illustrations along.
+TRILOGY_2020_LEAF_TABLE = {'page': 14, 'bbox': [0.07008, 0.604571, 0.903212, 0.856376]}
+TRILOGY_2020_TENNIS_FOUNDATION = [
+    {'page': 26, 'bbox': [0.07008, 0.073641, 0.903212, 0.495296]},
+    {'page': 27, 'bbox': [0.07008, 0.073641, 0.903212, 0.133029]},
+]
+TRILOGY_2020_CONTEXT = {
+    ('AQA_8464_2020_NOVEMBER_B1F', '01e99bb1e5f83783e663f57b6bd561929a683556b0da71125bff89da1bb39387'): {
+        '01.6': [
+            {'page': 4, 'bbox': [0.07008, 0.073641, 0.903212, 0.548746]},
+            {'page': 4, 'bbox': [0.189814, 0.61526, 0.903212, 0.64733]},
+        ],
+        '03.4': [TRILOGY_2020_LEAF_TABLE],
+        '03.7': [
+            {'page': 14, 'bbox': [0.07008, 0.073641, 0.903212, 0.313569]},
+            TRILOGY_2020_LEAF_TABLE,
+        ],
+    },
+    ('AQA_8464_2020_NOVEMBER_B2F', '11d70df62ac24a42320250c10d2f1a5a7e8befe959bdca6f30f80d77c65edb80'): {
+        '05.2': [{'page': 17, 'bbox': [0.07008, 0.073641, 0.903716, 0.282687]}],
+        '06.4': [{'page': 20, 'bbox': [0.07008, 0.073641, 0.903212, 0.10096]}],
+        '07.4': [{'page': 26, 'bbox': [0.07008, 0.073641, 0.903212, 0.147282]}],
+        '07.5': TRILOGY_2020_TENNIS_FOUNDATION,
+        '07.6': TRILOGY_2020_TENNIS_FOUNDATION,
+    },
+    ('AQA_8464_2020_NOVEMBER_B2H', '1a6b67f6718bbdc3c05a1f19437b2a56be914ea48516d0489ae8c50798118980'): {
+        '01.4': [{'page': 2, 'bbox': [0.07008, 0.072453, 0.903212, 0.10096]}],
+        '02.4': [{'page': 8, 'bbox': [0.07008, 0.073641, 0.903212, 0.147282]}],
+        '02.5': [
+            {'page': 8, 'bbox': [0.07008, 0.073641, 0.903212, 0.495296]},
+            {'page': 9, 'bbox': [0.07008, 0.073641, 0.903212, 0.133029]},
+        ],
+    },
+}
+TRILOGY_2020_B2H_PROMPT = {'page': 20, 'bbox': [0.07008, 0.123527, 0.903665, 0.244679]}
+
+
+def restore_trilogy_2020_context(paper_id, question_sha, units):
+    regions_by_part = TRILOGY_2020_CONTEXT.get((paper_id, question_sha))
+    if not regions_by_part:
+        return
+    for unit in units:
+        label = unit['label']
+        if label in regions_by_part:
+            unit['context_regions'] = regions_by_part[label]
+        if paper_id == 'AQA_8464_2020_NOVEMBER_B2H' and label == '06.1':
+            unit['regions'] = [TRILOGY_2020_B2H_PROMPT]
+            unit['versioned_prompt_suffix'] = '_official_prompt'
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
+    restore_trilogy_2020_context(paper_id, question_sha, units)
     restore_trilogy_2021_context(paper_id, question_sha, units)
     restore_trilogy_2022_context(paper_id, question_sha, units)
     restore_trilogy_2022_illustrated_context(paper_id, question_sha, units)
@@ -391,8 +444,9 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                     key = sha256(json.dumps(unit["context_regions"]).encode()).hexdigest()[:16]
                     ctx["stem_image_url"] = asset(qdoc, unit["context_regions"], f"CTX_{key}.webp")
                 name = "Q" + label.replace(".", "_")
+                prompt_name = name + unit.get("versioned_prompt_suffix", "")
                 content = {"question_html": "", "mark_scheme_html": "",
-                           "question_image_url": asset(qdoc, unit["regions"], f"{name}.webp"),
+                           "question_image_url": asset(qdoc, unit["regions"], f"{prompt_name}.webp"),
                            "mark_scheme_image_url": asset(sdoc, row["regions"], f"{name}_scheme.webp")}
             except Exception as error:
                 holds[label] = f"render: {error}"

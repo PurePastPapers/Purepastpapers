@@ -33,6 +33,7 @@ SHARDS = {
     'biology-2024': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2024, r'[12][FH]'),
     'chemistry-2023': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2023, r'[12][FH]'),
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
+    'trilogy-2020-biology': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2020, r'B[12][FH]'),
     'trilogy-2021-biology': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2021, r'B[12][FH]'),
     'trilogy-2022': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2022, r'[BC][12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
@@ -42,7 +43,7 @@ SHARDS = {
 ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
     'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
-    'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated',
+    'trilogy-2020-biology', 'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated',
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
@@ -74,6 +75,25 @@ ARCHIVE_VISUAL_HOLDS = {
 # These selected parts were independently checked for the meaning of the
 # prompt and its stem. A source replay alone cannot establish that a part
 # does not rely on a worked example, experiment, or stimulus elsewhere.
+TRILOGY_2020_BIOLOGY_REVIEW = {
+    'B1F': '01.2 01.7 03.4 03.7 04.2 04.4 04.5 06.1 06.8',
+    'B1H': '02.1 02.8 03.1 03.2 03.4 04.3 04.4 04.5 05.1',
+    'B2F': '03.1 03.2 04.3 04.4 05.2 05.3 06.2 06.4 07.4 07.5 07.6',
+    'B2H': '01.2 01.4 02.4 02.5 03.1 03.2 03.3 03.4 05.2 05.4 06.1 07.3',
+}
+TRILOGY_2020_BIOLOGY_HOLDS = {
+    ('B1F', '01.6'): 'restored conclusion shares the previous scored part’s crop boundary',
+    ('B1F', '06.7'): 'the earlier villus cell image is required',
+    ('B1H', '02.7'): 'the earlier villus cell image is required',
+    ('B1H', '05.4'): 'the prompt refers to the learner’s earlier light-intensity answer and source graph',
+    ('B2F', '06.7'): 'the earlier snail image is required',
+    ('B2H', '01.7'): 'the earlier snail image is required',
+    ('B2H', '06.3'): 'the scheme awards follow-through from the learner’s ammonite estimate',
+}
+TRILOGY_2020_PRINTED_STIMULUS = {
+    ('B1F', '01.6'), ('B1F', '03.4'), ('B1F', '03.7'),
+    ('B2F', '07.5'), ('B2F', '07.6'), ('B2H', '02.5'),
+}
 TRILOGY_2021_BIOLOGY_REVIEW = {
     'B1F': '02.7 02.8 02.9 03.2 03.3 03.8',
     'B1H': '03.1 04.2 06.5',
@@ -86,6 +106,10 @@ TRILOGY_2021_BIOLOGY_HOLDS = {
     **{(form, label): 'earlier pondweed apparatus and method are missing from the crop'
        for form, labels in (('B1F', ('05.3', '05.4', '05.5')), ('B1H', ('01.3', '01.4', '01.5')))
        for label in labels},
+}
+TRILOGY_NOVEMBER_REVIEWS = {
+    'trilogy-2020-biology': TRILOGY_2020_BIOLOGY_REVIEW,
+    'trilogy-2021-biology': TRILOGY_2021_BIOLOGY_REVIEW,
 }
 TRILOGY_2022_WRITTEN_REVIEW = {
     'B1F': '03.2 03.3 04.3 04.4 04.7 05.3 05.6 06.1 06.3 06.4',
@@ -207,9 +231,9 @@ def covers_document(doc, qualification, year, component, is_scheme):
     session = rf'\bJune {year}\b' if is_scheme else rf'\b(?:May|June) {year}\b'
     printed_component = r'\s*/?\s*'.join((component[0], component[1:])) if component[0].isalpha() else component
     matches_session = re.search(session, cover, re.I)
-    # The 2022 question booklet can omit its human-readable exam date.
+    # Archived question booklets can omit the human-readable exam date.
     # Its first-page identifier still encodes the series, qualification and tier.
-    if not matches_session and year in {2021, 2022} and not is_scheme:
+    if not matches_session and year in {2020, 2021, 2022} and not is_scheme:
         matches_session = re.search(rf'\bJUN{year % 100:02}{qualification}{re.escape(component)}01\b', cover, re.I)
     return (re.search(rf'\b{qualification}\s*/\s*{printed_component}\b', cover) and matches_session
             and bool(re.search(r'\bmark scheme\b', cover, re.I)) == is_scheme)
@@ -507,7 +531,7 @@ def published_bundle(bank, pid):
 
 def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False, ledger=None):
     subject, bank, qualification, year, component = SHARDS[shard]
-    series = 'NOVEMBER' if shard == 'trilogy-2021-biology' else 'JUNE'
+    series = 'NOVEMBER' if shard in TRILOGY_NOVEMBER_REVIEWS else 'JUNE'
     paper_pattern = re.compile(rf'AQA_{qualification}_{year}_{series}_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
     results, counts = {}, {}
@@ -566,17 +590,21 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
             or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
         raise ValueError(f'{pid}: official cover does not match paper identity')
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
-    trilogy_november = shard == 'trilogy-2021-biology'
-    if trilogy_november:
-        component = paper['paper_code']
+    november_review = TRILOGY_NOVEMBER_REVIEWS.get(shard)
+    older_trilogy = shard == 'trilogy-2020-biology'
+    if november_review:
         # AQA's public November catalogue uses the June-version booklets.
-        # Require the matching November catalogue links as well as both covers.
-        code = f'{qualification}{component}'
+        # Require the matching November link format as well as both covers.
+        code = f"{qualification}{paper['paper_code']}"
+        prefix = f'.{year}.november.AQA-{code}-'
+        suffix = f'-NOV{year % 100:02}_PDF/'
+        scheme_kind = 'W-MS' if older_trilogy else 'MS'
         if (paper.get('series') != 'November'
-                or any(f'.2021.november.AQA-{code}-{kind}-NOV21_PDF/' not in paper[field]
-                       for kind, field in (('QP', 'full_paper_pdf_url'), ('MS', 'full_mark_scheme_pdf_url')))):
+                or prefix + 'QP' + suffix not in paper['full_paper_pdf_url']
+                or prefix + scheme_kind + suffix not in paper['full_mark_scheme_pdf_url']):
             raise ValueError(f'{pid}: publisher November catalogue links do not match')
-        visual_holds = TRILOGY_2021_BIOLOGY_HOLDS
+        if not older_trilogy:
+            visual_holds = TRILOGY_2021_BIOLOGY_HOLDS
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
     archive.restore_reviewed_source_regions(pid, source_hashes[0], units)
@@ -592,8 +620,16 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         label = q.get('part_label')
         unit = by_label.get(label)
         illustrated = label in illustrated_labels and shard in {'trilogy-2022', 'trilogy-2023-illustrated'}
-        if trilogy_november and paper['paper_code'] == 'B2H' and label in {'05.3', '05.4'}:
-            illustrated = not contains_raster(qdoc, [*unit['regions'], *unit['context_regions']]) if unit else False
+        key = paper['paper_code'], label
+        if older_trilogy and (reason := TRILOGY_2020_BIOLOGY_HOLDS.get(key)):
+            held[reason] += 1
+            if dispositions is not None:
+                dispositions[q['question_id']] = ledger_row(q, 'inspected_hold', reason)
+            continue
+        table_review = (older_trilogy and key in TRILOGY_2020_PRINTED_STIMULUS
+                        or shard == 'trilogy-2021-biology' and key in {('B2H', '05.3'), ('B2H', '05.4')})
+        if table_review:
+            illustrated = bool(unit and not contains_raster(qdoc, [*unit['regions'], *unit['context_regions']]))
         if shard == 'trilogy-2023-illustrated' and not illustrated:
             reason = 'part awaits individual illustrated-context review'
             held[reason] += 1
@@ -610,18 +646,18 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
             if reason:
                 held[reason] += 1
                 if dispositions is not None:
-                    dispositions[q['question_id']] = ledger_row(q, 'held', reason)
+                    dispositions[q['question_id']] = ledger_row(q, 'awaiting_review' if older_trilogy else 'held', reason)
                 continue
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
                              verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES,
-                             baseline_review=shard in {'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated'},
+                             baseline_review=bool(november_review or shard in {'trilogy-2022', 'trilogy-2023-illustrated'}),
                              illustrated=illustrated)
         if (shard == 'trilogy-2022' and not illustrated and isinstance(outcome, dict)
                 and label not in TRILOGY_2022_WRITTEN_REVIEW.get(paper['paper_code'], '').split()):
             outcome = TRILOGY_2022_CONTEXT_HOLDS.get((paper['paper_code'], label), 'part awaits individual context review')
-        if (trilogy_november and isinstance(outcome, dict)
-                and label not in TRILOGY_2021_BIOLOGY_REVIEW.get(paper['paper_code'], '').split()):
+        if (november_review and isinstance(outcome, dict)
+                and label not in november_review.get(paper['paper_code'], '').split()):
             if dispositions is not None:
                 dispositions[q['question_id']] = ledger_row(q, 'awaiting_review', 'individual source review pending')
             held['individual source review pending'] += 1
@@ -629,7 +665,7 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         if isinstance(outcome, str):
             held[outcome] += 1
             if dispositions is not None:
-                dispositions[q['question_id']] = ledger_row(q, 'held', outcome)
+                dispositions[q['question_id']] = ledger_row(q, 'awaiting_review' if older_trilogy else 'held', outcome)
         else:
             selected[q['question_id']] = outcome
             if dispositions is not None:
