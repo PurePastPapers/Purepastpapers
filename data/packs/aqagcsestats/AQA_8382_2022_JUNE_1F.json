@@ -2094,7 +2094,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P24.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P24_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P24_scheme.webp"
    },
@@ -2115,10 +2115,10 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.17899,
-       0.9748,
-       0.52239
+       0.0722301,
+       0.4584759,
+       0.9053954,
+       0.6473299
       ]
      }
     ],
@@ -3409,6 +3409,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "The original 1851 male pyramid and female population table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q15_luton_pyramid_and_female_counts.webp"
+     }
     ]
    },
    "provenance": {
@@ -3448,7 +3454,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 20,
+      "bbox": [
+       0.0722301,
+       0.0724534,
+       0.9053954,
+       0.8005511
+      ]
+     }
+    ]
    }
   },
   {
@@ -3652,6 +3669,16 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Natalie’s printed one-month sale model",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q16_printed_house_price_risk_rule.webp"
+     },
+     {
+      "label": "The printed two-month situation referred to by the question",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q16_printed_two_month_case.webp"
+     }
     ]
    },
    "provenance": {
@@ -3682,7 +3709,27 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 22,
+      "bbox": [
+       0.0722301,
+       0.0724534,
+       0.9053954,
+       0.1817275
+      ]
+     },
+     {
+      "page": 22,
+      "bbox": [
+       0.0722301,
+       0.3575162,
+       0.8029295,
+       0.3788959
+      ]
+     }
+    ]
    }
   },
   {
@@ -3727,6 +3774,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Natalie’s printed one-month sale model",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q16_printed_house_price_risk_rule.webp"
+     }
     ]
    },
    "provenance": {
@@ -3766,7 +3819,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 22,
+      "bbox": [
+       0.0722301,
+       0.0724534,
+       0.9053954,
+       0.1817275
+      ]
+     }
+    ]
    }
   },
   {
@@ -3811,6 +3875,16 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Natalie’s printed one-month sale model",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q16_printed_house_price_risk_rule.webp"
+     },
+     {
+      "label": "The printed limiting-price question",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q16_printed_never_sell_case.webp"
+     }
     ]
    },
    "provenance": {
@@ -3850,7 +3924,27 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 22,
+      "bbox": [
+       0.0722301,
+       0.0724534,
+       0.9053954,
+       0.1817275
+      ]
+     },
+     {
+      "page": 23,
+      "bbox": [
+       0.0722301,
+       0.0724534,
+       0.7743734,
+       0.1104618
+      ]
+     }
+    ]
    }
   },
   {
