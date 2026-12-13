@@ -60,7 +60,14 @@
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/a9af98d4c08bd05992e57c2a447c51feede2ffe7.pdf",
       "resources_only": false,
       "question_source_sha256": "b79a3001272a5a0f1d4f9905efcf872324b3c4c261b15017222ac9badbfbd820",
-      "scheme_source_sha256": "c3eb38d725de1391b00d5be459cda400a1678a654fc3dd35baa2e81512564ec9"
+      "scheme_source_sha256": "c3eb38d725de1391b00d5be459cda400a1678a654fc3dd35baa2e81512564ec9",
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "Formulae booklet (FMFB16)",
+          "url": "https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -726,12 +733,11 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_U01_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_full.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_U01.webp",
+        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_U01_source_reviewed.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_U01_scheme.webp"
       },
@@ -754,24 +760,14 @@
           {
             "page": 8,
             "bbox": [
-              0.0755952,
-              0.6087046,
-              0.9092858,
-              0.7347382
+              0.0722354,
+              0.0712682,
+              0.9037824,
+              0.7483163
             ]
           }
         ],
-        "context_regions": [
-          {
-            "page": 8,
-            "bbox": [
-              0.0755952,
-              0.071612,
-              0.9092858,
-              0.5902574
-            ]
-          }
-        ],
+        "context_regions": [],
         "scheme_regions": [
           {
             "page": 8,
@@ -830,8 +826,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_full.webp",
+        "intros": [
+          {
+            "label": "Original function and Figure 1",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_original_function_graph_required.webp"
+          },
+          {
+            "label": "Original definition of the transformed graph",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q08_printed_stretch_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -869,10 +874,19 @@
           {
             "page": 8,
             "bbox": [
-              0.0755952,
-              0.071612,
-              0.9092858,
-              0.5902574
+              0.0722354,
+              0.0712682,
+              0.9037824,
+              0.4644312
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.1579099,
+              0.6081554,
+              0.9021026,
+              0.6580432
             ]
           }
         ],
@@ -1121,12 +1135,11 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_U03_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_full.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_U03.webp",
+        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_U03_source_reviewed.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q09_U03_scheme.webp"
       },
@@ -1149,24 +1162,14 @@
           {
             "page": 11,
             "bbox": [
-              0.0755952,
-              0.5362193,
-              0.9092858,
-              0.6484663
+              0.0722354,
+              0.5285726,
+              0.9037824,
+              0.659231
             ]
           }
         ],
-        "context_regions": [
-          {
-            "page": 11,
-            "bbox": [
-              0.0755952,
-              0.530151,
-              0.9092858,
-              0.560143
-            ]
-          }
-        ],
+        "context_regions": [],
         "scheme_regions": [
           {
             "page": 10,
@@ -2369,12 +2372,11 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q14_U01_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q14_full.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q14_U01.webp",
+        "question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q14_U01_source_reviewed.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q14_U01_scheme.webp"
       },
@@ -2397,24 +2399,14 @@
           {
             "page": 20,
             "bbox": [
-              0.0755952,
-              0.6110562,
-              0.9092858,
-              0.6573235
+              0.0722354,
+              0.072456,
+              0.9037824,
+              0.6687334
             ]
           }
         ],
-        "context_regions": [
-          {
-            "page": 20,
-            "bbox": [
-              0.0755952,
-              0.0722676,
-              0.9092858,
-              0.6097496
-            ]
-          }
-        ],
+        "context_regions": [],
         "scheme_regions": [
           {
             "page": 20,
@@ -2859,8 +2851,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/0db48b5374b1a90e5a74452c9220a886b7ff9476.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q17_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q17_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q17_full.webp",
+        "intros": [
+          {
+            "label": "Original temperatures and cooling model",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q17_original_temperature_model_required.webp"
+          },
+          {
+            "label": "Original differential equation",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_02/Q17_printed_cooling_equation_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2898,10 +2899,19 @@
           {
             "page": 26,
             "bbox": [
-              0.0755952,
-              0.0722678,
-              0.9092858,
-              0.3088676
+              0.0722354,
+              0.072456,
+              0.9054623,
+              0.3088289
+            ]
+          },
+          {
+            "page": 26,
+            "bbox": [
+              0.3729363,
+              0.3397118,
+              0.596362,
+              0.3919752
             ]
           }
         ],

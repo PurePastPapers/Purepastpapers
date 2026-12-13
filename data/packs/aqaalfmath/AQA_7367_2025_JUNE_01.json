@@ -60,7 +60,14 @@
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/c5b9b34b283556e618ffbe5dee62008e46a3bc02.pdf",
       "resources_only": false,
       "question_source_sha256": "c55e0580dd021321df99736e6a136a2603c059ceb4684c936e45487591fa672d",
-      "scheme_source_sha256": "cd2091449a549a91a4391323b08b27d061c0480ad997b48949386cf4879419f5"
+      "scheme_source_sha256": "cd2091449a549a91a4391323b08b27d061c0480ad997b48949386cf4879419f5",
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "Formulae booklet (FMFB16)",
+          "url": "https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -1634,7 +1641,13 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/897a0638edfa0a92ba720b6d280c47f0df57c7be.pdf",
         "official_scheme_required": true,
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q12_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q12_full.webp",
+        "intros": [
+          {
+            "label": "Original matrix M",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q12_original_matrix_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -1668,7 +1681,17 @@
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.4031743,
+              0.1045267,
+              0.5678038,
+              0.1567901
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 12,
@@ -2716,8 +2739,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/897a0638edfa0a92ba720b6d280c47f0df57c7be.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q17_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q17_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q17_full.webp",
+        "intros": [
+          {
+            "label": "Original spring setup and starting conditions",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q17_original_particle_model_required.webp"
+          },
+          {
+            "label": "Original differential equation",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q17_printed_motion_equation_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2755,10 +2787,19 @@
           {
             "page": 24,
             "bbox": [
-              0.0755952,
-              0.0706014,
-              0.9092858,
-              0.7951954
+              0.0722354,
+              0.0736438,
+              0.9021026,
+              0.7934528
+            ]
+          },
+          {
+            "page": 25,
+            "bbox": [
+              0.3729363,
+              0.0997755,
+              0.6014017,
+              0.1532267
             ]
           }
         ],
@@ -3028,8 +3069,13 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/897a0638edfa0a92ba720b6d280c47f0df57c7be.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q18_U03_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q18_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q18_full.webp",
+        "intros": [
+          {
+            "label": "Printed function and derivative from the previous page",
+            "image_url": "assets/aqaalfmath/AQA_7367_2025_JUNE_01/Q18_printed_function_pair_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3065,12 +3111,21 @@
         ],
         "context_regions": [
           {
-            "page": 28,
+            "page": 29,
             "bbox": [
-              0.0755952,
-              0.0738511,
-              0.9092858,
-              0.435864
+              0.3174998,
+              0.2862607,
+              0.6400392,
+              0.3290216
+            ]
+          },
+          {
+            "page": 29,
+            "bbox": [
+              0.4434918,
+              0.3610923,
+              0.5997218,
+              0.3895996
             ]
           }
         ],

@@ -59,7 +59,14 @@
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/722e498ad589532b0bf11158c232046d11093170.pdf",
       "resources_only": false,
       "question_source_sha256": "144f8bf024d29753a1b1258507b29a298dd01001e524977c1cc1e1ba9fad8fc1",
-      "scheme_source_sha256": "9f1aa3d7fae1dfa413e957bf301bd39f7e45327897f8f3448140f0c531cebbc8"
+      "scheme_source_sha256": "9f1aa3d7fae1dfa413e957bf301bd39f7e45327897f8f3448140f0c531cebbc8",
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "Formulae booklet (FMFB16)",
+          "url": "https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -1394,7 +1401,13 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/9c2c78c69de4af9ca6dfed66a859c370f8af1fc5.pdf",
         "official_scheme_required": true,
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q13_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q13_full.webp",
+        "intros": [
+          {
+            "label": "Exact sum stated in part (a)",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q13_printed_sum_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -1428,7 +1441,17 @@
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.1646295,
+              0.0985877,
+              0.6568382,
+              0.1460998
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 17,
@@ -1804,12 +1827,11 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/9c2c78c69de4af9ca6dfed66a859c370f8af1fc5.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q15_U01_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q15_full.webp"
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q15_U01.webp",
+        "question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q15_U01_source_reviewed.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_02/Q15_U01_scheme.webp"
       },
@@ -1832,24 +1854,14 @@
           {
             "page": 18,
             "bbox": [
-              0.0755952,
-              0.5740506,
-              0.9092858,
-              0.6683812
+              0.0722354,
+              0.072456,
+              0.9037824,
+              0.6663578
             ]
           }
         ],
-        "context_regions": [
-          {
-            "page": 18,
-            "bbox": [
-              0.0755952,
-              0.0716259,
-              0.9092858,
-              0.5519943
-            ]
-          }
-        ],
+        "context_regions": [],
         "scheme_regions": [
           {
             "page": 20,
