@@ -30,7 +30,10 @@ test('AQA 7367 catalogue and imported Paper 3 options keep official duration and
     assert.equal(isAqaFurtherMathsPaper3Option(paper), option, paper.paper_id);
     if (option) assert.deepEqual([paper.total_marks, paper.duration_minutes], [50, 120], paper.paper_id);
     assert.equal(paperPracticeMinutes(paper), option ? 60 : paper.duration_minutes, paper.paper_id);
-    assert.equal(assessmentResourceLinks(paper).some(link => String(link).includes(booklet)), option, paper.paper_id);
+    const declaresBooklet = paper.assessment_resources?.some(resource =>
+      resource.kind === 'formulae_sheet' && resource.url === booklet);
+    assert.equal(assessmentResourceLinks(paper).some(link => String(link).includes(booklet)),
+      option || Boolean(declaresBooklet), paper.paper_id);
   }
   const optionPapers = catalogue.filter(isAqaFurtherMathsPaper3Option);
   assert.equal((String(practiceFormulaeLinks(optionPapers)).match(/FMFB16/g) || []).length, 1);
@@ -136,7 +139,7 @@ test('Paper 3 options expose FMFB16 and use the practice timer on desktop and ph
           assert.match(await instructions.innerText(), note);
           await checkBooklet(instructions);
         } else {
-          assert.equal(await browserBooklet(page.locator('.runner')).count(), 0);
+          await checkBooklet(page.locator('.runner'));
         }
       }
 
