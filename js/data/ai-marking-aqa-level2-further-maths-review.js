@@ -12,6 +12,14 @@ export default {
           "Q01_P01_scheme.webp": "cd277262d89f42d9af09da4fac0bfaeb633ccaa129c0c2dcedebf6bd02bf468e"
         }
       },
+      "AQA_8365_2022_JUNE_01_Q07_P09": {
+        "marks": 3,
+        "label": "7",
+        "assets": {
+          "Q07_P09.webp": "5f309998d4509ad8f9b708a4fe82cb3922d275ee40cb900e93172e7480047b2a",
+          "Q07_P09_official_scheme.webp": "2c8230afbe7f2438873c121435e0e1c0ee1ecc7e4ea8a91023b3b3bd4a04209b"
+        }
+      },
       "AQA_8365_2022_JUNE_01_Q08_P10": {
         "marks": 3,
         "label": "8",
@@ -146,12 +154,28 @@ export default {
           "Q13_P16_scheme.webp": "4854632b83107f647c3dc0f8e54087c646aba25d37fda70740d7cfdd3c904e72"
         }
       },
+      "AQA_8365_2022_JUNE_02_Q17_P20": {
+        "marks": 5,
+        "label": "17",
+        "assets": {
+          "Q17_P20_reviewed_prompt.webp": "959522ba6cf25a7961bf8bff0f56f8ac33ec01fc32572fc76ac2a6d2443aadfe",
+          "Q17_P20_official_scheme.webp": "9f2290d1c63be74a68ef81cec049a890252a9761d9892a095d97c64d1edf62db"
+        }
+      },
       "AQA_8365_2022_JUNE_02_Q19_P22": {
         "marks": 3,
         "label": "19",
         "assets": {
-          "Q19_P22.webp": "8cdbcc7d97cf13a78336c17f390dbe4fcf0d1c99f68ae3ccf6d5a04fc0b4f463",
+          "Q19_P22_isolated_prompt.webp": "a25dff3653e2c147df0b8d983d6051ff96b03c4c4131b65cd7d19b81cd375230",
           "Q19_P22_scheme.webp": "9f20691b29a483a227c9490d19755993d9d8a8ccb8380759f32bbcf51cf30870"
+        }
+      },
+      "AQA_8365_2022_JUNE_02_Q20_P23": {
+        "marks": 2,
+        "label": "20(a)",
+        "assets": {
+          "Q20_P23.webp": "f206b71f89cf8fea29e5d645f3d1910830304bd763c948db3335448cf8a65e0a",
+          "Q20_P23_official_scheme.webp": "ffdace587ab82d46902dcc1938d6f0bb00c4d7142b1a5494be4a8838fdd8d73a"
         }
       },
       "AQA_8365_2022_JUNE_02_Q21_P25": {
@@ -419,6 +443,30 @@ export default {
         "assets": {
           "Q14_P16.webp": "89439e7f79908ba50a61d9d88f94d8faa107f0649520e8012a4e40348a5342e6",
           "Q14_P16_scheme.webp": "0dacb78a5932ad8ad0c2dda8f0ccc01257222e6b8d836792b9bdadceb8616288"
+        }
+      },
+      "AQA_8365_2024_JUNE_01_Q17_P20": {
+        "marks": 3,
+        "label": "17",
+        "assets": {
+          "Q17_P20.webp": "4214cf9f64ec535b33c183b770e3048d9c4f741870be6334865036aaba807c5b",
+          "Q17_P20_official_scheme.webp": "5e41dc9fcd6ee3aa4fd39ef276ea78cb204df1d940b3d2091e08d2db5b9e6e28"
+        }
+      },
+      "AQA_8365_2024_JUNE_01_Q18_P21": {
+        "marks": 4,
+        "label": "18",
+        "assets": {
+          "Q18_P21.webp": "0660bee25ecf682a2723002084ab7e6db447de2117d13f5c58bf84292aaa114c",
+          "Q18_P21_official_scheme.webp": "e978f11a4715a7e048ce525182bf467b21f7c322408f271ad719b3155f52a528"
+        }
+      },
+      "AQA_8365_2024_JUNE_01_Q19_P22": {
+        "marks": 5,
+        "label": "19",
+        "assets": {
+          "Q19_P22_reviewed_prompt.webp": "5124011237fdef27ae4dc7233fd682bf9bdcc68cab3e2c0959c507cc255c2ef5",
+          "Q19_P22_official_scheme.webp": "fd9fac070a24d349db55d4e66fa8afdc49403010f46a4aaa333a199c742dd277"
         }
       },
       "AQA_8365_2024_JUNE_01_Q21_P24": {

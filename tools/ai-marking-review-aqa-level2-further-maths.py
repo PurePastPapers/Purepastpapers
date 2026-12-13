@@ -5,6 +5,7 @@ Pass a directory containing the official PDFs, named PAPER-question.pdf
 and PAPER-scheme.pdf. The replay verifies source bytes, printed labels and
 tariffs, the marking column, complete score regions and the published pixels.
 Use --write to regenerate the runtime manifest from the reviewed cohort.
+Use --repair-crops to apply the exact audited source repairs first.
 """
 import argparse
 import base64
@@ -25,6 +26,24 @@ from tools.boards.aqa.written_bank import render  # noqa: E402
 BANK = 'aqagcsefmath'
 MANIFEST = ROOT / 'js/data/ai-marking-aqa-level2-further-maths-review.js'
 Q9 = 'AQA_8365_2023_JUNE_02_Q09_P11'
+COORDINATED_PROMPT = 'AQA_8365_2022_JUNE_02_Q19_P22'
+FACTOR_CONTEXT = 'AQA_8365_2022_JUNE_02_Q20_P24'
+SCOPED_REPAIRS = {
+    'AQA_8365_2022_JUNE_01_Q07_P09': ('7', 3, ((11, 136, 544),)),
+    'AQA_8365_2022_JUNE_02_Q17_P20': ('17', 5, ((29, 589, 729), (30, 73, 525), (31, 84, 701))),
+    'AQA_8365_2022_JUNE_02_Q20_P23': ('20(a)', 2, ((36, 111, 383), (37, 96, 680))),
+    'AQA_8365_2022_JUNE_02_Q20_P24': ('20(b)', 4, (
+        (38, 124, 730), (39, 96, 463), (40, 99, 480), (41, 96, 730), (42, 99, 450),
+    )),
+    'AQA_8365_2024_JUNE_01_Q17_P20': ('17', 3, ((18, 107, 724),)),
+    'AQA_8365_2024_JUNE_01_Q18_P21': ('18', 4, ((19, 107, 745),)),
+    'AQA_8365_2024_JUNE_01_Q19_P22': ('19', 5, ((20, 107, 786),)),
+}
+# Exact two-strip prompts published by the coordinated question context audit.
+AUDITED_PROMPTS = {
+    'AQA_8365_2022_JUNE_02_Q17_P20': ((15, (42, 65, 539, 211)), (15, (100, 712, 535, 745))),
+    'AQA_8365_2024_JUNE_01_Q19_P22': ((17, (42, 61, 539, 144)), (17, (128, 497, 534, 566))),
+}
 
 # Printed marking-column codes in order. A trailing B1 on a B2 rubric
 # records the explicitly reduced award for partially correct work.
@@ -51,7 +70,7 @@ REVIEWED_CALCULATOR = {
 REVIEWED = {
     (2022, 1): {
         '1': 'M1 M1dep A1 | M1 M1dep A1',
-        '8': 'M1 M1dep A1', '9(b)': 'M1 M1 A1',
+        '7': 'M1 M1dep A1', '8': 'M1 M1dep A1', '9(b)': 'M1 M1 A1',
         '10': 'M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1',
         '11': 'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1',
         '12(a)': 'M1 A1',
@@ -63,7 +82,8 @@ REVIEWED = {
         '1': 'B2', '4': 'M1 M1 M1dep A1 | M1 M1 M1dep A1', '5': 'B3',
         '6': 'M1 M1dep A1 | M1 M1dep A1', '7': 'B2', '8(a)': 'M1 A1', '9(a)': 'B1',
         '12': 'M1 M1dep M1 M1dep A1', '13': 'B3 | M1 M1dep A1',
-        '19': 'M1 M1 A1 | M1 M1 A1 | M1 M1 A1',
+        '17': 'M1 M1dep M1dep A1 A1', '19': 'M1 M1 A1 | M1 M1 A1 | M1 M1 A1',
+        '20(a)': 'M1 A1',
         '21': 'M1 M1 A2 | M1 M1 A2 | M1 M1 A2',
         '22': 'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1',
     },
@@ -78,7 +98,8 @@ REVIEWED = {
         '11(a)': 'M1 A1 A1 | M1 A1 A1 | M1 A1 A1',
         '11(b)': 'M1 M1dep A1 | M1 M1dep A1 | M1 M1dep A1',
         '14(a)': 'M1 M1dep A1 | M1 M1dep A1', '14(b)': 'B1',
-        '21': 'M1 M1 M1dep M1dep A1', '23': 'B5',
+        '17': 'M1 M1dep A1 | M1 M1dep A1', '18': 'M1 M1dep M1dep A1',
+        '19': 'M1 M1dep A1 M1dep A1', '21': 'M1 M1 M1dep M1dep A1', '23': 'B5',
     },
     (2025, 1): {
         '1(a)': 'B1', '1(b)': 'B2', '1(c)': 'M1 A1 | M1 A1', '3': 'M1 M1dep A1',
@@ -125,7 +146,31 @@ def raster_in_crop(page, clip):
     return any(fitz.Rect(image['bbox']).intersects(clip) for image in page.get_image_info())
 
 
-def pixels(path, regions, assets, filename, replacement=False):
+def render_scoped(path, sections=None, regions=None):
+    audited = sections is not None
+    scale = 2 if audited else 1.5
+    mode = 'RGB' if audited else 'L'
+    colorspace = fitz.csRGB if audited else fitz.csGRAY
+    with fitz.open(path) as doc:
+        if sections is None:
+            sections = ((page.number + 1, box) for page, box in rectangles(doc, regions))
+        strips = []
+        for page, box in sections:
+            bitmap = doc[page - 1].get_pixmap(matrix=fitz.Matrix(scale, scale), clip=fitz.Rect(box),
+                                              colorspace=colorspace, alpha=False)
+            strips.append(Image.frombytes(mode, (bitmap.width, bitmap.height), bitmap.samples))
+    height = sum(strip.height for strip in strips) + 12 * (len(strips) - 1)
+    canvas = Image.new(mode, (max(strip.width for strip in strips), height), 'white')
+    offset = 0
+    for strip in strips:
+        canvas.paste(strip, (0, offset))
+        offset += strip.height + 12
+    buf = BytesIO()
+    canvas.save(buf, 'WEBP', lossless=True, method=0)
+    return buf.getvalue()
+
+
+def pixels(path, regions, assets, filename, replacement=False, audited_prompt=None):
     entry = assets[filename]
     raw = base64.b64decode(entry['base64'], validate=True)
     require(sha(raw) == entry['sha256'], filename, 'bundle checksum differs')
@@ -147,8 +192,17 @@ def pixels(path, regions, assets, filename, replacement=False):
             official.paste(strips[0], (0, 0))
             official.paste(strips[1], (0, strips[0].height + gutter))
             same_pixels(official, actual, filename)
+    elif audited_prompt:
+        with fitz.open(path) as doc:
+            require(regions == normalized_regions(doc, audited_prompt), filename, 'audited prompt bounds differ')
+        with Image.open(BytesIO(render_scoped(path, sections=audited_prompt))) as official, Image.open(BytesIO(raw)) as actual:
+            same_pixels(official, actual, filename)
     else:
-        with Image.open(BytesIO(render(str(path), regions))) as official, Image.open(BytesIO(raw)) as actual:
+        if filename.endswith(('_official_scheme.webp', '_isolated_prompt.webp')):
+            image = render_scoped(path, regions=regions)
+        else:
+            image = render(str(path), regions)
+        with Image.open(BytesIO(image)) as official, Image.open(BytesIO(raw)) as actual:
             same_pixels(official, actual, filename)
     return entry['sha256']
 
@@ -230,13 +284,17 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets, columns=None)
     qregions, sregions = provenance['question_regions'], provenance['scheme_regions']
     require((provenance['question_paper_sha256'], provenance['mark_scheme_sha256']) == hashes,
             qid, 'incorrect source PDF pair')
+    audited_prompt = AUDITED_PROMPTS.get(qid)
     require(question['scheme_scope'] == 'part' and not question.get('scheme_part')
             and not question.get('depends_on_question_ids') and not question.get('response_type')
-            and len(qregions) == 1, qid, 'part uses a different format or dependencies')
-    qpage, qrect = next(rectangles(qdoc, qregions))
+            and len(qregions) == (len(audited_prompt) if audited_prompt else 1),
+            qid, 'part uses a different format or dependencies')
+    prompt_regions = list(rectangles(qdoc, qregions))
     if columns is not None:
-        require(complete_text_lines(qpage, qrect), qid, 'question crop clips printed text')
-    prompt = source_text(qpage, qrect)
+        require(all(complete_text_lines(page, rect) for page, rect in prompt_regions),
+                qid, 'question crop clips printed text')
+    prompt = ' '.join(source_text(page, rect) for page, rect in prompt_regions)
+    qpage, qrect = prompt_regions[0]
     require(re.findall(r'\[(\d+) marks?\]', prompt) == [str(marks)], qid, 'printed tariff differs')
     match = re.match(r'(\d+)\(([a-z])\)', label)
     printed_label = rf'{match[1]}\s*\({match[2]}\)' if match else label
@@ -245,7 +303,8 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets, columns=None)
     # It is included in the complete prompt crop and does not use an insert.
     raster_allowed = qid == Q9 and len(qpage.get_image_info()) == 1 and qrect.contains(
         fitz.Rect(qpage.get_image_info()[0]['bbox']))
-    require(not EXTERNAL.search(prompt) and (raster_allowed or not raster_in_crop(qpage, qrect)),
+    require(not EXTERNAL.search(prompt) and (raster_allowed or not any(
+        raster_in_crop(page, rect) for page, rect in prompt_regions)),
             qid, 'stimulus requires separate review')
 
     score_codes = []
@@ -278,7 +337,7 @@ def check_part(question, codes, qdoc, sdoc, paths, hashes, assets, columns=None)
         'marks': marks,
         'label': label,
         'assets': {
-            crop_names[0]: pixels(paths[0], qregions, assets, crop_names[0]),
+            crop_names[0]: pixels(paths[0], qregions, assets, crop_names[0], audited_prompt=audited_prompt),
             crop_names[1]: pixels(paths[1], sregions, assets, crop_names[1], replacement=qid == Q9),
         },
     }
@@ -319,11 +378,87 @@ def replay(source_dir):
     return manifest
 
 
+def normalized_regions(doc, boxes):
+    return [{'page': page, 'bbox': [
+        round(value / (doc[page-1].rect.width if index % 2 == 0 else doc[page-1].rect.height), 7)
+        for index, value in enumerate(box)
+    ]} for page, box in boxes]
+
+
+def repair_scopes(source_dir, write):
+    papers = {qid.rsplit('_Q', 1)[0] for qid in SCOPED_REPAIRS}
+    for paper in sorted(papers):
+        path = ROOT / f'data/packs/{BANK}/{paper}.json'
+        bundle_path = ROOT / f'data/{BANK}-assets/{paper}.json'
+        pack, bundle = read(path), read(bundle_path)
+        assets = bundle['assets']
+        question_path = source_dir / f'{paper}-question.pdf'
+        scheme_path = source_dir / f'{paper}-scheme.pdf'
+        hashes = (sha(question_path.read_bytes()), sha(scheme_path.read_bytes()))
+        prefix = f'assets/{BANK}/{paper}/'
+
+        def check_asset(source, q, key, name, regions, field):
+            raw = render_scoped(source, regions=regions)
+            entry = {'sha256': sha(raw), 'base64': base64.b64encode(raw).decode()}
+            route = prefix + name
+            if write:
+                require(name not in assets or entry == assets[name], name, 'existing asset differs')
+                assets[name] = entry
+                q['content'][key] = route
+                q['provenance'][field] = regions
+            require(assets.get(name) == entry and q['content'][key] == route and q['provenance'][field] == regions,
+                    q['question_id'], 'scoped repair does not match official pixels')
+
+        with fitz.open(question_path) as qdoc, fitz.open(scheme_path) as sdoc:
+            for q in pack['questions']:
+                qid = q['question_id']
+                if qid not in SCOPED_REPAIRS and qid != COORDINATED_PROMPT:
+                    continue
+                sources = q['provenance']
+                require((sources['question_paper_sha256'], sources['mark_scheme_sha256']) == hashes,
+                        qid, 'incorrect official source pair')
+                suffix = qid.removeprefix(paper + '_')
+                if qid == COORDINATED_PROMPT:
+                    require(q['part_label'] == '19' and q['marks'] == 3, qid, 'part identity changed')
+                    regions = normalized_regions(qdoc, ((17, (42, 331, 539, 374)),))
+                    check_asset(question_path, q, 'question_image_url', suffix + '_isolated_prompt.webp',
+                                regions, 'question_regions')
+                    continue
+                label, cap, ranges = SCOPED_REPAIRS[qid]
+                require((q['part_label'], q['marks'], q['scheme_scope']) == (label, cap, 'part'),
+                        qid, 'part or tariff differs')
+                regions = normalized_regions(sdoc, ((p, (15, top, 580.3, bottom)) for p, top, bottom in ranges))
+                check_asset(scheme_path, q, 'mark_scheme_image_url', suffix + '_official_scheme.webp',
+                            regions, 'scheme_regions')
+                if qid == FACTOR_CONTEXT:
+                    verify_method_awards(sdoc, regions, mark_columns(sdoc),
+                                         'M1 M1dep M1dep A1 | M1 M1dep M1dep A1 | M1 M1dep M1dep A1', cap, qid)
+                    context_regions = normalized_regions(qdoc, ((18, (42, 68, 478, 121)),))
+                    name = 'q20_original_polynomial_and_printed_factor.webp'
+                    raw = render_scoped(question_path, regions=context_regions)
+                    evidence = {'sha256': sha(raw), 'base64': base64.b64encode(raw).decode()}
+                    intro = [{'label': 'Original polynomial and factor given in part (a)', 'image_url': prefix + name}]
+                    if write:
+                        require(name not in assets or assets[name] == evidence, qid, 'existing context differs')
+                        assets[name] = evidence
+                        q['context']['intros'] = intro
+                        sources['context_regions'] = context_regions
+                    require(q['context']['intros'] == intro and sources['context_regions'] == context_regions
+                            and assets[name] == evidence, qid, 'factor context differs from the official crop')
+        if write:
+            old_line = path.read_text().splitlines()[1]
+            indent = len(old_line) - len(old_line.lstrip())
+            path.write_text(json.dumps(pack, ensure_ascii=False, indent=indent) + '\n')
+            bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path)
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--repair-crops', action='store_true')
     args = parser.parse_args()
+    repair_scopes(args.sources, args.repair_crops)
     data = replay(args.sources)
     generated = ('// Generated by tools/ai-marking-review-aqa-level2-further-maths.py.\n'
                  'export default ' + json.dumps(data, indent=2) + ';\n')
