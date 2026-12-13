@@ -8,10 +8,12 @@ const fmfb16 = {
   label: 'Formulae booklet (FMFB16)',
 };
 
-export function furtherMathsOptionBooklet(papers) {
-  return papers.some(isAqaFurtherMathsPaper3Option)
-    ? html`<div class="row row--tight"><a class="btn btn--sm btn--fmfb16" href="${fmfb16.url}" target="_blank" rel="noopener">${fmfb16.label}</a></div>`
-    : '';
+export function practiceFormulaeLinks(papers) {
+  const resources = papers.flatMap(paper =>
+    (paper?.assessment_resources || []).filter(resource => resource.kind === 'formulae_sheet'));
+  if (papers.some(isAqaFurtherMathsPaper3Option)) resources.unshift(fmfb16);
+  const links = renderResourceLinks(resources, { className: 'btn btn--sm' });
+  return links.length ? html`<div class="row row--tight">${links}</div>` : '';
 }
 
 export function assessmentResourceLinks(paper, { review = false, className = 'btn' } = {}) {
@@ -24,6 +26,10 @@ export function assessmentResourceLinks(paper, { review = false, className = 'bt
       { url: paper?.data_sheet_url, label: 'Official data sheet (PDF)' },
     );
   }
+  return renderResourceLinks(resources, { className, paper });
+}
+
+function renderResourceLinks(resources, { className, paper }) {
   const seen = new Set();
   return resources.filter(({ url }) => {
     if (!isSafeUrl(url) || seen.has(url)) return false;
