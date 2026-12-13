@@ -35,11 +35,12 @@ SHARDS = {
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
     'trilogy-2022': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2022, r'[BC][12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
+    'trilogy-2023-illustrated': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
     'trilogy-2024': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2024, r'(?:B[12][FH]|C1[FH]|C2F)'),
 }
 ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
-    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022', 'trilogy-2022',
+    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022', 'trilogy-2022', 'trilogy-2023-illustrated',
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
@@ -82,10 +83,59 @@ TRILOGY_2022_WRITTEN_REVIEW = {
 }
 TRILOGY_2022_CONTEXT_HOLDS = {
     ('B1H', '03.3'): 'earlier experimental method is absent from the marking evidence',
-    ('B2F', '02.9'): 'the bean growth results are missing from the marking evidence',
     ('B2F', '03.5'): 'the earlier insect stimulus is missing from the marking evidence',
     ('B2H', '06.3'): 'the polar bear narrative awaits attribution verification',
     ('C2H', '06.5'): 'the earlier balanced ammonia equation is missing from the marking evidence',
+}
+# Individually checked written answers with all necessary printed figures,
+# tables, and response fields present. Approval is tied to the exact source
+# revision and part, and permits only the names of included evidence.
+TRILOGY_ILLUSTRATED_WORDS = frozenset({'figure', 'table'})
+TRILOGY_ILLUSTRATED_REVIEW = {
+    'AQA_8464_2022_JUNE_B1F': (
+        'ac28d2ebee3b0fca06175b003f4b9faf562e7824cdc1b2ef16a78cc7b6a38a79',
+        '01.7 01.9 02.1 02.3 02.6 02.7 04.6 05.4 06.2 06.5',
+    ),
+    'AQA_8464_2022_JUNE_B1H': (
+        '4a3046f1ec3462d05337c447ccad8cf7519641a47622a01dec4a411cbccf2b66',
+        '02.2 02.5 04.4',
+    ),
+    'AQA_8464_2022_JUNE_B2F': (
+        'eee13c6ce15e96ad0719ebfada4e340869952075596be8ea9114eb08353f2222',
+        '02.7 02.8 02.9 03.3',
+    ),
+    'AQA_8464_2022_JUNE_B2H': (
+        'e9ac7770edf8340cb645ad8634bc58c75dae066155d081252ed78414795c4ecd',
+        '06.1',
+    ),
+    'AQA_8464_2022_JUNE_C1F': (
+        '67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9',
+        '01.2 01.5 01.7 02.4 03.2 03.8 04.6',
+    ),
+    'AQA_8464_2022_JUNE_C1H': (
+        '8501c6b7655f5e9aca958fc20ebcea08d0c3d3b88a3aad4d8aaddf12505c354d',
+        '04.3 05.4',
+    ),
+    'AQA_8464_2023_JUNE_B1F': (
+        'f7d4e208323f374a1d7f7defd515079c6272dbd05e3b26324e65fdb98ade925d',
+        '01.3 06.4 06.6',
+    ),
+    'AQA_8464_2023_JUNE_B1H': (
+        '75530377cb5a9e2caa34a6c2ba55e6db7b0ef123788812128d042a5c0c17675f',
+        '01.4 01.6 06.2 07.7',
+    ),
+    'AQA_8464_2023_JUNE_B2H': (
+        '59aeb3c59694eefd6296113f44eb239b8f6463d89fa117eb3c1b3727d04de36e',
+        '05.5',
+    ),
+    'AQA_8464_2023_JUNE_C1F': (
+        'f2d25ef677b180aca5f2b19c03a2b4fbbdfa4bc158e24d17475e24fc244562c8',
+        '03.5 03.7',
+    ),
+    'AQA_8464_2023_JUNE_C1H': (
+        '89ce47d98c17ff50cc5b624fffec07f6ad5db0c40c121378e81cc2f54757aba7',
+        '04.2 05.3',
+    ),
 }
 PART = re.compile(r'\d{2}\.\d{1,2}')
 UNSUPPORTED = re.compile(
@@ -319,7 +369,8 @@ def archive_boundary_hold(question, questions):
     return None
 
 
-def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review, allow_choice=False, baseline_review=False):
+def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review, allow_choice=False, baseline_review=False,
+               illustrated=False):
     label, marks, pid = q.get('part_label', ''), q['marks'], paper['paper_id']
     p, context = q['provenance'], q.get('context', {})
     if (not PART.fullmatch(label) or q['question_id'] != archive.part_id(pid, label)
@@ -336,7 +387,9 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
     if (q.get('depends_on_question_ids') or q.get('response_type') or unit['dependencies']
             or unit['removed'] or context.get('required_stimulus_unavailable')
             or p.get('scheme_fallback') or p.get('scheme_document_kind') or p.get('part_scheme_tariff_discrepancy')
-            or UNSUPPORTED.search(unit['text']) or archive.layout.DEPENDENCY.search(unit['text'])):
+            or any(not illustrated or match.group().casefold() not in TRILOGY_ILLUSTRATED_WORDS
+                   for match in UNSUPPORTED.finditer(unit['text']))
+            or archive.layout.DEPENDENCY.search(unit['text'])):
         return 'response format, dependency or unavailable evidence'
     if reason := visual_holds.get((paper['paper_code'], label)):
         return reason
@@ -368,8 +421,11 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
             if any(bounds.intersects(fitz.Rect(image['bbox'])) for image in page.get_image_info()):
                 return 'reviewed written context overlaps an image'
     reviewed_figure_description = bool(reviewed_stem and pid == archive.SYNERGY_2024_3F)
-    unsupported_context = any(not reviewed_figure_description or match.group().casefold() != 'figure'
-                              for match in UNSUPPORTED.finditer(context_text))
+    unsupported_context = any(
+        not (reviewed_figure_description and match.group().casefold() == 'figure'
+             or illustrated and match.group().casefold() in TRILOGY_ILLUSTRATED_WORDS)
+        for match in UNSUPPORTED.finditer(context_text)
+    )
     if (archive.layout.REMOVED.search(question_text + context_text) or unsupported_context
             or re.search(r'\[(?:\d{1,2})\s+marks?\]', context_text, re.I)):
         return 'shared context includes unsupported or scored material'
@@ -378,8 +434,8 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
                         if baseline_review else unrelated_leading_text(qdoc, unit['context_regions'], parent))
     if has_earlier_text:
         return 'shared context includes text before the official parent heading'
-    if baseline_review and (contains_raster(qdoc, [*unit['regions'], *unit['context_regions']])
-                            or contains_raster(sdoc, scheme['regions'])):
+    if baseline_review and (contains_raster(sdoc, scheme['regions'])
+                            or (not illustrated and contains_raster(qdoc, [*unit['regions'], *unit['context_regions']]))):
         return 'diagram or raster context awaits individual review'
     if strict_review:
         if labels_in_regions(qdoc, unit['regions'], positions) != [label] or labels_in_regions(
@@ -503,9 +559,18 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
     if len(by_label) != len(units):
         raise ValueError(f'{pid}: official question labels collide')
     selected, held = {}, Counter()
+    approved_source, approved_labels = TRILOGY_ILLUSTRATED_REVIEW.get(pid, ('', ''))
+    illustrated_labels = set(approved_labels.split()) if approved_source == source_hashes[0] else set()
     for q in pack['questions']:
         label = q.get('part_label')
         unit = by_label.get(label)
+        illustrated = label in illustrated_labels and shard in {'trilogy-2022', 'trilogy-2023-illustrated'}
+        if shard == 'trilogy-2023-illustrated' and not illustrated:
+            reason = 'part awaits individual illustrated-context review'
+            held[reason] += 1
+            if dispositions is not None:
+                dispositions[q['question_id']] = ledger_row(q, 'awaiting_review', reason)
+            continue
         if shard in ARCHIVE_SHARDS:
             reason = archive_boundary_hold(q, pack['questions'])
             if not reason and unit and re.search(r'\bcomplete the sentences?\b', unit['text'], re.I):
@@ -521,8 +586,9 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
                              verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES,
-                             baseline_review=shard == 'trilogy-2022')
-        if (shard == 'trilogy-2022' and isinstance(outcome, dict)
+                             baseline_review=shard in {'trilogy-2022', 'trilogy-2023-illustrated'},
+                             illustrated=illustrated)
+        if (shard == 'trilogy-2022' and not illustrated and isinstance(outcome, dict)
                 and label not in TRILOGY_2022_WRITTEN_REVIEW.get(paper['paper_code'], '').split()):
             outcome = TRILOGY_2022_CONTEXT_HOLDS.get((paper['paper_code'], label), 'part awaits individual context review')
         if isinstance(outcome, str):

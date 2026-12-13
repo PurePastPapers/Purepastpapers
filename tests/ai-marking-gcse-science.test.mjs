@@ -186,7 +186,7 @@ test('Synergy Paper 1F admits just the five independently approved parts', async
 });
 
 test('2022 Trilogy marks only checked parts across the seven reviewed papers', async () => {
-  const counts = { B1F: 10, B1H: 7, B2F: 1, B2H: 1, C1F: 11, C1H: 12, C2H: 10 };
+  const counts = { B1F: 20, B1H: 10, B2F: 5, B2H: 2, C1F: 18, C1H: 14, C2H: 10 };
   let scored = 0;
   for (const [component, count] of Object.entries(counts)) {
     const paper = 'AQA_8464_2022_JUNE_' + component;
@@ -202,7 +202,7 @@ test('2022 Trilogy marks only checked parts across the seven reviewed papers', a
     }
   }
   assert.equal(scored, 239);
-  for (const [component, suffix] of [['B1H', '03_3'], ['B2F', '02_9'], ['B2F', '03_5'], ['B2H', '06_3'], ['C2H', '06_5']]) {
+  for (const [component, suffix] of [['B1H', '03_3'], ['B1F', '02_8'], ['B2F', '03_5'], ['B2H', '06_3'], ['C2H', '06_5'], ['C2H', '04_1']]) {
     const paper = 'AQA_8464_2022_JUNE_' + component;
     const { questions } = await read(packPath(paper));
     const denied = questions.find(q => q.question_id === paper + '_Q' + suffix);
@@ -231,4 +231,28 @@ test('repaired Trilogy context and equation or rubric bytes are individually pin
   const wrongStem = { ...q, context: { ...q.context,
     stem_image_url: questions.find(item => item.part_label === '01.1').context.stem_image_url } };
   assert.equal(resolvePackQuestion(wrongStem, questions, bankFor(paper), false), null);
+});
+
+test('written responses can use pinned printed figures while missing or graphical responses stay held', async () => {
+  const papers = [
+    ['AQA_8464_2022_JUNE_B2F', '02.9', '03.5', 1],
+    ['AQA_8464_2023_JUNE_C1F', '03.7', '03.4', 3],
+    ['AQA_8464_2023_JUNE_B1F', '06.6', null, 2],
+  ];
+  for (const [paper, label, held, cap] of papers) {
+    const { questions } = await read(packPath(paper));
+    const q = questions.find(item => item.part_label === label);
+    const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, cap);
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    const contextAsset = q.context.stem_image_url.split('/').at(-1);
+    delete bundle.assets[contextAsset];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    if (held) {
+      const unavailable = questions.find(item => item.part_label === held);
+      assert.ok(unavailable);
+      assert.equal(resolvePackQuestion(unavailable, questions, bankFor(paper), false), null);
+    }
+  }
 });
