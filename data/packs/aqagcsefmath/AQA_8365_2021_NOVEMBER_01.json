@@ -162,7 +162,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q02_P02_scheme.webp"
       },
@@ -176,10 +176,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.65494,
-              0.9748,
-              0.69734
+              0.0705503,
+              0.6116971,
+              0.9037156,
+              0.6960281
             ]
           }
         ],
@@ -230,7 +230,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q03_P03_scheme.webp"
       },
@@ -244,10 +244,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.08346,
-              0.9748,
-              0.15508
+              0.0705503,
+              0.0819555,
+              0.9037156,
+              0.7399753
             ]
           }
         ],
@@ -584,7 +584,14 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q05_P08_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original sequence rule",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q05_P08_original_context_1.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a656e231a69d4067d5b87f75a4f8854515f824c494b963642766d7a4a4df3524",
@@ -613,7 +620,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 5,
+            "bbox": [
+              0.0739098,
+              0.0807678,
+              0.6853457,
+              0.1270905
+            ]
+          }
+        ]
       }
     },
     {
@@ -1147,7 +1165,14 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q12_P16_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original circle and tangent at A",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q12_P16_original_context_1.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a656e231a69d4067d5b87f75a4f8854515f824c494b963642766d7a4a4df3524",
@@ -1176,7 +1201,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0705503,
+              0.0783922,
+              0.9020359,
+              0.4691657
+            ]
+          }
+        ]
       }
     },
     {
@@ -1582,7 +1618,18 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q16_P22_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original polynomial f(x)",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q16_P22_original_context_1.webp"
+          },
+          {
+            "label": "Factor supplied in the paper",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q16_P22_original_context_2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a656e231a69d4067d5b87f75a4f8854515f824c494b963642766d7a4a4df3524",
@@ -1611,7 +1658,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 15,
+            "bbox": [
+              0.0671908,
+              0.07958,
+              0.6719075,
+              0.1235272
+            ]
+          },
+          {
+            "page": 15,
+            "bbox": [
+              0.4636162,
+              0.1306537,
+              0.6870255,
+              0.1603478
+            ]
+          }
+        ]
       }
     },
     {
@@ -1791,7 +1858,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q19_P25.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q19_P25_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q19_P25_scheme.webp"
       },
@@ -1805,10 +1872,10 @@
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.08303,
-              0.9748,
-              0.31757
+              0.0688705,
+              0.0772045,
+              0.9037156,
+              0.6853383
             ]
           }
         ],
@@ -2156,7 +2223,14 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q23_P30_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original circle and tangent diagram",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2021_NOVEMBER_01/Q23_P30_original_context_1.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a656e231a69d4067d5b87f75a4f8854515f824c494b963642766d7a4a4df3524",
@@ -2185,7 +2259,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0705503,
+              0.0783922,
+              0.9020359,
+              0.6188237
+            ]
+          }
+        ]
       }
     }
   ],

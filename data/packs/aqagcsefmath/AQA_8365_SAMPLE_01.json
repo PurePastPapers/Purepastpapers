@@ -87,7 +87,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q01_P01_scheme.webp"
       },
@@ -101,10 +101,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.11188,
-              0.9748,
-              0.19616
+              0.0621514,
+              0.0878943,
+              0.9020359,
+              0.2292379
             ]
           }
         ],
@@ -735,7 +735,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q08_P10.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q08_P10_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q08_P10_scheme.webp"
       },
@@ -749,10 +749,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.05659,
-              0.9748,
-              0.26344
+              0.0621514,
+              0.0510737,
+              0.9020359,
+              0.8195553
             ]
           }
         ],
@@ -1314,7 +1314,18 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q15_P18_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original curve and point A",
+            "image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q15_P18_original_context_1.webp"
+          },
+          {
+            "label": "Normal equation supplied in the paper",
+            "image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q15_P18_original_context_2.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "bebe33c75eca8759d012c4ae6021d2679b4f62f8d22ae0e36233df262ab7c725",
@@ -1343,7 +1354,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.065511,
+              0.0570125,
+              0.821407,
+              0.1104618
+            ]
+          },
+          {
+            "page": 14,
+            "bbox": [
+              0.6231942,
+              0.1140251,
+              0.7306994,
+              0.1401558
+            ]
+          }
+        ]
       }
     },
     {
@@ -1758,7 +1789,14 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q20_P24_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Identity supplied in part (a)",
+            "image_url": "assets/aqagcsefmath/AQA_8365_SAMPLE_01/Q20_P24_original_context_1.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "bebe33c75eca8759d012c4ae6021d2679b4f62f8d22ae0e36233df262ab7c725",
@@ -1787,7 +1825,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 19,
+            "bbox": [
+              0.2536451,
+              0.0605758,
+              0.4552174,
+              0.0938331
+            ]
+          }
+        ]
       }
     }
   ],
