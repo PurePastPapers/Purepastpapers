@@ -71,3 +71,33 @@ test('the printed alternative follow-through cases remain independently selectab
     }
   }
 });
+
+test('November 2020 places the blank Argand axes in part (c) and links the identity from part (b) to (d)', () => {
+  const { questions, part } = paperBank('2020_NOVEMBER_01');
+  const plotted = questions.get(part('Q06_U03'));
+  const proof = questions.get(part('Q06_U04'));
+  assert.match(plotted.content.question_image_url, /_with_response_grid\.webp$/);
+  assert.equal(plotted.provenance.source_regions.length, 2);
+  assert.equal(plotted.provenance.source_regions[1].page, 8);
+  assert.deepEqual(proof.provenance.context_regions, questions.get(part('Q06_U01')).provenance.context_regions);
+  assert.deepEqual(expandLinkedIds([part('Q06_U03')], questions), [part('Q06_U03')]);
+  assert.deepEqual(expandLinkedIds([part('Q06_U04')], questions), ['Q06_U02', 'Q06_U04'].map(part));
+});
+
+test('June 2022 Mechanics supplies the buffer, crate and rod prerequisites only where required', () => {
+  const { questions, part } = paperBank('2022_JUNE_3M');
+  for (const [suffixes, marks] of [
+    [['Q05_U01', 'Q05_U02'], [2, 2]],
+    [['Q08_U01', 'Q08_U02', 'Q08_U03'], [4, 2, 2]],
+    [['Q09_U03', 'Q09_U04'], [3, 6]],
+  ]) {
+    const ids = suffixes.map(part);
+    assert.deepEqual(expandLinkedIds([ids.at(-1)], questions), ids);
+    assert.deepEqual(ids.map(id => questions.get(id).marks), marks);
+  }
+  for (const suffix of ['Q04_U02', 'Q07_U03', 'Q07_U04', 'Q09_U02']) {
+    const id = part(suffix);
+    assert.deepEqual(expandLinkedIds([id], questions), [id]);
+    assert.match(questions.get(id).context.full_question_image_url, /_full\.webp$/);
+  }
+});
