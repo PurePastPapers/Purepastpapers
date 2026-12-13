@@ -398,7 +398,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q02_P05_scheme.webp"
       },
       "scheme_scope": "question",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The original daily cake-frequency table",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q02_cake_sales_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -436,7 +443,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.258932
+            ]
+          }
+        ]
       }
     },
     {
@@ -676,7 +694,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P09.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P09_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q03_P09_scheme.webp"
       },
@@ -690,10 +708,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.11528,
-              0.9748,
-              0.5207
+              0.0671908,
+              0.4751045,
+              0.9053954,
+              0.606946
             ]
           }
         ],
@@ -881,7 +899,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P12.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P12_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q04_P12_scheme.webp"
       },
@@ -895,10 +913,10 @@
           {
             "page": 6,
             "bbox": [
-              0.0252,
-              0.3957,
-              0.9748,
-              0.6254334
+              0.0671908,
+              0.3895857,
+              0.9053954,
+              0.7779837
             ]
           }
         ],
@@ -1327,7 +1345,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P18.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P18_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q06_P18_scheme.webp"
       },
@@ -1341,10 +1359,10 @@
           {
             "page": 9,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.41081
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.8041144
             ]
           }
         ],
@@ -2883,12 +2901,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P39.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P39_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q10_P39_scheme.webp"
       },
       "scheme_scope": "question",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The printed travel rule and both given weather probabilities",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q10_imran_travel_and_weather.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -2897,10 +2922,10 @@
           {
             "page": 17,
             "bbox": [
-              0.0252,
-              0.681,
-              0.9748,
-              0.7937734
+              0.0671908,
+              0.6746484,
+              0.9053954,
+              0.9133885
             ]
           }
         ],
@@ -2926,7 +2951,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 17,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1900418
+            ]
+          }
+        ]
       }
     },
     {
@@ -3173,12 +3209,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P43.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P43_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q11_P43_scheme.webp"
       },
       "scheme_scope": "question",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The printed Top and Bottom Reading ranges",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q11_blood_pressure_reading_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -3187,10 +3230,10 @@
           {
             "page": 19,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.2273634
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.4264063
             ]
           }
         ],
@@ -3207,7 +3250,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.29
+        "tag_confidence": 0.29,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.2993159
+            ]
+          }
+        ]
       }
     },
     {
@@ -3400,7 +3454,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/Q13_P46_scheme.webp"
       },
       "scheme_scope": "question",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The original birth and death rates and projected population change",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_1F/q13_original_town_population_claim.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "6c790cf33f4a3d30554b222623d0ed82a7c86faccbf5cca25d06e1af5fd38c72",
@@ -3438,7 +3499,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1377803
+            ]
+          }
+        ]
       }
     },
     {
