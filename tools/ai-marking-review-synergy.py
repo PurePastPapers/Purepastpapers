@@ -33,6 +33,7 @@ SHARDS = {
     'biology-2024': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2024, r'[12][FH]'),
     'chemistry-2023': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2023, r'[12][FH]'),
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
+    'trilogy-2021-biology': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2021, r'B[12][FH]'),
     'trilogy-2022': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2022, r'[BC][12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
     'trilogy-2023-illustrated': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
@@ -40,7 +41,8 @@ SHARDS = {
 }
 ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
-    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022', 'trilogy-2022', 'trilogy-2023-illustrated',
+    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
+    'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated',
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
@@ -72,6 +74,19 @@ ARCHIVE_VISUAL_HOLDS = {
 # These selected parts were independently checked for the meaning of the
 # prompt and its stem. A source replay alone cannot establish that a part
 # does not rely on a worked example, experiment, or stimulus elsewhere.
+TRILOGY_2021_BIOLOGY_REVIEW = {
+    'B1F': '02.7 02.8 02.9 03.2 03.3 03.8',
+    'B1H': '03.1 04.2 06.5',
+    'B2F': '01.3 01.5 02.2 02.3 02.8 05.1 05.2',
+    'B2H': '03.1 03.3 03.4 03.5 05.1 05.3 05.4 06.1',
+}
+TRILOGY_2021_BIOLOGY_HOLDS = {
+    ('B1F', '02.3'): 'microbiology practical outside this written review',
+    ('B1F', '03.7'): 'earlier flask setup is missing from the crop',
+    **{(form, label): 'earlier pondweed apparatus and method are missing from the crop'
+       for form, labels in (('B1F', ('05.3', '05.4', '05.5')), ('B1H', ('01.3', '01.4', '01.5')))
+       for label in labels},
+}
 TRILOGY_2022_WRITTEN_REVIEW = {
     'B1F': '03.2 03.3 04.3 04.4 04.7 05.3 05.6 06.1 06.3 06.4',
     'B1H': '01.3 01.6 02.1 02.3 02.4 04.1 06.1',
@@ -194,8 +209,8 @@ def covers_document(doc, qualification, year, component, is_scheme):
     matches_session = re.search(session, cover, re.I)
     # The 2022 question booklet can omit its human-readable exam date.
     # Its first-page identifier still encodes the series, qualification and tier.
-    if not matches_session and year == 2022 and not is_scheme:
-        matches_session = re.search(rf'\bJUN22{qualification}{re.escape(component)}01\b', cover, re.I)
+    if not matches_session and year in {2021, 2022} and not is_scheme:
+        matches_session = re.search(rf'\bJUN{year % 100:02}{qualification}{re.escape(component)}01\b', cover, re.I)
     return (re.search(rf'\b{qualification}\s*/\s*{printed_component}\b', cover) and matches_session
             and bool(re.search(r'\bmark scheme\b', cover, re.I)) == is_scheme)
 
@@ -492,7 +507,8 @@ def published_bundle(bank, pid):
 
 def audit(cache, fetch, bundles, shard, allow_published, selection, verified_choices=False, ledger=None):
     subject, bank, qualification, year, component = SHARDS[shard]
-    paper_pattern = re.compile(rf'AQA_{qualification}_{year}_JUNE_{component}')
+    series = 'NOVEMBER' if shard == 'trilogy-2021-biology' else 'JUNE'
+    paper_pattern = re.compile(rf'AQA_{qualification}_{year}_{series}_{component}')
     index = read(ROOT / 'data/packs/index.json')['packs']
     results, counts = {}, {}
     for entry in index:
@@ -550,6 +566,17 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
             or not covers_document(sdoc, qualification, year, paper['paper_code'], True)):
         raise ValueError(f'{pid}: official cover does not match paper identity')
     visual_holds = SYNERGY_VISUAL_HOLDS if shard == 'synergy-2025' else {}
+    trilogy_november = shard == 'trilogy-2021-biology'
+    if trilogy_november:
+        component = paper['paper_code']
+        # AQA's public November catalogue uses the June-version booklets.
+        # Require the matching November catalogue links as well as both covers.
+        code = f'{qualification}{component}'
+        if (paper.get('series') != 'November'
+                or any(f'.2021.november.AQA-{code}-{kind}-NOV21_PDF/' not in paper[field]
+                       for kind, field in (('QP', 'full_paper_pdf_url'), ('MS', 'full_mark_scheme_pdf_url')))):
+            raise ValueError(f'{pid}: publisher November catalogue links do not match')
+        visual_holds = TRILOGY_2021_BIOLOGY_HOLDS
     units = archive.layout.extract(qpath)['units']
     archive.extend_regions(qdoc, units)
     archive.restore_reviewed_source_regions(pid, source_hashes[0], units)
@@ -565,6 +592,8 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         label = q.get('part_label')
         unit = by_label.get(label)
         illustrated = label in illustrated_labels and shard in {'trilogy-2022', 'trilogy-2023-illustrated'}
+        if trilogy_november and paper['paper_code'] == 'B2H' and label in {'05.3', '05.4'}:
+            illustrated = not contains_raster(qdoc, [*unit['regions'], *unit['context_regions']]) if unit else False
         if shard == 'trilogy-2023-illustrated' and not illustrated:
             reason = 'part awaits individual illustrated-context review'
             held[reason] += 1
@@ -586,11 +615,17 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
                              verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES,
-                             baseline_review=shard in {'trilogy-2022', 'trilogy-2023-illustrated'},
+                             baseline_review=shard in {'trilogy-2021-biology', 'trilogy-2022', 'trilogy-2023-illustrated'},
                              illustrated=illustrated)
         if (shard == 'trilogy-2022' and not illustrated and isinstance(outcome, dict)
                 and label not in TRILOGY_2022_WRITTEN_REVIEW.get(paper['paper_code'], '').split()):
             outcome = TRILOGY_2022_CONTEXT_HOLDS.get((paper['paper_code'], label), 'part awaits individual context review')
+        if (trilogy_november and isinstance(outcome, dict)
+                and label not in TRILOGY_2021_BIOLOGY_REVIEW.get(paper['paper_code'], '').split()):
+            if dispositions is not None:
+                dispositions[q['question_id']] = ledger_row(q, 'awaiting_review', 'individual source review pending')
+            held['individual source review pending'] += 1
+            continue
         if isinstance(outcome, str):
             held[outcome] += 1
             if dispositions is not None:

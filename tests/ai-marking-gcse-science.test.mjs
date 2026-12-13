@@ -71,6 +71,36 @@ test('exact published crop passes and changed scheme bytes are held', async () =
 });
 
 
+test('2021 Trilogy holds missing apparatus and uses the exact repaired allele key and table', async () => {
+  const prefix = 'AQA_8464_2021_NOVEMBER_';
+  for (const [form, labels] of [['B1F', ['05_3', '05_4', '05_5']], ['B1H', ['01_3', '01_4', '01_5']]]) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    for (const label of labels) {
+      const q = questions.find(item => item.question_id === paper + '_Q' + label);
+      assert.ok(q);
+      assert.equal(resolvePackQuestion(q, questions, 'aqatrilogy', false), null);
+    }
+  }
+
+  for (const [form, labels, stem] of [['B2F', ['01_5'], 'CTX_18b7d897a9df9c5c.webp'],
+    ['B2H', ['05_3', '05_4'], 'CTX_c0548edc28851070.webp']]) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const bundle = await read(bundlePath(paper));
+    for (const label of labels) {
+      const q = questions.find(item => item.question_id === paper + '_Q' + label);
+      const official = resolvePackQuestion(q, questions, 'aqatrilogy', false);
+      assert.equal(official?.maxMarks, 1);
+      assert.ok(official.references.some(ref => ref.name === stem));
+      assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+      const substitute = structuredClone(bundle);
+      substitute.assets[stem] = bundle.assets[`Q${label}_scheme.webp`];
+      assert.equal(await loadOfficialImages(official, async () => Response.json(substitute)), null);
+    }
+  }
+});
+
 test('the 2023 Trilogy calculation requiring a separately issued equations sheet stays held', async () => {
   const paper = 'AQA_8464_2023_JUNE_P1F';
   const { questions } = await read(packPath(paper));

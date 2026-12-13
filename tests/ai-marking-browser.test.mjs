@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2021 Trilogy restored allele definitions', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2F', '_Q01_5',
+    'The genotype is tt.', 'picker'],
+  ['2021 Trilogy restored reaction-time table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2H', '_Q05_4',
+    'Exclude pair 8. The other results add to 0.210 s, which divided by seven is 0.030 s.', 'picker', 'Higher'],
   ['Environmental Science isolated conservation table', 'aqaalenvsci', 'AQA_ALEVEL_ENVSCI_7447', 'AQA_7447_2025_JUNE_02', '_Q04_1',
     'D is critically endangered and most at risk of extinction. Fragmentation isolates its populations and restricts gene flow. It is endemic, so loss in this area would mean global extinction.', 'picker'],
   ['AQA Level 2 Further Maths complete coordinate scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_01', '_Q10_P13',
