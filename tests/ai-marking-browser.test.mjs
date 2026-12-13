@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2022 Trilogy repaired bean results', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_B2F', '_Q02_9',
+    'Bean plants were shorter in the acid soil.', 'picker'],
+  ['2023 Trilogy printed bar chart', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2023_JUNE_B1F', '_Q06_6',
+    'Smokers had babies with lower birth mass. Across the categories, higher BMI was associated with higher birth mass.', 'picker'],
   ['2022 Trilogy restored word equation', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_2',
     'Sodium chloride.', 'picker'],
   ['2022 Trilogy restored calculation rubric', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_3',

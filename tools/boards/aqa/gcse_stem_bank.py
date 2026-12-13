@@ -266,8 +266,43 @@ def restore_trilogy_2022_context(paper_id, question_sha, units):
             part['regions'] = [{'page': 7, 'bbox': [0.07008, 0.196195, 0.903079, 0.458476]}]
 
 
+# Exact earlier stimuli omitted or attributed to the wrong part by the
+# archive extractor. These regions contain no scored response from another part.
+TRILOGY_2022_BEAN_METHOD = {'page': 10, 'bbox': [0.07008, 0.073903, 0.903079, 0.327405]}
+TRILOGY_2022_BEAN_RESULTS = {'page': 11, 'bbox': [0.07008, 0.073618, 0.903079, 0.416]}
+TRILOGY_2022_ILLUSTRATED_CONTEXT = {
+    ('AQA_8464_2022_JUNE_B1F', 'ac28d2ebee3b0fca06175b003f4b9faf562e7824cdc1b2ef16a78cc7b6a38a79'): {
+        '02.7': [{'page': 9, 'bbox': [0.07008, 0.073618, 0.903079, 0.568425]}],
+    },
+    ('AQA_8464_2022_JUNE_B2F', 'eee13c6ce15e96ad0719ebfada4e340869952075596be8ea9114eb08353f2222'): {
+        '02.7': [TRILOGY_2022_BEAN_METHOD],
+        '02.8': [TRILOGY_2022_BEAN_RESULTS],
+        '02.9': [TRILOGY_2022_BEAN_METHOD, TRILOGY_2022_BEAN_RESULTS],
+    },
+    ('AQA_8464_2022_JUNE_C1F', '67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9'): {
+        '03.8': [{'page': 13, 'bbox': [0.07008, 0.073267, 0.903079, 0.319065]}],
+    },
+}
+
+
+def restore_trilogy_2022_illustrated_context(paper_id, question_sha, units):
+    review = TRILOGY_2022_ILLUSTRATED_CONTEXT.get((paper_id, question_sha), {})
+    for part in units:
+        label = part['label']
+        if label not in review:
+            continue
+        part['context_regions'] = list(review[label])
+        # Complete the copper count, total, and percentage response fields.
+        # End above the 03.9 heading on the same official page.
+        if paper_id == 'AQA_8464_2022_JUNE_C1F' and label == '03.8' and part['regions'] == [
+            {'page': 13, 'bbox': [0.07008, 0.339511, 0.903079, 0.412567]},
+        ]:
+            part['regions'] = [{'page': 13, 'bbox': [0.07008, 0.339511, 0.903079, 0.620]}]
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
     restore_trilogy_2022_context(paper_id, question_sha, units)
+    restore_trilogy_2022_illustrated_context(paper_id, question_sha, units)
     restore_reviewed_biology_regions(paper_id, question_sha, units)
     for unit in units:
         regions = synergy_reviewed_stem(paper_id, question_sha, unit['label'])
