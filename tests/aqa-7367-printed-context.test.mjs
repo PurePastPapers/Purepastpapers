@@ -50,3 +50,23 @@ test('AQA 7367 keeps a single complete vector and the marked sketch workspaces',
     assert.equal(q.context.stem_image_url, undefined, q.question_id);
   }
 });
+
+test('AQA 7367 later parts include their original printed mathematical results', () => {
+  const cases = [
+    ['2022_JUNE_01', 'Q12_U04', 23, 'Q12_printed_cosine_definition.webp', 3],
+    ['2023_JUNE_02', 'Q16_U02', 22, 'Q16_printed_general_motion_equation.webp', 6],
+    ['2024_JUNE_02', 'Q20_U02', 28, 'Q20_printed_recurrence.webp', 3],
+    ['2025_JUNE_01', 'Q11_U02', 12, 'Q11_printed_second_derivative.webp', 4],
+    ['2025_JUNE_01', 'Q14_U02', 18, 'Q14_printed_inverse_coth_identity.webp', 3],
+    ['2025_JUNE_02', 'Q10_U03', 12, 'Q10_printed_range.webp', 3],
+  ];
+  for (const [paper, partId, page, image, marks] of cases) {
+    const q = part(paper, partId);
+    assert.equal(q.marks, marks, q.question_id);
+    assert.equal(q.scheme_scope, 'part', q.question_id);
+    assert.equal(q.provenance.context_regions.at(-1).page, page, q.question_id);
+    assert.ok(q.context.intros.at(-1).image_url.endsWith('/' + image), q.question_id);
+    assert.ok(q.context.full_question_image_url.endsWith('_full.webp'), q.question_id);
+  }
+  assert.equal(part('2022_JUNE_01', 'Q12_U04').context.stem_image_url, undefined);
+});
