@@ -300,7 +300,32 @@ def restore_trilogy_2022_illustrated_context(paper_id, question_sha, units):
             part['regions'] = [{'page': 13, 'bbox': [0.07008, 0.339511, 0.903079, 0.620]}]
 
 
+# The printed allele key and complete reaction-time table belong to these
+# specific parts. The bounding boxes stop before the next scored label.
+TRILOGY_2021_CONTEXT = {
+    ('AQA_8464_2021_NOVEMBER_B2F', '57edbc18e5d524895a1260aedb45494533162dd08296d5dcee2616ef4b33dc49'): (
+        ('01.5',), {'page': 4, 'bbox': [0.07008, 0.337324, 0.903077, 0.394337]},
+    ),
+    ('AQA_8464_2021_NOVEMBER_B2H', '69334cf184a6b56f901370d4caca63a2e4ef03053f9cec6dc77e6e12d027b07d'): (
+        ('05.3', '05.4'), {'page': 18, 'bbox': [0.07008, 0.073047, 0.903077, 0.437096]},
+    ),
+}
+
+
+def restore_trilogy_2021_context(paper_id, question_sha, units):
+    repair = TRILOGY_2021_CONTEXT.get((paper_id, question_sha))
+    if not repair:
+        return
+    labels, region = repair
+    for unit in units:
+        if unit['label'] in labels:
+            unit['context_regions'] = [
+                original for original in unit['context_regions'] if original['page'] != region['page']
+            ] + [region]
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
+    restore_trilogy_2021_context(paper_id, question_sha, units)
     restore_trilogy_2022_context(paper_id, question_sha, units)
     restore_trilogy_2022_illustrated_context(paper_id, question_sha, units)
     restore_reviewed_biology_regions(paper_id, question_sha, units)
