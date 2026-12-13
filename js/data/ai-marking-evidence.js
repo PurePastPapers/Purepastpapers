@@ -225,7 +225,7 @@ function reviewedAqaLevel2FurtherMathsCrops(q) {
   const [prompt, rubric] = Object.keys(part.assets);
   const prefix = `assets/aqagcsefmath/${q.paper_id}/`;
   if (q.question_number !== number || q.parent_question_id !== parent ||
-      q.question_id !== q.paper_id + '_' + prompt.slice(0, -5) ||
+      !q.question_id.startsWith(parent + '_P') ||
       q.content?.question_image_url !== prefix + prompt ||
       q.content?.mark_scheme_image_url !== prefix + rubric ||
       q.content.question_html || q.content.mark_scheme_html) return null;
@@ -235,8 +235,8 @@ function reviewedAqaLevel2FurtherMathsCrops(q) {
   const context = q.context || {};
   const resources = context.official_resources;
   if (paper.insert
-    ? Object.keys(context).length !== 1 || resources?.length !== 1 ||
-      resources[0].label !== 'Insert' || resources[0].url !== paper.insert ||
+    ? Object.keys(context).length !== 1 || !Array.isArray(resources) || resources.length !== 1 ||
+      resources[0]?.label !== 'Insert' || resources[0].url !== paper.insert ||
       Object.keys(resources[0]).length !== 2
     : Object.keys(context).length !== 0) return null;
 

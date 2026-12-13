@@ -118,6 +118,8 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['AQA Level 2 Further Maths restored matrix options', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_01', '_Q03_P04',
+    'The matrix is [[0, -1], [-1, 0]].', 'picker'],
   ['AQA Level 2 Further Maths cuboid proof', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_02', '_Q09_P11',
     'Four edges of each length gives 24x + 8y = 300. Then 2y = 75 − 6x, so y = (75 − 6x)/2.', 'picker'],
   ['AQA Level 2 Further Maths sequence', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_02', '_Q10_P11',

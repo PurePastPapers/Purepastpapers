@@ -10,13 +10,15 @@ import { createTestSnapshot, pinTestCrops, resolveTestSnapshot, scoreTestSnapsho
 const bank = 'aqagcsefmath';
 const subject = 'AQA_GCSE_FMATH_8365';
 const cuboid = 'AQA_8365_2023_JUNE_02_Q09_P11';
+const matricesA = 'AQA_8365_2023_JUNE_01_Q03_P04';
+const matricesB = 'AQA_8365_2023_JUNE_01_Q03_P05';
 const expansion = 'AQA_8365_2024_JUNE_02_Q13_P16';
 const packPath = paper => `/data/packs/${bank}/${paper}.json`;
 const bundlePath = paper => `/data/${bank}-assets/${paper}.json`;
 const read = async path => JSON.parse(await readFile(new URL('..' + path, import.meta.url), 'utf8'));
 
 test('AQA 8365 admits exactly the source-replayed parts with matching caps, sources and crop bytes', async () => {
-  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [7, 11, 11]);
+  assert.deepEqual(Object.values(review).map(paper => Object.keys(paper.parts).length), [8, 12, 11, 7, 13, 11, 9, 11]);
   const { packs } = await read('/data/packs/index.json');
   const scope = packs.filter(entry => entry.subject_id === subject && entry.enabled !== false);
   assert.equal(scope.length, 12);
@@ -67,6 +69,7 @@ test('assumed inserts, scope changes, incorrect bytes and unresolved graphics fa
     { depends_on_question_ids: [paper + '_Q02_P02'] },
     { provenance: { ...q.provenance, mark_scheme_sha256: '0'.repeat(64) } },
     { context: {} },
+    { context: { official_resources: [null] } },
     { context: { official_resources: [{ label: 'Insert', url: 'https://example.test/insert.pdf' }] } },
     { context: { ...q.context, stem_image_url: q.content.question_image_url } },
     { content: { ...q.content, mark_scheme_image_url: q.content.question_image_url } },
@@ -80,21 +83,36 @@ test('assumed inserts, scope changes, incorrect bytes and unresolved graphics fa
   }
 });
 
-test('both exact scheme repairs preserve existing saved assessment IDs, prompt and caps', async () => {
-  for (const [qid, maxMarks, suffix] of [[cuboid, 2, '_complete_scheme.webp'], [expansion, 3, '_reviewed_scheme.webp']]) {
+test('exact prompt and rubric repairs preserve saved assessments and caps', async () => {
+  const repairs = [
+    [cuboid, 2, 'mark_scheme_image_url', '_complete_scheme.webp', '_scheme.webp', 'scheme_regions', [
+      {page: 16, bbox: [0.0252, 0.10134, 0.9748, 0.68005]},
+      {page: 17, bbox: [0.0252, 0.10617, 0.9748, 0.13347]},
+    ]],
+    [expansion, 3, 'mark_scheme_image_url', '_reviewed_scheme.webp', '_scheme.webp', 'scheme_regions', [
+      {page: 18, bbox: [0.0252, 0.09792, 0.9748, 0.86918]},
+      {page: 19, bbox: [0.0252, 0.1007, 0.9748, 0.12806]},
+    ]],
+    [matricesA, 1, 'question_image_url', '_complete_options.webp', '.webp', 'question_regions', [
+      {page: 3, bbox: [0.0252, 0.35705, 0.9748, 0.39945]},
+    ]],
+    [matricesB, 2, 'question_image_url', '_isolated.webp', '.webp', 'question_regions', [
+      {page: 3, bbox: [0.0252, 0.42092, 0.9748, 0.6657]},
+    ]],
+  ];
+  for (const [qid, maxMarks, imageKey, suffix, legacySuffix, regionKey, previousRegions] of repairs) {
     const paper = qid.slice(0, qid.lastIndexOf('_Q'));
     const pack = await read(packPath(paper));
     const { assets } = await read(bundlePath(paper));
     const current = pack.questions.find(item => item.question_id === qid);
-    const oldPath = current.content.mark_scheme_image_url.replace(suffix, '_scheme.webp');
-    assert.notEqual(oldPath, current.content.mark_scheme_image_url);
-    const previousRegions = qid === cuboid
-      ? [{"page":16,"bbox":[0.0252,0.10134,0.9748,0.68005]},{"page":17,"bbox":[0.0252,0.10617,0.9748,0.13347]}]
-      : [{"page":18,"bbox":[0.0252,0.09792,0.9748,0.86918]},{"page":19,"bbox":[0.0252,0.1007,0.9748,0.12806]}];
+    const oldPath = current.content[imageKey].replace(suffix, legacySuffix);
+    assert.notEqual(oldPath, current.content[imageKey]);
     const prior = { ...current,
-      content: { ...current.content, mark_scheme_image_url: oldPath },
-      provenance: { ...current.provenance, scheme_regions: previousRegions },
+      content: { ...current.content, [imageKey]: oldPath },
+      provenance: { ...current.provenance, [regionKey]: previousRegions },
     };
+    assert.equal(aiMarkingCandidate(prior), false, qid);
+    assert.equal(aiMarkingCandidate(current), qid !== expansion, qid);
     const bundle = q => ({
       subject: { subject_id: subject },
       papersById: new Map(pack.papers.map(item => [item.paper_id, item])),
