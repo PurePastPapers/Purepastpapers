@@ -118,7 +118,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q01_P01.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q01_P01_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q01_P01_scheme.webp"
    },
@@ -139,10 +139,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.05547,
-       0.9748,
-       0.19271
+       0.0705503,
+       0.1164006,
+       0.9020359,
+       0.2529932
       ]
      }
     ],
@@ -193,7 +193,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q02_P02.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q02_P02_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q02_P02_scheme.webp"
    },
@@ -214,10 +214,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.27077,
-       0.9748,
-       0.35149
+       0.0705503,
+       0.2672463,
+       0.9020359,
+       0.3990878
       ]
      }
     ],
@@ -268,7 +268,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q03_P03.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q03_P03_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q03_P03_scheme.webp"
    },
@@ -289,10 +289,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.41689,
-       0.9748,
-       0.71416
+       0.0705503,
+       0.4157165,
+       0.9020359,
+       0.7625428
       ]
      }
     ],
@@ -343,7 +343,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q04_P04.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q04_P04_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q04_P04_scheme.webp"
    },
@@ -364,10 +364,10 @@
      {
       "page": 2,
       "bbox": [
-       0.0252,
-       0.7841,
-       0.9748,
-       0.84943
+       0.0705503,
+       0.7803592,
+       0.9020359,
+       0.895572
       ]
      }
     ],
@@ -513,6 +513,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original flower order record",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q05_flower_order.webp"
+     }
     ]
    },
    "provenance": {
@@ -543,7 +549,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 3,
+      "bbox": [
+       0.1612578,
+       0.0760167,
+       0.9003561,
+       0.3860224
+      ]
+     }
+    ]
    }
   },
   {
@@ -661,7 +678,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q05_P08.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q05_P08_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q05_P08_scheme.webp"
    },
@@ -682,10 +699,19 @@
      {
       "page": 4,
       "bbox": [
-       0.0252,
-       0.07814,
-       0.9748,
-       0.32249
+       0.0705503,
+       0.074829,
+       0.9020359,
+       0.3266344
+      ]
+     },
+     {
+      "page": 4,
+      "bbox": [
+       0.152859,
+       0.6461422,
+       0.6047168,
+       0.7304732
       ]
      }
     ],
@@ -916,6 +942,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original class homework table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q06_homework_table.webp"
+     }
     ]
    },
    "provenance": {
@@ -955,7 +987,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 6,
+      "bbox": [
+       0.1612578,
+       0.0760167,
+       0.8298058,
+       0.209046
+      ]
+     }
+    ]
    }
   },
   {
@@ -1000,6 +1043,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original class homework table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q06_homework_table.webp"
+     }
     ]
    },
    "provenance": {
@@ -1039,7 +1088,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.53
+    "tag_confidence": 0.53,
+    "context_regions": [
+     {
+      "page": 6,
+      "bbox": [
+       0.1612578,
+       0.0760167,
+       0.8298058,
+       0.209046
+      ]
+     }
+    ]
    }
   },
   {
@@ -1084,6 +1144,16 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original class homework table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q06_homework_table.webp"
+     },
+     {
+      "label": "Original statement about homework completion",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q06_homework_claim.webp"
+     }
     ]
    },
    "provenance": {
@@ -1114,7 +1184,27 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.56
+    "tag_confidence": 0.56,
+    "context_regions": [
+     {
+      "page": 6,
+      "bbox": [
+       0.1612578,
+       0.0760167,
+       0.8298058,
+       0.209046
+      ]
+     },
+     {
+      "page": 6,
+      "bbox": [
+       0.1612578,
+       0.5855663,
+       0.8516428,
+       0.6366401
+      ]
+     }
+    ]
    }
   },
   {
@@ -1149,7 +1239,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q07_P14.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q07_P14_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q07_P14_scheme.webp"
    },
@@ -1170,10 +1260,10 @@
      {
       "page": 7,
       "bbox": [
-       0.0252,
-       0.19735,
-       0.9748,
-       0.40166
+       0.0705503,
+       0.2767484,
+       0.9020359,
+       0.467978
       ]
      }
     ],
@@ -1328,6 +1418,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original charity-shop diagram",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q08_charity_shop_chart.webp"
+     }
     ]
    },
    "provenance": {
@@ -1367,7 +1463,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 8,
+      "bbox": [
+       0.1612578,
+       0.363455,
+       0.8415642,
+       0.7233467
+      ]
+     }
+    ]
    }
   },
   {
@@ -1401,7 +1508,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q09_P17.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q09_P17_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q09_P17_scheme.webp"
    },
@@ -1422,10 +1529,10 @@
      {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.24491,
-       0.9748,
-       0.58589
+       0.0705503,
+       0.3242588,
+       0.9020359,
+       0.6793995
       ]
      }
     ],
@@ -1796,6 +1903,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original world birth-rate map and legend",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q10_birth_rate_map.webp"
+     }
     ]
    },
    "provenance": {
@@ -1835,7 +1948,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 10,
+      "bbox": [
+       0.0705503,
+       0.2411156,
+       0.9020359,
+       0.5926929
+      ]
+     }
+    ]
    }
   },
   {
@@ -1869,7 +1993,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P23.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P23_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q10_P23_scheme.webp"
    },
@@ -1879,6 +2003,12 @@
      {
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
+     }
+    ],
+    "intros": [
+     {
+      "label": "Original country birth-rate table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q10_birth_rate_table.webp"
      }
     ]
    },
@@ -1890,10 +2020,10 @@
      {
       "page": 12,
       "bbox": [
-       0.0252,
-       0.07814,
-       0.9748,
-       0.17226
+       0.0705503,
+       0.074829,
+       0.9020359,
+       0.4074021
       ]
      }
     ],
@@ -1919,7 +2049,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 11,
+      "bbox": [
+       0.1612578,
+       0.3777081,
+       0.9020359,
+       0.7352243
+      ]
+     }
+    ]
    }
   },
   {
@@ -2048,6 +2189,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original country birth-rate table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q10_birth_rate_table.webp"
+     }
     ]
    },
    "provenance": {
@@ -2078,7 +2225,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 11,
+      "bbox": [
+       0.1612578,
+       0.3777081,
+       0.9020359,
+       0.7352243
+      ]
+     }
+    ]
    }
   },
   {
@@ -2123,6 +2281,16 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original approximate population and formula",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q10_germany_population.webp"
+     },
+     {
+      "label": "Original country birth-rate table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q10_birth_rate_table.webp"
+     }
     ]
    },
    "provenance": {
@@ -2153,7 +2321,27 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 13,
+      "bbox": [
+       0.159578,
+       0.074829,
+       0.7290197,
+       0.2149848
+      ]
+     },
+     {
+      "page": 11,
+      "bbox": [
+       0.1612578,
+       0.3777081,
+       0.9020359,
+       0.7352243
+      ]
+     }
+    ]
    }
   },
   {
@@ -2441,6 +2629,14 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "figures": [
+     {
+      "label": "Table 1. Film releases and certificates",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_insert_table_1.webp",
+      "source": "insert",
+      "official_url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf#page=2"
+     }
     ]
    },
    "provenance": {
@@ -2480,7 +2676,19 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.39
+    "tag_confidence": 0.39,
+    "insert_source_sha256": "4f3b40312d7500b23fefedbb7f8ee1595ec08ffe72dc5d28fc8fc91c1952cfde",
+    "insert_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.0789491,
+       0.07958,
+       0.8449237,
+       0.3895857
+      ]
+     }
+    ]
    }
   },
   {
@@ -2514,7 +2722,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P31.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P31_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P31_scheme.webp"
    },
@@ -2524,6 +2732,14 @@
      {
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
+     }
+    ],
+    "figures": [
+     {
+      "label": "Table 1. Film releases and certificates",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_insert_table_1.webp",
+      "source": "insert",
+      "official_url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf#page=2"
      }
     ]
    },
@@ -2535,10 +2751,19 @@
      {
       "page": 16,
       "bbox": [
-       0.0252,
-       0.45763,
-       0.9748,
-       0.57163
+       0.0705503,
+       0.4525371,
+       0.9020359,
+       0.5736887
+      ]
+     },
+     {
+      "page": 17,
+      "bbox": [
+       0.1562185,
+       0.0760167,
+       0.9003561,
+       0.4810433
       ]
      }
     ],
@@ -2564,7 +2789,19 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "insert_source_sha256": "4f3b40312d7500b23fefedbb7f8ee1595ec08ffe72dc5d28fc8fc91c1952cfde",
+    "insert_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.0789491,
+       0.07958,
+       0.8449237,
+       0.3895857
+      ]
+     }
+    ]
    }
   },
   {
@@ -2598,7 +2835,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P32.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P32_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q13_P32_scheme.webp"
    },
@@ -2619,10 +2856,10 @@
      {
       "page": 17,
       "bbox": [
-       0.0252,
-       0.07602,
-       0.9748,
-       0.75193
+       0.0705503,
+       0.497672,
+       0.9020359,
+       0.7494774
       ]
      }
     ],
@@ -2684,6 +2921,14 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "figures": [
+     {
+      "label": "Table 2. Films watched in Northtown",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_insert_table_2.webp",
+      "source": "insert",
+      "official_url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf#page=2"
+     }
     ]
    },
    "provenance": {
@@ -2723,7 +2968,19 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.35
+    "tag_confidence": 0.35,
+    "insert_source_sha256": "4f3b40312d7500b23fefedbb7f8ee1595ec08ffe72dc5d28fc8fc91c1952cfde",
+    "insert_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.0772694,
+       0.4169042,
+       0.8852382,
+       0.5974439
+      ]
+     }
+    ]
    }
   },
   {
@@ -2768,6 +3025,14 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "figures": [
+     {
+      "label": "Table 2. Films watched in Northtown",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_insert_table_2.webp",
+      "source": "insert",
+      "official_url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf#page=2"
+     }
     ]
    },
    "provenance": {
@@ -2798,7 +3063,19 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.45
+    "tag_confidence": 0.45,
+    "insert_source_sha256": "4f3b40312d7500b23fefedbb7f8ee1595ec08ffe72dc5d28fc8fc91c1952cfde",
+    "insert_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.0772694,
+       0.4169042,
+       0.8852382,
+       0.5974439
+      ]
+     }
+    ]
    }
   },
   {
@@ -2843,6 +3120,20 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original conclusion about 18-certificate films",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_northtown_claim.webp"
+     }
+    ],
+    "figures": [
+     {
+      "label": "Table 2. Films watched in Northtown",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q13_insert_table_2.webp",
+      "source": "insert",
+      "official_url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf#page=2"
+     }
     ]
    },
    "provenance": {
@@ -2882,7 +3173,30 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.37
+    "tag_confidence": 0.37,
+    "context_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.1578983,
+       0.2458666,
+       0.893637,
+       0.2814994
+      ]
+     }
+    ],
+    "insert_source_sha256": "4f3b40312d7500b23fefedbb7f8ee1595ec08ffe72dc5d28fc8fc91c1952cfde",
+    "insert_regions": [
+     {
+      "page": 2,
+      "bbox": [
+       0.0772694,
+       0.4169042,
+       0.8852382,
+       0.5974439
+      ]
+     }
+    ]
    }
   },
   {
@@ -3645,9 +3959,9 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P45.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P45_reviewed_prompt.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P45_scheme.webp"
+    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P45_reviewed_scheme.webp"
    },
    "scheme_scope": "part",
    "context": {
@@ -3655,6 +3969,12 @@
      {
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
+     }
+    ],
+    "intros": [
+     {
+      "label": "Original sector pay and CPI graph, base and key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q17_ons_pay_chart.webp"
      }
     ]
    },
@@ -3666,10 +3986,10 @@
      {
       "page": 24,
       "bbox": [
-       0.0252,
-       0.64,
-       0.9748,
-       0.72079
+       0.0705503,
+       0.6342646,
+       0.9020359,
+       0.7661061
       ]
      }
     ],
@@ -3677,16 +3997,27 @@
      {
       "page": 29,
       "bbox": [
-       0.02519,
-       0.45648,
-       0.97481,
-       0.76611
+       0.0739024,
+       0.4216553,
+       0.9221002,
+       0.492921
       ]
      }
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.1478197,
+       0.0736412,
+       0.9020359,
+       0.5059863
+      ]
+     }
+    ]
    }
   },
   {
@@ -3722,7 +4053,7 @@
     "question_html": "",
     "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P46.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P46_scheme.webp"
+    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/Q17_P46_reviewed_scheme.webp"
    },
    "scheme_scope": "part",
    "context": {
@@ -3730,6 +4061,12 @@
      {
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
+     }
+    ],
+    "intros": [
+     {
+      "label": "Original sector pay and CPI graph, base and key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q17_ons_pay_chart.webp"
      }
     ]
    },
@@ -3750,27 +4087,38 @@
     ],
     "scheme_regions": [
      {
-      "page": 30,
+      "page": 29,
       "bbox": [
-       0.02519,
-       0.15838,
-       0.97481,
-       0.90567
+       0.0739024,
+       0.5238027,
+       0.9221002,
+       0.761355
       ]
      },
      {
-      "page": 31,
+      "page": 30,
       "bbox": [
-       0.02519,
-       0.14551,
-       0.97481,
-       0.1728
+       0.075582,
+       0.1520335,
+       0.9237798,
+       0.9133885
       ]
      }
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.1478197,
+       0.0736412,
+       0.9020359,
+       0.5059863
+      ]
+     }
+    ]
    }
   },
   {
@@ -3815,6 +4163,12 @@
       "label": "Insert",
       "url": "https://cdn.sanity.io/files/p28bar15/green/a703e82c0ef4fed96b1d3a3b18040ac82e6a05c7.pdf"
      }
+    ],
+    "intros": [
+     {
+      "label": "Original sector pay and CPI graph, base and key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1F/q17_ons_pay_chart.webp"
+     }
     ]
    },
    "provenance": {
@@ -3845,7 +4199,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.1478197,
+       0.0736412,
+       0.9020359,
+       0.5059863
+      ]
+     }
+    ]
    }
   }
  ],
