@@ -2,6 +2,12 @@
 // Identities, marks and official documents match. Updated crops require both exact
 // pin hashes. Historic editable snapshots can have more than one reviewed version.
 export const sourceAuditSnapshotRevisions = {
+  AQA_7367_2020_NOVEMBER_01_Q06_U03: [{"before":"72e74e42bbe7c5fdfae03d97241c5af6c564c809aeba6ea5039a31918cba6ecf","after":"d92b55e402059082203eca9151b877b243cae9e047b00eeea649e6711c4b60c1","compatibleCrops":["82c0fce38643afaa603c1796a53a34f6859680ad41c9d8f4f7085aedeb4cdf36","39667ee39ca1cc24d01050f1be9cbff027c0445c9284ccaa333c23837bd0b27b"]}],
+  AQA_7367_2020_NOVEMBER_01_Q06_U04: [{"before":"7fa4bb20d520dbdef2feab3d01099a4ed0c18b39456898df071b37657194e91f","after":"e82a82a9adeb59156045314d20fc19cd78308106ca708aba15d2c2850fd27102","compatibleCrops":["9377d1bd848a5cecd9fe44841ba1af3ba552ab77a52d32f5bb1ee1656244f77d","d1769a24dc8f9e5fd4910e522d3f491a65fe329c25eaa2e93a9588fb319ad786"]}],
+  AQA_7367_2022_JUNE_3M_Q05_U02: [{"before":"01b75475474b79dcf6a4b7a96c25041a2ce93cac3c0f09b8bca7b4ba9d660408","after":"97a59ac31e40966990fc1ae895d0365fcded4e3a9e58163e619795b1bfe2f34a"}],
+  AQA_7367_2022_JUNE_3M_Q08_U02: [{"before":"908a90994b9b55b51252e616d4d40c8580a95a1d5fbeaac65cecdabf1960030a","after":"811d9332e2a27651bc22ef51cbcd0691864b1defa9607e39e6b14ff24f936322"}],
+  AQA_7367_2022_JUNE_3M_Q08_U03: [{"before":"747fd2cda40fccd713f2eb73326dd503dcfb0a8d601c7681b38d8b7048509ab7","after":"f87509ce977b9b3ae88b3ef77425eb6d45c966351ebf4387e5432a839e6211ca"}],
+  AQA_7367_2022_JUNE_3M_Q09_U04: [{"before":"56fd6a42994195c4b60064269dd0ed0e468453be7ff8b9422a4ce61b27bfe35a","after":"051c75736fdc46e951157611d965862b1c939401d62c82af85b03bc69bc3f56b"}],
   AQA_7037_2021_NOVEMBER_01_Q03_P02: [{"before":"0f79a6cf0bc6743fff3931ec45a4c2ad52a42c9c04b9501d444092a0011284ba","after":"2d9939e714f5118ea340efd0fa347966d9b701029aa07f66c3b6b0aadf2f7681"}],
   AQA_7037_2021_NOVEMBER_01_Q02_P01: [{"before":"c493681e5e952000b17bf2940e4d50471338095b4697cdebbc04762e92ce3c72","after":"02125d244982875f6b17cf0ad5b9816b4bd6b4d5e4fca4d127326e7788fce8c9"}],
   AQA_7037_2021_NOVEMBER_01_Q02_P03: [{"before":"bfb9bfd84d45659b996bec5c235211f2365a1c8aaa6d5f554cc1d1291fcabb40","after":"f5e139e234c8a91283ec39996ed199fe9b4d06b163c0a71586b02aa28e6ac5a0"}],

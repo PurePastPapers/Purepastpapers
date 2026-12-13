@@ -1005,7 +1005,7 @@
       },
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_U03.webp",
+        "question_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_U03_with_response_grid.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_U03_scheme.webp"
       },
@@ -1032,6 +1032,15 @@
               0.5595548,
               0.9092858,
               0.6045775
+            ]
+          },
+          {
+            "page": 8,
+            "bbox": [
+              0.2536638,
+              0.6105311,
+              0.7341133,
+              0.9086698
             ]
           }
         ],
@@ -1104,7 +1113,7 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/6f5b5c318c90f8c3a654c84317c8f9bcc780430f.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_U04_context.webp",
+        "stem_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_U01_context.webp",
         "full_question_image_url": "assets/aqaalfmath/AQA_7367_2020_NOVEMBER_01/Q06_full.webp"
       },
       "content": {
@@ -1148,15 +1157,6 @@
               0.9092858,
               0.1279526
             ]
-          },
-          {
-            "page": 8,
-            "bbox": [
-              0.0755952,
-              0.612755,
-              0.9092858,
-              0.9047013
-            ]
           }
         ],
         "scheme_regions": [
@@ -1176,7 +1176,10 @@
       },
       "part_label": "(d)",
       "scheme_part": "(d)",
-      "parent_question_id": "AQA_7367_2020_NOVEMBER_01_Q06"
+      "parent_question_id": "AQA_7367_2020_NOVEMBER_01_Q06",
+      "depends_on_question_ids": [
+        "AQA_7367_2020_NOVEMBER_01_Q06_U02"
+      ]
     },
     {
       "question_id": "AQA_7367_2020_NOVEMBER_01_Q07_U01",
