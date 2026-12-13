@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2020 Trilogy restored leaf-results table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B1F', '_Q03_4',
+    '0.15 ÷ 24 = 0.00625 g per hour.', 'picker'],
+  ['2020 Trilogy restored reaction-time comparison', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B2H', '_Q02_5',
+    'The tennis players had a shorter mean reaction time, 0.30 seconds compared with 0.40 seconds.', 'picker', 'Higher'],
   ['2021 Trilogy restored allele definitions', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2F', '_Q01_5',
     'The genotype is tt.', 'picker'],
   ['2021 Trilogy restored reaction-time table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2H', '_Q05_4',
