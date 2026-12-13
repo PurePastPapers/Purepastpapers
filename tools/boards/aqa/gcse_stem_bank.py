@@ -227,7 +227,47 @@ def synergy_reviewed_stem(paper_id, question_sha, label):
     return SYNERGY_REVIEWED_STEMS.get((paper_id, question_sha), {}).get(label)
 
 
+# The archive layout had carried an answer field from the previous parent
+# into these exact 2022 Trilogy stems. The official heading starts on the
+# following page. Keep all other verified context regions in printed order.
+TRILOGY_2022_LEAD_INS = {
+    ('AQA_8464_2022_JUNE_B1H', '4a3046f1ec3462d05337c447ccad8cf7519641a47622a01dec4a411cbccf2b66'):
+        ('06', {'page': 25, 'bbox': [0.07008, 0.380631, 0.903079, 0.407935]}),
+    ('AQA_8464_2022_JUNE_C1F', '67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9'):
+        ('02', {'page': 6, 'bbox': [0.07008, 0.495868, 0.903079, 0.553459]}),
+    ('AQA_8464_2022_JUNE_C2H', 'd5a140e44204441b12b3ab1af9940e7b693bae1074418a44e86eaeb8ce3a06c9'):
+        ('03', {'page': 6, 'bbox': [0.07008, 0.728978, 0.903079, 0.756281]}),
+}
+TRILOGY_C1F_WORD_EQUATION = {'page': 7, 'bbox': [0.07008, 0.735534, 0.903079, 0.762838]}
+
+
+def restore_trilogy_2022_context(paper_id, question_sha, units):
+    review = TRILOGY_2022_LEAD_INS.get((paper_id, question_sha))
+    if not review:
+        return
+    parent, discarded = review
+    for unit in units:
+        if unit['parent'] == parent:
+            unit['context_regions'] = [r for r in unit['context_regions'] if r != discarded]
+    if paper_id == 'AQA_8464_2022_JUNE_C1F':
+        by_label = {u['label']: u for u in units}
+        word_equation = by_label['02.2']
+        calculation = by_label['02.3']
+        last = word_equation['regions'][-1]
+        if (last == {'page': 7, 'bbox': [0.07008, 0.597136, 0.903079, 0.718036]}
+                and TRILOGY_C1F_WORD_EQUATION in calculation['context_regions']):
+            word_equation['regions'][-1] = {'page': 7, 'bbox': [0.07008, 0.597136, 0.903079, 0.762838]}
+            calculation['context_regions'].remove(TRILOGY_C1F_WORD_EQUATION)
+    elif paper_id == 'AQA_8464_2022_JUNE_C2H':
+        # Keep the prompt and response rules, stopping above the printed
+        # continuation notice, which is outside this scoring unit.
+        part = next(u for u in units if u['label'] == '03.1')
+        if part['regions'] == [{'page': 7, 'bbox': [0.07008, 0.196195, 0.903079, 0.471742]}]:
+            part['regions'] = [{'page': 7, 'bbox': [0.07008, 0.196195, 0.903079, 0.458476]}]
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
+    restore_trilogy_2022_context(paper_id, question_sha, units)
     restore_reviewed_biology_regions(paper_id, question_sha, units)
     for unit in units:
         regions = synergy_reviewed_stem(paper_id, question_sha, unit['label'])

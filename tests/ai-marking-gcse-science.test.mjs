@@ -184,3 +184,51 @@ test('Synergy Paper 1F admits just the five independently approved parts', async
   assert.equal(held.length, 6);
   assert.ok(held.every(q => resolvePackQuestion(q, questions, bankFor(paper), false) === null));
 });
+
+test('2022 Trilogy marks only checked parts across the seven reviewed papers', async () => {
+  const counts = { B1F: 10, B1H: 7, B2F: 1, B2H: 1, C1F: 11, C1H: 12, C2H: 10 };
+  let scored = 0;
+  for (const [component, count] of Object.entries(counts)) {
+    const paper = 'AQA_8464_2022_JUNE_' + component;
+    const { questions } = await read(packPath(paper));
+    scored += questions.filter(q => Number.isSafeInteger(q.marks) && q.marks > 0).length;
+    assert.equal(questions.filter(aiMarkingCandidate).length, count, paper);
+    const bundle = await read(bundlePath(paper));
+    for (const q of questions.filter(aiMarkingCandidate)) {
+      const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+      assert.ok(official, q.question_id);
+      assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length,
+        q.context.stem_image_url ? 3 : 2, q.question_id);
+    }
+  }
+  assert.equal(scored, 239);
+  for (const [component, suffix] of [['B1H', '03_3'], ['B2F', '02_9'], ['B2F', '03_5'], ['B2H', '06_3'], ['C2H', '06_5']]) {
+    const paper = 'AQA_8464_2022_JUNE_' + component;
+    const { questions } = await read(packPath(paper));
+    const denied = questions.find(q => q.question_id === paper + '_Q' + suffix);
+    assert.ok(denied, paper + suffix);
+    assert.equal(resolvePackQuestion(denied, questions, bankFor(paper), false), null, denied.question_id);
+  }
+});
+
+test('repaired Trilogy context and equation or rubric bytes are individually pinned', async () => {
+  const paper = 'AQA_8464_2022_JUNE_C1F';
+  const { questions } = await read(packPath(paper));
+  const bundle = await read(bundlePath(paper));
+  for (const [label, asset, legacy] of [
+    ['02.2', 'Q02_2_complete_equation.webp', 'Q02_2.webp'],
+    ['02.3', 'Q02_3_official_scheme.webp', 'Q02_3_scheme.webp'],
+  ]) {
+    const q = questions.find(item => item.part_label === label);
+    const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    assert.equal(official.references.some(ref => ref.name === legacy), false);
+    const changed = structuredClone(bundle);
+    changed.assets[asset] = bundle.assets[legacy];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(changed)), null);
+  }
+  const q = questions.find(item => item.part_label === '02.2');
+  const wrongStem = { ...q, context: { ...q.context,
+    stem_image_url: questions.find(item => item.part_label === '01.1').context.stem_image_url } };
+  assert.equal(resolvePackQuestion(wrongStem, questions, bankFor(paper), false), null);
+});
