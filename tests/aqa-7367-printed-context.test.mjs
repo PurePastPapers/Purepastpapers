@@ -56,6 +56,7 @@ test('AQA 7367 later parts include their original printed mathematical results',
   const cases = [
     ['2022_JUNE_01', 'Q12_U04', 23, 'Q12_printed_cosine_definition.webp', 3],
     ['2022_JUNE_01', 'Q12_U05', 23, 'Q12_printed_cosine_definition.webp', 5],
+    ['2023_JUNE_02', 'Q15_U02', 20, 'Q15_printed_sine_identity.webp', 3],
     ['2023_JUNE_02', 'Q16_U02', 22, 'Q16_printed_general_motion_equation.webp', 6],
     ['2024_JUNE_02', 'Q20_U02', 28, 'Q20_printed_recurrence.webp', 3],
     ['2025_JUNE_01', 'Q11_U02', 12, 'Q11_printed_second_derivative.webp', 4],
