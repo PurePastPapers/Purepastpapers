@@ -36,6 +36,37 @@ ROWS = {
             'Q09_P33': ('9(a)', 1, ((10, 145, 284),)),
             'Q09_P34': ('9(b)', 1, ((10, 296, 361),)),
             'Q12_P44': ('12', 1, ((11, 426, 470),)),
+            'Q01_P03': ('1(c)', 2, ((5, 212, 239),)),
+            'Q02_P04': ('2(a)', 4, ((5, 251, 447),)),
+            'Q02_P05': ('2(b)', 1, ((5, 459, 531),)),
+            'Q03_P06': ('3(a)', 2, ((5, 543, 709),)),
+            'Q03_P07': ('3(b)', 1, ((5, 721, 748),)),
+            'Q03_P09': ('3(d)', 1, ((6, 222, 250),)),
+            'Q04_P11': ('4(b)', 1, ((6, 334, 378),)),
+            'Q04_P12': ('4(c)', 1, ((6, 390, 430),)),
+            'Q05_P13': ('5(a)', 3, ((6, 442, 521),)),
+            'Q05_P14': ('5(b)', 2, ((6, 533, 586),)),
+            'Q05_P15': ('5(c)', 1, ((6, 598, 657),)),
+            'Q06_P18': ('6(c)', 3, ((7, 412, 624),)),
+            'Q07_P23': ('7(e)', 1, ((8, 352, 393),)),
+            'Q08_P25': ('8(a)', 1, ((8, 551, 579),)),
+            'Q08_P26': ('8(b)', 2, ((8, 591, 656),)),
+            'Q09_P28': ('8(d)', 2, ((9, 297, 376),)),
+            'Q09_P29': ('8(e)', 2, ((9, 388, 441),)),
+            'Q09_P30': ('8(f)(i)', 1, ((9, 453, 493),)),
+            'Q09_P31': ('8(g)', 1, ((9, 505, 543),)),
+            'Q09_P32': ('8(h)', 1, ((9, 554, 595),)),
+            'Q09_P35': ('9(c)', 1, ((10, 374, 401),)),
+            'Q10_P36': ('10(a)', 1, ((10, 413, 441),)),
+            'Q10_P37': ('10(b)', 2, ((10, 453, 568),)),
+            'Q10_P38': ('10(c)', 2, ((10, 580, 634),)),
+            'Q10_P39': ('10(d)', 1, ((10, 646, 687),)),
+            'Q11_P40': ('11(a)', 1, ((11, 132, 160),)),
+            'Q11_P41': ('11(b)', 1, ((11, 172, 200),)),
+            'Q11_P42': ('11(c)', 2, ((11, 212, 277),)),
+            'Q11_P43': ('11(d)', 1, ((11, 289, 414),)),
+            'Q13_P45': ('13(a)', 1, ((11, 482, 587),)),
+            'Q13_P46': ('13(b)', 1, ((11, 599, 691),)),
         },
     ),
     'AQA_8382_2020_NOVEMBER_2H': (
@@ -43,6 +74,9 @@ ROWS = {
         '709260aa8866eb4006fa80d4ab53ef87d84b9c33b14f87d7d0eeaa7859c52d52',
         {
             'Q07_P22': ('7(b)', 3, ((16, 84, 669),)),
+            'Q05_P09': ('5(a)(ii)', 2, ((6, 84, 770),)),
+            'Q08_P23': ('8', 5, ((17, 84, 775), (18, 84, 309))),
+            'Q09_P26': ('9(c)', 3, ((20, 84, 452),)),
         },
     ),
     'AQA_8382_2020_NOVEMBER_1H': (
@@ -72,6 +106,13 @@ ROWS = {
             'Q10_P16': ('10(b)', 3, ((17, 84, 750), (18, 84, 408))),
         },
     ),
+    'AQA_8382_2025_JUNE_2H': (
+        '64537f4ad46017d22f918dcd65a60a654fe69762164a5005414b78a3e58401c2',
+        'e8d664eaaca85016f5e3b69a63a8320590b411ff18d11191aa71d165f19eac4c',
+        {
+            'Q15_P44': ('15', 4, ((29, 84, 502), (30, 84, 654))),
+        },
+    ),
 }
 # Exact parts whose supplied long-form or short written answer can be marked
 # from the current complete question, printed context and part scheme.
@@ -81,6 +122,28 @@ MARKABLE = {
     'AQA_8382_2020_NOVEMBER_2H_Q07_P22',
     'AQA_8382_SAMPLE_1F_Q09_P33',
     'AQA_8382_SAMPLE_1F_Q12_P44',
+    'AQA_8382_SAMPLE_1F_Q02_P05',
+    'AQA_8382_SAMPLE_1F_Q03_P06',
+    'AQA_8382_SAMPLE_1F_Q03_P09',
+    'AQA_8382_SAMPLE_1F_Q04_P11',
+    'AQA_8382_SAMPLE_1F_Q04_P12',
+    'AQA_8382_SAMPLE_1F_Q05_P14',
+    'AQA_8382_SAMPLE_1F_Q08_P25',
+    'AQA_8382_SAMPLE_1F_Q09_P35',
+    'AQA_8382_SAMPLE_1F_Q10_P36',
+    'AQA_8382_SAMPLE_1F_Q10_P39',
+    'AQA_8382_SAMPLE_1F_Q13_P45',
+    'AQA_8382_SAMPLE_1F_Q13_P46',
+    'AQA_8382_2025_JUNE_2H_Q15_P44',
+}
+# This specimen bank previously attached these printed Q8 parts to its Q9
+# group. Preserve the saved catalogue identity while scoping the scheme to Q8.
+LEGACY_PART_LABELS = {
+    'AQA_8382_SAMPLE_1F_Q09_P28': '9',
+    'AQA_8382_SAMPLE_1F_Q09_P29': '9#1',
+    'AQA_8382_SAMPLE_1F_Q09_P30': '9#2',
+    'AQA_8382_SAMPLE_1F_Q09_P31': '9#3',
+    'AQA_8382_SAMPLE_1F_Q09_P32': '9#4',
 }
 LEFT_LABEL = re.compile(r'\d{1,2}(?:\([a-h]\))?(?:\([ivx]+\))?(?:\s+cont\.?)?', re.I)
 
@@ -142,7 +205,7 @@ def replay(cache, paper, source_question, source_scheme, targets, write):
             q = questions[qid]
             p = q['provenance']
             if (q['paper_id'] != paper or q['subject_id'] != SUBJECT or q['qualification_code'] != '8382'
-                    or q['part_label'] != label or q['marks'] != marks
+                    or q['part_label'] != LEGACY_PART_LABELS.get(qid, label) or q['marks'] != marks
                     or p['question_paper_sha256'] != source_question or p['mark_scheme_sha256'] != source_scheme):
                 raise ValueError(f'{qid}: catalogue identity or printed tariff differs')
             regions = source_regions(official, paper, label, clip_ranges)

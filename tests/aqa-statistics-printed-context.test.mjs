@@ -97,3 +97,38 @@ test('a corrected Statistics scheme does not clear the remaining stimulus or res
     assert.equal(resolvePackQuestion(q, pack.questions, 'aqagcsestats', false), null);
   }
 });
+
+test('the 2025 Statistics probability marker requires the restored two-page scheme', async () => {
+  const paper = 'AQA_8382_2025_JUNE_2H';
+  const id = paper + '_Q15_P44';
+  const packPath = '/data/packs/aqagcsestats/' + paper + '.json';
+  const read = path => JSON.parse(readFileSync(new URL('..' + path, import.meta.url), 'utf8'));
+  const pack = read(packPath);
+  const question = pack.questions.find(q => q.question_id === id);
+  assert.deepEqual(question.provenance.scheme_regions.map(r => r.page), [29, 30]);
+  const verified = await resolveOfficialQuestion(id, '15', async url => {
+    assert.equal(new URL(url).pathname, packPath);
+    return Response.json(pack);
+  });
+  assert.equal(verified?.maxMarks, 4);
+  assert.deepEqual(verified.references.map(r => r.name), ['Q15_P44.webp', 'Q15_P44_official_scheme.webp']);
+  const assets = read('/data/aqagcsestats-assets/' + paper + '.json');
+  assert.equal((await loadOfficialImages(verified, async () => Response.json(assets)))?.length, 2);
+  assets.assets['Q15_P44_official_scheme.webp'] = assets.assets['Q15_P44_scheme.webp'];
+  assert.equal(await loadOfficialImages(verified, async () => Response.json(assets)), null);
+});
+
+test('specimen scope repairs preserve saved numbering and holds on earlier learner work', () => {
+  const paper = 'AQA_8382_SAMPLE_1F';
+  const { questions } = JSON.parse(readFileSync(new URL('../data/packs/aqagcsestats/' + paper + '.json', import.meta.url)));
+  const mismatchedNumber = questions.find(q => q.question_id === paper + '_Q09_P28');
+  assert.equal(mismatchedNumber.part_label, '9');
+  assert.equal(mismatchedNumber.scheme_question_number, '8(d)');
+  for (const q of [mismatchedNumber, ...['Q05_P15', 'Q10_P37'].map(suffix =>
+    questions.find(item => item.question_id === paper + '_' + suffix))]) {
+    assert.equal(q.scheme_scope, 'part');
+    assert.ok(q.content.mark_scheme_image_url.endsWith('_official_scheme.webp'));
+    assert.equal(aiMarkingCandidate(q), false);
+    assert.equal(resolvePackQuestion(q, questions, 'aqagcsestats', false), null);
+  }
+});
