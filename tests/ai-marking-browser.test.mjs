@@ -118,6 +118,10 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2022 Trilogy restored word equation', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_2',
+    'Sodium chloride.', 'picker'],
+  ['2022 Trilogy restored calculation rubric', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_3',
+    '3.65 + 4.00 − 1.80 = 5.85 g.', 'picker'],
   ['AQA Level 2 Further Maths restored matrix options', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_01', '_Q03_P04',
     'The matrix is [[0, -1], [-1, 0]].', 'picker'],
   ['AQA Level 2 Further Maths cuboid proof', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_02', '_Q09_P11',

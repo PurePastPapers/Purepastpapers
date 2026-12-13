@@ -1076,6 +1076,518 @@ export default {
     "questionSource": "01611208a1552bbe14bcabb55b0c8e99a72e0e0f8d8958a6de4981a8b783ad23",
     "schemeSource": "96533f4750bc9348c01e823341ef3bd0e9616dce12af04e37ecd9d06b99012c1"
   },
+  "AQA_8464_2022_JUNE_B1F": {
+    "parts": {
+      "AQA_8464_2022_JUNE_B1F_Q03_2": {
+        "assets": {
+          "CTX_26e02709a32488b3.webp": "1eb23254e41baa53dc6fad87d3c3f4ca908de37c031ede14fd5bb74fd4301b9a",
+          "Q03_2.webp": "ba355e802835a910e04095a5f5b775aee6c256037c9f01d8bb6b016885e177ef",
+          "Q03_2_scheme.webp": "325deb8f252c20f1fcaa9d40ffcc770a52342299f014a0fed8642df269634b73"
+        },
+        "label": "03.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q03_3": {
+        "assets": {
+          "CTX_26e02709a32488b3.webp": "1eb23254e41baa53dc6fad87d3c3f4ca908de37c031ede14fd5bb74fd4301b9a",
+          "Q03_3.webp": "a7224ccaf40eccda99687a73203daf38faf32b6f64cf8670b7aa6e75596176bc",
+          "Q03_3_scheme.webp": "d4430baa5a4d1cdcaebec14799b628e957e15e4ab53bcb14e3f02695ab2efb49"
+        },
+        "label": "03.3",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_B1F_Q04_3": {
+        "assets": {
+          "CTX_49347eb4b5a3e9d5.webp": "674c16bdb000359bcf9f392b05b0bfcc06687153c7f0c72840ec6f8f97cc4ad5",
+          "Q04_3.webp": "b3b588578b59652a91781164db6c9f77f791fd3f198342fe22f2f75f2f55dfe5",
+          "Q04_3_scheme.webp": "601a1f447876111aa8ac11caebbcb12210d693ca722e4d6ee7e367213d7495d3"
+        },
+        "label": "04.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q04_4": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "5a0702da117baa4b90a60ba93a8c52bcba47030c981d872e73a5049157d8a5e5",
+          "Q04_4.webp": "2c6167ab555942cc0c810fedf19d72dbe7c5e854c8a653b7ca1953ef2b0ed6ad",
+          "Q04_4_scheme.webp": "95dc504b3327e8c0118fbbd4a4780cd9b3b01c4821c839cc8fd7414ed739fbfa"
+        },
+        "label": "04.4",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q04_7": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "5a0702da117baa4b90a60ba93a8c52bcba47030c981d872e73a5049157d8a5e5",
+          "Q04_7.webp": "bf66ccdf566eb3aeabddd8e9852b411839ec2625ad2cd85e6840fcf15448e80d",
+          "Q04_7_scheme.webp": "3cce5ee38d88ad391019324f0fa80d018784589961d5351edd04cc1e7731bc39"
+        },
+        "label": "04.7",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q05_3": {
+        "assets": {
+          "CTX_88a08f123b4ebbed.webp": "3a34abf4a9eba113e66e0bca71063ab12683c8c6dedd56ecc763643c56503573",
+          "Q05_3.webp": "ff54ca25d6998a6f89daa8eda139f87933dc7ec7cd86c1b16adc12da21dd98c0",
+          "Q05_3_scheme.webp": "3bb9f9d11e1fad09a9832d3f21fa52d103845d14bae6092f522c6c0f2c8721b6"
+        },
+        "label": "05.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q05_6": {
+        "assets": {
+          "CTX_88a08f123b4ebbed.webp": "3a34abf4a9eba113e66e0bca71063ab12683c8c6dedd56ecc763643c56503573",
+          "Q05_6.webp": "a6d5aa47baea4b4f6c0c102ff2decf91949cf0b034bfabe1bcd71969dd12ed22",
+          "Q05_6_scheme.webp": "3cd114e2567613af224f76c9c6d7a083b00fa78aa7782e9a0da6e571a7ca0d8a"
+        },
+        "label": "05.6",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q06_1": {
+        "assets": {
+          "CTX_926a3e45e44f48f9.webp": "8f87377aa20ab0938537da2b678b5ec9e316701ec2783dba5b9245c25fdc0eb8",
+          "Q06_1.webp": "0c9fc7047cdbe06d2dd64a17f41cdce575cb9e5b1510bd70548366aeb3697832",
+          "Q06_1_scheme.webp": "8adf5d36fe0cd8dfbdf981d93316e6e91962e2ba7419afeea767a5f9f16b0bff"
+        },
+        "label": "06.1",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q06_3": {
+        "assets": {
+          "CTX_926a3e45e44f48f9.webp": "8f87377aa20ab0938537da2b678b5ec9e316701ec2783dba5b9245c25fdc0eb8",
+          "Q06_3.webp": "dc986060d8802cdf842e4aef12d250f9bf2ce5c929fb9e2dd1abbc00178653fa",
+          "Q06_3_scheme.webp": "e5ca3752ec2807a6656e9bb7985969081e90087f887dd9fb289c20ef21a0e1b4"
+        },
+        "label": "06.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1F_Q06_4": {
+        "assets": {
+          "CTX_926a3e45e44f48f9.webp": "8f87377aa20ab0938537da2b678b5ec9e316701ec2783dba5b9245c25fdc0eb8",
+          "Q06_4.webp": "66a9f1a28e0565959c6e66d9816e58564cc8f3f9cd789650959c8e287de71f5d",
+          "Q06_4_scheme.webp": "48ce9ac5ad5b3a4019063daf24d705b9fcd26d05a313f3fdfacdf691ffe5385e"
+        },
+        "label": "06.4",
+        "marks": 1
+      }
+    },
+    "questionSource": "ac28d2ebee3b0fca06175b003f4b9faf562e7824cdc1b2ef16a78cc7b6a38a79",
+    "schemeSource": "33c3c69c58c40e5123367cba7c434b14ad18e087b0e0f62b58c39ef5bf6fdaac"
+  },
+  "AQA_8464_2022_JUNE_B1H": {
+    "parts": {
+      "AQA_8464_2022_JUNE_B1H_Q01_3": {
+        "assets": {
+          "CTX_f6ac739d2850f17c.webp": "2046647d1181fefcc6e7454f56f4e249abb4d33348b8601e4a385cc7018100e1",
+          "Q01_3.webp": "7c2efeb50b2cb991f2d74bae4c9e9dd04bbae3b590be1fc9fd70e9208a101dca",
+          "Q01_3_scheme.webp": "99917eb821667241229357fbfcc0c8269f55f6dc91bc1f0818fa44e03267d700"
+        },
+        "label": "01.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q01_6": {
+        "assets": {
+          "CTX_f6ac739d2850f17c.webp": "2046647d1181fefcc6e7454f56f4e249abb4d33348b8601e4a385cc7018100e1",
+          "Q01_6.webp": "5b66de1480e16a36104b4bac0948b1eb695af98c3642ca6e65e445ebcc94936e",
+          "Q01_6_scheme.webp": "eb85da3d608a12ac519250c278e10833267e5a098a7cfaed0d485fbc8f2c0044"
+        },
+        "label": "01.6",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q02_1": {
+        "assets": {
+          "CTX_35682aeccc0b4e9b.webp": "dc3647169d7916793dc842a6d7ee2e034ae59fedfa73f7247d1537efae77115c",
+          "Q02_1.webp": "2b0eb12eb91f8741ef612c4f64e45978e5dfacbb29199380d452ba3cae2956d5",
+          "Q02_1_scheme.webp": "4374575bf61e61afc47255625b0e83f07bd95894227522cd8846a7ba1581002a"
+        },
+        "label": "02.1",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q02_3": {
+        "assets": {
+          "CTX_35682aeccc0b4e9b.webp": "dc3647169d7916793dc842a6d7ee2e034ae59fedfa73f7247d1537efae77115c",
+          "Q02_3.webp": "0435413dff6c6ecd5b1bb1c645058e2637f0c479785f8af215b6d9ba12163bae",
+          "Q02_3_scheme.webp": "aa058e9f636a401b54d4812f8d2ed1c5985f4533cec559b971212eb427dd1cf3"
+        },
+        "label": "02.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q02_4": {
+        "assets": {
+          "CTX_35682aeccc0b4e9b.webp": "dc3647169d7916793dc842a6d7ee2e034ae59fedfa73f7247d1537efae77115c",
+          "Q02_4.webp": "f2d59dba273649255c6062599819b587484a63a95e0b6f8e39b2c6acc2821b3a",
+          "Q02_4_scheme.webp": "f0ac77717ab4257d847deb67e090730ed1e5be0a2e3374ff03e7310ab85a49e0"
+        },
+        "label": "02.4",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q04_1": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "9db3d8e8248fdc38fb3fb85c7f64f8c5ec5d282da12833d09797f29f4713040a",
+          "Q04_1.webp": "6678b2daa13dd2e312b5b29d8f92ef967a5fcbe4280073cafd242f1eca99f6e4",
+          "Q04_1_scheme.webp": "dd0b17ec0ea655cf18d337e87bea37218dac7d47c0c269657f189518d7fa6d1e"
+        },
+        "label": "04.1",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_B1H_Q06_1": {
+        "assets": {
+          "CTX_d30c2bffa4f3e3c1.webp": "ed4961affa5a0a968acb75d7c43f4c0f1307e96f916e385439b3bbb5e363a9c4",
+          "Q06_1.webp": "19071bfe4ea5f4a01011d75c0519f0b2de06648f7d02aac56adf22c2509f67b0",
+          "Q06_1_scheme.webp": "65c185946dd6b8434f19aedbdf6ed123b8bb2afab3c1dd5178d06910bfab6416"
+        },
+        "label": "06.1",
+        "marks": 1
+      }
+    },
+    "questionSource": "4a3046f1ec3462d05337c447ccad8cf7519641a47622a01dec4a411cbccf2b66",
+    "schemeSource": "f4e4f477d7d7bf0b11ee7cabbb7a4a5bdf9e132ce127e017493d7eb6bc3ee41a"
+  },
+  "AQA_8464_2022_JUNE_B2F": {
+    "parts": {
+      "AQA_8464_2022_JUNE_B2F_Q02_3": {
+        "assets": {
+          "CTX_09489f124e1d39aa.webp": "d3fa796005138b8ce7259ee6c4ee0deee92795231519824e3ef92d8994faf9e4",
+          "Q02_3.webp": "ce297fb955fd459aa6ae56806920445372d4b77063dd52aa1b10e8b57956c034",
+          "Q02_3_scheme.webp": "8167bb0a80251a6f16605e54fe3fdd9ab40d6edeec6865a13f3231bea8f7a939"
+        },
+        "label": "02.3",
+        "marks": 2
+      }
+    },
+    "questionSource": "eee13c6ce15e96ad0719ebfada4e340869952075596be8ea9114eb08353f2222",
+    "schemeSource": "bed93c28b4b8797bf67791e803b73d7eaf5e565cd793ea1cd88921a11d48ce60"
+  },
+  "AQA_8464_2022_JUNE_B2H": {
+    "parts": {
+      "AQA_8464_2022_JUNE_B2H_Q03_1": {
+        "assets": {
+          "CTX_a102b903128335da.webp": "6ae1bcc13fd5aa80113808b91ab87a2652be2ce65702f09c2338212f5f450225",
+          "Q03_1.webp": "ac56696e2bde960ad5b77d5669d2b1285e3aae7f833b68ac2d7987c56eb8273d",
+          "Q03_1_scheme.webp": "91faad736ad800bb2324b716f105881d759df0f857ed6d7bf40e06e5ca524969"
+        },
+        "label": "03.1",
+        "marks": 1
+      }
+    },
+    "questionSource": "e9ac7770edf8340cb645ad8634bc58c75dae066155d081252ed78414795c4ecd",
+    "schemeSource": "b331776d4ca86fbc1b70f163b79342e28ec9c8b793ef67873a7911eaa44dea2f"
+  },
+  "AQA_8464_2022_JUNE_C1F": {
+    "parts": {
+      "AQA_8464_2022_JUNE_C1F_Q02_2": {
+        "assets": {
+          "CTX_61f1402fdfcd9984.webp": "43e3e574396a56b19c00e8d16dca54eb00866a20161d937acce1b78112e52128",
+          "Q02_2_complete_equation.webp": "955a94af5f33c93803e33f38bfb80454c525b4611e05d1d718f3c48a149f59ed",
+          "Q02_2_scheme.webp": "690b79ab2050e40dd61979c497c698c0756162ba37da032270f75e70460d03c4"
+        },
+        "label": "02.2",
+        "marks": 1,
+        "questionAsset": "Q02_2_complete_equation.webp"
+      },
+      "AQA_8464_2022_JUNE_C1F_Q02_3": {
+        "assets": {
+          "CTX_dc37cd95d90290f2.webp": "550961a4fde4199fc9dab8d85da3d8781098995b5784683635b1527b0087c81c",
+          "Q02_3.webp": "03e89926e8ea5bdc8ac6e9d136a36c04922987a8accda572e811d30b3acea2e2",
+          "Q02_3_official_scheme.webp": "854acbf105031661d7ad35142e8b85ed807eefee8429f53a5f0f50a1a6f74e4c"
+        },
+        "label": "02.3",
+        "marks": 1,
+        "schemeAsset": "Q02_3_official_scheme.webp"
+      },
+      "AQA_8464_2022_JUNE_C1F_Q02_5": {
+        "assets": {
+          "CTX_61f1402fdfcd9984.webp": "43e3e574396a56b19c00e8d16dca54eb00866a20161d937acce1b78112e52128",
+          "Q02_5.webp": "11708b614bc234a830e3c9f02df432d59d0432c3f15f01e025aabc083c1b2e18",
+          "Q02_5_scheme.webp": "740c71acc20d6fccaa3951ff764763750b243f3056adede2cbe959956a1a97b1"
+        },
+        "label": "02.5",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1F_Q04_1": {
+        "assets": {
+          "CTX_7b92d10ebe2e563e.webp": "13acb23d3df2d2ea12219379c0cda15bb87fcf07f9de21dffd6755fdf215b73a",
+          "Q04_1.webp": "c75d8c38d046110936241b12e89e9ad960c70f780e6448dd4bffa22f8c58b1c3",
+          "Q04_1_scheme.webp": "dc6bfdf606ca5a91e28a787ae6373cf8354283d43a6878d768e91808d8a00995"
+        },
+        "label": "04.1",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1F_Q04_2": {
+        "assets": {
+          "CTX_7b92d10ebe2e563e.webp": "13acb23d3df2d2ea12219379c0cda15bb87fcf07f9de21dffd6755fdf215b73a",
+          "Q04_2.webp": "0c88a1b62439042ea82fcba08803afaf056375576b9706e6fb020871c2160d8b",
+          "Q04_2_scheme.webp": "13528c6dc013a6e7be2373ee853637358a9d0bfd637926816c714289c17e4527"
+        },
+        "label": "04.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1F_Q04_3": {
+        "assets": {
+          "CTX_7b92d10ebe2e563e.webp": "13acb23d3df2d2ea12219379c0cda15bb87fcf07f9de21dffd6755fdf215b73a",
+          "Q04_3.webp": "01e5bf967c2e7cb76f2276a20ef417a0231026af58b4c92f66713d1a02ebcdb9",
+          "Q04_3_scheme.webp": "34d822196e323803628d03d5faf6b71ac19f54c9a59cb79faeb9d60cf257a281"
+        },
+        "label": "04.3",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1F_Q04_4": {
+        "assets": {
+          "CTX_7b92d10ebe2e563e.webp": "13acb23d3df2d2ea12219379c0cda15bb87fcf07f9de21dffd6755fdf215b73a",
+          "Q04_4.webp": "dbb605ef1f6a0c96f1a14cca779dce1692fd749dbd4ef2c9019ea23a3f4454c5",
+          "Q04_4_scheme.webp": "1c66a93b438ac9271c71118725c5656299d000730a6d8cdf0cc241e22f114514"
+        },
+        "label": "04.4",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1F_Q05_1": {
+        "assets": {
+          "CTX_585478b61770c94f.webp": "2fd81c436e0c1a84d80afd3976a6ab1644722b85db788450f9047a4e11049462",
+          "Q05_1.webp": "7cd354e5be2204049d7aa6e57b926e5730b12077b0406d41a9869394c23b18a0",
+          "Q05_1_scheme.webp": "01b6a2ca4cb3022c6fb69f880a337ec2f5e29ec80b488f07a254cad393f40e84"
+        },
+        "label": "05.1",
+        "marks": 3
+      },
+      "AQA_8464_2022_JUNE_C1F_Q05_2": {
+        "assets": {
+          "CTX_585478b61770c94f.webp": "2fd81c436e0c1a84d80afd3976a6ab1644722b85db788450f9047a4e11049462",
+          "Q05_2.webp": "67a5e5f21e80c76daaba97061a8bab15c51815c0095c72d6d55f48735e989010",
+          "Q05_2_scheme.webp": "43cecb1df276e038f64c470a109be8f25a206709e54c470304e45f16ddc98e4e"
+        },
+        "label": "05.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1F_Q05_3": {
+        "assets": {
+          "CTX_585478b61770c94f.webp": "2fd81c436e0c1a84d80afd3976a6ab1644722b85db788450f9047a4e11049462",
+          "Q05_3.webp": "08834a079654ff294f6f1acdd83aaa738685dd73d53a0a7beca084565ce96f06",
+          "Q05_3_scheme.webp": "7cdf7790a82d83fd839e99ff7c039387e49c696ecd346d67b13cc53b1c66b24c"
+        },
+        "label": "05.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1F_Q05_4": {
+        "assets": {
+          "CTX_585478b61770c94f.webp": "2fd81c436e0c1a84d80afd3976a6ab1644722b85db788450f9047a4e11049462",
+          "Q05_4.webp": "371353569f7f520a0483ba5f71c03dda53941d216df4409e5e6168e28767f46e",
+          "Q05_4_scheme.webp": "580139407154173ffdae69b10f49568a34b6d504865b28303ef00903d3a6804e"
+        },
+        "label": "05.4",
+        "marks": 1
+      }
+    },
+    "questionSource": "67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9",
+    "schemeSource": "a8c5fc6203c89491dec20bdc89b271377da7e7ae804705a7bf56fbadc1be47bc"
+  },
+  "AQA_8464_2022_JUNE_C1H": {
+    "parts": {
+      "AQA_8464_2022_JUNE_C1H_Q01_1": {
+        "assets": {
+          "CTX_70107812003cc181.webp": "3c8bb53e623bec80d88059b26024809c7862ecb2fff3932eeb91e6d3e9111a80",
+          "Q01_1.webp": "551f9c9fcd90f13b278ce4b6b723e01574a3e9d344645457f0a0edc2ce9d3f04",
+          "Q01_1_scheme.webp": "249fb659d1a88d02225e29d411af91fa7cba708542be404174b5b6cd3e7eb58d"
+        },
+        "label": "01.1",
+        "marks": 3
+      },
+      "AQA_8464_2022_JUNE_C1H_Q01_2": {
+        "assets": {
+          "CTX_70107812003cc181.webp": "3c8bb53e623bec80d88059b26024809c7862ecb2fff3932eeb91e6d3e9111a80",
+          "Q01_2.webp": "5e31b7f4540cc2aed99d67be5263ac7401b415ae1a3a61f225010fa2f8772b13",
+          "Q01_2_scheme.webp": "f3cf65ae5bdb9027b02e9f72d271059fdc97ef1814192c2df46a4251aaac8428"
+        },
+        "label": "01.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q01_3": {
+        "assets": {
+          "CTX_70107812003cc181.webp": "3c8bb53e623bec80d88059b26024809c7862ecb2fff3932eeb91e6d3e9111a80",
+          "Q01_3.webp": "e4f587a415763548f4de0cb09a0bcdebd15a3d43a3ce4c5e3633032be0eaeba9",
+          "Q01_3_scheme.webp": "01f8afe17dcb0e4e261fa66da5460d77c1aaf6c71a7d6bdd771426633c126bba"
+        },
+        "label": "01.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q01_4": {
+        "assets": {
+          "CTX_70107812003cc181.webp": "3c8bb53e623bec80d88059b26024809c7862ecb2fff3932eeb91e6d3e9111a80",
+          "Q01_4.webp": "dbc0a4b3d026fbb0c1bdc2c3af2127b7161cf7d60cfd83a1045d1b14afc92b1c",
+          "Q01_4_scheme.webp": "b2b601b4920d332efec35760c80ab46e0bc7ccae8b763be37d3b6f15df3aee0f"
+        },
+        "label": "01.4",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q04_1": {
+        "assets": {
+          "CTX_2061c5146b99a29a.webp": "66f7f6ab36f12e31ee79fcc4ffccda6cc71bc01fa234e523576ff29de2d27342",
+          "Q04_1.webp": "fd1010e8007435693cbc1d1425ba6e9a1e0336c309de060761141ae776b1ea2b",
+          "Q04_1_scheme.webp": "eab36fdb3d922322a9a0bfd23914c65b0bc7cc35cc9c96616b3289a72df10995"
+        },
+        "label": "04.1",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q04_2": {
+        "assets": {
+          "CTX_2061c5146b99a29a.webp": "66f7f6ab36f12e31ee79fcc4ffccda6cc71bc01fa234e523576ff29de2d27342",
+          "Q04_2.webp": "c66d311b131cd2e66d3fa750a18331fd867fba463184c44b56623858259c90af",
+          "Q04_2_scheme.webp": "a1a6dd28b432e033c34272a6a44fa14dcdee367c90d9c910c9d64fa96321fe23"
+        },
+        "label": "04.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q06_2": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "53427fe5f79e2dee78653d631b454a2f6f9e02bc0a1bf91403c581dcc5e298d5",
+          "Q06_2.webp": "aab49239adc02ff6b50c3c9d565137a2fac0f30117da6142b4c0ccac47f988ef",
+          "Q06_2_scheme.webp": "dc1d236731b8e197924c4767204e86f6133b540b4b01653d5a06feb9515d384b"
+        },
+        "label": "06.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C1H_Q06_3": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "53427fe5f79e2dee78653d631b454a2f6f9e02bc0a1bf91403c581dcc5e298d5",
+          "Q06_3.webp": "6a4944f9fe8401110ddbd3034465dde77589abc2248e7b4fe8b011726e6534b0",
+          "Q06_3_scheme.webp": "817df812017a76b3c1cb5e78d4d2f541f899db45bc33a44760ea3cb0036af529"
+        },
+        "label": "06.3",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1H_Q07_2": {
+        "assets": {
+          "CTX_8d5670e05de4be4d.webp": "d5ccbb89693a3d696151ec1effb2dceb79811587872d5260927b0af50877d989",
+          "Q07_2.webp": "de99b9efb5b000bcd03ae143769efd1c069259ec98d72feabb6649a6490763b1",
+          "Q07_2_scheme.webp": "f4dbbfe0ec092ea16b6a77cb940fa08e74f959abe461928f38d93819f69c0c48"
+        },
+        "label": "07.2",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1H_Q07_3": {
+        "assets": {
+          "CTX_f76644c1cce1706c.webp": "204a542d141f1a0bb4bb19579ca811a1e727486051e68f7bc098e2feebd9ce0e",
+          "Q07_3.webp": "564d5ad548e2043865e78cdb390c09c22857b19469f088fbbced7ffff6e68897",
+          "Q07_3_scheme.webp": "3f5fa856e0009d25111d1fc98d4d59b096bf88620427b43600ca9f24e958c912"
+        },
+        "label": "07.3",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1H_Q07_5": {
+        "assets": {
+          "CTX_6e58b960dfda64f3.webp": "a8489f913643ff2fe1789586dec306b2355f1ad1590a7a30d15d71e1ea1e6357",
+          "Q07_5.webp": "3f322c2896c2dadbf1b4a372c1e9be1b7b4630e2bf4743529a4052a4ac8d333c",
+          "Q07_5_scheme.webp": "7c64ca42feadf97f19b8caf7f8b8559fe834a6c5f2c7abf2bf8fe83dd082b4b1"
+        },
+        "label": "07.5",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C1H_Q07_6": {
+        "assets": {
+          "CTX_f76644c1cce1706c.webp": "204a542d141f1a0bb4bb19579ca811a1e727486051e68f7bc098e2feebd9ce0e",
+          "Q07_6.webp": "34f0e29bf8ddda26d17951072894892f78870b29680e85596441cf12c2db28b2",
+          "Q07_6_scheme.webp": "73440587995ecb19711de99d4c1b73587f324b0cc80f74dbceda4bb4e2399842"
+        },
+        "label": "07.6",
+        "marks": 3
+      }
+    },
+    "questionSource": "8501c6b7655f5e9aca958fc20ebcea08d0c3d3b88a3aad4d8aaddf12505c354d",
+    "schemeSource": "baef93df8d7ee1a8a93a2d52b54941c3cceeaa9775281322c4ef8b9badc564aa"
+  },
+  "AQA_8464_2022_JUNE_C2H": {
+    "parts": {
+      "AQA_8464_2022_JUNE_C2H_Q01_4": {
+        "assets": {
+          "CTX_13f4b231bb899a24.webp": "fdbee43b437c2f3bff1f45cfecfef5348c2a5f77c7cde18a5ad7202ab60c4c53",
+          "Q01_4.webp": "c5ab3b41dd4498621b19773aec025a2b326ccf0f448fa108b2f8888b93957d5a",
+          "Q01_4_scheme.webp": "fef7a2df3805979daf54a8769571c69cf32eaeb6fc37bf5ee7f6d46a36df8c1c"
+        },
+        "label": "01.4",
+        "marks": 3
+      },
+      "AQA_8464_2022_JUNE_C2H_Q02_3": {
+        "assets": {
+          "Q02_3.webp": "92280af32d03be63395fecb355a0c29e64468b59c3b3cbe698eff81f7dd69dac",
+          "Q02_3_scheme.webp": "9427f4ca86baed3014bdc359ab5a4d5a6f2f160dcda107d4b15dde0a3c3523cc"
+        },
+        "label": "02.3",
+        "marks": 3
+      },
+      "AQA_8464_2022_JUNE_C2H_Q03_1": {
+        "assets": {
+          "CTX_56cb3db662267a86.webp": "6f21bd46e0ac5a35aaf788b5a1202a393916163cf5b97b44c5f099f374919d5b",
+          "Q03_1_official_prompt.webp": "8016987760f08532f3a706e4b4035c7050829bfe33b20b4f0bf3807aaca7d235",
+          "Q03_1_scheme.webp": "cc358a13a8d94a649262a9545e2bed4548138fbe678d7186176ae28c7a1f2049"
+        },
+        "label": "03.1",
+        "marks": 2,
+        "questionAsset": "Q03_1_official_prompt.webp"
+      },
+      "AQA_8464_2022_JUNE_C2H_Q04_2": {
+        "assets": {
+          "CTX_3f6605c061d9ed71.webp": "94e43672e6382a909209a42c5671b3e668989427dfddf7ce7e808316dd2429d0",
+          "Q04_2.webp": "decc52e53576bf7c2fac59a0224711acb149aeaea13a210955f90a4adfa437a6",
+          "Q04_2_scheme.webp": "f1b257c14b7d278ccf0644eca309acac485ff6beb8d2999b2401696c9f1a6d99"
+        },
+        "label": "04.2",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C2H_Q04_3": {
+        "assets": {
+          "CTX_f8c61a9d14cbcb51.webp": "4a4a487f295f405cb5e1055fbf83cd533a5c2c670c421c840ffed143d2170362",
+          "Q04_3.webp": "24f79501900d85fa7cd60c1e047b140db8751373f8423b3c2270375c85738acc",
+          "Q04_3_scheme.webp": "e5479234dc651aca1ccb21fd11f6db302c12c37f69033301b32c42ee307d2cfc"
+        },
+        "label": "04.3",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C2H_Q05_3": {
+        "assets": {
+          "CTX_e0a9dc319b1752f6.webp": "6dfea7ee95e8428b686252a7c85b42586e93829e2b273b604d448c1f951ffcd9",
+          "Q05_3.webp": "941f0b529a37ecbdfbb3a9dfd10be2e242717c881557543782dcd57add8c6907",
+          "Q05_3_scheme.webp": "9bcd67ae16ad35196be5e2dd0e2151806fff6875e11882d5f8ba20660ae4e773"
+        },
+        "label": "05.3",
+        "marks": 1
+      },
+      "AQA_8464_2022_JUNE_C2H_Q05_4": {
+        "assets": {
+          "CTX_a1ad45bd30edea74.webp": "b3107fbe75ecc32bb0ecd58a205947946e59937f12a8b2bbdef7cd37341027e7",
+          "Q05_4.webp": "507f4df390332f43548a4a35c74a476d244077b7c56738043e8a705629fffaff",
+          "Q05_4_scheme.webp": "cd5e52bb73a18a37d2502f9decd275d4ce84a48c19e2a18baa048c65f10ba551"
+        },
+        "label": "05.4",
+        "marks": 3
+      },
+      "AQA_8464_2022_JUNE_C2H_Q06_2": {
+        "assets": {
+          "CTX_44affab98adf3a2b.webp": "bb43196a57e503db6e0fab967b97ffe4fc28aae2cfb533fac5fc6cfbc22587b1",
+          "Q06_2.webp": "90b317695874ea1eb96a665e634bd7040a97c75fa6133bbad4839fde08a1e11c",
+          "Q06_2_scheme.webp": "3182e8d59e2a5b905ae46bb40fb66a6f81cc7a760530de69888c4b53f16c1575"
+        },
+        "label": "06.2",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C2H_Q06_4": {
+        "assets": {
+          "CTX_44affab98adf3a2b.webp": "bb43196a57e503db6e0fab967b97ffe4fc28aae2cfb533fac5fc6cfbc22587b1",
+          "Q06_4.webp": "d536b1afdc09f781c1745142bc8da659f1ba9cb8e5eb07f51e543d824f49a311",
+          "Q06_4_scheme.webp": "7a87da078f738a72f6c42446e8bf0e2614ec8f57d9818ad7026fa96a8fab5478"
+        },
+        "label": "06.4",
+        "marks": 2
+      },
+      "AQA_8464_2022_JUNE_C2H_Q06_6": {
+        "assets": {
+          "CTX_44affab98adf3a2b.webp": "bb43196a57e503db6e0fab967b97ffe4fc28aae2cfb533fac5fc6cfbc22587b1",
+          "Q06_6.webp": "ae5a16e56a3b9b1a1a8fcdf507edb711956780546bee3fc8600f383a0c7495b6",
+          "Q06_6_scheme.webp": "c6d22472d21aaf0d441d46fe5b61f698f6c891dbaf4eba345daf6c782f60e280"
+        },
+        "label": "06.6",
+        "marks": 2
+      }
+    },
+    "questionSource": "d5a140e44204441b12b3ab1af9940e7b693bae1074418a44e86eaeb8ce3a06c9",
+    "schemeSource": "da98ec07dda7fee7511cea5450a56b499fe759653de046807fe9f6963957493a"
+  },
   "AQA_8465_2022_JUNE_3F": {
     "parts": {
       "AQA_8465_2022_JUNE_3F_Q01_5": {

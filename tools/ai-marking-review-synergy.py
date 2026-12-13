@@ -33,12 +33,13 @@ SHARDS = {
     'biology-2024': ('AQA_GCSE_BIOL_8461', 'aqagcsebio', '8461', 2024, r'[12][FH]'),
     'chemistry-2023': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2023, r'[12][FH]'),
     'chemistry-2024': ('AQA_GCSE_CHEM_8462', 'aqagcsechem', '8462', 2024, r'[12][FH]'),
+    'trilogy-2022': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2022, r'[BC][12][FH]'),
     'trilogy-2023': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2023, r'(?:B[12][FH]|C1[FH]|C2F)'),
     'trilogy-2024': ('AQA_GCSE_COMBSCI_8464', 'aqatrilogy', '8464', 2024, r'(?:B[12][FH]|C1[FH]|C2F)'),
 }
 ARCHIVE_SHARDS = {
     'synergy-2022', 'synergy-2023', 'synergy-2024',
-    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022',
+    'biology-2022', 'biology-2023', 'biology-2024', 'chemistry-2022', 'trilogy-2022',
 }
 # Each exact choice also has to pass the official source, crop and tariff checks.
 APPROVED_ARCHIVE_CHOICES = frozenset({
@@ -66,6 +67,25 @@ ARCHIVE_VISUAL_HOLDS = {
     'AQA_8465_2022_JUNE_3F_Q01_1': 'question crop omits the sentence to complete',
     'AQA_8465_2023_JUNE_1F_Q07_3': 'stem includes an adjacent answer field',
     'AQA_8461_2023_JUNE_1F_Q03_2': 'stem includes the preceding part’s incomplete equation',
+}
+# These selected parts were independently checked for the meaning of the
+# prompt and its stem. A source replay alone cannot establish that a part
+# does not rely on a worked example, experiment, or stimulus elsewhere.
+TRILOGY_2022_WRITTEN_REVIEW = {
+    'B1F': '03.2 03.3 04.3 04.4 04.7 05.3 05.6 06.1 06.3 06.4',
+    'B1H': '01.3 01.6 02.1 02.3 02.4 04.1 06.1',
+    'B2F': '02.3',
+    'B2H': '03.1',
+    'C1F': '02.2 02.3 02.5 04.1 04.2 04.3 04.4 05.1 05.2 05.3 05.4',
+    'C1H': '01.1 01.2 01.3 01.4 04.1 04.2 06.2 06.3 07.2 07.3 07.5 07.6',
+    'C2H': '01.4 02.3 03.1 04.2 04.3 05.3 05.4 06.2 06.4 06.6',
+}
+TRILOGY_2022_CONTEXT_HOLDS = {
+    ('B1H', '03.3'): 'earlier experimental method is absent from the marking evidence',
+    ('B2F', '02.9'): 'the bean growth results are missing from the marking evidence',
+    ('B2F', '03.5'): 'the earlier insect stimulus is missing from the marking evidence',
+    ('B2H', '06.3'): 'the polar bear narrative awaits attribution verification',
+    ('C2H', '06.5'): 'the earlier balanced ammonia equation is missing from the marking evidence',
 }
 PART = re.compile(r'\d{2}\.\d{1,2}')
 UNSUPPORTED = re.compile(
@@ -170,6 +190,53 @@ def labels_in_regions(doc, regions, positions):
                     region['bbox'][3] * doc[page - 1].rect.height for region in regions)]
 
 
+def earlier_text_baseline(doc, regions, parent, label):
+    # The publisher positions the body sentence slightly above the printed
+    # digits' bounding box, but on the same text baseline. Find the printed
+    # parent at its known left-rail position and reject text above that row.
+    if not parent:
+        return bool(regions)
+    parent_number, top = parent
+    page = doc[parent_number - 1]
+    baselines = []
+    for block in page.get_text('dict')['blocks']:
+        for line in block.get('lines', []):
+            spans = [s for s in line['spans'] if s['bbox'][0] < page.rect.width * .15 and s['text'].strip()]
+            number = re.sub(r'\s+', '', ''.join(s['text'] for s in spans))
+            if number == label and abs(line['bbox'][1] - top) <= 1:
+                baselines.extend(s['origin'][1] for s in spans)
+    if not baselines:
+        return bool(regions)
+    baseline = min(baselines)
+    for region in regions:
+        number = region['page']
+        if number > parent_number:
+            continue
+        page = doc[number - 1]
+        left, top, right, bottom = region['bbox']
+        for block in page.get_text('dict')['blocks']:
+            for line in block.get('lines', []):
+                for span in line['spans']:
+                    x, y = span['origin']
+                    if (left * page.rect.width <= x < right * page.rect.width
+                            and top * page.rect.height <= y < bottom * page.rect.height
+                            and (number < parent_number or y < baseline - 2.5)
+                            and re.search(r'[A-Za-z0-9]', span['text'])):
+                        return True
+    return False
+
+
+def contains_raster(doc, regions):
+    for region in regions:
+        page = doc[region['page'] - 1]
+        left, top, right, bottom = region['bbox']
+        bounds = fitz.Rect(left * page.rect.width, top * page.rect.height,
+                           right * page.rect.width, bottom * page.rect.height)
+        if any(bounds.intersects(fitz.Rect(img['bbox'])) for img in page.get_image_info()):
+            return True
+    return False
+
+
 def unrelated_leading_text(doc, regions, parent):
     if not parent:
         return bool(regions)
@@ -252,7 +319,7 @@ def archive_boundary_hold(question, questions):
     return None
 
 
-def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review, allow_choice=False):
+def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positions, subject, bank, qual, visual_holds, strict_review, allow_choice=False, baseline_review=False):
     label, marks, pid = q.get('part_label', ''), q['marks'], paper['paper_id']
     p, context = q['provenance'], q.get('context', {})
     if (not PART.fullmatch(label) or q['question_id'] != archive.part_id(pid, label)
@@ -306,8 +373,14 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
     if (archive.layout.REMOVED.search(question_text + context_text) or unsupported_context
             or re.search(r'\[(?:\d{1,2})\s+marks?\]', context_text, re.I)):
         return 'shared context includes unsupported or scored material'
-    if unrelated_leading_text(qdoc, unit['context_regions'], positions.get(unit['parent'])):
+    parent = positions.get(unit['parent'])
+    has_earlier_text = (earlier_text_baseline(qdoc, unit['context_regions'], parent, unit['parent'])
+                        if baseline_review else unrelated_leading_text(qdoc, unit['context_regions'], parent))
+    if has_earlier_text:
         return 'shared context includes text before the official parent heading'
+    if baseline_review and (contains_raster(qdoc, [*unit['regions'], *unit['context_regions']])
+                            or contains_raster(sdoc, scheme['regions'])):
+        return 'diagram or raster context awaits individual review'
     if strict_review:
         if labels_in_regions(qdoc, unit['regions'], positions) != [label] or labels_in_regions(
                 qdoc, unit['context_regions'], positions):
@@ -342,7 +415,14 @@ def check_unit(q, unit, scheme, qdoc, sdoc, paper, bundle, source_hashes, positi
         return 'published crop bytes fail source comparison'
     if total > 6_500_000 or len(assets) != len(images):
         return 'evidence exceeds the marker limit or reuses a crop'
-    return {'label': label, 'marks': marks, 'assets': assets}
+    part = {'label': label, 'marks': marks, 'assets': assets}
+    default = f"Q{label.replace('.', '_')}"
+    question, scheme = [path.rsplit('/', 1)[-1] for path, _, _ in images[:2]]
+    if question != f'{default}.webp':
+        part['questionAsset'] = question
+    if scheme != f'{default}_scheme.webp':
+        part['schemeAsset'] = scheme
+    return part
 
 
 def published_bundle(bank, pid):
@@ -440,7 +520,11 @@ def audit_paper(pack, paper, bundle, source_hashes, qpath, spath, qdoc, sdoc, su
                 continue
         outcome = check_unit(q, unit, schemes.get(label), qdoc, sdoc, paper, bundle, source_hashes,
                              positions, subject, bank, qualification, visual_holds, shard != 'synergy-2025',
-                             verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES)
+                             verified_choices and shard in ARCHIVE_SHARDS and q['question_id'] in APPROVED_ARCHIVE_CHOICES,
+                             baseline_review=shard == 'trilogy-2022')
+        if (shard == 'trilogy-2022' and isinstance(outcome, dict)
+                and label not in TRILOGY_2022_WRITTEN_REVIEW.get(paper['paper_code'], '').split()):
+            outcome = TRILOGY_2022_CONTEXT_HOLDS.get((paper['paper_code'], label), 'part awaits individual context review')
         if isinstance(outcome, str):
             held[outcome] += 1
             if dispositions is not None:

@@ -122,8 +122,8 @@ function verifiedScienceCrops(q, review = scienceReview(q)) {
     'official_scheme_required', 'stem_image_url'].includes(field))) return null;
   const base = `assets/${bank}/${q.paper_id}/`;
   const name = `Q${part.label.replace('.', '_')}`;
-  const question = `${name}.webp`;
-  const scheme = `${name}_scheme.webp`;
+  const question = part.questionAsset ?? `${name}.webp`;
+  const scheme = part.schemeAsset ?? `${name}_scheme.webp`;
   if (q.content?.question_image_url !== base + question || q.content?.mark_scheme_image_url !== base + scheme) return null;
   const stem = context.stem_image_url;
   if (stem != null && (typeof stem !== 'string' || !stem.startsWith(base) ||
