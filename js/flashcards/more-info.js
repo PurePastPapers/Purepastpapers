@@ -3,7 +3,7 @@
 // They are not part of the card and are never graded, so cards stay one fact each.
 // Notes live in data/flashcards/more-info/<catalogue id>.json, keyed by a hash of the card front.
 
-const SETS = new Set(['EDX_ALEVEL_HIST_9HI0_EXAM']);
+const SETS = new Set(['EDX_ALEVEL_HIST_9HI0_EXAM', 'AQA_ALEVEL_POL_7152_EXAMPLES']);
 const cache = new Map();
 
 // FNV-1a over UTF-16 code units, as 8 hex digits. tools/flashcards/more_info_key.py matches it.
