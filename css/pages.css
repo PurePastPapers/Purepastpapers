@@ -3508,3 +3508,64 @@ body.is-sorting {
 .offline-test__head h1 {
   overflow-wrap: anywhere;
 }
+
+/* ── multiple-choice answers (js/ui/views/session.js choiceAnswer) ──
+   The choices are printed in the question: a short box takes the letter, and working space
+   (Pencil, or a few typed lines for multi-mark questions) sits under it. */
+.answer-card--choice .field,
+.runner .runner__grid[data-qlayout] .answer-card--choice .field,
+.runner--scroll .answer-card--choice .field {
+  flex: none;
+}
+.answer-card .textarea.answer-choice__box,
+.qgroup__part .textarea.answer-choice__box,
+.runner .runner__grid[data-qlayout] .answer-card .textarea.answer-choice__box,
+.runner--scroll .answer-card .textarea.answer-choice__box {
+  flex: none;
+  min-height: 6.5rem;
+}
+.answer-card .textarea.answer-choice__box--short,
+.qgroup__part .textarea.answer-choice__box--short,
+.runner .runner__grid[data-qlayout] .answer-card .textarea.answer-choice__box--short,
+.runner--scroll .answer-card .textarea.answer-choice__box--short {
+  min-height: 2.9rem;
+  max-width: 16rem;
+  resize: none;
+}
+
+/* A tilted card would put the ink a few pixels away from the pen (the editor maps the pointer
+   with an upright rectangle), so any card holding a live writing area stands straight. */
+.card:has(.ink-editor:not(.ink-editor--readonly)) {
+  transform: none;
+}
+
+/* ── tablets: question, then its answer, in one readable column ──
+   Matches the tablet check in fitQuestions (js/ui/views/session.js), which leaves these runners
+   to the CSS. Desktop and phone layouts are unchanged; the mark-scheme comparison keeps its
+   side-by-side view. */
+@media (any-pointer: coarse) and (max-width: 1400px) {
+  .runner .runner__grid:not(.runner__grid--compare),
+  .runner--scroll .runner__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    max-width: 920px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .runner .qgroup {
+    max-width: 920px;
+    margin-inline: auto;
+  }
+  .runner .runner__grid:not(.runner__grid--compare) .qview .qcontent img {
+    width: auto;
+    max-width: 100%;
+  }
+  .runner .runner__grid:not(.runner__grid--compare) .answer-card .textarea:not(.answer-choice__box),
+  .runner--scroll .answer-card .textarea:not(.answer-choice__box),
+  .runner .qgroup__part .textarea:not(.answer-choice__box) {
+    min-height: 340px;
+  }
+  .runner--scroll .runner__side .runner__flag {
+    align-self: flex-start;
+  }
+}

@@ -110,6 +110,42 @@ async function trimBlankSpace(img) {
   await (img.decode ? img.decode().catch(() => null) : null);
 }
 
+/**
+ * Tablets keep the plain stacked layout (question, then answer) and only lose the printed answer
+ * lines from their question crops. The shorter crop goes in when no stroke is being drawn, and
+ * only where it cannot move writing under the pen: a crop below the screen moves nothing in
+ * view, one above it is swapped with the scroll position corrected, and one on screen is left as
+ * printed once anyone has written (`wrote()`). Setup and data crops stay untouched.
+ */
+export async function tidyQuestionImages(body, { whenIdle = () => Promise.resolve(), wrote = () => false } = {}) {
+  const images = [...body.querySelectorAll('img')].filter(img =>
+    !img.closest('details') && !img.closest('[data-question-required-context]') && !img.dataset.qfitTrimmed);
+  if (!images.length) return;
+  await Promise.all(images.map(loaded));
+  for (const img of images) {
+    const src = img.currentSrc || img.src;
+    if (!img.isConnected || img.dataset.qfitTrimmed || !img.naturalHeight || !src) continue;
+    if (!shortened.has(src)) shortened.set(src, shorten(img).catch(() => null));
+    const url = await shortened.get(src);
+    if (!url || !img.isConnected) { img.dataset.qfitTrimmed = 'true'; continue; }
+    const next = new Image();
+    next.src = url;
+    await (next.decode ? next.decode().catch(() => null) : null);
+    await whenIdle();
+    if (!img.isConnected || img.dataset.qfitTrimmed) continue;
+    const before = img.getBoundingClientRect();
+    const above = before.bottom <= 0;
+    const onScreen = !above && before.top < window.innerHeight;
+    // Below the screen nothing visible moves; on screen, only before anyone writes.
+    if (onScreen && wrote()) continue;
+    img.dataset.qfitTrimmed = 'true';
+    img.src = url;
+    await (img.decode ? img.decode().catch(() => null) : null);
+    const after = img.getBoundingClientRect();
+    if (above && globalThis.CSS?.supports?.('overflow-anchor', 'auto') !== true) window.scrollBy(0, after.height - before.height);
+  }
+}
+
 /** Measure long lists as pupils approach each card, before its answer box comes into view. */
 export function observeQuestionLayouts(grids, fit) {
   if (!('IntersectionObserver' in window)) {

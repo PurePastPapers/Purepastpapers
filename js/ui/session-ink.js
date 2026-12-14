@@ -6,15 +6,39 @@
 //   responseId = the go being marked (session.attempt_ids) or `${session_id}:${question_id}`,
 //                which is the id commitSessionResult gives the logged attempt.
 //   session.ink_answers[question_id] = responseId while the answer has any strokes.
-//   session.ink_open[question_id]   = true while the student is writing rather than typing.
+//   session.ink_open[question_id]   = true while the student is writing rather than typing, false
+//                                     once they chose the keyboard for that answer.
+//
+// The last choice between Pencil and keyboard is remembered on this device (ANSWER_MODE_KEY), and
+// the question on screen opens in that mode unless the student picked the other one for it.
+// A multiple-choice question keeps its typed choice box on screen: there the writing area is
+// working space under the choices (controls(id, { working: true })).
 
 import { html } from '../core/dom.js';
 import * as api from '../data/api.js';
-import { createInkEditor, renderInkImage, transferPencilStroke } from './ink-editor.js?v=ipad-panel-2';
+import { createInkEditor, inkStrokeActive, renderInkImage, transferPencilStroke } from './ink-editor.js?v=paper-ink-1';
+
+export const ANSWER_MODE_KEY = 'ppp:answer-mode';
+/** 'ink' or 'type': how the student last chose to answer on this device. */
+export function preferredAnswerMode() {
+  try { return localStorage.getItem(ANSWER_MODE_KEY) === 'ink' ? 'ink' : 'type'; } catch { return 'type'; }
+}
+export function rememberAnswerMode(mode) {
+  try { localStorage.setItem(ANSWER_MODE_KEY, mode === 'ink' ? 'ink' : 'type'); } catch { /* remembered for this page only */ }
+}
 
 const tooLong = (error) => String(error?.message || '').startsWith('This handwritten answer is too long');
 
-export function createSessionInk(element, session, { onChange = () => {} } = {}) {
+// Browsers that keep the reading position when content above it changes size. Elsewhere (Safari
+// and every browser on iPad) a writing area that opens above the screen moves the page by hand.
+const anchorsScroll = () => globalThis.CSS?.supports?.('overflow-anchor', 'auto') === true;
+
+/**
+ * `lazy()` true (a paper or test that lists every question): writing areas open as they come
+ * near the screen and close again far away, keeping their height, so a long test never holds
+ * dozens of full-size canvases (iPad Safari and Chrome stop drawing past a memory limit).
+ */
+export function createSessionInk(element, session, { onChange = () => {}, lazy = () => false } = {}) {
   const editors = new Map();
   const values = new Map();
   const chains = new Map();
@@ -25,26 +49,47 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
 
   const responseIdFor = (id) => session.attempt_ids?.[id] || `${session.session_id}:${id}`;
   const hasInk = (id) => Boolean(session.ink_answers?.[id]);
-  const isOpen = (id) => Boolean(session.ink_open[id]);
+  // Answers drawn by the last render with { auto: true }: the question on screen, which opens in
+  // the student's usual mode. Papers that list every question leave it off, so a whole paper
+  // never opens dozens of writing areas at once.
+  const autoIds = new Set();
+  const workingIds = new Set();
+  const isOpen = (id) => {
+    const chosen = session.ink_open[id];
+    if (chosen === true || chosen === false) return chosen;
+    if (!autoIds.has(id) || preferredAnswerMode() !== 'ink') return false;
+    // A typed answer stays in view rather than being hidden behind an empty writing area.
+    return hasInk(id) || workingIds.has(id) || !String(session.answers?.[id] || '').trim();
+  };
+  const labels = (id, open) => workingIds.has(id)
+    ? (open ? 'Hide working space' : 'Show working space')
+    : (open ? 'Use keyboard' : 'Write with Pencil');
   const answerFingerprint = async (id) => {
     const bytes = new TextEncoder().encode(String(session.answers?.[id] || ''));
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
   };
 
-  /** The switch and writing area for one answer box. Put it before the textarea's field. */
-  function controls(id) {
+  /**
+   * The switch and writing area for one answer box. Put it before the textarea's field, or after
+   * a multiple-choice question's choice box with { working: true }. { auto: true } opens it in the
+   * student's usual mode (the question on screen).
+   */
+  function controls(id, { auto = false, working = false } = {}) {
+    if (auto) autoIds.add(id); else autoIds.delete(id);
+    if (working) workingIds.add(id); else workingIds.delete(id);
     const open = isOpen(id);
-    return html`<div class="ink-answer session-ink" data-session-ink="${id}">
+    return html`<div class="ink-answer session-ink${working ? ' session-ink--working' : ''}" data-session-ink="${id}">
       <div class="row row--tight session-ink__bar">
-        <button type="button" class="btn btn--sm" data-session-ink-toggle="${id}" aria-expanded="${open}">${open ? 'Use keyboard' : 'Write with Pencil'}</button>
+        <button type="button" class="btn btn--sm" data-session-ink-toggle="${id}" aria-expanded="${open}">${labels(id, open)}</button>
         ${!open && hasInk(id) ? html`<span class="small muted">Handwritten answer saved</span>` : ''}
       </div>
       <div class="session-ink__target" data-session-ink-target="${id}" ${open ? '' : 'hidden'}></div>
     </div>`;
   }
 
-  const fieldFor = (id) => element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`)?.closest("label");
+  // A multiple-choice question's choice box stays visible beside its working space.
+  const fieldFor = (id) => workingIds.has(id) ? null : element.querySelector(`textarea[data-answer="${CSS.escape(id)}"]`)?.closest("label");
   const wrapperFor = (id) => element.querySelector(`[data-session-ink="${CSS.escape(id)}"]`);
 
   function writeRecord(key, record) {
@@ -108,6 +153,8 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     const target = element.querySelector(`[data-session-ink-target="${CSS.escape(id)}"]`);
     if (!target || editors.has(id) || target.dataset.loading) return;
     target.dataset.loading = 'true';
+    // Keep the space while the answer loads, so nothing below it moves.
+    if (!target.style.minBlockSize && target.offsetHeight) target.style.minBlockSize = `${target.offsetHeight}px`;
     target.textContent = 'Opening handwriting…';
     const responseId = responseIdFor(id);
     const key = `${responseId}\u0000${id}`;
@@ -115,12 +162,16 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     if (!value) {
       try {
         await chains.get(key)?.catch(() => {});
-        value = (await api.loadInkState(responseId, id, { waitForCloudMs: 1200 })).record;
+        // An answer with no saved writing in this attempt opens straight from this device, so
+        // the Pencil can start at once; only saved writing waits briefly for the cloud copy.
+        value = (await api.loadInkState(responseId, id, { waitForCloudMs: hasInk(id) ? 1200 : 0 })).record;
       } catch { value = null; }
       if (value) values.set(key, value);
     }
     delete target.dataset.loading;
     if (!target.isConnected || !isOpen(id) || editors.has(id)) return;
+    const wasAbove = target.getBoundingClientRect().bottom <= 0;
+    const heightBefore = target.offsetHeight;
     let editor = null;
     editor = createInkEditor(target, {
       value,
@@ -129,9 +180,48 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
       onChange: (changed) => persistRecord(id, changed.sections, editor),
     });
     editors.set(id, editor);
+    if (target.dataset.reserved) {
+      // A reserved estimate, or the height it had before it was parked: the editor sets its own.
+      delete target.dataset.reserved;
+      target.style.minBlockSize = '';
+    }
+    if (wasAbove && !anchorsScroll()) window.scrollBy(0, target.offsetHeight - heightBefore);
     editor.setSaveState(value ? 'Saved on this device' : 'Ready to write');
     transfers.get(id)?.attach(editor);
     transfers.delete(id);
+  }
+
+  // ── lazy writing areas (lazy() true) ──
+  let nearObserver = null;
+  let farObserver = null;
+  const targetId = target => target.dataset.sessionInkTarget;
+  function park(target) {
+    const id = targetId(target);
+    if (!editors.has(id) || inkStrokeActive() || target.contains(document.activeElement)) return;
+    target.style.minBlockSize = `${target.offsetHeight}px`;
+    target.dataset.reserved = 'true';
+    unmount(id);
+    target.replaceChildren();
+  }
+  function observeLazily(target) {
+    if (!('IntersectionObserver' in window)) { void mount(targetId(target)); return; }
+    nearObserver ||= new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting && isOpen(targetId(entry.target))) void mount(targetId(entry.target));
+    }, { rootMargin: '100% 0px' });
+    farObserver ||= new IntersectionObserver((entries) => {
+      for (const entry of entries) if (!entry.isIntersecting) park(entry.target);
+    }, { rootMargin: '300% 0px' });
+    if (!target.style.minBlockSize && target.clientWidth) {
+      // A new writing area is about 0.9 of its width tall, plus its tools.
+      target.style.minBlockSize = `${Math.round(target.clientWidth * 0.9) + 150}px`;
+      target.dataset.reserved = 'true';
+    }
+    nearObserver.observe(target);
+    farObserver.observe(target);
+  }
+  function stopObserving() {
+    nearObserver?.disconnect();
+    farObserver?.disconnect();
   }
 
   function unmount(id) {
@@ -148,20 +238,23 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     const target = wrapper.querySelector('[data-session-ink-target]');
     const button = wrapper.querySelector('[data-session-ink-toggle]');
     const field = fieldFor(id);
-    if (open) session.ink_open[id] = true;
-    else delete session.ink_open[id];
+    session.ink_open[id] = Boolean(open);
     if (field) {
       if (open) target.style.minBlockSize = `${Math.max(field.offsetHeight, 260)}px`;
       field.hidden = open;
     }
     target.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Use keyboard' : 'Write with Pencil';
+    button.textContent = labels(id, open);
     wrapper.querySelector('.session-ink__bar .muted')?.remove();
     if (open) {
       if (pencil) transfers.set(id, pencil);
       void mount(id);
+      if (lazy()) observeLazily(target);
     } else {
+      nearObserver?.unobserve(target);
+      farObserver?.unobserve(target);
+      delete target.dataset.reserved;
       unmount(id);
       target.replaceChildren();
       target.style.minBlockSize = '';
@@ -177,17 +270,25 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
 
   /** Call after each render: hides typed fields of open answers and mounts their editors. */
   function afterRender() {
-    for (const id of Object.keys(session.ink_open)) {
+    for (const wrapper of element.querySelectorAll('[data-session-ink]')) {
+      const id = wrapper.dataset.sessionInk;
+      if (!isOpen(id)) continue;
       const field = fieldFor(id);
-      const target = element.querySelector(`[data-session-ink-target="${CSS.escape(id)}"]`);
+      const target = wrapper.querySelector('[data-session-ink-target]');
       if (!target) continue;
-      if (field) field.hidden = true;
-      void mount(id);
+      if (field) {
+        if (!editors.has(id)) target.style.minBlockSize = `${Math.max(field.offsetHeight, 260)}px`;
+        field.hidden = true;
+      }
+      target.hidden = false;
+      if (lazy()) observeLazily(target);
+      else void mount(id);
     }
   }
 
   /** Call before a render replaces the page. */
   function beforeRender() {
+    stopObserving();
     for (const id of [...editors.keys()]) unmount(id);
   }
 
@@ -196,13 +297,17 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     if (!button || !element.contains(button)) return;
     event.preventDefault();
     const id = button.dataset.sessionInkToggle;
-    setOpen(id, !isOpen(id));
+    const open = !isOpen(id);
+    if (!workingIds.has(id)) rememberAnswerMode(open ? 'ink' : 'type');
+    setOpen(id, open);
   }
   // An Apple Pencil touching a typed answer box switches it to handwriting and keeps the stroke.
   function onPointerDown(event) {
     if (event.pointerType !== 'pen' || event.button !== 0) return;
     const field = event.target.closest?.('textarea[data-answer]');
-    if (!field || !element.contains(field) || !wrapperFor(field.dataset.answer)) return;
+    // A multiple-choice box takes the Pencil as text (Scribble); its working space is separate.
+    if (!field || !element.contains(field) || !wrapperFor(field.dataset.answer) || workingIds.has(field.dataset.answer)) return;
+    rememberAnswerMode('ink');
     setOpen(field.dataset.answer, true, transferPencilStroke(event, element));
   }
   element.addEventListener('click', onClick);
@@ -287,6 +392,7 @@ export function createSessionInk(element, session, { onChange = () => {} } = {})
     clearAll,
     destroy() {
       beforeRender();
+      stopObserving();
       element.removeEventListener('click', onClick);
       element.removeEventListener('pointerdown', onPointerDown);
       for (const timer of syncTimers.values()) clearTimeout(timer);

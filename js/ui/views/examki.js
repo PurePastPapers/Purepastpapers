@@ -24,7 +24,7 @@ import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { placeQuestion } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
-import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, openModal, pageHead, subjectName } from '../ui.js';

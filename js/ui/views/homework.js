@@ -12,7 +12,7 @@ import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pd
 import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
 import { captureHomeworkMistakes, mistakeSlot } from '../mistakes.js';
-import { createInkEditor } from '../ink-editor.js';
+import { createInkEditor } from '../ink-editor.js?v=paper-ink-1';
 import { MAX_PAGES, filesToPages, homeworkKey, loadPaperAnswers, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
 import { openModal, pageHead, toast } from '../ui.js';
