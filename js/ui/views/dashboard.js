@@ -3,7 +3,7 @@
 
 import { CONTENT } from '../../config/app.config.js';
 import { FEATURES } from '../../config/phases.js?v=ai-marking-pilot-1';
-import { html, on, setHtml } from '../../core/dom.js';
+import { html, on, raw, setHtml } from '../../core/dom.js';
 import { fmtDuration, fmtRelative } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { examkiAccess } from '../../data/examki.js';
@@ -33,6 +33,9 @@ const SOON = [
   { href: links.aiPapers(), label: 'AI practice questions', feature: 'aiPastPapers' },
   { href: links.predicted(), label: 'AI predicted papers', feature: 'predictedPapers' },
 ];
+
+/** Unfinished sessions shown before "View all". */
+const RESUME_SHOWN = 3;
 
 export async function mount(element, context) {
   context.setTitle('Home');
@@ -85,11 +88,18 @@ export async function mount(element, context) {
 
       ${resumable.length
         ? html`<section class="dash-block" aria-labelledby="resume-title">
-            <div class="section-title"><h2 id="resume-title">Pick up where you left off</h2></div>
-            <div class="resume-list">
-              ${resumable.slice(0, 3).map(
-                (session) =>
-                  html`<div class="card resume stack stack--sm">
+            <div class="section-title">
+              <h2 id="resume-title">Pick up where you left off</h2>
+              ${resumable.length > RESUME_SHOWN
+                ? html`<button type="button" class="btn btn--ghost btn--sm resume-all" data-resume-all aria-expanded="false" aria-controls="resume-list">
+                    <span data-resume-all-label>View all ${resumable.length}</span><span class="resume-all__arrow" aria-hidden="true">→</span>
+                  </button>`
+                : ''}
+            </div>
+            <div class="resume-list" id="resume-list">
+              ${resumable.map(
+                (session, index) =>
+                  html`<div class="card resume stack stack--sm" ${index >= RESUME_SHOWN ? raw('data-resume-extra hidden') : ''}>
                     <p class="small muted">${SESSION_LABELS[session.kind]} · started ${fmtRelative(session.started_at)}</p>
                     <p class="h3">${session.title}</p>
                     <p class="small muted">
@@ -152,6 +162,12 @@ export async function mount(element, context) {
   on(element, 'click', '[data-hide-notice]', async () => {
     await api.setPreference('hideDemoNotice', true);
     element.querySelector('[data-demo-notice]')?.remove();
+  });
+  on(element, 'click', '[data-resume-all]', (event, button) => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('[data-resume-all-label]').textContent = open ? 'Show fewer' : `View all ${resumable.length}`;
+    element.querySelectorAll('[data-resume-extra]').forEach((card) => { card.hidden = !open; });
   });
   on(element, 'click', '[data-discard]', async (event, button) => {
     const confirmed = await confirmDialog({
