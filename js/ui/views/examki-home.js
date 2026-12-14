@@ -31,6 +31,14 @@ function progressBar(scheduled, due) {
   </div>`;
 }
 
+/** One-click copy of every Examki fact about the pupil's questions, to paste into Claude. */
+export function copyForClaude(subjectId = '') {
+  return html`<div class="ek-copy">
+    <button type="button" class="btn btn--sm" data-copy-claude="${subjectId}">${icon('sparkle', { size: 14 })} Copy for Claude</button>
+    <span class="small muted" role="status" aria-live="polite" data-copy-status></span>
+  </div>`;
+}
+
 function filterNote(item) {
   if (!item.total) return 'No questions yet';
   if (item.choice.mode === 'all') return `all ${n(item.total)} in play`;
@@ -100,6 +108,7 @@ export function examkiHomeScreen({
       </div>
       ${itemsCount > 0 ? html`<a class="btn btn--primary" href="${links.examkiStudy()}">${icon('play', { size: 15 })} Start all due (${n(itemsCount)})</a>` : ''}
     </header>
+    ${subjects.length ? copyForClaude() : ''}
     ${noticeHtml}
     <section class="ek-panel">
       <div class="ek-panel__main">
@@ -222,6 +231,7 @@ export function examkiSubjectScreen({
         </div>
       </div>
     </header>
+    ${total > 0 ? copyForClaude(id) : ''}
 
     ${memoryHtml}
 
