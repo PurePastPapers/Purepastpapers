@@ -60,7 +60,14 @@
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/6c3bc04d8bf63ba156de16ab1f147aea748e8e36.pdf",
       "resources_only": false,
       "question_source_sha256": "9c32328493fd95113222d132ea824e8e59bf6b0e9817614a944f2c01d244cdce",
-      "scheme_source_sha256": "590eaa91838a1cbe726a68d49121f96c3beedfa61dd52c175f9e9f99287a8dd0"
+      "scheme_source_sha256": "590eaa91838a1cbe726a68d49121f96c3beedfa61dd52c175f9e9f99287a8dd0",
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "Formulae booklet (FMFB16)",
+          "url": "https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -928,8 +935,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q08_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q08_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q08_full.webp",
+        "intros": [
+          {
+            "label": "Original matrix and transpose introduction",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q08_matrix_intro_required.webp"
+          },
+          {
+            "label": "Original matrix given for part (b)",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q08_given_matrix_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -967,28 +983,19 @@
           {
             "page": 7,
             "bbox": [
-              0.0755952,
-              0.0826528,
-              0.9092858,
-              0.1125572
+              0.0823148,
+              0.0831463,
+              0.9037824,
+              0.1140291
             ]
           },
           {
             "page": 7,
             "bbox": [
-              0.0755952,
-              0.5198188,
-              0.9092858,
-              0.567278
-            ]
-          },
-          {
-            "page": 7,
-            "bbox": [
-              0.0755952,
-              0.5086584,
-              0.9092858,
-              0.5386954
+              0.0823148,
+              0.5095677,
+              0.9037824,
+              0.5677701
             ]
           }
         ],
@@ -1687,8 +1694,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q11_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q11_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q11_full.webp",
+        "intros": [
+          {
+            "label": "Original definition of the first line",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q11_first_line_required.webp"
+          },
+          {
+            "label": "Original vector equation of the second line",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q11_second_line_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -1726,28 +1742,19 @@
           {
             "page": 12,
             "bbox": [
-              0.0755952,
-              0.0864685,
-              0.9092858,
-              0.1155614
+              0.0772751,
+              0.0867097,
+              0.9071422,
+              0.1164048
             ]
           },
           {
             "page": 12,
             "bbox": [
-              0.0755952,
-              0.3775402,
-              0.9092858,
-              0.4292309
-            ]
-          },
-          {
-            "page": 12,
-            "bbox": [
-              0.0755952,
-              0.3547863,
-              0.9092858,
-              0.3897729
+              0.0772751,
+              0.3551533,
+              0.9071422,
+              0.4287971
             ]
           }
         ],
@@ -2531,8 +2538,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q14_U03_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q14_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q14_full.webp",
+        "intros": [
+          {
+            "label": "Original definition of the function",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q14_original_function_required.webp"
+          },
+          {
+            "label": "Integral value supplied on the previous page",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q14_printed_integral_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2570,10 +2586,19 @@
           {
             "page": 18,
             "bbox": [
-              0.0755952,
-              0.0864685,
-              0.9092858,
-              0.159938
+              0.0772751,
+              0.0867097,
+              0.9071422,
+              0.1603535
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.2654231,
+              0.538075,
+              0.4367722,
+              0.5962774
             ]
           }
         ],
@@ -2729,7 +2754,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q15_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q15_full.webp",
+        "intros": [
+          {
+            "label": "Printed definition of z",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q15_printed_z_definition.webp"
+          },
+          {
+            "label": "Printed sine identity",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q15_printed_sine_identity.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2763,7 +2798,26 @@
             ]
           }
         ],
-        "context_regions": [],
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.2687829,
+              0.0878975,
+              0.4199733,
+              0.1116535
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.4468515,
+              0.1116535,
+              0.6249202,
+              0.1401608
+            ]
+          }
+        ],
         "scheme_regions": [
           {
             "page": 19,
@@ -3037,7 +3091,13 @@
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
         "stem_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_U02_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_full.webp",
+        "intros": [
+          {
+            "label": "Printed general motion equation",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_printed_general_motion_equation.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3088,6 +3148,15 @@
               0.2104565,
               0.9092858,
               0.3410827
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.1747089,
+              0.3682191,
+              0.816428,
+              0.4549288
             ]
           }
         ],
@@ -3149,8 +3218,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/ba44da85067b0bb1d130f3313f858c8d29d1a0e8.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_U03_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_full.webp",
+        "intros": [
+          {
+            "label": "Original bungee model, variables and forces",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_bungee_setup_required.webp"
+          },
+          {
+            "label": "Printed spring constant, mass, gravity and initial speed",
+            "image_url": "assets/aqaalfmath/AQA_7367_2023_JUNE_02/Q16_bungee_givens_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -3188,10 +3266,37 @@
           {
             "page": 22,
             "bbox": [
-              0.0755952,
-              0.0865592,
-              0.9092858,
-              0.2049608
+              0.078955,
+              0.0855219,
+              0.9054623,
+              0.3397118
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.4418119,
+              0.5523287,
+              0.6316398,
+              0.5784604
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.4418119,
+              0.6034042,
+              0.6316398,
+              0.6544798
+            ]
+          },
+          {
+            "page": 23,
+            "bbox": [
+              0.1747089,
+              0.6604188,
+              0.8937031,
+              0.6865505
             ]
           }
         ],

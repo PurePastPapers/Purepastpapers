@@ -113,7 +113,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q01_P01_scheme.webp"
       },
@@ -134,10 +134,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05666,
-              0.9748,
-              0.23091
+              0.0722301,
+              0.1164006,
+              0.9053954,
+              0.2791239
             ]
           }
         ],
@@ -188,7 +188,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q02_P02_scheme.webp"
       },
@@ -209,10 +209,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.30412,
-              0.9748,
-              0.38484
+              0.0722301,
+              0.2981281,
+              0.9053954,
+              0.4359084
             ]
           }
         ],
@@ -263,7 +263,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q03_P03_scheme.webp"
       },
@@ -284,10 +284,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.47359,
-              0.9748,
-              0.62237
+              0.0722301,
+              0.467978,
+              0.9053954,
+              0.6877138
             ]
           }
         ],
@@ -338,7 +338,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q04_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q04_P04_scheme.webp"
       },
@@ -359,10 +359,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.73956,
-              0.9748,
-              0.81942
+              0.0722301,
+              0.7352243,
+              0.9053954,
+              0.8730046
             ]
           }
         ],
@@ -415,7 +415,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P05.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P05_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P05_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -445,17 +445,18 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.41762,
-              0.9748,
-              0.8242
+              0.025197,
+              0.391961,
+              0.975946,
+              0.448974
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.52
-      }
+      },
+      "scheme_question_number": "5(a)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q05_P06",
@@ -490,7 +491,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P06.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P06_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q05_P06_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -498,6 +499,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original driving test pass percentages by age",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q05_driving_pass_rates.webp"
           }
         ]
       },
@@ -518,28 +525,40 @@
         ],
         "scheme_regions": [
           {
-            "page": 6,
+            "page": 5,
             "bbox": [
-              0.0252,
-              0.10134,
-              0.9748,
-              0.66187
+              0.025197,
+              0.460851,
+              0.975946,
+              0.787486
             ]
           },
           {
-            "page": 7,
+            "page": 6,
             "bbox": [
-              0.0252,
-              0.10484,
-              0.9748,
-              0.13221
+              0.025197,
+              0.099772,
+              0.975946,
+              0.662771
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.44
-      }
+        "tag_confidence": 0.44,
+        "context_regions": [
+          {
+            "page": 3,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5119251
+            ]
+          }
+        ]
+      },
+      "scheme_question_number": "5(b)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q06_P07",
@@ -667,6 +686,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original 1851 Luton population chart and fixed female table",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q06_luton_1851_population.webp"
+          }
         ]
       },
       "provenance": {
@@ -706,7 +731,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.7922368
+            ]
+          }
+        ]
       }
     },
     {
@@ -910,6 +946,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original house-sale model for the £150,000 two-month calculation",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q07_house_sale_model.webp"
+          }
         ]
       },
       "provenance": {
@@ -940,7 +982,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2149848
+            ]
+          }
+        ]
       }
     },
     {
@@ -985,6 +1038,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original house-sale probabilities and price increments",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q07_house_sale_base.webp"
+          }
         ]
       },
       "provenance": {
@@ -1024,7 +1083,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.184103
+            ]
+          }
+        ]
       }
     },
     {
@@ -1069,6 +1139,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original house-sale probabilities and price increments",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q07_house_sale_base.webp"
+          }
         ]
       },
       "provenance": {
@@ -1108,7 +1184,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.184103
+            ]
+          }
+        ]
       }
     },
     {
@@ -1217,9 +1304,9 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P15.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P15_reviewed_prompt.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P15_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P15_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -1227,6 +1314,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original private and public pay and CPI graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q08_pay_and_cpi.webp"
           }
         ]
       },
@@ -1238,10 +1331,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.62282,
-              0.9748,
-              0.71067
+              0.0722301,
+              0.6176359,
+              0.9053954,
+              0.7601673
             ]
           }
         ],
@@ -1249,17 +1342,29 @@
           {
             "page": 12,
             "bbox": [
-              0.0252,
-              0.45154,
-              0.9748,
-              0.73483
+              0.025197,
+              0.426406,
+              0.975946,
+              0.482231
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5095496
+            ]
+          }
+        ]
+      },
+      "scheme_question_number": "8(b)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q08_P16",
@@ -1294,7 +1399,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P16.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P16_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q08_P16_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -1302,6 +1407,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original private and public pay and CPI graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q08_pay_and_cpi.webp"
           }
         ]
       },
@@ -1322,28 +1433,40 @@
         ],
         "scheme_regions": [
           {
-            "page": 13,
+            "page": 12,
             "bbox": [
-              0.0252,
-              0.10134,
-              0.9748,
-              0.85017
+              0.025197,
+              0.494109,
+              0.975946,
+              0.698404
             ]
           },
           {
-            "page": 14,
+            "page": 13,
             "bbox": [
-              0.0252,
-              0.10484,
-              0.9748,
-              0.13221
+              0.025197,
+              0.099772,
+              0.975946,
+              0.851625
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
-      }
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5095496
+            ]
+          }
+        ]
+      },
+      "scheme_question_number": "8(c)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q08_P17",
@@ -1387,6 +1510,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original private and public pay and CPI graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q08_pay_and_cpi.webp"
+          }
         ]
       },
       "provenance": {
@@ -1426,7 +1555,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5095496
+            ]
+          }
+        ]
       }
     },
     {
@@ -1637,7 +1777,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q10_P20.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q10_P20_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q10_P20_scheme.webp"
       },
@@ -1656,21 +1796,12 @@
         "mark_scheme_sha256": "354f41dd5689c02210d090adc127aa07b9d1656e0e147879deef7c528de940a6",
         "question_regions": [
           {
-            "page": 10,
-            "bbox": [
-              0.0252,
-              0.68723,
-              0.9748,
-              0.72882
-            ]
-          },
-          {
             "page": 11,
             "bbox": [
-              0.0252,
-              0.077,
-              0.9748,
-              0.25628
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.5368681
             ]
           }
         ],
@@ -1909,6 +2040,16 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original sample of 100 delayed trains and frequencies",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q11_delayed_train_frequencies.webp"
+          },
+          {
+            "label": "Original partially completed train-delay histogram",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q11_delayed_train_histogram.webp"
+          }
         ]
       },
       "provenance": {
@@ -1948,7 +2089,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2399278
+            ]
+          },
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.23874,
+              0.9053954,
+              0.9181395
+            ]
+          }
+        ]
       }
     },
     {
@@ -1993,6 +2154,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original sample of 100 delayed trains and frequencies",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q11_delayed_train_frequencies.webp"
+          }
         ]
       },
       "provenance": {
@@ -2032,7 +2199,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2399278
+            ]
+          }
+        ]
       }
     },
     {
@@ -2141,7 +2319,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P26.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P26_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P26_scheme.webp"
       },
@@ -2151,6 +2329,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original observations and capacity of 800 parking spaces",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q12_parking_tables.webp"
           }
         ]
       },
@@ -2162,10 +2346,10 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.60579,
-              0.9748,
-              0.71032
+              0.0722301,
+              0.5986317,
+              0.9053954,
+              0.88607
             ]
           }
         ],
@@ -2182,7 +2366,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.3658305
+            ]
+          }
+        ]
       }
     },
     {
@@ -2309,7 +2504,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P28.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P28_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q12_P28_scheme.webp"
       },
@@ -2319,6 +2514,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original observations and capacity of 800 parking spaces",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q12_parking_tables.webp"
           }
         ]
       },
@@ -2330,10 +2531,10 @@
           {
             "page": 15,
             "bbox": [
-              0.0252,
-              0.12558,
-              0.9748,
-              0.44578
+              0.0722301,
+              0.3349487,
+              0.9053954,
+              0.6247625
             ]
           }
         ],
@@ -2359,7 +2560,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.3
+        "tag_confidence": 0.3,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.3658305
+            ]
+          }
+        ]
       }
     },
     {
@@ -2393,7 +2605,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q13_P29.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q13_P29_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q13_P29_scheme.webp"
       },
@@ -2412,21 +2624,12 @@
         "mark_scheme_sha256": "354f41dd5689c02210d090adc127aa07b9d1656e0e147879deef7c528de940a6",
         "question_regions": [
           {
-            "page": 15,
-            "bbox": [
-              0.0252,
-              0.45048,
-              0.9748,
-              0.62636
-            ]
-          },
-          {
             "page": 16,
             "bbox": [
-              0.0252,
-              0.07771,
-              0.9748,
-              0.34344
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.3492018
             ]
           }
         ],
@@ -2645,7 +2848,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q14_P32.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q14_P32_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q14_P32_scheme.webp"
       },
@@ -2664,21 +2867,12 @@
         "mark_scheme_sha256": "354f41dd5689c02210d090adc127aa07b9d1656e0e147879deef7c528de940a6",
         "question_regions": [
           {
-            "page": 17,
-            "bbox": [
-              0.0252,
-              0.5102,
-              0.9748,
-              0.65374
-            ]
-          },
-          {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.07771,
-              0.9748,
-              0.25493
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2553687
             ]
           }
         ],
@@ -2749,6 +2943,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original reaction-time experiment and both treatments",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q14_reaction_time_experiment_groups.webp"
+          }
         ]
       },
       "provenance": {
@@ -2788,7 +2988,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0722301,
+              0.0724534,
+              0.9053954,
+              0.209046
+            ]
+          }
+        ]
       }
     },
     {
@@ -2833,6 +3044,16 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original music and reaction-time experiment",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q14_music_experiment.webp"
+          },
+          {
+            "label": "Original Method 1 group allocation",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q14_group_allocation.webp"
+          }
         ]
       },
       "provenance": {
@@ -2863,7 +3084,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 18,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2066705
+            ]
+          },
+          {
+            "page": 18,
+            "bbox": [
+              0.0722301,
+              0.3587039,
+              0.9053954,
+              0.3967123
+            ]
+          }
+        ]
       }
     },
     {
@@ -3235,7 +3476,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P39.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P39_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P39_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -3265,26 +3506,18 @@
           {
             "page": 28,
             "bbox": [
-              0.0252,
-              0.12543,
-              0.9748,
-              0.47931
-            ]
-          },
-          {
-            "page": 29,
-            "bbox": [
-              0.0252,
-              0.10242,
-              0.9748,
-              0.52275
+              0.025197,
+              0.099772,
+              0.975946,
+              0.479856
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "scheme_question_number": "15(c)(ii)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q15_P40",
@@ -3319,7 +3552,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P40.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P40_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/Q15_P40_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {
@@ -3347,28 +3580,29 @@
         ],
         "scheme_regions": [
           {
-            "page": 30,
+            "page": 29,
             "bbox": [
-              0.0252,
-              0.10134,
-              0.9748,
-              0.58136
+              0.025197,
+              0.099772,
+              0.975946,
+              0.486982
             ]
           },
           {
-            "page": 31,
+            "page": 30,
             "bbox": [
-              0.0252,
-              0.10242,
-              0.9748,
-              0.12979
+              0.025197,
+              0.099772,
+              0.975946,
+              0.582003
             ]
           }
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
         "tag_confidence": 0.7
-      }
+      },
+      "scheme_question_number": "15(d)(i)"
     },
     {
       "question_id": "AQA_8382_2022_JUNE_1H_Q15_P41",
@@ -3496,6 +3730,20 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/b688b631f21b1b209966f1390e5f157e98003947.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original school and national comparison aim",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q15_school_results_study.webp"
+          },
+          {
+            "label": "Original definition of the school’s A and A* data",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q15_school_grade_measure.webp"
+          },
+          {
+            "label": "Original national results comparison period",
+            "image_url": "assets/aqagcsestats/AQA_8382_2022_JUNE_1H/q15_national_results_period.webp"
+          }
         ]
       },
       "provenance": {
@@ -3526,7 +3774,36 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0722301,
+              0.099772,
+              0.9053954,
+              0.1722254
+            ]
+          },
+          {
+            "page": 20,
+            "bbox": [
+              0.0722301,
+              0.497672,
+              0.9053954,
+              0.5410253
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.1377803
+            ]
+          }
+        ]
       }
     }
   ],

@@ -82,6 +82,18 @@ IMAGE_CONTEXT_REPAIRS = {
 }
 
 
+# Each inherited crop includes one unrelated preceding question's source.
+# Keep the exact printed context for these scoped parts and archive the old crop.
+INHERITED_CONTEXT_REPAIRS = {
+    'AQA_7447_2023_JUNE_01': {
+        '05.2': (8, 12), '05.3': (8, 12),
+    },
+    'AQA_7447_2025_JUNE_02': {
+        '04.1': (7, 8), '04.2': (7, 8), '04.3': (7, 8), '10.1': (28, 29),
+    },
+}
+
+
 
 def digest(raw):
     return sha256(raw).hexdigest()
@@ -163,6 +175,11 @@ def pins_for(doc, regions, asset):
 
 def part_regions(pid, unit, qdoc):
     prompt, stem = unit['regions'], unit['context_regions']
+    inherited = INHERITED_CONTEXT_REPAIRS.get(pid, {}).get(unit['label'])
+    if inherited is not None:
+        if tuple(region['page'] for region in stem) != inherited:
+            raise ValueError(f'{pid} {unit["label"]}: inherited context no longer matches the reviewed source')
+        return prompt, stem[1:]
     reviewed = IMAGE_CONTEXT_REPAIRS.get(pid, {}).get(unit['label'])
     if reviewed is not None:
         # These are text/table windows, never regenerated or transcribed data.
@@ -350,7 +367,27 @@ def restore_image_context(pack, bundle, units, qdoc, pid):
     bundle['assets'] = dict(sorted(bundle['assets'].items()))
 
 
-def review_paper(cache, pid, repair=False, repair_images=False):
+def restore_inherited_context(pack, bundle, units, qdoc, pid):
+    reviewed = INHERITED_CONTEXT_REPAIRS[pid]
+    by_label = {q['scheme_question_number']: q for q in pack['questions']}
+    for label in reviewed:
+        q, unit = by_label[label], units[label]
+        provenance, context = q['provenance'], q['context']
+        _, stem = part_regions(pid, unit, qdoc)
+        if provenance['context_regions'] not in (unit['context_regions'], stem):
+            raise ValueError(f'{q["question_id"]}: inherited source was already changed')
+        prefix = f'assets/{BANK}/{pid}/'
+        old_name = Path(context['stem_image_url']).name
+        if not pins_for(qdoc, provenance['context_regions'], bundle['assets'].get(old_name)):
+            raise ValueError(f'{q["question_id"]}: original published crop could not be verified')
+        name = 'CTX_' + digest(json.dumps(stem).encode())[:12] + '.webp'
+        restore_crop(qdoc, stem, name, bundle)
+        provenance['context_regions'] = stem
+        context['stem_image_url'] = prefix + name
+    bundle['assets'] = dict(sorted(bundle['assets'].items()))
+
+
+def review_paper(cache, pid, repair=False, repair_images=False, repair_inherited=False):
     pack_path = ROOT / f'data/packs/{BANK}/{pid}.json'
     bundle_path = ROOT / f'data/{BANK}-assets/{pid}.json'
     pack = json.loads(pack_path.read_text())
@@ -386,6 +423,9 @@ def review_paper(cache, pid, repair=False, repair_images=False):
         repair_context = repair_images and pid in IMAGE_CONTEXT_REPAIRS
         if repair_context:
             restore_image_context(pack, bundle, units_by_label, qdoc, pid)
+        repair_pinned = repair_inherited and pid in INHERITED_CONTEXT_REPAIRS
+        if repair_pinned:
+            restore_inherited_context(pack, bundle, units_by_label, qdoc, pid)
         labels = [hit for hit in alayout.label_hits(sdoc, 1) if hit[1] in units_by_label]
         for q in pack['questions']:
             qid = q['question_id']
@@ -393,9 +433,10 @@ def review_paper(cache, pid, repair=False, repair_images=False):
             ledger[qid] = {'marks': q['marks'], 'reason': outcome if isinstance(outcome, str) else 'verified'}
             if not isinstance(outcome, str):
                 parts[qid] = outcome
-            elif repair_context and q['scheme_question_number'] in IMAGE_CONTEXT_REPAIRS[pid]:
+            elif ((repair_context and q['scheme_question_number'] in IMAGE_CONTEXT_REPAIRS[pid]) or
+                  (repair_pinned and q['scheme_question_number'] in INHERITED_CONTEXT_REPAIRS[pid])):
                 raise ValueError(f'{qid}: repaired source still fails replay: {outcome}')
-        if repair_context:
+        if repair_context or repair_pinned:
             pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False) + '\n')
             bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + '\n')
     return dict(zip(('questionSource', 'schemeSource', 'questionUrl', 'schemeUrl'), hashes + urls), parts=parts), ledger
@@ -408,16 +449,25 @@ def main():
     parser.add_argument('--repair-2021', action='store_true', help='Restore the reviewed November 2021 crops before replay.')
     parser.add_argument('--repair-image-context', action='store_true',
                         help='Rebuild the individually reviewed text and table context crops from their official pages.')
+    parser.add_argument('--repair-inherited-context', action='store_true',
+                        help='Restore the six pinned stems while retaining old archived images.')
+    parser.add_argument('--paper', action='append',
+                        help='Replay only these published paper IDs. Output covers only the selected papers.')
     args = parser.parse_args()
     packs = json.loads((ROOT / 'data/packs/index.json').read_text())['packs']
     papers = [Path(entry['file']).stem for entry in packs if entry.get('enabled') is not False and
               entry['subject_id'] == SUBJECT and entry['file'].startswith(BANK + '/')]
+    if args.paper:
+        if set(args.paper) - set(papers):
+            parser.error('Each --paper must match an enabled Environmental Science paper.')
+        papers = set(args.paper)
     data, ledger = {}, {}
     for pid in sorted(papers):
         if not PAPER.fullmatch(pid):
             parser.error(f'{pid} needs separate source verification')
         try:
-            record, ledger[pid] = review_paper(args.sources, pid, args.repair_2021, args.repair_image_context)
+            record, ledger[pid] = review_paper(args.sources, pid, args.repair_2021, args.repair_image_context,
+                                                  args.repair_inherited_context)
         except (OSError, ValueError, KeyError) as error:
             parser.error(f'{pid}: {error}')
         if record['parts']:

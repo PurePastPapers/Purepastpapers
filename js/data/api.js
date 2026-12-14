@@ -64,13 +64,14 @@ const emptyProgress = (userId) => ({
   saved_answers: [], // goes saved to mark later: { attempt_id, question_id, subject_id, answer, timestamp, updated_at, session_id?, group_attempt_id? }
   custom_tests: [],
   sessions: [],
+  mistakes: [], // the mistake log (js/engine/mistakes.js), only for accounts with the 'mistakes' preview
   preferences: {},
 });
 
 function normalise(document, userId) {
   const base = emptyProgress(userId);
   const merged = { ...base, ...(document || {}), user_id: userId };
-  for (const key of ['enrolled_subjects', 'learned_spec_points', 'learned_textbook_sections', 'question_attempts', 'paper_attempts', 'saved_answers', 'custom_tests', 'sessions']) {
+  for (const key of ['enrolled_subjects', 'learned_spec_points', 'learned_textbook_sections', 'question_attempts', 'paper_attempts', 'saved_answers', 'custom_tests', 'sessions', 'mistakes']) {
     if (!Array.isArray(merged[key])) merged[key] = [];
   }
   if (!merged.preferences || typeof merged.preferences !== 'object') merged.preferences = {};
@@ -122,6 +123,8 @@ function queueProgressWrite(update = null) {
       Object.assign(doc, visible);
     } catch { /* A pending edit is retained locally and its own save will report a conflict. */ }
     learnedCache = null;
+    // Every committed cloud write, silent or not: the mistake log looks for new low marks here.
+    queueMicrotask(() => events.emit('saved', doc));
     return { owner, doc, snapshot, fresh, value };
   });
   progressWrites = write;
@@ -689,6 +692,16 @@ export async function setTextbookLearned(sectionIds, learned) {
   doc.learned_textbook_sections = [...selected];
   learnedCache = new Set([...doc.learned_spec_points, ...selected]);
   await persist();
+}
+
+/** Change the mistake log in place and save it. mutate(list) may edit, push to or return a new list. */
+export async function updateMistakes(mutate) {
+  const doc = requireProgress();
+  const list = Array.isArray(doc.mistakes) ? doc.mistakes : [];
+  const result = mutate(list);
+  doc.mistakes = Array.isArray(result) ? result : list;
+  await persist({ silent: true });
+  events.emit('mistakes', doc.mistakes);
 }
 
 export async function setPreference(key, value) {

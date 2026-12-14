@@ -22,6 +22,8 @@ import { tintPage } from '../subject-colours.js';
 import { confirmDialog, difficultyBadge, emptyState, fmtPercent, groupDot, meter, openModal, pageHead, ragBadge, soonBadge, subjectChoiceLabel, subjectName, toast } from '../ui.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { savedAiFeedback } from '../ai-feedback.js?v=ai-marking-saved-3';
+import { mistakesEnabled } from '../mistakes.js';
+import { mistakeSummary } from '../../engine/mistakes.js';
 import { links } from '../../core/links.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { flashcardsTab, mountFlashcardsTab } from './hub-flashcards.js?v=hub-flashcards-1';
@@ -40,6 +42,8 @@ const ALL_TABS = [
 ];
 // Shown only once an attempt has saved AI feedback. Not a preset module: it is not something to switch off.
 const AI_TAB = { id: 'ai', label: 'AI feedback' };
+// Only for accounts on the 'mistakes' preview list (js/ui/mistakes.js).
+const MISTAKES_TAB = { id: 'mistakes', label: 'Mistakes' };
 
 const BREAKDOWN_VIEWS = [
   { id: 'topics', label: 'By topic', module: 'breakdown.topics' },
@@ -86,7 +90,8 @@ export async function mount(element, context) {
   const bundles = new Map(student.bundles);
   // Keep history for subjects that have since been removed from "My subjects".
   // Answers saved to mark later count too, so they stay visible and markable after unenrolling.
-  const strays = uniq([...ownAttempts, ...progress.paper_attempts, ...(progress.saved_answers || [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
+  const mistakesOn = await mistakesEnabled();
+  const strays = uniq([...ownAttempts, ...progress.paper_attempts, ...(progress.saved_answers || []), ...(mistakesOn ? progress.mistakes || [] : [])].map((attempt) => attempt.subject_id).filter(Boolean)).filter((id) => !bundles.has(id));
   for (const [id, bundle] of await getBundles(strays)) bundles.set(id, bundle);
   const subjectOrder = [...bundles.keys()];
   const choices = [...bundles.values()].map(bundle => bundle.subject);
@@ -105,6 +110,7 @@ export async function mount(element, context) {
   };
   const TABS = has('tabs') ? [ALL_TABS[0], ...byOrder('tabs', (item) => item.module)(ALL_TABS.slice(1).filter((item) => has(item.module)))] : [];
   if (TABS.length && progress.question_attempts.some((attempt) => attempt.ai_feedback)) TABS.push(AI_TAB);
+  if (mistakesOn) { if (!TABS.length) TABS.push(ALL_TABS[0]); TABS.push(MISTAKES_TAB); }
   const tab = TABS.some((candidate) => candidate.id === context.query.tab) ? context.query.tab : 'overview';
   const subjectId = bundles.has(context.query.subject) ? context.query.subject : 'all';
   const scope = subjectId === 'all' ? [...bundles.values()] : [bundles.get(subjectId)];
@@ -835,6 +841,51 @@ export async function mount(element, context) {
     </section>`;
   }
 
+  function mistakesTab() {
+    const log = (progress.mistakes || []).filter((entry) => subjectId === 'all' || entry.subject_id === subjectId);
+    const summary = mistakeSummary(log);
+    const newest = (key) => (a, b) => ((a[key] || a.created_at) < (b[key] || b.created_at) ? 1 : -1);
+    const open = log.filter((entry) => entry.status === 'open').sort(newest('written_at'));
+    const fixed = log.filter((entry) => entry.status === 'fixed').sort(newest('fixed_at'));
+    const SOURCES = { practice: 'Practice', test: 'Test', homework: 'Homework', examki: 'Examki' };
+    const item = (entry) => {
+      const found = find(entry.question_id);
+      return html`<li class="mistake-list__item">
+        <div class="mistake-list__head">
+          ${found ? html`<span class="small muted">${subjectId === 'all' ? `${choiceLabel(found.bundle)} · ` : ''}${questionRef(found.question, found.bundle.papersById)}</span>
+              <span class="qcell__text">${questionSnippet(found.question, 120)}</span>`
+            : html`<span class="muted small">Question no longer in the bank</span>`}
+          <span class="small muted">${fmtRelative(entry.written_at || entry.created_at)} · <b class="num">${entry.marks_awarded}/${entry.max_marks}</b> · ${SOURCES[entry.source] || 'Practice'}${entry.wider ? ' · shows on similar questions' : ''}${entry.repeats ? ` · made again ${plural(entry.repeats, 'time')}` : ''}${entry.status === 'fixed' && entry.fixed_at ? ` · fixed ${fmtRelative(entry.fixed_at).toLowerCase()}` : ''}</span>
+        </div>
+        <p class="mistake-list__note">${entry.note}</p>
+        ${entry.status === 'open' ? html`<div class="row row--tight">
+          ${found ? html`<button type="button" class="btn btn--sm btn--primary" data-mistake-retry="${entry.question_id}">${icon('refresh', { size: 14 })} Try it again</button>` : ''}
+          <button type="button" class="btn btn--sm" data-mistake-fixed="${entry.mistake_id}" data-question="${entry.question_id}">I fixed this</button>
+        </div>` : ''}
+      </li>`;
+    };
+    const percentFixed = summary.written ? (summary.fixed / summary.written) * 100 : 0;
+    return html`<div class="stack stack--lg" data-mistakes-tab>
+      <section class="card ruled tilt-1">
+        <i class="tape tape--c" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Your mistakes</h2><span class="small muted">Anything you score under 75% on</span></div>
+        <p><b class="num">${summary.fixed}</b> fixed of <b class="num">${summary.written}</b> written${summary.open ? html` · <b class="num">${summary.open}</b> still open` : ''}</p>
+        ${meter(percentFixed, percentFixed >= RAG.green ? 'green' : percentFixed >= RAG.amber ? 'amber' : 'red', `${Math.round(percentFixed)}% of your mistakes fixed`)}
+        ${summary.pending ? html`<p class="small" style="margin-top:10px">${plural(summary.pending, 'mistake')} still to write up. <button type="button" class="btn btn--sm btn--primary" data-mistakes-write>Write ${summary.pending === 1 ? 'it' : 'them'} now</button></p>` : ''}
+      </section>
+      <section class="card ruled tilt-2">
+        <i class="tape tape--l" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Open</h2><span class="small muted">Shown when you try the question again</span></div>
+        ${open.length ? html`<ol class="mistake-list">${open.map(item)}</ol>` : html`<p class="muted small">Nothing open. Score under 75% on a question and you will be asked what went wrong.</p>`}
+      </section>
+      <section class="card ruled tilt-3">
+        <i class="tape tape--r" aria-hidden="true"></i>
+        <div class="card__head"><h2 class="card__title">Fixed</h2><span class="small muted">${plural(fixed.length, 'mistake')} you have put right</span></div>
+        ${fixed.length ? html`<ol class="mistake-list mistake-list--fixed">${fixed.map(item)}</ol>` : html`<p class="muted small">When you tick “I fixed this” on a question, it moves here.</p>`}
+      </section>
+    </div>`;
+  }
+
   function papersTab() {
     const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     const trend = has('papers.trend') && html`<section class="card ruled tilt-3">
@@ -913,7 +964,9 @@ export async function mount(element, context) {
           ? papersTab()
           : tab === 'ai'
             ? aiFeedbackTab()
-            : overview();
+            : tab === 'mistakes'
+              ? mistakesTab()
+              : overview();
 
   tintPage(subjectId === 'all' ? null : bundles.get(subjectId).subject);
   setHtml(
@@ -1046,6 +1099,11 @@ export async function mount(element, context) {
     toast(`Mark changed to ${value}/${attempt.max_marks}.`, { type: 'success' });
     reload();
   }
+  on(element, 'click', '[data-mistake-retry]', (event, button) => {
+    const found = find(button.dataset.mistakeRetry);
+    if (found) startSingle(found.question, context.navigate);
+  });
+  if (tab === 'mistakes') cleanups.push(api.events.on('mistakes', () => { if (element.isConnected) reload(); }));
   on(element, 'click', '[data-attempts]', async (event, button) => {
     const questionId = button.dataset.attempts;
     const found = find(questionId);

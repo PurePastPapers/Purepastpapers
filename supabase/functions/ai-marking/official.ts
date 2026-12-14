@@ -37,7 +37,7 @@ type Question = {
     figures?: { image_url?: string }[];
     article?: { page_image_urls?: string[] };
   };
-  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string; scheme_levels_regions?: unknown[] };
+  provenance?: { review_status?: string; question_source_sha256?: string; scheme_source_sha256?: string; question_paper_sha256?: string; mark_scheme_sha256?: string; scheme_levels_regions?: unknown[] };
 };
 
 export type OfficialQuestion = {
@@ -149,8 +149,8 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
       q.provenance.question_source_sha256 !== calculationReview.question || q.provenance.scheme_source_sha256 !== calculationReview.scheme)) return null;
   if (battery && (needed.size !== 1 || !needed.has(batteryEnergyQuestionId) || !context?.stem_image_url)) return null;
   if (id === motorResistanceQuestionId && needed.size) return null;
-  const contextPathsOf = (context: Question['context']) => [
-    context?.full_question_image_url,
+  const contextPathsOf = (context: Question['context'], includeFull = true) => [
+    includeFull ? context?.full_question_image_url : undefined,
     context?.stem_image_url,
     context?.lead_in_image_url,
     context?.erratum_image_url,
@@ -165,7 +165,9 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
   ] : calculationReview ? [] : [
     ...ordered.filter(item => needed.has(item.question_id))
       .flatMap(item => [item.content?.question_image_url, ...contextPathsOf(item.context)]),
-    ...contextPathsOf(context),
+    // Reviewed 7367 parts use their pinned unscored stem. The full parent is a
+    // display aid and contains other scored prompts.
+    ...contextPathsOf(context, subject !== 'AQA_ALEVEL_FMATH_7367' || !q.part_label),
   ];
   const references: Reference[] = [];
   for (const path of contextPaths) {
@@ -186,10 +188,13 @@ export function resolvePackQuestion(q: Question, ordered: Question[], slug: stri
     }
   }
   // Geography's 6-mark evidence and fieldwork tasks use level descriptors too.
+  const revision = subject === 'AQA_GCSE_FMATH_8365'
+    ? `${q.provenance.question_paper_sha256}:${q.provenance.mark_scheme_sha256}`
+    : `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`;
   const hasLevels = q.extended_response || q.provenance.scheme_levels_regions?.length || (slug === 'geography' && q.marks >= 6);
   return {
     questionId: id, partId: q.part_label || id, maxMarks: q.marks,
-    revision: `${q.provenance.question_source_sha256}:${q.provenance.scheme_source_sha256}`,
+    revision,
     requiresAnswerImage: false,
     stem: [String(context?.shared_stem_html || '').replace(/<[^>]*>/g, ' '), questionText].join(' ').trim().slice(0, 3500),
     label: `Question ${q.question_number}${q.part_label ? `, part ${q.part_label}` : ''}`,

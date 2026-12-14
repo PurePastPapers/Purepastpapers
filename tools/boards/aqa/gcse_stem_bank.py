@@ -227,7 +227,211 @@ def synergy_reviewed_stem(paper_id, question_sha, label):
     return SYNERGY_REVIEWED_STEMS.get((paper_id, question_sha), {}).get(label)
 
 
+# The archive layout had carried an answer field from the previous parent
+# into these exact 2022 Trilogy stems. The official heading starts on the
+# following page. Keep all other verified context regions in printed order.
+TRILOGY_2022_LEAD_INS = {
+    ('AQA_8464_2022_JUNE_B1H', '4a3046f1ec3462d05337c447ccad8cf7519641a47622a01dec4a411cbccf2b66'):
+        ('06', {'page': 25, 'bbox': [0.07008, 0.380631, 0.903079, 0.407935]}),
+    ('AQA_8464_2022_JUNE_C1F', '67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9'):
+        ('02', {'page': 6, 'bbox': [0.07008, 0.495868, 0.903079, 0.553459]}),
+    ('AQA_8464_2022_JUNE_C2H', 'd5a140e44204441b12b3ab1af9940e7b693bae1074418a44e86eaeb8ce3a06c9'):
+        ('03', {'page': 6, 'bbox': [0.07008, 0.728978, 0.903079, 0.756281]}),
+}
+TRILOGY_C1F_WORD_EQUATION = {'page': 7, 'bbox': [0.07008, 0.735534, 0.903079, 0.762838]}
+
+
+def restore_trilogy_2022_context(paper_id, question_sha, units):
+    review = TRILOGY_2022_LEAD_INS.get((paper_id, question_sha))
+    if not review:
+        return
+    parent, discarded = review
+    for unit in units:
+        if unit['parent'] == parent:
+            unit['context_regions'] = [r for r in unit['context_regions'] if r != discarded]
+    if paper_id == 'AQA_8464_2022_JUNE_C1F':
+        by_label = {u['label']: u for u in units}
+        word_equation = by_label['02.2']
+        calculation = by_label['02.3']
+        last = word_equation['regions'][-1]
+        if (last == {'page': 7, 'bbox': [0.07008, 0.597136, 0.903079, 0.718036]}
+                and TRILOGY_C1F_WORD_EQUATION in calculation['context_regions']):
+            word_equation['regions'][-1] = {'page': 7, 'bbox': [0.07008, 0.597136, 0.903079, 0.762838]}
+            calculation['context_regions'].remove(TRILOGY_C1F_WORD_EQUATION)
+    elif paper_id == 'AQA_8464_2022_JUNE_C2H':
+        # Keep the prompt and response rules, stopping above the printed
+        # continuation notice, which is outside this scoring unit.
+        part = next(u for u in units if u['label'] == '03.1')
+        if part['regions'] == [{'page': 7, 'bbox': [0.07008, 0.196195, 0.903079, 0.471742]}]:
+            part['regions'] = [{'page': 7, 'bbox': [0.07008, 0.196195, 0.903079, 0.458476]}]
+
+
+# Exact earlier stimuli omitted or attributed to the wrong part by the
+# archive extractor. These regions contain no scored response from another part.
+TRILOGY_2022_BEAN_METHOD = {'page': 10, 'bbox': [0.07008, 0.073903, 0.903079, 0.327405]}
+TRILOGY_2022_BEAN_RESULTS = {'page': 11, 'bbox': [0.07008, 0.073618, 0.903079, 0.416]}
+TRILOGY_2022_ILLUSTRATED_CONTEXT = {
+    ('AQA_8464_2022_JUNE_B1F', 'ac28d2ebee3b0fca06175b003f4b9faf562e7824cdc1b2ef16a78cc7b6a38a79'): {
+        '02.7': [{'page': 9, 'bbox': [0.07008, 0.073618, 0.903079, 0.568425]}],
+    },
+    ('AQA_8464_2022_JUNE_B2F', 'eee13c6ce15e96ad0719ebfada4e340869952075596be8ea9114eb08353f2222'): {
+        '02.7': [TRILOGY_2022_BEAN_METHOD],
+        '02.8': [TRILOGY_2022_BEAN_RESULTS],
+        '02.9': [TRILOGY_2022_BEAN_METHOD, TRILOGY_2022_BEAN_RESULTS],
+    },
+    ('AQA_8464_2022_JUNE_C1F', '67a5242dcc30e5bc00f319fcdbe70f1d0bc873b77f6ff7b795d7a31d2edf3ce9'): {
+        '03.8': [{'page': 13, 'bbox': [0.07008, 0.073267, 0.903079, 0.319065]}],
+    },
+}
+
+
+def restore_trilogy_2022_illustrated_context(paper_id, question_sha, units):
+    review = TRILOGY_2022_ILLUSTRATED_CONTEXT.get((paper_id, question_sha), {})
+    for part in units:
+        label = part['label']
+        if label not in review:
+            continue
+        part['context_regions'] = list(review[label])
+        # Complete the copper count, total, and percentage response fields.
+        # End above the 03.9 heading on the same official page.
+        if paper_id == 'AQA_8464_2022_JUNE_C1F' and label == '03.8' and part['regions'] == [
+            {'page': 13, 'bbox': [0.07008, 0.339511, 0.903079, 0.412567]},
+        ]:
+            part['regions'] = [{'page': 13, 'bbox': [0.07008, 0.339511, 0.903079, 0.620]}]
+
+
+# The printed allele key and complete reaction-time table belong to these
+# specific parts. The bounding boxes stop before the next scored label.
+TRILOGY_2021_CONTEXT = {
+    ('AQA_8464_2021_NOVEMBER_B2F', '57edbc18e5d524895a1260aedb45494533162dd08296d5dcee2616ef4b33dc49'): (
+        ('01.5',), {'page': 4, 'bbox': [0.07008, 0.337324, 0.903077, 0.394337]},
+    ),
+    ('AQA_8464_2021_NOVEMBER_B2H', '69334cf184a6b56f901370d4caca63a2e4ef03053f9cec6dc77e6e12d027b07d'): (
+        ('05.3', '05.4'), {'page': 18, 'bbox': [0.07008, 0.073047, 0.903077, 0.437096]},
+    ),
+}
+
+
+def restore_trilogy_2021_context(paper_id, question_sha, units):
+    repair = TRILOGY_2021_CONTEXT.get((paper_id, question_sha))
+    if not repair:
+        return
+    labels, region = repair
+    for unit in units:
+        if unit['label'] in labels:
+            unit['context_regions'] = [
+                original for original in unit['context_regions'] if original['page'] != region['page']
+            ] + [region]
+
+
+# Exact November 2020 Trilogy regions restored from the published booklets.
+# The printed tables and statements explain the selected parts without
+# bringing adjacent questions, answer spaces or raster illustrations along.
+TRILOGY_2020_LEAF_TABLE = {'page': 14, 'bbox': [0.07008, 0.604571, 0.903212, 0.856376]}
+TRILOGY_2020_TENNIS_FOUNDATION = [
+    {'page': 26, 'bbox': [0.07008, 0.073641, 0.903212, 0.495296]},
+    {'page': 27, 'bbox': [0.07008, 0.073641, 0.903212, 0.133029]},
+]
+TRILOGY_2020_CONTEXT = {
+    ('AQA_8464_2020_NOVEMBER_B1F', '01e99bb1e5f83783e663f57b6bd561929a683556b0da71125bff89da1bb39387'): {
+        '01.6': [
+            {'page': 4, 'bbox': [0.07008, 0.073641, 0.903212, 0.548746]},
+            {'page': 4, 'bbox': [0.189814, 0.61526, 0.903212, 0.64733]},
+        ],
+        '03.4': [TRILOGY_2020_LEAF_TABLE],
+        '03.7': [
+            {'page': 14, 'bbox': [0.07008, 0.073641, 0.903212, 0.313569]},
+            TRILOGY_2020_LEAF_TABLE,
+        ],
+    },
+    ('AQA_8464_2020_NOVEMBER_B2F', '11d70df62ac24a42320250c10d2f1a5a7e8befe959bdca6f30f80d77c65edb80'): {
+        '05.2': [{'page': 17, 'bbox': [0.07008, 0.073641, 0.903716, 0.282687]}],
+        '06.4': [{'page': 20, 'bbox': [0.07008, 0.073641, 0.903212, 0.10096]}],
+        '07.4': [{'page': 26, 'bbox': [0.07008, 0.073641, 0.903212, 0.147282]}],
+        '07.5': TRILOGY_2020_TENNIS_FOUNDATION,
+        '07.6': TRILOGY_2020_TENNIS_FOUNDATION,
+    },
+    ('AQA_8464_2020_NOVEMBER_B2H', '1a6b67f6718bbdc3c05a1f19437b2a56be914ea48516d0489ae8c50798118980'): {
+        '01.4': [{'page': 2, 'bbox': [0.07008, 0.072453, 0.903212, 0.10096]}],
+        '02.4': [{'page': 8, 'bbox': [0.07008, 0.073641, 0.903212, 0.147282]}],
+        '02.5': [
+            {'page': 8, 'bbox': [0.07008, 0.073641, 0.903212, 0.495296]},
+            {'page': 9, 'bbox': [0.07008, 0.073641, 0.903212, 0.133029]},
+        ],
+    },
+}
+TRILOGY_2020_B2H_PROMPT = {'page': 20, 'bbox': [0.07008, 0.123527, 0.903665, 0.244679]}
+
+
+def restore_trilogy_2020_context(paper_id, question_sha, units):
+    regions_by_part = TRILOGY_2020_CONTEXT.get((paper_id, question_sha))
+    if not regions_by_part:
+        return
+    for unit in units:
+        label = unit['label']
+        if label in regions_by_part:
+            unit['context_regions'] = regions_by_part[label]
+        if paper_id == 'AQA_8464_2020_NOVEMBER_B2H' and label == '06.1':
+            unit['regions'] = [TRILOGY_2020_B2H_PROMPT]
+            unit['versioned_prompt_suffix'] = '_official_prompt'
+
+
+# Exact November 2021 Chemistry source regions. Reuse the full printed
+# ammonia equation and isolate the two Foundation comparison tables.
+TRILOGY_2021_CHEMISTRY = {
+    'AQA_8464_2021_NOVEMBER_C2F': '75933f01cfa16895a7beb3336b5267622676158441f689e4486784023e704647',
+    'AQA_8464_2021_NOVEMBER_C2H': '342319a96da74b0d640d1fe33e569c14b9c63cca31560e6282a03a96b8c290be',
+}
+TRILOGY_2021_CHEMISTRY_PROMPTS = {
+    ('C2F', '03.1'): {'page': 13, 'bbox': [0.07008, 0.134836, 0.903079, 0.373]},
+    ('C2H', '02.5'): {'page': 9, 'bbox': [0.07008, 0.31186, 0.903079, 0.578]},
+    ('C2H', '06.2'): {'page': 21, 'bbox': [0.07008, 0.53991, 0.903079, 0.779]},
+}
+TRILOGY_2021_CHEMISTRY_AIR = {'page': 8, 'bbox': [0.07008, 0.07312, 0.903079, 0.481]}
+TRILOGY_2021_CHEMISTRY_MARS = {'page': 18, 'bbox': [0.07008, 0.072911, 0.903079, 0.344]}
+TRILOGY_2021_CHEMISTRY_AMMONIA = {'page': 21, 'bbox': [0.07008, 0.07312, 0.903079, 0.194311]}
+TRILOGY_2021_CHEMISTRY_AMMONIA_EXACT = {'page': 21, 'bbox': [0.07008, 0.07312, 0.903079, 0.174]}
+TRILOGY_2021_CHEMISTRY_EMISSIONS = {'page': 7, 'bbox': [0.07008, 0.074, 0.903079, 0.102728]}
+TRILOGY_2021_CHEMISTRY_RESOURCES = {'page': 20, 'bbox': [0.07008, 0.074, 0.903079, 0.102728]}
+
+
+def restore_trilogy_2021_chemistry(paper_id, question_sha, units):
+    component = paper_id.removeprefix('AQA_8464_2021_NOVEMBER_')
+    if question_sha != TRILOGY_2021_CHEMISTRY.get(paper_id):
+        return
+    for unit in units:
+        label = unit['label']
+        if prompt := TRILOGY_2021_CHEMISTRY_PROMPTS.get((component, label)):
+            unit['regions'] = [prompt]
+            unit['versioned_prompt_suffix'] = '_official_prompt'
+        if component == 'C2H' and unit['parent'] == '06':
+            unit['context_regions'] = [TRILOGY_2021_CHEMISTRY_AMMONIA]
+            if label == '06.3':
+                unit['context_regions'] = [TRILOGY_2021_CHEMISTRY_AMMONIA_EXACT]
+        if component != 'C2F':
+            continue
+        if unit['parent'] == '02':
+            first = [TRILOGY_2021_CHEMISTRY_EMISSIONS]
+            if label in {'02.2', '02.3', '02.4'}:
+                first.append(TRILOGY_2021_CHEMISTRY_AIR)
+            if label == '02.5':
+                first.extend(region for region in unit['context_regions'] if region['page'] == 10)
+            unit['context_regions'] = first
+        if label == '04.5':
+            unit['context_regions'] = [*unit['context_regions'], TRILOGY_2021_CHEMISTRY_MARS]
+        if unit['parent'] == '05':
+            unit['context_regions'] = [
+                TRILOGY_2021_CHEMISTRY_RESOURCES,
+                *(region for region in unit['context_regions'] if region['page'] > 20),
+            ]
+
+
 def restore_reviewed_source_regions(paper_id, question_sha, units):
+    restore_trilogy_2020_context(paper_id, question_sha, units)
+    restore_trilogy_2021_context(paper_id, question_sha, units)
+    restore_trilogy_2021_chemistry(paper_id, question_sha, units)
+    restore_trilogy_2022_context(paper_id, question_sha, units)
+    restore_trilogy_2022_illustrated_context(paper_id, question_sha, units)
     restore_reviewed_biology_regions(paper_id, question_sha, units)
     for unit in units:
         regions = synergy_reviewed_stem(paper_id, question_sha, unit['label'])
@@ -291,8 +495,9 @@ def build_paper(paper, files, sid, slug, leaves, subject):
                     key = sha256(json.dumps(unit["context_regions"]).encode()).hexdigest()[:16]
                     ctx["stem_image_url"] = asset(qdoc, unit["context_regions"], f"CTX_{key}.webp")
                 name = "Q" + label.replace(".", "_")
+                prompt_name = name + unit.get("versioned_prompt_suffix", "")
                 content = {"question_html": "", "mark_scheme_html": "",
-                           "question_image_url": asset(qdoc, unit["regions"], f"{name}.webp"),
+                           "question_image_url": asset(qdoc, unit["regions"], f"{prompt_name}.webp"),
                            "mark_scheme_image_url": asset(sdoc, row["regions"], f"{name}_scheme.webp")}
             except Exception as error:
                 holds[label] = f"render: {error}"

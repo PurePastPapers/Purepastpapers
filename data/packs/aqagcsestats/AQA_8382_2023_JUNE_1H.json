@@ -116,7 +116,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q01_P01_scheme.webp"
       },
@@ -137,10 +137,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.05547,
-              0.9748,
-              0.19749
+              0.0722301,
+              0.1164006,
+              0.9053954,
+              0.2458666
             ]
           }
         ],
@@ -191,7 +191,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q02_P02_scheme.webp"
       },
@@ -212,10 +212,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.28405,
-              0.9748,
-              0.52253
+              0.0722301,
+              0.2791239,
+              0.9053954,
+              0.572501
             ]
           }
         ],
@@ -266,7 +266,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q03_P03_scheme.webp"
       },
@@ -287,10 +287,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.07748,
-              0.9748,
-              0.58532
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.6152604
             ]
           }
         ],
@@ -341,7 +341,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q04_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q04_P04_scheme.webp"
       },
@@ -362,10 +362,10 @@
           {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.65717,
-              0.9748,
-              0.72842
+              0.0722301,
+              0.6532687,
+              0.9053954,
+              0.8516249
             ]
           }
         ],
@@ -425,7 +425,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q05_P05.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q05_P05_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q05_P05_scheme.webp"
       },
@@ -444,21 +444,12 @@
         "mark_scheme_sha256": "efa2777f582edaf515a59c5cbec5f3ba445e6ef96b68d922c0cd9ccbf3db49c4",
         "question_regions": [
           {
-            "page": 3,
-            "bbox": [
-              0.0252,
-              0.76041,
-              0.9748,
-              0.87872
-            ]
-          },
-          {
             "page": 4,
             "bbox": [
-              0.0252,
-              0.07814,
-              0.9748,
-              0.61019
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.6259502
             ]
           }
         ],
@@ -593,7 +584,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q06_P07.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q06_P07_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q06_P07_scheme.webp"
       },
@@ -614,10 +605,10 @@
           {
             "page": 5,
             "bbox": [
-              0.0252,
-              0.07711,
-              0.9748,
-              0.58774
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.7554162
             ]
           }
         ],
@@ -851,6 +842,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original rechargeable-battery scatter graph and axes",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q07_battery_scatter.webp"
+          }
         ]
       },
       "provenance": {
@@ -890,7 +887,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 6,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5606233
+            ]
+          }
+        ]
       }
     },
     {
@@ -1019,6 +1027,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original football-field sampling procedure",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q08_weed_sample.webp"
+          }
         ]
       },
       "provenance": {
@@ -1058,7 +1072,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.1532212
+            ]
+          }
+        ]
       }
     },
     {
@@ -1262,6 +1287,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original London hypothesis, choropleth map and price key",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q10_london_map.webp"
+          }
         ]
       },
       "provenance": {
@@ -1301,7 +1332,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.4632269
+            ]
+          }
+        ]
       }
     },
     {
@@ -1589,6 +1631,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original physics and maths Venn diagram",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q11_subject_venn.webp"
+          }
         ]
       },
       "provenance": {
@@ -1628,7 +1676,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 12,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.3800836
+            ]
+          }
+        ]
       }
     },
     {
@@ -1757,6 +1816,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original Cambodia population pyramid",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q12_cambodia_pyramid.webp"
+          }
         ]
       },
       "provenance": {
@@ -1787,7 +1852,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 14,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.6093216
+            ]
+          }
+        ]
       }
     },
     {
@@ -1916,6 +1992,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original vote counts and totals for both parts of Plymouth",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q13_plymouth_votes.webp"
+          }
         ]
       },
       "provenance": {
@@ -1955,7 +2037,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.3812714
+            ]
+          }
+        ]
       }
     },
     {
@@ -1989,7 +2082,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q13_P24.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q13_P24_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q13_P24_scheme.webp"
       },
@@ -2010,10 +2103,10 @@
           {
             "page": 18,
             "bbox": [
-              0.0252,
-              0.05666,
-              0.9748,
-              0.38962
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.7649183
             ]
           }
         ],
@@ -2395,7 +2488,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q15_P29.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q15_P29_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q15_P29_scheme.webp"
       },
@@ -2405,6 +2498,12 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
+          }
+        ],
+        "intros": [
+          {
+            "label": "Original Crockwood cumulative frequency graph",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q15_crockwood_cdf.webp"
           }
         ]
       },
@@ -2416,10 +2515,10 @@
           {
             "page": 21,
             "bbox": [
-              0.0252,
-              0.07771,
-              0.9748,
-              0.12166
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.2149848
             ]
           }
         ],
@@ -2445,7 +2544,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.602195
+            ]
+          }
+        ]
       }
     },
     {
@@ -2650,6 +2760,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original probability and number of boxes",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q16_diamond_setup.webp"
+          }
         ]
       },
       "provenance": {
@@ -2689,7 +2805,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.1460946
+            ]
+          }
+        ]
       }
     },
     {
@@ -2734,6 +2861,16 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original probability and number of boxes",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q16_diamond_setup.webp"
+          },
+          {
+            "label": "Given probability of getting zero diamonds",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q16_no_diamonds_given.webp"
+          }
         ]
       },
       "provenance": {
@@ -2773,7 +2910,27 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 22,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.1460946
+            ]
+          },
+          {
+            "page": 22,
+            "bbox": [
+              0.2502856,
+              0.3361365,
+              0.8533226,
+              0.3575162
+            ]
+          }
+        ]
       }
     },
     {
@@ -2892,7 +3049,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q17_P35.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q17_P35_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q17_P35_scheme.webp"
       },
@@ -2913,10 +3070,10 @@
           {
             "page": 23,
             "bbox": [
-              0.0252,
-              0.30649,
-              0.9748,
-              0.49837
+              0.0722301,
+              0.3824591,
+              0.9053954,
+              0.731661
             ]
           }
         ],
@@ -3072,6 +3229,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original investigation and United Nations data source",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_birth_study.webp"
+          }
         ]
       },
       "provenance": {
@@ -3111,7 +3274,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 24,
+            "bbox": [
+              0.1562185,
+              0.1068985,
+              0.8566821,
+              0.1579723
+            ]
+          }
+        ]
       }
     },
     {
@@ -3146,7 +3320,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P38.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P38_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/Q18_P38_scheme.webp"
       },
@@ -3156,6 +3330,14 @@
           {
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
+          }
+        ],
+        "figures": [
+          {
+            "label": "Original Kazakhstan births time series and trend line",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_kazakhstan_sheet.webp",
+            "source": "insert",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf#page=2"
           }
         ]
       },
@@ -3167,10 +3349,10 @@
           {
             "page": 24,
             "bbox": [
-              0.0252,
-              0.4282,
-              0.9748,
-              0.54947
+              0.0722301,
+              0.4216553,
+              0.9053954,
+              0.6936526
             ]
           }
         ],
@@ -3187,7 +3369,19 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
+        "insert_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0705503,
+              0.0772045,
+              0.9104347,
+              0.8730046
+            ]
+          }
+        ]
       }
     },
     {
@@ -3328,6 +3522,14 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Original Kazakhstan time series for the Q1 2020 estimate",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_kazakhstan_sheet.webp",
+            "source": "insert",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf#page=2"
+          }
         ]
       },
       "provenance": {
@@ -3367,7 +3569,19 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
+        "insert_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0705503,
+              0.0772045,
+              0.9104347,
+              0.8730046
+            ]
+          }
+        ]
       }
     },
     {
@@ -3498,6 +3712,12 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original Mongolia quarterly records and moving averages",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_mongolia_data.webp"
+          }
         ]
       },
       "provenance": {
@@ -3528,7 +3748,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 26,
+            "bbox": [
+              0.0722301,
+              0.0736412,
+              0.9053954,
+              0.5689377
+            ]
+          }
+        ]
       }
     },
     {
@@ -3660,6 +3891,14 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "figures": [
+          {
+            "label": "Original Kazakhstan births time series and trend line",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_kazakhstan_sheet.webp",
+            "source": "insert",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf#page=2"
+          }
         ]
       },
       "provenance": {
@@ -3690,7 +3929,19 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
+        "insert_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0705503,
+              0.0772045,
+              0.9104347,
+              0.8730046
+            ]
+          }
+        ]
       }
     },
     {
@@ -3735,6 +3986,20 @@
             "label": "Insert",
             "url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf"
           }
+        ],
+        "intros": [
+          {
+            "label": "Original Mongolia births time series",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_mongolia_graph.webp"
+          }
+        ],
+        "figures": [
+          {
+            "label": "Original Kazakhstan births time series and trend line",
+            "image_url": "assets/aqagcsestats/AQA_8382_2023_JUNE_1H/q18_kazakhstan_sheet.webp",
+            "source": "insert",
+            "official_url": "https://cdn.sanity.io/files/p28bar15/green/9e77624e1c9ed933e63025edcbe9c5e248c9e294.pdf#page=2"
+          }
         ]
       },
       "provenance": {
@@ -3765,7 +4030,30 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 27,
+            "bbox": [
+              0.0722301,
+              0.1579723,
+              0.9053954,
+              0.6342646
+            ]
+          }
+        ],
+        "insert_source_sha256": "98147ec5575be8da9a62ddc223b750eb7aa181b7b95e450c66b66060dd6601e3",
+        "insert_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0705503,
+              0.0772045,
+              0.9104347,
+              0.8730046
+            ]
+          }
+        ]
       }
     }
   ],

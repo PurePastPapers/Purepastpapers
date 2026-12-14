@@ -71,6 +71,79 @@ test('exact published crop passes and changed scheme bytes are held', async () =
 });
 
 
+test('2021 Trilogy holds missing apparatus and uses the exact repaired allele key and table', async () => {
+  const prefix = 'AQA_8464_2021_NOVEMBER_';
+  for (const [form, labels] of [['B1F', ['05_3', '05_4', '05_5']], ['B1H', ['01_3', '01_4', '01_5']]]) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    for (const label of labels) {
+      const q = questions.find(item => item.question_id === paper + '_Q' + label);
+      assert.ok(q);
+      assert.equal(resolvePackQuestion(q, questions, 'aqatrilogy', false), null);
+    }
+  }
+
+  for (const [form, labels, stem] of [['B2F', ['01_5'], 'CTX_18b7d897a9df9c5c.webp'],
+    ['B2H', ['05_3', '05_4'], 'CTX_c0548edc28851070.webp']]) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const bundle = await read(bundlePath(paper));
+    for (const label of labels) {
+      const q = questions.find(item => item.question_id === paper + '_Q' + label);
+      const official = resolvePackQuestion(q, questions, 'aqatrilogy', false);
+      assert.equal(official?.maxMarks, 1);
+      assert.ok(official.references.some(ref => ref.name === stem));
+      assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+      const substitute = structuredClone(bundle);
+      substitute.assets[stem] = bundle.assets[`Q${label}_scheme.webp`];
+      assert.equal(await loadOfficialImages(official, async () => Response.json(substitute)), null);
+    }
+  }
+});
+
+test('2020 Trilogy uses the restored leaf table and exact replacement prompt', async () => {
+  const prefix = 'AQA_8464_2020_NOVEMBER_';
+  const cases = [
+    ['B1F', '03_4', 'CTX_d95936604e552fe5.webp', 2, '01_6'],
+    ['B2H', '06_1', 'Q06_1_official_prompt.webp', 1, '06_3'],
+  ];
+  for (const [form, label, asset, marks, held] of cases) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const question = suffix => questions.find(item => item.question_id === paper + '_Q' + suffix);
+    const official = resolvePackQuestion(question(label), questions, 'aqatrilogy', false);
+    assert.equal(official?.maxMarks, marks);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    bundle.assets[asset] = bundle.assets[`Q${label}_scheme.webp`];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    assert.equal(resolvePackQuestion(question(held), questions, 'aqatrilogy', false), null);
+  }
+});
+
+test('2021 Trilogy Chemistry requires the restored official data and exact part rubric', async () => {
+  const prefix = 'AQA_8464_2021_NOVEMBER_';
+  const cases = [
+    ['C2F', '02_4', 'CTX_17f97e08ca70de99.webp', '02_1'],
+    ['C2H', '06_2', 'Q06_2_official_prompt.webp', '04_3'],
+  ];
+  for (const [form, label, asset, held] of cases) {
+    const paper = prefix + form;
+    const { questions } = await read(packPath(paper));
+    const find = suffix => questions.find(q => q.question_id === paper + '_Q' + suffix);
+    const q = find(label);
+    const official = resolvePackQuestion(q, questions, 'aqatrilogy', false);
+    assert.equal(official?.maxMarks, 2);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    bundle.assets[asset] = bundle.assets[`Q${label}_scheme.webp`];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    assert.equal(resolvePackQuestion(find(held), questions, 'aqatrilogy', false), null);
+  }
+});
+
 test('the 2023 Trilogy calculation requiring a separately issued equations sheet stays held', async () => {
   const paper = 'AQA_8464_2023_JUNE_P1F';
   const { questions } = await read(packPath(paper));
@@ -183,4 +256,76 @@ test('Synergy Paper 1F admits just the five independently approved parts', async
   const held = questions.filter(q => ['05.4', '05.5', '08.4', '08.5', '08.7', '08.8'].includes(q.part_label));
   assert.equal(held.length, 6);
   assert.ok(held.every(q => resolvePackQuestion(q, questions, bankFor(paper), false) === null));
+});
+
+test('2022 Trilogy marks only checked parts across the seven reviewed papers', async () => {
+  const counts = { B1F: 20, B1H: 10, B2F: 5, B2H: 2, C1F: 18, C1H: 14, C2H: 10 };
+  let scored = 0;
+  for (const [component, count] of Object.entries(counts)) {
+    const paper = 'AQA_8464_2022_JUNE_' + component;
+    const { questions } = await read(packPath(paper));
+    scored += questions.filter(q => Number.isSafeInteger(q.marks) && q.marks > 0).length;
+    assert.equal(questions.filter(aiMarkingCandidate).length, count, paper);
+    const bundle = await read(bundlePath(paper));
+    for (const q of questions.filter(aiMarkingCandidate)) {
+      const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+      assert.ok(official, q.question_id);
+      assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length,
+        q.context.stem_image_url ? 3 : 2, q.question_id);
+    }
+  }
+  assert.equal(scored, 239);
+  for (const [component, suffix] of [['B1H', '03_3'], ['B1F', '02_8'], ['B2F', '03_5'], ['B2H', '06_3'], ['C2H', '06_5'], ['C2H', '04_1']]) {
+    const paper = 'AQA_8464_2022_JUNE_' + component;
+    const { questions } = await read(packPath(paper));
+    const denied = questions.find(q => q.question_id === paper + '_Q' + suffix);
+    assert.ok(denied, paper + suffix);
+    assert.equal(resolvePackQuestion(denied, questions, bankFor(paper), false), null, denied.question_id);
+  }
+});
+
+test('repaired Trilogy context and equation or rubric bytes are individually pinned', async () => {
+  const paper = 'AQA_8464_2022_JUNE_C1F';
+  const { questions } = await read(packPath(paper));
+  const bundle = await read(bundlePath(paper));
+  for (const [label, asset, legacy] of [
+    ['02.2', 'Q02_2_complete_equation.webp', 'Q02_2.webp'],
+    ['02.3', 'Q02_3_official_scheme.webp', 'Q02_3_scheme.webp'],
+  ]) {
+    const q = questions.find(item => item.part_label === label);
+    const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+    assert.ok(official.references.some(ref => ref.name === asset));
+    assert.equal(official.references.some(ref => ref.name === legacy), false);
+    const changed = structuredClone(bundle);
+    changed.assets[asset] = bundle.assets[legacy];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(changed)), null);
+  }
+  const q = questions.find(item => item.part_label === '02.2');
+  const wrongStem = { ...q, context: { ...q.context,
+    stem_image_url: questions.find(item => item.part_label === '01.1').context.stem_image_url } };
+  assert.equal(resolvePackQuestion(wrongStem, questions, bankFor(paper), false), null);
+});
+
+test('written responses can use pinned printed figures while missing or graphical responses stay held', async () => {
+  const papers = [
+    ['AQA_8464_2022_JUNE_B2F', '02.9', '03.5', 1],
+    ['AQA_8464_2023_JUNE_C1F', '03.7', '03.4', 3],
+    ['AQA_8464_2023_JUNE_B1F', '06.6', null, 2],
+  ];
+  for (const [paper, label, held, cap] of papers) {
+    const { questions } = await read(packPath(paper));
+    const q = questions.find(item => item.part_label === label);
+    const official = resolvePackQuestion(q, questions, bankFor(paper), false);
+    assert.equal(official?.maxMarks, cap);
+    const bundle = await read(bundlePath(paper));
+    assert.equal((await loadOfficialImages(official, async () => Response.json(bundle)))?.length, 3);
+    const contextAsset = q.context.stem_image_url.split('/').at(-1);
+    delete bundle.assets[contextAsset];
+    assert.equal(await loadOfficialImages(official, async () => Response.json(bundle)), null);
+    if (held) {
+      const unavailable = questions.find(item => item.part_label === held);
+      assert.ok(unavailable);
+      assert.equal(resolvePackQuestion(unavailable, questions, bankFor(paper), false), null);
+    }
+  }
 });

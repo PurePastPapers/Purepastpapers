@@ -105,7 +105,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q01_P01.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q01_P01_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q01_P01_scheme.webp"
       },
@@ -119,10 +119,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.10223,
-              0.9748,
-              0.17264
+              0.0671908,
+              0.0950209,
+              0.9053954,
+              0.2268624
             ]
           }
         ],
@@ -173,7 +173,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q02_P02.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q02_P02_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q02_P02_scheme.webp"
       },
@@ -187,10 +187,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.32823,
-              0.9748,
-              0.47193
+              0.0671908,
+              0.3206956,
+              0.9053954,
+              0.5249905
             ]
           }
         ],
@@ -241,7 +241,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q03_P03.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q03_P03_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q03_P03_scheme.webp"
       },
@@ -255,10 +255,10 @@
           {
             "page": 2,
             "bbox": [
-              0.0252,
-              0.62752,
-              0.9748,
-              0.6833
+              0.0671908,
+              0.6200114,
+              0.9053954,
+              0.7542284
             ]
           }
         ],
@@ -309,7 +309,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q04_P04.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q04_P04_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q04_P04_scheme.webp"
       },
@@ -321,21 +321,12 @@
         "mark_scheme_sha256": "c7344a4fe915df47c31acd37e48263d364517edf9e3192ca1e150f98be4ca1fe",
         "question_regions": [
           {
-            "page": 2,
-            "bbox": [
-              0.0252,
-              0.7165,
-              0.9748,
-              0.74919
-            ]
-          },
-          {
             "page": 3,
             "bbox": [
-              0.0252,
-              0.06441,
-              0.9748,
-              0.27983
+              0.0671908,
+              0.0582003,
+              0.9053954,
+              0.3337609
             ]
           }
         ],
@@ -460,7 +451,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q05_P06_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Jenny’s two-company tenant investigation",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q05_tenant_investigation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -489,7 +487,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 4,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1532212
+            ]
+          }
+        ]
       }
     },
     {
@@ -1036,7 +1045,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q08_P14.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q08_P14_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q08_P14_scheme.webp"
       },
@@ -1050,10 +1059,10 @@
           {
             "page": 8,
             "bbox": [
-              0.0252,
-              0.06431,
-              0.9748,
-              0.18732
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.8979476
             ]
           }
         ],
@@ -1186,7 +1195,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q08_P16_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original ONS male population table",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q08_male_population_table.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1215,7 +1231,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 8,
+            "bbox": [
+              0.0671908,
+              0.1900418,
+              0.9053954,
+              0.5249905
+            ]
+          }
+        ]
       }
     },
     {
@@ -1322,7 +1349,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q09_P18_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Published property list and sample selection",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/house_price_ordered_sampling.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1360,7 +1394,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0671908,
+              0.0510737,
+              0.9053954,
+              0.2328012
+            ]
+          }
+        ]
       }
     },
     {
@@ -1399,7 +1444,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q09_P19_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original website sampling frame for Cumbria and Cornwall",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/house_prices_sampling_frame.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1428,7 +1480,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0671908,
+              0.0510737,
+              0.9053954,
+              0.2054827
+            ]
+          }
+        ]
       }
     },
     {
@@ -1467,7 +1530,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q09_P20_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Study background and original hypothesis",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/house_price_study_and_hypothesis.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1505,7 +1575,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 10,
+            "bbox": [
+              0.0671908,
+              0.0510737,
+              0.9053954,
+              0.1413436
+            ]
+          }
+        ]
       }
     },
     {
@@ -1544,7 +1625,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q09_P21_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original Cumbria and Cornwall box plots",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/house_price_box_plots.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1573,7 +1661,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 11,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.3242588
+            ]
+          }
+        ]
       }
     },
     {
@@ -1752,7 +1851,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P24.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P24_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P24_scheme.webp"
       },
@@ -1766,10 +1865,10 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.35323
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.4074021
             ]
           }
         ],
@@ -1820,12 +1919,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P25.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P25_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P25_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Plant experiment and the five printed variables",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q10_growfast_variables.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1834,10 +1940,10 @@
           {
             "page": 13,
             "bbox": [
-              0.0252,
-              0.46806,
-              0.9748,
-              0.50801
+              0.0671908,
+              0.4608514,
+              0.9053954,
+              0.5629989
             ]
           }
         ],
@@ -1854,7 +1960,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.2981281
+            ]
+          }
+        ]
       }
     },
     {
@@ -1893,7 +2010,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P26_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The tomato experiment and printed claim",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q10_growfast_original_claim.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1922,7 +2046,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1235272
+            ]
+          }
+        ]
       }
     },
     {
@@ -1961,7 +2096,22 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q10_P27_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "The tomato experiment and printed claim",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q10_growfast_original_claim.webp"
+          },
+          {
+            "label": "The five printed variables for the tomato experiment",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q10_growfast_experiment_variables.webp"
+          },
+          {
+            "label": "Printed treatment and control groups",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q10_growfast_group_allocation.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -1990,7 +2140,36 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 13,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1235272
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.0671908,
+              0.1259027,
+              0.9053954,
+              0.2957526
+            ]
+          },
+          {
+            "page": 13,
+            "bbox": [
+              0.0671908,
+              0.6176359,
+              0.9053954,
+              0.6580198
+            ]
+          }
+        ]
       }
     },
     {
@@ -2025,7 +2204,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q11_P28.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q11_P28_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q11_P28_scheme.webp"
       },
@@ -2039,10 +2218,10 @@
           {
             "page": 14,
             "bbox": [
-              0.0252,
-              0.06313,
-              0.9748,
-              0.31574
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.7079058
             ]
           }
         ],
@@ -2467,7 +2646,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q12_P34_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original histogram of bus waiting times",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q12_bus_wait_histogram.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -2496,7 +2682,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 16,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.5677499
+            ]
+          }
+        ]
       }
     },
     {
@@ -2911,7 +3108,14 @@
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q14_P40_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Printed weekday railway-crossing scenario",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q14_railway_crossing_intro.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -2949,7 +3153,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 20,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1211517
+            ]
+          }
+        ]
       }
     },
     {
@@ -3051,12 +3266,19 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q15_P42.webp",
+        "question_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q15_P42_reviewed_prompt.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/Q15_P42_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Printed capture and recapture procedure",
+            "image_url": "assets/aqagcsestats/AQA_8382_SAMPLE_2H/q15_fish_marking_procedure.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "a019259ba4e3f08feaae09845e55408aab2c40b1ff436f044b625f6ce93d2e52",
@@ -3065,10 +3287,10 @@
           {
             "page": 21,
             "bbox": [
-              0.0252,
-              0.44954,
-              0.9748,
-              0.51216
+              0.0671908,
+              0.443035,
+              0.9053954,
+              0.7981756
             ]
           }
         ],
@@ -3085,7 +3307,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.5
+        "tag_confidence": 0.5,
+        "context_regions": [
+          {
+            "page": 21,
+            "bbox": [
+              0.0671908,
+              0.0570125,
+              0.9053954,
+              0.1947929
+            ]
+          }
+        ]
       }
     }
   ],

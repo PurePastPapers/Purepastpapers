@@ -90,7 +90,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
     if (path === '/auth/v1/user') return reply(auth.user);
     if (path.endsWith('/privacy_acceptances')) return reply([{ policy_version: PRIVACY_POLICY_VERSION }]);
-    if (path.endsWith('/preview_feature_enabled')) return reply(completion);
+    if (path.endsWith('/preview_feature_enabled')) return reply(completion && (req.postDataJSON()?.p_feature !== 'mistakes')); // only the features this test is about
     if (path.endsWith('/user_progress')) {
       if (req.method() === 'GET') return reply([{ user_id: id, updated_at: new Date(clock).toISOString(), progress: state.progress }]);
       state.progress = req.postDataJSON().progress || state.progress;
@@ -171,7 +171,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
       blocked.goto(`${base}/#/complete/examki`),
     ]);
     await road.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Examki', exact: true }).press('Enter');
-    await road.getByRole('heading', { name: 'Due reviews' }).waitFor();
+    await road.getByRole('heading', { name: 'Today' }).waitFor();
     assert.equal(await road.getByRole('heading', { name: 'Answer the question' }).count(), 0, 'the home screen holds no question');
     await road.getByRole('link', { name: 'Start reviews' }).press('Enter');
     await road.getByRole('heading', { name: 'Answer the question' }).waitFor();
@@ -179,7 +179,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await road.getByText('Review settings', { exact: true }).count(), 0, 'settings stay on the home screen');
     await blocked.getByRole('heading', { name: 'Page not found' }).waitFor();
     assert.equal(denied.queueCalls, 0, 'a 100% member outside the pilot never loads Examki data');
-    await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+    await page.getByRole('heading', { name: 'Today' }).waitFor();
     assert.match(page.url(), /#\/complete\/examki$/);
     assert.equal(await page.locator('[data-completion-tab][href="#/complete"]').count(), 0);
     await page.locator('[data-menu] > summary').click();
@@ -206,6 +206,12 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await page.getByText('Official grading').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
+    // Focus mode hides site chrome and exits on Escape.
+    await page.getByRole('button', { name: 'Focus mode' }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ek-focus')), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('ek-focus')), false);
+
 
     await page.getByRole('textbox').first().fill('My workings');
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
@@ -226,6 +232,11 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
     assert.equal(state.writes[0].marks, 1, 'only the enrolled anchor receives an Examki grade');
     assert.equal(state.writes[0].unaided, false, 'a missed required prerequisite keeps the linked review at Again');
+    const examkiAttempts = () => (state.progress.question_attempts || []).filter(entry => entry.origin === 'examki');
+    for (let tries = 0; tries < 50 && examkiAttempts().length < 1; tries++) await page.waitForTimeout(100);
+    assert.deepEqual(examkiAttempts().map(({ question_id, marks_awarded, max_marks }) => ({ question_id, marks_awarded, max_marks })),
+      [{ question_id: 'anchor', marks_awarded: 1, max_marks: 1 }],
+      'the saved review is kept once as a practice attempt for its target part only, so the coin league counts it');
 
     await page.getByText('Specification points').click();
     assert.ok(await page.getByText('P1 Hidden topic clue').isVisible());
@@ -238,6 +249,8 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Good' }).waitFor();
     assert.equal(state.writes.at(-1).unaided, true);
+    for (let tries = 0; tries < 50 && examkiAttempts().length < 2; tries++) await page.waitForTimeout(100);
+    assert.deepEqual(examkiAttempts().map(entry => entry.question_id), ['anchor', 'unrelated']);
     await page.getByRole('button', { name: 'Next question' }).press('Enter');
     await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
     assert.ok(await page.getByText('Next review', { exact: false }).isVisible());
@@ -366,7 +379,7 @@ test('Examki opens the walkthrough once per pilot account and supports replay fr
   await expectEventually(() => state.progress.preferences.examkiWalkthroughSeen === true);
   assert.equal(state.progress.preferences.examkiWalkthroughSeen, true);
   await page.reload();
-  await page.getByRole('heading', { name: 'Due reviews' }).waitFor();
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   assert.equal(await help.count(), 0);
   await page.getByRole('button', { name: 'How it works' }).click();
   await help.getByRole('button', { name: 'Got it' }).click();

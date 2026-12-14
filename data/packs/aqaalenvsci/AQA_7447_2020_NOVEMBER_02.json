@@ -216,7 +216,16 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=4",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_c87eaf5658dd.webp"
+        "intros": [
+          {
+            "label": "Original tree abundance before and after eradication, Table 2",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q02_rat_eradication_required.webp"
+          },
+          {
+            "label": "Original Simpson’s diversity equation and definitions",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q02_diversity_equation_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -254,10 +263,19 @@
           {
             "page": 4,
             "bbox": [
-              0.07008,
-              0.074902,
-              0.902977,
-              0.486164
+              0.0755896,
+              0.074829,
+              0.9020359,
+              0.4893577
+            ]
+          },
+          {
+            "page": 4,
+            "bbox": [
+              0.0755896,
+              0.5071741,
+              0.9020359,
+              0.6663341
             ]
           }
         ],
@@ -3348,11 +3366,10 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
         "intros": [
           {
-            "label": "Question 10, printed before 10.3",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
+            "label": "Original atmospheric carbon dioxide graph, Figure 8",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q10_carbon_dioxide_curve_required.webp"
           }
         ]
       },
@@ -3390,12 +3407,12 @@
         ],
         "context_regions": [
           {
-            "page": 26,
+            "page": 27,
             "bbox": [
-              0.07008,
-              0.074902,
-              0.902977,
-              0.451859
+              0.0755896,
+              0.0736412,
+              0.9020359,
+              0.4240308
             ]
           }
         ],
@@ -3412,19 +3429,7 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7,
-        "between_parts_regions": [
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.0617165,
-              0.902977,
-              0.4157181
-            ],
-            "before_part": "10.3"
-          }
-        ]
+        "tag_confidence": 0.7
       },
       "part_label": "10.3",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q10"
@@ -3471,15 +3476,10 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
         "intros": [
           {
-            "label": "Question 10, printed before 10.3",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
-          },
-          {
-            "label": "Question 10, printed before 10.4",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_4.webp"
+            "label": "Original introduction to ice-core proxy data",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q10_ice_core_proxy_required.webp"
           }
         ]
       },
@@ -3517,12 +3517,12 @@
         ],
         "context_regions": [
           {
-            "page": 26,
+            "page": 27,
             "bbox": [
-              0.07008,
-              0.074902,
-              0.902977,
-              0.451859
+              0.0755896,
+              0.6580198,
+              0.9020359,
+              0.7079058
             ]
           }
         ],
@@ -3539,29 +3539,7 @@
         ],
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
-        "tag_confidence": 0.4,
-        "between_parts_regions": [
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.0617165,
-              0.902977,
-              0.4157181
-            ],
-            "before_part": "10.3"
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.6642502,
-              0.902977,
-              0.6960032
-            ],
-            "before_part": "10.4"
-          }
-        ]
+        "tag_confidence": 0.4
       },
       "part_label": "10.4",
       "parent_question_id": "AQA_7447_2020_NOVEMBER_02_Q10"
@@ -3608,15 +3586,10 @@
         "full_question_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/bbb25868f22553a72493bd742d812b4eb25d71d1.pdf#page=27",
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/058211eeafca51c3614d82df6afe5914cd038ebb.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/CTX_17ce2ab36c9a.webp",
         "intros": [
           {
-            "label": "Question 10, printed before 10.3",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_3.webp"
-          },
-          {
-            "label": "Question 10, printed before 10.4",
-            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/GAP_10_4.webp"
+            "label": "Original introduction to ice-core proxy data",
+            "image_url": "assets/aqaalenvsci/AQA_7447_2020_NOVEMBER_02/Q10_ice_core_proxy_required.webp"
           }
         ]
       },
@@ -3654,12 +3627,12 @@
         ],
         "context_regions": [
           {
-            "page": 26,
+            "page": 27,
             "bbox": [
-              0.07008,
-              0.074902,
-              0.902977,
-              0.451859
+              0.0755896,
+              0.6580198,
+              0.9020359,
+              0.7079058
             ]
           }
         ],
@@ -3686,28 +3659,6 @@
         "part_scheme_check": "printed_label_or_wording_in_order",
         "tag_basis": "text model trained on keyword-tagged questions in this bank",
         "tag_confidence": 0.35,
-        "between_parts_regions": [
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.0617165,
-              0.902977,
-              0.4157181
-            ],
-            "before_part": "10.3"
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.07008,
-              0.6642502,
-              0.902977,
-              0.6960032
-            ],
-            "before_part": "10.4"
-          }
-        ],
         "scheme_trimmed": "7 Dec 2026: next page header row or trailing space removed"
       },
       "part_label": "10.5",

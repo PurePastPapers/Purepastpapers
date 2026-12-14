@@ -735,7 +735,7 @@ export default {
       },
       "AQA_7447_2023_JUNE_01_Q05_2": {
         "assets": {
-          "CTX_bbb54591a9ad.webp": "b8becb3b95db815b02c202eed4a4cab94f17eb138ec4f1807c1c9fdfa7982195",
+          "CTX_c42cadbd45fd.webp": "8b495d7b62343d6eb804e8015833e055c092fb7345f9c90de1d72b67c1bdbdf5",
           "Q05_2.webp": "260d1e75e72f145dc21f324188dffea3482f772a2ec55c3be0917313000a7268",
           "Q05_2_scheme.webp": "f5a51c11e4bdbdd718fa7bcb495232ee9a17a09ceb6ced40fbdc5f8a58b7769b"
         },
@@ -743,11 +743,11 @@ export default {
         "marks": 5,
         "questionPage": 13,
         "schemePage": 13,
-        "stem": "CTX_bbb54591a9ad.webp"
+        "stem": "CTX_c42cadbd45fd.webp"
       },
       "AQA_7447_2023_JUNE_01_Q05_3": {
         "assets": {
-          "CTX_bbb54591a9ad.webp": "b8becb3b95db815b02c202eed4a4cab94f17eb138ec4f1807c1c9fdfa7982195",
+          "CTX_c42cadbd45fd.webp": "8b495d7b62343d6eb804e8015833e055c092fb7345f9c90de1d72b67c1bdbdf5",
           "Q05_3.webp": "3fa331988d3a960ec9c856890a880cb93822039da1e5c0987f7f16edbfe86f5c",
           "Q05_3_scheme.webp": "62cb53026b340a7ffa266bc805bf18c4cb0defd385b378686ee14f6c99ec7eee"
         },
@@ -755,7 +755,7 @@ export default {
         "marks": 1,
         "questionPage": 13,
         "schemePage": 13,
-        "stem": "CTX_bbb54591a9ad.webp"
+        "stem": "CTX_c42cadbd45fd.webp"
       }
     },
     "questionSource": "bc3404e26abc4ea600be0ab252b8e1b6a7e8dd80a7ea0ff9814226f11a84bc5a",
@@ -1132,7 +1132,7 @@ export default {
       },
       "AQA_7447_2025_JUNE_02_Q04_1": {
         "assets": {
-          "CTX_7b7091236466.webp": "5679f7102bfa1dedf6c0501b37e2990249d9f4ff32aaa1a74a4f89efc8862cdf",
+          "CTX_00120e4d318a.webp": "5b5acf5644bbbb388ffca8502fb2d62108875d53a98684f7677b197f9b962886",
           "Q04_1.webp": "e8d48e981eade88d871697d7075730d63fb0dd9e87b4033a2105a958a078d742",
           "Q04_1_scheme.webp": "8c4342f1743ce7aa8d5bc0e2d34e706fd4113f0059ea153d8ca1bb352519c823"
         },
@@ -1140,11 +1140,11 @@ export default {
         "marks": 3,
         "questionPage": 8,
         "schemePage": 10,
-        "stem": "CTX_7b7091236466.webp"
+        "stem": "CTX_00120e4d318a.webp"
       },
       "AQA_7447_2025_JUNE_02_Q04_2": {
         "assets": {
-          "CTX_7b7091236466.webp": "5679f7102bfa1dedf6c0501b37e2990249d9f4ff32aaa1a74a4f89efc8862cdf",
+          "CTX_00120e4d318a.webp": "5b5acf5644bbbb388ffca8502fb2d62108875d53a98684f7677b197f9b962886",
           "Q04_2.webp": "b95e6f8751c4b1881fe20d8f1f8b254a902f815f75dd2272eece5d0362f1807b",
           "Q04_2_scheme.webp": "25ec000c9701afab2cd2b3b263394e4cee3b2bc2c1abcf0bb89e496fcb3a7b5f"
         },
@@ -1152,11 +1152,11 @@ export default {
         "marks": 1,
         "questionPage": 9,
         "schemePage": 10,
-        "stem": "CTX_7b7091236466.webp"
+        "stem": "CTX_00120e4d318a.webp"
       },
       "AQA_7447_2025_JUNE_02_Q04_3": {
         "assets": {
-          "CTX_7b7091236466.webp": "5679f7102bfa1dedf6c0501b37e2990249d9f4ff32aaa1a74a4f89efc8862cdf",
+          "CTX_00120e4d318a.webp": "5b5acf5644bbbb388ffca8502fb2d62108875d53a98684f7677b197f9b962886",
           "Q04_3.webp": "06ee37fc1ff90a63af51fe6bfba2eeb104d703d7210186372044715852a5cedb",
           "Q04_3_scheme.webp": "9e949853d372ff26369881c99350747b81bb3dbeedf9e28b1704c16daec4b9a5"
         },
@@ -1164,7 +1164,7 @@ export default {
         "marks": 1,
         "questionPage": 9,
         "schemePage": 10,
-        "stem": "CTX_7b7091236466.webp"
+        "stem": "CTX_00120e4d318a.webp"
       },
       "AQA_7447_2025_JUNE_02_Q06_1": {
         "assets": {
@@ -1215,7 +1215,7 @@ export default {
       },
       "AQA_7447_2025_JUNE_02_Q10_1": {
         "assets": {
-          "CTX_fe23ea02c78d.webp": "cc896068138580b38be95fe02779e4234e64f5864f81a933ab9378bbe7e92abb",
+          "CTX_6556cff7ae81.webp": "172edb977ea5e761d2d18d521fc752ead5bba3f1a119c34e43ef3e17e92451be",
           "Q10_1.webp": "fb7d68d97cab1e7121f8cd0431512932ff69cf1bd3281d03deae54980c2dcdc6",
           "Q10_1_scheme.webp": "ae413b38151f380752b68de6b3f764680efba7a5f5c585c90c4c06ba8430daa5"
         },
@@ -1223,7 +1223,7 @@ export default {
         "marks": 3,
         "questionPage": 29,
         "schemePage": 21,
-        "stem": "CTX_fe23ea02c78d.webp"
+        "stem": "CTX_6556cff7ae81.webp"
       },
       "AQA_7447_2025_JUNE_02_Q10_5": {
         "assets": {

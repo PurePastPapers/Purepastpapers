@@ -8,7 +8,7 @@ import { linkGroups } from '../js/engine/linked-parts.js';
 import { testEntries } from '../js/engine/practice-modes.js';
 import { buildTest, minutesOf } from '../js/engine/test-builder.js';
 import { isAqaFurtherMathsPaper3Option, paperPracticeMinutes, questionPracticeMinutes } from '../js/engine/paper-choice.js';
-import { assessmentResourceLinks, furtherMathsOptionBooklet } from '../js/ui/assessment-resources.js';
+import { assessmentResourceLinks, practiceFormulaeLinks } from '../js/ui/assessment-resources.js';
 import { startTestServer } from './helpers/server.mjs';
 
 let chromium;
@@ -30,10 +30,13 @@ test('AQA 7367 catalogue and imported Paper 3 options keep official duration and
     assert.equal(isAqaFurtherMathsPaper3Option(paper), option, paper.paper_id);
     if (option) assert.deepEqual([paper.total_marks, paper.duration_minutes], [50, 120], paper.paper_id);
     assert.equal(paperPracticeMinutes(paper), option ? 60 : paper.duration_minutes, paper.paper_id);
-    assert.equal(assessmentResourceLinks(paper).some(link => String(link).includes(booklet)), option, paper.paper_id);
+    const declaresBooklet = paper.assessment_resources?.some(resource =>
+      resource.kind === 'formulae_sheet' && resource.url === booklet);
+    assert.equal(assessmentResourceLinks(paper).some(link => String(link).includes(booklet)),
+      option || Boolean(declaresBooklet), paper.paper_id);
   }
   const optionPapers = catalogue.filter(isAqaFurtherMathsPaper3Option);
-  assert.equal((String(furtherMathsOptionBooklet(optionPapers)).match(/FMFB16/g) || []).length, 1);
+  assert.equal((String(practiceFormulaeLinks(optionPapers)).match(/FMFB16/g) || []).length, 1);
   assert.equal(isAqaFurtherMathsPaper3Option({ ...optionPapers[0], total_marks: 100 }), false);
 
   const option = pack(paperId('3S')).papers[0];
@@ -70,6 +73,27 @@ test('imported option estimates size real tests at 72 seconds per mark without r
   }
   const paper = pack(paperId('3S')).papers[0];
   assert.equal(questionPracticeMinutes({ source_type: 'ai_past_paper', marks: 8, estimated_minutes: 20 }, paper), 20);
+});
+
+test('practice formulae links show distinct declared sheets and omit unrelated inserts', () => {
+  const sheet = year => ({
+    kind: 'formulae_sheet',
+    label: `June ${year} formulae sheet (PDF)`,
+    url: `https://filestore.aqa.org.uk/${year}/AQA-8365-FS-INS.PDF`,
+  });
+  const june2022 = sheet(2022);
+  const june2023 = sheet(2023);
+  const unrelated = { kind: 'insert', label: 'Reading insert', url: 'https://filestore.aqa.org.uk/reading.pdf' };
+  const html = String(practiceFormulaeLinks([
+    { assessment_resources: [june2022, unrelated] },
+    { assessment_resources: [june2022] },
+    { assessment_resources: [june2023] },
+    undefined,
+  ]));
+  assert.equal(html.split(june2022.url).length, 2);
+  assert.equal(html.split(june2023.url).length, 2);
+  assert.ok(!html.includes(unrelated.url));
+  assert.equal(practiceFormulaeLinks([{ assessment_resources: [unrelated] }]), '');
 });
 
 test('Paper 3 options expose FMFB16 and use the practice timer on desktop and phone', {
@@ -115,7 +139,7 @@ test('Paper 3 options expose FMFB16 and use the practice timer on desktop and ph
           assert.match(await instructions.innerText(), note);
           await checkBooklet(instructions);
         } else {
-          assert.equal(await browserBooklet(page.locator('.runner')).count(), 0);
+          await checkBooklet(page.locator('.runner'));
         }
       }
 

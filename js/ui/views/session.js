@@ -13,7 +13,7 @@ import { batteryEnergyQuestionId, batteryPrerequisite } from '../../data/ai-mark
 import { aiMarkingAnswerLimit, aiMarkingCandidate, aiMarkingCoverage, aiMarkingUnavailableReason, requestAiMarking, requestAiMarkingCatalogue } from '../../data/ai-marking.js?v=synergy-review-1';
 import { getBundle, specIndex } from '../../data/content-repository.js';
 import { eligibleQualificationCodes, isMultiLevel, levelOf, paperCode } from '../../engine/paper-identity.js';
-import { assessmentResourceLinks, furtherMathsOptionBooklet, synergyPracticeResourcePanel } from '../assessment-resources.js';
+import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResourcePanel } from '../assessment-resources.js';
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
@@ -25,6 +25,7 @@ import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
@@ -831,9 +832,10 @@ export async function mount(element, context) {
             </h1>
             <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
           </header>
-          ${furtherMathsOptionBooklet([bundle.papersById.get(question.paper_id)])}
+          ${practiceFormulaeLinks([bundle.papersById.get(question.paper_id)])}
           ${synergyPracticeResourcePanel([bundle.papersById.get(question.paper_id)])}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
+          ${mistakeSlot(question)}
         </article>
         <div class="stack runner__side">
         ${compare
@@ -961,7 +963,7 @@ export async function mount(element, context) {
                 <div class="row row--tight">${marksPill(total)} ${zoomButton('question')}</div>
               </header>
               ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
-              ${furtherMathsOptionBooklet(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
+              ${practiceFormulaeLinks(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
               ${synergyPracticeResourcePanel(item.questions.map(part => bundle.papersById.get(part.paper_id)))}
               ${linkedParts(item, { scheme: revealed && each })}
               ${revealed && each ? reportFold({ key: id, units: item.questions, paper: bundle.papersById.get(item.questions[0].paper_id), group: item.questions.length > 1 }) : ''}
@@ -1039,7 +1041,7 @@ export async function mount(element, context) {
                 <p class="small muted">${[sessionLevel, subject.board, paperCode(paper, subject), session.total_marks != null ? `${session.total_marks} marks` : null].filter(Boolean).join(' · ')}</p>
               </header>` : ''}
               ${fullPaper ? html`${paperInstructions()}${scriptCard(script, { busy: scriptBusy, sitting: true })}` : html`
-                ${furtherMathsOptionBooklet(questions.map(question => bundle.papersById.get(question.paper_id)))}
+                ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
                 ${synergyPracticeResourcePanel(questions.map(question => bundle.papersById.get(question.paper_id)))}
               `}
               ${items.map((item, position) => {
@@ -1078,6 +1080,7 @@ export async function mount(element, context) {
                         <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
                       </header>
                       <div data-zoom-body data-fit>${questionBody(question)}</div>
+                      ${mistakeSlot(question)}
                     </article>
                     <div class="stack runner__side">
                       <section class="card ruled answer-card" data-zoom-src="Your answer · ${label.toLowerCase()}">
@@ -1439,6 +1442,7 @@ export async function mount(element, context) {
           ? html`<section class="card ruled review-card">
               <i class="tape tape--c" aria-hidden="true"></i>
               <h2 class="card__title">Review</h2>
+              ${practiceFormulaeLinks(questions.map(question => bundle.papersById.get(question.paper_id)))}
               <p class="hand">open a question to see your answer next to the mark scheme</p>
               ${items.map((item) => {
                 if (item.group) {

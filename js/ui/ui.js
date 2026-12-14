@@ -47,7 +47,8 @@ let modalCount = 0;
  *   - the first non-cancel action is the default (Enter key)
  * Resolves with the chosen action's collect() result or value, or null when dismissed.
  */
-export function openModal({ title, body, actions = [{ label: 'Close', cancel: true }], wide = false, onOpen = null }) {
+// required: no close button, and Escape or a click outside does nothing; only an action settles it.
+export function openModal({ title, body, actions = [{ label: 'Close', cancel: true }], wide = false, onOpen = null, required = false }) {
   return new Promise((resolve) => {
     const dialog = document.createElement('dialog');
     const titleId = `modal-title-${++modalCount}`;
@@ -58,7 +59,7 @@ export function openModal({ title, body, actions = [{ label: 'Close', cancel: tr
       html`<form method="dialog" class="modal__box" novalidate>
         <header class="modal__head">
           <h2 class="modal__title" id="${titleId}">${title}</h2>
-          <button type="button" class="btn btn--icon btn--ghost" data-dismiss aria-label="Close">${icon('x')}</button>
+          ${required ? '' : html`<button type="button" class="btn btn--icon btn--ghost" data-dismiss aria-label="Close">${icon('x')}</button>`}
         </header>
         <div class="modal__body">${body}</div>
         <p class="modal__error" role="alert" hidden></p>
@@ -102,11 +103,12 @@ export function openModal({ title, body, actions = [{ label: 'Close', cancel: tr
       settle(action?.collect ? action.collect(dialog) : action?.value ?? true);
     });
     dialog.addEventListener('click', (event) => {
+      if (required && !event.target.closest('[data-dismiss]')) return;
       if (event.target === dialog || event.target.closest('[data-dismiss]')) settle(null);
     });
     dialog.addEventListener('cancel', (event) => {
       event.preventDefault(); // Escape key
-      settle(null);
+      if (!required) settle(null);
     });
     dialog.addEventListener('close', () => settle(null));
     onOpen?.(dialog);

@@ -53,7 +53,14 @@
       "official_source_url": "https://www.aqa.org.uk/subjects/mathematics/aqa-certificate/mathematics-8365/assessment-resources",
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/ea1bc9c97d11c773402fababbe6f58f28d61c2c7.pdf",
       "choice_groups": [],
-      "choice_choose": []
+      "choice_choose": [],
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "June 2023 formulae sheet (PDF)",
+          "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8365-FS-INS-JUN23.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -161,7 +168,14 @@
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q01_P02_scheme.webp"
       },
       "scheme_scope": "part",
-      "context": {},
+      "context": {
+        "intros": [
+          {
+            "label": "Original definition of f",
+            "image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q01_P02_original_context_1.webp"
+          }
+        ]
+      },
       "provenance": {
         "extractor": "aqa-written-bank-v1",
         "question_paper_sha256": "21a5094c8b44362fd6fb37ca766e0b58c0fd64af80326ecf587f6f258788aae1",
@@ -199,7 +213,18 @@
         ],
         "tag_review": "model_inferred",
         "tag_basis": "keyword rules",
-        "tag_confidence": 0.7
+        "tag_confidence": 0.7,
+        "context_regions": [
+          {
+            "page": 2,
+            "bbox": [
+              0.0739098,
+              0.1199639,
+              0.6299133,
+              0.1579723
+            ]
+          }
+        ]
       }
     },
     {
@@ -310,7 +335,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P04.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P04_complete_options.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P04_scheme.webp"
       },
@@ -325,9 +350,9 @@
             "page": 3,
             "bbox": [
               0.0252,
-              0.35705,
+              0.3563284,
               0.9748,
-              0.39945
+              0.4703535
             ]
           }
         ],
@@ -379,7 +404,7 @@
       "extended_response": false,
       "content": {
         "question_html": "",
-        "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P05.webp",
+        "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P05_isolated.webp",
         "mark_scheme_html": "",
         "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q03_P05_scheme.webp"
       },
@@ -394,9 +419,9 @@
             "page": 3,
             "bbox": [
               0.0252,
-              0.42092,
+              0.5594356,
               0.9748,
-              0.6657
+              0.6675219
             ]
           }
         ],
@@ -845,7 +870,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q08_P11.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q08_P11_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q08_P11_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -866,21 +891,21 @@
         ],
         "scheme_regions": [
           {
-            "page": 14,
+            "page": 13,
             "bbox": [
-              0.0252,
-              0.10134,
-              0.9748,
-              0.6461
+              0.0251965,
+              0.1247149,
+              0.9747699,
+              0.9098252
             ]
           },
           {
-            "page": 15,
+            "page": 14,
             "bbox": [
-              0.0252,
-              0.10144,
-              0.9748,
-              0.12874
+              0.0251965,
+              0.099772,
+              0.9747699,
+              0.6485177
             ]
           }
         ],
@@ -1685,7 +1710,7 @@
         "question_html": "",
         "question_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q18_P22.webp",
         "mark_scheme_html": "",
-        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q18_P22_scheme.webp"
+        "mark_scheme_image_url": "assets/aqagcsefmath/AQA_8365_2023_JUNE_01/Q18_P22_official_scheme.webp"
       },
       "scheme_scope": "part",
       "context": {},
@@ -1706,30 +1731,30 @@
         ],
         "scheme_regions": [
           {
+            "page": 24,
+            "bbox": [
+              0.0251965,
+              0.1247149,
+              0.9747699,
+              0.9217028
+            ]
+          },
+          {
             "page": 25,
             "bbox": [
-              0.0252,
-              0.39355,
-              0.9748,
-              0.93126
+              0.0251965,
+              0.099772,
+              0.9747699,
+              0.9335804
             ]
           },
           {
             "page": 26,
             "bbox": [
-              0.0252,
-              0.10078,
-              0.9748,
-              0.55381
-            ]
-          },
-          {
-            "page": 27,
-            "bbox": [
-              0.0252,
-              0.1013,
-              0.9748,
-              0.12859
+              0.0251965,
+              0.099772,
+              0.9747699,
+              0.5487457
             ]
           }
         ],

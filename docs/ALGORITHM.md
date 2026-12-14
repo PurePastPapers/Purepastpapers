@@ -111,6 +111,7 @@ mark range and that a result is not committed twice.
 | Session dots | One per review this session, filled for Good |
 | Spec points | Shown only after marking |
 | AI suggested mark | Only when entitled and the part is covered; fills the picker, never saves |
+| Practice attempt | Each saved review also adds the target part's mark to `progress.question_attempts` (`origin: 'examki'`), so it counts in the coin league and Data Hub; it never adds a card |
 
 ### 6a. Memory charts (`js/examki/memory.js`, "How well you remember it")
 

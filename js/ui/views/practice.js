@@ -21,13 +21,14 @@ import { resolvePracticeMode, testEntries, testPool } from '../../engine/practic
 import { buildTest, minutesOf } from '../../engine/test-builder.js';
 import { extraTimeOf, withExtraTime } from '../../engine/extra-time.js';
 import { collapseLocked, expandLinkedIds, groupEntry, linkGroups, restoreBranchDrafts, retiredLinkedMembers } from '../../engine/linked-parts.js';
-import { furtherMathsOptionBooklet, synergyPracticeResourcePanel } from '../assessment-resources.js';
+import { practiceFormulaeLinks, synergyPracticeResourcePanel } from '../assessment-resources.js';
 import { questionAvailabilityNotice } from '../question-availability.js';
 import { wireBoardWaitlist } from '../board-waitlist.js';
 import { doodle } from '../doodles.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionMeta, questionRef, questionSnippet } from '../question-view.js';
+import { mistakeSlot } from '../mistakes.js';
 import { mountSpecTree } from '../spec-tree.js';
 import { mountCurriculumSelector } from '../curriculum-selector.js';
 import { topicOrganisationControl } from '../topic-organisation.js';
@@ -1650,7 +1651,7 @@ export async function mount(element, context) {
       ${doodle('paperclip', 'testpreview__clip')}
       <header class="testpreview__band"><h2>${teaching ? 'This homework' : !pupilTools ? 'This test' : 'Your test'}</h2><span class="hand">${!pupilTools ? 'same test for every pupil' : 'ready when you are'}</span></header>
       <div class="testpreview__body stack">
-        ${furtherMathsOptionBooklet(testPapers)}
+        ${practiceFormulaeLinks(testPapers)}
         ${synergyPracticeResourcePanel(testPapers)}
         <div class="glance glance--3">
           <div><b>${test.questions.length}</b><span>questions</span></div>
@@ -1810,11 +1811,12 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${question.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(question, { specIndex, level: levelLabel(question, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(question.question_id) })}
         ${!open ? html`<p class="qcard__text">${questionSnippet(question)}</p>` : ''}
-        ${open ? html`${furtherMathsOptionBooklet([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
+        ${open ? html`${practiceFormulaeLinks([paper])}${synergyPracticeResourcePanel([paper])}<div class="qsplit" data-qfit>
           <div class="qsplit__main ${schemeOpen ? 'is-scheme is-compare' : ''}">
             <div class="qcompare__question" data-zoom-src="Question · ${questionRef(question, bundle.papersById)}">
               <div class="qsplit__head"><span class="field__label">Question</span>${zoomButton('question')}</div>
               ${questionBody(question, { contextOpen: state.contextQuestions.includes(question.question_id) })}
+              ${mistakeSlot(question)}
             </div>
             ${schemeOpen ? html`<div class="qcompare__scheme" data-zoom-src="Mark scheme · ${questionRef(question, bundle.papersById)}">
               <div class="qsplit__head" tabindex="-1"><span class="field__label">${icon('eye', { size: 14 })} Mark scheme</span>${zoomButton('mark scheme')}</div>
@@ -1895,7 +1897,7 @@ export async function mount(element, context) {
         <p class="small muted">${subject.board} · ${subject.subject} · ${entry.level || subject.level}${Number.isInteger(paper?.year) ? ` · ${paper.year}` : ''}${paper?.series && paper.series !== 'Demo' ? ` · ${paper.series}` : ''}</p>
         ${questionMeta(entry, { specIndex, level: levelLabel(entry, subject, bundle.papers), organisation: state.topicOrganisation, referencesOpen: state.referenceQuestions.includes(id) })}
         ${!open ? html`<p class="qcard__text">${entry.parts.length} linked parts: ${entry.parts.map((part) => questionSnippet(part, 60)).join(' · ')}</p>` : ''}
-        ${open ? html`${furtherMathsOptionBooklet([paper])}
+        ${open ? html`${practiceFormulaeLinks([paper])}
           ${synergyPracticeResourcePanel([paper])}
           ${linkedNote(entry)}
           ${pupilTools ? goLine(id) : ''}

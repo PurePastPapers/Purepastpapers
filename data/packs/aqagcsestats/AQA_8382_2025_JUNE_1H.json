@@ -547,7 +547,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q05_P07_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original income and four-point moving-average table",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q05_moving_average_table.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -585,7 +592,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 6,
+      "bbox": [
+       0.0722301,
+       0.074829,
+       0.9053954,
+       0.6390156
+      ]
+     }
+    ]
    }
   },
   {
@@ -687,7 +705,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q06_P09.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q06_P09_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q06_P09_scheme.webp"
    },
@@ -699,21 +717,12 @@
     "mark_scheme_sha256": "bc2c682d2299a4cd6a81e68e8218366f3cfe7979c977129ca4de977987200abf",
     "question_regions": [
      {
-      "page": 7,
-      "bbox": [
-       0.0252,
-       0.4305,
-       0.9748,
-       0.88236
-      ]
-     },
-     {
       "page": 9,
       "bbox": [
-       0.0252,
-       0.05946,
-       0.9748,
-       0.32643
+       0.0722301,
+       0.074829,
+       0.9053954,
+       0.7946123
       ]
      }
     ],
@@ -1239,10 +1248,17 @@
     "question_html": "",
     "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q10_P16.webp",
     "mark_scheme_html": "",
-    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q10_P16_scheme.webp"
+    "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q10_P16_official_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original cumulative frequency graph for World Cup goals",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q10_world_cup_cumulative.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -1262,26 +1278,38 @@
      {
       "page": 17,
       "bbox": [
-       0.0252,
-       0.13156,
-       0.9748,
-       0.93095
+       0.025197,
+       0.099772,
+       0.975946,
+       0.890821
       ]
      },
      {
       "page": 18,
       "bbox": [
-       0.0252,
-       0.10613,
-       0.9748,
-       0.13349
+       0.025197,
+       0.099772,
+       0.975946,
+       0.484607
       ]
      }
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
-   }
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 16,
+      "bbox": [
+       0.0722301,
+       0.074829,
+       0.9053954,
+       0.7197834
+      ]
+     }
+    ]
+   },
+   "scheme_question_number": "10(b)"
   },
   {
    "question_id": "AQA_8382_2025_JUNE_1H_Q10_P17",
@@ -1475,7 +1503,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q11_P19_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original diesel price index table and base month",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q11_diesel_indices.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -1522,7 +1557,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 18,
+      "bbox": [
+       0.0722301,
+       0.074829,
+       0.9053954,
+       0.2898138
+      ]
+     }
+    ]
    }
   },
   {
@@ -1647,7 +1693,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q12_P21_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original Kuwait population pyramid and totals",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q12_kuwait_pyramid.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -1676,7 +1729,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 20,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.8706291
+      ]
+     }
+    ]
    }
   },
   {
@@ -1864,33 +1928,31 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q14_P24.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q14_P24_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q14_P24_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original unemployment graph, scales and country key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q14_unemployment_graph.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
     "mark_scheme_sha256": "bc2c682d2299a4cd6a81e68e8218366f3cfe7979c977129ca4de977987200abf",
     "question_regions": [
      {
-      "page": 24,
-      "bbox": [
-       0.0252,
-       0.07743,
-       0.9748,
-       0.11795
-      ]
-     },
-     {
       "page": 25,
       "bbox": [
-       0.0252,
-       0.05946,
-       0.9748,
-       0.13402
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.1425314
       ]
      }
     ],
@@ -1907,7 +1969,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.8635025
+      ]
+     }
+    ]
    }
   },
   {
@@ -1946,7 +2019,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q14_P25_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original unemployment graph, scales and country key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q14_unemployment_graph.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -1975,7 +2055,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.8635025
+      ]
+     }
+    ]
    }
   },
   {
@@ -2014,7 +2105,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q14_P26_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original unemployment graph, scales and country key",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q14_unemployment_graph.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -2052,7 +2150,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 24,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.8635025
+      ]
+     }
+    ]
    }
   },
   {
@@ -2169,7 +2278,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q15_P28_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original rare-card probability and pack count",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q15_rare_cards.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -2198,7 +2314,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.5
+    "tag_confidence": 0.5,
+    "context_regions": [
+     {
+      "page": 26,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.1472824
+      ]
+     }
+    ]
    }
   },
   {
@@ -2626,7 +2753,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q17_P33.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q17_P33_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q17_P33_scheme.webp"
    },
@@ -2640,10 +2767,10 @@
      {
       "page": 30,
       "bbox": [
-       0.0252,
-       0.07743,
-       0.9748,
-       0.43476
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.577252
       ]
      }
     ],
@@ -2844,7 +2971,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q18_P36_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original penguin mass, gender and year data",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q18_adelie_data.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -2882,7 +3016,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "keyword rules",
-    "tag_confidence": 0.7
+    "tag_confidence": 0.7,
+    "context_regions": [
+     {
+      "page": 32,
+      "bbox": [
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.6675219
+      ]
+     }
+    ]
    }
   },
   {
@@ -3067,7 +3212,14 @@
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q18_P39_scheme.webp"
    },
    "scheme_scope": "part",
-   "context": {},
+   "context": {
+    "intros": [
+     {
+      "label": "Original Chinstrap and Gentoo mass distributions",
+      "image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/q18_mass_distributions.webp"
+     }
+    ]
+   },
    "provenance": {
     "extractor": "aqa-written-bank-v1",
     "question_paper_sha256": "a7594cb9b781200b8ef50f5233b1d463223ff170c00611b587a9dd1c772ea1db",
@@ -3105,7 +3257,18 @@
     ],
     "tag_review": "model_inferred",
     "tag_basis": "text model trained on keyword-tagged questions in this bank",
-    "tag_confidence": 0.45
+    "tag_confidence": 0.45,
+    "context_regions": [
+     {
+      "page": 36,
+      "bbox": [
+       0.0722301,
+       0.074829,
+       0.9053954,
+       0.3800836
+      ]
+     }
+    ]
    }
   },
   {
@@ -3207,7 +3370,7 @@
    "extended_response": false,
    "content": {
     "question_html": "",
-    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q18_P41.webp",
+    "question_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q18_P41_reviewed_prompt.webp",
     "mark_scheme_html": "",
     "mark_scheme_image_url": "assets/aqagcsestats/AQA_8382_2025_JUNE_1H/Q18_P41_scheme.webp"
    },
@@ -3221,10 +3384,10 @@
      {
       "page": 39,
       "bbox": [
-       0.0252,
-       0.07743,
-       0.9748,
-       0.13402
+       0.0722301,
+       0.0736412,
+       0.9053954,
+       0.2910015
       ]
      }
     ],

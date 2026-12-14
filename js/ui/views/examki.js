@@ -1,8 +1,12 @@
 // Examki reviews the pupil’s own past-paper mistakes.
+// Base screen: Design A subject tiles + Today sidebar (no memory graph).
+// Subject screen (?subject=): dedicated header + FSRS memory charts + spec-point toggles.
+// Study screen: Flashcards focus chrome + Practice’s ruled cards, question-fit auto-stacking,
+// Apple Pencil drafts, AI marking and examiner’s reports.
 import { isEnabled } from '../../config/phases.js';
 import { $, $$, html, on, setHtml } from '../../core/dom.js';
 import { links } from '../../core/links.js';
-import { plural, startOfDay, uid } from '../../core/utils.js';
+import { debounce, plural, startOfDay, uid } from '../../core/utils.js';
 import * as api from '../../data/api.js';
 import { specIndex } from '../../data/content-repository.js';
 import * as examki from '../../data/examki.js';
@@ -13,20 +17,24 @@ import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
 import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-4';
+import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
-import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
+import { placeQuestion } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { mistakeSlot } from '../mistakes.js';
+import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { loadStudent } from '../student.js';
-import { scStyle, tintPage } from '../subject-colours.js';
+import { subjectColour, tintPage } from '../subject-colours.js';
 import { banner, emptyState, loadingBlock, openModal, pageHead, subjectName } from '../ui.js';
 import { zoomButton } from '../zoom.js';
+import { dueMessage, examkiHomeScreen, examkiSubjectScreen } from './examki-home.js';
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const FOCUS_KEY = 'ppp:examki-focus';
 
-function dueMessage(value) {
-  const when = value == null ? null : new Date(value);
-  return when && Number.isFinite(+when) ? html`<time datetime="${when.toISOString()}">${dateFormat.format(when)}</time>` : '';
+function readLearned() {
+  try { return typeof api.learnedSet === 'function' ? api.learnedSet() : new Set(); }
+  catch { return new Set(); }
 }
 
 export async function mount(element, context) {
@@ -52,7 +60,7 @@ export async function mount(element, context) {
   context.setTitle(study ? 'Examki study' : 'Examki');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../../../css/examki.css?v=examki-quota-2-memory-1', import.meta.url).href;
+  stylesheet.href = new URL('../../../css/examki.css?v=examki-design-a-1', import.meta.url).href;
   document.head.append(stylesheet);
 
   let model;
@@ -63,17 +71,38 @@ export async function mount(element, context) {
   let stage = 'loading';
   let settingBusy = false;
   const session = [];
+  let plannedTotal = 0;
   let draft;
   let ink;
   let stopAi;
   let helpDialog;
   let stopMemory = null;
-  // The subject shown in "How well you remember it", and a question id for its own curve (null: subject average).
-  let memorySubject = null;
   let memoryView = null;
+  let focusMode = (() => { try { return localStorage.getItem(FOCUS_KEY) === '1'; } catch { return false; } })();
+  const localChoices = new Map();
   const reviewsKey = 'ppp:examki-reviews:' + owner;
   const moreKey = 'ppp:examki-more:' + owner;
   const today = () => new Date(startOfDay(Date.now())).toDateString();
+
+  function choiceFor(subjectId, progress = api.getProgress()) {
+    if (localChoices.has(subjectId)) return localChoices.get(subjectId);
+    const saved = progress?.preferences?.examkiChoices?.[subjectId];
+    const mode = ['all', 'learnt', 'choose'].includes(saved?.mode) ? saved.mode : 'all';
+    const points = Array.isArray(saved?.points) ? saved.points : null;
+    return { mode, points };
+  }
+
+  function specIdsFor(target) {
+    return [...new Set([...(target?.primary_spec_points || []), ...(target?.crossover_spec_points || [])])];
+  }
+
+  function cardIncluded(specIds, choice, learned) {
+    if (choice.mode === 'all') return true;
+    if (!specIds.length) return true;
+    if (choice.mode === 'learnt') return specIds.some((id) => learned.has(id));
+    const chosen = new Set(choice.points || []);
+    return specIds.some((id) => chosen.has(id));
+  }
 
   // Today's reviews from this device, used only when the server sends no review history.
   function localReviews() {
@@ -92,57 +121,199 @@ export async function mount(element, context) {
     } catch { return 0; }
   }
 
+  function syncFocusClass() {
+    document.documentElement.classList.toggle('ek-focus', viewActive && element.isConnected && study && focusMode);
+  }
+
+  function setFocusMode(enabled) {
+    focusMode = Boolean(enabled);
+    try { localStorage.setItem(FOCUS_KEY, focusMode ? '1' : '0'); } catch {}
+    syncFocusClass();
+    const button = $('[data-action="focus-mode"]', element);
+    if (button) {
+      button.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
+      setHtml(button, html`${icon(focusMode ? 'x' : 'eye', { size: 14 })} ${focusMode ? 'Exit focus' : 'Focus mode'}`);
+    }
+    if (study && stage === 'answer') scheduleFit();
+  }
+
+  const fitGrids = () => {
+    if (!viewActive || !element.isConnected || !study || stage !== 'answer') return;
+    for (const grid of $$('[data-qfit]', element)) {
+      void placeQuestion(grid, {
+        body: $('[data-fit]', grid),
+        card: $('.qview', grid),
+        side: $('.runner__side', grid),
+        available: () => Math.max(360, window.innerHeight - 190),
+        isCurrent: () => current() && study && stage === 'answer',
+      });
+    }
+  };
+  const scheduleFit = debounce(fitGrids, 80);
+
   async function loadModel() {
     const queue = await examki.getQueue(owner);
     if (!current()) return null;
     const cards = Array.isArray(queue?.cards) ? queue.cards : [];
     const progress = api.getProgress();
+    const learned = readLearned();
     const subjectIds = [...new Set([...(progress.enrolled_subjects || []), ...cards.map(card => card.subject_id).filter(Boolean)])];
     const { bundles } = await loadStudent(subjectIds);
     const asOf = Date.parse(queue?.as_of);
     const now = Number.isFinite(asOf) ? asOf : Date.now();
     focusId = askedSubject && subjectIds.includes(askedSubject) ? askedSubject : null;
-    const inScope = card => !focusId || card.subject_id === focusId;
-    const latest = new Map();
-    for (const card of cards.filter(inScope)) {
-      if (card.question_id && (!latest.has(card.question_id) || latest.get(card.question_id).revision <= card.revision)) {
-        latest.set(card.question_id, card);
+
+    // Latest revision per card across all subjects
+    const latestAll = new Map();
+    for (const card of cards) {
+      if (card.question_id && (!latestAll.has(card.question_id) || latestAll.get(card.question_id).revision <= card.revision)) {
+        latestAll.set(card.question_id, card);
       }
     }
-    const due = [];
+
+    const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
+      .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
+    const memory = memoryModel({
+      subjects: subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
+      cards,
+      reviews: Array.isArray(queue?.reviews) ? queue.reviews : [],
+      now,
+    });
+    const recallBySubject = new Map(memory.map(({ memory: m }) => [m.subjectId, m.recallNow]));
+
+    // Build per-subject tile & topic summaries
+    const subjectSummaries = [];
+    const includedCardIds = new Set();
     const unavailableCards = [];
-    for (const card of orderExamkiQueue([...latest.values()], { now })) {
+
+    for (const [id, bundle] of subjects) {
+      const subjectCards = [...latestAll.values()].filter(card => card.subject_id === id);
+      const valid = [];
+      for (const card of subjectCards) {
+        const selection = selectExamkiQuestion(card.question_id, bundle, { holds: evidenceHolds, maxMarks: card.max_marks });
+        if (selection) valid.push({ card, selection, specIds: specIdsFor(selection.target) });
+        else if (!focusId || focusId === id) unavailableCards.push(card);
+      }
+
+      const specPointIds = [...new Set(valid.flatMap(entry => entry.specIds))];
+      const rawChoice = choiceFor(id, progress);
+      const choice = rawChoice.mode === 'choose' && rawChoice.points == null
+        ? { mode: 'choose', points: specPointIds }
+        : rawChoice;
+
+      const activeEntries = valid.filter(entry => cardIncluded(entry.specIds, choice, learned));
+      for (const entry of activeEntries) includedCardIds.add(entry.card.question_id);
+
+      const dueEntries = activeEntries.filter(entry => Date.parse(entry.card.due_at) <= now);
+      const scheduledEntries = activeEntries.filter(entry => Date.parse(entry.card.due_at) > now);
+      const nextDueTime = scheduledEntries.map(entry => Date.parse(entry.card.due_at)).sort((a, b) => a - b)[0] || null;
+
+      // Topic / spec-point tree for this subject's deck
+      const topicMap = new Map();
+      for (const entry of valid) {
+        const isDue = Date.parse(entry.card.due_at) <= now;
+        for (const pointId of entry.specIds) {
+          const point = specIndex.get(pointId);
+          const topic = specIndex.topicOf(pointId);
+          if (!point || !topic) continue;
+          if (!topicMap.has(topic.id)) {
+            topicMap.set(topic.id, { id: topic.id, title: topic.title, points: new Map() });
+          }
+          const tGroup = topicMap.get(topic.id);
+          if (!tGroup.points.has(pointId)) {
+            const included = choice.mode === 'all' ? true
+              : choice.mode === 'learnt' ? learned.has(pointId)
+              : (choice.points || []).includes(pointId);
+            tGroup.points.set(pointId, {
+              id: pointId, code: point.code || '', title: point.title || pointId, due: 0, total: 0, included,
+            });
+          }
+          const pEntry = tGroup.points.get(pointId);
+          pEntry.total += 1;
+          if (isDue) pEntry.due += 1;
+        }
+      }
+      const topics = [...topicMap.values()].map(topic => {
+        const points = [...topic.points.values()];
+        const cardSet = new Set();
+        const dueSet = new Set();
+        for (const entry of valid) {
+          if (entry.specIds.some(pid => topic.points.has(pid))) {
+            cardSet.add(entry.card.question_id);
+            if (Date.parse(entry.card.due_at) <= now) dueSet.add(entry.card.question_id);
+          }
+        }
+        return { id: topic.id, title: topic.title, total: cardSet.size, due: dueSet.size, points };
+      });
+
+      const learntCount = valid.filter(entry => cardIncluded(entry.specIds, { mode: 'learnt' }, learned)).length;
+      const chooseCount = valid.filter(entry => cardIncluded(entry.specIds, { mode: 'choose', points: choice.points ?? specPointIds }, learned)).length;
+      const recall = recallBySubject.get(id);
+
+      subjectSummaries.push({
+        id,
+        name: subjectName(bundle.subject),
+        board: bundle.subject.board || '',
+        code: bundle.subject.spec_code || '',
+        colour: subjectColour(bundle.subject),
+        subject: bundle.subject,
+        total: valid.length,
+        active: activeEntries.length,
+        paused: valid.length - activeEntries.length,
+        due: dueEntries.length,
+        scheduled: scheduledEntries.length,
+        nextDue: nextDueTime,
+        recallPct: recall == null ? null : Math.round(recall * 100),
+        choice,
+        specPointIds,
+        counts: { all: valid.length, learnt: learntCount, choose: chooseCount },
+        topics,
+      });
+    }
+
+    subjectSummaries.sort((a, b) => (b.due > 0) - (a.due > 0) || b.due - a.due || (b.total > 0) - (a.total > 0) || a.name.localeCompare(b.name));
+
+    const inScope = card => (!focusId || card.subject_id === focusId) && includedCardIds.has(card.question_id);
+    const scopedCards = [...latestAll.values()].filter(inScope);
+    const due = [];
+    for (const card of orderExamkiQueue(scopedCards, { now })) {
       const selection = selectExamkiQuestion(card.question_id, bundles.get(card.subject_id), { holds: evidenceHolds, maxMarks: card.max_marks });
       if (selection) due.push({ ...card, card, selection });
-      else unavailableCards.push(card);
     }
+
     // The daily goal counts every subject, so a subject session spends the same goal.
     const serverReviews = Array.isArray(queue?.reviews);
     const dailyQuestions = normaliseDailyQuestions(progress.preferences?.examki?.dailyQuestions);
-    const quota = quotaState({ reviews: serverReviews ? queue.reviews : localReviews(), since: startOfDay(Date.now()),
-      now: Date.now(), dailyQuestions, more: moreToday() });
+    const quota = quotaState({
+      reviews: serverReviews ? queue.reviews : localReviews(),
+      since: startOfDay(Date.now()),
+      now: Date.now(),
+      dailyQuestions,
+      more: moreToday(),
+    });
     const items = withinQuota(due, quota);
-    const subjects = [...bundles].filter(([, bundle]) => bundle?.subject)
-      .sort(([, a], [, b]) => subjectName(a.subject).localeCompare(subjectName(b.subject)));
-    const nextDue = [...latest.values()].map(card => Date.parse(card.due_at))
-      .filter(due => due > now).sort((a, b) => a - b)[0];
+    const nextDue = scopedCards.map(card => Date.parse(card.due_at))
+      .filter(time => time > now).sort((a, b) => a - b)[0];
     const hasMarked = progress.question_attempts.some(attempt => !focusId || attempt.subject_id === focusId)
       || progress.paper_attempts.some(attempt => !focusId || attempt.subject_id === focusId);
-    return { queue, bundles, subjects, items, due, quota, dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked };
+
+    return {
+      queue, bundles, subjects, subjectSummaries, memory, items, due, quota,
+      dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked,
+    };
   }
 
-  function presentItem(next) {
-    const { selection } = next;
-    const bundle = model.bundles.get(next.subject_id);
+  function presentItem(nextItem) {
+    const { selection } = nextItem;
+    const bundle = model.bundles.get(nextItem.subject_id);
     const { target, parts } = selection;
     const linked = parts.length > 1
       ? { ...target, parts, part_label: partRange(parts, false), linked_group: { contiguous: false } }
       : null;
     return {
-      item: next, target, parts, linked, bundle, paper: selection.paper,
+      item: nextItem, target, parts, linked, bundle, paper: selection.paper,
       reference: linked ? linkedRef(linked, bundle.papersById) : questionRef(target, bundle.papersById),
-      tags: [...new Set([...(target.primary_spec_points || []), ...(target.crossover_spec_points || [])])]
-        .map((id) => specIndex.get(id)).filter(Boolean)
+      tags: specIdsFor(target).map(id => specIndex.get(id)).filter(Boolean)
         .map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
     };
   }
@@ -179,9 +350,7 @@ export async function mount(element, context) {
     </details>`;
   }
 
-
   const helpKey = 'ppp:examki-help:' + owner;
-
   function seenHelp() {
     if (api.getProgress().preferences?.examkiWalkthroughSeen === true) return true;
     try { return localStorage.getItem(helpKey) === '1'; } catch { return false; }
@@ -220,68 +389,6 @@ export async function mount(element, context) {
     await api.setPreference('examkiWalkthroughSeen', true).catch(() => {});
   }
 
-  function noReviews() {
-    if (model.nextDue) return nextDue();
-    if (model.unavailableCards.length) return '';
-    return html`<p>${model.hasMarked
-      ? 'You have no missed questions to review. Examki will add a question when you next drop marks.'
-      : 'Mark your first eligible past-paper question in Practice. Questions you miss will appear here.'}</p>
-      <p><a class="btn btn--sm" href="${links.practice()}">Go to Practice</a></p>`;
-  }
-
-  function nextDue() {
-    return model.nextDue ? html`<p class="small muted">Next review ${dueMessage(model.nextDue)}.</p>` : '';
-  }
-
-  function subjectTabs() {
-    if (model.subjects.length < 2) return '';
-    return html`<nav class="examki-tabs" aria-label="Examki by subject"><ul>
-      <li><a href="${links.examki()}" aria-current="${focusId ? 'false' : 'page'}">All subjects</a></li>
-      ${model.subjects.map(([id, { subject }]) => html`<li style="${scStyle(subject)}"><a href="${links.examki(id)}"
-        aria-current="${focusId === id ? 'page' : 'false'}"><span class="examki-tabs__dot" aria-hidden="true"></span>${subjectName(subject)}</a></li>`)}
-    </ul></nav>`;
-  }
-
-  function goalLine() {
-    const { goal, done } = model.quota;
-    return html`<div class="examki-goal">
-      <p class="small"><strong>${Math.min(done, goal)} of ${plural(goal, 'question')}</strong> today</p>
-      <progress class="examki-goal__bar" max="${goal}" value="${Math.min(done, goal)}" aria-label="Questions reviewed today"></progress>
-    </div>`;
-  }
-
-  function goalMet() {
-    const waiting = model.due.length - model.items.length;
-    return html`<p>Daily goal done.${waiting ? ` ${plural(waiting, 'more review is', 'more reviews are')} due, and will wait for tomorrow.` : ''}</p>
-      ${waiting ? html`<p><button type="button" class="btn btn--sm" data-more>Do ${QUOTA.more} more</button></p>` : ''}`;
-  }
-
-  function home() {
-    const met = model.quota.met && !model.items.length;
-    return html`${subjectTabs()}<section class="card examki-today" aria-labelledby="examki-today-title">
-      <div class="examki-today__body">
-        <h2 id="examki-today-title">Due reviews</h2>
-        ${model.due.length || model.quota.done ? goalLine() : ''}
-        ${met ? goalMet() : html`<p>${model.items.length ? `${plural(model.items.length, 'review')} ready.` : 'No reviews due.'}</p>
-        ${model.items.length ? html`<a class="btn btn--primary" href="${links.examkiStudy(focusId)}" data-start>Start reviews</a>` : noReviews()}`}
-      </div>
-    </section>
-    ${memoryCard()}`;
-  }
-
-  function memoryCard() {
-    if (!model) return '';
-    model.memory ??= memoryModel({
-      subjects: model.subjects.map(([subjectId, bundle]) => ({ subjectId, bundle })),
-      cards: Array.isArray(model.queue?.cards) ? model.queue.cards : [],
-      reviews: Array.isArray(model.queue?.reviews) ? model.queue.reviews : [],
-      now: model.now,
-    });
-    // A subject tab shows only that subject, with no picker of its own.
-    memorySubject = defaultMemorySubject(model.memory, focusId || memorySubject);
-    return memorySection(model.memory, memorySubject, model.queue.retention, { fixed: Boolean(focusId), view: memoryView, labelOf: memoryLabel });
-  }
-
   // A question's paper reference, never its topic, so the picker cues nothing.
   function memoryLabel(questionId) {
     for (const bundle of model.bundles.values()) {
@@ -291,53 +398,167 @@ export async function mount(element, context) {
     return 'A question';
   }
 
-  // Charts and pickers for the memory section. Switching redraws only that section.
+  function subjectMemoryCard() {
+    if (!model || !focusId) return '';
+    return memorySection(model.memory, focusId, model.queue.retention, { fixed: true, view: memoryView, labelOf: memoryLabel });
+  }
+
   function drawMemory() {
     const section = $('[data-memory]', element);
-    if (!section) return;
-    stopMemory = drawMemoryCharts(section, model.memory, memorySubject, model.queue.retention, memoryView);
-    const redraw = (selector) => {
+    if (!section || !focusId) return;
+    stopMemory = drawMemoryCharts(section, model.memory, focusId, model.queue.retention, memoryView);
+    bindMemoryTabs(section, () => {}, (questionId) => {
+      memoryView = questionId;
       stopMemory?.();
       const holder = document.createElement('div');
-      holder.innerHTML = String(memoryCard());
+      holder.innerHTML = String(subjectMemoryCard());
       const replacement = holder.firstElementChild;
       section.replaceWith(replacement);
       drawMemory();
-      $(selector, replacement)?.focus();
-    };
-    bindMemoryTabs(section, (subjectId) => {
-      memorySubject = subjectId;
-      memoryView = null;
-      redraw(`[data-memory-subject="${CSS.escape(subjectId)}"]`);
-    }, (questionId) => {
-      memoryView = questionId;
-      redraw('[data-memory-question]');
+      $('[data-memory-question]', replacement)?.focus();
     });
   }
 
   function studyBar() {
-    const focus = focusId ? model?.bundles.get(focusId)?.subject : null;
+    const activeSubject = question?.bundle?.subject || (focusId ? model?.bundles.get(focusId)?.subject : null);
+    const colour = activeSubject ? subjectColour(activeSubject) : 'var(--ink)';
+    const remaining = model ? Math.max(0, model.items.length - (stage === 'result' ? 1 : 0)) : 0;
+    if (plannedTotal < session.length + remaining) plannedTotal = session.length + remaining;
+    const pct = plannedTotal ? Math.round((100 * session.length) / plannedTotal) : session.length ? 100 : 0;
     const dots = session.length ? html`<ol class="examki-dots" aria-label="This session: ${session.filter(Boolean).length} with full marks out of ${session.length} reviews">
       ${session.slice(-12).map(full => html`<li data-full="${String(full)}"></li>`)}</ol>` : '';
-    return html`<header class="examki-studybar">
-      <a class="btn btn--sm btn--ghost" href="${links.examki(focusId)}" data-exit>Exit</a>
-      ${focus ? html`<span class="examki-focus small" style="${scStyle(focus)}">${subjectName(focus)} only</span>` : ''}
-      ${model ? html`<span class="small examki-studybar__progress">${plural(Math.max(0, model.items.length - (stage === 'result' ? 1 : 0)), 'review')} due</span>` : ''}
-      ${dots}
-    </header>`;
+
+    return html`<header class="ek-studytop">
+      <span class="ek-studynav">
+        <a class="linkbtn ek-studyback" href="${links.examki(focusId)}" data-exit>← Exit</a>
+        <button type="button" class="btn btn--sm ek-focusbtn" data-action="focus-mode" aria-pressed="${focusMode ? 'true' : 'false'}">${icon(focusMode ? 'x' : 'eye', { size: 14 })} ${focusMode ? 'Exit focus' : 'Focus mode'}</button>
+      </span>
+      ${activeSubject ? html`<span class="ek-studyset" style="--sc:${colour}">
+        <span class="ek-dot" style="--sc:${colour}" aria-hidden="true"></span>
+        <span><b>${subjectName(activeSubject)}</b>${question ? ` · ${question.reference}` : ''}</span>
+      </span>` : ''}
+      <span class="row row--tight ek-study-meta">
+        ${dots}
+        ${model ? html`<span class="small muted ek-study-progress">${plural(remaining, 'review')} due</span>` : ''}
+      </span>
+    </header>
+    <div class="ek-studymeter" style="--sc:${colour}" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+  }
+
+  function goalMet() {
+    const waiting = model.due.length - model.items.length;
+    return html`<p>Daily goal done.${waiting ? ` ${plural(waiting, 'more review is', 'more reviews are')} due, and will wait for tomorrow.` : ''}</p>
+      ${waiting ? html`<p><button type="button" class="btn btn--sm" data-more>Do ${QUOTA.more} more</button></p>` : ''}`;
   }
 
   function emptyContent() {
     const focus = focusId ? model.bundles.get(focusId)?.subject : null;
     const met = model.quota.met && model.due.length > 0;
-    return html`<section class="card examki__empty" tabindex="-1" data-empty>${emptyState({
+    return html`<section class="card ruled ek-empty" tabindex="-1" data-empty><i class="tape tape--c" aria-hidden="true"></i>${emptyState({
       iconName: 'check', title: met ? 'Done for today' : 'No reviews due',
       text: html`${session.length ? html`<p>${session.filter(Boolean).length} of ${plural(session.length, 'review')} earned full marks unaided.</p>` : ''}
-        ${met ? goalMet() : noReviews()}
+        ${met ? goalMet() : model.nextDue ? html`<p class="small muted">Next review ${dueMessage(model.nextDue)}.</p>` : html`<p>You’re caught up for now.</p>`}
         ${focus ? html`<p><a href="${links.examkiStudy()}">Study all subjects</a></p>` : ''}`,
       action: html`<div class="row row--wrap examki__empty-actions"><button type="button" class="btn" data-next>Check for reviews</button>
         <a class="btn btn--ghost" href="${links.examki(focusId)}">Back to Examki</a></div>`,
     })}</section>`;
+  }
+
+  function partGrid(part, index) {
+    const id = part.question_id;
+    const answer = draft.answers[id] || '';
+    const label = question.linked ? `Part ${linkedPartLabel(part, question.linked)}` : 'Question';
+    const heading = question.linked
+      ? `Part ${linkedPartLabel(part, question.linked)}`
+      : `Question ${part.question_number}${part.part_label ? ` ${part.part_label}` : ''}`;
+    const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
+    const compare = stage !== 'answer';
+
+    return html`<section class="examki__part runner__grid ${compare ? 'runner__grid--compare' : ''}" ${compare ? '' : 'data-qfit'} aria-label="${label}">
+      <article class="card ruled tilt-1 qview" data-zoom-src="${label}">
+        <i class="tape tape--c" aria-hidden="true"></i>
+        <header class="qview__head">
+          <h3 class="qview__num">${heading}</h3>
+          <div class="row row--tight">${marksPill(part.marks)} ${zoomButton(label)}</div>
+        </header>
+        <div data-zoom-body ${compare ? '' : 'data-fit'}>${question.linked ? linkedPartBody(part, question.linked) : questionBody(part)}</div>
+        ${mistakeSlot(part)}
+      </article>
+
+      <div class="stack runner__side">
+        ${compare ? html`<article class="card ruled tilt-1 qview qview--scheme" data-zoom-src="Mark scheme · ${label}">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          <header class="qview__head">
+            <h3 class="qview__num">Official mark scheme</h3>
+            <div class="row row--tight">${marksPill(part.marks)} ${zoomButton('mark scheme')}</div>
+          </header>
+          <div data-zoom-body>${markSchemeBody(part, { wholeQuestion: false })}</div>
+          <div data-examki-report="${id}"></div>
+        </article>
+        <section class="card stack stack--sm ek-markbox">
+          ${answer.trim() ? html`<div><span class="field__label">${answerLabel}</span><p class="examki__answer">${answer}</p></div>` : ''}
+          ${inkPreview(draft.ink_answers?.[id], id)}
+          ${stage === 'mark' ? html`<div data-examki-ai="${id}"></div>` : ''}
+          ${stage === 'result' ? html`<p><strong>${submission.marks[index]}/${part.marks}</strong> marks awarded</p>` : markPicker({
+            id: `examki-mark-${index}`, attr: 'examki-mark', max: part.marks, value: submission?.marks[index],
+          })}
+        </section>`
+          : html`<section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
+          <i class="tape tape--c" aria-hidden="true"></i>
+          ${ink.controls(id)}
+          <label class="field">
+            <span class="card__title row row--between">${answerLabel} ${zoomButton('answer box')}</span>
+            <textarea class="textarea" rows="5" data-answer="${id}" spellcheck="false" placeholder="Type your working here, or answer on paper.">${answer}</textarea>
+          </label>
+        </section>`}
+      </div>
+    </section>`;
+  }
+
+  function questionCard() {
+    const again = result?.rating === 'Again';
+    const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer' : 'Answer the question';
+    return html`<form data-review-form class="stack">
+      ${stage === 'result'
+        ? html`<section class="card ek-result ${again ? 'ek-result--again' : 'ek-result--good'}" role="status">
+            <div>
+              <h2 id="examki-step" tabindex="-1">${heading}</h2>
+              <p class="small muted">${again ? 'This question will come back sooner so you can lock it in.' : 'Full marks earned unaided. Scheduled further ahead.'}</p>
+            </div>
+            <div class="examki__next-due"><strong>Next review</strong>${dueMessage(result.due_at)}</div>
+          </section>`
+        : html`<div class="ek-stage-head">
+            <h2 id="examki-step" tabindex="-1">${heading}</h2>
+          </div>`}
+
+      ${question.linked ? html`<div class="card ruled stack stack--sm ek-linked-intro">
+        <p class="small muted">Answer the linked parts in order. Later parts use your earlier work.</p>
+        ${linkedIntro(question.linked)}
+      </div>` : ''}
+
+      ${question.parts.map(partGrid)}
+
+      ${stage === 'result' && question.tags.length ? html`<details class="card question-context ek-specs">
+        <summary>Specification points</summary><ul>${question.tags.map((tag) => html`<li>${tag}</li>`)}</ul>
+      </details>` : ''}
+
+      ${stage === 'mark' ? html`<section class="card stack stack--sm ek-submit-box">
+        <label class="examki__check">
+          <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
+          <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
+        </label>
+        <div role="alert" data-mark-error></div>
+      </section>` : html`<div role="alert" data-mark-error></div>`}
+
+      <footer class="runner__nav runner__nav--pinned">
+        ${stage === 'mark' ? html`<button type="button" class="btn" data-action="back-to-answer">${icon('chevronLeft', { size: 16 })} Go back</button>` : ''}
+        ${stage === 'answer' ? html`<span class="small muted ek-nav-hint">Finish working before opening the mark scheme.</span>` : ''}
+        <span class="spacer"></span>
+        ${stage === 'result'
+          ? html`<button type="button" class="btn btn--primary" data-next>Next question ${icon('chevronRight', { size: 16 })}</button>`
+          : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? html`${icon('eye', { size: 16 })} Show mark scheme` : 'Save review'}</button>`}
+      </footer>
+    </form>`;
   }
 
   function draw(focus = false) {
@@ -345,33 +566,76 @@ export async function mount(element, context) {
     stopMemory?.();
     stopMemory = null;
     ink?.beforeRender();
-    const content = stage === 'loading' ? loadingBlock('Loading reviews…')
-      : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
-        : study ? (question ? questionCard() : emptyContent()) : home();
+    syncFocusClass();
+
     const held = model?.unavailableCards.length;
-    const notice = held ? banner(`${plural(held, 'question')} could not be opened. Your review history is kept.`, { type: 'warn' })
+    const noticeHtml = held ? banner(`${plural(held, 'question')} could not be opened. Your review history is kept.`, { type: 'warn' })
       : model && askedSubject && !focusId ? banner('That subject is unavailable. Showing all subjects.', { type: 'info' }) : '';
+
     if (study) {
-      tintPage(focusId ? model?.bundles.get(focusId)?.subject : null);
-      setHtml(element, html`<div class="examki examki--study stack">${studyBar()}${notice}${content}</div>`);
-      if (stage === 'answer') ink.afterRender();
-      else if (question) {
+      const activeSubject = question?.bundle?.subject || (focusId ? model?.bundles.get(focusId)?.subject : null);
+      tintPage(activeSubject || null);
+      const content = stage === 'loading' ? loadingBlock('Loading reviews…')
+        : stage === 'error' ? banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })
+          : question ? questionCard() : emptyContent();
+      setHtml(element, html`<div class="ek-study">${studyBar()}${noticeHtml}${content}</div>`);
+      if (stage === 'answer' && question) {
+        ink?.afterRender();
+        fitGrids();
+      } else if (question) {
         bindInkPreviews(element);
         void renderReports();
       }
       if (focus) ($('#examki-step, [data-empty]', element) || $('[data-exit]', element))?.focus();
-    } else {
-      const subject = focusId ? model?.bundles.get(focusId)?.subject : null;
-      tintPage(subject || null);
-      setHtml(element, html`${pageHead({
-        title: subject ? 'Examki · ' + subjectName(subject) : 'Examki',
-        sub: 'Review past-paper questions where you dropped marks.',
-        crumbs: [{ label: 'Home', href: links.home() }, { label: '100%', href: completionAllowed ? links.complete() : undefined }, { label: 'Examki' }],
-      })}<div class="examki stack">${notice}${content}${stage === 'home' ? dailyGoal() : ''}${retention()}
-        <p><button type="button" class="linkbtn" data-examki-help>How it works</button></p></div>`);
-      if (stage === 'home') drawMemory();
-      if (focus) $('h1', element)?.focus();
+      return;
     }
+
+    if (stage === 'loading') {
+      tintPage(null);
+      setHtml(element, html`<div class="ek">${loadingBlock('Loading reviews…')}</div>`);
+      return;
+    }
+    if (stage === 'error') {
+      tintPage(null);
+      setHtml(element, html`<div class="ek">${banner(html`Examki could not load your reviews. <button type="button" class="btn btn--sm" data-next>Try again</button>`, { type: 'error' })}</div>`);
+      return;
+    }
+
+    if (focusId) {
+      const item = model.subjectSummaries.find(s => s.id === focusId);
+      if (item) {
+        context.setTitle('Examki · ' + item.name);
+        tintPage(item.subject);
+        setHtml(element, examkiSubjectScreen({
+          item,
+          quota: model.quota,
+          itemsCount: model.items.length,
+          memoryHtml: subjectMemoryCard(),
+          noticeHtml,
+        }));
+        for (const box of $$('input[data-indeterminate="1"]', element)) box.indeterminate = true;
+        drawMemory();
+        if (focus) $('h1', element)?.focus();
+        return;
+      }
+    }
+
+    context.setTitle('Examki');
+    tintPage(null);
+    setHtml(element, examkiHomeScreen({
+      completionAllowed,
+      subjects: model.subjectSummaries,
+      quota: model.quota,
+      totalDue: model.due.length,
+      itemsCount: model.items.length,
+      nextDue: model.nextDue,
+      hasMarked: model.hasMarked,
+      unavailableCount: model.unavailableCards.length,
+      dailyGoalHtml: dailyGoal(),
+      retentionHtml: retention(),
+      noticeHtml,
+    }));
+    if (focus) $('h1', element)?.focus();
   }
 
   async function next(focus = true) {
@@ -398,6 +662,18 @@ export async function mount(element, context) {
       stage = 'error';
     }
     draw(focus);
+  }
+
+  async function saveChoice(subjectId, choice) {
+    localChoices.set(subjectId, choice);
+    try {
+      const all = { ...(api.getProgress().preferences?.examkiChoices || {}) };
+      all[subjectId] = choice.mode === 'choose'
+        ? { mode: 'choose', points: choice.points || [] }
+        : { mode: choice.mode };
+      await api.setPreference('examkiChoices', all);
+    } catch { /* Keep the in-memory filter active for this visit. */ }
+    await next(false);
   }
 
   function persistDraft(value) {
@@ -442,91 +718,83 @@ export async function mount(element, context) {
     }
   }
 
-  function partBlock(part, index) {
-    const id = part.question_id;
-    const answer = draft.answers[id];
-    const label = question.linked ? `Part ${linkedPartLabel(part, question.linked)}` : 'Question';
-    const answerLabel = question.linked ? `Your answer for ${label.toLowerCase()} (optional)` : 'Your answer (optional)';
-    return html`<section class="examki__part qsplit" aria-label="${label}">
-      <div class="qsplit__main stack stack--sm">
-        <div data-zoom-src="${label}" class="stack stack--sm">
-          <div class="row row--between"><h3 class="card__title">${label}</h3>${zoomButton(label)}</div>
-          <div data-zoom-body>${question.linked ? linkedPartBody(part, question.linked) : questionBody(part)}</div>
-        </div>
-        ${stage === 'answer' ? '' : html`<div class="examki__scheme stack stack--sm" data-zoom-src="Mark scheme">
-          <div class="row row--between"><h3 class="card__title">Official mark scheme</h3>${zoomButton('mark scheme')}</div>
-          <div data-zoom-body>${markSchemeBody(part, { wholeQuestion: false })}</div>
-          <div data-examki-report="${id}"></div>
-        </div>`}
-      </div>
-      <div class="qsplit__side stack stack--sm">
-        ${stage === 'answer' ? html`${ink.controls(id)}<label class="field">
-          <span class="field__label">${answerLabel}</span>
-          <textarea class="textarea" rows="5" data-answer="${id}" spellcheck="false" placeholder="Type here or work on paper">${answer}</textarea>
-        </label>` : html`${answer?.trim() ? html`<div><span class="field__label">${answerLabel}</span><p class="examki__answer">${answer}</p></div>` : ''}
-          ${inkPreview(draft.ink_answers?.[id], id)}
-          ${stage === 'mark' ? html`<div data-examki-ai="${id}"></div>` : ''}
-          ${stage === 'result' ? html`<p><strong>${submission.marks[index]}/${part.marks}</strong> marks awarded</p>` : markPicker({
-            id: `examki-mark-${index}`, attr: 'examki-mark', max: part.marks, value: submission?.marks[index],
-          })}`}
-      </div>
-    </section>`;
-  }
-
-  function questionCard() {
-    const subject = question.bundle?.subject;
-    return html`<section class="card examki__review" aria-labelledby="examki-step">
-      <header class="examki__question-head" ${stage === 'result' ? html`data-tone="${result.rating.toLowerCase()}"` : ''}>
-        <div>
-          <p class="examki__meta small"><span class="badge examki__kind" data-kind="review">Review</span>
-            <span class="muted">${subject ? subjectName(subject) : ''} · ${question.reference}</span></p>
-          <h2 id="examki-step" tabindex="-1">${stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer' : 'Answer the question'}</h2>
-        </div>
-        ${stage === 'result' ? html`<div class="examki__next-due" role="status"><strong>Next review</strong>${dueMessage(result.due_at)}</div>` : marksPill(question.parts.reduce((total, part) => total + part.marks, 0))}
-      </header>
-      <form data-review-form class="examki__review-main stack">
-        ${stage === 'answer' ? html`<p class="muted">Work through each step, even if the question looks familiar. Finish before opening the mark scheme.</p>` : ''}
-        ${stage === 'mark' ? html`<p class="muted">Use the official scheme to award each mark. Full marks earned without help count as Good. Anything else counts as Again.</p>` : ''}
-        ${question.linked ? html`<div class="stack stack--sm"><p class="small muted">Answer the linked parts in order. Later parts use your earlier work.</p>${linkedIntro(question.linked)}</div>` : ''}
-        ${question.parts.map(partBlock)}
-        ${stage === 'result' && question.tags.length ? html`<details class="question-context">
-          <summary>Specification points</summary><ul>${question.tags.map((tag) => html`<li>${tag}</li>`)}</ul>
-        </details>` : ''}
-        ${stage === 'mark' ? html`<label class="examki__check">
-          <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
-          <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
-        </label>` : ''}
-        <div role="alert" data-mark-error></div>
-        <div class="examki__actions row row--wrap">
-          ${stage === 'result' ? html`<button type="button" class="btn btn--primary" data-next>Next question</button>`
-            : html`<button type="submit" class="btn btn--primary">${stage === 'answer' ? 'Show mark scheme' : 'Save review'}</button>`}
-        </div>
-      </form>
-    </section>`;
-  }
-
   async function saveReview(form, marks) {
     const targetIndex = question.parts.indexOf(question.target);
     const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
     if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-      submission = { marks, unaided, requestId: crypto.randomUUID() };
+      submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
+    // Also keep the reviewed question's mark as a practice attempt, so Examki work counts
+    // wherever marks are totalled (the coin league reads question_attempts). Only the target
+    // part, as on the server: the card already exists, so this adds no new card. The fixed
+    // attempt ID makes a retried save update this attempt rather than add a second one.
+    try {
+      await api.saveQuestionMark(question.target, marks[targetIndex], { attemptId: submission.attemptId, origin: 'examki' });
+    } catch (error) {
+      console.warn('Examki review saved; its practice attempt will sync with the next progress save.', error);
+    }
     if (!model.serverReviews) noteReview({ question_id: question.item.question_id, reviewed_at: new Date().toISOString() });
     return saved;
   }
+
+  const onKeyDown = (event) => {
+    if (event.key === 'Escape' && study && focusMode && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
+      event.preventDefault();
+      setFocusMode(false);
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+  window.addEventListener('resize', scheduleFit);
 
   const off = [
     bindMarkPickers(element),
     on(element, 'click', '[data-next]', () => next()),
     on(element, 'click', '[data-examki-help]', showHelp),
+    on(element, 'click', '[data-action="focus-mode"]', () => setFocusMode(!focusMode)),
+    on(element, 'click', '[data-action="back-to-answer"]', () => {
+      if (stage !== 'mark') return;
+      stopAi?.();
+      stopAi = null;
+      stage = 'answer';
+      draw(true);
+    }),
     on(element, 'click', '[data-more]', () => {
       try { localStorage.setItem(moreKey, JSON.stringify({ day: today(), more: moreToday() + QUOTA.more })); } catch {}
       next();
     }),
+
+    // Subject spec-point filtering
+    on(element, 'change', '[data-choice-mode]', async (_, input) => {
+      const item = model?.subjectSummaries.find(s => s.id === focusId);
+      if (!item) return;
+      const mode = input.value;
+      const points = mode === 'choose' ? (item.choice.points ?? item.specPointIds) : item.choice.points;
+      await saveChoice(item.id, { mode, points });
+    }),
+    on(element, 'change', '[data-topic-toggle]', async (_, input) => {
+      const item = model?.subjectSummaries.find(s => s.id === focusId);
+      const topic = item?.topics.find(t => t.id === input.dataset.topicToggle);
+      if (!item || !topic) return;
+      const set = new Set(item.choice.points ?? item.specPointIds);
+      for (const point of topic.points) {
+        if (input.checked) set.add(point.id);
+        else set.delete(point.id);
+      }
+      await saveChoice(item.id, { mode: 'choose', points: [...set] });
+    }),
+    on(element, 'change', '[data-point-toggle]', async (_, input) => {
+      const item = model?.subjectSummaries.find(s => s.id === focusId);
+      if (!item) return;
+      const set = new Set(item.choice.points ?? item.specPointIds);
+      if (input.checked) set.add(input.dataset.pointToggle);
+      else set.delete(input.dataset.pointToggle);
+      await saveChoice(item.id, { mode: 'choose', points: [...set] });
+    }),
+
     on(element, 'submit', '[data-goal-form]', async (event, form) => {
       event.preventDefault();
       if (settingBusy || !current() || !model) return;
@@ -655,6 +923,9 @@ export async function mount(element, context) {
     ink?.destroy();
     clearTimeout(reviewTimer);
     tintPage(null);
+    document.documentElement.classList.remove('ek-focus');
+    document.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('resize', scheduleFit);
     stylesheet.remove();
     off.forEach(remove => remove());
   };

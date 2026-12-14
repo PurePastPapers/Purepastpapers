@@ -34,6 +34,15 @@ attempt is official, has a subject and scored below full marks, and was changed 
 joined the pilot. The card is due at once. One card per question; a later miss on the same
 question does not add a second card.
 
+## Reviews count as practice
+
+After a review saves, the page also records the target part's mark in
+`progress.question_attempts` (`origin: 'examki'`, one attempt per saved review, a retried save
+updates it). That is what the coin league (`ppp_league_private.daily_marks`), the Data Hub and the
+100% page total, so Examki marks count there like any other practice. Prerequisite parts are not
+recorded, matching the server, which only grades the target part. The card already exists, so
+this attempt never adds a card. Retries count each time, as reattempts do in normal practice.
+
 ## The queue
 
 The page loads the pupil's cards (`examki_queue`), keeps the newest revision of each, and keeps

@@ -57,7 +57,14 @@
       "examiner_report_url": "https://cdn.sanity.io/files/p28bar15/green/ccb4ec5bb35d4a3f60fa376924b2ab284ad0a31a.pdf",
       "resources_only": false,
       "question_source_sha256": "643963bb038cb9c1d109ca153cc2957dc31fd48ade6c8b09cdd8aff829e12349",
-      "scheme_source_sha256": "5ec901ce9f834e413ea6d1181e06aaf3ba4573000b22c257204ac1390b3f684d"
+      "scheme_source_sha256": "5ec901ce9f834e413ea6d1181e06aaf3ba4573000b22c257204ac1390b3f684d",
+      "assessment_resources": [
+        {
+          "kind": "formulae_sheet",
+          "label": "Formulae booklet (FMFB16)",
+          "url": "https://filestore.aqa.org.uk/resources/mathematics/AQA-AS-A-FMATHS-FORMULAE.PDF"
+        }
+      ]
     }
   ],
   "questions": [
@@ -2579,8 +2586,21 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/faa8f197bc86ccfd75b4aeb646a0bf1e123bd931.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_U03_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_full.webp",
+        "intros": [
+          {
+            "label": "Original geometry and equilibrium model",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_equilibrium_required.webp"
+          },
+          {
+            "label": "Original resistance model and release conditions",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_oil_model_required.webp"
+          },
+          {
+            "label": "Original differential equation and variable definition",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_motion_equation_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2618,19 +2638,46 @@
           {
             "page": 26,
             "bbox": [
-              0.0755952,
-              0.0706011,
-              0.9092858,
-              0.4903542
+              0.0722354,
+              0.0712682,
+              0.9021026,
+              0.4905629
             ]
           },
           {
             "page": 27,
             "bbox": [
-              0.0755952,
-              0.2273282,
-              0.9092858,
-              0.306379
+              0.0722354,
+              0.2268705,
+              0.9037824,
+              0.3052655
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.1528703,
+              0.3242704,
+              0.8987428,
+              0.3670313
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.3914151,
+              0.3979142,
+              0.596362,
+              0.4466142
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.0722354,
+              0.4489898,
+              0.9037824,
+              0.4917507
             ]
           }
         ],
@@ -2692,8 +2739,17 @@
         ],
         "full_scheme_pdf_url": "https://cdn.sanity.io/files/p28bar15/green/faa8f197bc86ccfd75b4aeb646a0bf1e123bd931.pdf",
         "official_scheme_required": true,
-        "stem_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_U04_context.webp",
-        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_full.webp"
+        "full_question_image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_full.webp",
+        "intros": [
+          {
+            "label": "Original geometry and equilibrium model",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_equilibrium_required.webp"
+          },
+          {
+            "label": "Original assumption for the larger oil bath",
+            "image_url": "assets/aqaalfmath/AQA_7367_2024_JUNE_01/Q18_oil_assumptions_required.webp"
+          }
+        ]
       },
       "content": {
         "question_html": "",
@@ -2731,10 +2787,19 @@
           {
             "page": 26,
             "bbox": [
-              0.0755952,
-              0.0706011,
-              0.9092858,
-              0.4903542
+              0.0722354,
+              0.0712682,
+              0.9021026,
+              0.4905629
+            ]
+          },
+          {
+            "page": 27,
+            "bbox": [
+              0.0722354,
+              0.2268705,
+              0.9037824,
+              0.3040777
             ]
           }
         ],

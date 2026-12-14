@@ -118,6 +118,48 @@ async function writeWithPen(container) {
 }
 
 const reviewedEvidenceFixtures = [
+  ['2021 Trilogy Chemistry restored nitrogen-dioxide table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_C2F', '_Q02_4',
+    '(35 + 37 + 37 + 34 + 37) ÷ 5 = 36 arbitrary units.', 'picker'],
+  ['2021 Trilogy Chemistry isolated catalyst prompt', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_C2H', '_Q06_2',
+    'A catalyst provides an alternative reaction pathway with a lower activation energy.', 'picker', 'Higher'],
+  ['2020 Trilogy restored leaf-results table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B1F', '_Q03_4',
+    '0.15 ÷ 24 = 0.00625 g per hour.', 'picker'],
+  ['2020 Trilogy restored reaction-time comparison', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2020_NOVEMBER_B2H', '_Q02_5',
+    'The tennis players had a shorter mean reaction time, 0.30 seconds compared with 0.40 seconds.', 'picker', 'Higher'],
+  ['2021 Trilogy restored allele definitions', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2F', '_Q01_5',
+    'The genotype is tt.', 'picker'],
+  ['2021 Trilogy restored reaction-time table', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2021_NOVEMBER_B2H', '_Q05_4',
+    'Exclude pair 8. The other results add to 0.210 s, which divided by seven is 0.030 s.', 'picker', 'Higher'],
+  ['Environmental Science isolated conservation table', 'aqaalenvsci', 'AQA_ALEVEL_ENVSCI_7447', 'AQA_7447_2025_JUNE_02', '_Q04_1',
+    'D is critically endangered and most at risk of extinction. Fragmentation isolates its populations and restricts gene flow. It is endemic, so loss in this area would mean global extinction.', 'picker'],
+  ['AQA Level 2 Further Maths complete coordinate scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_01', '_Q10_P13',
+    'The gradient of QR is −2, so the gradient of PQ is 1/2. (12 − a)/3 = 1/2, hence a = 10.5.', 'picker'],
+  ['AQA Level 2 Further Maths isolated expansion', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q19_P22',
+    '(3x + 4)(2x − 3) = 6x² − x − 12, so the product is 30x³ − 17x² − 58x + 24.', 'picker'],
+  ['AQA Level 2 Further Maths complete elimination scheme', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2022_JUNE_02', '_Q17_P20',
+    'Eliminate a to get 15b − 13c = 21 and 5b − 7c = −1. Subtract the first equation from three times the second to get c = 3. Then b = 4 and a = −2.', 'picker'],
+  ['Statistics restored three-method conditional probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2025_JUNE_2H', '_Q15_P44',
+    'P(A ∩ B) = (2/5) P(B) = (1/4) P(A), so P(A) = (8/5) P(B).', 'picker', 'Higher'],
+  ['Statistics repaired specimen ratio with printed table', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q02_P05',
+    'There are 20 cakes. Rocco missed the five vanilla cakes when calculating the total.', 'picker'],
+  ['Statistics isolated two-series comparison scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_2020_NOVEMBER_2H', '_Q07_P22',
+    '360 − 208 − 86 = 66 degrees. 312 × 66 ÷ 208 = 99 teapots, so William made more than 95 in 2019.', 'picker', 'Higher'],
+  ['Statistics isolated specimen probability scheme', 'aqagcsestats', 'AQA_GCSE_STATS_8382', 'AQA_8382_SAMPLE_1F', '_Q12_P44',
+    '1/36', 'picker'],
+  ['2022 Trilogy repaired bean results', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_B2F', '_Q02_9',
+    'Bean plants were shorter in the acid soil.', 'picker'],
+  ['2023 Trilogy printed bar chart', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2023_JUNE_B1F', '_Q06_6',
+    'Smokers had babies with lower birth mass. Across the categories, higher BMI was associated with higher birth mass.', 'picker'],
+  ['2022 Trilogy restored word equation', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_2',
+    'Sodium chloride.', 'picker'],
+  ['2022 Trilogy restored calculation rubric', 'aqatrilogy', 'AQA_GCSE_COMBSCI_8464', 'AQA_8464_2022_JUNE_C1F', '_Q02_3',
+    '3.65 + 4.00 − 1.80 = 5.85 g.', 'picker'],
+  ['AQA Level 2 Further Maths restored matrix options', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_01', '_Q03_P04',
+    'The matrix is [[0, -1], [-1, 0]].', 'picker'],
+  ['AQA Level 2 Further Maths cuboid proof', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2023_JUNE_02', '_Q09_P11',
+    'Four edges of each length gives 24x + 8y = 300. Then 2y = 75 − 6x, so y = (75 − 6x)/2.', 'picker'],
+  ['AQA Level 2 Further Maths sequence', 'aqagcsefmath', 'AQA_GCSE_FMATH_8365', 'AQA_8365_2025_JUNE_02', '_Q10_P11',
+    'The second difference is 8, so a = 4. The first term is −1, so b = −5 and the nth term is 4n² − 5.', 'picker'],
   ['AQA Further Maths vector', 'aqaalfmath', 'AQA_ALEVEL_FMATH_7367', 'AQA_7367_2024_JUNE_02', '_Q08_U01',
     'Use anti-commutativity and distribute to get the column vector (16, 8, −18).'],
   ['archive Synergy Paper 1F repaired stem', 'aqasynergy', 'AQA_GCSE_COMBSCI_8465', 'AQA_8465_2024_JUNE_1F', '_Q05_7',
@@ -144,7 +186,7 @@ const reviewedEvidenceFixtures = [
     "Heat the drink with Benedict’s solution. A brick-red colour is a positive result."],
 ];
 
-for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewedEvidenceFixtures) {
+for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer, practiceMode = 'individual', tier = 'Foundation'] of reviewedEvidenceFixtures) {
   test(`reviewed ${label} uses the same part and cap in Individual Questions and Build a Test`, {
     skip: chromium ? false : 'Playwright is not installed',
     timeout: 60_000,
@@ -156,12 +198,12 @@ for (const [label, bank, subjectId, paperId, suffix, syntheticAnswer] of reviewe
       const pack = JSON.parse(readFileSync(new URL(
         '../data/packs/' + bank + '/' + paperId + '.json', import.meta.url)));
       const question = pack.questions.find(item => item.question_id === questionId);
-      const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=individual';
+      const pageUrl = base + '/#/practice?subject=' + subjectId + '&mode=' + practiceMode;
       const max = question.marks;
       browser = await chromium.launch({ executablePath: process.env.PPP_TEST_CHROMIUM });
       const page = await browser.newPage();
       await mockAccount(page, paperId, subjectId, bank, {
-        initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: 'Foundation' } } },
+        initialProgress: { enrolled_subjects: [subjectId], preferences: { tiers: { [subjectId]: tier } } },
       });
       await page.route('**/data/packs/' + bank + '/' + paperId + '.json', route => route.fulfill({
         json: { ...pack, questions: [question] },
