@@ -1560,3 +1560,28 @@
 .sp-dept .sp-table th:nth-child(3) { width: 30%; }
 .sp-dept .sp-table th:nth-child(4), .sp-dept .sp-table th:nth-child(5) { width: 12%; }
 @media (max-width: 700px) { .sp-dept .sp-table { table-layout: auto; } }
+
+/* Mistake log (js/ui/mistakes.js): the required "What went wrong?" box, the panel on a question,
+   and the Data Hub Mistakes tab. */
+.mistake-form { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.mistake-form__item { display: grid; gap: 6px; padding-top: 14px; border-top: 1px dashed var(--line, rgba(0,0,0,.18)); }
+.mistake-form__item:first-child { border-top: 0; padding-top: 0; }
+.mistake-form__head, .mistake-form__snippet { margin: 0; }
+.mistake-form__label { font-weight: 600; margin-top: 4px; }
+.mistake-form__note { width: 100%; min-height: 4.5rem; resize: vertical; }
+.mistake-form__wider { display: flex; gap: 8px; align-items: flex-start; }
+.mistake-form__hints { margin: 0; }
+.mistake-slot { margin-top: 12px; }
+.mistake-panel { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--ai-next, #fbe9a6); color: #2a2723; display: grid; gap: 8px; }
+:root[data-theme='dark'] .mistake-panel { background: #5a5136; color: var(--ink); }
+.mistake-panel__title { margin: 0; font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.2; }
+.mistake-panel__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mistake-panel__item { display: grid; gap: 4px; }
+.mistake-panel__item--related { opacity: .9; }
+.mistake-panel__note, .mistake-list__note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mistake-panel .small.muted { margin: 0; }
+.mistake-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.mistake-list__item { display: grid; gap: 6px; padding-top: 12px; border-top: 1px dashed var(--line, rgba(0,0,0,.18)); }
+.mistake-list__item:first-child { border-top: 0; padding-top: 0; }
+.mistake-list__head { display: grid; gap: 2px; }
+.mistake-list--fixed .mistake-list__note { color: var(--muted, inherit); }

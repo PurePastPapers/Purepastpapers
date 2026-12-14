@@ -22,6 +22,7 @@ import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { placeQuestion } from '../question-fit.js';
 import { linkedIntro, linkedPartBody, linkedPartLabel, linkedRef, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { captureMistakes, mistakeSlot } from '../mistakes.js';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-2';
 import { loadStudent } from '../student.js';
 import { subjectColour, tintPage } from '../subject-colours.js';
@@ -481,6 +482,7 @@ export async function mount(element, context) {
           <div class="row row--tight">${marksPill(part.marks)} ${zoomButton(label)}</div>
         </header>
         <div data-zoom-body ${compare ? '' : 'data-fit'}>${question.linked ? linkedPartBody(part, question.linked) : questionBody(part)}</div>
+        ${mistakeSlot(part)}
       </article>
 
       <div class="stack runner__side">
@@ -726,6 +728,11 @@ export async function mount(element, context) {
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
+    const part = question.target;
+    void captureMistakes([{
+      source_id: `examki:${submission.requestId}`, source: 'examki', question_id: part.question_id, subject_id: part.subject_id,
+      marks_awarded: marks[targetIndex], max_marks: part.marks, timestamp: new Date().toISOString(),
+    }]);
     if (!model.serverReviews) noteReview({ question_id: question.item.question_id, reviewed_at: new Date().toISOString() });
     return saved;
   }

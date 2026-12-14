@@ -24,6 +24,7 @@ const keys = {
   paper_attempts: paperAttemptKey,
   sessions: e => e.session_id,
   custom_tests: e => e.paper_id,
+  mistakes: e => e.mistake_id,
 };
 const sets = new Set(['enrolled_subjects', 'learned_spec_points', 'learned_textbook_sections']);
 

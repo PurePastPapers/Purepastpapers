@@ -11,6 +11,7 @@ import { getBundle, getSubjects } from '../../data/content-repository.js';
 import { resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261127-pdf3';
 import { homeworkElapsedSeconds, homeworkStatus } from '../../engine/homework-status.js';
 import { questionBody, markSchemeBody } from '../question-view.js';
+import { captureHomeworkMistakes, mistakeSlot } from '../mistakes.js';
 import { createInkEditor } from '../ink-editor.js';
 import { MAX_PAGES, filesToPages, homeworkKey, loadPaperAnswers, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';
@@ -349,7 +350,7 @@ export async function mountHomeworkSession(element, context) {
     const id = part.id, q = resolved.get(id).question, answer = answers.get(id), draft = drafts.get(id) || {};
     const locked = Boolean(answer) || Boolean(state.submitted_at), review = feedback.get(id);
     return html`<article class="card stack" style="min-width:0;overflow-wrap:anywhere" id="hw-q-${i}" data-part="${id}">
-      <h2>Question ${i + 1} <span class="small muted">· ${plural(part.maxMarks, 'mark')}</span></h2>${questionBody(q)}
+      <h2>Question ${i + 1} <span class="small muted">· ${plural(part.maxMarks, 'mark')}</span></h2>${questionBody(q)}${locked ? '' : mistakeSlot(q)}
       <label class="field"><span class="field__label">Your answer</span><textarea class="textarea" rows="5" data-answer="${id}" ${locked ? 'readonly' : ''}>${answer?.typed_answer ?? draft.text ?? ''}</textarea></label>${locked ? '' : html`<p class="draft-status small" data-draft-status="${id}" aria-live="polite" hidden></p>`}
       <details><summary>Handwritten answer${answer?.ink || draft.ink ? ' (saved)' : ''}</summary><div data-ink="${id}"></div></details>
       <div class="paper-attach" data-hw-paper="${id}">${paperBlock(id, locked)}</div>
@@ -505,6 +506,7 @@ export async function mountHomeworkSession(element, context) {
       accountDrafts.remove([accountKey]);
       for (const answer of listOf(result.answers)) answers.set(answer.question_id, { ...answers.get(answer.question_id), ...answer });
       if (!disposed) { draw(); toast('Homework handed in.'); }
+      void captureHomeworkMistakes();
     } catch (e) { if (!disposed) { draw(); status(errorText(e)); } }
     finally { busy = false; }
   });

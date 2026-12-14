@@ -25,6 +25,7 @@ import { targetGrade, tintPage } from '../subject-colours.js';
 import { icon } from '../icons.js';
 import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupError, aiSuggestionBlock } from '../ai-feedback.js?v=ai-marking-saved-3';
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
+import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
 import { createSessionInk } from '../session-ink.js?v=ipad-panel-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
@@ -834,6 +835,7 @@ export async function mount(element, context) {
           ${practiceFormulaeLinks([bundle.papersById.get(question.paper_id)])}
           ${synergyPracticeResourcePanel([bundle.papersById.get(question.paper_id)])}
           <div data-zoom-body ${compare ? '' : 'data-fit'}>${questionBody(question)}</div>
+          ${mistakeSlot(question)}
         </article>
         <div class="stack runner__side">
         ${compare
@@ -1078,6 +1080,7 @@ export async function mount(element, context) {
                         <div class="row row--tight">${marksPill(question.marks)} ${zoomButton('question')}</div>
                       </header>
                       <div data-zoom-body data-fit>${questionBody(question)}</div>
+                      ${mistakeSlot(question)}
                     </article>
                     <div class="stack runner__side">
                       <section class="card ruled answer-card" data-zoom-src="Your answer · ${label.toLowerCase()}">
