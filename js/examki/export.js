@@ -4,6 +4,7 @@
 // What is included, and what is not, is listed in docs/EXAMKI.md ("Copy for Claude").
 
 import { modelled, recallAt } from './memory.js';
+import { earnedFullMarks, missedRating } from './scheduler.js';
 
 const TEXT_LIMIT = 700;
 const ATTEMPT_LIMIT = 12;
@@ -58,7 +59,7 @@ function reviewsByQuestion(reviews) {
 export function cardRecall(card, reviews, now) {
   if (!modelled(card, now)) return null;
   const last = reviews.at(-1);
-  if (last?.rating === 'Again') return 0;
+  if (missedRating(last?.rating)) return 0;
   return recallAt(card, now, 0);
 }
 
@@ -167,8 +168,8 @@ export function buildClaudeExport({ now, subjects, cards, reviews, attempts = []
   const dueNow = rows.filter((row) => row.status === 'due').length;
   const inWindow = (Array.isArray(reviews) ? reviews : []).filter((review) => inScope.has(review?.question_id));
   const reviewTimes = inWindow.map((review) => instant(review.reviewed_at)).filter(Number.isFinite);
-  const goods = inWindow.filter((review) => review.rating === 'Good').length;
-  const agains = inWindow.filter((review) => review.rating === 'Again').length;
+  const count = (rating) => inWindow.filter((review) => review.rating === rating).length;
+  const full = inWindow.filter((review) => earnedFullMarks(review.rating)).length;
 
   const lines = [
     `# My Examki data${scope ? `: ${scope}` : ''}`,
@@ -177,13 +178,14 @@ export function buildClaudeExport({ now, subjects, cards, reviews, attempts = []
     '',
     '## What this is',
     'Examki is a review queue on PurePastPapers. When I drop marks on an official past-paper question, it becomes a card. '
-    + 'Cards come back on a spaced-repetition schedule (FSRS, ts-fsrs 5.2.3). Full marks with no help counts as "Good" and pushes the card further out. '
-    + 'Anything else counts as "Again" and brings it back within minutes. A miss is treated as 0% chance of full marks until my next full-marks review. '
+    + 'Cards come back on a spaced-repetition schedule (FSRS, ts-fsrs 5.2.3). Each review is rated Again (under half the marks), Hard (half the marks or more, '
+    + 'or full marks with help), Good (full marks without help) or Easy (full marks without help, and I ticked that it felt easy). '
+    + 'Good and Easy push the card further out. A miss (Again or Hard) is treated as 0% chance of full marks until my next full-marks review. '
     + 'Marks are self-awarded (or accepted from an AI suggestion), so they are only as reliable as my marking.',
     '',
     '## Overview',
     `- Questions in this export: ${rows.length} (${dueNow} due now)`,
-    `- Reviews on record (last 120 days, up to 2,000): ${inWindow.length} (${goods} Good, ${agains} Again)`
+    `- Reviews on record (last 120 days, up to 2,000): ${inWindow.length} (${count('Easy')} Easy, ${count('Good')} Good, ${count('Hard')} Hard, ${count('Again')} Again; ${full} earned full marks unaided)`
     + (reviewTimes.length ? `, from ${day(Math.min(...reviewTimes))} to ${day(Math.max(...reviewTimes))}` : ''),
     ...(retention != null ? [`- Target retention: ${retention}%`] : []),
     ...(dailyQuestions != null ? [`- Daily goal: ${dailyQuestions} question${dailyQuestions === 1 ? '' : 's'}`] : []),

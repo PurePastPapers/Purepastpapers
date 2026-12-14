@@ -12,7 +12,7 @@ migrations. It is short on purpose; the detail lives in two documents:
 
 A mistakes-only review queue for an allowlisted pilot. A missed official past-paper question
 becomes one FSRS card (ts-fsrs 5.2.3, FSRS-6 default weights, fuzz off). Full marks without help
-is Good; anything else is Again. Steps are 1 minute (learning) and 5 minutes (relearning); the
+is Good (Easy with the optional tick), half marks or more or aided full marks is Hard, less is Again. Steps are 1 minute (learning) and 5 minutes (relearning); the
 longest interval is 180 days (`MAX_INTERVAL_DAYS`). A daily goal counts questions (5 to 10,
 default 5). The memory charts on Home are feedback only: nothing schedules from them.
 

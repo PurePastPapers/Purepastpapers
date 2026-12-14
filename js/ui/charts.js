@@ -403,7 +403,7 @@ export function sawtoothChart(container, { from, to, now, solid, projection, gho
     let lastLabelX = -Infinity;
     const markers = shown.map((review, index) => {
       const cx = x(review.t);
-      const good = review.rating === 'Good';
+      const good = review.rating === 'Good' || review.rating === 'Easy';
       const fill = review.rating == null ? 'var(--line-strong)' : good ? 'var(--series-2)' : 'var(--surface)';
       const arrow = `<line x1="${cx}" x2="${cx}" y1="${top - 12}" y2="${margin.top - 2}" stroke="var(--series-2)" stroke-width="1.5"/>` +
         `<path d="M${cx - 5},${top - 14}L${cx + 5},${top - 14}L${cx},${top - 6}Z" fill="${fill}" stroke="var(--series-2)" stroke-width="1.5"/>`;

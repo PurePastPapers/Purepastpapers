@@ -197,10 +197,11 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   const more = () => page.getByRole('button', { name: 'One mark more' }).click();
   await begin();
   await more();
-  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'One mark fewer' }).click();
+  await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
-  assert.equal(state.reviews[0].marks, 1);
+  assert.equal(state.reviews[0].marks, 0);
   assert.equal(Date.parse(state.cards[0].due_at) - state.now, 60_000);
   assert.equal(await page.locator('.examki__next-due time').getAttribute('datetime'), state.cards[0].due_at);
   await next();
@@ -217,7 +218,7 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   await begin();
   await more();
   await more();
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await save();
   await page.getByRole('heading', { name: 'Good' }).waitFor();
   assert.equal(state.reviews.length, 2);
@@ -227,7 +228,7 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   // Each saved review is also a practice attempt for the card's question (coin league, Data Hub).
   for (let tries = 0; tries < 50 && state.row.progress.question_attempts.length < 3; tries++) await page.waitForTimeout(100);
   assert.deepEqual(state.row.progress.question_attempts.map(({ question_id, origin, marks_awarded }) => [question_id, origin ?? null, marks_awarded]),
-    [['card-q', null, state.row.progress.question_attempts[0].marks_awarded], ['card-q', 'examki', 1], ['card-q', 'examki', 2]]);
+    [['card-q', null, state.row.progress.question_attempts[0].marks_awarded], ['card-q', 'examki', 0], ['card-q', 'examki', 2]]);
   assert.equal(state.row.progress.preferences.examki.dailyMinutes, 5, 'legacy preference does not drive or mutate the session');
   await next();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
@@ -243,6 +244,7 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   const lapseAt = state.now;
   await begin();
   await more();
+  await page.getByRole('button', { name: 'One mark fewer' }).click();
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
   assert.equal(Date.parse(state.cards[0].due_at) - lapseAt, 300_000);
