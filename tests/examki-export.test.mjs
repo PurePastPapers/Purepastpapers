@@ -63,12 +63,25 @@ test('a missed question counts as 0% recall and an unreviewed card has none', ()
   assert.equal(cardRecall(newCard, [], NOW), null);
 });
 
+test('Hard counts as a miss and Easy as full marks, in recall and in the review counts', () => {
+  const data = fixture();
+  const hard = { ...data.reviews[1], rating: 'Hard', marks: 2 };
+  assert.equal(cardRecall(data.cards[1], [hard], NOW), 0, 'a Hard review is not full marks, so recall is 0');
+  const easy = { ...data.reviews[0], rating: 'Easy' };
+  assert.ok(cardRecall(data.cards[0], [easy], NOW) > 0.5, 'an Easy review is full marks');
+  const text = buildClaudeExport({ ...data, reviews: [easy, hard] });
+  assert.match(text, /\(1 Easy, 0 Good, 1 Hard, 0 Again; 1 earned full marks unaided\)/);
+  assert.match(text, /Hard 2\/3/);
+  assert.match(text, /Easy 3\/3/);
+});
+
 test('the export lists every question with its model state, reviews and attempts, weakest first', () => {
   const text = buildClaudeExport(fixture());
   assert.match(text, /^# My Examki data\n/);
   assert.match(text, /Exported 2026-12-14 10:00 UTC/);
   assert.match(text, /Questions in this export: 3 \(1 due now\)/);
-  assert.match(text, /Reviews on record .*: 2 \(1 Good, 1 Again\)/);
+  assert.match(text, /Reviews on record .*: 2 \(0 Easy, 1 Good, 0 Hard, 1 Again; 1 earned full marks unaided\)/);
+  assert.match(text, /rated Again \(under half the marks\), Hard/);
   assert.match(text, /Target retention: 75%/);
   assert.match(text, /Daily goal: 5 questions/);
   assert.match(text, /## Biology · AQA 8461/);

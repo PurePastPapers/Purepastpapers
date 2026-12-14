@@ -26,7 +26,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
 | Copy for Claude (text export of the pupil's own Examki data) | `js/examki/export.js`, `js/ui/views/examki.js` (`claudeExport`), `js/ui/views/examki-home.js` (`copyForClaude`), `tests/examki-export.test.mjs`, `tests/examki-memory-browser.test.mjs` |
 | Review endpoint | `supabase/functions/examki-review/index.ts`, `tests/examki-review-edge.test.mjs` |
-| Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `supabase/tests/examki*.sql` |
+| Database | `supabase/migrations/20261210230023_examki.sql`, `20261212140000_examki_planner_queue.sql`, `20261214170000_examki_graded_rating.sql`, `supabase/tests/examki*.sql` |
 
 ## How a question becomes a card
 
@@ -78,9 +78,10 @@ question never use up the goal.
 ts-fsrs 5.2.3 (FSRS-6 preset weights), fuzz off, target retention 60 to 90%, default 75%,
 stored on the server per pupil.
 
-- **Rating:** full marks with the "without help" box ticked is Good. Anything else, including
-  one mark short or full marks with help, is Again. The database derives the same rating and
-  the Edge Function refuses a mismatch.
+- **Rating:** full marks with the "without help" box ticked is Good, or Easy with the optional
+  "that felt easy" tick. Half marks or more, or full marks with help, is Hard. Under half marks
+  is Again. The database derives the same rating and the Edge Function refuses a mismatch. Hard
+  keeps an established card in Review, but a new or relearning card stays in its minute step.
 - **Steps:** a new miss retries after 1 minute (learning step `1m`). A lapse on an established
   card retries after 5 minutes (relearning step `5m`). Measured with this code at 75%: Good after
   a learning retry schedules about 1 day; Good after a relearning retry depends on the card's
@@ -96,7 +97,7 @@ stored on the server per pupil.
   settings, and "How it works".
 - **Study screen** (focus layout): Exit, subject, reviews due, and dots for this session's
   results. Answer by typing or handwriting (Pencil), open the official scheme and the examiner's
-  report, award marks per part, tick "without help", save. The result shows Good or Again and
+  report, award marks per part, tick "without help", save. The result shows Again, Hard, Good or Easy and
   the next due time. Spec points appear only after marking.
 - **How well you remember it** (Home, one subject at a time): predicted recall today, deck size,
   questions whose memory lasts a week or more, reviews passed in the last 8 weeks (first try per
@@ -130,7 +131,7 @@ Merge to main; Cloudflare Workers Builds deploys the page. Redeploy the `examki-
 Function whenever `js/examki/scheduler.js` changes, because the server imports it to compute due
 times (the 180-day cap only takes effect once it is redeployed). `20261212140000_examki_planner_queue.sql` also returns review history, which the daily
 goal uses to count today's questions on every device. Without it, the goal counts this device's
-reviews only.
+reviews only. `20261214170000_examki_graded_rating.sql` adds the Hard and Easy ratings. Apply it in this order: migration, then redeploy `examki-review`, then merge the site. The migration keeps the old call shape working, so the deployed function keeps working in between; the new page sends `easy`, which an old function ignores, so merge only after the function is redeployed.
 
 Checks: `npm test`; the SQL tests against a disposable database
 (`PGHOST=... node tools/flashcards/sql-tests.mjs supabase/tests/examki.sql supabase/tests/examki_planner.sql`).

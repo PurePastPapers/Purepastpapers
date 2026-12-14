@@ -129,7 +129,7 @@ async function fixture(context, base, { pilot, completion, ai = false, seen = tr
         const good = body.marks === card.max_marks && body.unaided;
         card.revision++;
         card.due_at = new Date(clock + (good ? 3 : 1) * 60_000).toISOString();
-        reviewed.set(body.requestId, { status: 'saved', rating: good ? 'Good' : 'Again', due_at: card.due_at,
+        reviewed.set(body.requestId, { status: 'saved', rating: good ? 'Good' : body.marks * 2 >= card.max_marks ? 'Hard' : 'Again', due_at: card.due_at,
           revision: card.revision, marks: body.marks, max_marks: card.max_marks });
       }
       if (state.failResponse) {
@@ -224,11 +224,11 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.ok(await page.getByText('Award marks for every part, including zero if needed.').isVisible());
     await page.getByRole('radio', { name: '0 out of 1' }).first().press('Enter');
     await page.getByRole('radio', { name: '1 out of 1' }).last().press('Enter');
-    await page.getByRole('checkbox').check();
+    await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByText('Could not save this review. Try again.').waitFor();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
-    await page.getByRole('heading', { name: 'Again' }).waitFor();
+    await page.getByRole('heading', { name: 'Hard' }).waitFor();
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
     assert.equal(state.writes[0].marks, 1, 'only the enrolled anchor receives an Examki grade');
     assert.equal(state.writes[0].unaided, false, 'a missed required prerequisite keeps the linked review at Again');
@@ -245,7 +245,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     assert.equal(await page.getByText('Use your answer to part (a).').count(), 0);
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
     await page.getByRole('radio', { name: '1 out of 1' }).press('Enter');
-    await page.getByRole('checkbox').check();
+    await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Good' }).waitFor();
     assert.equal(state.writes.at(-1).unaided, true);
@@ -343,8 +343,8 @@ test('Examki restores Pencil work, shows scoped examiner comments and keeps AI s
   assert.equal(state.aiRequests.at(-1).questionId, 'prerequisite');
   assert.equal('answerText' in state.aiRequests.at(-1), false);
   assert.equal(state.writes.length, 0);
-  assert.equal(await page.getByRole('checkbox').isChecked(), false);
-  await page.getByRole('checkbox').check();
+  assert.equal(await page.getByRole('checkbox', { name: 'I worked out my answer' }).isChecked(), false);
+  await page.getByRole('checkbox', { name: 'I worked out my answer' }).check();
   await page.getByRole('button', { name: 'Save review' }).click();
   await page.getByRole('heading', { name: 'Good' }).waitFor();
   assert.equal(state.writes.length, 1);

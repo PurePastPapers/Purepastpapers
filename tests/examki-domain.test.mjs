@@ -3,7 +3,7 @@ import test from 'node:test';
 import { linkGroups } from '../js/engine/linked-parts.js';
 import { createCard, rateCard } from '../js/flashcards/scheduler.js';
 import { orderExamkiQueue, resolveExamkiQuestion } from '../js/examki/queue.js';
-import { DEFAULT_RETENTION, gradeFromMarks, MAX_INTERVAL_DAYS, rateExamkiCard, SCHEDULER_VERSION } from '../js/examki/scheduler.js';
+import { DEFAULT_RETENTION, earnedFullMarks, gradeFromMarks, MAX_INTERVAL_DAYS, missedRating, rateExamkiCard, SCHEDULER_VERSION } from '../js/examki/scheduler.js';
 
 const start = Date.parse('2026-12-10T09:00:00Z');
 const minute = 60_000;
@@ -17,17 +17,43 @@ const review = (overrides = {}) => rateExamkiCard({
   ...overrides,
 });
 
-test('zero, partial and aided full marks become Again; only unaided full marks become Good', () => {
-  for (const marksAwarded of [0, 1, 3]) {
-    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 1);
+// ts-fsrs ratings: Again 1, Hard 2, Good 3, Easy 4.
+test('under half the marks is Again, half or more is Hard, full unaided marks are Good, and Easy needs a tick on top', () => {
+  for (const marksAwarded of [0, 1]) {
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 1, `${marksAwarded}/4 is Again`);
   }
-  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false }), 1);
-  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4 }), 1);
+  for (const marksAwarded of [2, 3]) {
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: false }), 2, `${marksAwarded}/4 is Hard`);
+    // An unaided tick never lifts a partial mark to Good.
+    assert.equal(gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), 2);
+  }
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false }), 2, 'full marks with help is Hard');
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4 }), 2);
   assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true }), 3);
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true, easy: false }), 3);
+  assert.equal(gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: true, easy: true }), 4);
+
+  // Odd tariffs round towards Hard: half of 3 is 1.5, so 2 passes and 1 does not.
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 3, unaided: false }), 1);
+  assert.equal(gradeFromMarks({ marksAwarded: 2, maxMarks: 3, unaided: false }), 2);
+  assert.equal(gradeFromMarks({ marksAwarded: 0, maxMarks: 1, unaided: false }), 1);
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 1, unaided: false }), 2);
+  assert.equal(gradeFromMarks({ marksAwarded: 1, maxMarks: 1, unaided: true }), 3);
+
+  // "That felt easy" is refused unless the answer was full marks without help.
+  assert.throws(() => gradeFromMarks({ marksAwarded: 4, maxMarks: 4, unaided: false, easy: true }), RangeError);
+  assert.throws(() => gradeFromMarks({ marksAwarded: 3, maxMarks: 4, unaided: true, easy: true }), RangeError);
   for (const marksAwarded of [null, -1, 1.5, 5, Infinity, '4']) {
     assert.throws(() => gradeFromMarks({ marksAwarded, maxMarks: 4, unaided: true }), RangeError);
   }
   assert.throws(() => gradeFromMarks({ marksAwarded: 0, maxMarks: 0, unaided: true }), RangeError);
+});
+
+test('full-marks ratings are Good and Easy only; Again and Hard both count as a miss', () => {
+  assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(earnedFullMarks), [false, false, true, true]);
+  assert.deepEqual(['Again', 'Hard', 'Good', 'Easy'].map(missedRating), [true, true, false, false]);
+  assert.equal(earnedFullMarks(null), false);
+  assert.equal(missedRating(null), false, 'an unknown rating is not treated as a miss');
 });
 
 test('learning and relearning repeat at their original steps until full unaided marks', () => {
@@ -37,7 +63,7 @@ test('learning and relearning repeat at their original steps until full unaided 
   assert.equal(first.card.state, 'Learning');
   assert.ok(dueIn(first, minute));
 
-  const partial = review({ state: first.card, marksAwarded: 3, reviewedAt: first.card.due });
+  const partial = review({ state: first.card, marksAwarded: 1, reviewedAt: first.card.due });
   assert.equal(partial.log.rating, 'Again');
   assert.equal(partial.card.state, 'Learning');
   assert.ok(dueIn(partial, minute));
@@ -53,7 +79,7 @@ test('learning and relearning repeat at their original steps until full unaided 
   assert.equal(lapse.card.state, 'Relearning');
   assert.equal(lapse.card.lapses, established.card.lapses + 1);
   assert.ok(dueIn(lapse, 5 * minute));
-  const aided = review({ state: lapse.card, unaided: false, reviewedAt: lapse.card.due });
+  const aided = review({ state: lapse.card, marksAwarded: 1, reviewedAt: lapse.card.due });
   assert.equal(aided.log.rating, 'Again');
   assert.ok(dueIn(aided, 5 * minute));
   const recovered = review({ state: aided.card, reviewedAt: aided.card.due });
@@ -62,6 +88,45 @@ test('learning and relearning repeat at their original steps until full unaided 
   assert.ok(dueIn(recovered, recovered.card.scheduled_days * day));
   assert.equal(recovered.card.reps, 7);
   assert.equal(recovered.card.lapses, aided.card.lapses);
+});
+
+test('Hard keeps a new or lapsed card in its short steps, but only slightly longer than Again; on a settled card it keeps the card in Review', () => {
+  const miss = review({ marksAwarded: 0 });
+  const hardFirst = review({ state: miss.card, marksAwarded: 2, reviewedAt: miss.card.due });
+  assert.equal(hardFirst.log.rating, 'Hard');
+  assert.equal(hardFirst.card.state, 'Learning', 'a Hard answer on a card still learning does not graduate it');
+  const hardDelay = Date.parse(hardFirst.card.due) - Date.parse(hardFirst.log.review);
+  assert.ok(hardDelay > minute && hardDelay < 10 * minute, `Hard in learning returns within minutes, not days (${hardDelay / minute} min)`);
+
+  const good = review({ state: miss.card, reviewedAt: miss.card.due });
+  const settled = review({ state: good.card, reviewedAt: good.card.due });
+  const lapse = review({ state: settled.card, marksAwarded: 0, reviewedAt: settled.card.due });
+  const hardRelearn = review({ state: lapse.card, marksAwarded: 2, reviewedAt: lapse.card.due });
+  assert.equal(hardRelearn.card.state, 'Relearning');
+  assert.ok(Date.parse(hardRelearn.card.due) - Date.parse(hardRelearn.log.review) < 30 * minute);
+
+  const goodAgain = review({ state: settled.card, reviewedAt: settled.card.due });
+  const hardSettled = review({ state: settled.card, marksAwarded: 2, reviewedAt: settled.card.due });
+  assert.equal(hardSettled.card.state, 'Review', 'a settled card that scores Hard stays in Review, with no relearning step');
+  assert.equal(hardSettled.card.lapses, settled.card.lapses, 'Hard is not a lapse');
+  assert.ok(hardSettled.card.scheduled_days <= goodAgain.card.scheduled_days, 'Hard never waits longer than Good');
+  assert.ok(hardSettled.card.stability < goodAgain.card.stability);
+});
+
+test('Easy pushes a new question much further out than Good, stays within a day or two of the interval cap, and is refused without full unaided marks', () => {
+  const good = review();
+  const easy = review({ easy: true });
+  assert.equal(easy.log.rating, 'Easy');
+  assert.equal(easy.log.rating_value, 4);
+  assert.equal(easy.card.state, 'Review');
+  assert.ok(easy.card.scheduled_days > good.card.scheduled_days * 2, `Easy ${easy.card.scheduled_days} days vs Good ${good.card.scheduled_days}`);
+  let card = easy.card;
+  for (let index = 0; index < 4; index += 1) card = review({ state: card, easy: true, reviewedAt: card.due }).card;
+  // At the cap ts-fsrs still keeps Hard < Good < Easy a day apart, so Good can reach 181 and Easy 182.
+  assert.ok(card.scheduled_days >= MAX_INTERVAL_DAYS, 'repeated Easy reaches the cap');
+  assert.ok(card.scheduled_days <= MAX_INTERVAL_DAYS + 2, `the cap still holds for Easy, give or take the ordering day (${card.scheduled_days})`);
+  assert.throws(() => review({ easy: true, unaided: false }), RangeError);
+  assert.throws(() => review({ easy: true, marksAwarded: 3 }), RangeError);
 });
 
 test('persisted learning states and day-scheduled review cards remain usable', () => {

@@ -13,11 +13,12 @@ import * as examki from '../../data/examki.js';
 import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
-import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-1';
+import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-2';
+import { earnedFullMarks } from '../../examki/scheduler.js?v=grades-1';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-4';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -430,7 +431,7 @@ export async function mount(element, context) {
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
-        <li>Retry missed answers when they return in a few minutes. Once you earn full marks unaided, review the question again on its next due date.</li>
+        <li>Each review is rated by your marks: under half is Again, half or more is Hard, full marks without help is Good, and full marks without help plus "that felt easy" is Easy. Again and Hard bring a question back sooner. Good and Easy push it further out.</li>
         <li>Each day, work through your goal of questions. A retried question counts once. Change the goal under Daily goal.</li>
       </ol>`,
       actions: [{ label: 'Got it', value: true, variant: 'primary' }],
@@ -582,14 +583,20 @@ export async function mount(element, context) {
   }
 
   function questionCard() {
-    const again = result?.rating === 'Again';
+    const again = result ? !earnedFullMarks(result.rating) : false;
     const heading = stage === 'result' ? result.rating : stage === 'mark' ? 'Mark your answer' : 'Answer the question';
+    const resultNote = {
+      Again: 'Under half the marks. This question will come back sooner so you can lock it in.',
+      Hard: 'Part of the way there, but not full marks unaided. It will come back sooner than a full-marks answer.',
+      Good: 'Full marks earned unaided. Scheduled further ahead.',
+      Easy: 'Full marks earned unaided, and it felt easy. Scheduled much further ahead.',
+    }[result?.rating] || 'Saved.';
     return html`<form data-review-form class="stack">
       ${stage === 'result'
         ? html`<section class="card ek-result ${again ? 'ek-result--again' : 'ek-result--good'}" role="status">
             <div>
               <h2 id="examki-step" tabindex="-1">${heading}</h2>
-              <p class="small muted">${again ? 'This question will come back sooner so you can lock it in.' : 'Full marks earned unaided. Scheduled further ahead.'}</p>
+              <p class="small muted">${resultNote}</p>
             </div>
             <div class="examki__next-due"><strong>Next review</strong>${dueMessage(result.due_at)}</div>
           </section>`
@@ -612,6 +619,10 @@ export async function mount(element, context) {
         <label class="examki__check">
           <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
           <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
+        </label>
+        <label class="examki__check">
+          <input type="checkbox" data-easy ${submission?.easy ? 'checked' : ''} />
+          <span>That felt easy. Only counts if you get full marks without help.</span>
         </label>
         <div role="alert" data-mark-error></div>
       </section>` : html`<div role="alert" data-mark-error></div>`}
@@ -787,10 +798,12 @@ export async function mount(element, context) {
   async function saveReview(form, marks) {
     const targetIndex = question.parts.indexOf(question.target);
     const unaided = $('[data-unaided]', form)?.checked === true && question.parts.every((part, index) => marks[index] === part.marks);
-    if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
-      submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
+    // "Felt easy" is only valid with full unaided marks, so it is dropped otherwise.
+    const easy = unaided && $('[data-easy]', form)?.checked === true;
+    if (!submission || submission.unaided !== unaided || submission.easy !== easy || submission.marks.some((mark, index) => mark !== marks[index])) {
+      submission = { marks, unaided, easy, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
-    const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
+    const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, easy, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');
     result = saved;
@@ -980,7 +993,7 @@ export async function mount(element, context) {
         stopAi?.();
         stopAi = null;
         try { localStorage.removeItem(draft.key); } catch {}
-        session.push(saved.rating === 'Good');
+        session.push(earnedFullMarks(saved.rating));
         stage = 'result';
         draw(true);
       } catch {
