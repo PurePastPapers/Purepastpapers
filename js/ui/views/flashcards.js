@@ -4,6 +4,7 @@ import { confirmDialog, openModal, subjectChoiceLabel, toast } from '../ui.js';
 import * as flashcards from '../../flashcards/api.js?v=hub-flashcards-1';
 import { icon } from '../icons.js';
 import { createCram } from '../../flashcards/cram.js';
+import { moreInfoFor, preloadMoreInfo } from '../../flashcards/more-info.js';
 import { pppMark } from '../logo.js';
 import { cloudAccountId, getProgress, learnedSet, setPreference } from '../../data/api.js';
 import { ensureSpec, getSubject, specIndex } from '../../data/content-repository.js';
@@ -907,6 +908,7 @@ export function mount(element, context) {
           ${answerExtra(nextCard)}
         </div>`);
       resolveMedia(answer, Boolean(activeDeck()?.catalogue_id));
+      void attachMoreInfo(answer, nextCard);
     }
     $('[data-study-face-card]', panel)?.classList.toggle('fc-studycard--tap', !study.shown);
     if (cardChanged || revealed) setHtml($('[data-study-controls]', panel), studyControls(study));
@@ -924,6 +926,39 @@ export function mount(element, context) {
       face.focus({ preventScroll: true });
       $('.flashcards__face-label', face)?.scrollIntoView({ block: 'nearest' });
     }
+  }
+
+  // More info: a button under the answer that opens a note explaining the card's terms.
+  // Closed until asked for; the open/closed choice carries on to the next card.
+  let moreInfoOpen = false;
+  async function attachMoreInfo(answer, card) {
+    const deckId = activeDeck()?.catalogue_id;
+    const entries = await moreInfoFor(deckId, card);
+    const face = $('[data-study-answer-face]', answer);
+    if (!entries || !face || study?.card !== card || $('[data-more-info]', face)) return;
+    face.insertAdjacentHTML('beforeend', String(html`<div data-more-info>
+      <button type="button" class="fc-mi-btn" data-action="toggle-more-info" aria-expanded="false" aria-controls="flashcard-more-info">${icon('info', { size: 16 })} More info <kbd aria-hidden="true">I</kbd></button>
+      <aside class="fc-mi" id="flashcard-more-info" aria-label="More info" hidden><i class="tape" aria-hidden="true"></i>
+        <div class="fc-mi__head"><p class="fc-mi__label hand">more info</p><button type="button" class="fc-mi__close" data-action="toggle-more-info">Hide</button></div>
+        <dl>${entries.map(([term, text]) => html`<div><dt>${term}</dt><dd>${text}</dd></div>`)}</dl>
+        <p class="fc-mi__note">Extra context to help the card make sense. You don't need to learn it for this card.</p>
+      </aside></div>`));
+    setMoreInfo(face, moreInfoOpen);
+  }
+  function setMoreInfo(scope, open) {
+    const box = $('[data-more-info]', scope);
+    if (!box) return false;
+    $('.fc-mi', box).hidden = !open;
+    $('.fc-mi-btn', box).hidden = open;
+    $('.fc-mi-btn', box).setAttribute('aria-expanded', String(open));
+    return true;
+  }
+  function toggleMoreInfo(focus = false) {
+    const panel = $('[data-study-card]', element);
+    if (!panel || !$('[data-more-info]', panel)) return;
+    moreInfoOpen = !moreInfoOpen;
+    setMoreInfo(panel, moreInfoOpen);
+    if (focus) $(moreInfoOpen ? '.fc-mi__close' : '.fc-mi-btn', panel)?.focus({ preventScroll: true });
   }
 
   function showAnswer() {
@@ -1279,6 +1314,7 @@ export function mount(element, context) {
     study = { deckId, topic: subdeckPath, card: null, buffer: [], nextDue: null, refreshAt: Infinity,
       deckTitle: activeDeck()?.title || 'Study', planned: (activeDeck()?.due_count || 0) + (activeDeck()?.learning_count || 0) + newCardsAvailable(activeDeck() || {}), shown: false, reviewed: 0, pending: null, loading: true };
     view = 'study';
+    preloadMoreInfo(activeDeck()?.catalogue_id);
     draw();
     drawStudy();
     const session = study;
@@ -1299,6 +1335,7 @@ export function mount(element, context) {
     study = { deckId, topic: subdeckPath, cram: null, card: null, buffer: [], nextDue: null, refreshAt: Infinity,
       deckTitle: deck?.title || 'Cram', planned: 0, shown: false, reviewed: 0, pending: null, loading: true };
     view = 'study';
+    preloadMoreInfo(activeDeck()?.catalogue_id);
     draw();
     drawStudy();
     const session = study;
@@ -1536,6 +1573,7 @@ export function mount(element, context) {
     const action = button.dataset.action;
     for (const menu of element.querySelectorAll('details.fc-menu[open]')) menu.open = false;
     if (action === 'show-answer') { showAnswer(); return; }
+    if (action === 'toggle-more-info') { toggleMoreInfo(true); return; }
     if (action === 'grade') { rateStudy(Number(button.dataset.grade)); return; }
     if (action === 'focus-mode') { setFocusMode(!focusMode); return; }
     if (action === 'exit-study') {
@@ -1856,6 +1894,7 @@ export function mount(element, context) {
     if (event.target.closest?.('input, textarea, select, [contenteditable], audio, video')) return;
     if (!study.shown && event.code === 'Space' && !event.target.closest?.('button:not([data-action="show-answer"]):not([data-action="focus-mode"]), a')) { event.preventDefault(); showAnswer(); }
     else if (study.shown && ['1', '2', '3', '4'].includes(event.key)) { event.preventDefault(); rateStudy(Number(event.key)); }
+    else if (study.shown && (event.key === 'i' || event.key === 'I')) { event.preventDefault(); toggleMoreInfo(); }
   };
   document.addEventListener('keydown', onKey);
   const refreshOnReturn = () => { if (!document.hidden && view === 'decks' && !busy) void loadDecks(); };
