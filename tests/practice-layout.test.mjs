@@ -587,7 +587,7 @@ test('Practice autosaves handwriting, can retry account sync, and reopens it on 
       }
     });
     assert.equal(await answer.getByRole('button', { name: 'Save handwritten answer' }).count(), 0);
-    assert.equal(await answer.getByRole('button', { name: 'Add writing space' }).isVisible(), true);
+    assert.equal(await answer.getByRole('button', { name: '+ More space' }).isVisible(), true);
     const retry = answer.getByRole('button', { name: 'Retry handwriting save' });
     await answer.getByRole('status').getByText('Could not save handwriting on this device').waitFor();
     await answer.getByRole('button', { name: 'Use keyboard' }).click();

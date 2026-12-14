@@ -48,7 +48,7 @@ import { moduleScopeBanner } from '../module-scope.js';
 import { homeworkRole, setAsHomework } from '../teacher-homework-draft.js';
 import { setTextBanner } from '../set-text-scope.js';
 import { createTestSnapshot, resolveTestSnapshot } from '../../engine/test-snapshot.js?v=20261211-pdflines';
-import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=ipad-panel-2';
+import { createInkEditor, renderInkPreview, transferPencilStroke } from '../ink-editor.js?v=paper-ink-1';
 import { createPracticeInkSnapshot } from '../ai-ink-snapshot.js?v=marking-ink-2';
 import { MAX_PAGES, filesToPages, loadPaperAnswers, paperMarkingImage, practiceKey, savePaperAnswer } from '../../data/paper-answers.js?v=paper-answers-1';
 import { attachButton, attachHint, createFilePicker, hydrateRecordImages, openPaperViewer, paperPanel } from '../paper-answer.js?v=paper-answers-1';

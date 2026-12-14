@@ -34,3 +34,21 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: node tools/ai-marking-catalogue.mjs > /dev/null
+
+  ipad-webkit:
+    # The iPad writing checks: Chrome and Safari on iPad both run WebKit, which the main job
+    # does not install. Synthetic accounts and answers only.
+    name: iPad writing on WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps webkit chromium
+      - name: Paper-like writing on iPad-sized WebKit, desktop and phone
+        run: node --test tests/paper-writing-ipad.test.mjs tests/ipad-panel-scroll.test.mjs

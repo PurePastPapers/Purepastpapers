@@ -17,7 +17,8 @@ import { assessmentResourceLinks, practiceFormulaeLinks, synergyPracticeResource
 import { AQA_FURTHER_MATHS_PAPER_3_NOTE, isAqaFurtherMathsPaper3Option } from '../../engine/paper-choice.js';
 import { loadReportIndex, reportFold, reportLabel, reportSourceUrl } from '../../data/examiner-reports.js';
 import { zoomButton } from '../zoom.js';
-import { ANSWER_MIN, observeQuestionLayouts, placeQuestion } from '../question-fit.js';
+import { ANSWER_MIN, observeQuestionLayouts, placeQuestion, tidyQuestionImages } from '../question-fit.js?v=paper-ink-1';
+import { inkStrokeCount, whenInkIdle } from '../ink-editor.js?v=paper-ink-1';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
 import { elapsedMs, finishSession, isRunning, pauseTimer, remainingSeconds, retrySession, startTimer } from '../../data/sessions.js';
 import { byDifficulty, paperHistory, ragFor, TARGET_BANDS, targetBand } from '../../engine/analytics.js';
@@ -27,7 +28,7 @@ import { aiFeedbackRecord, aiMarkingHeading, aiMarkingIntro, aiMarkingLookupErro
 import { linkedIntro, linkedNote, linkedPartBody, linkedReferences, linkedPartLabel, linkedRef, linkedUses, markSchemeBody, marksPill, questionBody, questionRef } from '../question-view.js';
 import { mistakeSlot } from '../mistakes.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js?v=marking-ink-2';
-import { createSessionInk } from '../session-ink.js?v=ipad-panel-1';
+import { createSessionInk } from '../session-ink.js?v=paper-ink-1';
 import { groupEntry, runnerItems } from '../../engine/linked-parts.js';
 import { banner, confirmDialog, openModal, difficultyBadge, emptyState, fmtPercent, meter, toast } from '../ui.js';
 import { MAX_SCRIPT_PAGES, filesToPages, loadPaperAnswer, paperMarkingImage, savePaperAnswer, scriptKey, scriptPagesFor } from '../../data/paper-answers.js?v=paper-scripts-1';
@@ -85,6 +86,7 @@ export async function mount(element, context) {
   // Handwritten answers (Apple Pencil or any stylus) beside each typed answer box.
   const answered = (id) => Boolean(session.answers[id] || session.ink_answers?.[id]);
   const ink = createSessionInk(element, session, {
+    lazy: () => scrollMode,
     onChange: (id) => {
       persist();
       clearAiOnlySessionMark(id);
@@ -113,6 +115,22 @@ export async function mount(element, context) {
     if (fullPaper) return questionRef(question).replace(/^Q/, 'Question ');
     const part = partOf(question);
     return `Question ${(itemIndexOf.get(question.question_id) ?? 0) + 1}${part ? ` ${part}` : ''}`;
+  };
+
+  // Multiple-choice questions, as the question bank records them. Their choices are printed in
+  // the question itself; the student types the letter, and any handwriting is working space.
+  // A question is never treated as multiple choice from its wording or its marks alone.
+  const isChoice = (question) => question.multiple_choice === true || question.question_type === 'multiple_choice';
+  /** The answer box for a multiple-choice question: the choice, then working space below it. */
+  const choiceAnswer = (question, { label, title = false } = {}) => {
+    const id = question.question_id;
+    const working = question.marks > 1;
+    return html`<label class="field answer-choice">
+        <span class="${title ? 'card__title row row--between' : 'field__label'}">Your choice${working ? ' and working' : ''} ${title ? zoomButton('answer box') : ''}</span>
+        ${title && !api.isSignedIn() ? html`<span class="hand">guest answers are temporary</span>` : ''}
+        <textarea class="textarea answer-choice__box${working ? '' : ' answer-choice__box--short'}" data-answer="${id}" rows="${working ? 3 : 1}" aria-label="Your choice for ${label}" placeholder="${working ? 'The letter you chose, then any working' : 'The letter you chose, for example B'}">${session.answers[id] || ''}</textarea>
+      </label>
+      ${ink.controls(id, { working: true, auto: working })}`;
   };
 
   const paperPdf = isSafeUrl(paper?.full_paper_pdf_url) ? paper.full_paper_pdf_url : null;
@@ -850,14 +868,15 @@ export async function mount(element, context) {
             </article>
             <section class="card stack" data-run-scheme-marks>${marksInput(question)} ${session.timer.mode !== 'off' ? '' : aiControls(question)} ${aiMarkingNote()}</section>`
           : ''}
-        <section class="card ruled tilt-3 answer-card" data-zoom-src="Your answer">
+        <section class="card ruled tilt-3 answer-card${isChoice(question) ? ' answer-card--choice' : ''}" data-zoom-src="Your answer">
           <i class="tape tape--c" aria-hidden="true"></i>
-          ${ink.controls(id)}
+          ${isChoice(question) ? choiceAnswer(question, { label: numberOf(question), title: true }) : html`
+          ${ink.controls(id, { auto: true })}
           <label class="field">
             <span class="card__title row row--between">Your answer <span class="muted">(optional)</span> ${zoomButton('answer box')}</span>
             ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
             <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${numberOf(question)}" placeholder="Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
-          </label>
+          </label>`}
         </section>
         </div>
         </div>
@@ -932,7 +951,7 @@ export async function mount(element, context) {
             ${scheme ? answerBlock(part) : ''}
             ${scheme
               ? html`${marksInput(part, `Marks for ${label}, out of ${part.marks}`)} ${session.timer.mode !== 'off' ? '' : aiControls(part)}`
-              : html`${ink.controls(part.question_id)}
+              : isChoice(part) ? choiceAnswer(part, { label: numberOf(part) }) : html`${ink.controls(part.question_id, { auto: true })}
                 <label class="field"><span class="field__label">Your answer to ${label}</span>
                   <textarea class="textarea" data-answer="${part.question_id}" aria-label="Your answer to ${numberOf(part)}" placeholder="${placeholder}">${session.answers[part.question_id] || ''}</textarea></label>`}
           </section>`;
@@ -997,6 +1016,7 @@ export async function mount(element, context) {
             </footer>`}
       </div>`,
     );
+    if (!paused() && !revealed) fitQuestions();
     return undefined;
   }
 
@@ -1083,14 +1103,15 @@ export async function mount(element, context) {
                       ${mistakeSlot(question)}
                     </article>
                     <div class="stack runner__side">
-                      <section class="card ruled answer-card" data-zoom-src="Your answer · ${label.toLowerCase()}">
+                      <section class="card ruled answer-card${isChoice(question) ? ' answer-card--choice' : ''}" data-zoom-src="Your answer · ${label.toLowerCase()}">
                         <i class="tape tape--c" aria-hidden="true"></i>
-                        ${ink.controls(id)}
+                        ${isChoice(question) ? choiceAnswer(question, { label, title: true }) : html`
+                        ${ink.controls(id, { auto: true })}
                         <label class="field">
                           <span class="card__title row row--between">Your answer ${zoomButton('answer box')}</span>
                           ${api.isSignedIn() ? '' : html`<span class="hand">guest answers are temporary</span>`}
                           <textarea class="textarea" data-answer="${id}" aria-label="Your answer to ${label}" placeholder="Optional. Type your working here, or answer on paper.">${session.answers[id] || ''}</textarea>
-                        </label>
+                        </label>`}
                       </section>
                       ${flagButton(id)}
                     </div>
@@ -1126,8 +1147,18 @@ export async function mount(element, context) {
   function fitQuestions() {
     layoutObserver?.disconnect();
     // Tablet browser chrome and the on-screen keyboard change the viewport height
-    // during an answer. Use the responsive CSS layout so they cannot rearrange the editor.
-    if (window.matchMedia('(any-pointer: coarse)').matches) return;
+    // during an answer. Use the responsive CSS layout so they cannot rearrange the editor:
+    // on a tablet the answer always follows its question (css/pages.css). Only the printed
+    // answer lines are taken out of the question crops, never while the pen is down, and the
+    // writing area keeps its place on screen when the question above it gets shorter.
+    if (window.matchMedia('(any-pointer: coarse)').matches) {
+      const bodies = $$('[data-fit], [data-question-flow]', element);
+      const strokes = inkStrokeCount();
+      const tidy = body => tidyQuestionImages(body, { whenIdle: whenInkIdle, wrote: () => inkStrokeCount() !== strokes });
+      if (scrollMode) layoutObserver = observeQuestionLayouts(bodies, tidy);
+      else bodies.forEach(tidy);
+      return;
+    }
     if (scrollMode) {
       layoutObserver = observeQuestionLayouts($$('.runner__grid', element), grid => placeQuestion(grid, {
         body: $('[data-fit]', grid),
@@ -1823,7 +1854,10 @@ export async function mount(element, context) {
     aiCatalogue = undefined;
     aiBatch = undefined;
     aiMarking.clear();
-    if (session.status === 'marking' || session.status === 'in_progress' && each && session.timer.mode === 'off') draw({ focus: false });
+    // Never in the middle of a stroke: the redraw rebuilds the writing area.
+    if (session.status === 'marking' || session.status === 'in_progress' && each && session.timer.mode === 'off') {
+      void whenInkIdle().then(() => { if (!removed) draw({ focus: false }); });
+    }
   });
 
   // Exit links step back through history rather than adding a new entry, so the browser's

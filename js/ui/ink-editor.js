@@ -12,12 +12,51 @@ const SIZES = {
   pen: { key: 'ppp:practice:pen-thickness', min: 1, max: 12, start: 3, step: 1, label: 'Pen size' },
   eraser: { key: 'ppp:practice:eraser-thickness', min: 10, max: 150, start: 50, step: 10, label: 'Eraser size' },
 };
+// One device-wide setting, shared by every writing box: Practice, tests, papers and homework.
+// It is read again whenever an editor opens (another tab, or another copy of this module, may
+// have changed it) and only ever applies to strokes started after the change: every stroke
+// stores its own width, so earlier writing keeps its thickness.
 const thickness = {};
-for (const [tool, size] of Object.entries(SIZES)) {
-  let saved;
-  try { saved = localStorage.getItem(size.key); } catch { /* private storage may be unavailable */ }
-  thickness[tool] = Number.isInteger(Number(saved)) && Number(saved) >= size.min && Number(saved) <= size.max ? String(Number(saved)) : String(size.start);
+function readThickness() {
+  for (const [tool, size] of Object.entries(SIZES)) {
+    let saved = null;
+    try { saved = localStorage.getItem(size.key); } catch { /* private storage may be unavailable */ }
+    const number = Number(saved);
+    if (saved !== null && Number.isInteger(number) && number >= size.min && number <= size.max) thickness[tool] = String(number);
+    else thickness[tool] ??= String(size.start);
+  }
 }
+readThickness();
+const showThickness = () => {
+  for (const tool of Object.keys(SIZES)) {
+    for (const control of document.querySelectorAll(`.ink-editor__thickness[data-tool="${tool}"]`)) {
+      if (document.activeElement !== control) control.value = thickness[tool];
+    }
+  }
+};
+globalThis.addEventListener?.('storage', (event) => {
+  if (!event.key || Object.values(SIZES).some(size => size.key === event.key)) { readThickness(); showThickness(); }
+});
+
+// Strokes in progress on this page. Work that would move or rebuild the page (a late layout
+// pass, a re-render after a slow save) waits for the pen to lift: see whenInkIdle().
+let liveStrokes = 0;
+let strokesStarted = 0;
+let idleWaiters = [];
+const strokeStarted = () => { liveStrokes += 1; strokesStarted += 1; };
+const strokeEnded = () => {
+  liveStrokes = Math.max(0, liveStrokes - 1);
+  if (liveStrokes) return;
+  const waiters = idleWaiters;
+  idleWaiters = [];
+  waiters.forEach(resolve => resolve());
+};
+/** True while a pen, finger or mouse stroke is being drawn in any writing box. */
+export const inkStrokeActive = () => liveStrokes > 0;
+/** How many strokes have been started on this page: compare two readings to see if anyone wrote. */
+export const inkStrokeCount = () => strokesStarted;
+/** Resolves once no stroke is being drawn (at once if none is). */
+export const whenInkIdle = () => liveStrokes ? new Promise(resolve => idleWaiters.push(resolve)) : Promise.resolve();
 // The line a stroke draws at a given pen pressure (mouse and finger count as 0.5).
 const lineWidth = (width, pressure = 0.5) => width * (0.45 + pressure * 0.55);
 const MAX_POINTS_PER_STROKE = 5000;
@@ -204,6 +243,7 @@ function addControl(parent, label, control) {
 /** Mounts a compact vector handwriting editor. `onChange` receives a full immutable snapshot. */
 export function createInkEditor(container, { value, onChange = () => {}, readOnly = false, controlsBelow = false, historyKey = null } = {}) {
   let ink = normalizeInk(value, readOnly);
+  if (!readOnly) readThickness();
   let active = null;
   let saveState = 'Ready to write';
   let drawingMode = 'pen';
@@ -332,6 +372,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     const segments = [stroke];
     const current = { pointerId: event.pointerId, surface, stroke };
     active = current;
+    strokeStarted();
     section.strokes.push(stroke);
     drawStroke(tiles, stroke, 0, false);
     current.move = (samples, predicted = [], bounds = area.getBoundingClientRect()) => {
@@ -371,6 +412,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     current.finish = (cancelled) => {
       if (active !== current) return;
       active = null;
+      strokeEnded();
       if (cancelled && stroke.points.length === 1) {
         clearLiveTail(surface);
         section.strokes.pop();
@@ -534,7 +576,7 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
     undoButton.title = 'Undo (Ctrl+Z)';
     redoButton = button('Redo', redo);
     redoButton.title = 'Redo (Ctrl+Y or Ctrl+Shift+Z)';
-    // Clearing takes a second tap, so a slip of the pen near Add writing space cannot wipe an answer.
+    // Clearing takes a second tap, so a slip of the pen near + More space cannot wipe an answer.
     let clearTimer = 0;
     const clearButton = button('Clear answer', () => {
       if (active) return;
@@ -555,7 +597,9 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       renderSections();
       emit();
     });
-    const addSpaceButton = button('Add writing space', () => {
+    // Grows the last writing area downwards in place: the canvases above keep their size and
+    // their ink, and nothing is taken out of the page, so the scroll position does not jump.
+    const addSpaceButton = button('+ More space', () => {
       if (active) return;
       const addedHeight = Math.min(ADDED_HEIGHT, MAX_WRITING_HEIGHT - writingHeight(ink.sections));
       if (addedHeight <= 0) {
@@ -564,10 +608,17 @@ export function createInkEditor(container, { value, onChange = () => {}, readOnl
       }
       const section = ink.sections.at(-1);
       section.height += addedHeight * section.width / LOGICAL_WIDTH;
-      renderSections();
+      const surface = surfaces.find(candidate => candidate.section === section);
+      if (surface) {
+        surface.area.style.aspectRatio = `${section.width} / ${section.height}`;
+        drawSection(surface, null, true);
+      } else renderSections();
       emit();
     }, root);
     addSpaceButton.className = 'btn btn--sm ink-editor__add-space';
+    addSpaceButton.title = 'Add more writing space below your answer';
+    // Straight under the writing, above the tools, so the answer simply carries on.
+    sectionsHost.after(addSpaceButton);
   }
 
   const shortcuts = {

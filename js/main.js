@@ -27,7 +27,7 @@ const exportedTestsView = () => import('./ui/views/exported-tests.js?v=exported-
 const terminalView = () => import('./ui/views/teacher-terminal.js?v=marks-retry-1');
 const pupilClassesView = () => import('./ui/views/pupil-classes.js?v=school-onboarding-1');
 const joinView = () => import('./ui/views/join-class.js?v=school-progress-1');
-const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1'))[name] });
+const homeworkView = name => async () => ({ mount: (await import('./ui/views/homework.js?v=mistakes-1-paper-ink-1'))[name] });
 const personalisedView = name => async () => ({ mount: (await import('./ui/views/personalised-homework.js?v=mistakes-1'))[name] });
 const papersView = () => import('./ui/views/papers.js?v=set-from-1');
 const comingSoonView = () => import('./ui/views/coming-soon.js?v=ai-marking-pilot-1');
@@ -64,18 +64,18 @@ const ROUTES = [
   { path: '/subject/:subjectId', load: () => import('./ui/views/subject.js') },
   { path: '/papers', load: papersView, options: { paperType: 'real_past_paper' } },
   { path: '/paper/:subjectId/:paperId', load: () => import('./ui/views/paper.js?v=paper-scripts-2') },
-  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1') },
+  { path: '/practice', load: () => import('./ui/views/practice.js?v=mistakes-1-paper-ink-1') },
   { path: '/practice/exported', load: exportedTestsView },
   { path: '/practice/exported/:paperId', load: exportedTestsView },
-  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1'), layout: 'focus' },
+  { path: '/session/:sessionId', load: () => import('./ui/views/session.js?v=mistakes-1-paper-ink-1'), layout: 'focus' },
   { path: '/flashcards', load: flashcardsView, auth: true },
   { path: '/hub', load: () => import('./ui/views/hub.js?v=ai-filter-1'), auth: true },
   { path: '/hub/preset', load: () => import('./ui/views/hub-preset.js?v=hub-builder-5'), auth: true },
   { path: '/hub/study-summary', load: async () => ({ mount: () => location.replace(links.studySummary()) }), auth: true },
   // Early access only until FEATURES.completion is on; the view checks access itself.
   { path: '/complete', load: () => import('./ui/views/complete.js?v=examki-nav-2'), auth: true },
-  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1-copy-1'), auth: true },
-  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1-copy-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
+  { path: '/complete/examki', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1-copy-1-paper-ink-1'), auth: true },
+  { path: '/complete/examki/study', load: () => import('./ui/views/examki.js?v=examki-quota-2-memory-4-league-1-mistakes-1-copy-1-paper-ink-1'), auth: true, layout: 'focus', options: { mode: 'study' } },
   { path: '/ai-papers', load: papersView, feature: 'aiPastPapers', options: { paperType: 'ai_past_paper' } },
   { path: '/predicted', load: papersView, feature: 'predictedPapers', options: { paperType: 'predicted_paper' } },
   { path: '/ai-marking', load: comingSoonView, feature: 'aiMarking', always: true },
