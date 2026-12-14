@@ -410,3 +410,58 @@ async function expectEventually(check, timeout = 5000) {
   }
   assert.fail('The expected synthetic state was not saved.');
 }
+
+test('Home keeps all six Examki pilot shortcuts in complete rows at each breakpoint', {
+  skip: !playwright && 'Playwright is not installed', timeout: 45_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  const engine = process.env.PPP_EXAMKI_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+  const executablePath = process.env.PPP_EXAMKI_EXECUTABLE
+    || (engine === 'chromium' ? process.env.PPP_CHROMIUM_EXECUTABLE : undefined);
+  let browser;
+  try {
+    browser = await playwright[engine].launch(executablePath ? { executablePath } : {});
+    const pilot = await browser.newContext({ viewport: { width: 1365, height: 820 } });
+    const standard = await browser.newContext({ viewport: { width: 1365, height: 820 } });
+    await Promise.all([
+      fixture(pilot, base, { pilot: true, completion: true }),
+      fixture(standard, base, { pilot: false, completion: false }),
+    ]);
+    const [page, standardPage] = await Promise.all([pilot.newPage(), standard.newPage()]);
+    await Promise.all([page.goto(base), standardPage.goto(base)]);
+    const shortcuts = (view) => view.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link');
+    const titles = ['Past papers', 'Practice', 'Flashcards', 'Examki', 'Data Hub', 'My subjects'];
+    const layout = (view) => shortcuts(view).evaluateAll((cards) => ({
+      tracks: getComputedStyle(cards[0].parentElement).gridTemplateColumns.split(' ').length,
+      rows: cards.map((card) => card.offsetTop),
+      titles: cards.map((card) => card.querySelector('h2').textContent),
+      width: document.documentElement.scrollWidth,
+    }));
+    await shortcuts(page).last().waitFor();
+    await shortcuts(standardPage).last().waitFor();
+    const other = await layout(standardPage);
+    assert.equal(other.tracks, 5);
+    assert.deepEqual(other.titles, titles.filter((title) => title !== 'Examki'));
+    assert.equal(new Set(other.rows).size, 1);
+    for (const [width, tracks, rows] of [[1365, 6, 1], [1200, 6, 1], [1199, 3, 2], [900, 3, 2], [621, 3, 2], [620, 2, 3], [390, 2, 3], [320, 2, 3]]) {
+      await page.setViewportSize({ width, height: 820 });
+      // The shared navigation adapts after ResizeObserver and font layout.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= window.innerWidth);
+      const result = await layout(page);
+      assert.deepEqual(result.titles, titles);
+      assert.equal(result.tracks, tracks, `grid tracks at ${width}px`);
+      assert.equal(new Set(result.rows).size, rows, `rows at ${width}px`);
+      assert.ok(result.width <= width, `horizontal overflow at ${width}px: ${result.width}px`);
+    }
+    if (process.env.PPP_HOME_PREVIEW_DIR) {
+      await page.setViewportSize({ width: 1365, height: 760 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: `${process.env.PPP_HOME_PREVIEW_DIR}/PPP-home-desktop.png`, clip: { x: 0, y: 0, width: 1365, height: 550 }, animations: 'disabled' });
+      await page.setViewportSize({ width: 900, height: 920 });
+      await page.screenshot({ path: `${process.env.PPP_HOME_PREVIEW_DIR}/PPP-home-tablet.png`, clip: { x: 0, y: 0, width: 900, height: 835 }, animations: 'disabled' });
+    }
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});
