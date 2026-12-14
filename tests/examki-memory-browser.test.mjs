@@ -233,3 +233,50 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
     server.kill();
   }
 });
+
+test('Examki "Copy for Claude" copies every question with its model state, on Home and on a subject page', {
+  skip: !playwright && 'Playwright is not installed', timeout: 60_000,
+}, async () => {
+  const { server, base } = await startTestServer();
+  let browser;
+  try {
+    browser = await playwright.chromium.launch(process.env.PPP_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PPP_CHROMIUM_EXECUTABLE } : {});
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const state = await fixture(context, base);
+    await context.addInitScript(() => {
+      window.__copied = [];
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.__copied.push(text); } } });
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(`${base}/#/complete/examki`);
+    await page.getByRole('heading', { name: 'Today' }).waitFor();
+
+    await page.getByRole('button', { name: 'Copy for Claude' }).click();
+    await page.locator('[data-copy-status]').getByText('Paste it into Claude.', { exact: false }).waitFor();
+    const everything = await page.evaluate(() => window.__copied.at(-1));
+    assert.match(everything, /^# My Examki data\n/);
+    const deck = new Set(state.cards.map((card) => card.question_id));
+    assert.equal((everything.match(/^### /gm) || []).length, deck.size, 'one block per card, across all subjects');
+    assert.match(everything, /Reviews on record/);
+    assert.match(everything, /predicted chance of full marks today: \d+%/);
+    assert.match(everything, /not reviewed yet/);
+    assert.doesNotMatch(everything, /—/);
+
+    await page.locator(`a[href="#/complete/examki?subject=${other}"]`).first().click();
+    await page.locator('[data-memory]').waitFor();
+    await page.getByRole('button', { name: 'Copy for Claude' }).click();
+    await page.locator('[data-copy-status]').getByText('Copied', { exact: false }).waitFor();
+    const oneSubject = await page.evaluate(() => window.__copied.at(-1));
+    assert.match(oneSubject, /^# My Examki data: /);
+    const otherCards = state.cards.filter((card) => card.subject_id === other).length;
+    assert.equal((oneSubject.match(/^### /gm) || []).length, otherCards, 'only that subject');
+    assert.ok(oneSubject.length < everything.length);
+    assert.deepEqual(errors, []);
+    await context.close();
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+});

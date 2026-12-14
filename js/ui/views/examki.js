@@ -13,6 +13,7 @@ import * as examki from '../../data/examki.js';
 import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
+import { buildClaudeExport, plainText } from '../../examki/export.js?v=export-1';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
@@ -300,7 +301,72 @@ export async function mount(element, context) {
     return {
       queue, bundles, subjects, subjectSummaries, memory, items, due, quota,
       dailyQuestions, serverReviews, unavailableCards, nextDue, now, hasMarked,
+      latestAll, includedCardIds,
     };
+  }
+
+  // Everything Examki holds about this pupil's questions, as text to paste into Claude.
+  function claudeExport(subjectId = null) {
+    const { queue, bundles, subjectSummaries, latestAll, includedCardIds, now, dailyQuestions } = model;
+    const subjects = subjectSummaries.filter((item) => !subjectId || item.id === subjectId);
+    const wanted = new Set(subjects.map((item) => item.id));
+    const rows = [];
+    for (const card of latestAll.values()) {
+      if (!wanted.has(card.subject_id)) continue;
+      const bundle = bundles.get(card.subject_id);
+      const selection = bundle && selectExamkiQuestion(card.question_id, bundle, { holds: evidenceHolds, maxMarks: card.max_marks });
+      const row = { questionId: card.question_id, subjectId: card.subject_id };
+      if (!selection) {
+        // Still a real card: say so, with whatever the bundle can tell us about the question.
+        const target = bundle?.questionsById.get(card.question_id);
+        rows.push({
+          ...row,
+          reference: target ? questionRef(target, bundle.papersById) : card.question_id,
+          status: 'unavailable',
+          text: plainText(target?.content?.question_html),
+          specs: target ? specIdsFor(target).map((id) => specIndex.get(id)).filter(Boolean).map(({ code, title }) => [code, title].filter(Boolean).join(' ')) : [],
+        });
+        continue;
+      }
+      const { target, parts } = selection;
+      rows.push({
+        ...row,
+        reference: questionRef(target, bundle.papersById),
+        status: !includedCardIds.has(card.question_id) ? 'paused' : Date.parse(card.due_at) <= now ? 'due' : 'scheduled',
+        text: plainText(target.content?.question_html),
+        specs: specIdsFor(target).map((id) => specIndex.get(id)).filter(Boolean).map(({ code, title }) => [code, title].filter(Boolean).join(' ')),
+        prerequisites: Math.max(0, parts.length - 1),
+      });
+    }
+    return buildClaudeExport({
+      now,
+      subjects,
+      cards: [...latestAll.values()],
+      reviews: Array.isArray(queue?.reviews) ? queue.reviews : [],
+      attempts: api.getProgress().question_attempts || [],
+      rows,
+      retention: queue?.retention,
+      dailyQuestions,
+      scope: subjectId ? subjects[0]?.name || null : null,
+    });
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.append(area);
+      area.select();
+      let done = false;
+      try { done = document.execCommand('copy'); } catch { done = false; }
+      area.remove();
+      return done;
+    }
   }
 
   function presentItem(nextItem) {
@@ -761,6 +827,22 @@ export async function mount(element, context) {
       stopAi = null;
       stage = 'answer';
       draw(true);
+    }),
+    on(element, 'click', '[data-copy-claude]', async (_, button) => {
+      if (!model || !current()) return;
+      const status = $('[data-copy-status]', element);
+      const say = (message) => { if (status) status.textContent = message; };
+      let text;
+      try {
+        text = claudeExport(button.dataset.copyClaude || null);
+      } catch {
+        say('Could not build your data. Try again.');
+        return;
+      }
+      const questions = (text.match(/^### /gm) || []).length;
+      say(await copyToClipboard(text)
+        ? `Copied ${plural(questions, 'question')}. Paste it into Claude.`
+        : 'Your browser blocked copying. Allow clipboard access and try again.');
     }),
     on(element, 'click', '[data-more]', () => {
       try { localStorage.setItem(moreKey, JSON.stringify({ day: today(), more: moreToday() + QUOTA.more })); } catch {}

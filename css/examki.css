@@ -449,3 +449,6 @@ html.ek-focus .ek-study { padding-top: 28px; }
   .ek-pt > .small { grid-column: 3; }
   .ek-nav-hint { display: none; }
 }
+
+/* Copy for Claude: one button and a status line under the page header. */
+.ek-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }

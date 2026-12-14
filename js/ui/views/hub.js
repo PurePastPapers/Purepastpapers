@@ -927,7 +927,7 @@ export async function mount(element, context) {
     const schemes = uniq(scope.map((bundle) => GRADE_SCHEMES[bundle.subject.grade_scheme]?.label).filter(Boolean));
     const trend = has('papers.trend') && html`<section class="card ruled tilt-3">
           <i class="tape tape--c" aria-hidden="true"></i>
-        <div class="card__head"><h2 class="card__title">Scores over time</h2><span class="small muted">Each point is one paper or test</span></div>
+        <div class="card__head"><h2 class="card__title">Scores over time</h2><span class="small muted">Each dot is one paper or test; bigger dots are worth more marks</span></div>
         ${paperAttempts.length ? html`<div data-chart="trend"></div>` : html`<p class="muted small">Sit a paper or a timed test and your scores will be plotted here.</p>`}
       </section>`;
     const history = html`<section class="card ruled tilt-2">
@@ -956,7 +956,7 @@ export async function mount(element, context) {
       const points = paperAttempts
         .filter((attempt) => attempt.subject_id === id)
         .sort((a, b) => (a.timestamp < b.timestamp ? -1 : 1))
-        .map((attempt) => ({ t: attempt.timestamp, value: attempt.percentage, title: attempt.title }));
+        .map((attempt) => ({ t: attempt.timestamp, value: attempt.percentage, title: attempt.title, marks: attempt.marks_awarded, max: attempt.max_marks }));
       // The colour slot is fixed by the subject's position in the student's list, so a
       // subject keeps its colour whatever the filter shows.
       if (points.length) series.push({ name: choiceLabel(bundle), slot: Math.min(8, subjectOrder.indexOf(id) + 1), points });
