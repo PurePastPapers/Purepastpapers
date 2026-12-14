@@ -122,10 +122,10 @@ test('teacher terminal presentation can be hidden for one account without changi
 
     const regular = (await accountPage(browser, base, teacher, true)).page;
     await regular.getByLabel('Account menu for Fixture account').click();
-    await regular.locator('.menu__tabs [data-staff-tab]').waitFor();
+    await regular.locator('[data-staff-tab]:visible').waitFor();
     assert.equal(await regular.locator('[data-staff-tab]').count(), 2);
     await regular.getByRole('heading', { name: 'Subjects I teach' }).waitFor();
-    await regular.locator('.menu__tabs [data-staff-tab]').click();
+    await regular.locator('[data-staff-tab]:visible').click();
     await regular.getByRole('heading', { name: 'Teacher terminal', exact: true }).waitFor();
     await regular.close();
 
@@ -134,6 +134,9 @@ test('teacher terminal presentation can be hidden for one account without changi
     await learner.getByRole('link', { name: 'I’m a teacher' }).waitFor();
     const classes = learner.locator('.topnav__tabs [data-classes-tab]');
     await classes.waitFor({ state: 'attached' });
+    // A pupil's tabs fit a 1280px laptop, so they stay in the top bar (14 Dec complaint: they were all folded away).
+    await learner.keyboard.press('Escape');
+    await classes.waitFor({ state: 'visible' });
     assert.equal(await classes.getAttribute('href'), '#/classes');
     assert.equal(await learner.locator('[data-staff-tab]').count(), 0);
     assert.equal(await learner.getByRole('heading', { name: 'Subjects I teach' }).count(), 0);
@@ -250,7 +253,7 @@ test('homework recovery preserves available assignments and hides false empty st
   const classBook = page.getByRole('link', { name: /Fixture Maths/ });
 
   await page.getByLabel('Account menu for Fixture account').click();
-  await page.locator('.menu__tabs [data-classes-tab]').click();
+  await page.locator('[data-classes-tab]:visible').click();
   await retry.waitFor();
   assert.match(await classBook.innerText(), /1 to do.*1 overdue/s);
   assert.doesNotMatch(await main.innerText(), /All done/);
@@ -325,7 +328,7 @@ test('mark book recovery keeps available marks and withholds incomplete averages
     }
   });
   await page.getByLabel('Account menu for Fixture account').click();
-  await page.locator('.menu__tabs [data-staff-tab]').click();
+  await page.locator('[data-staff-tab]:visible').click();
   await page.getByRole('link', { name: /Fixture Maths/ }).click();
   const retry = page.getByRole('button', { name: 'Retry marks' });
   await retry.waitFor();

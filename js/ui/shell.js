@@ -203,12 +203,15 @@ export function mountShell(container) {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') $('[data-menu]', root)?.removeAttribute('open');
   });
+  addEventListener('resize', queueFit);
+  document.fonts?.ready.then(queueFit);
 }
 
 /** Redraws the frame (call when the signed-in user changes). */
 export function render() {
   setHtml(root, frame());
   mountBell(root);
+  watchTabs();
   if (!api.cloudAccountId()) return;
   const accountId = api.cloudAccountId();
   const drawn = rememberedStaff(), drawnMember = rememberedMember(), drawnCompletion = rememberedCompletion();
@@ -296,6 +299,47 @@ export function render() {
 
 export const outlet = () => $('#outlet', root);
 
+// Wide screens: keep the main tabs in the top bar whenever they fit. The number of tabs
+// depends on the account (100%, Examki, Classes, Homework, Teacher), so fixed breakpoints
+// kept folding the whole row into the account menu on ordinary laptop widths. Instead,
+// try each size in turn (full, compact, compact without the answered count) and fold
+// into the menu only when none fits. All in one task, so no in-between state is painted.
+const WIDE = '(min-width: 1081px)';
+const FIT_STEPS = ['full', 'compact', 'nocount'];
+function tabsFit(bar, tabs, right) {
+  if (tabs.scrollWidth > tabs.clientWidth + 1 || bar.scrollWidth > bar.clientWidth + 1) return false;
+  return !right || tabs.getBoundingClientRect().right <= right.getBoundingClientRect().left - 8;
+}
+function fitTabs() {
+  const app = root && $('.app', root);
+  const bar = app && $('.topnav', app);
+  const tabs = bar && $('.topnav__tabs', bar);
+  if (!tabs || !$('.menu__tabs', bar)) { app?.removeAttribute('data-nav-fit'); return; }
+  if (!matchMedia(WIDE).matches || bar.offsetParent === null) { app.removeAttribute('data-nav-fit'); return; }
+  const right = $('.topnav__right', bar);
+  for (const step of FIT_STEPS) {
+    app.dataset.navFit = step;
+    if (tabsFit(bar, tabs, right)) return;
+  }
+  app.dataset.navFit = 'fold';
+}
+let fitQueued = false;
+function queueFit() {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(() => { fitQueued = false; fitTabs(); });
+}
+let fitWatcher = null;
+function watchTabs() {
+  fitWatcher?.disconnect();
+  const bar = $('.topnav', root);
+  if (!bar) return;
+  // Tabs, the bell and the answered count arrive after the first draw.
+  fitWatcher = new MutationObserver(queueFit);
+  fitWatcher.observe(bar, { childList: true, subtree: true, characterData: true });
+  fitTabs();
+}
+
 function setActive(path) {
   for (const link of $$('[data-nav]', root)) {
     const target = link.dataset.nav;
@@ -327,5 +371,7 @@ export function setRoute(path, layout = null, full = path) {
   if (sign) sign.textContent = teacherPage ? 'happy teaching ✎' : 'good luck with your revision ✎';
   setActive(path);
   refreshBell();
+  // Leaving a full-screen layout (sitting a paper) shows the bar again: measure it now.
+  fitTabs();
 }
 
