@@ -41,13 +41,19 @@ export function gradeFromMarks({ marksAwarded, maxMarks, unaided }) {
     || maxMarks <= 0 || marksAwarded < 0 || marksAwarded > maxMarks) {
     throw new RangeError('Enter a valid mark before reviewing an Examki question.');
   }
-  // FSRS treats Hard as a pass. Keep every missed mark in learning or relearning.
+  // FSRS treats Hard as a pass. Every missed mark is Again.
   return marksAwarded === maxMarks && unaided === true ? Rating.Good : Rating.Again;
 }
 
-// Newly missed cards retry after one minute. Established cards that lapse retry after five.
-export const LEARNING_STEPS = Object.freeze(['1m']);
-export const RELEARNING_STEPS = Object.freeze(['5m']);
+// No minute-long steps. A retry a minute after reading the mark scheme only tests memory of the
+// scheme, and a run of new misses becomes a pile of "answer it again now" loops. (Examki used
+// one-minute and five-minute steps from 12 December 2026 until next-day retries; before
+// PR 517 it also had none. js/examki/memory.js replays all three eras.)
+export const LEARNING_STEPS = Object.freeze([]);
+export const RELEARNING_STEPS = Object.freeze([]);
+// Without steps FSRS can send a lapsed established card out for a week or more. A miss always
+// comes back within a day, so it is never left to fade after being got wrong.
+export const MISS_RETRY_DAYS = 1;
 
 function restoreCard(state, reviewedAt) {
   if (state == null) return createEmptyCard(reviewedAt);
@@ -73,8 +79,11 @@ export function rateExamkiCard({
     relearning_steps: [...RELEARNING_STEPS],
   }));
   const { card } = scheduler.next(restoreCard(state, review), review, grade);
-  // Exam dates only ever pull the due time in (js/examki/exam.js). Memory state is untouched.
-  const due = shapeDueForExam({ due: card.due, reviewedAt: review, exams });
+  // A miss comes back within a day, and exam dates pull a due time in (js/examki/exam.js). Both
+  // only ever shorten a due time. Memory state is untouched.
+  const missDue = grade === Rating.Again
+    ? new Date(Math.min(card.due.getTime(), review.getTime() + MISS_RETRY_DAYS * DAY_MS)) : card.due;
+  const due = shapeDueForExam({ due: missDue, reviewedAt: review, exams });
   const shaped = due.getTime() !== card.due.getTime();
   return {
     card: {

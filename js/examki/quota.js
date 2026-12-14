@@ -1,9 +1,9 @@
 // Examki daily goal: a number of questions a day, not minutes.
 //
-// A question counts once a day, however many times it is retried, so the 1-minute and 5-minute
-// retries of a missed question do not use up the goal. Once the goal is met, only retries of
-// questions already reviewed today are still served, so a miss can be finished; new questions
-// wait for tomorrow or for "Do more".
+// A question counts once a day, however many times it is reviewed. A miss now comes back the
+// next day, so a question is normally reviewed once a day, but a card still due from the older
+// minute-long retries can come up twice. Once the goal is met, only questions already reviewed
+// today are still served; new questions wait for tomorrow or for "Do more".
 //
 // Pure: no DOM, storage or network. Time is injected.
 

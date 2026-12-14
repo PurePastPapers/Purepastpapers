@@ -201,13 +201,14 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
   assert.equal(state.reviews[0].marks, 1);
-  assert.equal(Date.parse(state.cards[0].due_at) - state.now, 60_000);
+  assert.equal(Date.parse(state.cards[0].due_at) - state.now, 86_400_000, 'a miss comes back tomorrow');
+  await page.getByText('comes back tomorrow', { exact: false }).waitFor();
   assert.equal(await page.locator('.examki__next-due time').getAttribute('datetime'), state.cards[0].due_at);
   await next();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
 
   // The authoritative due timestamp makes the same missed card reviewable on this visit.
-  state.now += 59_000;
+  state.now += 86_400_000 - 1_000;
   await page.getByRole('button', { name: 'Check for reviews' }).click();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
   state.now += 1_000;
@@ -245,10 +246,10 @@ test('Examki shows only due mistakes, keeps the original scheduling and records 
   await more();
   await save();
   await page.getByRole('heading', { name: 'Again' }).waitFor();
-  assert.equal(Date.parse(state.cards[0].due_at) - lapseAt, 300_000);
+  assert.equal(Date.parse(state.cards[0].due_at) - lapseAt, 86_400_000, 'a lapse on a known card also comes back tomorrow');
   await next();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
-  state.now += 299_000;
+  state.now += 86_400_000 - 1_000;
   await page.getByRole('button', { name: 'Check for reviews' }).click();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
   state.now += 1_000;

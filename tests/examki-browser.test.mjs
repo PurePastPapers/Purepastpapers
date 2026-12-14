@@ -223,6 +223,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Show mark scheme' }).press('Enter');
     await page.getByRole('heading', { name: 'Mark your answer' }).waitFor();
     assert.ok(await page.getByText('Official grading for (b)').isVisible());
+    assert.ok(await page.getByText('To pass, every part needs full marks and this box ticked.', { exact: false }).isVisible());
     assert.ok(await page.getByText('My workings', { exact: true }).isVisible());
     assert.equal(await page.getByRole('button', { name: /with AI|for AI/ }).count(), 0);
     assert.equal(state.aiRequests.length, 0);
@@ -235,6 +236,8 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByText('Could not save this review. Try again.').waitFor();
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Again' }).waitFor();
+    assert.ok(await page.getByText('Part (a) was not full marks. Every part has to be full marks.').isVisible(), 'the result says why a 1/1 still came back');
+    assert.ok(await page.getByText('comes back tomorrow', { exact: false }).isVisible());
     assert.deepEqual(state.writes[0], state.writes[1], 'an uncertain response retries the same grading request');
     assert.equal(state.writes[0].marks, 1, 'only the enrolled anchor receives an Examki grade');
     assert.equal(state.writes[0].unaided, false, 'a missed required prerequisite keeps the linked review at Again');
@@ -255,6 +258,7 @@ test('Examki has a pilot-only navigation entry, isolates pilot access and grades
     await page.getByRole('button', { name: 'Save review' }).press('Enter');
     await page.getByRole('heading', { name: 'Good' }).waitFor();
     assert.equal(state.writes.at(-1).unaided, true);
+    assert.equal(await page.locator('[data-why]').count(), 0, 'a pass has nothing to explain');
     for (let tries = 0; tries < 50 && examkiAttempts().length < 2; tries++) await page.waitForTimeout(100);
     assert.deepEqual(examkiAttempts().map(entry => entry.question_id), ['anchor', 'unrelated']);
     await page.getByRole('button', { name: 'Next question' }).press('Enter');

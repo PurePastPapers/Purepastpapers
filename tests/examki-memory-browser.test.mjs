@@ -186,7 +186,7 @@ test('Examki home shows per-subject memory from the scheduler’s real state, sw
       const now = Date.now();
       const maths = state.cards.filter((card) => card.subject_id === subject && card.stability);
       // b1-q2 was last missed and not yet retried, so it counts as 0, not the 100% FSRS gives straight after a review.
-      const missedLast = (card) => card.phase === 'Learning' || card.phase === 'Relearning';
+      const missedLast = (card) => state.reviews.filter((review) => review.question_id === card.question_id).at(-1)?.rating === 'Again';
       assert.equal(maths.filter(missedLast).length, 1);
       const expected = Math.round(maths.reduce((total, card) => total + (missedLast(card) ? 0 : recallAt(card, now)), 0) / maths.length * 100);
       const shown = Number((await section.locator('.examki-memory__stat dd').first().textContent()).replace('%', ''));

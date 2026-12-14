@@ -9,7 +9,7 @@
 import {
   createEmptyCard, default_w as FSRS_WEIGHTS, forgetting_curve, fsrs, generatorParameters, Rating,
 } from '../flashcards/vendor/ts-fsrs-5.2.3.mjs';
-import { gradeFromMarks, LEARNING_STEPS, RELEARNING_STEPS } from './scheduler.js';
+import { gradeFromMarks, LEARNING_STEPS, MISS_RETRY_DAYS, RELEARNING_STEPS } from './scheduler.js';
 
 const DAY_MS = 86_400_000;
 
@@ -156,16 +156,17 @@ export function daysUntilBelow(curve, target) {
 // complete. A replay that does not end at the stored stability (history older than the server's
 // 120-day window, or a missing record) is not trusted: only the stored last segment is used.
 
-// Scheduler step settings, newest first. Examki used no learning steps until 12 December 2026
-// (PR 517), then one-minute learning and five-minute relearning steps. A card reviewed across
-// the change was scheduled with the old steps before it and the new ones after.
+// Scheduler step settings. Examki used no steps until 12 December 2026 (PR 517), then one-minute
+// learning and five-minute relearning steps, then no steps again (next-day retries). A card can
+// have been reviewed in all three eras, so a replay is plain, then minute steps, then plain.
+const MINUTE_STEPS = Object.freeze({ learning: ['1m'], relearning: ['5m'] });
 const STEP_SETS = Object.freeze([
   { learning: [...LEARNING_STEPS], relearning: [...RELEARNING_STEPS] },
-  { learning: [], relearning: [] },
+  MINUTE_STEPS,
 ]);
 
-function replayWith(own, switchIndex) {
-  const [current, legacy] = STEP_SETS.map(({ learning, relearning }) => fsrs(generatorParameters({
+function replayWith(own, from, to) {
+  const [plain, minutes] = STEP_SETS.map(({ learning, relearning }) => fsrs(generatorParameters({
     enable_fuzz: false, learning_steps: learning, relearning_steps: relearning,
   })));
   let card = null;
@@ -173,7 +174,7 @@ function replayWith(own, switchIndex) {
   own.forEach((review, index) => {
     const at = new Date(instant(review.reviewed_at));
     const grade = gradeFromMarks({ marksAwarded: review.marks, maxMarks: Number(review.max_marks), unaided: review.unaided === true });
-    card = (index < switchIndex ? legacy : current).next(card ?? createEmptyCard(at), at, grade).card;
+    card = (index >= from && index < to ? minutes : plain).next(card ?? createEmptyCard(at), at, grade).card;
     steps.push({ at: at.getTime(), rating: Rating[grade], stability: card.stability });
   });
   return steps;
@@ -191,21 +192,32 @@ export function replayHistory(card, reviews = []) {
       && Number.isSafeInteger(review.marks) && Number.isSafeInteger(Number(review.max_marks)))
     .sort((a, b) => instant(a.reviewed_at) - instant(b.reviewed_at));
   const stored = Number(card?.stability);
-  for (let switchIndex = 0; own.length && switchIndex <= own.length; switchIndex += 1) {
-    let steps;
-    try {
-      steps = replayWith(own, switchIndex);
-    } catch {
-      break;
-    }
-    const last = steps[steps.length - 1];
-    if (Math.abs(last.stability - stored) <= 1e-6 * Math.max(1, stored) && Math.abs(last.at - instant(card.last_review)) < 1000) {
-      return { complete: true, steps };
+  // `from` to `to` is the stretch of reviews made while minute steps were in use (empty: none).
+  for (let from = 0; own.length && from <= own.length; from += 1) {
+    for (let to = from; to <= own.length; to += 1) {
+      let steps;
+      try {
+        steps = replayWith(own, from, to);
+      } catch {
+        return fallback(card, stored);
+      }
+      const last = steps[steps.length - 1];
+      if (Math.abs(last.stability - stored) <= 1e-6 * Math.max(1, stored) && Math.abs(last.at - instant(card.last_review)) < 1000) {
+        return { complete: true, steps };
+      }
     }
   }
-  // Fall back to the stored state alone: one segment from the last review. With one learning
-  // and one relearning step, a card still in Learning or Relearning was last rated Again.
-  const rating = card?.phase === 'Learning' || card?.phase === 'Relearning' ? 'Again' : null;
+  return fallback(card, stored);
+}
+
+function fallback(card, stored) {
+  // Fall back to the stored state alone: one segment from the last review. A card still in
+  // Learning or Relearning (minute-step era) was last rated Again. Since then a miss is the only
+  // review that comes back within MISS_RETRY_DAYS, so a card due that soon after its last review
+  // is treated as last missed; the rare pass that short is drawn as a miss, never the reverse.
+  const gap = instant(card?.due_at) - instant(card?.last_review);
+  const rating = card?.phase === 'Learning' || card?.phase === 'Relearning'
+    || (Number.isFinite(gap) && gap > 0 && gap <= MISS_RETRY_DAYS * 86_400_000 + 1000) ? 'Again' : null;
   return modelled(card, Infinity)
     ? { complete: false, steps: [{ at: instant(card.last_review), rating, stability: stored }] }
     : { complete: false, steps: [] };

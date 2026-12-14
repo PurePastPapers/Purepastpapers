@@ -8,7 +8,7 @@ traps; `js/examki/CLAUDE.md` loads it for Claude Code).
 Examki is a mistakes-only review queue. When a pupil drops marks on an eligible official
 past-paper question in Practice, Build a Test or a paper, that question becomes an Examki card.
 Cards come back on a spaced-repetition schedule; full marks with no help push a card further
-out, anything less brings it back within minutes. A daily goal in questions (default 5) limits
+out, anything less brings it back tomorrow. A daily goal in questions (default 5) limits
 how many different questions are started each day. There is no fresh-question picking and no
 topic model.
 
@@ -22,6 +22,7 @@ gets "Page not found". Deploying any of this activates nobody.
 | Queue order and which questions can be shown | `js/examki/queue.js` (`orderExamkiQueue`, `selectExamkiQuestion`) |
 | Page | `js/ui/views/examki.js`, `css/examki.css`, `tests/examki-browser.test.mjs`, `tests/examki-plan-browser.test.mjs` |
 | Test and exam dates (pure, tested; the server and the page share it) | `js/examki/exam.js`, `tests/examki-exam.test.mjs` |
+| Why a review passed or not (pure, tested) | `js/examki/result.js`, `tests/examki-result.test.mjs` |
 | Daily goal (pure, tested) | `js/examki/quota.js`, `tests/examki-quota.test.mjs` |
 | AI marking help on a review | `js/ui/examki-ai.js` |
 | Memory charts ("How well you remember it", feedback only) | `js/examki/memory.js`, `js/ui/examki-memory.js`, `js/ui/charts.js` (`sawtoothChart`), `tests/examki-memory.test.mjs`, `tests/examki-memory-browser.test.mjs` |
@@ -62,12 +63,11 @@ today's tariff. Anything else is counted as "could not be opened" and stays in t
 
 The pupil picks 5 to 10 questions a day under Daily goal (default 5), saved as
 `preferences.examki.dailyQuestions`. Progress is the number of **different** questions reviewed
-since local midnight, across all subjects, so the 1-minute and 5-minute retries of a missed
-question never use up the goal.
+since local midnight, across all subjects, so a question never uses up the goal twice in a day.
 
 - Until the goal is met, every due review is offered, in queue order.
-- Once it is met, only retries of questions already reviewed today are offered, so a miss can be
-  finished. New reviews wait for tomorrow. "Do 5 more" raises today's goal by 5 on this device.
+- Once it is met, only questions already reviewed today are offered (a card still due from the
+  older minute-long retries can come up twice). New reviews wait for tomorrow. "Do 5 more" raises today's goal by 5 on this device.
 - Today's reviews come from `examki_queue().reviews` when the server returns them
   (`20261212140000_examki_planner_queue.sql`); otherwise from a per-device log of today's reviews.
 - The goal line and the Daily goal setting appear on the home screen only, and the goal line
@@ -81,10 +81,16 @@ stored on the server per pupil.
 - **Rating:** full marks with the "without help" box ticked is Good. Anything else, including
   one mark short or full marks with help, is Again. The database derives the same rating and
   the Edge Function refuses a mismatch.
-- **Steps:** a new miss retries after 1 minute (learning step `1m`). A lapse on an established
-  card retries after 5 minutes (relearning step `5m`). Measured with this code at 75%: Good after
-  a learning retry schedules about 1 day; Good after a relearning retry depends on the card's
-  history (5, 17 or 29 days after one, two or three earlier Goods).
+- **No minute steps; a miss comes back tomorrow.** There are no learning or relearning steps
+  (`LEARNING_STEPS`, `RELEARNING_STEPS` are empty), and any miss is due within a day
+  (`MISS_RETRY_DAYS`). FSRS alone would send a lapsed, well-known card out for 11 days; Examki
+  brings it back in 1. Examki used one-minute and five-minute steps from 12 December 2026 until
+  this change, so the memory charts replay three eras of history (see ALGORITHM.md).
+- **Why it passes or not.** A review is Good only with full marks on this question, full marks
+  on every other part shown with it, and the "worked out without help" box ticked. When it
+  comes back as Again the result screen says which of these was missing (`js/examki/result.js`).
+  Measured at 75%: after a miss, a pass gives about 11 days, then 74, then the cap; a pass after a
+  lapse on a known card gives 38.
 - **Intervals grow fast, up to a cap.** Measured at 75%: a first Good gives 13 days, then 156,
   then the 180-day cap (`MAX_INTERVAL_DAYS`; ts-fsrs may make it 181). Without the cap it was
   1,294 days, then about 21 years.
@@ -109,7 +115,7 @@ distorting the schedule weeks early.
 - The last review is never later than **12 hours before the day starts** (00:00 UTC on the
   date). If another normal step would leave less than 2 days before that last slot, the question
   goes straight to it.
-- FSRS still decides everything shorter than that: a miss still returns in minutes, a new
+- FSRS still decides everything shorter than that: a miss still returns in a day, a new
   question in a day. A date only ever shortens a due time. It never changes a question's
   memory state, its grade or the charts.
 - Once a date's day is within 12 hours, it stops applying and the next date (or just the 180-day
@@ -167,12 +173,12 @@ Checks: `npm test`; the SQL tests against a disposable database
 
 ## Limits
 
-- **Midnight.** A retry that crosses local midnight counts towards the next day's goal, and Home
+- **Midnight.** A review that crosses local midnight counts towards the next day's goal, and Home
   left open across midnight keeps yesterday's goal until reloaded.
 - **Marks are self-awarded** (or accepted from an AI suggestion), so the schedule is only as
   good as the marks.
-- **Same-session retries test memory of the scheme.** A 1-minute retry comes right after the
-  pupil has read the mark scheme.
+- **A next-day retry can still be a memory of the scheme.** It is far better than a retry a
+  minute after reading it, but a miss tomorrow tests what stuck, not whether the skill is secure.
 - **Dates are per subject, not per topic.** A topic test brings forward the whole subject. Examki
   cannot aim at one topic because the server does not know which topic a card is in.
 - **Removing a date does not push cards back out.**

@@ -14,10 +14,11 @@ import { loadReportIndex, reportFold } from '../../data/examiner-reports.js';
 import { evidenceHolds } from '../../data/ai-marking-evidence.js?v=synergy-review-1';
 import { partRange } from '../../engine/linked-parts.js';
 import { EXAM_KINDS, examListProblem, localDateString, MAX_DATES_PER_SUBJECT, MAX_EXAM_HORIZON_DAYS, nextExam } from '../../examki/exam.js?v=exam-2';
+import { whyAgain } from '../../examki/result.js?v=result-1';
 import { orderExamkiQueue, selectExamkiQuestion } from '../../examki/queue.js?v=examki-2';
 import { QUOTA, QUOTA_CHOICES, normaliseDailyQuestions, quotaState, withinQuota } from '../../examki/quota.js?v=examki-quota-1';
 import { bindExamkiAi } from '../examki-ai.js?v=examki-reviews';
-import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-5-exam-2';
+import { bindMemoryTabs, defaultMemorySubject, drawMemoryCharts, memoryModel, memorySection } from '../examki-memory.js?v=memory-6-nextday-1';
 import { icon } from '../icons.js';
 import { bindInkPreviews, inkPreview } from '../ink-preview.js';
 import { bindMarkPickers, markPicker } from '../mark-picker.js';
@@ -402,8 +403,8 @@ export async function mount(element, context) {
       body: html`<ol class="stack stack--sm">
         <li>Do and mark a question in Practice or Build a Test.</li>
         <li>If you drop marks, Examki adds that question to your reviews.</li>
-        <li>Retry missed answers when they return in a few minutes. Once you earn full marks unaided, review the question again on its next due date.</li>
-        <li>Each day, work through your goal of questions. A retried question counts once. Change the goal under Daily goal.</li>
+        <li>A missed question comes back tomorrow. When you earn full marks on every part and tick that you worked it out without help, it comes back later each time.</li>
+        <li>Each day, work through your goal of questions. Change the goal under Daily goal.</li>
       </ol>`,
       actions: [{ label: 'Got it', value: true, variant: 'primary' }],
       onOpen(dialog) {
@@ -561,7 +562,8 @@ export async function mount(element, context) {
         ? html`<section class="card ek-result ${again ? 'ek-result--again' : 'ek-result--good'}" role="status">
             <div>
               <h2 id="examki-step" tabindex="-1">${heading}</h2>
-              <p class="small muted">${again ? 'This question will come back sooner so you can lock it in.' : 'Full marks earned unaided. Scheduled further ahead.'}</p>
+              <p class="small muted">${again ? 'This question comes back tomorrow so you can lock it in.' : 'Full marks earned unaided. Scheduled further ahead.'}</p>
+              ${again && submission?.why?.length ? html`<ul class="small ek-why" data-why>${submission.why.map(reason => html`<li>${reason}</li>`)}</ul>` : ''}
             </div>
             <div class="examki__next-due"><strong>Next review</strong>${dueMessage(result.due_at)}</div>
           </section>`
@@ -585,6 +587,7 @@ export async function mount(element, context) {
           <input type="checkbox" data-unaided ${submission?.unaided ? 'checked' : ''} />
           <span>I worked out my answer without help and can explain the steps that earn the marks.</span>
         </label>
+        <p class="small muted">To pass, every part needs full marks and this box ticked. Anything else brings the question back tomorrow.</p>
         <div role="alert" data-mark-error></div>
       </section>` : html`<div role="alert" data-mark-error></div>`}
 
@@ -763,6 +766,12 @@ export async function mount(element, context) {
     if (!submission || submission.unaided !== unaided || submission.marks.some((mark, index) => mark !== marks[index])) {
       submission = { marks, unaided, requestId: crypto.randomUUID(), attemptId: uid('att') };
     }
+    const ticked = $('[data-unaided]', form)?.checked === true;
+    submission.why = whyAgain({
+      marksAwarded: marks[targetIndex], maxMarks: question.target.marks, ticked,
+      shortParts: question.parts.filter((part, index) => index !== targetIndex && marks[index] !== part.marks)
+        .map(part => part.part_label || 'before this one'),
+    });
     const saved = await examki.review(question.item.card, { marksAwarded: marks[targetIndex], unaided, requestId: submission.requestId }, owner);
     if (['conflict', 'not_due'].includes(saved?.status)) return saved;
     if (saved?.status !== 'saved') throw new Error('Review did not save.');

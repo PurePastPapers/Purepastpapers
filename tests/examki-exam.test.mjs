@@ -155,10 +155,12 @@ test('dates change only when a card is due, never its memory state, grade or log
   }), RangeError);
 });
 
-test('misses stay in minutes whatever the dates say', () => {
+test('a miss comes back tomorrow whatever the dates say, and never later than the last slot', () => {
   const reviewedAt = Date.parse('2027-02-10T09:00:00Z');
   const miss = rateExamkiCard({ marksAwarded: 1, maxMarks: 4, unaided: true, reviewedAt, exams });
-  assert.equal(Date.parse(miss.card.due) - reviewedAt, 60_000);
+  assert.equal(Date.parse(miss.card.due) - reviewedAt, DAY_MS);
+  const lateMiss = rateExamkiCard({ marksAwarded: 1, maxMarks: 4, unaided: true, reviewedAt: Date.parse('2027-02-11T09:00:00Z'), exams });
+  assert.equal(Date.parse(lateMiss.card.due), latest, 'the day before the exam, the miss lands on the last slot');
 });
 
 test('the page shows the next date still to come, from the pupil’s local date', () => {

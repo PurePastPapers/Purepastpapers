@@ -67,7 +67,7 @@ Tests: "the due queue protects oldest-first order, interleaves siblings among ti
 
 Tests: "the daily goal is a whole number of questions from 5 to 10, default 5", "a question counts
 once a day however often it is retried; other days and bad times do not count", "until the goal is
-met every due review is offered; after it, only retries of today’s questions", and the browser
+met every due review is offered; after it, only today’s questions", and the browser
 test "Examki keeps a daily goal in questions, lets a pupil do more and saves the goal".
 
 ## 4. Which questions can appear (`selectExamkiQuestion`)
@@ -87,19 +87,27 @@ Tests: "question selection uses printed order and follows only the target’s ge
 - **Rating:** full marks on the target with the unaided attestation (and full marks on every part,
   enforced by the page) = Good; everything else = Again. `prepare_review` derives the same rating
   and the Edge Function refuses a mismatch.
-- **Steps:** learning `1m`, relearning `5m`.
+- **Steps:** none. `LEARNING_STEPS` and `RELEARNING_STEPS` are empty. Examki used `1m` and `5m`
+  steps from 12 December 2026 until the next-day change, and none before PR 517.
+- **Miss rule:** any Again is due no later than `MISS_RETRY_DAYS` = 1 day after the review
+  (`min(FSRS due, review + 1 day)`), because with no relearning step FSRS can send a lapsed
+  established card out for 11 days or more. Only ever shortens a due time; applied before exam
+  shaping (5a).
 - **Maximum interval:** `MAX_INTERVAL_DAYS` = 180 (ts-fsrs `maximum_interval`; its default is
   36,500). ts-fsrs can add one day so that Good stays longer than Hard, so the longest gap is 181
   days. Stability keeps growing past the cap; only the due date is capped.
-- **Measured at 75%** (`scheduler.js`, fuzz off): a new miss is due in 1 minute; Good on that
-  retry about 1 day. A first Good 13 days, then 156, then the cap (uncapped it would be 1,294 then
-  7,944). A lapse is due in 5 minutes; Good on that retry depends on the history before the lapse,
-  for example 5 days after one Good, 17 days after two Goods, 29 days after three.
+- **Measured at 75%** (`scheduler.js`, fuzz off): a new miss is due in 1 day, then after a
+  Good about 11 days, 74, then the cap (181). A first-ever Good is 13 days, then 156, then the cap.
+  A lapse on a known card is due in 1 day (FSRS alone: 11); a Good after it gives 38 days.
+- **Why a review passed or not** (`result.js`, `whyAgain`): the page names what was missing: the
+  score on this question, the other parts that were not full marks, or the unticked box. It
+  mirrors `gradeFromMarks` and is pinned to it by `tests/examki-result.test.mjs`.
 
 Tests: "no question waits much longer than 180 days, at any retention, however many Goods",
 "zero, partial and aided full marks become Again; only unaided full marks become Good",
-"learning and relearning repeat at their original steps until full unaided marks" and "persisted
-learning states and day-scheduled review cards remain usable"; the Edge tests check the stored
+"a miss comes back tomorrow, however well the card was known, and full unaided marks push it
+out", "the miss rule only shortens" and "persisted minute-step states and day-scheduled review
+cards remain usable"; the Edge tests check the stored
 mark range and that a result is not committed twice.
 
 ### 5a. Test and exam dates (`exam.js`, `examTarget`, `shapeDueForExam`)
@@ -115,7 +123,7 @@ on the server). With reviewed time R and a date D (00:00 UTC on the day), latest
    step = L. Due = min(FSRS due, step, L).
 
 It never makes a due time later, never touches memory state, grade or log (only `due` and
-`scheduled_days`), and leaves a miss's 1 or 5 minutes alone. `scheduled_days` is rounded to the
+`scheduled_days`), and applies after the miss rule, so a miss is due tomorrow or sooner. `scheduled_days` is rounded to the
 shaped interval when a date binds. The database repeats the same arithmetic in
 `ppp_examki_private.exam_shaped_due` and `exam_target` to pull in existing cards when dates are
 saved, and `commit_review` refuses a due time later than L while a date counts for R. A date is
@@ -124,7 +132,7 @@ valid from today (UTC) to 1,100 days ahead; kinds are `test`, `mock`, `exam`; 10
 
 Tests: `tests/examki-exam.test.mjs` (the rule and its limits, the lead windows, earliest date
 wins and the next takes over, expanding steps ending on the last slot, a mock then an exam, no
-effect on state or log, misses stay in minutes), "the Edge endpoint shapes the due time with the
+effect on state or log, a miss comes back tomorrow whatever the dates say), "the Edge endpoint shapes the due time with the
 dates the database reports, not one the browser sends", the browser test "Examki saves topic test,
 mock and exam dates...", and `supabase/tests/examki_exam_dates.sql` (the SQL matches the
 JavaScript, windows, saving reshapes existing cards, privacy, the server limit on commits).
@@ -148,8 +156,9 @@ the pupil has just read the scheme. On a chart labelled "chance of full marks" t
 look like it helped, so after a review rated Again the line, the subject average, "Predicted
 recall today" and the 30-day curve use 0 for that question until its next review. The step at a
 miss goes down to 0; the next full-marks review steps it back up. A card whose history cannot be
-replayed and whose `phase` is Learning or Relearning is treated as last missed (with one learning
-and one relearning step, only Again leaves a card there).
+replayed is treated as last missed when its `phase` is Learning or Relearning (minute-step era)
+or when it is due within a day of its last review (only a miss comes back that soon; the rare
+pass that short is drawn as a miss, never the reverse).
 
 Home screen only, below the due-reviews card, one subject at a time (subject chips; a subject tab shows only that subject). Feedback only: nothing in the queue or the daily goal reads it. Every number is either the server's stored FSRS state or a real review result.
 
@@ -167,7 +176,7 @@ Not shown on purpose: any curve for questions never reviewed, and any time of da
 
 Known limits: the FSRS weights are the library defaults, not fitted to this pupil or to whole exam questions, so the predicted recall is only as good as those defaults. Comparing the weekly pass rate with the prediction is the honest check.
 
-Tests: `tests/examki-memory.test.mjs` (curve matches the scheduler, replay reproduces stored stability at any retention and across the learning-step change, refuses truncated history, same-day retries share a marker, sawtooth shape and grey lines, subject averaging, bands, weekly matching and first-try-per-day counting, "a miss drops the line to 0% and keeps it there until the next full marks, never back up to 100%") and `tests/examki-memory-browser.test.mjs` (home section numbers match the model, single-question view with first-review marker and grey lines, subject switching, no sideways scroll on a phone).
+Tests: `tests/examki-memory.test.mjs` (curve matches the scheduler, replay reproduces stored stability at any retention and across both step changes (none, minute steps, none), refuses truncated history, same-day retries share a marker, sawtooth shape and grey lines, subject averaging, bands, weekly matching and first-try-per-day counting, "a miss drops the line to 0% and keeps it there until the next full marks, never back up to 100%") and `tests/examki-memory-browser.test.mjs` (home section numbers match the model, single-question view with first-review marker and grey lines, subject switching, no sideways scroll on a phone).
 
 ## 7. How to verify
 
@@ -189,8 +198,9 @@ PGHOST=<socket dir> PGPORT=<port> PGUSER=postgres node tools/flashcards/sql-test
 - **A mock or topic test shapes the whole subject**, so the real exam's revision can be pulled
   forward by a nearer, lower-stakes date.
 
-- **Minute retries.** A retry 1 or 5 minutes after reading the scheme mostly tests memory of the
-  scheme, not the skill.
+- **Next-day retries.** A miss returns tomorrow rather than in 1 or 5 minutes, which ended
+  retries that only tested memory of the scheme just read. Whether tomorrow is the right gap is
+  not tested; it is the shortest gap that is not the same sitting.
 - **Near misses are Again.** One mark short resets the card like a blank answer.
 - **180-day cap.** Chosen for GCSE and A-level courses of one to two years, so every question
   returns at least twice a year. Not fitted to outcomes. It is the only limit for a subject with no
