@@ -102,7 +102,7 @@ async function fixture(context, base) {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
     if (path === '/auth/v1/user') return reply(auth.user);
     if (path.endsWith('/privacy_acceptances')) return reply([{ policy_version: PRIVACY_POLICY_VERSION }]);
-    if (path.endsWith('/preview_feature_enabled')) return reply(true);
+    if (path.endsWith('/preview_feature_enabled')) return reply((req.postDataJSON()?.p_feature !== 'mistakes')); // only the features this test is about
     if (path.endsWith('/user_progress')) {
       if (req.method() === 'GET') return reply(state.row ? [state.row] : []);
       const body = req.postDataJSON();
