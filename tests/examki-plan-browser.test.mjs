@@ -139,7 +139,7 @@ async function fixture(context, base) {
   return state;
 }
 
-test('Examki shows only due mistakes and keeps the original scheduling and progress', {
+test('Examki shows only due mistakes, keeps the original scheduling and records each review as practice', {
   skip: !playwright && 'Playwright is not installed', timeout: 60_000,
 }, async t => {
   const { server, base } = await startTestServer();
@@ -224,7 +224,10 @@ test('Examki shows only due mistakes and keeps the original scheduling and progr
   assert.equal(state.cards.length, 1);
   assert.equal(state.cards[0].revision, 2);
   assert.ok(Date.parse(state.cards[0].due_at) > state.now + 60_000);
-  assert.equal(state.row.progress.question_attempts.length, 1);
+  // Each saved review is also a practice attempt for the card's question (coin league, Data Hub).
+  for (let tries = 0; tries < 50 && state.row.progress.question_attempts.length < 3; tries++) await page.waitForTimeout(100);
+  assert.deepEqual(state.row.progress.question_attempts.map(({ question_id, origin, marks_awarded }) => [question_id, origin ?? null, marks_awarded]),
+    [['card-q', null, state.row.progress.question_attempts[0].marks_awarded], ['card-q', 'examki', 1], ['card-q', 'examki', 2]]);
   assert.equal(state.row.progress.preferences.examki.dailyMinutes, 5, 'legacy preference does not drive or mutate the session');
   await next();
   await page.getByRole('heading', { name: 'No reviews due' }).waitFor();
