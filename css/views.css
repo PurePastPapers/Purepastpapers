@@ -1585,3 +1585,9 @@
 .mistake-list__item:first-child { border-top: 0; padding-top: 0; }
 .mistake-list__head { display: grid; gap: 2px; }
 .mistake-list--fixed .mistake-list__note { color: var(--muted, inherit); }
+/* AI feedback tab: filter by topic or spec point. */
+.ai-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin-bottom: 16px; }
+.ai-filter__field { flex: 1 1 280px; max-width: 560px; margin: 0; }
+.ai-filter__field select { width: 100%; }
+.ai-filter__count { margin: 0 0 8px; }
+.ai-list__item[hidden] { display: none; }
